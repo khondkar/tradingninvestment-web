@@ -40,6 +40,7 @@ let AverageStockMarketReturnPage: typeof import('./pages/AverageStockMarketRetur
 let DowReturnsPage: typeof import('./pages/DowReturnsPage')['default']
 let NasdaqReturnsPage: typeof import('./pages/NasdaqReturnsPage')['default']
 let SP500MonthlyReturnsPage: typeof import('./pages/SP500MonthlyReturnsPage')['default']
+let QqqTqqqDcaPage: typeof import('./pages/QqqTqqqDcaPage')['default']
 let NasdaqMonthlyReturnsPage: typeof import('./pages/NasdaqMonthlyReturnsPage')['default']
 let SP500DrawdownsPage: typeof import('./pages/SP500DrawdownsPage')['default']
 let NVDAReturnsPage: typeof import('./pages/NVDAReturnsPage')['default']
@@ -115,6 +116,7 @@ export async function prepareApp(pathname: string) {
   if (path === '/average-stock-market-return') { AverageStockMarketReturnPage = (await import('./pages/AverageStockMarketReturnPage')).default; return }
   if (path === '/stock-market-historical-returns') { DowReturnsPage = (await import('./pages/DowReturnsPage')).default; return }
   if (path === '/sp-500-monthly-returns') { SP500MonthlyReturnsPage = (await import('./pages/SP500MonthlyReturnsPage')).default; return }
+  if (path === '/qqq-vs-tqqq-dca-vs-buy-and-hold') { QqqTqqqDcaPage = (await import('./pages/QqqTqqqDcaPage')).default; return }
   if (path === '/nasdaq-monthly-returns') { NasdaqMonthlyReturnsPage = (await import('./pages/NasdaqMonthlyReturnsPage')).default; return }
   if (path === '/stock-market-correction-myth-and-reality') { SP500DrawdownsPage = (await import('./pages/SP500DrawdownsPage')).default; return }
   const embed = path.match(/^\/embed\/([^/]+)\/10000-growth$/)
@@ -993,6 +995,20 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
         <SP500MonthlyReturnsPage />
         <TniKitSubscriptionPopup />
         <ResearchConnections path="/sp-500-monthly-returns/" />
+      </div>
+    )
+  }
+
+  if (normalizedPath === '/qqq-vs-tqqq-dca-vs-buy-and-hold') {
+    return (
+      <div className="site">
+        <Header pathname={pathname}
+          page="research"
+          setPage={setPage}
+        />
+        <QqqTqqqDcaPage />
+        <TniKitSubscriptionPopup />
+        <ResearchConnections path="/qqq-vs-tqqq-dca-vs-buy-and-hold/" />
       </div>
     )
   }

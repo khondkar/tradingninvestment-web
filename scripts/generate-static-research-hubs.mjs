@@ -14,7 +14,9 @@ let graph
 let App
 try {
   graph = await vite.ssrLoadModule('/src/research/discovery.ts')
-  ;({ default: App } = await vite.ssrLoadModule('/src/App.tsx'))
+  const appModule = await vite.ssrLoadModule('/src/App.tsx')
+  App = appModule.default
+  await appModule.prepareApp('/qqq-vs-tqqq-dca-vs-buy-and-hold/')
 } finally {
   await vite.close()
 }
@@ -44,6 +46,21 @@ for (const hub of researchHubs) {
   const target = path.join(dist, hub.path.slice(1), 'index.html')
   fs.mkdirSync(path.dirname(target), { recursive: true })
   fs.writeFileSync(target, html)
+}
+
+// Render the DCA article and its social metadata before the catalog links are added.
+{
+  const route = '/qqq-vs-tqqq-dca-vs-buy-and-hold/'
+  const head = fs.readFileSync(path.join(root, 'src/pages/QqqTqqqDcaHead.html'), 'utf8')
+  const markup = renderToString(React.createElement(App, { pathname: route }))
+  if (!markup.includes('How $12,000 Became $285,705')) throw new Error('Missing DCA article markup')
+  const page = template.replace(/<title>[\s\S]*?<\/title>/gi, '')
+    .replace(/<meta\b[^>]*\b(?:name|property)=["'](?:description|og:[^"']+|twitter:[^"']+)["'][^>]*>/gi, '')
+    .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
+    .replace('</head>', () => head + '</head>')
+    .replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div>')
+  fs.mkdirSync(path.join(dist, route.slice(1)), { recursive: true })
+  fs.writeFileSync(path.join(dist, route.slice(1), 'index.html'), page)
 }
 
 // Article pages already contain their published text at build time. Add the
