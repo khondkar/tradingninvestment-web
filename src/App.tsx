@@ -3,7 +3,6 @@ import ScannerLinks from './components/market/ScannerLinks'
 import fundedRoutes from './components/trading/funded-routes.json'
 import TradingLinks from './components/trading/TradingLinks'
 import tradingRoutes from './components/trading/routes.json'
-import TniKitSubscriptionPopup from './components/subscription/TniKitSubscriptionPopup'
 import { useState } from 'react'
 import { publishedAnnualReturnsResearchRegistry } from './research/annual-returns/registry'
 import { getStockResearchData } from './performance/researchData'
@@ -745,7 +744,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
       <div className="site">
         <Header pathname={pathname} page="research" setPage={setPage} />
         <AmdNvidiaForecast />
-        <TniKitSubscriptionPopup delayMs={30000} onceEver />
+
         <Footer setPage={setPage} />
       </div>
     )
@@ -755,7 +754,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
       <div className="site">
         <Header pathname={pathname} page="research" setPage={setPage} />
         <IBMEarningsResearchPage />
-        <TniKitSubscriptionPopup delayMs={30000} onceEver />
+
         <Footer setPage={setPage} />
       </div>
     )
@@ -765,7 +764,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
       <div className="site">
         <Header pathname={pathname} page="research" setPage={setPage} />
         <JPMvsGSEarningsResearchPage />
-        <TniKitSubscriptionPopup />
+
         <Footer setPage={setPage} />
       </div>
     )
@@ -775,7 +774,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
       <div className="site">
         <Header pathname={pathname} page="research" setPage={setPage} />
         <SPYDojiResearchPage />
-        <TniKitSubscriptionPopup />
+
         <Footer setPage={setPage} />
       </div>
     )
@@ -993,7 +992,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
           setPage={setPage}
         />
         <SP500MonthlyReturnsPage />
-        <TniKitSubscriptionPopup />
+
         <ResearchConnections path="/sp-500-monthly-returns/" />
       </div>
     )
@@ -1007,7 +1006,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
           setPage={setPage}
         />
         <QqqTqqqDcaPage />
-        <TniKitSubscriptionPopup />
+
         <ResearchConnections path="/qqq-vs-tqqq-dca-vs-buy-and-hold/" />
       </div>
     )
@@ -1021,7 +1020,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
           setPage={setPage}
         />
         <NasdaqMonthlyReturnsPage />
-        <TniKitSubscriptionPopup />
+
         <ResearchConnections path="/nasdaq-monthly-returns/" />
       </div>
     )
