@@ -1,0 +1,109 @@
+/* Keep the full-width results in the first Lab screen while preserving the desktop workspace. */
+.tni-redesign #workspace #prediction-lab {
+  grid-template-areas: "results results" "markets workspace" "history history";
+}
+.tni-redesign #prediction-lab > .market-selector {grid-area: markets}
+.tni-redesign #prediction-lab > .tni-mini-app {grid-area: workspace}
+.tni-redesign #prediction-lab > .signal-results-summary {grid-area: results; scroll-margin: 20px}
+.tni-redesign #prediction-lab > .signal-history-panel {grid-area: history}
+@media (max-width: 850px) {
+  .tni-redesign #workspace #prediction-lab {
+    grid-template-areas: "markets" "results" "workspace" "history";
+  }
+}
+.tni-redesign #workspace .signal-results-summary,
+.tni-redesign #workspace .signal-history-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  color: #11394a;
+  text-align: left;
+  font: 16px/1.45 system-ui, "Segoe UI", sans-serif;
+}
+.tni-redesign #workspace .signal-results-summary {
+  padding: clamp(14px, 2.1vw, 24px);
+  background: #dff0e9;
+  border: 1px solid #aac9bb;
+  border-top: 4px solid #09675b;
+  border-radius: 9px;
+}
+.signal-results-head, .signal-results-foot, .signal-history-account {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+}
+.tni-redesign #workspace .signal-results-summary h2,
+.tni-redesign #workspace .signal-history-panel h2 {
+  margin: 0;
+  color: #123b49;
+  font: 600 clamp(24px, 2.6vw, 36px)/1.08 Georgia, serif;
+  letter-spacing: -.045em;
+}
+.signal-results-head > span, .signal-results-foot p, .signal-history-count {
+  color: #34584f;
+  font-size: 13px;
+}
+.signal-results-metrics {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  margin: 12px 0 9px;
+}
+.signal-results-metrics > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+  padding-left: clamp(8px, 1.6vw, 24px);
+  border-left: 1px solid #a4c5b9;
+}
+.signal-results-metrics > div:first-child {padding-left: 0; border: 0}
+.signal-results-metrics dd {
+  margin: 0;
+  color: #12384a;
+  font: 500 clamp(27px, 4vw, 52px)/1.06 Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.065em;
+}
+.signal-results-metrics > div:first-child dd {color: #005d4c}
+.signal-results-metrics dt {color: #284d48; font: 600 14px/1.3 system-ui; margin-top: 4px}
+.signal-results-foot {align-items: center; border-top: 1px solid #b7d1c5; padding-top: 5px}
+.tni-redesign #workspace .signal-results-foot p {margin: 0; font-size: 13px; color: #34584f}
+.tni-redesign #workspace .signal-results-foot a, .signal-history-login {
+  color: #075f53; font-size: 14px; font-weight: 700; text-underline-offset: 3px;
+}
+.signal-results-foot a {display: inline-flex; align-items: center; min-height: 40px}
+.tni-redesign #workspace .signal-history-panel {
+  border-block: 1px solid #abc6be; padding: 18px 0; scroll-margin: 16px;
+}
+.tni-redesign #workspace .signal-history-panel h2 {font-size: clamp(22px, 2.2vw, 30px)}
+.tni-redesign #workspace .signal-history-panel p {margin: 7px 0; color: #355764; font-size: 15px; line-height: 1.5}
+.signal-history-panel summary {color: #075f53; cursor: pointer; padding: 8px 0; font-size: 15px; font-weight: 650}
+.signal-history-panel select, .signal-history-panel a {font-family: inherit}
+.signal-history-context strong {color: #183f4b; margin-right: 4px}
+.signal-history-filters {display: flex; flex-wrap: wrap; gap: 8px 15px; scroll-margin: 24px}
+.signal-history-filters label {display: grid; gap: 4px; color: #31535e; font-size: 14px; font-weight: 650}
+.signal-history-filters select {background: #f8fcf8; color: #193f4b; font-size: 15px; border: 1px solid #9db6ac; border-radius: 5px; padding: 6px 10px; min-height: 40px}
+.signal-history-row {border-top: 1px solid #b9ccc6}
+.signal-history-row > summary {display: grid; grid-template-columns: minmax(42px,.6fr) 1.2fr 1fr 12px; align-items: center; gap: 6px; min-height: 44px; color: #1c3e4c; font-weight: 500; list-style: none}
+.signal-history-row > summary::-webkit-details-marker {display: none}
+.signal-history-row > summary::after {content: '+'; text-align: right}
+.signal-history-row[open] > summary::after {content: '−'}
+.signal-history-row b {text-align: right; font-variant-numeric: tabular-nums}
+.signal-history-row .positive {color: #006248}
+.signal-history-row .negative {color: #9a3244}
+.signal-history-row dl {margin: 0 0 10px; padding: 8px 12px; background: #e9f2ed; border-left: 3px solid #80a79a}
+.signal-history-row dl div {display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dashed #bfd3c8; font-size: 14px}
+.signal-history-row dd {margin: 0; text-align: right; font-weight: 650}
+.signal-history-account {border-top: 1px solid #bfd2c9; padding-top: 12px; margin-top: 6px; align-items: center}
+.tni-redesign #workspace .signal-history-account h3 {font: 650 18px/1.25 system-ui; color: #173a45; margin: 0}
+.tni-redesign #workspace .signal-history-account p {font-size: 14px; max-width: 40ch; margin: 4px 0}
+.tni-redesign #workspace .signal-history-signup {display: inline-flex; min-height: 44px; align-items: center; color: #fff; background: #075f53; font-size: 15px; font-weight: 700; border-radius: 7px; padding: 8px 15px; text-decoration: none}
+.signal-history-login {display: block; margin-top: 5px}
+.signal-history-panel :focus-visible, .signal-results-summary :focus-visible {outline: 3px solid #9a6522; outline-offset: 3px}
+@media (max-width: 600px) {
+  .signal-results-head {gap: 4px 12px}
+  .signal-results-metrics dt {font-size: 13px}
+  .signal-results-head > span {font-size: 12px}
+  .signal-results-foot {gap: 0 12px}
+}
