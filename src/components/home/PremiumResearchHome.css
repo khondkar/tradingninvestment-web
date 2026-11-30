@@ -309,19 +309,6 @@
   justify-items: start;
   gap: 4px;
 }
-.tni-redesign .newsaction button,
-.tni-redesign .newsaction a {
-  font-size: 14px;
-  color: #0c514e;
-  font-weight: 650;
-}
-.tni-redesign .newsaction button {
-  border: 0;
-  background: none;
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 .tni-redesign .sectiontitle {
   display: flex;
   flex-wrap: wrap;
@@ -1440,11 +1427,25 @@
 .tni-redesign .newsaction {
   margin: 0;
 }
-.tni-redesign .newsaction a {
+.tni-redesign .newsaction span {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: #0b545a;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tni-redesign a.news,
+.tni-redesign a.news:hover {
+  color: inherit;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .tni-redesign a.news:hover {
+    background-color: #d1e8e9;
+  }
 }
 .tni-redesign .cites {
   margin-top: 18px;

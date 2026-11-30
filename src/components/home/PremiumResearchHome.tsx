@@ -89,24 +89,26 @@ export default function PremiumResearchHome() {
             <MiniPredictionLab />
           </div>
         </section>
-        <section id="news" className="news">
-          <div className="newsbrand">
-            <p className="eyebrow">Market intelligence</p>
-            <h2>News Agent</h2>
-          </div>
-          <div className="newslead">
-            <div>
-              <h3>What’s moving markets?</h3>
-              <p>Explore market impact ratings for earnings, guidance, and macro developments.</p>
+        <section id="news">
+          <a className="news" href="https://app.tradingninvestment.com/live/news" aria-labelledby="news-agent-cta">
+            <div className="newsbrand">
+              <p className="eyebrow">Market intelligence</p>
+              <h2>News Agent</h2>
             </div>
-          </div>
-          <div className="newsaction">
-            <a href="https://app.tradingninvestment.com/live/news">Open News Agent</a>
-          </div>
-          <div className="briefnote">
-            <strong>Audio brief</strong>
-            <p>Listen to the stories that matter.</p>
-          </div>
+            <div className="newslead">
+              <div>
+                <h3>What’s moving markets?</h3>
+                <p>Explore market impact ratings for earnings, guidance, and macro developments.</p>
+              </div>
+            </div>
+            <div className="newsaction">
+              <span id="news-agent-cta">Open News Agent</span>
+            </div>
+            <div className="briefnote">
+              <strong>Audio brief</strong>
+              <p>Listen to the stories that matter.</p>
+            </div>
+          </a>
         </section>
       </div>
       <section id="references" className="cites">
