@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './MiniPredictionLab.css'
 import MiniLabSharing from './MiniLabSharing'
+import { HistoricalSignalRecord, SignalResultsSummary } from './HistoricalSignalRecord'
 
 const API = ((import.meta as ImportMeta & { env?: { VITE_MINI_LAB_API_URL?: string } }).env?.VITE_MINI_LAB_API_URL || 'https://quant-ai-agent.onrender.com').replace(/\/$/, '')
 const LAB = 'https://app.tradingninvestment.com/prediction-lab'
@@ -321,6 +322,8 @@ export default function MiniPredictionLab(){
         </button>)}
       </div>
     </div>
+    <SignalResultsSummary market={market.ticker} track={track} />
     <div className="tni-mini-app">{visible ? <MarketOutlook key={market.ticker} {...market}/> : <p role="status">Loading Mini Lab…</p>}</div>
+    <HistoricalSignalRecord key={market.ticker} market={market.ticker} track={track} />
   </section>
 }
