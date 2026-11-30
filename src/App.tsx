@@ -1354,13 +1354,13 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
     return <SP500ReturnsEmbedPage />
   }
 
-  return (
-    <div className={page === 'research' ? 'site tni-home-site' : 'site'}>
-      <Header pathname={pathname} page={page} setPage={setPage} />
+  if (page === 'research') {
+    return <div className="site tni-home-site"><ResearchPage /></div>
+  }
 
-      {page === 'research' && (
-        <ResearchPage />
-      )}
+  return (
+    <div className="site">
+      <Header pathname={pathname} page={page} setPage={setPage} />
 
       {page === 'articles' && <ArticlesPage />}
 

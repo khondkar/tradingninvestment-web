@@ -1,332 +1,255 @@
-import MiniPredictionLab from './MiniPredictionLab'
-import HomeTableau from './HomeTableau'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { researchItems } from '../../research/discovery'
-import './EditorialHome.css'
-import './HomeTop.css'
-import './HomeTradingCard.css'
-import './HomeArt.css'
-import './NewsAgentHomeSlides.css'
-import { HomeGlobe, HomeIcon } from './HomeVisuals'
+import featuredArticles from './featuredArticles.json'
+import MiniPredictionLab from './MiniPredictionLab'
 
-const citations = [
-  { name: 'Florida State University', detail: 'Law Review', logo: '/images/citations/fsu.svg', logoClass: 'fsu', href: 'https://ir.law.fsu.edu/lr/vol46/iss4/3/' },
-  { name: 'Sorbonne University', detail: 'Academic reference', logo: '/images/citations/sorbonne.png', href: 'https://ecm.univ-paris1.fr/nuxeo/nxfile/default/2a2e1785-2b20-4751-9203-7f8819df8e62/file%3Acontent/2023-04%20PEREZ%20Inf.pdf' },
-  { name: 'Debt.org', detail: 'Publication reference', logo: '/images/citations/debt-org.png', href: 'https://www.debt.org/advice/the-truth-about-dave-ramseys-baby-steps-do-they-work/' },
-  { name: 'NFP · An Aon Company', detail: 'Industry reference', logo: '/images/citations/nfp-aon.svg', href: 'https://webfiles2.nfp.com/webfiles/public/2020_emails/COVID-19/JH_three_insurance_opportunities.pdf' },
-]
+const HomeSearch = lazy(() => import('./HomeSearch'))
+const videoTitle = 'We’re About to See a Raging Bull Market in 2027. why?'
 
+const featuredPaths = new Set(featuredArticles.map(article => article.path))
+const moreResearch = researchItems.filter(item =>
+  (item.homepagePlacement === 'featured' || item.homepagePlacement === 'regular') && !featuredPaths.has(item.path)
+).slice(0, 8)
 
-const homeThumbnails: Record<string, string> = {
-  '/images/social/research/doji-candlestick-spy-26-year-study-tni-og.png': 'spy-doji',
-  '/images/social/average-stock-market-return-og.png': 'market-history',
+function HomeBrand() {
+  return <a className="brandlink" href="#home">
+    <span className="wordmark">T<i>N</i>I</span>
+    <span className="brandtxt"><b>TradingNInvestment</b><small>RESEARCH · DATA · INTELLIGENCE</small></span>
+  </a>
 }
 
-const priorities = ['/new-iphone-release-apple-stock-price-history/', '/average-stock-market-return/']
-const featured = researchItems.filter(item => item.homepagePlacement === 'featured').sort((a, b) => {
-  const rank = (path: string) => priorities.includes(path) ? priorities.indexOf(path) : 2
-  return rank(a.path) - rank(b.path)
-})
-const lead = featured.filter(item => priorities.includes(item.path))
-const more = researchItems.filter(item => item.homepagePlacement === 'regular' ||
-  (item.homepagePlacement === 'featured' && !priorities.includes(item.path)))
-
 export default function PremiumResearchHome() {
-  return <main className="tni-home tni-editorial" id="top">
-    <div className="tni-home-hero-backdrop"><HomeGlobe /></div>
-    <section className="tni-home-intro editorial-wrap">
-      <p className="tni-home-intro-tagline">QUANTITATIVE AI · MARKET INTELLIGENCE · ORIGINAL RESEARCH</p>
-      <h1>From Market Data<br />to <span>Market Intelligence.</span></h1>
-      <p className="tni-home-intro-description">Explore market outlooks, understand the evidence behind them, and discover original financial research.</p>
-      <div className="tni-art-hero-actions"><a href="#tni-mini-lab">Try Prediction Lab <span aria-hidden="true">↗</span></a><a href="/stock-market-today/">Explore markets <span aria-hidden="true">→</span></a></div>
-    </section>
-    <div className="editorial-wrap">
-      <MiniPredictionLab />
-      <div className="tni-home-feature-stack">
-        <section className="tni-home-feature tni-home-feature-intelligence tni-home-promo-slide tni-home-promo-news">
-          <div className="tni-home-feature-label">TNI Intelligence</div>
-          <h2>News Agent: What’s Moving Markets</h2>
-          <ul className="tni-home-news-capabilities">
-            <li>
-              <span className="tni-home-news-symbol" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M11 12h6M11 16h6"/><path d="M7 12h.01M7 16h.01"/></svg>
-              </span>
-              <div><strong>AI News Ratings</strong><span>Market impact · Bullish / Bearish / Neutral</span></div>
-            </li>
-            <li>
-              <span className="tni-home-news-symbol" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="12" width="4" height="9" rx="2"/><rect x="17" y="12" width="4" height="9" rx="2"/></svg>
-              </span>
-              <div><strong>AI Audio Brief</strong><span>Listen to the stories that matter.</span></div>
-            </li>
+  const [playing, setPlaying] = useState(false)
+  const [searchLoaded, setSearchLoaded] = useState(false)
+  const searchDialog = useRef<HTMLDialogElement>(null)
+
+  function openSearch() {
+    setSearchLoaded(true)
+    searchDialog.current?.showModal()
+  }
+
+  return <div className="tni-redesign">
+    <header className="mast" id="home">
+      <div className="wrap">
+        <HomeBrand />
+        <nav className="topnav">
+          <a href="/stock-market-today/">Stock Market Today</a>
+          <a href="#research">Research</a>
+          <a href="#work">Work with TNI</a>
+        </nav>
+        <div className="menus">
+          <button id="find" aria-label="Search TradingNInvestment" className="search-trigger" type="button" onClick={openSearch}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="10" cy="10" r="6.5" />
+              <path d="m15 15 6 6" />
+            </svg>
+          </button>
+          <details>
+            <summary>Menu</summary>
+            <nav onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')}>
+              <a href="#prediction-lab">Prediction Lab</a>
+              <a href="#news">News Agent</a>
+              <a href="#references">Cited &amp; Referenced By</a>
+              <a href="#video">Featured Video</a>
+              <a href="#research">Featured Research Articles</a>
+              <a href="#tools">Market tools</a>
+              <a href="#work">Work with TNI</a>
+              <a href="/about/">About TNI</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <dialog ref={searchDialog} aria-label="Search TradingNInvestment" onKeyDown={event => {
+      if (event.key === 'Escape') event.currentTarget.close()
+    }} onClick={event => {
+      if (event.target === event.currentTarget) searchDialog.current?.close()
+    }}>
+      <div className="searchhead"><h2>Search TNI</h2><button type="button" aria-label="Close search" onClick={() => searchDialog.current?.close()}>×</button></div>
+      {searchLoaded && <Suspense fallback={<p>Loading search…</p>}><HomeSearch /></Suspense>}
+    </dialog>
+    <main className="wrap" id="top">
+      <div className="firstrow">
+        <section className="labstage" aria-label="Prediction Lab" id="tni-mini-lab">
+          <div className="labintro">
+            <div>
+              <h1>Prediction <em>Lab</em></h1>
+              <p className="hook">Pick an ETF. Make your call, then compare it with TNI’s live signal.</p>
+            </div>
+            <details className="lab-help">
+              <summary>How it works</summary>
+              <div>
+                <p><strong>Your call</strong> records your vote for the selected ETF and its model horizon.</p>
+                <p><strong>TNI outlook</strong> shows the decision, reasoning, time, and Risk Agent link.</p>
+                <p><strong>Signal replay</strong> lets you step through recorded prices and model decisions. Both the outlook and replay offer shareable cards.</p>
+              </div>
+            </details>
+          </div>
+          <div id="workspace">
+            <MiniPredictionLab />
+          </div>
+        </section>
+        <section id="news" className="news">
+          <div className="newsbrand">
+            <p className="eyebrow">Market intelligence</p>
+            <h2>News Agent</h2>
+          </div>
+          <div className="newslead">
+            <div>
+              <h3>What’s moving markets?</h3>
+              <p>Explore market impact ratings for earnings, guidance, and macro developments.</p>
+            </div>
+          </div>
+          <div className="newsaction">
+            <a href="https://app.tradingninvestment.com/live/news">Open News Agent</a>
+          </div>
+          <div className="briefnote">
+            <strong>Audio brief</strong>
+            <p>Listen to the stories that matter.</p>
+          </div>
+        </section>
+      </div>
+      <section id="references" className="cites">
+        <div className="sectiontitle">
+          <h2>Cited &amp; Referenced By</h2>
+          <a href="https://app.tradingninvestment.com/research/citations">View citations</a>
+        </div>
+        <div className="refrow">
+          <a href="https://ir.law.fsu.edu/lr/vol46/iss4/3/" target="_blank" rel="noopener">
+            <img src="/images/citations/fsu.svg" alt="" loading="lazy" decoding="async" />
+            <span>
+              <b>Florida State University</b>
+              <small>Law Review</small>
+            </span>
+          </a>
+          <a href="https://ecm.univ-paris1.fr/nuxeo/nxfile/default/2a2e1785-2b20-4751-9203-7f8819df8e62/file%3Acontent/2023-04%20PEREZ%20Inf.pdf" target="_blank" rel="noopener">
+            <img src="/images/home-thumbnails/sorbonne-160.webp" alt="" loading="lazy" decoding="async" />
+            <span>
+              <b>Sorbonne University</b>
+              <small>Academic reference</small>
+            </span>
+          </a>
+          <a href="https://www.debt.org/advice/the-truth-about-dave-ramseys-baby-steps-do-they-work/" target="_blank" rel="noopener">
+            <img src="/images/citations/debt-org.png" alt="" loading="lazy" decoding="async" />
+            <span>
+              <b>Debt.org</b>
+              <small>Publication reference</small>
+            </span>
+          </a>
+          <a href="https://webfiles2.nfp.com/webfiles/public/2020_emails/COVID-19/JH_three_insurance_opportunities.pdf" target="_blank" rel="noopener">
+            <img src="/images/citations/nfp-aon.svg" alt="" loading="lazy" decoding="async" />
+            <span>
+              <b>NFP · An Aon Company</b>
+              <small>Industry reference</small>
+            </span>
+          </a>
+        </div>
+        <p>References to TNI research. References are not endorsements.</p>
+      </section>
+      <section id="video" className="watch block">
+        <div className="sectiontitle">
+          <h2>Featured Video</h2>
+        </div>
+        <div className="film">
+          {playing ? (
+            <iframe title={videoTitle} src="https://www.youtube-nocookie.com/embed/Bg8qVzz9Fkk?autoplay=1"
+              allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+          ) : (
+            <button id="loadfilm" aria-label={`Play ${videoTitle}`} type="button" onClick={() => setPlaying(true)}>
+              <img src="/images/homepage/bull-market-2027.webp" alt="" loading="lazy" decoding="async" />
+              <span aria-hidden="true">▶</span>
+            </button>
+          )}
+          <div className="filmtext">
+            <p className="eyebrow">TNI Market Intelligence · YouTube</p>
+            <h3>{videoTitle}</h3>
+            <a href="https://www.youtube.com/watch?v=Bg8qVzz9Fkk" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </div>
+      </section>
+      <section id="research" className="block">
+        <div className="sectiontitle">
+          <h2 id="featured-research">Featured Research Articles</h2>
+          <a href="/research/" aria-label="Explore all research">Research library</a>
+        </div>
+        <div className="stories">
+          {featuredArticles.map(article => <a key={article.path} className="story" href={article.path}>
+            <img src={article.thumbnail} loading="lazy" decoding="async" alt="" />
+            <div><small>{article.category}</small><h3>{article.title}</h3></div>
+          </a>)}
+        </div>
+        <details className="expand">
+          <summary>More original research</summary>
+          <div className="linklist">
+            {moreResearch.map(item => <a key={item.path} href={item.path}>{item.title}</a>)}
+          </div>
+        </details>
+      </section>
+      <section id="tools" className="tools block">
+        <div className="sectiontitle">
+          <h2>Explore Markets</h2>
+        </div>
+        <div className="toolgrid">
+          <a href="/stock-market-today/">Stock Market Today</a>
+          <a href="/stock-market-today/heatmap/">S&amp;P 500 Heatmap</a>
+          <a href="/stock-market-today/sector-health/">Sector Health</a>
+          <a href="/trading/strategies/">Trading Strategies</a>
+          <a href="/research/scanners/leveraged-etf/">ETF Scanner</a>
+          <a href="/stock-market-today/earnings-calendar/">Earnings Calendar</a>
+        </div>
+        <details className="expand">
+          <summary>Market charts &amp; interactive dashboards</summary>
+          <div className="linklist">
+            <a href="https://public.tableau.com/app/profile/kamalkhondkar/viz/SPhistoricalreturnwithdividendYield/StockmarketReturn">S&amp;P 500 Historical Returns</a>
+            <a href="https://public.tableau.com/app/profile/kamalkhondkar/viz/AAPLYearlyReturn/AAPLyearlyreturn">Apple (AAPL) Yearly Returns</a>
+            <a href="https://public.tableau.com/app/profile/kamalkhondkar/viz/WarrenBuffetportfolioTracker/Buffetportfolio">Warren Buffett Portfolio Tracker</a>
+            <a href="https://public.tableau.com/app/profile/kamalkhondkar/viz/BRKReturn/BirkshireHathawayYearlyreturn">Berkshire Hathaway Yearly Returns</a>
+          </div>
+        </details>
+      </section>
+      <section id="work" className="work">
+        <div>
+          <p className="eyebrow">Work with TNI</p>
+          <h2>Build intelligence<br /> from your data.</h2>
+        </div>
+        <div>
+          <p>TNI works with organizations, financial technology teams, publishers, and research groups on specialized financial research and market intelligence.</p>
+          <ul>
+            <li>Quantitative &amp; ML signal research</li>
+            <li>News-based predictive modeling &amp; event ratings</li>
+            <li>Financial data research &amp; custom visualization</li>
+            <li>Sponsored research</li>
           </ul>
-          <p className="tni-home-news-extra">Plus earnings, guidance &amp; macro developments.</p>
-          <a href="https://app.tradingninvestment.com/live/news">Open News Agent <span aria-hidden="true">→</span></a>
-        </section>
-        <section className="tni-home-feature tni-home-feature-market tni-home-promo-slide tni-home-promo-market">
-          <div className="tni-home-feature-label">Stock Market Today</div>
-          <h2>See what’s moving the market.</h2>
-          <p>Follow market benchmarks, sector performance, heatmaps, and earnings developments.</p>
-          <a href="/stock-market-today/">Explore Stock Market Today <span aria-hidden="true">↗</span></a>
-        </section>
-        <section className="tni-home-citations" aria-labelledby="editorial-citations">
-          <div className="tni-home-citations-icon"><HomeIcon kind="cap" /></div><h2 id="editorial-citations">Cited &amp; Referenced By</h2>
-          <p>Historical market research referenced by academic, publication, and industry sources.</p>
-          <div className="tni-home-citation-links">{citations.map(citation => <a key={citation.name} href={citation.href} target="_blank" rel="noopener noreferrer">
-            <picture>
-              {citation.name === 'Sorbonne University' && <source type="image/webp" srcSet="/images/home-thumbnails/sorbonne-160.webp" />}
-              <img src={citation.logo} alt="" width="80" height="64" loading="lazy" decoding="async" />
-            </picture>
-            <span><strong>{citation.name}</strong><small>{citation.detail}</small></span>
-          </a>)}</div>
-          <div className="tni-home-citations-bottom"><small>References are not endorsements.</small><a href="https://app.tradingninvestment.com/research/citations">Explore all citations ↗</a></div>
-        </section>
-      </div>
-      <section className="tni-home-explore" aria-labelledby="tni-home-explore-title">
-        <h2 id="tni-home-explore-title">Explore TradingNInvestment</h2>
-        <div>{([
-          ['trading','Trading','/trading/','Strategies, candlestick research, tools and funded accounts.','Explore trading'],
-          ['grid','S&P 500 Heatmap','/stock-market-today/heatmap/','See winners, losers, and sector moves.','View heatmap'],
-          ['book','Research','/research/','Original studies and historical market data.','Read research'],
-          ['search','ETF Scanner','/research/scanners/leveraged-etf/','Find and compare leveraged ETFs.','Open scanner'],
-        ] as const).map(([icon,label,href,description,cta]) => <a key={href} href={href} className={`tni-explore-card tni-explore-${icon}`}><div className="tni-explore-thumbnail" aria-hidden="true"><HomeIcon kind={icon}/></div><strong>{label}</strong><p>{description}</p><span className="tni-explore-cta">{cta} <span aria-hidden="true">→</span></span></a>)}</div>
+          <a className="solid" href="mailto:contact@tradingninvestment.com?subject=TNI%20Research%20Project">Discuss your project</a>
+        </div>
       </section>
-      <h2 className="tni-home-featured-heading">Featured Research</h2>
-      <section id="featured-research" className="editorial-studies" aria-label="Featured research">
-        {lead.map(item => {
-          const apple = item.path === priorities[0]
-          return <article className={apple ? 'editorial-study editorial-study-apple' : 'editorial-study'} key={item.path}>
-            <div className="editorial-study-copy">
-              <span className="editorial-tag">{apple ? 'APPLE RESEARCH' : 'INVESTMENT'}</span>
-              <h2><a href={item.path}>{apple ? 'Do iPhone Launches Move Apple Stock?' : 'Market history. A longer perspective.'}</a></h2>
-              <p>{apple ? 'Apple’s 2026 earnings and evidence from 20 annual iPhone announcements.' : '150+ years of U.S. market data.'}</p>
-              <a className="editorial-link" href={item.path}>{apple ? 'Explore the research' : 'Explore market history'} ↗</a>
-            </div>
-            {item.image && <a className="editorial-study-image" href={item.path} aria-label={`Read ${item.title}`}>
-              <picture>
-                {homeThumbnails[item.image] && <source type="image/webp"
-                  srcSet={`/images/home-thumbnails/${homeThumbnails[item.image]}-480.webp 480w, /images/home-thumbnails/${homeThumbnails[item.image]}-960.webp 960w`}
-                  sizes="(max-width: 700px) calc(100vw - 28px), 600px" />}
-                <img src={item.image} alt={apple ? 'Apple iPhone and stock market illustration' : `${item.name} — TNI research chart`} width={apple ? 1508 : 1200} height={apple ? 334 : 630} loading="lazy" decoding="async" />
-              </picture>
-            </a>}
-          </article>
-        })}
+      <section className="newsletter" id="tni-sitewide-email">
+        <div>
+          <h2>Get TNI research by email</h2>
+          <p>Quant signals, original research, and market news.</p>
+        </div>
+        <form method="post" target="_blank" action="https://app.kit.com/forms/10046716/subscriptions">
+          <label className="sr" htmlFor="addr">Email address</label>
+          <input type="email" id="addr" name="email_address" placeholder="Your email address" required autoComplete="email" />
+          <button type="submit">Subscribe</button>
+        </form>
       </section>
-      <a className="editorial-browse editorial-link" href="/research/">Browse all research <span aria-hidden="true">↗</span></a>
-      <HomeTableau />
-      {more.length > 0 && <section className="editorial-more" aria-labelledby="editorial-more-title">
-        <h2 id="editorial-more-title">More Research</h2>
-        <div>{more.slice(0, 8).map(item => <a key={item.path} href={item.path}>
-          <span><small>{item.categories.includes('stock') ? 'STOCK RESEARCH' : 'MARKET RESEARCH'}</small><strong>{item.title}</strong></span><span aria-hidden="true">↗</span>
-        </a>)}</div>
-        <a className="tni-art-research-all" href="/research/">Explore all research <span aria-hidden="true">→</span></a>
-      </section>}
-    </div>
-    <section
-      className="tni-home-work-with-us tni-home-wrap"
-      aria-labelledby="tni-home-work-with-us-title"
-    >
-      <div className="tni-home-work-main">
-        <div className="tni-home-work-copy">
-          <div className="tni-home-work-eyebrow">
-            <span aria-hidden="true" />
-            <strong>WORK WITH TNI</strong>
-          </div>
-
-          <h2 id="tni-home-work-with-us-title">
-            Build intelligence
-            <br />
-            from your data.
-          </h2>
-
-          <p className="tni-home-work-intro">
-            TNI works with organizations, financial technology teams,
-            publishers, and research groups on specialized financial
-            research and market intelligence.
-          </p>
-
-          <div
-            className="tni-home-work-capabilities"
-            aria-label="TNI research capabilities"
-          >
-            <span>Quantitative &amp; ML Signal Research</span>
-            <span>News-Based Predictive Modeling &amp; Event Ratings</span>
-            <span>Deep Financial Data Research</span>
-            <span>Custom Data Visualization</span>
-            <span>Sponsored Research</span>
-          </div>
-
-          <div className="tni-home-work-contact">
-            <a
-              className="tni-home-work-cta"
-              href="mailto:contact@tradingninvestment.com?subject=TNI%20Research%20Project"
-            >
-              Discuss your project
-              <span aria-hidden="true">↗</span>
-            </a>
-
-            <div className="tni-home-work-email-wrap">
-              <a
-                className="tni-home-work-email"
-                href="mailto:contact@tradingninvestment.com"
-              >
-                <span
-                  className="tni-home-work-mail-icon"
-                  aria-hidden="true"
-                >
-                  ✉
-                </span>
-
-                <span>
-                  contact@tradingninvestment.com
-                </span>
-              </a>
-
-              <small>
-                Share your research or data needs. We’ll get back to you.
-              </small>
-            </div>
-          </div>
+    </main>
+    <footer className="end">
+      <div className="wrap">
+        <div className="endtop">
+          <HomeBrand />
+          <nav>
+            <a href="/research/">Research</a>
+            <a href="/about/">About</a>
+            <a href="mailto:contact@tradingninvestment.com">Contact</a>
+            <a href="/research-license/">Research &amp; Data License</a>
+          </nav>
         </div>
-
-        <div
-          className="tni-home-work-visual"
-          aria-label="Examples of TNI intelligence capabilities"
-        >
-          <div
-            className="tni-home-work-orbit tni-home-work-orbit-one"
-            aria-hidden="true"
-          />
-          <div
-            className="tni-home-work-orbit tni-home-work-orbit-two"
-            aria-hidden="true"
-          />
-
-          <div className="tni-home-work-card tni-home-work-card-signals">
-            <div className="tni-home-work-card-head">
-              <div>
-                <strong>Quantitative Signals</strong>
-                <small>
-                  Price, volume, news and
-                  <br />
-                  fundamental signals
-                </small>
-              </div>
-
-              <span>MODELS</span>
-            </div>
-
-            <div className="tni-home-mini-line" aria-hidden="true">
-              <svg
-                viewBox="0 0 300 110"
-                role="presentation"
-              >
-                <path
-                  d="M4 88 L25 80 L43 91 L63 66 L82 71 L101 53 L120 61 L141 42 L160 58 L180 35 L200 46 L220 28 L241 39 L262 18 L286 7"
-                  fill="none"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-            </div>
-
-            <div className="tni-home-work-card-periods">
-              <span>1D</span>
-              <span>1M</span>
-              <span>6M</span>
-              <span>1Y</span>
-              <span>5Y</span>
-            </div>
-          </div>
-
-          <div className="tni-home-work-card tni-home-work-card-market">
-            <div className="tni-home-work-card-head">
-              <div>
-                <strong>Market Intelligence</strong>
-                <small>
-                  Event impact, sentiment
-                  <br />
-                  and risk analysis
-                </small>
-              </div>
-
-              <span>INSIGHTS</span>
-            </div>
-
-            <div className="tni-home-mini-bars" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-          </div>
-
-          <div className="tni-home-work-card tni-home-work-card-research">
-            <div className="tni-home-work-card-head">
-              <div>
-                <strong>Custom Research</strong>
-                <small>
-                  Tailored analysis
-                  <br />
-                  and visualization
-                </small>
-              </div>
-
-              <span>RESEARCH</span>
-            </div>
-
-            <div className="tni-home-research-visual" aria-hidden="true">
-              <div className="tni-home-research-grid">
-                {Array.from({ length: 28 }).map((_, index) => (
-                  <i key={index} />
-                ))}
-              </div>
-
-              <b>DATA · RESEARCH · INTELLIGENCE</b>
-            </div>
-          </div>
-        </div>
+        <h3>Educational &amp; Research Purposes Only</h3>
+        <p>All content, data, charts, research, analysis, and tools provided by TradingNInvestment (TNI) are for educational and research purposes only and do not constitute investment, financial, trading, legal, or tax advice. Information may contain errors, omissions, or delays. Users should independently verify information, conduct their own due diligence, and consult qualified professionals where appropriate before making investment or commercial decisions. Past performance does not guarantee future results.</p>
+        <small>© 2026 TradingNInvestment (TNI). All rights reserved.</small>
       </div>
-
-      <div className="tni-home-work-proof">
-        <div>
-          <span className="tni-home-work-proof-icon">◎</span>
-
-          <p>
-            <strong>Original Research</strong>
-            <small>
-              Deep analysis across indexes, sectors and assets.
-            </small>
-          </p>
-        </div>
-
-        <div>
-          <span className="tni-home-work-proof-icon">▥</span>
-
-          <p>
-            <strong>Quantitative Intelligence</strong>
-            <small>
-              Data-driven models and market insights.
-            </small>
-          </p>
-        </div>
-
-        <div>
-          <span className="tni-home-work-proof-icon">◇</span>
-
-          <p>
-            <strong>Visual Data &amp; Research Assets</strong>
-            <small>
-              Clear, publication-ready charts and analysis.
-            </small>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section className="tni-home-bridge tni-home-wrap"><div><span className="tni-home-kicker">FROM HISTORY TO TODAY</span><h2>See the market in context.</h2><p>Historical research frames the questions. Continue into current market developments in TNI Intelligence.</p><a href="https://app.tradingninvestment.com/live/news">Explore TNI Intelligence ↗</a></div></section>
-  </main>
+    </footer>
+  </div>
 }

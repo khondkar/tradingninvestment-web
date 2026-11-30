@@ -13,7 +13,8 @@ function visit(dir) {
     if (file.isDirectory()) { visit(target); continue }
     if (file.name !== 'index.html') continue
     const html = fs.readFileSync(target,'utf8')
-    if (html.includes(script)) continue
+    // The homepage opens this same search component from its masthead.
+    if (html.includes(script) || html.includes('class="tni-redesign"')) continue
     fs.writeFileSync(target,html.replace('</head>',styles+script+'</head>')
       .replace(/<body[^>]*>/i,'$&<aside id="tni-site-search" aria-label="Site search"></aside>'))
   }

@@ -13,10 +13,9 @@ try {
   for (const [url,options] of Object.entries(publicationSettings)) {
     if (!['none','regular','featured'].includes(options.homepagePlacement || 'none')) throw new Error(`Invalid homepage placement: ${url}`)
   }
-  const featuredPaths = [
-    '/new-iphone-release-apple-stock-price-history/',
-    '/average-stock-market-return/',
-  ]
+  const featuredPaths = JSON.parse(fs.readFileSync(
+    path.join(root, 'src/components/home/featuredArticles.json'), 'utf8'
+  )).map(article => article.path)
   const expectedHomePaths = new Set([
     ...researchItems.filter(item =>
       item.homepagePlacement === 'featured' && featuredPaths.includes(item.path)

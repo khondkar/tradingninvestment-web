@@ -1,0 +1,20 @@
+[
+  {
+    "path": "/tqqq-returns/",
+    "category": "ETF research",
+    "title": "TQQQ Drawdowns, Recovery & Returns: Yearly, Monthly, Weekly & Daily | TQQQ vs. QLD vs. QQQ",
+    "thumbnail": "/images/homepage/tqqq-returns.webp"
+  },
+  {
+    "path": "/new-iphone-release-apple-stock-price-history/",
+    "category": "Equity research",
+    "title": "Do iPhone launches move Apple stock?",
+    "thumbnail": "/images/homepage/apple-iphone.webp"
+  },
+  {
+    "path": "/sp-500-returns/",
+    "category": "Market history",
+    "title": "S&P 500 returns and drawdowns vs. the Dow and Nasdaq",
+    "thumbnail": "/images/homepage/index-returns.webp"
+  }
+]
