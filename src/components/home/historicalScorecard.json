@@ -1,0 +1,20 @@
+{
+  "eligible": {
+    "minimumScore": 0.5,
+    "signals": 6425,
+    "tickers": 51,
+    "wins": 3434,
+    "meanPct": 2.08882511,
+    "medianPct": 0.76233221,
+    "endingValue": 12056.347997
+  },
+  "highScore": {
+    "minimumScore": 0.95,
+    "signals": 497,
+    "tickers": 6,
+    "wins": 286,
+    "meanPct": 5.86191816,
+    "medianPct": 3.26885833,
+    "endingValue": 16470.322546
+  }
+}

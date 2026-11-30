@@ -1,23 +1,12 @@
 {
-  "summary": {
-    "n": 6425,
-    "avg": 2.088825,
-    "med": 0.762332,
-    "pos": 53.447471
-  },
-  "tickerCount": 51,
   "marketResults": {
     "SPY": {
       "n": 145,
-      "avg": 1.171981,
-      "med": 0.68483,
-      "pos": 57.931034
+      "avg": 1.171981
     },
     "QQQ": {
       "n": 145,
-      "avg": 1.614887,
-      "med": 0.620768,
-      "pos": 57.241379
+      "avg": 1.614887
     }
   },
   "examples": [
@@ -28,7 +17,8 @@
       "entryPrice": 201.550003,
       "outcomeDate": "2026-08-21",
       "closePrice": 230.570007,
-      "returnPct": 14.398414
+      "returnPct": 14.398414,
+      "modelScore": 0.9841
     },
     {
       "ticker": "NVDA",
@@ -37,7 +27,8 @@
       "entryPrice": 197.690002,
       "outcomeDate": "2026-08-21",
       "closePrice": 214.720001,
-      "returnPct": 8.614497
+      "returnPct": 8.614497,
+      "modelScore": 0.9802
     },
     {
       "ticker": "QQQ",
@@ -46,7 +37,8 @@
       "entryPrice": 688.299988,
       "outcomeDate": "2026-08-21",
       "closePrice": 713.440002,
-      "returnPct": 3.652479
+      "returnPct": 3.652479,
+      "modelScore": 0.8824
     },
     {
       "ticker": "SPY",
@@ -55,7 +47,8 @@
       "entryPrice": 749.440002,
       "outcomeDate": "2026-08-21",
       "closePrice": 765.719971,
-      "returnPct": 2.172284
+      "returnPct": 2.172284,
+      "modelScore": 0.7005
     },
     {
       "ticker": "WDC",
@@ -64,7 +57,8 @@
       "entryPrice": 524.359985,
       "outcomeDate": "2026-08-21",
       "closePrice": 459.440002,
-      "returnPct": -12.380804
+      "returnPct": -12.380804,
+      "modelScore": 0.9583
     },
     {
       "ticker": "CRDO",
@@ -73,7 +67,8 @@
       "entryPrice": 145.850006,
       "outcomeDate": "2026-01-26",
       "closePrice": 128.020004,
-      "returnPct": -12.224889
+      "returnPct": -12.224889,
+      "modelScore": 0.9841
     },
     {
       "ticker": "NVDA",
@@ -82,7 +77,8 @@
       "entryPrice": 191.759995,
       "outcomeDate": "2026-01-26",
       "closePrice": 186.470001,
-      "returnPct": -2.758653
+      "returnPct": -2.758653,
+      "modelScore": 0.9802
     },
     {
       "ticker": "QQQ",
@@ -91,7 +87,8 @@
       "entryPrice": 619.320007,
       "outcomeDate": "2026-01-26",
       "closePrice": 625.460022,
-      "returnPct": 0.991412
+      "returnPct": 0.991412,
+      "modelScore": 0.882
     },
     {
       "ticker": "SPY",
@@ -100,7 +97,8 @@
       "entryPrice": 686.539978,
       "outcomeDate": "2026-01-26",
       "closePrice": 692.72998,
-      "returnPct": 0.901623
+      "returnPct": 0.901623,
+      "modelScore": 0.7005
     },
     {
       "ticker": "WDC",
@@ -109,7 +107,8 @@
       "entryPrice": 193.169998,
       "outcomeDate": "2026-01-26",
       "closePrice": 240.850006,
-      "returnPct": 24.682926
+      "returnPct": 24.682926,
+      "modelScore": 0.9583
     }
   ]
 }
