@@ -61,7 +61,7 @@ export function HistoricalSignalRecord({ market, track }: Props) {
       </details>)}
     </details>
     <div className="signal-history-account">
-      <div><h3>Follow stock signals in Prediction Lab</h3><p>Explore live stock signals for 15 days. After approval, set your password to start your trial. No card required.</p></div>
+      <div><h3>Follow stock signals in Prediction Lab</h3><p>Explore live stock signals for 15 days. Get your setup link by email and set your password to start your trial. No card required.</p></div>
       <div><a className="signal-history-signup" href={trialUrl} onClick={() => track('mini_lab_signal_signup_clicked', market)}>Request my 15-day trial</a>
         <a className="signal-history-login" href={'https://app.tradingninvestment.com/sign-in?next=' + encodeURIComponent('/prediction-lab?ticker=' + market)}>Already a member? Sign in</a></div>
     </div>
