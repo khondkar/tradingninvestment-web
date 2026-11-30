@@ -4,6 +4,7 @@ import { historicalSummaryHtml } from './historicalSignalSummary.mjs'
 import './HistoricalSignalRecord.css'
 
 type Props = { market: 'SPY' | 'QQQ' | 'IWM'; track: (event: string, ticker: string) => void }
+const trialUrl = 'https://app.tradingninvestment.com/request-access?plan=prediction-lab-trial'
 const symbols = ['SPY', 'QQQ', 'NVDA', 'CRDO', 'WDC']
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
@@ -19,6 +20,7 @@ export function SignalResultsSummary({ market, track }: Props) {
         if (details instanceof HTMLDetailsElement) details.open = true
         track('mini_lab_signal_results_clicked', market)
       }}>See dated signals</a>
+      <a className="signal-history-signup" href={trialUrl} onClick={() => track('mini_lab_signal_signup_clicked', market)}>Try Prediction Lab free for 15 days</a>
     </div>
   </section>
 }
@@ -59,8 +61,8 @@ export function HistoricalSignalRecord({ market, track }: Props) {
       </details>)}
     </details>
     <div className="signal-history-account">
-      <div><h3>Follow stock signals in Prediction Lab</h3><p>TNI reviews new account requests. Approved members receive a password setup link.</p></div>
-      <div><a className="signal-history-signup" href="https://app.tradingninvestment.com/request-access" onClick={() => track('mini_lab_signal_signup_clicked', market)}>Request Prediction Lab access</a>
+      <div><h3>Follow stock signals in Prediction Lab</h3><p>Explore live stock signals for 15 days. After approval, set your password to start your trial. No card required.</p></div>
+      <div><a className="signal-history-signup" href={trialUrl} onClick={() => track('mini_lab_signal_signup_clicked', market)}>Request my 15-day trial</a>
         <a className="signal-history-login" href={'https://app.tradingninvestment.com/sign-in?next=' + encodeURIComponent('/prediction-lab?ticker=' + market)}>Already a member? Sign in</a></div>
     </div>
   </section>
