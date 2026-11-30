@@ -18,8 +18,13 @@ type Signal = { signal_date: string; action: string; horizon: number; status: st
 type History = { ticker: string; rows: Signal[]; price_history?: Price[]; replay_price_history?: Price[]; replay_rows?: Signal[]; method: string; warning?: string | null }
 type Job = { poll_token: string; voter_id: string; submission_id: string; view: View }
 function track(name: string, ticker: string) {
-  const w = window as Window & { gtag?: (...args: unknown[]) => void }
-  w.gtag?.('event', name, { ticker, source: 'homepage_mini_lab' })
+  const w = window as Window & {
+    gtag?: (...args: unknown[]) => void
+    dataLayer?: Record<string, unknown>[]
+  }
+  const params = {ticker, source: 'homepage_mini_lab'}
+  if (w.gtag) w.gtag('event', name, params)
+  else (w.dataLayer ??= []).push({event: name, ...params})
 }
 async function request(path: string, signal: AbortSignal, body?: unknown) {
   const response = await fetch(API + path, { signal, credentials: 'omit', ...(body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) })
@@ -39,10 +44,53 @@ function voterId() {
 const percent = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(2)}%`
 const day = (date: string) => new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
-function RecordedReplay({ ticker, choice }: { ticker: string; choice: View | null }) {
+function useRecordedHistory(ticker: string) {
   const [data, setData] = useState<History | null>(null)
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 60000)
+    setError(''); setData(null)
+    request('/prediction-lab/signals/' + ticker, controller.signal).then((value: History) => {
+      if (controller.signal.aborted) return
+      if (value.ticker !== ticker || !Array.isArray(value.rows)) throw new Error('Recorded signals are unavailable.')
+      const prices = value.replay_price_history ?? value.price_history
+      if (prices && (!Array.isArray(prices) || prices.some((p, i) => !/^\d{4}-\d{2}-\d{2}$/.test(p.date) || !Number.isFinite(p.close) || p.close <= 0 || (i > 0 && p.date <= prices[i-1].date)))) throw new Error('The price history is incomplete. Please retry.')
+      if (value.replay_rows && !Array.isArray(value.replay_rows)) throw new Error('Recorded replay signals are unavailable.')
+      setData(value)
+    }).catch(e => { if (!controller.signal.aborted) setError(e.message) })
+    const timed = window.setTimeout(() => { if (controller.signal.aborted) setError('History is taking longer than expected. Please retry.') }, 60010)
+    return () => { controller.abort(); clearTimeout(timeout); clearTimeout(timed) }
+  }, [ticker, attempt])
+  return {data, error, retry: () => setAttempt(a => a + 1)}
+}
+
+function PriceHistoryPreview({history, ticker, openReplay}: {
+  history: History | null; ticker: string; openReplay: () => void
+}) {
+  const prices = history?.replay_price_history ?? history?.price_history ?? []
+  if (prices.length < 2) return null
+  const closes = prices.map(p => p.close)
+  const low = Math.min(...closes), high = Math.max(...closes)
+  const points = closes.map((price, i) => {
+    const x = 4 + 232 * i / (closes.length - 1)
+    const y = high === low ? 30 : 55 - 48 * (price-low)/(high-low)
+    return x.toFixed(2)+','+y.toFixed(2)
+  }).join(' ')
+  const last = prices[prices.length-1]
+  return <button className="history-preview" onClick={openReplay} aria-label={'Replay recorded price and signal history for ' + ticker}>
+    <span className="history-head"><span>{ticker} adjusted close</span><b>{last.close.toLocaleString('en-US',{style:'currency',currency:'USD'})}</b></span>
+    <svg aria-hidden="true" viewBox="0 0 240 60" preserveAspectRatio="none">
+      <polygon points={'4,60 '+points+' 236,60'} fill="currentColor" opacity=".12"/>
+      <polyline points={points} fill="none" stroke="currentColor" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round"/>
+    </svg>
+    <span className="history-caption"><span>Through {day(last.date)}</span><strong>View replay</strong></span>
+  </button>
+}
+
+function RecordedReplay({ ticker, choice, history }: { ticker: string; choice: View | null; history: ReturnType<typeof useRecordedHistory> }) {
+  const {data,error,retry} = history
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -55,21 +103,9 @@ function RecordedReplay({ ticker, choice }: { ticker: string; choice: View | nul
     return () => media.removeEventListener('change', change)
   }, [])
   useEffect(() => {
-    const controller = new AbortController()
-    const timeout = window.setTimeout(() => controller.abort(), 60000)
-    setError(''); setData(null); setPlaying(false); setIndex(0); setProgress(0)
-    request('/prediction-lab/signals/' + ticker, controller.signal).then((value: History) => {
-      if (controller.signal.aborted) return
-      if (value.ticker !== ticker || !Array.isArray(value.rows)) throw new Error('Recorded signals are unavailable.')
-      const prices = value.replay_price_history ?? value.price_history
-      if (prices && (!Array.isArray(prices) || prices.some((p, i) => !/^\d{4}-\d{2}-\d{2}$/.test(p.date) || !Number.isFinite(p.close) || p.close <= 0 || (i > 0 && p.date <= prices[i-1].date)))) throw new Error('The price history is incomplete. Please retry.')
-      if (value.replay_rows && !Array.isArray(value.replay_rows)) throw new Error('Recorded replay signals are unavailable.')
-      setData(value)
-      if (prices && prices.length > 1 && !reduced.current && !document.hidden) setPlaying(true)
-    }).catch(e => { if (!controller.signal.aborted) setError(e.message) })
-    const timed = window.setTimeout(() => { if (controller.signal.aborted) setError('History is taking longer than expected. Please retry.') }, 60010)
-    return () => { controller.abort(); clearTimeout(timeout); clearTimeout(timed) }
-  }, [ticker, attempt])
+    const prices = data?.replay_price_history ?? data?.price_history
+    if (prices && prices.length > 1 && !reduced.current && !document.hidden) setPlaying(true)
+  },[data])
   const prices = data?.replay_price_history ?? data?.price_history ?? []
   const signals = data?.replay_rows ?? data?.rows ?? []
   useEffect(() => {
@@ -87,7 +123,7 @@ function RecordedReplay({ ticker, choice }: { ticker: string; choice: View | nul
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, prices.length, ticker])
   const select = (next: number) => { setPlaying(false); setIndex(next); setProgress(next / Math.max(1, prices.length - 1)); track('mini_lab_session_selected', ticker) }
-  if (error) return <div role="alert" className="tni-mini-error"><p>{error}</p><button onClick={() => setAttempt(a => a + 1)}>Retry history</button></div>
+  if (error) return <div role="alert" className="tni-mini-error"><p>{error}</p><button onClick={retry}>Retry history</button></div>
   if (!data) return <p role="status">Loading recorded signals and completed prices…</p>
   if (prices.length < 2) return <div className="tni-mini-community"><strong>Price replay unavailable</strong><p>{data.warning || 'There are not enough completed prices for a replay yet.'}</p><a href={LAB + '?ticker=' + ticker}>View recorded signals in Prediction Lab →</a></div>
   const values = prices.map(p => (p.close / prices[0].close - 1) * 100)
@@ -175,6 +211,7 @@ function RecordedReplay({ ticker, choice }: { ticker: string; choice: View | nul
 }
 
 function MarketOutlook({ ticker, name }: { ticker: string; name: string }) {
+  const history = useRecordedHistory(ticker)
   const [outlook, setOutlook] = useState<Outlook | null>(null)
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
@@ -182,8 +219,12 @@ function MarketOutlook({ ticker, name }: { ticker: string; name: string }) {
   const [choice, setChoice] = useState<View | null>(null)
   const [voteError, setVoteError] = useState('')
   const [queued, setQueued] = useState(0)
-  const [revealed, setRevealed] = useState(false)
-  const [historyOpen, setHistoryOpen] = useState(false)
+  const [view, setView] = useState<'vote' | 'outlook' | 'replay'>('vote')
+  function showView(next: typeof view) {
+    setView(next)
+    if (next === 'outlook') track('mini_lab_outlook_revealed', ticker)
+    if (next === 'replay') track('mini_lab_history_opened', ticker)
+  }
   const queue = useRef<Job[]>([])
   const active = useRef<AbortController | null>(null)
   const failed = useRef(false)
@@ -197,7 +238,7 @@ function MarketOutlook({ ticker, name }: { ticker: string; name: string }) {
     const timeout = window.setTimeout(() => controller.abort(), 60000)
     let current = true
     active.current?.abort(); active.current=null; queue.current=[]; failed.current=false; hasVoted.current=false
-    setOutlook(null);setError('');setCommunity(null);setChoice(null);setVoteError('');setQueued(0);setRevealed(false);setHistoryOpen(false)
+    setOutlook(null);setError('');setCommunity(null);setChoice(null);setVoteError('');setQueued(0);setView('vote')
     request('/analyze',controller.signal,{ticker}).then(async (data: Outlook) => {
       if (!current) return
       if(data.ticker!==ticker||!['BUY','HOLD','SELL'].includes(data.decision?.action)||!Number.isInteger(data.horizon)||data.horizon<1||!data.poll_id||!Number.isFinite(Date.parse(data.as_of))) throw new Error('The outlook response is incomplete. Please retry.')
@@ -241,18 +282,24 @@ function MarketOutlook({ ticker, name }: { ticker: string; name: string }) {
   }
   const choiceLabel=views.find(v=>v.id===choice)?.label
   return <div className="tni-mini-panel">
-    <div className="tni-mini-market"><strong>{name} · {ticker}</strong><span>YOUR VIEW FIRST</span></div>
-    {!outlook&&!error&&<div className="tni-mini-loading" role="status"><span className="tni-mini-loader" aria-hidden="true"/><strong>Getting the {ticker} outlook…</strong><p>Combining model, news and risk analysis.</p></div>}
-    {error&&<div className="tni-mini-error" role="alert"><p>{error}</p><button onClick={()=>setAttempt(a=>a+1)}>Retry outlook</button></div>}
+    <div className="view-switch" role="group" aria-label={name + ' Lab views'}>
+      {([['vote','Your call'],['outlook','TNI outlook'],['replay','Signal replay']] as const).map(([id,label]) =>
+        <button key={id} type="button" aria-pressed={view === id} onClick={() => showView(id)}>{label}</button>
+      )}
+    </div>
+    {view === 'replay' && <RecordedReplay ticker={ticker} choice={choice} history={history}/>}
+    {view !== 'replay' && !outlook&&!error&&<div className="tni-mini-loading" role="status"><span className="tni-mini-loader" aria-hidden="true"/><strong>Getting the {ticker} outlook…</strong><p>Combining model, news and risk analysis.</p></div>}
+    {view !== 'replay' && error&&<div className="tni-mini-error" role="alert"><p>{error}</p><button onClick={()=>setAttempt(a=>a+1)}>Retry outlook</button></div>}
     {outlook&&<>
-      <div className="tni-mini-voting"><h3>What will {ticker} do next?</h3><p>Choose your view for the next {outlook.horizon} trading days.</p>
+      {view === 'vote' && <div className="tni-mini-voting"><div className="question-banner"><div className="question-copy"><h3>Where is {ticker} headed?</h3><p>Cast your vote for the next <strong>{outlook.horizon} trading days</strong>.</p></div><PriceHistoryPreview history={history.data} ticker={ticker} openReplay={()=>showView('replay')}/></div>
         <div className="tni-mini-votes" role="group" aria-label="Your market view">{views.map(v=><button key={v.id} className={'tni-mini-vote tni-mini-'+v.id.toLowerCase()} aria-pressed={choice===v.id} disabled={!outlook.poll_token} onClick={()=>vote(v.id)}><span className="tni-mini-vote-check" aria-hidden="true">{choice===v.id?'✓':''}</span><svg viewBox="0 0 64 40" aria-hidden="true"><path d={v.path}/></svg><strong>{v.label}</strong><small>{choice===v.id?'Vote again':'Tap to vote'}</small></button>)}</div>
         <p className="tni-mini-vote-status" role="status">{choiceLabel?'Your view: '+choiceLabel+'. ':''}{queued?`${queued} vote${queued===1?'':'s'} awaiting confirmation.`:'Repeat votes allowed.'}</p>
         {!outlook.poll_token&&<p>Voting is unavailable. You can still reveal the outlook.</p>}
         {voteError&&<div className="tni-mini-error-text" role="alert"><p>{voteError}</p>{queue.current.length>0&&<button className="tni-mini-text-button" onClick={()=>{failed.current=false;setVoteError('');void drain()}}>Retry unconfirmed votes</button>}<button className="tni-mini-text-button" onClick={()=>setAttempt(a=>a+1)}>Refresh outlook</button></div>}
+        <button type="button" className="reveal-action" onClick={()=>showView('outlook')}>{choice ? 'Compare my call with TNI' : 'Reveal TNI’s outlook'}</button>
         {community&&<div className="tni-mini-community"><div className="tni-mini-total"><span>Votes submitted today<small>{ticker} · {outlook.horizon}-day poll · ET</small></span><strong>{community.total.toLocaleString()}</strong></div>{choice&&community.total>0&&views.map(v=><div className="tni-mini-result" key={v.id}><span>{v.label}</span><meter min="0" max={community.total} value={community.counts[v.id]} aria-label={v.label}/><b>{(community.counts[v.id]/community.total*100).toFixed(1)}%</b></div>)}<small>Repeat submissions count. Totals are not unique people or evidence of model accuracy.</small></div>}
-      </div>
-      {!revealed?<button className="tni-mini-cover" onClick={()=>{setRevealed(true);track('mini_lab_outlook_revealed',ticker)}}><span>TNI’S OUTLOOK</span><strong>{choice?'Compare with TNI →':'Reveal TNI’s outlook →'}</strong><small>Tap anywhere on this card</small></button>:<section className="tni-mini-revealed" aria-label="TNI outlook"><div className="tni-mini-your-view">Your view: {choiceLabel||'Not selected'}</div><div className={'tni-mini-decision tni-mini-'+outlook.decision.action.toLowerCase()}><span>TNI outlook</span><strong>{outlook.decision.action}</strong><b>Next {outlook.horizon} trading days</b></div><p className="tni-mini-reason">{outlook.decision.reason||'Open Prediction Lab to explore the evidence.'}</p><p className="tni-mini-time">Generated {new Date(outlook.as_of).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} ET</p><div className="tni-mini-risk"><strong>Before acting, review risk.</strong><a href={LAB+'?ticker='+ticker}>Open Risk Agent in Prediction Lab →</a><small>Sign in for detailed agent evidence.</small></div><MiniLabSharing snapshot={{ticker,kind:'outlook',view:choiceLabel||'Not selected',action:outlook.decision.action,horizon:outlook.horizon,asOf:outlook.as_of,community}}/><button className="tni-mini-explore" aria-expanded={historyOpen} onClick={()=>{setHistoryOpen(o=>!o);if(!historyOpen)track('mini_lab_history_opened',ticker)}}>{historyOpen?'Hide recorded signals ↑':'Explore recorded signals · 10-sec replay ↓'}</button>{historyOpen&&<RecordedReplay ticker={ticker} choice={choice}/>}</section>}
+      </div>}
+      {view === 'outlook' && <section className="tni-mini-revealed" aria-label="TNI outlook"><div className="tni-mini-your-view">Your view: {choiceLabel||'Not selected'}</div><div className={'tni-mini-decision tni-mini-'+outlook.decision.action.toLowerCase()}><span>TNI outlook</span><strong>{outlook.decision.action}</strong><b>Next {outlook.horizon} trading days</b></div><p className="tni-mini-reason">{outlook.decision.reason||'Open Prediction Lab to explore the evidence.'}</p><p className="tni-mini-time">Generated {new Date(outlook.as_of).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} ET</p><div className="tni-mini-risk"><strong>Before acting, review risk.</strong><a href={LAB+'?ticker='+ticker}>Open Risk Agent in Prediction Lab →</a><small>Sign in for detailed agent evidence.</small></div><MiniLabSharing snapshot={{ticker,kind:'outlook',view:choiceLabel||'Not selected',action:outlook.decision.action,horizon:outlook.horizon,asOf:outlook.as_of,community}}/><button className="tni-mini-explore" onClick={()=>showView('replay')}>Explore recorded signals · 10-sec replay</button></section>}
     </>}
     <a className="tni-mini-cta" href={LAB+'?ticker='+ticker} onClick={()=>track('mini_lab_open_full',ticker)}>Open full Prediction Lab →</a>
     <p className="tni-mini-note">Research and education. Not investment advice.</p>
@@ -264,5 +311,16 @@ export default function MiniPredictionLab(){
   const section=useRef<HTMLElement>(null)
   useEffect(()=>{if(!('IntersectionObserver'in window)){setVisible(true);return}const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){setVisible(true);observer.disconnect()}},{rootMargin:'160px'});if(section.current)observer.observe(section.current);return()=>observer.disconnect()},[])
   const market=markets[selected]
-  return <section id="prediction-lab" style={{ scrollMarginTop: 100 }} className="tni-mini-lab" ref={section} aria-labelledby="tni-mini-title"><div className="tni-mini-copy"><span className="tni-mini-eyebrow">PREDICTION LAB · FREE TO EXPLORE</span><h2 id="tni-mini-title">What’s your stock market outlook for tomorrow?</h2><p>Choose SPY, QQQ or IWM. Compare your call with TNI’s signal and check the number of trading days it covers.</p><ol><li><b>01</b><span><strong>Make your call</strong>Up, flat or down?</span></li><li><b>02</b><span><strong>Compare with TNI</strong>Reveal the model’s outlook.</span></li><li><b>03</b><span><strong>Follow the record</strong>Explore prices and actual signals.</span></li></ol><p className="tni-mini-public">SPY · QQQ · IWM<br/>No account needed to explore. <a href="https://app.tradingninvestment.com/prediction-lab">Open the full Prediction Lab →</a></p></div><div className="tni-mini-app"><div className="tni-mini-tabs" role="group" aria-label="Choose a market">{markets.map((m,i)=><button key={m.ticker} aria-pressed={i===selected} onClick={()=>{setSelected(i);setVisible(true);track('mini_lab_market_selected',m.ticker)}}>{m.ticker}<span>{m.name}</span></button>)}</div>{visible?<MarketOutlook key={market.ticker} {...market}/>:<p>The lab loads when this section is visible.</p>}</div></section>
+  return <section id="prediction-lab" ref={section} aria-label="Interactive Mini Lab">
+    <div className="market-selector">
+      <h2>Choose a market</h2>
+      <div className="tni-mini-tabs" role="group" aria-label="Choose a market">
+        {markets.map((m,i) => <button key={m.ticker} aria-pressed={i===selected}
+          onClick={()=>{setSelected(i); setVisible(true); track('mini_lab_market_selected',m.ticker)}}>
+          <b>{m.ticker}</b><span>{m.name}</span><i aria-hidden="true"/>
+        </button>)}
+      </div>
+    </div>
+    <div className="tni-mini-app">{visible ? <MarketOutlook key={market.ticker} {...market}/> : <p role="status">Loading Mini Lab…</p>}</div>
+  </section>
 }
