@@ -96,5 +96,11 @@
     "image": "/images/social/research/sec-enron-nvidia-recovery.png",
     "socialImage": "/images/social/research/sec-enron-nvidia-recovery.png",
     "socialImageAlt": "Enron: $100 fell to $27 in one month. Nvidia: $100 grew to $152 one year after its 2022 SEC settlement."
+  },
+  "/sp-500-2027-bull-case/": {
+    "homepagePlacement": "regular",
+    "image": "/research-media/2027-bull-case/card.png",
+    "socialImage": "/research-media/2027-bull-case/og.png",
+    "socialImageAlt": "Every third presidential year since 1950: S&P 500 annual total returns"
   }
 }

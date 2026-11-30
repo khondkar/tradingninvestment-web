@@ -17,6 +17,7 @@ import type { ResearchItem } from './discovery'
 // }
 
 export const additionalPublications: ResearchItem[] = [
+{"slug": "sp-500-2027-bull-case", "path": "/sp-500-2027-bull-case/", "title": "Why 2027 Could Be a Strong Bull Market for the S&P 500", "description": "19 out of 19 third years of U.S. presidential terms delivered positive S&P 500 total returns, averaging 20.8%. Explore the charts and data behind our 2027 outlook.", "name": "S&P 500", "symbol": "SPX", "categories": ["index", "sp500", "market-history"], "kind": "article", "publishedAt": "2026-11-30", "image": "/research-media/2027-bull-case/card.png"},
   {"slug": "qqq-vs-tqqq-dca-vs-buy-and-hold", "path": "/qqq-vs-tqqq-dca-vs-buy-and-hold/", "title": "QQQ vs. TQQQ: How $12,000 Became $285,705—and When Buying Monthly Won", "description": "Compare QQQ and TQQQ buy-and-hold with monthly dollar-cost averaging (DCA) over 1, 3, 5 and 10 years.", "name": "Invesco QQQ and ProShares UltraPro QQQ", "symbol": "TQQQ", "categories": ["etf", "leveraged-etf", "nasdaq", "comparison"], "kind": "article", "image": "/images/research/qqq-tqqq-dca/TQQQ-QQQ-OG.png", "publishedAt": "2026-11-28", "topics": ["comparisons"]},
   {"slug": "10-sec-accounting-cases-enron-nvidia-stock-recovery", "path": "/10-sec-accounting-cases-enron-nvidia-stock-recovery/", "title": "10 SEC Cases", "description": "Stock returns.", "name": "Nvidia", "symbol": "NVDA", "categories": ["stock", "market-history"], "kind": "article"},
   {

@@ -41,6 +41,7 @@ let NasdaqReturnsPage: typeof import('./pages/NasdaqReturnsPage')['default']
 let SP500MonthlyReturnsPage: typeof import('./pages/SP500MonthlyReturnsPage')['default']
 let QqqTqqqDcaPage: typeof import('./pages/QqqTqqqDcaPage')['default']
 let NasdaqMonthlyReturnsPage: typeof import('./pages/NasdaqMonthlyReturnsPage')['default']
+let TniBull2027: typeof import('./pages/TniBull2027')['default']
 let SP500DrawdownsPage: typeof import('./pages/SP500DrawdownsPage')['default']
 let NVDAReturnsPage: typeof import('./pages/NVDAReturnsPage')['default']
 let MSFTReturnsPage: typeof import('./pages/MSFTReturnsPage')['default']
@@ -117,6 +118,7 @@ export async function prepareApp(pathname: string) {
   if (path === '/sp-500-monthly-returns') { SP500MonthlyReturnsPage = (await import('./pages/SP500MonthlyReturnsPage')).default; return }
   if (path === '/qqq-vs-tqqq-dca-vs-buy-and-hold') { QqqTqqqDcaPage = (await import('./pages/QqqTqqqDcaPage')).default; return }
   if (path === '/nasdaq-monthly-returns') { NasdaqMonthlyReturnsPage = (await import('./pages/NasdaqMonthlyReturnsPage')).default; return }
+  if (path === '/sp-500-2027-bull-case') { TniBull2027 = (await import('./pages/TniBull2027')).default; return }
   if (path === '/stock-market-correction-myth-and-reality') { SP500DrawdownsPage = (await import('./pages/SP500DrawdownsPage')).default; return }
   const embed = path.match(/^\/embed\/([^/]+)\/10000-growth$/)
   const entry = publishedAnnualReturnsResearchRegistry.find(({ config }) =>
@@ -1032,6 +1034,22 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   // Legacy article URL preserved as the canonical research URL:
   // /stock-market-correction-myth-and-reality/
   // ============================================================================
+
+  if (
+    normalizedPath ===
+    '/sp-500-2027-bull-case'
+  ) {
+    return (
+      <div className="site">
+        <Header pathname={pathname}
+          page="research"
+          setPage={setPage}
+        />
+        <TniBull2027 />
+        <ResearchConnections path="/sp-500-2027-bull-case/" />
+      </div>
+    )
+  }
 
   if (
     normalizedPath ===
