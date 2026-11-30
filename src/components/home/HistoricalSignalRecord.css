@@ -27,7 +27,7 @@
   border-top: 4px solid #09675b;
   border-radius: 9px;
 }
-.signal-results-head, .signal-results-foot, .signal-history-account {
+.signal-results-foot, .signal-history-account {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -41,32 +41,10 @@
   font: 600 clamp(24px, 2.6vw, 36px)/1.08 Georgia, serif;
   letter-spacing: -.045em;
 }
-.signal-results-head > span, .signal-results-foot p, .signal-history-count {
+.signal-history-count {
   color: #34584f;
   font-size: 13px;
 }
-.signal-results-metrics {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr;
-  margin: 12px 0 9px;
-}
-.signal-results-metrics > div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: end;
-  padding-left: clamp(8px, 1.6vw, 24px);
-  border-left: 1px solid #a4c5b9;
-}
-.signal-results-metrics > div:first-child {padding-left: 0; border: 0}
-.signal-results-metrics dd {
-  margin: 0;
-  color: #12384a;
-  font: 500 clamp(27px, 4vw, 52px)/1.06 Georgia, serif;
-  font-variant-numeric: lining-nums tabular-nums;
-  letter-spacing: -.065em;
-}
-.signal-results-metrics > div:first-child dd {color: #005d4c}
-.signal-results-metrics dt {color: #284d48; font: 600 14px/1.3 system-ui; margin-top: 4px}
 .signal-results-foot {align-items: center; border-top: 1px solid #b7d1c5; padding-top: 5px}
 .tni-redesign #workspace .signal-results-foot p {margin: 0; font-size: 13px; color: #34584f}
 .tni-redesign #workspace .signal-results-foot a, .signal-history-login {
@@ -102,8 +80,29 @@
 .signal-history-login {display: block; margin-top: 5px}
 .signal-history-panel :focus-visible, .signal-results-summary :focus-visible {outline: 3px solid #9a6522; outline-offset: 3px}
 @media (max-width: 600px) {
-  .signal-results-head {gap: 4px 12px}
-  .signal-results-metrics dt {font-size: 13px}
-  .signal-results-head > span {font-size: 12px}
   .signal-results-foot {gap: 0 12px}
+}
+
+.tni-scorecard {color:#153d46;min-width:0}
+.tni-scorecard .tni-scorecard-heading p {margin:0 0 5px;color:#345b50;font:650 13px/1.4 system-ui,sans-serif}
+.tni-scorecard .tni-scorecard-figures {display:grid;grid-template-columns:1.1fr 1fr;gap:10px;margin:14px 0 8px}
+.tni-scorecard-figures > div {min-width:0;padding:clamp(12px,2vw,20px);border:1px solid #b8ccc0;background:#f6f8f0;border-radius:8px}
+.tni-scorecard-figures > div:first-child {background:#eaf5e9;border-color:#a5c4b2}
+.tni-scorecard .tni-scorecard-figures dt {margin:0;color:#335447;font:650 15px/1.3 system-ui,sans-serif}
+.tni-scorecard .tni-scorecard-figures dd {margin:5px 0;color:#1b4045;font:500 clamp(32px,4.9vw,55px)/1.04 Georgia,serif;letter-spacing:-.05em;font-variant-numeric:lining-nums tabular-nums}
+.tni-scorecard-figures > div:first-child dd:first-of-type {color:#075e48}
+.tni-scorecard .tni-scorecard-figures .tni-scorecard-explanation {margin:6px 0 0;color:#315448;font:400 14px/1.45 system-ui,sans-serif;letter-spacing:normal}
+.tni-scorecard .tni-scorecard-coverage {margin:8px 0 12px;font:500 14px/1.45 system-ui,sans-serif;color:#32574e}
+.tni-scorecard summary {cursor:pointer;padding:11px 0;min-height:44px;box-sizing:border-box;color:#075c50;font:650 15px/1.45 system-ui,sans-serif}
+.tni-scorecard details {border-top:1px solid #b5ccc0}
+.tni-scorecard .tni-scorecard-method p {margin:0 0 12px;max-width:80ch;color:#30514b;font-size:14px;line-height:1.5}
+.tni-scorecard table {width:100%;max-width:680px;margin:0 0 12px;border-collapse:collapse;table-layout:fixed;font:500 14px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.tni-scorecard table th,.tni-scorecard table td {padding:7px 3px;border-bottom:1px solid #c0d3c8;text-align:right;vertical-align:top;color:#234940}
+.tni-scorecard table th:first-child {width:45%;text-align:left}
+.tni-scorecard table tbody th {font-weight:500}
+@media(max-width:520px) {
+  .tni-scorecard .tni-scorecard-figures {grid-template-columns:1fr;gap:6px}
+  .tni-scorecard .tni-scorecard-figures > div {padding:10px 12px}
+  .tni-scorecard .tni-scorecard-figures dd {font-size:32px}
+  .tni-scorecard .tni-scorecard-figures > div:first-child dd:first-of-type {font-size:40px}
 }
