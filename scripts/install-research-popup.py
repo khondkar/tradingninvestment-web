@@ -6,17 +6,18 @@ import shutil
 dist = Path("dist")
 component = Path("src/components/subscription/TniKitSubscriptionPopup.tsx")
 source = component.read_text()
-start = source.index('<div className="tni-kit-overlay"')
-end = source.index('</section>', start) + len('</section>')
+start = source.index('<aside className="tni-kit-slide"')
+end = source.index('</aside>', start) + len('</aside>')
 
-# Keep the original dialog contents. Replace only React event bindings.
-dialog = '<div class="tni-kit-overlay">\n' + source[start:end].split('\n', 1)[1] + '\n</div>'
-dialog = (dialog.replace('className=', 'class=')
-                .replace('autoComplete=', 'autocomplete=')
-                .replace('ref={closeButton}', '')
-                .replace('onClick={dismiss}', ''))
-if '{' in dialog or '10046716/subscriptions' not in dialog:
-    raise SystemExit("Existing form markup differs. Stopped before changing built pages.")
+# The static pages and React layout use the same form. Strip the two React-only bindings.
+slide_html = (source[start:end].replace('className=', 'class=')
+              .replace('autoComplete=', 'autocomplete=')
+              .replace('htmlFor=', 'for=')
+              .replace(' ref={panel}', '')
+              .replace(' onClick={dismiss}', '')
+              .replace(' />', '>'))
+if '{' in slide_html or '10046716/subscriptions' not in slide_html:
+    raise SystemExit("Could not extract the subscription form.")
 
 assets = dist / 'tni-email-dialog'
 assets.mkdir(exist_ok=True)
@@ -26,7 +27,7 @@ shutil.copyfile(component.with_suffix('.css'), assets / 'dialog.css')
   const template = document.getElementById('tni-email-dialog-template');
   if (!template) return;
 
-  let page, timer, overlay, previousFocus, eligibleAt;
+  let page, timer, slide, previousFocus, eligibleAt;
   const seen = new Set();
 
   function key() {
@@ -35,16 +36,28 @@ shutil.copyfile(component.with_suffix('.css'), assets / 'dialog.css')
       ':' + (u.searchParams.get('page') || '');
   }
 
-  function close() {
-    if (!overlay) return;
-    overlay.remove();
-    overlay = null;
-    if (previousFocus?.isConnected) previousFocus.focus();
+  function removeSlide() {
+    if (!slide) return;
+    const restoreFocus = slide.contains(document.activeElement);
+    slide.remove();
+    slide = null;
+    if (restoreFocus && previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+    previousFocus = null;
+  }
+
+  function dismiss() {
+    const current = slide;
+    if (!current || current.hasAttribute('data-closing')) return;
+    current.setAttribute('data-closing', '');
+    const animations = current.getAnimations?.() ?? [];
+    Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+      if (slide === current) removeSlide();
+    });
   }
 
   function openIfEligible() {
     if (page !== key()) { sync(); return; }
-    if (document.hidden || overlay || seen.has(page)) return;
+    if (document.hidden || slide || seen.has(page)) return;
     try { if (sessionStorage.getItem(page)) return; } catch {}
     const remaining = eligibleAt - performance.now();
     if (remaining > 0) {
@@ -53,21 +66,22 @@ shutil.copyfile(component.with_suffix('.css'), assets / 'dialog.css')
       return;
     }
 
-    overlay = template.content.firstElementChild.cloneNode(true);
-    previousFocus = document.activeElement;
-    document.body.appendChild(overlay);
+    slide = template.content.firstElementChild.cloneNode(true);
+    slide.querySelector('.tni-kit-close').addEventListener('click', dismiss);
+    slide.addEventListener('focusin', event => {
+      if (event.relatedTarget instanceof HTMLElement && !slide.contains(event.relatedTarget)) {
+        previousFocus = event.relatedTarget;
+      }
+    });
+    document.body.appendChild(slide);
     seen.add(page);
     try { sessionStorage.setItem(page, '1'); } catch {}
-    const button = overlay.querySelector('.tni-kit-close');
-    button.addEventListener('click', close);
-    overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
-    button.focus();
   }
 
   function sync() {
     const next = key();
     if (next === page) return;
-    close();
+    removeSlide();
     clearTimeout(timer);
     page = next;
     eligibleAt = performance.now() + 20000;
@@ -78,7 +92,7 @@ shutil.copyfile(component.with_suffix('.css'), assets / 'dialog.css')
     if (!document.hidden) openIfEligible();
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') close();
+    if (!e.defaultPrevented && e.key === 'Escape') dismiss();
   });
   window.addEventListener('popstate', sync);
   setInterval(sync, 500);
@@ -108,11 +122,15 @@ for p in dist.rglob('*.html'):
     for tag in parser.tags:
         html = html.replace(tag, '')
     html = html.replace('<div data-tni-sitewide-popup></div>', '')
-    if 'id="tni-email-dialog-template"' not in html:
+    # Refresh any earlier template when postbuild runs again on the same directory.
+    template = '<template id="tni-email-dialog-template">' + slide_html + '</template>'
+    template_pattern = r'<template id="tni-email-dialog-template">.*?</template>'
+    if re.search(template_pattern, html, flags=re.S):
+        html = re.sub(template_pattern, lambda _: template, html, count=1, flags=re.S)
+    else:
         html = html.replace('</head>',
             '<link rel="stylesheet" href="/tni-email-dialog/dialog.css">\n</head>', 1)
-        html = html.replace('</body>',
-            '<template id="tni-email-dialog-template">' + dialog + '</template>\n'
+        html = html.replace('</body>', template + '\n'
             '<script defer src="/tni-email-dialog/dialog.js"></script>\n</body>', 1)
     assert html.count('id="tni-email-dialog-template"') == 1, p
     p.write_text(html)

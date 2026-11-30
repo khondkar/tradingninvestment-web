@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import './TniKitSubscriptionPopup.css';
 
 const DISMISS_KEY = 'tni-kit-subscription-dismissed-until';
@@ -9,7 +9,8 @@ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 export default function TniKitSubscriptionPopup({ delayMs = 15000, onceEver = false }: { delayMs?: number; onceEver?: boolean }) {
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
-  const closeButton = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     try {
@@ -41,58 +42,67 @@ export default function TniKitSubscriptionPopup({ delayMs = 15000, onceEver = fa
     }
     setOpen(true);
   }, [ready, onceEver]);
-  useEffect(() => { if (open) closeButton.current?.focus(); }, [open]);
-
-
-  const dismiss = () => {
+  const dismiss = useCallback(() => {
+    const slide = panel.current;
+    if (!slide || slide.hasAttribute('data-closing')) return;
     try { localStorage.setItem(DISMISS_KEY, String(Date.now() + THIRTY_DAYS_MS)); } catch { /* optional */ }
-    setOpen(false);
-    setReady(false);
-  };
+    slide.setAttribute('data-closing', '');
+    const animations = slide.getAnimations?.() ?? [];
+    void Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+      if (panel.current !== slide) return;
+      if (slide.contains(document.activeElement) && returnFocus.current?.isConnected) {
+        returnFocus.current.focus({ preventScroll: true });
+      }
+      setOpen(false);
+      setReady(false);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const slide = panel.current;
+    function rememberFocus(event: FocusEvent) {
+      if (event.relatedTarget instanceof HTMLElement && !slide?.contains(event.relatedTarget)) {
+        returnFocus.current = event.relatedTarget;
+      }
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (!event.defaultPrevented && event.key === 'Escape') dismiss();
+    }
+    slide?.addEventListener('focusin', rememberFocus);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      slide?.removeEventListener('focusin', rememberFocus);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open, dismiss]);
 
   if (!open) return null;
   return (
-    <div className="tni-kit-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) dismiss(); }}>
-      <section className="tni-kit-dialog" role="dialog" aria-modal="true" aria-labelledby="tni-kit-heading">
-        <div className="tni-kit-content">
-          <header className="tni-kit-header">
-            <div className="tni-kit-brand"><span className="tni-kit-logo" aria-hidden="true">↗</span><span><strong>TradingNInvestment</strong><small>INDEPENDENT FINANCIAL RESEARCH</small></span></div>
-            <button ref={closeButton} type="button" className="tni-kit-close" onClick={dismiss} aria-label="Close subscription popup">×</button>
-          </header>
-          <div className="tni-kit-rule" />
-          <div className="tni-kit-intro">
-            <span className="tni-kit-eyebrow">TNI MARKET INTELLIGENCE</span>
-            <h2 id="tni-kit-heading">Go beyond the market headlines.</h2>
-            <p>Quant signals, original research, and news intelligence from the TNI News Agent—bringing deeper context to market moves, risks, and opportunities.</p>
-          </div>
-          <div className="tni-kit-form-host">
-            <form
-              action="https://app.kit.com/forms/10046716/subscriptions"
-              method="POST"
-              className="formkit-form"
-              data-uid="8f25beaeb4"
-            >
-              <div className="formkit-fields">
-                <div className="formkit-field">
-                  <input
-                    type="email"
-                    name="email_address"
-                    placeholder="Your email address"
-                    aria-label="Email address"
-                    autoComplete="email"
-                    required
-                  />
-                </div>
-                <button className="formkit-submit" type="submit">
-                  <span>Subscribe</span>
-                </button>
-              </div>
-            </form>
-          </div>
-          <p className="tni-kit-privacy">Free to read. No spam. Unsubscribe anytime.</p>
+    <aside className="tni-kit-slide" ref={panel} aria-labelledby="tni-kit-heading">
+      <header className="tni-kit-letterhead">
+        <div className="tni-kit-brand">
+          <span className="tni-kit-mark" aria-label="TNI">T<i>N</i>I</span>
+          <span className="tni-kit-publication">Market Intelligence</span>
         </div>
-        <footer className="tni-kit-footer">Signals · Research · News intelligence · Deeper perspective</footer>
-      </section>
-    </div>
+        <button type="button" className="tni-kit-close" onClick={dismiss} aria-label="Close email signup">
+          <span aria-hidden="true">×</span>
+        </button>
+        <h2 id="tni-kit-heading">Get TNI research by email</h2>
+      </header>
+      <div className="tni-kit-body">
+        <p className="tni-kit-pitch">Prediction Lab signals, News Agent updates, and original stock and ETF research.</p>
+        <form action="https://app.kit.com/forms/10046716/subscriptions" method="POST" className="formkit-form" data-uid="8f25beaeb4">
+          <label htmlFor="tni-kit-email">Email address</label>
+          <div className="formkit-fields">
+            <div className="formkit-field">
+              <input id="tni-kit-email" type="email" name="email_address" autoComplete="email" placeholder="you@example.com" required />
+            </div>
+            <button className="formkit-submit" type="submit"><span>Subscribe</span></button>
+          </div>
+        </form>
+        <p className="tni-kit-privacy">Free to read. Unsubscribe anytime.</p>
+      </div>
+    </aside>
   );
 }
