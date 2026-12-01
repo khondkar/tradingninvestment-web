@@ -9,7 +9,11 @@ const lab = 'https://app.tradingninvestment.com/prediction-lab'
 const news = 'https://app.tradingninvestment.com/live/news'
 
 export default function QqqQldTqqqBacktestPage() {
-  useEffect(() => { document.title = backtestPublication.title }, [])
+  useEffect(() => {
+    document.title = backtestPublication.title
+    const tags = document.head.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')
+    tags.forEach(tag => tag.setAttribute('content', backtestPublication.description))
+  }, [])
   return <main className="bt-study"><style>{css}</style><article>
     <header className="bt-head">
       <a href="/research/archive/">The Research Library</a><span> / ETF backtests</span>
