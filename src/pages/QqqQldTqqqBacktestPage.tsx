@@ -14,6 +14,10 @@ export default function QqqQldTqqqBacktestPage() {
     document.title = backtestPublication.title
     const tags = document.head.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')
     tags.forEach(tag => tag.setAttribute('content', backtestPublication.description))
+    if (import.meta.env.DEV) {
+      const image = new URL(backtestPublication.image, window.location.origin).href
+      document.head.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]').forEach(tag => tag.setAttribute('content', image))
+    }
   }, [])
   return <main className="bt-study"><style>{css}</style><article>
     <header className="bt-head">
