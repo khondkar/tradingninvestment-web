@@ -22,7 +22,7 @@ export default function QqqQldTqqqBacktestPage() {
       <p className="bt-dek">A $12,000 investment in TQQQ reached $438,719, then slipped to $285,705 by the final close. Start five years later and the same buy-and-hold strategy finishes eighth out of eight. What changed?</p>
       <p className="bt-byline">By <a href={kamalResearchAuthor.url} rel="author">{kamalResearchAuthor.name}</a> · <time dateTime="2026-12-01">December 1, 2026</time> · Market data through November 10, 2026</p>
     </header>
-    <figure className="bt-cover"><a href={media+'/scorecard.svg'} aria-label="Open the full-size 40-backtest chart"><img src={media+'/scorecard.svg'} width="1200" height="630" alt="Eight strategies across five holding periods. QQQ buy and hold won one year. TQQQ buy and hold won two, three and ten years. Monthly TQQQ won five years."/></a><figcaption>Read down a column to compare equal starting budgets. Each highlighted cell is that period’s winner. <a href={media+'/scorecard.svg'}>Open full-size chart</a>.</figcaption></figure>
+    <figure className="bt-cover"><a href={media+'/scorecard.svg'} aria-label="Open the full-size 40-backtest chart"><img src={backtestPublication.image} width="1200" height="630" alt="Eight strategies across five holding periods. QQQ buy and hold won one year. TQQQ buy and hold won two, three and ten years. Monthly TQQQ won five years."/></a><figcaption>Read down a column to compare equal starting budgets. Each highlighted cell is that period’s winner. <a href={media+'/scorecard.svg'}>Open full-size chart</a>.</figcaption></figure>
     <figure className="bt-video" id="study-video">
       <iframe
         src={'https://www.youtube-nocookie.com/embed/' + videoId}
