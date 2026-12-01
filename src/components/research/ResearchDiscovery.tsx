@@ -1,10 +1,5 @@
 import "./ResearchDiscovery.css"
-import ResearchExperience from './ResearchExperience'
-import { getItemHubs, getRelatedItems, researchItems, type ResearchHub } from '../../research/discovery'
-
-export function ResearchHubPage({ hub }: { hub: ResearchHub }) {
-  return <ResearchExperience key={hub.path} hub={hub} />
-}
+import { getItemHubs, getRelatedItems, researchItems } from '../../research/discovery'
 
 export function ResearchConnections({ path }: { path: string }) {
   const item = researchItems.find((candidate) => candidate.path === path)

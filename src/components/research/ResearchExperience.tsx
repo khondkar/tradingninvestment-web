@@ -43,6 +43,12 @@ function CompanyDirectory({ items, context, query, category = 'stock' }: { items
   const [page, setPage] = useState(1)
   useEffect(() => { setPage(1) }, [query])
   const all = getResearchCompanies(items, category)
+  if (category === 'etf') {
+    for (const fund of all) {
+      const fundHub = getHub(fund.path)
+      if (fundHub) fund.count = getHubItems(fundHub).length
+    }
+  }
   const companies = all.filter((company) => (letter === 'All' || company.name.toUpperCase().startsWith(letter)) && `${company.name} ${company.symbol}`.toLowerCase().includes(query.toLowerCase().trim()))
     .sort((a, b) => sort === 'count' ? b.count - a.count || a.name.localeCompare(b.name) : a.name.localeCompare(b.name))
   const pages = Math.max(1, Math.ceil(companies.length / 25)); const current = Math.min(page, pages)
@@ -63,6 +69,9 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
   const isLanding = hub.view === 'landing'
   const isDirectory = hub.view === 'directory' || hub.view === 'funds'
   const isIndex = hub.view === 'index'
+  const fundComparisons = hub.view === 'company' && hub.path.startsWith('/research/etfs/')
+    ? items.filter(item => item.additionalEtfSymbols?.length)
+    : []
   const topics = children.filter((child) => child.path.includes('/topics/') && getHubItems(child).length)
   const indexItems = items.filter((item) => !item.categories.includes('stock') && !item.categories.includes('etf'))
   const filtered = useMemo(() => {
@@ -110,6 +119,10 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
         {hub.view === 'indexes' && <section><SectionTitle title={hub.path === '/research/etfs/' ? 'Two ways to explore funds.' : 'A wider lens.'} /><div className="tni-r-hubs">{children.filter((child) => getHubItems(child).length > 0 && (hub.path !== '/research/etfs/' || ['/research/etfs/regular/', '/research/etfs/leveraged/'].includes(child.path))).map((child) => <HubCard key={child.path} hub={child} label={hub.path === '/research/etfs/' ? `${getResearchCompanies(getHubItems(child), 'etf').length} funds with research` : 'Index intelligence'} />)}</div></section>}
         {isIndex && <><section><SectionTitle title="Explore the complete collection" /><div className="tni-r-hubs">{topics.length > 0 && <a className="tni-r-hub-card" href="#index-topics"><span className="tni-r-kicker">Research topics</span><h3>Index-level studies</h3><p>Returns, risk, seasonality, and market history.</p><span className="tni-r-card-footer">Choose a topic ↗</span></a>}{[['sectors/', 'Browse by sector'], ['companies/', 'Find a company'], ['studies/', 'All index studies']].map(([suffix, name]) => { const child = getHub(hub.path + suffix); return child && <HubCard key={child.path} hub={{ ...child, title: name }} label="Explore the collection" /> })}</div></section><section id="index-topics"><SectionTitle title="Start with a question." /><div className="tni-r-hubs">{topics.map((topic) => <HubCard key={topic.path} hub={topic} label={`${getHubItems(topic).length} published ${getHubItems(topic).length === 1 ? 'study' : 'studies'}`} />)}</div></section></>}
         {hub.view === 'sectors' && <section><SectionTitle title="Browse all 11 sectors" /><div className="tni-r-sectors">{researchSectors.map((sector) => { const child = children.find((child) => child.sector === sector.id); const count = child ? getResearchCompanies(getHubItems(child)).length : 0; return child && count ? <a href={child.path} key={sector.id}><h3>{sector.name}</h3><p>{count} {count === 1 ? 'company' : 'companies'} with research <span>↗</span></p></a> : <div key={sector.id}><h3>{sector.name}</h3><p>No published company studies yet</p></div> })}</div></section>}
+        {fundComparisons.length > 0 && <section>
+          <SectionTitle title="Fund comparisons" />
+          <div className="tni-r-studies">{sortResearch(fundComparisons).map(item => <StudyCard key={item.path} item={item} />)}</div>
+        </section>}
         {(hub.view === 'company' || hub.view === 'topics') && <section><SectionTitle title={hub.view === 'company' ? 'Explore by question.' : 'Choose a research topic.'} /><div className="tni-r-hubs">{topics.map((topic) => <HubCard key={topic.path} hub={topic} label={`${getHubItems(topic).length} published ${getHubItems(topic).length === 1 ? 'study' : 'studies'}`} />)}{children.filter((child) => !child.path.includes('/topics/') && getHubItems(child).length).map((child) => <HubCard key={child.path} hub={child} />)}</div>{!topics.length && !children.length && <p className="tni-r-empty">No published studies are available in this collection yet.</p>}</section>}
         {hub.path === '/research/trading/' && <section>
           <SectionTitle title="Explore technical analysis." label="Research collections" />

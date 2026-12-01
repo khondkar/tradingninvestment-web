@@ -4,6 +4,7 @@ import { publishedAnnualReturnsResearchRegistry } from './annual-returns/registr
 import { monthlyReturnsRegistry } from './monthly-returns/registry'
 import { drawdownsResearchRegistry } from './drawdowns/registry'
 import { additionalPublications } from './additional-publications'
+import { backtestPublication } from './qqq-qld-tqqq/publication'
 
 export type ResearchItem = {
   slug: string
@@ -12,6 +13,7 @@ export type ResearchItem = {
   description: string
   name: string
   symbol: string
+  additionalEtfSymbols?: string[]
   categories: string[]
   kind: 'annual' | 'monthly' | 'drawdowns' | 'article'
   image?: string
@@ -239,7 +241,10 @@ export function getItemHubs(item: ResearchItem) {
     paths.unshift('/research/etfs/leveraged/')
   }
   if (item.kind !== 'article' || has(item, 'market-history')) paths.push('/research/market-history/')
-  if (has(item, 'etf')) paths.unshift(`/research/etfs/${item.symbol.toLowerCase()}/`)
+  if (has(item, 'etf')) {
+    const symbols = [item.symbol, ...(item.additionalEtfSymbols ?? [])]
+    paths.unshift(...symbols.map(symbol => `/research/etfs/${symbol.toLowerCase()}/`))
+  }
   if (has(item, 'stock')) paths.unshift(`/research/stocks/${item.symbol.toLowerCase()}/`)
   if (has(item, 'index') && has(item, 'sp500')) paths.unshift('/research/indexes/sp-500/')
   if (has(item, 'index') && has(item, 'nasdaq')) paths.unshift('/research/indexes/nasdaq/')
@@ -254,6 +259,8 @@ export function getItemHubs(item: ResearchItem) {
 
 export function getRelatedItems(item: ResearchItem, limit = 3) {
   const curatedPaths: Record<string, string[]> = {
+    '/tqqq-returns/': [backtestPublication.path],
+    '/qqq-returns/': [backtestPublication.path],
     "/soxl-etf/": [
       "/sp-500-monthly-returns/",
       "/aapl-stock-yearly-return/",
@@ -439,6 +446,6 @@ for (const fund of getResearchCompanies(researchItems, 'etf')) {
   const hub: ResearchHub = { path: fund.path, title: `${fund.name} Fund Research`,
     description: 'Explore published fund performance, risk, and benchmark studies.',
     parent: researchItems.some((item) => item.symbol === fund.symbol && has(item, 'leveraged-etf')) ? '/research/etfs/leveraged/' : '/research/etfs/regular/', view: 'company', symbol: fund.symbol,
-    match: (item) => has(item, 'etf') && item.symbol === fund.symbol }
+    match: (item) => has(item, 'etf') && (item.symbol === fund.symbol || item.additionalEtfSymbols?.includes(fund.symbol) === true) }
   newHub(hub); topicHubs(hub, getHubItems(hub))
 }

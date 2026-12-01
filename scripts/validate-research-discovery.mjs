@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
 try {
   const graph = await vite.ssrLoadModule('/src/research/discovery.ts')
-  const { ResearchHubPage } = await vite.ssrLoadModule('/src/components/research/ResearchDiscovery.tsx')
+  const { default: ResearchHubPage } = await vite.ssrLoadModule('/src/components/research/ResearchExperience.tsx')
   const { researchHubs, researchItems, getHub, getHubItems, getResearchCompanies } = graph
   assert.equal(new Set(researchHubs.map((hub) => hub.path)).size, researchHubs.length, 'Duplicate research hub URLs')
   assert.equal(new Set(researchItems.map((item) => item.path)).size, researchItems.length, 'Duplicate canonical article URLs')
@@ -16,7 +16,7 @@ try {
     assert.equal((markup.match(/<h1(?:\s|>)/g) || []).length, 1, `Expected one H1: ${hub.path}`)
     assert.ok(!markup.includes('undefined'), `Undefined content: ${hub.path}`)
     for (const [, href] of markup.matchAll(/href="([^"?#]+)[^\"]*"/g)) {
-      if (href.startsWith('/research/')) assert.ok(getHub(href), `Broken research link ${href} on ${hub.path}`)
+      if (href.startsWith('/research/')) assert.ok(getHub(href) || researchItems.some(item => item.path === href), `Broken research link ${href} on ${hub.path}`)
     }
     if (hub.path.includes('/topics/')) assert.ok(getHubItems(hub).length, `Empty topic: ${hub.path}`)
     if (hub.view === 'index') {
