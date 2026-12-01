@@ -1,3 +1,4 @@
+let ResearchHubPage: typeof import('./components/research/ResearchExperience')['default']
 let AboutPage: typeof import('./pages/AboutPage')['default']
 import ScannerLinks from './components/market/ScannerLinks'
 import fundedRoutes from './components/trading/funded-routes.json'
@@ -10,7 +11,7 @@ import { getLeveragedEtfResearchData } from './performance/researchData'
 import { getEtfResearchData } from './performance/researchData'
 import { monthlyReturnsRegistry } from './research/monthly-returns/registry'
 import { drawdownsResearchRegistry } from './research/drawdowns/registry'
-import { ResearchConnections, ResearchHubPage, ResearchTrail } from './components/research/ResearchDiscovery'
+import { ResearchConnections, ResearchTrail } from './components/research/ResearchDiscovery'
 import { getHub } from './research/discovery'
 import PremiumResearchHome from './components/home/PremiumResearchHome'
 import './components/home/HomeTop.css'
@@ -39,6 +40,7 @@ let AverageStockMarketReturnPage: typeof import('./pages/AverageStockMarketRetur
 let DowReturnsPage: typeof import('./pages/DowReturnsPage')['default']
 let NasdaqReturnsPage: typeof import('./pages/NasdaqReturnsPage')['default']
 let SP500MonthlyReturnsPage: typeof import('./pages/SP500MonthlyReturnsPage')['default']
+let QqqQldTqqqBacktestPage: typeof import('./pages/QqqQldTqqqBacktestPage')['default']
 let QqqTqqqDcaPage: typeof import('./pages/QqqTqqqDcaPage')['default']
 let NasdaqMonthlyReturnsPage: typeof import('./pages/NasdaqMonthlyReturnsPage')['default']
 let TniBull2027: typeof import('./pages/TniBull2027')['default']
@@ -62,6 +64,7 @@ let SnxxResearchPage: typeof import('./pages/SnxxResearchPage')['default']
 
 export async function prepareApp(pathname: string) {
   const path = pathname.replace(/\/+$/, '') || '/'
+  if (getHub(path)) ResearchHubPage = (await import('./components/research/ResearchExperience')).default
   if ([...tradingRoutes, ...fundedRoutes].some(route => route.path === path + '/')) { TradingPage = (await import('./pages/TradingPage')).default; return }
 
   // Route CSS that is not required by annual-return article first paint.
@@ -116,6 +119,7 @@ export async function prepareApp(pathname: string) {
   if (path === '/average-stock-market-return') { AverageStockMarketReturnPage = (await import('./pages/AverageStockMarketReturnPage')).default; return }
   if (path === '/stock-market-historical-returns') { DowReturnsPage = (await import('./pages/DowReturnsPage')).default; return }
   if (path === '/sp-500-monthly-returns') { SP500MonthlyReturnsPage = (await import('./pages/SP500MonthlyReturnsPage')).default; return }
+  if (path === '/qqq-qld-tqqq-dca-vs-buy-and-hold') { QqqQldTqqqBacktestPage = (await import('./pages/QqqQldTqqqBacktestPage')).default; return }
   if (path === '/qqq-vs-tqqq-dca-vs-buy-and-hold') { QqqTqqqDcaPage = (await import('./pages/QqqTqqqDcaPage')).default; return }
   if (path === '/nasdaq-monthly-returns') { NasdaqMonthlyReturnsPage = (await import('./pages/NasdaqMonthlyReturnsPage')).default; return }
   if (path === '/sp-500-2027-bull-case') { TniBull2027 = (await import('./pages/TniBull2027')).default; return }
@@ -858,7 +862,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (researchHub) {
     return <div className="site">
       <Header pathname={pathname} page="research" setPage={setPage} />
-      <ResearchHubPage hub={researchHub} />
+      <ResearchHubPage key={researchHub.path} hub={researchHub} />
       <Footer setPage={setPage} />
     </div>
   }
@@ -1000,6 +1004,19 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
     )
   }
 
+  if (normalizedPath === '/qqq-qld-tqqq-dca-vs-buy-and-hold') {
+    return (
+      <div className="site">
+        <Header pathname={pathname}
+          page="research"
+          setPage={setPage}
+        />
+        <QqqQldTqqqBacktestPage />
+
+        <ResearchConnections path="/qqq-qld-tqqq-dca-vs-buy-and-hold/" />
+      </div>
+    )
+  }
   if (normalizedPath === '/qqq-vs-tqqq-dca-vs-buy-and-hold') {
     return (
       <div className="site">

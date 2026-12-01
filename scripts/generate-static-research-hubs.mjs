@@ -12,10 +12,16 @@ const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const vite = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
 let graph
 let App
+let backtest
+let author
 try {
   graph = await vite.ssrLoadModule('/src/research/discovery.ts')
   const appModule = await vite.ssrLoadModule('/src/App.tsx')
+  backtest = (await vite.ssrLoadModule('/src/research/qqq-qld-tqqq/publication.ts')).backtestPublication
+  author = (await vite.ssrLoadModule('/src/research/author.ts')).kamalResearchAuthor
   App = appModule.default
+  await appModule.prepareApp('/research/archive/')
+  await appModule.prepareApp(backtest.path)
   await appModule.prepareApp('/qqq-vs-tqqq-dca-vs-buy-and-hold/')
 } finally {
   await vite.close()
@@ -48,12 +54,28 @@ for (const hub of researchHubs) {
   fs.writeFileSync(target, html)
 }
 
-// Render the DCA article and its social metadata before the catalog links are added.
-{
-  const route = '/qqq-vs-tqqq-dca-vs-buy-and-hold/'
-  const head = fs.readFileSync(path.join(root, 'src/pages/QqqTqqqDcaHead.html'), 'utf8')
+// Render both backtests inside the site shell with their own social previews.
+const canonical = origin + backtest.path
+const image = origin + backtest.image
+const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: backtest.title,
+  description: backtest.description, datePublished: backtest.publishedAt, image, mainEntityOfPage: canonical,
+  author: { '@type': 'Person', name: author.name, url: origin + author.url } }
+const backtestHead = `<title>${escape(backtest.title)}</title><link rel="canonical" href="${canonical}">
+<meta name="description" content="${escape(backtest.description)}">
+<meta property="og:type" content="article"><meta property="og:url" content="${canonical}">
+<meta property="og:site_name" content="TradingNInvestment"><meta property="og:title" content="${escape(backtest.title)}">
+<meta property="og:description" content="${escape(backtest.description)}"><meta property="og:image" content="${image}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="40 backtest returns with the winning strategy highlighted in each window">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
+<meta name="twitter:title" content="${escape(backtest.title)}"><meta name="twitter:description" content="${escape(backtest.description)}">
+<script type="application/ld+json">${JSON.stringify(schema)}</script>`
+for (const [route, head, marker] of [
+  ['/qqq-vs-tqqq-dca-vs-buy-and-hold/', fs.readFileSync(path.join(root, 'src/pages/QqqTqqqDcaHead.html'), 'utf8'), 'How $12,000 Became $285,705'],
+  [backtest.path, backtestHead, 'Who won when all eight accounts counted?'],
+]) {
   const markup = renderToString(React.createElement(App, { pathname: route }))
-  if (!markup.includes('How $12,000 Became $285,705')) throw new Error('Missing DCA article markup')
+  if (!markup.includes(marker)) throw new Error('Missing backtest article markup for ' + route)
   const page = template.replace(/<title>[\s\S]*?<\/title>/gi, '')
     .replace(/<meta\b[^>]*\b(?:name|property)=["'](?:description|og:[^"']+|twitter:[^"']+)["'][^>]*>/gi, '')
     .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
