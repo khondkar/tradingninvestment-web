@@ -69,7 +69,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Article', headline:
   author: { '@type': 'Person', name: author.name, url: origin + author.url },
   publisher: { '@id': origin + '/#organization' }, inLanguage: 'en-US',
   about: ['QQQ', 'QLD', 'TQQQ'].map(name => ({ '@type': 'Thing', name })),
-  associatedMedia: { '@type': 'VideoObject', name: video.name, url: video.url, embedUrl: video.embedUrl },
+  video: { '@type': 'VideoObject', ...video },
 }
 const backtestHead = `<title>${escape(searchTitle)}</title><link rel="canonical" href="${canonical}">
 <meta name="description" content="${escape(backtest.description)}">
