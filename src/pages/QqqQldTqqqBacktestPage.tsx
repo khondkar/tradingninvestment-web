@@ -4,7 +4,8 @@ import { backtestPublication } from '../research/qqq-qld-tqqq/publication'
 import { Chart, Finish, CrashComparison, RiskTable, SummaryBars, media, years } from '../research/qqq-qld-tqqq/Charts'
 import css from '../research/qqq-qld-tqqq/article.css?raw'
 
-const video = 'https://www.youtube.com/watch?v=nnHFRgaVIag'
+const videoId = 'LRVcsUDcwmQ'
+const video = 'https://www.youtube.com/watch?v=' + videoId
 const lab = 'https://app.tradingninvestment.com/prediction-lab'
 const news = 'https://app.tradingninvestment.com/live/news'
 
@@ -22,8 +23,19 @@ export default function QqqQldTqqqBacktestPage() {
       <p className="bt-byline">By <a href={kamalResearchAuthor.url} rel="author">{kamalResearchAuthor.name}</a> · <time dateTime="2026-12-01">December 1, 2026</time> · Market data through November 10, 2026</p>
     </header>
     <figure className="bt-cover"><a href={media+'/scorecard.svg'} aria-label="Open the full-size 40-backtest chart"><img src={media+'/scorecard.svg'} width="1200" height="630" alt="Eight strategies across five holding periods. QQQ buy and hold won one year. TQQQ buy and hold won two, three and ten years. Monthly TQQQ won five years."/></a><figcaption>Read down a column to compare equal starting budgets. Each highlighted cell is that period’s winner. <a href={media+'/scorecard.svg'}>Open full-size chart</a>.</figcaption></figure>
+    <figure className="bt-video" id="study-video">
+      <iframe
+        src={'https://www.youtube-nocookie.com/embed/' + videoId}
+        title="QQQ, QLD and TQQQ — 40 backtests of monthly buying versus buy and hold"
+        width="960" height="540" loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+      />
+      <figcaption><a href={video}>Watch the 40-backtest study on YouTube ↗</a></figcaption>
+    </figure>
     <p>Our <a href="/qqq-vs-tqqq-dca-vs-buy-and-hold/">original QQQ versus TQQQ study</a> left a question open. Could QLD, with twice the daily Nasdaq-100 exposure, beat the triple-leveraged fund over several years? At five years, buying QLD once beat buying TQQQ once. Yet the investor who finished first still owned TQQQ. The difference was when the money went in.</p>
-    <p className="bt-links"><a href={video}>Watch the video ↗</a><a href={lab}>TNI Prediction Lab ↗</a><a href={news}>TNI News Agent ↗</a></p>
+    <p className="bt-links"><a href={lab}>TNI Prediction Lab ↗</a><a href={news}>TNI News Agent ↗</a></p>
     <Chart id="year-10" title="Follow the orange line from $12,000" caption="Ten years of daily closing balances. Solid lines bought once. Dashed lines bought monthly. Select the June peak, then the final close to see how much of the gain disappeared." moments={[['2021-11-19','Pre-crash high'],['2022-12-28','Crash low'],['2026-06-02','June peak'],['2026-11-10','Final close']]}/>
     <section id="method"><h2>What did each investor buy?</h2>
       <p>Start each account with the full budget in cash. One investor buys at the first November trading close and holds. The other invests $100 at the close of the first trading day of each month. Whatever is still in cash counts toward the account balance and earns zero here.</p>

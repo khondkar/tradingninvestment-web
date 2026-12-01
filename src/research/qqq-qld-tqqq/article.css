@@ -10,6 +10,8 @@
 .bt-study h2 { font-weight:730; font-size:clamp(28px,3.2vw,42px); line-height:1.16; letter-spacing:-.035em; margin:1.9em 0 .45em; color:var(--ink); }
 .bt-study h3 { font-weight:680; font-size:clamp(20px,2vw,27px); line-height:1.24; letter-spacing:-.022em; margin:1.4em 0 .5em; }
 .bt-study .bt-cover { margin:26px 0; }
+.bt-study .bt-video { margin:24px 0; }
+.bt-video iframe { display:block; width:100%; height:auto; aspect-ratio:16/9; border:0; border-radius:8px; background:#102431; }
 .bt-cover img { width:100%; display:block; height:auto; border-radius:8px; }
 .bt-study figcaption { font:14px/1.5 system-ui,sans-serif; color:var(--muted); margin-top:9px; }
 .bt-study .bt-links,.bt-study .bt-jump,.bt-foot { display:flex; flex-wrap:wrap; gap:8px 21px; font-size:15px; font-weight:600; }
