@@ -13,11 +13,18 @@ const vite = await createServer({ root, server: { middlewareMode: true }, appTyp
 let graph
 let App
 let backtest
+let searchTitle
+let imageAlt
+let video
 let author
 try {
   graph = await vite.ssrLoadModule('/src/research/discovery.ts')
   const appModule = await vite.ssrLoadModule('/src/App.tsx')
-  backtest = (await vite.ssrLoadModule('/src/research/qqq-qld-tqqq/publication.ts')).backtestPublication
+  const publication = await vite.ssrLoadModule('/src/research/qqq-qld-tqqq/publication.ts')
+  backtest = publication.backtestPublication
+  searchTitle = publication.backtestSearchTitle
+  imageAlt = publication.backtestImageAlt
+  video = publication.backtestVideo
   author = (await vite.ssrLoadModule('/src/research/author.ts')).kamalResearchAuthor
   App = appModule.default
   await appModule.prepareApp('/research/archive/')
@@ -59,16 +66,23 @@ const canonical = origin + backtest.path
 const image = origin + backtest.image
 const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: backtest.title,
   description: backtest.description, datePublished: backtest.publishedAt, image, mainEntityOfPage: canonical,
-  author: { '@type': 'Person', name: author.name, url: origin + author.url } }
-const backtestHead = `<title>${escape(backtest.title)}</title><link rel="canonical" href="${canonical}">
+  author: { '@type': 'Person', name: author.name, url: origin + author.url },
+  publisher: { '@id': origin + '/#organization' }, inLanguage: 'en-US',
+  about: ['QQQ', 'QLD', 'TQQQ'].map(name => ({ '@type': 'Thing', name })),
+  associatedMedia: { '@type': 'VideoObject', name: video.name, url: video.url, embedUrl: video.embedUrl },
+}
+const backtestHead = `<title>${escape(searchTitle)}</title><link rel="canonical" href="${canonical}">
 <meta name="description" content="${escape(backtest.description)}">
+<meta name="author" content="${escape(author.name)}"><meta property="article:author" content="${origin + author.url}">
+<meta property="article:published_time" content="${backtest.publishedAt}"><meta property="article:section" content="ETF Research">
 <meta property="og:type" content="article"><meta property="og:url" content="${canonical}">
-<meta property="og:site_name" content="TradingNInvestment"><meta property="og:title" content="${escape(backtest.title)}">
+<meta property="og:site_name" content="TNI"><meta property="og:title" content="${escape(searchTitle)}">
 <meta property="og:description" content="${escape(backtest.description)}"><meta property="og:image" content="${image}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="40 backtest returns with the winning strategy highlighted in each window">
+<meta property="og:image:alt" content="${escape(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
-<meta name="twitter:title" content="${escape(backtest.title)}"><meta name="twitter:description" content="${escape(backtest.description)}">
+<meta name="twitter:image:alt" content="${escape(imageAlt)}">
+<meta name="twitter:title" content="${escape(searchTitle)}"><meta name="twitter:description" content="${escape(backtest.description)}">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>`
 for (const [route, head, marker] of [
   ['/qqq-vs-tqqq-dca-vs-buy-and-hold/', fs.readFileSync(path.join(root, 'src/pages/QqqTqqqDcaHead.html'), 'utf8'), 'How $12,000 Became $285,705'],

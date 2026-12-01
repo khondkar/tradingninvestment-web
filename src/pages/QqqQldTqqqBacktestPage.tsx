@@ -1,20 +1,19 @@
 import { useEffect } from 'react'
 import { kamalResearchAuthor } from '../research/author'
-import { backtestPublication } from '../research/qqq-qld-tqqq/publication'
+import { backtestPublication, backtestSearchTitle, backtestVideo } from '../research/qqq-qld-tqqq/publication'
 import { Chart, Finish, CrashComparison, RiskTable, SummaryBars, media, years } from '../research/qqq-qld-tqqq/Charts'
 import css from '../research/qqq-qld-tqqq/article.css?raw'
 
-const videoId = 'LRVcsUDcwmQ'
-const video = 'https://www.youtube.com/watch?v=' + videoId
 const lab = 'https://app.tradingninvestment.com/prediction-lab'
 const news = 'https://app.tradingninvestment.com/live/news'
 
 export default function QqqQldTqqqBacktestPage() {
   useEffect(() => {
-    document.title = backtestPublication.title
+    document.title = backtestSearchTitle
     const tags = document.head.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')
     tags.forEach(tag => tag.setAttribute('content', backtestPublication.description))
     if (import.meta.env.DEV) {
+      document.head.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(tag => tag.setAttribute('content', backtestSearchTitle))
       const image = new URL(backtestPublication.image, window.location.origin).href
       document.head.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]').forEach(tag => tag.setAttribute('content', image))
     }
@@ -29,14 +28,14 @@ export default function QqqQldTqqqBacktestPage() {
     <figure className="bt-cover"><a href={media+'/scorecard.svg'} aria-label="Open the full-size 40-backtest chart"><img src={backtestPublication.image} width="1200" height="630" alt="Eight strategies across five holding periods. QQQ buy and hold won one year. TQQQ buy and hold won two, three and ten years. Monthly TQQQ won five years."/></a><figcaption>Read down a column to compare equal starting budgets. Each highlighted cell is that period’s winner. <a href={media+'/scorecard.svg'}>Open full-size chart</a>.</figcaption></figure>
     <figure className="bt-video" id="study-video">
       <iframe
-        src={'https://www.youtube-nocookie.com/embed/' + videoId}
-        title="QQQ, QLD and TQQQ — 40 backtests of monthly buying versus buy and hold"
+        src={backtestVideo.embedUrl}
+        title={backtestVideo.name}
         width="960" height="540" loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
         allow="encrypted-media; picture-in-picture; fullscreen"
         allowFullScreen
       />
-      <figcaption><a href={video}>Watch the 40-backtest study on YouTube ↗</a></figcaption>
+      <figcaption><a href={backtestVideo.url}>Watch the 40-backtest study on YouTube ↗</a></figcaption>
     </figure>
     <p>Our <a href="/qqq-vs-tqqq-dca-vs-buy-and-hold/">original QQQ versus TQQQ study</a> left a question open. Could QLD, with twice the daily Nasdaq-100 exposure, beat the triple-leveraged fund over several years? At five years, buying QLD once beat buying TQQQ once. Yet the investor who finished first still owned TQQQ. The difference was when the money went in.</p>
     <p className="bt-links"><a href={lab}>TNI Prediction Lab ↗</a><a href={news}>TNI News Agent ↗</a></p>
@@ -93,7 +92,7 @@ export default function QqqQldTqqqBacktestPage() {
       <SummaryBars/>
       <p><strong>QQQ buy and hold won one year. TQQQ buy and hold won two, three and ten years. TQQQ monthly won five years.</strong> QLD placed second in every multi-year window, and the QQQ/QLD lump sum came second in the one-year test. Buying monthly made the biggest difference when the full TQQQ purchase landed just before the 2022 selloff.</p>
       <p>So was TQQQ a short-term trade? Its objective is three times the Nasdaq-100’s <em>daily</em> move, before fees and expenses. Over longer stretches, daily gains and losses compound from a changing base. This decade produced an extraordinary gain and an 82% drawdown along the way. Which figure would have determined how long you actually held?</p>
-      <p className="bt-links"><a href={media+'/40-backtest-results.csv'} download>Download all 40 results (CSV)</a><a href={video}>Watch the study ↗</a></p>
+      <p className="bt-links"><a href={media+'/40-backtest-results.csv'} download>Download all 40 results (CSV)</a><a href={backtestVideo.url}>Watch the study ↗</a></p>
     </section>
     <section className="bt-notes"><h2>Data and calculation notes</h2>
       <p>We use <a href="/data/tqqq-qld-qqq-comparison.csv">daily adjusted closing prices</a> from the site’s Yahoo Finance snapshot, which account for splits and distributions. Purchases use fractional shares at the adjusted close. The simulation excludes taxes, commissions, slippage and interest on cash. Fund-level fees are reflected in historical prices. The separate QQQ/TQQQ rebalancing experiment falls outside the 40 results.</p>
