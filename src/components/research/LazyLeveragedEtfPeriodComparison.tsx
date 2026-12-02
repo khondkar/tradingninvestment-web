@@ -30,6 +30,7 @@ const datasetLoaders: Record<
       '../../data/charts/tqqqVsQqqPeriodReturns.json'
     ),
 
+  QLD: () => import("../../data/charts/qldVsQqqPeriodReturns.json"),
   UPRO: () => import("../../data/charts/uproVsSpyPeriodReturns.json"),
 
   TSLL: () =>

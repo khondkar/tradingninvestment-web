@@ -83,6 +83,9 @@
     "socialImage": "/images/social/iphone-announcements-2007-2026-og.png",
     "socialImageAlt": "Twenty annual flagship iPhone announcement dates, 2007–2026, with AAPL and S&P 500 returns over 20 trading sessions from the previous close."
   },
+  "/qld-return-drawdown-recovery/": {
+    "image": "/images/social/qld-drawdown-recovery.png"
+  },
   "/upro-etf/": {
     "image": "/images/social/upro-tqqq-spy-drawdown-og.png"
   },

@@ -1,3 +1,7 @@
+import qldAnnualReturns from "../../data/charts/qldAnnualReturns.json"
+import qldReturnMethods from "../../data/charts/qldReturnMethods.json"
+import qldBenchmarkAnnualReturns from "../../data/charts/qldBenchmarkAnnualReturns.json"
+import qldVsQqqDrawdowns from "../../data/charts/qldVsQqqDrawdowns.json"
 import uproAnnualReturns from "../../data/charts/uproAnnualReturns.json"
 import uproReturnMethods from "../../data/charts/uproReturnMethods.json"
 import uproBenchmarkAnnualReturns from "../../data/charts/uproBenchmarkAnnualReturns.json"
@@ -88,6 +92,13 @@ export const leveragedEtfResearchDataRegistry:
       benchmarkName: "AMD",
     },
 
+    QLD: {
+      annualReturns: qldAnnualReturns as AnnualReturnsPageData,
+      returnMethods: qldReturnMethods.data as ReturnMethodRow[],
+      benchmarkAnnualReturns: qldBenchmarkAnnualReturns as AnnualReturnsPageData,
+      benchmarkName: "QQQ",
+      drawdownData: qldVsQqqDrawdowns as LeveragedEtfDrawdownDataset,
+    },
     UPRO: {
       annualReturns: uproAnnualReturns as AnnualReturnsPageData,
       returnMethods: uproReturnMethods.data as ReturnMethodRow[],

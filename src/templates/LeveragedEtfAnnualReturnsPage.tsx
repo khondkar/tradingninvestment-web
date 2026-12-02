@@ -59,7 +59,16 @@ export default function LeveragedEtfAnnualReturnsPage({
       dataset={dataset}
       benchmarkDataset={benchmarkDataset}
       benchmarkName={benchmarkName}
-      introContent={config.symbol === "SOXL" ? (
+      introContent={config.symbol === "QLD" ? (
+        <>
+          <nav aria-label="QLD article sections" style={{ display: "flex", flexWrap: "wrap", gap: "10px 24px", margin: "18px 0", fontWeight: 700 }}>
+            <a href={`#${config.slug}-historical-statistics`}>Returns</a>
+            <a href="#qld-drawdown-recovery">Drawdown and recovery</a>
+            <a href="#tqqq-qld-qqq">Compare QQQ, QLD and TQQQ</a>
+          </nav>
+          <p>QLD gained 121% in 2009. An investor who bought at the 2007 peak still had to wait until 2012 to break even. How can a fund more than double in one year and leave that investor underwater?</p>
+        </>
+      ) : config.symbol === "SOXL" ? (
         <p>SOXL and SMH hit bottom on the same day in 2022. From that low, SMH took <strong>272 days</strong> to regain its previous high. SOXL took <strong>1,230 days</strong>, even after gaining 224.72% in 2023. How deep was the loss that a gain that large still left investors waiting?</p>
       ) : config.symbol === "TQQQ" ? (
         <>
@@ -121,12 +130,12 @@ export default function LeveragedEtfAnnualReturnsPage({
         </>
       ) : config.symbol === "AMDL" ? (
         <AmdlLeveragedComparison />
-      ) : config.symbol === "UPRO" && config.companyContext ? (
-        <section aria-labelledby="upro-research-introduction" style={{ color: "#10233f", fontWeight: 600, fontSize: 17, lineHeight: 1.75, margin: "28px 0" }}>
-          <h2 id="upro-research-introduction" style={{ fontSize: 26, fontWeight: 800 }}>{config.companyContext.title}</h2>
+      ) : (config.symbol === "UPRO" || config.symbol === "QLD") && config.companyContext ? (
+        <section aria-labelledby={`${config.symbol.toLowerCase()}-research-introduction`} style={{ color: "#10233f", fontWeight: 600, fontSize: 17, lineHeight: 1.75, margin: "28px 0" }}>
+          <h2 id={`${config.symbol.toLowerCase()}-research-introduction`} style={{ fontSize: 26, fontWeight: 800 }}>{config.companyContext.title}</h2>
           {config.companyContext.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           <p><a href="/#prediction-lab">Mini Prediction Lab</a>{" · "}<a href="https://app.tradingninvestment.com/live/news">TNI News Agent</a></p>
-          <p>Fund objective and documents: <a href={config.leveragedEtf?.officialUrl}>ProShares UPRO</a>.</p>
+          <p>Fund objective and documents: <a href={config.leveragedEtf?.officialUrl}>ProShares {config.symbol}</a>.</p>
         </section>
       ) : undefined}
       afterPeriodReturns={
@@ -150,7 +159,14 @@ export default function LeveragedEtfAnnualReturnsPage({
       }
       afterRollingComparison={
         <>
-          {drawdownData && config.symbol !== "TQQQ" && config.symbol !== "SOXL" && <LeveragedEtfDrawdownComparison dataset={drawdownData} />}
+          {config.symbol === "QLD" && drawdownData ? (
+            <>
+              <div id="qld-drawdown-recovery" style={{ scrollMarginTop: 100 }}>
+                <LeveragedEtfDrawdownComparison dataset={drawdownData} />
+              </div>
+              <TqqqNasdaqComparison />
+            </>
+          ) : drawdownData && config.symbol !== "TQQQ" && config.symbol !== "SOXL" && <LeveragedEtfDrawdownComparison dataset={drawdownData} />}
           {config.symbol === "UPRO" && <UproTqqqComparison />}
         </>
       }
