@@ -10,34 +10,34 @@
     "start_year": 1928,
     "start_month": 1,
     "end_year": 2026,
-    "end_month": 11,
-    "observations": 1187
+    "end_month": 12,
+    "observations": 1188
   },
   "current_month": {
     "year": 2026,
-    "month": 11,
-    "month_name": "November",
-    "label": "November 2026 MTD",
-    "return_pct": -3.1047,
-    "through_date": "2026-11-30"
+    "month": 12,
+    "month_name": "December",
+    "label": "December 2026 MTD",
+    "return_pct": 0.8367,
+    "through_date": "2026-12-02"
   },
   "current_month_risk": {
-    "month": 11,
-    "month_name": "November",
-    "through_date": "2026-11-30",
-    "previous_month_end_close": 7580.0698,
-    "current_max_drawdown_pct": -10.1218,
-    "current_adverse_excursion_pct": -9.2006,
+    "month": 12,
+    "month_name": "December",
+    "through_date": "2026-12-02",
+    "previous_month_end_close": 7344.73,
+    "current_max_drawdown_pct": 0.0,
+    "current_adverse_excursion_pct": 0.0749,
     "historical_observations": 98,
-    "average_max_drawdown_pct": -4.6417,
-    "median_max_drawdown_pct": -3.2519,
-    "worst_max_drawdown_pct": -26.8737,
-    "worst_max_drawdown_year": 1929,
-    "average_adverse_excursion_pct": -3.2697,
-    "median_adverse_excursion_pct": -1.6877,
-    "worst_adverse_excursion_pct": -26.8737,
-    "worst_adverse_excursion_year": 1929,
-    "drawdown_percentile": 8.16
+    "average_max_drawdown_pct": -3.6927,
+    "median_max_drawdown_pct": -2.5678,
+    "worst_max_drawdown_pct": -18.7368,
+    "worst_max_drawdown_year": 1931,
+    "average_adverse_excursion_pct": -2.6937,
+    "median_adverse_excursion_pct": -1.6917,
+    "worst_adverse_excursion_pct": -18.7368,
+    "worst_adverse_excursion_year": 1931,
+    "drawdown_percentile": 100.0
   },
   "leaders": {
     "highest_positive_frequency": {
@@ -205,14 +205,14 @@
     {
       "month": 11,
       "month_name": "November",
-      "observations": 98,
+      "observations": 99,
       "positive_count": 61,
-      "negative_count": 37,
+      "negative_count": 38,
       "flat_count": 0,
-      "positive_pct": 62.24,
-      "negative_pct": 37.76,
-      "average_return_pct": 1.0073,
-      "median_return_pct": 1.6271,
+      "positive_pct": 61.62,
+      "negative_pct": 38.38,
+      "average_return_pct": 0.9658,
+      "median_return_pct": 1.6074,
       "best_return_pct": 11.9926,
       "worst_return_pct": -13.3747
     },
@@ -8540,6 +8540,13 @@
       "month_name": "November",
       "value": -3.1047,
       "status": "negative"
+    },
+    {
+      "year": 2026,
+      "month": 12,
+      "month_name": "December",
+      "value": 0.8367,
+      "status": "positive"
     }
   ]
 }
