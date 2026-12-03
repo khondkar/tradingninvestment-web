@@ -1,17 +1,17 @@
 export const januaryMedia = '/research-media/january-2027/'
-export const januaryTitle = 'SPY or Tech in 2027? What If You Bought January’s Winner and Held It?'
+export const januaryTitle = 'SPY or QQQ in 2027? What If You Bought January’s Winner and Held It?'
 export const januaryPublication = {
   slug: 'stock-market-prediction-january-2027',
   path: '/stock-market-prediction-january-2027/',
   title: januaryTitle,
-  description: 'January’s winner became December’s runner-up. We tracked $100 in SPY and XLK across ten comparable years. Would you trust January’s lead in 2027?',
+  description: 'January’s winner became December’s runner-up. We tracked $100 in SPY and QQQ across ten comparable years. Would you trust January’s lead in 2027?',
   name: 'S&P 500', symbol: 'SPY', image: januaryMedia + 'january-leaders.png',
   publishedAt: '2026-12-03',
 }
-export const januaryImageAlt = 'SPY and XLK winners in January, February–December and the full year. In 2006 alone, the winner switches from XLK to SPY.'
+export const januaryImageAlt = 'SPY and QQQ winners across ten years. The January leader lost over February–December in 2005, 2006 and 2013. It lost the full calendar year in 2006 and 2013.'
 const videoId = 'ib864ySjQug'
 export const januaryVideo = {
-  title: januaryTitle,
+  title: 'SPY or Tech in 2027? What If You Bought January’s Winner and Held It?',
   watch: 'https://www.youtube.com/watch?v=' + videoId,
   embed: 'https://www.youtube-nocookie.com/embed/' + videoId,
 }

@@ -100,7 +100,7 @@ const januarySchema = {
   author: { '@type': 'Person', name: author.name, url: origin + author.url },
   publisher: { '@id': origin + '/#organization' }, inLanguage: 'en-US',
   subjectOf: { '@type': 'WebPage', name: januaryVideo.title, url: januaryVideo.watch },
-  about: ['SPY', 'XLK', 'S&P 500', 'January seasonality'],
+  about: ['SPY', 'QQQ', 'Nasdaq-100', 'S&P 500', 'January seasonality'],
 
 }
 const januaryHead = `<title>${escape(january.title)}</title><link rel="canonical" href="${januaryUrl}">
