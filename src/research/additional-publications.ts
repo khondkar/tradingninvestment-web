@@ -20,6 +20,7 @@ import type { ResearchItem } from './discovery'
 export const additionalPublications: ResearchItem[] = [
   {
     slug: 'qqq-qld-tqqq-comparison',
+    publishedAt: '2026-12-03',
     path: '/qqq-qld-tqqq-comparison/',
     title: 'QQQ vs. QLD vs. TQQQ: Returns, Drawdowns and Recovery',
     description: 'Compare daily, weekly and monthly returns, growth of $10,000, maximum drawdowns and recovery times for three Nasdaq-100 ETFs.',
