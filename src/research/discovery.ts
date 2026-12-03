@@ -261,6 +261,10 @@ export function getRelatedItems(item: ResearchItem, limit = 3) {
   const curatedPaths: Record<string, string[]> = {
     '/tqqq-returns/': [backtestPublication.path],
     '/qqq-returns/': [backtestPublication.path],
+    '/sp-500-monthly-returns/': [backtestPublication.path],
+    '/ai-chip-stocks-vs-dot-com-crash/': [backtestPublication.path],
+    '/nasdaq-historical-annual-returns/': [backtestPublication.path],
+    '/nasdaq-monthly-returns/': [backtestPublication.path],
     "/soxl-etf/": [
       "/sp-500-monthly-returns/",
       "/aapl-stock-yearly-return/",
