@@ -23,7 +23,7 @@ export default function January2027Outlook() {
     <article><header className="tni-monthly-hero">
       <div className="tni-monthly-eyebrow">S&amp;P 500 RESEARCH · MONTHLY OUTLOOK</div>
       <h1>{publication.title}</h1>
-      <p className="tni-monthly-lead">Suppose you had $100 and waited until the last close of January to choose between the S&amp;P 500 ETF (SPY) and the technology sector ETF (XLK). In nine of the ten years we tested, the fund that had just won January also beat the other fund from February through December. What happened the tenth time?</p>
+      <p className="tni-monthly-lead">Your $100 grew to $107.69. Good call? That December, the fund you passed up would have left you with $111.07. You’d bought January’s winner. We compared the S&amp;P 500 ETF (SPY) and the tech ETF (XLK) across ten years with a setup like 2027’s. How often did the January lead hold?</p>
       <p className="jan-byline">By <a href={author.url} rel="author">{author.name}</a> · Published <time dateTime={publication.publishedAt}>December 3, 2026</time> · Forecast recorded December 2</p>
       <nav className="tni-monthly-research-nav" aria-label="Research tools"><a href={lab}>TNI Prediction Lab</a><a href={news}>TNI News Agent</a><a href="#watch-outlook">Watch the study</a><a href="#january-call">Our January SPY call</a></nav>
     </header>

@@ -4,7 +4,7 @@ export const januaryPublication = {
   slug: 'stock-market-prediction-january-2027',
   path: '/stock-market-prediction-january-2027/',
   title: januaryTitle,
-  description: 'In 9 of 10 tests, January’s SPY or XLK winner also won the next 11 months. See the one reversal and what the S&P 500 data suggest for January 2027.',
+  description: 'January’s winner became December’s runner-up. We tracked $100 in SPY and XLK across ten comparable years. Would you trust January’s lead in 2027?',
   name: 'S&P 500', symbol: 'SPY', image: januaryMedia + 'january-leaders.png',
   publishedAt: '2026-12-03',
 }
