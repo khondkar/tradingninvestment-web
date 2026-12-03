@@ -3,6 +3,20 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'serve-etf-comparison-in-dev',
+      configureServer(server) {
+        server.middlewares.use((request, _response, next) => {
+          const url = new URL(request.url || '/', 'http://localhost')
+          if (['/qqq-qld-tqqq-comparison', '/qqq-qld-tqqq-comparison/'].includes(url.pathname)) {
+            request.url = '/qqq-qld-tqqq-comparison/index.html' + url.search
+          }
+          next()
+        })
+      },
+    },
+  ],
   build: { manifest: true, rolldownOptions: { input: { index: 'index.html', siteSearch: 'src/site-search-entry.tsx' } } },
 })

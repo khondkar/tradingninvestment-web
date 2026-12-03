@@ -18,6 +18,18 @@ import type { ResearchItem } from './discovery'
 // }
 
 export const additionalPublications: ResearchItem[] = [
+  {
+    slug: 'qqq-qld-tqqq-comparison',
+    path: '/qqq-qld-tqqq-comparison/',
+    title: 'QQQ vs. QLD vs. TQQQ: Returns, Drawdowns and Recovery',
+    description: 'Compare daily, weekly and monthly returns, growth of $10,000, maximum drawdowns and recovery times for three Nasdaq-100 ETFs.',
+    name: 'QQQ, QLD and TQQQ',
+    symbol: 'TQQQ',
+    additionalEtfSymbols: ['QQQ', 'QLD'],
+    categories: ['etf', 'leveraged-etf', 'nasdaq', 'comparison'],
+    kind: 'article',
+    topics: ['comparisons', 'risk'],
+  },
   { ...backtestPublication, name: 'QQQ, QLD and TQQQ', symbol: 'TQQQ', additionalEtfSymbols: ['QQQ'], kind: 'article',
     categories: ['etf', 'leveraged-etf', 'nasdaq', 'comparison'], topics: ['comparisons', 'risk'] },
 {"slug": "sp-500-2027-bull-case", "path": "/sp-500-2027-bull-case/", "title": "Why 2027 Could Be a Strong Bull Market for the S&P 500", "description": "19 out of 19 third years of U.S. presidential terms delivered positive S&P 500 total returns, averaging 20.8%. Explore the charts and data behind our 2027 outlook.", "name": "S&P 500", "symbol": "SPX", "categories": ["index", "sp500", "market-history"], "kind": "article", "publishedAt": "2026-11-30", "image": "/research-media/2027-bull-case/card.png"},
