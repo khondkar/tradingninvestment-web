@@ -34,7 +34,7 @@ export default function PremiumResearchHome() {
         <HomeBrand />
         <nav className="topnav">
           <a href="/stock-market-today/">Stock Market Today</a>
-          <a href="#research">Research</a>
+          <a href="/research/">Research</a>
           <a href="#work">Work with TNI</a>
         </nav>
         <div className="menus">
@@ -51,7 +51,7 @@ export default function PremiumResearchHome() {
               <a href="#news">News Agent</a>
               <a href="#references">Cited &amp; Referenced By</a>
               <a href="#video">Featured Video</a>
-              <a href="#research">Featured Research Articles</a>
+              <a href="/research/">Research</a>
               <a href="#tools">Market tools</a>
               <a href="#work">Work with TNI</a>
               <a href="/about/">About TNI</a>
