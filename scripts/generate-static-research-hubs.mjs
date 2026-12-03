@@ -13,6 +13,9 @@ const vite = await createServer({ root, server: { middlewareMode: true }, appTyp
 let graph
 let App
 let backtest
+let january
+let januaryVideo
+let januaryImageAlt
 let searchTitle
 let imageAlt
 let video
@@ -28,6 +31,11 @@ try {
   author = (await vite.ssrLoadModule('/src/research/author.ts')).kamalResearchAuthor
   App = appModule.default
   await appModule.prepareApp('/research/archive/')
+  const outlook = await vite.ssrLoadModule('/src/research/january-2027/publication.ts')
+  january = outlook.januaryPublication
+  januaryVideo = outlook.januaryVideo
+  januaryImageAlt = outlook.januaryImageAlt
+  await appModule.prepareApp(january.path)
   await appModule.prepareApp(backtest.path)
   await appModule.prepareApp('/qqq-vs-tqqq-dca-vs-buy-and-hold/')
 } finally {
@@ -84,12 +92,34 @@ const backtestHead = `<title>${escape(searchTitle)}</title><link rel="canonical"
 <meta name="twitter:image:alt" content="${escape(imageAlt)}">
 <meta name="twitter:title" content="${escape(searchTitle)}"><meta name="twitter:description" content="${escape(backtest.description)}">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>`
+const januaryUrl = origin + january.path
+const januaryImage = origin + january.image
+const januarySchema = {
+  '@context': 'https://schema.org', '@type': 'Article', mainEntityOfPage: januaryUrl,
+  headline: january.title, description: january.description, datePublished: january.publishedAt, image: januaryImage,
+  author: { '@type': 'Person', name: author.name, url: origin + author.url },
+  publisher: { '@id': origin + '/#organization' }, inLanguage: 'en-US',
+  subjectOf: { '@type': 'WebPage', name: januaryVideo.title, url: januaryVideo.watch },
+  about: ['SPY', 'XLK', 'S&P 500', 'January seasonality'],
+
+}
+const januaryHead = `<title>${escape(january.title)}</title><link rel="canonical" href="${januaryUrl}">
+<meta name="description" content="${escape(january.description)}"><meta name="author" content="${escape(author.name)}">
+<meta property="og:type" content="article"><meta property="og:url" content="${januaryUrl}">
+<meta property="og:site_name" content="TNI"><meta property="article:author" content="${origin + author.url}">
+<meta property="og:title" content="${escape(january.title)}"><meta property="og:description" content="${escape(january.description)}">
+<meta property="og:image" content="${januaryImage}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${escape(januaryImageAlt)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(january.title)}">
+<meta name="twitter:description" content="${escape(january.description)}"><meta name="twitter:image" content="${januaryImage}">
+<script type="application/ld+json">${JSON.stringify(januarySchema)}</script>`
 for (const [route, head, marker] of [
+  [january.path, januaryHead, 'January downside risk'],
   ['/qqq-vs-tqqq-dca-vs-buy-and-hold/', fs.readFileSync(path.join(root, 'src/pages/QqqTqqqDcaHead.html'), 'utf8'), 'How $12,000 Became $285,705'],
   [backtest.path, backtestHead, 'Who won when all eight accounts counted?'],
 ]) {
   const markup = renderToString(React.createElement(App, { pathname: route }))
-  if (!markup.includes(marker)) throw new Error('Missing backtest article markup for ' + route)
+  if (!markup.includes(marker)) throw new Error('Missing research article markup for ' + route)
   const page = template.replace(/<title>[\s\S]*?<\/title>/gi, '')
     .replace(/<meta\b[^>]*\b(?:name|property)=["'](?:description|og:[^"']+|twitter:[^"']+)["'][^>]*>/gi, '')
     .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
