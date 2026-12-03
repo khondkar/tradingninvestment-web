@@ -1,0 +1,45 @@
+.jan-study .tni-monthly-hero {margin-bottom:26px}
+.jan-study .jan-byline {margin-top:14px;color:#475467;font-size:15px}
+.jan-study a {color:#135650;text-underline-offset:3px}
+.jan-study .tni-monthly-research-nav {flex-wrap:wrap}
+.jan-study .tni-current-month-card {display:grid;grid-template-columns:minmax(160px,1fr) auto;gap:18px}
+.jan-study .tni-current-month-card > strong {font-size:22px;color:#526264}
+.jan-study .tni-current-month-history {grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;border-top:1px solid #e4e7ec;padding-top:20px}
+.jan-study .tni-current-month-history span,.jan-study .tni-current-month-history strong {display:block}
+.jan-study .tni-current-month-history span {font-size:13px;color:#5b6570;margin-bottom:4px}
+.jan-study .tni-current-month-history strong {font-size:25px;letter-spacing:-.025em}
+.jan-study .body-section {margin:54px auto;max-width:900px}
+.jan-study .body-section h2 {font-size:clamp(26px,3.1vw,39px);line-height:1.12;letter-spacing:-.038em;margin:0 0 15px}
+.jan-study .body-section p {font-size:19px;line-height:1.65;max-width:78ch;margin:14px 0}
+.jan-study figure {margin:22px 0}
+.jan-study figure img {width:100%;height:auto;border-radius:12px;display:block}
+.jan-study figcaption,.jan-study .method p {color:#4a5964;font-size:15px;line-height:1.6;margin:9px 0}
+.jan-study .table-wrap {overflow-x:auto;margin:20px 0 8px}
+.jan-study table {width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+.jan-study th,.jan-study td {text-align:left;padding:12px 10px;border-bottom:1px solid #dce4e3}
+.jan-study th {color:#354d51;font-size:14px}
+.jan-study .call {border-left:4px solid #1f7169;padding-left:19px}
+.jan-study .tni-monthly-context-action {padding-top:16px;margin-top:auto}
+@media(max-width:650px){
+.jan-study .tni-current-month-history {grid-template-columns:repeat(2,minmax(0,1fr))}
+.jan-study .tni-current-month-card {grid-template-columns:1fr;gap:8px}
+.jan-study .tni-current-month-history {margin-top:8px}
+.jan-study .body-section {margin:36px auto}
+.jan-study table {font-size:14px}
+.jan-study td,.jan-study th {padding:9px 5px}
+}
+
+.jan-study .jan-chapters {margin-top:12px;font-size:15px}
+.jan-study .jan-chapters summary {cursor:pointer;font-weight:700;color:#195850}
+.jan-study .jan-chapters ol {list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:4px 16px}
+.jan-study .jan-chapters a {display:flex;align-items:baseline;gap:10px;text-align:left;width:100%;background:transparent;color:#193b3a;border:0;border-bottom:1px solid #e3e9e7;padding:10px 3px;cursor:pointer;font:inherit}
+.jan-study .jan-chapters time {font-weight:700;font-variant-numeric:tabular-nums}
+
+.jan-study .jan-first {margin-top:30px}
+.jan-study .jan-player {display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:12px;background:#101f2b}
+.jan-study .jan-video-links {font-size:16px}
+.jan-study .jan-chapters a {box-sizing:border-box;text-decoration:none}
+.jan-study .jan-chapters a:hover,.jan-study .jan-chapters a:focus-visible {text-decoration:underline}
+.jan-study .jan-chapters summary {padding-block:10px}
+.jan-study #watch-outlook {scroll-margin-top:80px}
+@media(max-width:650px){.jan-study picture img {aspect-ratio:760/810}}
