@@ -264,7 +264,7 @@ export function getRelatedItems(item: ResearchItem, limit = 3) {
     '/sp-500-monthly-returns/': [backtestPublication.path],
     '/ai-chip-stocks-vs-dot-com-crash/': [backtestPublication.path],
     '/nasdaq-historical-annual-returns/': [backtestPublication.path],
-    '/nasdaq-monthly-returns/': [backtestPublication.path],
+    '/100-years-dow-jones-industrial-average-djia-events-history-chart/': [backtestPublication.path],
     "/soxl-etf/": [
       "/sp-500-monthly-returns/",
       "/aapl-stock-yearly-return/",
