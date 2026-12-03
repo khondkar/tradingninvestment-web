@@ -64,6 +64,7 @@ main{position:relative}.intro{padding:34px 0 18px}.intro h1{letter-spacing:-.066
  .tablewrap td::before{content:attr(data-label);font-size:28px;font-weight:600;color:#344e59}
  .calendar .tablewrap{max-height:65vh}.calendar .pick,.periodLabel{font-size:30px}
 }
+@media(max-width:650px){
 /* Calendar history uses its own readable type scale at every viewport width. */
 .calendar #calRows td{font-size:40px;font-weight:720;line-height:1.25}
 .calendar #calRows .pick{font-size:32px;font-weight:650;line-height:1.25;white-space:normal;text-align:left;min-height:48px}
@@ -71,29 +72,19 @@ main{position:relative}.intro{padding:34px 0 18px}.intro h1{letter-spacing:-.066
 .calendar #calDates{font-size:32px;line-height:1.35}
 .calendar>small{display:block;font-size:26px;line-height:1.4;margin-top:14px}
 .calendar .tablewrap{max-height:65vh}
-@media(min-width:651px){
- .calendar table{table-layout:fixed}.calendar thead th:first-child{width:38%}
- .calendar #calRows th,.calendar #calRows td{padding:12px 6px}
-}
-@media(min-width:651px) and (max-width:840px){
- .calendar #calRows td{font-size:34px}.calendar #calRows .pick{font-size:30px}
-}
+
+
 .sub #tabletitle,.sub #episodes h3{font-size:40px;line-height:1.15}
 .sub #returnBasis button,.sub thead th{font-size:28px}
 .sub #basisNote{display:block;font-size:26px;line-height:1.4}
 .sub #summary td{font-size:40px;font-weight:720;line-height:1.25;white-space:normal;overflow-wrap:break-word}
 .sub .periodLabel{font-size:32px;font-weight:650;line-height:1.25;white-space:normal;text-align:left;min-height:48px}
 .sub .row{margin-bottom:12px}
-@media(min-width:651px){.sub table{table-layout:fixed}.sub th,.sub td{padding:12px 6px}}
-@media(min-width:651px) and (max-width:840px){.sub #summary td{font-size:34px}.sub .periodLabel{font-size:30px}}
+
+
 .sub #episodes tbody th{font-size:28px}.sub #episodes td{font-size:32px;line-height:1.3;font-weight:650;white-space:normal}
-@media(min-width:651px) and (max-width:950px){
- .sub #episodes thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- .sub #episodes table,.sub #episodes tbody,.sub #episodes tr{display:block;width:100%}
- .sub #episodes tbody th{display:block;text-align:left}
- .sub #episodes td{display:flex;justify-content:space-between}
- .sub #episodes td::before{content:attr(data-label);font-size:28px}
 }
+
 .card .fund-link{font:inherit;color:inherit;display:inline;min-height:0;text-decoration:underline;text-underline-offset:.14em}</style></head><body><header><div><a href="/"><strong>TNI</strong><span class="brandName">TradingNInvestment</span></a><nav><a href="/stock-market-today/">Stock Market Today</a><a href="/research/archive/">Research Library</a></nav></div></header>
 <main><div class="intro"><div class="ey"><i></i> Nasdaq-100 ETF comparison</div><h1>QQQ <span>/</span> QLD <span>/</span> TQQQ</h1><p>One index, three levels of daily exposure. Explore how leverage changes the gain, the loss and the wait to recover.</p></div>
 <div class="asof">Market close <b>Dec 2, 2026</b></div><div class="cards">
@@ -221,9 +212,9 @@ function draw(){
  const pts=series.flat(),loX=Math.min(...pts.map(a=>a.x)),hiX=Math.max(loX+1,...pts.map(a=>a.x)),tf=v=>growth?Math.log10(v):v;
  const ys=pts.map(a=>tf(a.y)),min=Math.min(...ys),max=Math.max(...ys);
  const lo=growth?min:Math.floor(min/10)*10,hi=growth?Math.max(min+.01,max):Math.max(0,Math.ceil(max/5)*5);
- const svg=get('plot'),W=Math.floor(svg.getBoundingClientRect().width)||320,H=W<650?345:380,L=W<650?99:88,R=W<650?69:124,T=25,B=46;
+ const svg=get('plot'),W=Math.floor(svg.getBoundingClientRect().width)||320,mobile=window.matchMedia('(max-width:650px)').matches,H=mobile?345:380,L=mobile?99:88,R=mobile?69:124,T=25,B=46;
  const x=n=>L+(n-loX)/(hiX-loX)*(W-L-R),y=n=>T+(hi-tf(n))/(hi-lo)*(H-T-B);
- let out='',xt=W<650?1:5;
+ let out='',xt=mobile?1:5;
  const ticks=[];
  if(growth){for(let e=Math.floor(lo);e<=Math.ceil(hi);e++){for(const n of [1,1.25,1.5,2,2.5,3,4,5,6,8]){const v=n*10**e;if(tf(v)>=lo&&tf(v)<=hi&&(!ticks.length||y(ticks.at(-1))-y(v)>(H-T-B)/5))ticks.push(v)}}}
  else{const step=hi-lo>60?20:hi-lo>30?10:5;for(let v=0;v>=lo;v-=step)ticks.push(v)}
@@ -237,27 +228,27 @@ function draw(){
  for(let i=0;i<=xt;i++){
   const n=loX+(hiX-loX)*i/xt;
   const label=recovery?Math.round(n).toLocaleString('en-US')+'d':new Intl.DateTimeFormat('en-US',hiX-loX>720?{month:'short',year:'2-digit',timeZone:'UTC'}:{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(n*86400000));
-  out+='<path d="M'+x(n)+' '+(H-B+5)+'v5" stroke="#8a9fae"/><text x="'+(W<650?(i===0?L+8:W-R-38):x(n))+'" y="'+(H-13)+'" text-anchor="'+(i===0?(W<650?'end':'start'):i===xt?(W<650?'start':'end'):'middle')+'">'+label+'</text>';
+  out+='<path d="M'+x(n)+' '+(H-B+5)+'v5" stroke="#8a9fae"/><text x="'+(mobile?(i===0?L+8:W-R-38):x(n))+'" y="'+(H-13)+'" text-anchor="'+(i===0?(mobile?'end':'start'):i===xt?(mobile?'start':'end'):'middle')+'">'+label+'</text>';
  }
  series.forEach((arr,j)=>{if(!arr.length)return;out+='<path fill="none" stroke="'+colors[j]+'" stroke-width="2.7" stroke-linejoin="round" d="'+arr.map((a,i)=>(i?'L':'M')+x(a.x).toFixed(1)+','+y(a.y).toFixed(1)).join('')+'"/>';const a=arr.at(-1);out+='<circle cx="'+x(a.x)+'" cy="'+y(a.y)+'" r="3" fill="'+colors[j]+'"/>'});
  if(growth&&series[0].length){const arr=series[0];const area='M'+x(arr[0].x)+','+(H-B)+' '+arr.map(pt=>'L'+x(pt.x).toFixed(1)+','+y(pt.y).toFixed(1)).join('')+' L'+x(arr.at(-1).x)+','+(H-B)+' Z';out='<defs><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#3983bd" stop-opacity=".14"/><stop offset="1" stop-color="#3983bd" stop-opacity=".008"/></linearGradient></defs><path fill="url(#mist)" d="'+area+'"/>'+out}
  // Place endpoint labels in a separate column so close finishes remain legible.
  const ends=series.flatMap((arr,i)=>arr.length?[{i,pt:arr.at(-1),row:y(arr.at(-1).y)}]:[]).sort((a,b)=>a.row-b.row);
- for(let i=1;i<ends.length;i++)ends[i].row=Math.max(ends[i].row,ends[i-1].row+(W<650?28:20));
- for(let i=ends.length-1;i>=0;i--)ends[i].row=Math.min(ends[i].row,i===ends.length-1?H-B:ends[i+1].row-(W<650?28:20));
+ for(let i=1;i<ends.length;i++)ends[i].row=Math.max(ends[i].row,ends[i-1].row+(mobile?28:20));
+ for(let i=ends.length-1;i>=0;i--)ends[i].row=Math.min(ends[i].row,i===ends.length-1?H-B:ends[i+1].row-(mobile?28:20));
  for(const {i,pt,row} of ends){
   const labelX=W-R+9,finalText=growth?axisMoney(pt.y):recovery?(ss[i].back<0?'open':days(ss[i].duration)):pct(pt.y);
   // On recovery curves endpoints have distinct x coordinates. Mark them at their actual dates.
   if(!recovery){
-   out+='<path d="M'+x(pt.x)+' '+y(pt.y)+' L'+(labelX-2)+' '+row+'" fill="none" stroke="'+colors[i]+'"/><text x="'+labelX+'" y="'+(row+4)+'" fill="'+colors[i]+'" font-size="'+(W<650?22:13)+'">'+funds[i]+(W<550?'':' '+finalText)+'</text>';
+   out+='<path d="M'+x(pt.x)+' '+y(pt.y)+' L'+(labelX-2)+' '+row+'" fill="none" stroke="'+colors[i]+'"/><text x="'+labelX+'" y="'+(row+4)+'" fill="'+colors[i]+'" font-size="'+(mobile?22:13)+'">'+funds[i]+(mobile?'':' '+finalText)+'</text>';
   }
   if(!growth){
    const lowPt=recovery?series[i][ss[i].low-ss[i].top]:series[i][ss[i].low];
    out+='<circle cx="'+x(lowPt.x)+'" cy="'+y(lowPt.y)+'" r="4.5" stroke="'+colors[i]+'" stroke-width="2" fill="white"><title>'+funds[i]+' trough '+lowPt.date+' · '+pct(ss[i].worst)+'</title><meta name="description" content="Compare QQQ, QLD and TQQQ returns, drawdowns, recovery times and expense ratios across daily, weekly, monthly and long-term periods."><link rel="canonical" href="https://tradingninvestment.com/qqq-qld-tqqq-comparison/"></circle>';
-   if(recovery)out+='<text x="'+x(pt.x)+'" y="'+(y(pt.y)-8-i*4)+'" text-anchor="'+(x(pt.x)>W-R-20?'end':'middle')+'" font-size="'+(W<650?22:13)+'" fill="'+colors[i]+'" style="paint-order:stroke;stroke:white;stroke-width:3px">'+funds[i]+'</text>';
+   if(recovery)out+='<text x="'+x(pt.x)+'" y="'+(y(pt.y)-8-i*4)+'" text-anchor="'+(x(pt.x)>W-R-20?'end':'middle')+'" font-size="'+(mobile?22:13)+'" fill="'+colors[i]+'" style="paint-order:stroke;stroke:white;stroke-width:3px">'+funds[i]+'</text>';
   }
  }
- svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('aria-label',get('heading').textContent+', '+period+'. Use arrow keys to inspect the chart.');svg.innerHTML='<g font-family="Arial,sans-serif" fill="#102e46" font-weight="700" font-size="'+(W<650?30:17)+'">'+out+'</g><line id="guide" y1="'+T+'" y2="'+(H-B)+'" stroke="#62767b" stroke-dasharray="3 4" visibility="hidden"/>';
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('aria-label',get('heading').textContent+', '+period+'. Use arrow keys to inspect the chart.');svg.innerHTML='<g font-family="Arial,sans-serif" fill="#102e46" font-weight="700" font-size="'+(mobile?30:17)+'">'+out+'</g><line id="guide" y1="'+T+'" y2="'+(H-B)+'" stroke="#62767b" stroke-dasharray="3 4" visibility="hidden"/>';
  get('range').textContent=(period==='Since inception'?'First trading closes: '+ss.map((s,i)=>funds[i]+' '+s.rows[0][0]).join(' · '):'Window starts '+ss.find(Boolean).rows[0][0])+'  ·  Through '+end;
  const steps=[...new Set(pts.map(a=>a.x))].sort((a,b)=>a-b);
  const slider=get('scrubber'),formatX=n=>recovery?'Day '+n:new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(n*86400000));
