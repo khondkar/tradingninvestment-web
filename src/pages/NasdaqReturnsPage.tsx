@@ -33,6 +33,12 @@ export default function NasdaqReturnsPage() {
   return (
     <GenericAnnualReturnsPage
       Body={NasdaqTabs}
+      introContent={
+        <div className="tni-sp500-article-intro">
+          <p>Explore Nasdaq Composite returns by year since 1972. See which years finished up or down, compare this year’s return with the historical average, and track performance over 1, 3, 5, 10 and 20 years.</p>
+          <p>After its March 2000 peak, the Nasdaq fell nearly 78% and took 15 years to regain that high. Select a peak to see how deep each drawdown was, how long recovery took, and how the S&amp;P 500 fared over the same dates.</p>
+        </div>
+      }
       config={nasdaqAnnualReturnsConfig}
       dataset={dataset}
       benchmarkDataset={benchmarkDataset}
