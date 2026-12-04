@@ -1,4 +1,4 @@
-import { Suspense, useState, type ReactNode } from "react"
+import { Suspense, useEffect, useState, type ReactNode } from "react"
 import "./SpyHistory.css"
 
 type Section = "Returns" | "Recovery" | "Drawdown"
@@ -11,6 +11,23 @@ export default function ResearchHistoryTabs({children, asset, prefix, sections, 
   renderRisk: (view: "recovery" | "drawdown") => ReactNode
 }) {
   const [current, select] = useState(0)
+  const tabCount = sections.length
+  useEffect(() => {
+    function openLinkedTab() {
+      for (let i = 0; i < tabCount; i++) {
+        const id = `${prefix}-tab-${i}`
+        if (window.location.hash === "#" + id) {
+          select(i)
+          document.getElementById(id)?.scrollIntoView({ block: "center" })
+          return
+        }
+      }
+    }
+    openLinkedTab()
+    window.addEventListener("hashchange", openLinkedTab)
+    return () => window.removeEventListener("hashchange", openLinkedTab)
+  }, [prefix, tabCount])
+
   return <>
     <div className="spy-research-tabs" role="tablist" aria-label={asset+" historical performance"}>
       {sections.map((label, i) => <button key={label} type="button" role="tab" id={prefix+'-tab-'+i}
