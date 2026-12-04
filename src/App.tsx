@@ -152,6 +152,7 @@ export async function prepareApp(pathname: string) {
   if (entry?.config.categories.includes('etf')) {
     await Promise.all([
       loadResearchData('etf', entry.config.symbol),
+      ...(entry.config.symbol === 'SPY' ? [loadResearchData('etf', 'QQQ')] : []),
       ...(['QQQ', 'IWM'].includes(entry.config.symbol) ? [loadResearchData('etf', 'SPY')] : []),
       import('./templates/EtfAnnualReturnsPage').then(module => { EtfAnnualReturnsPage = module.default }),
     ])
@@ -1246,7 +1247,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
           />
 
           <EtfAnnualReturnsPage
-            benchmarkDataset={['QQQ', 'IWM'].includes(dynamicEtfEntry.config.symbol) ? getEtfResearchData('SPY')?.annualReturns : undefined}
+            benchmarkDataset={dynamicEtfEntry.config.symbol === 'SPY' ? getEtfResearchData('QQQ')?.annualReturns : ['QQQ', 'IWM'].includes(dynamicEtfEntry.config.symbol) ? getEtfResearchData('SPY')?.annualReturns : undefined}
             config={
               dynamicEtfEntry.config
             }

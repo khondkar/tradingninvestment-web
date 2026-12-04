@@ -11,6 +11,8 @@ import { ArticleAuthorBio } from "../components/research/AuthorBiography"
 // ============================================================================
 
 import {
+  Fragment,
+  type ComponentType,
   useEffect,
   useMemo,
   useState,
@@ -68,6 +70,7 @@ export type GenericAnnualReturnsPageProps = {
   benchmarkName?: string
   assetAsOfDate?: string
   benchmarkAsOfDate?: string
+  Body?: ComponentType<{ children?: ReactNode }>
   introContent?: ReactNode
   afterIntroduction?: ReactNode
   beforeGrowthExplorer?: ReactNode
@@ -92,6 +95,7 @@ export default function GenericAnnualReturnsPage({
   benchmarkName = 'S&P 500',
   assetAsOfDate,
   benchmarkAsOfDate,
+  Body = Fragment,
   introContent,
   afterIntroduction,
   beforeGrowthExplorer,
@@ -1151,6 +1155,7 @@ export default function GenericAnnualReturnsPage({
           </p>
         </section>
 
+        <Body>
         {afterIntroduction}
 
         {/* =================================================================
@@ -2045,7 +2050,7 @@ export default function GenericAnnualReturnsPage({
             TNI S&P 500 RETURNS — SHARE / EMBED / LICENSING
         ================================================================= */}
 
-        <section
+        {config.csvPath && (<section
           style={{
             marginBottom: '34px',
             padding: '22px',
@@ -2331,7 +2336,7 @@ export default function GenericAnnualReturnsPage({
               rights to third-party data.
             </p>
           </div>
-        </section>
+        </section>)}
 
         {/* =================================================================
             TNI ANNUAL RETURNS — COMPLETE / FILTERED HISTORICAL TABLE
@@ -3423,6 +3428,7 @@ export default function GenericAnnualReturnsPage({
         </section>
 
         {finalSection}
+        </Body>
       </div>
     </main>
   )

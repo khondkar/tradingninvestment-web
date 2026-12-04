@@ -15,6 +15,7 @@ import {
 } from "../../research/annual-returns/articleCalculations"
 
 type AnnualReturnsFAQProps = {
+  benchmarkName?: string
   config: AnnualReturnsAssetConfig
   dataset: AnnualReturnsPageData
 }
@@ -31,6 +32,7 @@ function formatPct(
 export default function AnnualReturnsFAQ({
   config,
   dataset,
+  benchmarkName = "the S&P 500",
 }: AnnualReturnsFAQProps) {
   const statistics =
     calculateAnnualReturnsArticleStatistics(
@@ -91,9 +93,9 @@ export default function AnnualReturnsFAQ({
 
     {
       question:
-        `How does ${config.shortName} compare with the S&P 500?`,
+        `How does ${config.shortName} compare with ${benchmarkName}?`,
       answer:
-        `The S&P 500 comparison on this page places ${config.shortName}'s annual price returns beside the benchmark on a year-by-year basis. This keeps the comparison on the same price-return basis rather than mixing price return with dividend-adjusted total return.`,
+        `The comparison with ${benchmarkName} on this page places ${config.shortName}'s annual price returns beside the benchmark on a year-by-year basis. This keeps the comparison on the same price-return basis rather than mixing price return with dividend-adjusted total return.`,
     },
   ].filter(
     (
@@ -134,7 +136,7 @@ export default function AnnualReturnsFAQ({
             marginBottom: "12px",
           }}
         >
-          {config.shortName} Stock Returns FAQ
+          {config.shortName} {config.categories.includes("etf") ? "ETF" : "Stock"} Returns FAQ
         </h2>
 
         <p

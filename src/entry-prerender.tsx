@@ -92,7 +92,7 @@ function resolveAnnualPrerenderPage(
       config,
       dataset: data.annualReturns,
       benchmarkDataset:
-        symbol === "QQQ" ? benchmark?.annualReturns : undefined,
+        symbol === "SPY" ? getEtfResearchData("QQQ")?.annualReturns : symbol === "QQQ" ? benchmark?.annualReturns : undefined,
       benchmarkName: symbol === "QQQ" ? "SPY" : undefined,
       returnMethodsData: data.returnMethods,
     }

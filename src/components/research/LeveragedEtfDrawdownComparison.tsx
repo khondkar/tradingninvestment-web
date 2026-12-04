@@ -1,3 +1,4 @@
+import "./LeveragedEtfDrawdownComparison.css"
 import {
   useEffect,
   useMemo,
@@ -48,6 +49,7 @@ export type LeveragedEtfDrawdownDataset = {
 
 
 type Props = {
+  view?: "combined" | "drawdown" | "recovery"
   dataset: LeveragedEtfDrawdownDataset
 }
 
@@ -135,6 +137,7 @@ function recoveryGain(
 
 export default function LeveragedEtfDrawdownComparison({
   dataset,
+  view = "combined",
 }: Props) {
   const showStockRecovery = dataset.asset === 'NVDA' || dataset.asset === 'AMD'
   const stockName = dataset.asset === 'NVDA' ? 'NVIDIA' : dataset.asset
@@ -216,8 +219,7 @@ export default function LeveragedEtfDrawdownComparison({
           <span>{dataset.asset} DRAWDOWN HISTORY</span>
           <h3>From peak to recovery</h3>
           <p>
-            The timeline of {dataset.asset}&apos;s deepest
-            historical decline.
+            The timeline of {dataset.asset}&apos;s {view === "recovery" ? "selected" : "deepest historical"} decline.
           </p>
         </div>
 
@@ -242,7 +244,7 @@ export default function LeveragedEtfDrawdownComparison({
           </article>
         </div>
 
-        {showStockRecovery && (
+        {(showStockRecovery || view === "recovery") && (
           <div className="tni-leveraged-drawdown__duration">
             <span>TIME FROM THE LOW TO RECOVERY</span>
             <div>
@@ -304,6 +306,15 @@ export default function LeveragedEtfDrawdownComparison({
       </div>
   )
 
+  if (view === "recovery") return (
+    <section className="tni-leveraged-drawdown">
+      {recoveryTimeline}
+      <h3>Daily path from peak to recovery</h3>
+      <p>The chart follows SPY through the selected decline. At zero, SPY has regained its previous high with distributions reinvested. The gray line shows the S&amp;P 500 price index relative to its own running peak on the same dates.</p>
+      <div className="tni-leveraged-drawdown__chart" ref={chartRef} />
+    </section>
+  )
+
   return (
     <section className="tni-leveraged-drawdown">
       <div className="tni-leveraged-drawdown__header">
@@ -316,7 +327,7 @@ export default function LeveragedEtfDrawdownComparison({
         </h2>
 
         <p className="tni-leveraged-drawdown__lede">
-          {isBerkshire ? (
+          {dataset.asset === "SPY" ? <>SPY uses daily closes adjusted for reinvested distributions. The S&amp;P 500 price index excludes dividends. Each line measures the distance below its own previous closing high. A return to zero marks recovery.</> : isBerkshire ? (
             <>
               Compare Berkshire Hathaway with the S&amp;P 500 during
               market declines. Drawdown measures the loss from each
@@ -529,7 +540,7 @@ export default function LeveragedEtfDrawdownComparison({
           </figure>
         )}
 
-      {!showStockRecovery && recoveryTimeline}
+      {!showStockRecovery && view === "combined" && recoveryTimeline}
 
       <p className="tni-leveraged-drawdown__methodology">
         Source: {dataset.source}. Drawdowns are calculated

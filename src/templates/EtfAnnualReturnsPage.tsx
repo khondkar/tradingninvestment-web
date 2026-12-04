@@ -1,4 +1,4 @@
-import SpyHistory from "../components/research/SpyHistory"
+import SpyResearchTabs from "../components/research/SpyHistory"
 import type {
   AnnualReturnsAssetConfig,
 } from "../research/annual-returns/types"
@@ -38,16 +38,18 @@ export default function EtfAnnualReturnsPage({
   returnMethodsData,
   benchmarkDataset,
 }: EtfAnnualReturnsPageProps) {
-  if (config.symbol === "SPY" && returnMethodsData) return <SpyHistory config={config} rows={returnMethodsData} through={dataset.current_year.through_date ?? "the latest annual snapshot"} />
+  const isSpy = config.symbol === "SPY"
   return (
     <GenericAnnualReturnsPage
+      Body={isSpy ? SpyResearchTabs : undefined}
+      introContent={isSpy ? <p>SPY finished 2020 up 18.33% with dividends reinvested. An investor who bought at the February high saw $10,000 fall to about $6,628 in March and regained that peak in August. Explore calendar-year returns, the depth of each decline, and the time an investor waited to break even.</p> : undefined}
       config={config}
       dataset={dataset}
       benchmarkDataset={
         benchmarkDataset
       }
       benchmarkName={
-        benchmarkDataset ? "SPY" : undefined
+        benchmarkDataset ? (isSpy ? "QQQ" : "SPY") : undefined
       }
       assetAsOfDate={
         dataset.current_year.through_date
@@ -57,6 +59,7 @@ export default function EtfAnnualReturnsPage({
       }
       afterArticle={
         <AnnualReturnsFAQ
+          benchmarkName={isSpy ? "QQQ" : undefined}
           config={config}
           dataset={dataset}
         />
