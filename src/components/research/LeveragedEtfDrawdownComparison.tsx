@@ -327,7 +327,9 @@ export default function LeveragedEtfDrawdownComparison({
         </h2>
 
         <p className="tni-leveraged-drawdown__lede">
-          {dataset.asset === "SPY" ? <>SPY uses daily closes adjusted for reinvested distributions. The S&amp;P 500 price index excludes dividends. Each line measures the distance below its own previous closing high. A return to zero marks recovery.</> : isBerkshire ? (
+          {dataset.asset_type === "index" ? (
+            <>Each line shows how far the index closed below its own previous high. At −20%, the index is one-fifth below that high. At zero, it has recovered. Compare the two lines on the same date to see which index fell further.</>
+          ) : dataset.asset === "SPY" ? <>SPY uses daily closes adjusted for reinvested distributions. The S&amp;P 500 price index excludes dividends. Each line measures the distance below its own previous closing high. A return to zero marks recovery.</> : isBerkshire ? (
             <>
               Compare Berkshire Hathaway with the S&amp;P 500 during
               market declines. Drawdown measures the loss from each
@@ -407,7 +409,7 @@ export default function LeveragedEtfDrawdownComparison({
 
         <p>
           In this synchronized {dataset.asset}–{dataset.benchmark}
-          {' '}dataset, {dataset.asset}'s maximum adjusted-close
+          {' '}dataset, {dataset.asset}'s maximum {dataset.price_basis === "close" ? "closing-price" : "adjusted-close"}
           drawdown was{' '}
           <strong>
             {formatPercent(
@@ -463,7 +465,7 @@ export default function LeveragedEtfDrawdownComparison({
             of a percentage loss matters: the gain required to
             recover becomes increasingly large as drawdowns deepen.</p>
 
-          {!isBerkshire && (
+          {!isBerkshire && dataset.asset_type !== "index" && (
           <p>
             For a different long-term equity perspective, see
             TNI&apos;s{" "}
@@ -544,7 +546,7 @@ export default function LeveragedEtfDrawdownComparison({
 
       <p className="tni-leveraged-drawdown__methodology">
         Source: {dataset.source}. Drawdowns are calculated
-        from synchronized daily adjusted-close observations
+        from synchronized daily {dataset.price_basis === "close" ? "closing levels" : "adjusted-close observations"}
         from {dataset.range.first_date} through{' '}
         {dataset.range.last_date}. Each series is measured
         from its own running peak over the identical comparison
