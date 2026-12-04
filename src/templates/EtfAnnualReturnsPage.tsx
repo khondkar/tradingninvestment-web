@@ -1,3 +1,4 @@
+import SpyHistory from "../components/research/SpyHistory"
 import type {
   AnnualReturnsAssetConfig,
 } from "../research/annual-returns/types"
@@ -37,6 +38,7 @@ export default function EtfAnnualReturnsPage({
   returnMethodsData,
   benchmarkDataset,
 }: EtfAnnualReturnsPageProps) {
+  if (config.symbol === "SPY" && returnMethodsData) return <SpyHistory config={config} rows={returnMethodsData} through={dataset.current_year.through_date ?? "the latest annual snapshot"} />
   return (
     <GenericAnnualReturnsPage
       config={config}

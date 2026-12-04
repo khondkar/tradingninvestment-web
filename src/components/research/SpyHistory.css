@@ -1,0 +1,14 @@
+.spy-history{max-width:960px;margin:auto;padding:clamp(20px,4vw,56px) 20px;color:#10233f;font:1.05rem/1.6 Inter,system-ui,sans-serif}
+.spy-history h1{font-size:clamp(2.3rem,5vw,4.3rem);line-height:1.04;letter-spacing:-.045em;margin:1.7rem 0 1rem}
+.spy-history h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15}
+.spy-history .spy-lead{font-size:1.25rem;max-width:66ch}
+.spy-history [role=tablist]{display:flex;border-bottom:2px solid #c4d3e0;margin:1.6rem 0}
+.spy-history [role=tab]{flex:1;border:0;background:#edf3f7;color:#173859;font:inherit;font-weight:700;padding:.8rem .25rem;cursor:pointer}
+.spy-history [aria-selected=true]{background:#12395d;color:white}
+.spy-scroll{overflow-x:auto}
+.spy-history table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.spy-history th,.spy-history td{padding:.65rem;text-align:right;border-bottom:1px solid #dbe3eb}
+.spy-history th:first-child{text-align:left}
+.spy-history thead{background:#eef4f7}
+.spy-history tbody th,.spy-history td{white-space:nowrap}
+.spy-history footer{margin-top:2rem;border-top:2px solid #c4d3e0}

@@ -1,7 +1,7 @@
 let ResearchHubPage: typeof import('./components/research/ResearchExperience')['default']
 let AboutPage: typeof import('./pages/AboutPage')['default']
 import ScannerLinks from './components/market/ScannerLinks'
-import fundedRoutes from './components/trading/funded-routes.json'
+let fundedRoutes: { path: string }[] = []
 import TradingLinks from './components/trading/TradingLinks'
 import tradingRoutes from './components/trading/routes.json'
 import { useState } from 'react'
@@ -66,6 +66,9 @@ let SnxxResearchPage: typeof import('./pages/SnxxResearchPage')['default']
 export async function prepareApp(pathname: string) {
   const path = pathname.replace(/\/+$/, '') || '/'
   if (getHub(path)) ResearchHubPage = (await import('./components/research/ResearchExperience')).default
+  if (path.startsWith('/trading/brokerage/funded-accounts/')) {
+    fundedRoutes = (await import('./components/trading/funded-routes.json')).default
+  }
   if ([...tradingRoutes, ...fundedRoutes].some(route => route.path === path + '/')) { TradingPage = (await import('./pages/TradingPage')).default; return }
 
   // Route CSS that is not required by annual-return article first paint.
