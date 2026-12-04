@@ -1,3 +1,5 @@
+import { lazy, type ReactNode } from "react"
+import ResearchHistoryTabs from "../components/research/ResearchHistoryTabs"
 import nasdaqAnnualReturns from "../data/charts/nasdaqAnnualReturns.json"
 import sp500AnnualReturns from "../data/charts/sp500AnnualReturns.json"
 import nasdaqMetadata from "../data/market/nasdaq/metadata.json"
@@ -12,9 +14,17 @@ const dataset =
 const benchmarkDataset =
   sp500AnnualReturns as AnnualReturnsPageData
 
+const NasdaqRecovery = lazy(() => import("../components/research/NasdaqRecovery"))
+
+function NasdaqTabs({children}: {children?: ReactNode}) {
+  return <ResearchHistoryTabs asset="Nasdaq Composite" prefix="nasdaq" sections={["Returns","Recovery"]}
+    renderRisk={() => <NasdaqRecovery />}>{children}</ResearchHistoryTabs>
+}
+
 export default function NasdaqReturnsPage() {
   return (
     <GenericAnnualReturnsPage
+      Body={NasdaqTabs}
       config={nasdaqAnnualReturnsConfig}
       dataset={dataset}
       benchmarkDataset={benchmarkDataset}

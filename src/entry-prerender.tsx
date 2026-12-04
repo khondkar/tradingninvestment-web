@@ -20,6 +20,7 @@ import type { AnnualReturnsPageData } from './research/annual-returns/pageShared
 import type { AnnualReturnsAssetConfig } from './research/annual-returns/types'
 import type { MonthlyReturnsDataset } from './research/monthly-returns/types'
 
+import NasdaqReturnsPage from './pages/NasdaqReturnsPage'
 import GenericAnnualReturnsPage from './templates/GenericAnnualReturnsPage'
 import StockAnnualReturnsPage from './templates/StockAnnualReturnsPage'
 import LeveragedEtfAnnualReturnsPage from './templates/LeveragedEtfAnnualReturnsPage'
@@ -121,6 +122,7 @@ function resolveAnnualPrerenderPage(
 }
 
 export function renderAnnualPage(page: AnnualPrerenderPage) {
+  if (page.config.symbol === "^IXIC") return renderToStaticMarkup(<NasdaqReturnsPage />)
   if (
     page.returnMethodsData &&
     page.config.categories.includes('leveraged-etf')

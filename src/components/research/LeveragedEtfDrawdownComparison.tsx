@@ -296,7 +296,7 @@ export default function LeveragedEtfDrawdownComparison({
                 )
               : (
                   <>
-                    {' '}The stock had not regained its
+                    {' '}{dataset.asset} had not regained its
                     previous peak by the end of the
                     comparison period.
                   </>
@@ -310,7 +310,7 @@ export default function LeveragedEtfDrawdownComparison({
     <section className="tni-leveraged-drawdown">
       {recoveryTimeline}
       <h3>Daily path from peak to recovery</h3>
-      <p>The chart follows SPY through the selected decline. At zero, SPY has regained its previous high with distributions reinvested. The gray line shows the S&amp;P 500 price index relative to its own running peak on the same dates.</p>
+      <p>The chart follows {dataset.asset} through the selected decline. At zero, {dataset.asset} has regained its previous {dataset.price_basis === "close" ? "closing high on a price-return basis" : "high with distributions reinvested"}. The gray line shows the S&amp;P 500 price index relative to its own running peak on the same dates.</p>
       <div className="tni-leveraged-drawdown__chart" ref={chartRef} />
     </section>
   )
