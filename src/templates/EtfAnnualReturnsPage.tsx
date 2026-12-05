@@ -1,4 +1,5 @@
 import SpyResearchTabs from "../components/research/SpyHistory"
+import { SpyResearchContext } from "../components/research/SpyArticleLinks"
 import type {
   AnnualReturnsAssetConfig,
 } from "../research/annual-returns/types"
@@ -42,6 +43,7 @@ export default function EtfAnnualReturnsPage({
   return (
     <GenericAnnualReturnsPage
       Body={isSpy ? SpyResearchTabs : undefined}
+      afterBenchmarkComparison={isSpy ? <SpyResearchContext /> : undefined}
       introContent={isSpy ? <p>SPY finished 2020 up 18.33% with dividends reinvested. An investor who bought at the February high saw $10,000 fall to about $6,628 in March and regained that peak in August. Explore calendar-year returns, the depth of each decline, and the time an investor waited to break even.</p> : undefined}
       config={config}
       dataset={dataset}

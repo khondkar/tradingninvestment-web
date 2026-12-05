@@ -4,6 +4,44 @@
 .spy-risk-intro{max-width:850px;font-size:1.075rem;line-height:1.7;color:#263e58}
 .spy-risk-intro select{display:block;max-width:100%;padding:10px;margin:6px 0 20px;font:inherit}
 
+.spy-research-tools,
+.spy-related-research ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.spy-research-tools a,
+.spy-related-research a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.spy-research-tools a,
+.spy-related-research a,
+.spy-research-context a {
+  color: #14559a;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.spy-research-context {
+  margin: 24px 0;
+  padding: 8px 18px;
+  border-left: 3px solid #3978ac;
+  background: #f4f8fc;
+}
+.spy-research-context p { max-width: 80ch; line-height: 1.65; }
+.spy-related-research {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #c8d6e4;
+}
+.spy-related-research h2 { margin: 0 0 8px; font-size: 1.25rem; }
+
 .spy-year-picker {
   margin: 20px 0 16px;
   padding: 14px;
