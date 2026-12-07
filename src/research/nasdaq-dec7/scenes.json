@@ -1,0 +1,170 @@
+[
+  {
+    "id": "opening-candles",
+    "label": "Opening overview",
+    "caption": "The full October-to-December candlestick chart, with volume and four moving averages. The final candle covers the first three minutes of Monday trading.",
+    "start": 0
+  },
+  {
+    "id": "cash-gap",
+    "label": "The opening gap",
+    "caption": "Thursday and Friday are completed sessions. Monday opened at 23,920.16 and traded at 23,820.85 by 9:33:14 a.m. Eastern.",
+    "start": 20
+  },
+  {
+    "id": "october-high",
+    "label": "The fall",
+    "caption": "The Nasdaq closed at 27,599.79 on October 6. By November 20 it had given up 4,982 points on a closing basis.",
+    "start": 38
+  },
+  {
+    "id": "december-bounce",
+    "label": "The rebound",
+    "caption": "The December 1 close of 24,800.05 came within 40 points of the level that would put the Nasdaq back within 10% of its October closing high.",
+    "start": 53
+  },
+  {
+    "id": "friday-close",
+    "label": "Friday’s reversal",
+    "caption": "A 586.24-point Friday decline took the Composite back to 24,186.78. Daily volume appears below the closing-price series.",
+    "start": 67
+  },
+  {
+    "id": "november-low",
+    "label": "November 20",
+    "caption": "The November 20 candle traded as low as 22,513.01 and closed just 104.72 points above its low.",
+    "start": 82
+  },
+  {
+    "id": "second-test",
+    "label": "November 25",
+    "caption": "The second test stopped at 22,632.40. Buyers lifted the index 953.40 points off the session low by the close.",
+    "start": 102
+  },
+  {
+    "id": "rebound-high",
+    "label": "December 3–4",
+    "caption": "December 3 set the rebound’s intraday high at 24,865.43. Friday opened below Thursday’s low and ended at 24,186.78.",
+    "start": 121
+  },
+  {
+    "id": "moving-averages",
+    "label": "Moving averages",
+    "caption": "The Friday close was 1.10% below the 20-day average, 5.87% below the 50-day, 6.69% below the 100-day and 4.10% below the 200-day.",
+    "start": 143
+  },
+  {
+    "id": "relative-returns",
+    "label": "Indexed returns",
+    "caption": "Each series starts at 100 on September 24. The Composite finished the 50-session comparison behind SPY, IWM and DIA.",
+    "start": 175
+  },
+  {
+    "id": "relative-ranks",
+    "label": "Return rankings",
+    "caption": "The Nasdaq ranked second over 20 sessions, fourth over 50 and 100, and first over 200. The matrix gives price returns for all four instruments.",
+    "start": 201
+  },
+  {
+    "id": "first-checkpoint",
+    "label": "Friday’s low",
+    "caption": "24,063.13 was the first closing test. The next checkpoint was 23,585.80, where the November 25 buyers had finished the day.",
+    "start": 225
+  },
+  {
+    "id": "retest-zone",
+    "label": "November support",
+    "caption": "The band from 22,513.01 to 22,617.73 spans the November 20 low and close. A close below the band would undo the November defense.",
+    "start": 245
+  },
+  {
+    "id": "bear-threshold",
+    "label": "Bear-market threshold",
+    "caption": "The video measures 8.71% from Friday’s close to the 20% threshold. Monday’s lower opening print shortened the remaining distance to 7.69%.",
+    "start": 262
+  },
+  {
+    "id": "upside-reclaim",
+    "label": "Upside reclaim",
+    "caption": "24,865.43 was the December 3 intraday high. Closing above it would clear both the rebound high and the 10% correction line.",
+    "start": 303
+  },
+  {
+    "id": "two-booms",
+    "label": "Through the AI observation",
+    "caption": "Both series begin at 100 on the first trading day of their respective December starts. The AI observation ends on December 4, 2026.",
+    "start": 321
+  },
+  {
+    "id": "cycle-endpoints",
+    "label": "Through the dot-com trough",
+    "caption": "The orange line continues through October 9, 2002. The teal line ends at the last date in the 2026 data, with no projection beyond it.",
+    "start": 339
+  },
+  {
+    "id": "first-20",
+    "label": "Session 20",
+    "caption": "Twenty trading sessions after their peaks, the Nasdaq was down about 11.9% in 2000 and 8.1% in 2026.",
+    "start": 359
+  },
+  {
+    "id": "session-25",
+    "label": "The paths diverge",
+    "caption": "By session 25 the dot-com decline had reached 34.2%, against 9.2% in 2026. Replay the sequence to see when the paths separated.",
+    "start": 382
+  },
+  {
+    "id": "session-42",
+    "label": "Session 42",
+    "caption": "The matched endpoint is −33.0% for 2000 and −12.4% for 2026, a gap of 20.6 percentage points.",
+    "start": 400
+  },
+  {
+    "id": "dotcom-trough",
+    "label": "The full historical decline",
+    "caption": "On October 9, 2002, the Nasdaq finished 77.9% below its March 2000 peak. The closing trough came 647 trading sessions after the high.",
+    "start": 421
+  },
+  {
+    "id": "ai-race",
+    "label": "Ranking replay",
+    "caption": "The ten bars change rank as each stock trades below its own trailing peak close. The replay runs through December 4.",
+    "start": 440
+  },
+  {
+    "id": "ai-leaders",
+    "label": "Deepest losses",
+    "caption": "CoreWeave, SanDisk and Nebius each closed roughly 65% below their peaks. Intel and Marvell brought the number down at least half to five.",
+    "start": 459
+  },
+  {
+    "id": "chips",
+    "label": "Chipmakers",
+    "caption": "Nvidia was down 42.0%, Broadcom 34.1% and AMD 30.5% from their own highs. The different peak dates matter to this comparison.",
+    "start": 478
+  },
+  {
+    "id": "dotcom-leaders",
+    "label": "Historical leaders",
+    "caption": "At the March 5, 2001 snapshot Yahoo was down 88%, Cisco 66% and Microsoft 43%. The overall index would continue falling into 2002.",
+    "start": 498
+  },
+  {
+    "id": "group-medians",
+    "label": "Group medians",
+    "caption": "Median declines were 47.0% for the ten AI-era names and 55% for the historical leaders. The groups have different measurement windows.",
+    "start": 519
+  },
+  {
+    "id": "closing-tests",
+    "label": "The closing tests",
+    "caption": "Friday’s low, the November 25 close, the November low zone and the rebound high on one chart. Each trigger is assessed at the close.",
+    "start": 541
+  },
+  {
+    "id": "closing-range",
+    "label": "The two boundaries",
+    "caption": "The final chart isolates the November floor and the December rebound high. Those are the boundaries buyers and sellers had to resolve.",
+    "start": 563
+  }
+]

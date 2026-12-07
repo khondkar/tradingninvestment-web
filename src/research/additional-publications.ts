@@ -22,7 +22,7 @@ import type { ResearchItem } from './discovery'
 export const additionalPublications: ResearchItem[] = [
   {
     ...nasdaqOpenPublication,
-    name: 'Nasdaq Composite', symbol: 'IXIC', categories: ['index', 'nasdaq', 'drawdowns', 'market-crash'],
+    name: 'Nasdaq Composite', symbol: 'IXIC', categories: ['index', 'nasdaq', 'drawdowns', 'market-crash', 'trading'],
     kind: 'article', topics: ['risk', 'history'],
   },
   {

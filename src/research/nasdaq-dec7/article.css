@@ -1,21 +1,89 @@
-.nasdaq-dec7 {max-width:960px}
-.nasdaq-dec7 .tni-monthly-hero {margin-bottom:1.8rem}
-.nasdaq-dec7 .tni-monthly-lead {max-width:50rem}
-.nasdaq-dec7 .dec7-byline {font-size:1rem;color:#485768;margin-top:1rem}
-.nasdaq-dec7 .tni-monthly-research-nav, .nasdaq-dec7 .dec7-chapters {display:flex;gap:.6rem 1.1rem;flex-wrap:wrap}
-.nasdaq-dec7 .dec7-section {padding-block:1.4rem;border-top:1px solid #d4dfdf;scroll-margin-top:4rem}
-.nasdaq-dec7 .dec7-section h2, .nasdaq-dec7 .dec7-sources h2 {font-size:clamp(1.6rem,3vw,2.15rem);line-height:1.18;letter-spacing:-.03em;margin:0 0 .8rem}
-.nasdaq-dec7 .dec7-section p, .nasdaq-dec7 .dec7-sources p {max-width:76ch;font-size:1.14rem;line-height:1.67;margin:.7rem 0 1.15rem}
-.nasdaq-dec7 a {color:#145e58;text-underline-offset:.15em}
-.nasdaq-dec7 table {width:100%;border-collapse:collapse;font-size:1.04rem;line-height:1.54}
-.nasdaq-dec7 th, .nasdaq-dec7 td {text-align:left;vertical-align:top;padding:.75rem;border-bottom:1px solid #d4dfdf}
-.nasdaq-dec7 th[scope=row] {font-variant-numeric:tabular-nums;color:#104f48;min-width:8.1rem}
-.nasdaq-dec7 thead {background:#edf5f3}
-.nasdaq-dec7 caption, .nasdaq-dec7 figcaption {text-align:left;color:#50616c;font-size:.96rem;line-height:1.5;padding:.45rem 0}
-.nasdaq-dec7 iframe {display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:.6rem;background:#101c2c}
-.nasdaq-dec7 .dec7-chapters {margin-top:.75rem;font-size:1rem}
-.nasdaq-dec7 figure {margin:1.3rem 0}
-.nasdaq-dec7 figure img {display:block;width:100%;height:auto;border-radius:.6rem}
-.nasdaq-dec7 .dec7-sources {border-top:1px solid #d4dfdf;padding-top:1.3rem}
-.nasdaq-dec7 .dec7-sources p {font-size:1rem}
-@media(max-width:600px){.nasdaq-dec7 th,.nasdaq-dec7 td {padding:.55rem .32rem}.nasdaq-dec7 th[scope=row] {min-width:0;width:7rem}.nasdaq-dec7 .dec7-section {padding-block:1.1rem}}
+.site:has(.nasdaq-dec7),body:has(.nasdaq-dec7){background:#faf9f5}
+.nasdaq-dec7{--ink:#172924;--mute:#50645b;--rule:#d2dad1;--green:#145e4e;--paper:#faf9f5;--serif:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-align:left;color-scheme:light}
+.nasdaq-dec7 *{box-sizing:border-box}
+.nasdaq-dec7 .dec7-shell{width:min(1312px,100%);margin:auto;padding:28px clamp(20px,4.2vw,64px) 68px}
+.nasdaq-dec7 h1,.nasdaq-dec7 h2,.nasdaq-dec7 h3,.nasdaq-dec7 p,.nasdaq-dec7 figure,.nasdaq-dec7 dl{margin:0}
+.nasdaq-dec7 a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.2em}
+.nasdaq-dec7 button{font:inherit;cursor:pointer}
+.nasdaq-dec7 :focus-visible{outline:3px solid #c97e27;outline-offset:3px}
+.dec7-dateline{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 0 12px;border-bottom:1px solid #47695a;font-size:.81rem;font-variant-numeric:tabular-nums;color:#486155}
+.dec7-dateline nav{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+.dec7-dateline nav a{font-weight:750;text-decoration:none;letter-spacing:.12em;text-transform:uppercase}
+.dec7-cover{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.35fr);gap:clamp(24px,3.5vw,56px);align-items:center;padding:32px 0 26px}
+.nasdaq-dec7 h1{font:normal clamp(43px,4.7vw,73px)/.99 var(--serif);letter-spacing:-.053em;color:var(--ink);text-wrap:balance}
+.nasdaq-dec7 .dec7-deck{font:normal clamp(18px,1.42vw,22px)/1.47 var(--serif);letter-spacing:-.015em;color:#39483e;margin:20px 0}
+.nasdaq-dec7 .dec7-deck strong{color:#172924;font-weight:bold}
+.cover-author{font-size:.82rem;line-height:1.5;color:#3c4b43}
+.cover-author a{font-weight:720;text-decoration:none}
+.cover-author span{color:#57685d}
+.open-chart{min-width:0;background:#10272c;border:1px solid #203b3d;color:#eff8f3;padding:18px 20px 14px;border-radius:8px;box-shadow:0 5px 18px #173b2b10}
+.open-chart figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.open-chart figcaption strong{display:block;font:normal 26px/1.15 var(--serif);color:#fff;letter-spacing:-.025em}
+.chart-kicker,.chart-range{font-size:11px;color:#b2c8c1}
+.chart-kicker{text-transform:uppercase;letter-spacing:.13em;color:#8fdfbd;font-weight:740}
+.chart-readout{display:flex;flex-wrap:wrap;gap:2px 12px;margin:12px 0 0;min-height:16px;font:10px/1.48 ui-monospace,Consolas,monospace;color:#c8d8d3;font-variant-numeric:tabular-nums}
+.chart-readout b{color:#fff}
+.chart-surface svg{display:block;width:100%;overflow:visible}
+.chart-surface{cursor:crosshair;touch-action:pan-y}
+.chart-surface svg text{fill:#acc3bf;font:11px system-ui,sans-serif}
+.chart-surface svg .chart-note{fill:#ecf6ed;font-weight:680}
+.ma-buttons{display:flex;gap:4px;align-items:center;flex-wrap:wrap;border-top:1px solid #364b4c;padding-top:8px}
+.ma-buttons>span{font-size:11px;color:#c3d7ce;margin-right:5px}
+.ma-buttons button{padding:3px 6px;display:inline-flex;align-items:center;gap:5px;background:#152f33;border:1px solid #496362;border-radius:4px;color:#e0ebe6;font:600 10px/1.3 system-ui}
+.ma-buttons button[aria-pressed=false]{opacity:.58}
+.ma-buttons i{width:10px;height:2px;display:inline-block}
+.nasdaq-dec7 .chart-foot{font:11px/1.5 system-ui,sans-serif;color:#b3c7bd;margin:8px 0 0}
+.nasdaq-dec7 .open-strip{border-top:2px solid #315445;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,1fr);padding:13px 0}
+.open-strip div{padding:0 16px;border-left:1px solid var(--rule)}
+.open-strip div:first-child{border:0;padding-left:0}
+.open-strip dt{font:650 11.5px/1.4 system-ui;color:#4c6055}
+.open-strip dd{font:normal clamp(23px,2.5vw,36px)/1.15 var(--serif);letter-spacing:-.036em;margin:2px 0 0;color:#183028;font-variant-numeric:lining-nums tabular-nums}
+.open-strip .down{color:#a33b31}.open-strip .up{color:#1c7159}
+.nasdaq-dec7 .strip-note{margin:5px 0 0;font-size:11px;color:#56665b}
+.reading-layout{display:grid;grid-template-columns:minmax(160px,.30fr) minmax(0,1fr);gap:clamp(25px,6.3vw,96px);padding-top:42px;align-items:start}
+.article-index{position:sticky;top:96px;padding-right:14px}
+.article-index nav{display:grid;gap:11px;line-height:1.35}
+.article-index nav strong{border-top:2px solid #274a38;padding-top:10px;margin-bottom:5px;color:var(--ink);font:italic 22px/1.2 var(--serif)}
+.article-index nav a{font-size:13px;text-decoration:none;color:#4d6255}
+.article-index nav a:hover,.dec7-dateline a:hover,.cover-author a:hover{text-decoration:underline}
+.article-flow{min-width:0}
+.article-flow>section,.dec7-sources{border-top:1px solid var(--rule);padding:28px 0 34px;scroll-margin-top:90px}
+.article-flow>section:first-child{padding-top:0;border-top:0}
+.nasdaq-dec7 h2{font:normal clamp(30px,3.1vw,46px)/1.08 var(--serif);letter-spacing:-.044em;text-wrap:balance;color:var(--ink)}
+.article-flow section>p,.ticker-note p,.dec7-sources>p{font:normal clamp(18px,1.5vw,21px)/1.57 var(--serif);color:#2d3f34;max-width:71ch;margin:14px 0 18px;letter-spacing:-.01em}
+.nasdaq-dec7 .video-figure{margin:22px 0 26px;padding:17px clamp(12px,1.8vw,24px) 14px;border:1px solid var(--rule);background:#fff;border-radius:7px}
+.nasdaq-dec7 .video-figure h3{font:680 clamp(16px,1.5vw,20px)/1.32 system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 11px;color:#19382c}
+.view-buttons,.figure-actions,.source-links{display:flex;gap:7px 17px;align-items:center;flex-wrap:wrap}
+.view-buttons{gap:5px;margin:0 0 10px}
+.view-buttons a{padding:4px 9px;font-weight:630;font-size:12px;line-height:1.5;text-decoration:none;color:#40584a;background:#f2f5f1;border:1px solid #dbe2db;border-radius:4px}
+.view-buttons a[aria-current=true]{background:#204d40;color:white;border-color:#204d40}
+.plate{width:100%;overflow:hidden;background:#101d2a;border-radius:4px}
+.plate .plate-zoom,.plate img,.plate video{display:block;width:100%;height:100%;object-fit:contain;padding:0;border:0;background:transparent}
+.plate .plate-zoom{cursor:zoom-in}
+.figure-actions{margin:10px 0}
+.figure-actions :is(a,button){font:630 12px/1.5 system-ui,sans-serif;color:#1f604f;background:none;border:0;padding:3px 0;text-decoration:none}
+.figure-actions button:first-child{padding:4px 10px;border:1px solid #aeccc0;border-radius:4px;background:#f0f6f2}
+.figure-actions a{margin-left:auto}
+.video-figure>figcaption{font-size:14px;line-height:1.47;color:#475d4f;max-width:82ch}
+.figure-dialog{width:min(96vw,1500px);max-width:96vw;padding:0;border:0;border-radius:8px;color:#172924;background:#fafaf7}
+.figure-dialog::backdrop{background:#0e1c1ae0}
+.figure-dialog>div{padding:14px}
+.figure-dialog header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.figure-dialog header button{padding:7px 13px;border-radius:4px;background:white;border:1px solid #becfc3;color:#183c2e;font-size:14px}
+.figure-dialog p{padding-top:10px;font-size:14px}
+.zoom-scroll{overflow:auto}
+.zoom-scroll img{display:block;width:100%;min-width:940px;height:auto}
+.nasdaq-dec7 .ticker-note{padding:14px 19px;background:#eaf2ec;border-left:3px solid #416f52}
+.ticker-note>b{font-size:14px;color:#255039}
+.nasdaq-dec7 .ticker-note p{font-size:17px;margin:4px 0}
+.levels-table{width:100%;border-collapse:collapse;margin:14px 0 24px;text-align:left}
+.levels-table caption{text-align:left;font-size:12px;color:#56665a;margin-bottom:6px}
+.levels-table td,.levels-table th{padding:11px 9px;border-bottom:1px solid #d4ddd4;line-height:1.5;vertical-align:top}
+.levels-table th{color:#234d3d}.levels-table th[scope=row]{font-variant-numeric:tabular-nums;white-space:nowrap}.levels-table thead{background:#eaf0e9;font-size:13px}
+.nasdaq-dec7 iframe{width:100%;height:auto;aspect-ratio:16/9;display:block;margin-top:15px;border:0;border-radius:5px;background:#12272c}
+.nasdaq-dec7 .source-links,.dec7-sources>p{font:14px/1.58 system-ui,sans-serif}
+.dec7-sources>h2{font-size:27px}
+@media(max-width:900px){.dec7-cover{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:22px}.reading-layout{gap:28px}.open-chart{padding:14px 12px}.cover-author{font-size:13px}}
+@media(max-width:735px){.nasdaq-dec7 .dec7-shell{padding:15px 16px 38px}.dec7-dateline{font-size:11px;padding-bottom:8px;flex-wrap:wrap;gap:4px 12px}.dec7-cover{display:flex;flex-direction:column;align-items:stretch;gap:15px;padding:19px 0 16px}.nasdaq-dec7 h1{font-size:clamp(38px,8.3vw,54px);line-height:1.015;max-width:20ch;text-wrap:pretty}.nasdaq-dec7 .dec7-deck{font-size:18px;line-height:1.35;margin:10px 0}.cover-author{font-size:12px}.cover-author br,.cover-author span{display:none}.open-chart{border-radius:6px}.open-chart figcaption strong{font-size:22px}.chart-range,.chart-kicker{font-size:10px}.chart-readout{gap:2px 7px;margin-top:8px;font-size:9px}.nasdaq-dec7 .open-strip{grid-template-columns:1fr 1fr;gap:11px 0;padding:11px 0}.open-strip div,.open-strip div:first-child{padding:0 8px}.open-strip div:nth-child(odd){border:0;padding-left:0}.open-strip dt{font-size:10.5px}.open-strip dd{font-size:26px}.reading-layout{display:block;padding-top:17px}.article-index{position:static;padding:0 0 20px}.article-index nav{display:flex;gap:7px 13px;flex-wrap:wrap}.article-index nav strong{font:700 12px/1.5 system-ui;width:100%;border:0;margin:0;padding:0}.article-index nav a{font-size:12px;text-decoration:underline}.article-flow>section,.dec7-sources{padding:22px 0}.nasdaq-dec7 .video-figure{margin:16px 0 22px;padding:12px 9px}.nasdaq-dec7 .video-figure h3{font-size:16px}.video-figure>figcaption{font-size:13px}.figure-actions{gap:5px 10px}.figure-actions :is(a,button){font-size:11px}.levels-table td,.levels-table th{padding:8px 5px;font-size:14px}}
+@media print{.article-index,.figure-actions,.ma-buttons,.view-buttons,.nasdaq-dec7 iframe{display:none}.reading-layout{display:block}.dec7-cover{display:block}.video-figure{break-inside:avoid}}
+.video-figure noscript img{width:100%;height:auto}.video-figure noscript figure{margin:.75em 0}.video-figure noscript figcaption{font-size:14px}

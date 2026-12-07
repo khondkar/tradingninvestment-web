@@ -2,7 +2,7 @@ const slug = 'nasdaq-dead-cat-bounce-december-7-2026'
 export const nasdaqOpenPublication = {
   slug,
   path: '/' + slug + '/',
-  title: 'Nasdaq Dead-Cat Bounce or Next Leg Down? Three Levels After Monday’s Gap',
+  title: 'Has the Nasdaq started its next leg down?',
   description: 'The Nasdaq opened below Friday’s low after a 9.65% rebound. See the three downside levels, the bear-market threshold and the close that would favor buyers.',
   publishedAt: '2026-12-07',
   image: '/research-media/nasdaq-dec7/daily-candles.png',
