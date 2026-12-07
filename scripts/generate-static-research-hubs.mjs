@@ -13,6 +13,7 @@ const vite = await createServer({ root, server: { middlewareMode: true }, appTyp
 let graph
 let App
 let backtest
+let nasdaqOpen
 let january
 let januaryVideo
 let januaryImageAlt
@@ -31,6 +32,8 @@ try {
   author = (await vite.ssrLoadModule('/src/research/author.ts')).kamalResearchAuthor
   App = appModule.default
   await appModule.prepareApp('/research/archive/')
+  nasdaqOpen = await vite.ssrLoadModule('/src/research/nasdaq-dec7/publication.ts')
+  await appModule.prepareApp(nasdaqOpen.nasdaqOpenPublication.path)
   const outlook = await vite.ssrLoadModule('/src/research/january-2027/publication.ts')
   january = outlook.januaryPublication
   januaryVideo = outlook.januaryVideo
@@ -113,7 +116,29 @@ const januaryHead = `<title>${escape(january.title)}</title><link rel="canonical
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(january.title)}">
 <meta name="twitter:description" content="${escape(january.description)}"><meta name="twitter:image" content="${januaryImage}">
 <script type="application/ld+json">${JSON.stringify(januarySchema)}</script>`
+const nasdaqArticle = nasdaqOpen.nasdaqOpenPublication
+const nasdaqUrl = origin + nasdaqArticle.path
+const nasdaqImage = origin + nasdaqArticle.image
+const nasdaqSchema = {
+  '@context': 'https://schema.org', '@type': 'Article',
+  mainEntityOfPage: nasdaqUrl, headline: nasdaqArticle.title, description: nasdaqArticle.description,
+  datePublished: nasdaqArticle.publishedAt, image: nasdaqImage, inLanguage: 'en-US',
+  author: { '@type': 'Person', name: author.name, url: origin + author.url },
+  publisher: { '@type': 'Organization', name: 'TradingNInvestment', url: origin },
+  video: { '@type': 'VideoObject', ...nasdaqOpen.nasdaqOpenVideo },
+}
+const nasdaqHead = `<title>${escape(nasdaqArticle.title)}</title><link rel="canonical" href="${nasdaqUrl}">
+<meta name="description" content="${escape(nasdaqArticle.description)}">
+<meta name="author" content="${escape(author.name)}"><meta property="article:published_time" content="${nasdaqArticle.publishedAt}">
+<meta property="og:type" content="article"><meta property="og:title" content="${escape(nasdaqArticle.title)}">
+<meta property="og:description" content="${escape(nasdaqArticle.description)}"><meta property="og:url" content="${nasdaqUrl}">
+<meta property="og:image" content="${nasdaqImage}"><meta property="og:image:alt" content="${escape(nasdaqOpen.chartAlt)}">
+<meta property="og:image:width" content="1440"><meta property="og:image:height" content="780">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${nasdaqImage}">
+<meta name="twitter:title" content="${escape(nasdaqArticle.title)}"><meta name="twitter:description" content="${escape(nasdaqArticle.description)}">
+<script type="application/ld+json">${JSON.stringify(nasdaqSchema)}</script>`
 for (const [route, head, marker] of [
+  [nasdaqArticle.path, nasdaqHead, 'Three Nasdaq levels to watch into the close'],
   [january.path, januaryHead, 'January downside risk'],
   ['/qqq-vs-tqqq-dca-vs-buy-and-hold/', fs.readFileSync(path.join(root, 'src/pages/QqqTqqqDcaHead.html'), 'utf8'), 'How $12,000 Became $285,705'],
   [backtest.path, backtestHead, 'Who won when all eight accounts counted?'],

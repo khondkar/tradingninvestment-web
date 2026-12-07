@@ -1,0 +1,21 @@
+.nasdaq-dec7 {max-width:960px}
+.nasdaq-dec7 .tni-monthly-hero {margin-bottom:1.8rem}
+.nasdaq-dec7 .tni-monthly-lead {max-width:50rem}
+.nasdaq-dec7 .dec7-byline {font-size:1rem;color:#485768;margin-top:1rem}
+.nasdaq-dec7 .tni-monthly-research-nav, .nasdaq-dec7 .dec7-chapters {display:flex;gap:.6rem 1.1rem;flex-wrap:wrap}
+.nasdaq-dec7 .dec7-section {padding-block:1.4rem;border-top:1px solid #d4dfdf;scroll-margin-top:4rem}
+.nasdaq-dec7 .dec7-section h2, .nasdaq-dec7 .dec7-sources h2 {font-size:clamp(1.6rem,3vw,2.15rem);line-height:1.18;letter-spacing:-.03em;margin:0 0 .8rem}
+.nasdaq-dec7 .dec7-section p, .nasdaq-dec7 .dec7-sources p {max-width:76ch;font-size:1.14rem;line-height:1.67;margin:.7rem 0 1.15rem}
+.nasdaq-dec7 a {color:#145e58;text-underline-offset:.15em}
+.nasdaq-dec7 table {width:100%;border-collapse:collapse;font-size:1.04rem;line-height:1.54}
+.nasdaq-dec7 th, .nasdaq-dec7 td {text-align:left;vertical-align:top;padding:.75rem;border-bottom:1px solid #d4dfdf}
+.nasdaq-dec7 th[scope=row] {font-variant-numeric:tabular-nums;color:#104f48;min-width:8.1rem}
+.nasdaq-dec7 thead {background:#edf5f3}
+.nasdaq-dec7 caption, .nasdaq-dec7 figcaption {text-align:left;color:#50616c;font-size:.96rem;line-height:1.5;padding:.45rem 0}
+.nasdaq-dec7 iframe {display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:.6rem;background:#101c2c}
+.nasdaq-dec7 .dec7-chapters {margin-top:.75rem;font-size:1rem}
+.nasdaq-dec7 figure {margin:1.3rem 0}
+.nasdaq-dec7 figure img {display:block;width:100%;height:auto;border-radius:.6rem}
+.nasdaq-dec7 .dec7-sources {border-top:1px solid #d4dfdf;padding-top:1.3rem}
+.nasdaq-dec7 .dec7-sources p {font-size:1rem}
+@media(max-width:600px){.nasdaq-dec7 th,.nasdaq-dec7 td {padding:.55rem .32rem}.nasdaq-dec7 th[scope=row] {min-width:0;width:7rem}.nasdaq-dec7 .dec7-section {padding-block:1.1rem}}

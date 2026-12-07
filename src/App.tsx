@@ -33,6 +33,7 @@ let MagicDojiPage: typeof import('./pages/MagicDojiPage')['default']
 let NasdaqSelloff2026Page: typeof import('./pages/NasdaqSelloff2026Page')['default']
 let NasdaqAICrash2026Page: typeof import('./pages/NasdaqAICrash2026Page')['default']
 let SoxDotComPage: typeof import('./pages/SoxDotComPage')['default']
+let NasdaqDecemberOpen: typeof import('./pages/NasdaqDecemberOpen')['default']
 let NasdaqSelloffComparisonPage: typeof import('./pages/NasdaqSelloffComparisonPage')['default']
 let StockMarketCrash1929Page: typeof import('./pages/StockMarketCrash1929Page')['default']
 let SP500ReturnsPage: typeof import('./pages/SP500ReturnsPage')['default']
@@ -113,6 +114,7 @@ export async function prepareApp(pathname: string) {
   if (path === '/nasdaq-selloff-2026') { NasdaqSelloff2026Page = (await import('./pages/NasdaqSelloff2026Page')).default; return }
   if (path === '/nasdaq-ai-crash-2026') { NasdaqAICrash2026Page = (await import('./pages/NasdaqAICrash2026Page')).default; return }
   if (path === '/ai-chip-stocks-vs-dot-com-crash') { SoxDotComPage = (await import('./pages/SoxDotComPage')).default; return }
+  if (path === '/nasdaq-dead-cat-bounce-december-7-2026') { NasdaqDecemberOpen = (await import('./pages/NasdaqDecemberOpen')).default; return }
   if (path === '/nasdaq-ai-selloff-vs-dot-com-crash') { NasdaqSelloffComparisonPage = (await import('./pages/NasdaqSelloffComparisonPage')).default; return }
   if (path === '/stock-market-crash-of-1929') { StockMarketCrash1929Page = (await import('./pages/StockMarketCrash1929Page')).default; return }
   if (path === '/stock-market-today/earnings-calendar') { StockMarketEarningsCalendarPage = (await import('./pages/StockMarketEarningsCalendarPage')).default; return }
@@ -829,6 +831,15 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
       </div>
     )
   }
+  if (normalizedPath === '/nasdaq-dead-cat-bounce-december-7-2026') {
+    return <div className="site">
+      <Header pathname={pathname} page="research" setPage={setPage} />
+      <NasdaqDecemberOpen />
+      <ResearchConnections path="/nasdaq-dead-cat-bounce-december-7-2026/" />
+      <Footer setPage={setPage} />
+    </div>
+  }
+
   if (normalizedPath === '/nasdaq-ai-selloff-vs-dot-com-crash') {
     return (
       <div className="site">

@@ -1,3 +1,4 @@
+import { nasdaqOpenPublication } from './nasdaq-dec7/publication'
 import { januaryPublication } from './january-2027/publication'
 import { backtestPublication } from './qqq-qld-tqqq/publication'
 import type { ResearchItem } from './discovery'
@@ -19,6 +20,11 @@ import type { ResearchItem } from './discovery'
 // }
 
 export const additionalPublications: ResearchItem[] = [
+  {
+    ...nasdaqOpenPublication,
+    name: 'Nasdaq Composite', symbol: 'IXIC', categories: ['index', 'nasdaq', 'drawdowns', 'market-crash'],
+    kind: 'article', topics: ['risk', 'history'],
+  },
   {
     slug: 'qqq-qld-tqqq-comparison',
     publishedAt: '2026-12-03',
