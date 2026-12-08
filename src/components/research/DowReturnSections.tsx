@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import archive from '../../data/charts/dowReturnAdjustments.json'
+import { DowDrawdown, DowRecovery } from './DowRiskSections'
 import prices from '../../data/charts/dowAnnualReturns.json'
 import { summarizeCompletedAnnualReturns } from '../../research/annual-returns/articleCalculations'
 import { StatCard } from '../../research/annual-returns/pageShared'
@@ -31,11 +32,15 @@ type Row = typeof rows[number]
 type Method = 'total' | 'real'
 
 const sections = {
+  drawdown: 'dow-drawdown',
+  recovery: 'dow-recovery',
   price: 'dow-price-return',
   total: 'dow-dividend-adjusted-return',
   real: 'dow-inflation-adjusted-return',
 }
 const labels = {
+  drawdown: 'Drawdown',
+  recovery: 'Recovery',
   price: 'Price return',
   total: 'Dividend-adjusted return (total return)',
   real: 'Inflation-adjusted return (real return)',
@@ -176,7 +181,7 @@ export default function DowReturnSections({ children }: { children?: ReactNode }
   return <div className="dow-adjust">
     <style>{styles}</style>
     <nav id="dow-return-measures" aria-label="Dow Jones return measures">
-      {(['price', 'total', 'real'] as const).map(key => <a key={key} href={'#' + sections[key]}>{labels[key]}</a>)}
+      {(['price', 'total', 'real', 'drawdown', 'recovery'] as const).map(key => <a key={key} href={'#' + sections[key]}>{labels[key]}</a>)}
     </nav>
     <section id={sections.price} aria-label="Price return">
       {quote.as_of.slice(0, 10) > lastClose.through_date ? <aside className="dow-price-snapshot" aria-label="Dow Jones intraday price">
@@ -191,5 +196,7 @@ export default function DowReturnSections({ children }: { children?: ReactNode }
     </section>
     <AdjustedSection method="total" />
     <AdjustedSection method="real" />
+    <DowDrawdown />
+    <DowRecovery />
   </div>
 }

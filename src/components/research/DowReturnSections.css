@@ -5,6 +5,12 @@
 .dow-adjust :is(#dow-inflation-adjusted-return, [href="#dow-inflation-adjusted-return"]) {
   --method-fill:#5dded1; --method-tint:#ccf6f0; --method-ink:#063f42; --selected-ink:#063f42;
 }
+.dow-adjust :is(#dow-drawdown, [href="#dow-drawdown"]) {
+  --method-fill:#ffc1bd; --method-tint:#ffebe8; --method-ink:#752c30; --selected-ink:#572123;
+}
+.dow-adjust :is(#dow-recovery, [href="#dow-recovery"]) {
+  --method-fill:#a9dfbd; --method-tint:#e2f6e9; --method-ink:#174f37; --selected-ink:#163e2e;
+}
 .dow-adjust > nav { display:flex; flex-wrap:wrap; gap:6px; width:fit-content; max-width:100%; margin:0 0 22px; padding:5px; box-sizing:border-box; border:1px solid #cad6e1; border-radius:12px; background:#f3f6fa; scroll-margin-top:95px; }
 .dow-adjust > nav a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; box-sizing:border-box; padding:9px 14px; border:2px solid transparent; border-radius:7px; background:var(--method-tint); color:var(--method-ink); font-size:1rem; font-weight:700; line-height:1.3; text-align:center; text-decoration:none; }
 .dow-adjust > nav a:hover { border-color:var(--method-ink); }
@@ -19,7 +25,9 @@
   .dow-adjust:has(> .dow-adjust-panel:target) > #dow-price-return { display:none; }
   .dow-adjust:not(:has(> .dow-adjust-panel:target)) > nav a:first-child,
   .dow-adjust:has(> #dow-dividend-adjusted-return:target) > nav a[href="#dow-dividend-adjusted-return"],
-  .dow-adjust:has(> #dow-inflation-adjusted-return:target) > nav a[href="#dow-inflation-adjusted-return"] { background:var(--method-fill); color:var(--selected-ink); border-color:var(--method-ink); box-shadow:inset 0 -3px var(--selected-ink); }
+  .dow-adjust:has(> #dow-inflation-adjusted-return:target) > nav a[href="#dow-inflation-adjusted-return"],
+  .dow-adjust:has(> #dow-drawdown:target) > nav a[href="#dow-drawdown"],
+  .dow-adjust:has(> #dow-recovery:target) > nav a[href="#dow-recovery"] { background:var(--method-fill); color:var(--selected-ink); border-color:var(--method-ink); box-shadow:inset 0 -3px var(--selected-ink); }
 }
 .dow-adjust-panel { max-width:900px; }
 .dow-adjust-panel h2 { font-size:clamp(1.65rem,4vw,2.45rem); line-height:1.15; margin:24px 0 12px; letter-spacing:-.025em; }
@@ -67,3 +75,9 @@
   .dow-adjust > section, .dow-adjust > .dow-adjust-panel, .dow-adjust:has(> .dow-adjust-panel:target) > #dow-price-return { display:block; }
   .dow-adjust > nav, .dow-adjust-back { display:none; }
 }
+
+.dow-risk-plot { display:grid; grid-template-columns:3.2em minmax(0,1fr); gap:8px; }
+.dow-risk-plot svg { display:block; width:100%; height:clamp(170px,25vw,240px); overflow:visible; }
+.dow-risk-axis { display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end; }
+.dow-risk-axis, .dow-risk-dates { color:#435568; font-size:.87rem; font-variant-numeric:tabular-nums; }
+.dow-risk-dates { display:flex; justify-content:space-between; padding:.4em 0 0 3.8em; }

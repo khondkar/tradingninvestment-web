@@ -1,9 +1,10 @@
-export function declines(sessions, key) {
+export function measureDeclines(sessions, key) {
   const episodes = [], drawdowns = []
   let peak = sessions[0], low = peak
   function record(recovery) {
     const loss = 100 * (low[key] / peak[key] - 1)
-    if (loss <= -10) episodes.push({peak: peak.date, trough: low.date, recovery, loss: +loss.toFixed(4)})
+    // An exact 10% loss can land just above -10 in binary floating point.
+    if (loss <= -10 + 100 * Number.EPSILON) episodes.push({peak: peak.date, trough: low.date, recovery, loss: +loss.toFixed(4)})
   }
   for (const day of sessions) {
     if (day[key] >= peak[key]) { record(day.date); peak = low = day }
@@ -11,6 +12,11 @@ export function declines(sessions, key) {
     drawdowns.push(+(100 * (day[key] / peak[key] - 1)).toFixed(4))
   }
   record(null)
+  return {episodes, drawdowns}
+}
+
+export function declines(sessions, key) {
+  const {episodes, drawdowns} = measureDeclines(sessions, key)
   const worst = [...episodes].sort((a,b) => a.loss - b.loss)[0]
   const days = (a,b) => (Date.parse(b) - Date.parse(a)) / 86400000
   const summary = {max_drawdown_pct: worst.loss, peak_date: worst.peak, trough_date: worst.trough,

@@ -6,6 +6,7 @@ import json
 import math
 import os
 import statistics
+import subprocess
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -110,6 +111,24 @@ def update_files(root, charts, now, fetch):
         if day not in closes:
             raise ValueError(f"Missing Dow closing price for {day}; keeping existing files")
 
+    # Keep all sessions for drawdowns, including the ones between the chart's monthly endpoints.
+    daily_file = root / "src/data/market/dow/daily.csv"
+    daily_lines = daily_file.read_bytes().splitlines(keepends=True)
+    cutoff = stored.isoformat().encode()
+    past = [line for line in daily_lines[1:] if line[:10] <= cutoff]
+    if not past or past[-1][:10] != cutoff or abs(float(past[-1].split(b",")[1]) - current["close"]) > 0.011:
+        raise ValueError("Daily Dow archive and article disagree on the previous close")
+    for day in sessions:
+        if stored < day <= last:
+            if day not in closes:
+                raise ValueError(f"Missing Dow closing price for {day}; keeping existing files")
+            past.append(f"{day},{closes[day]:.2f}\n".encode())
+    daily_data = daily_lines[0] + b"".join(past)
+    risk_data = subprocess.run(
+        ["node", str(ROOT / "scripts/generate-dow-risk.mjs")],
+        input=daily_data, stdout=subprocess.PIPE, check=True,
+    ).stdout
+
     history_file = charts / "dowHistoricalPrices.json"
     history = json.loads(history_file.read_bytes())
     history["data"] = [row for row in history["data"] if row["date"] < first_month.isoformat()]
@@ -149,7 +168,8 @@ def update_files(root, charts, now, fetch):
         annual["summary"] = summarize(annual["data"][:-1])
 
     # Assemble all outputs before replacing any. Advance the date marker last for safe retries.
-    outputs = [(history_file, json_bytes(history_file, history)), (csv_file, b"".join(csv_head)),
+    outputs = [(daily_file, daily_data), (charts / "dowRisk.json", risk_data),
+               (history_file, json_bytes(history_file, history)), (csv_file, b"".join(csv_head)),
                (annual_file, json_bytes(annual_file, annual))]
     with TemporaryDirectory(dir=root) as staging:
         for path, data in outputs:
