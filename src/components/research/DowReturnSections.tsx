@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import archive from '../../data/charts/dowReturnAdjustments.json'
 import { DowDrawdown, DowRecovery } from './DowRiskSections'
 import prices from '../../data/charts/dowAnnualReturns.json'
@@ -38,13 +38,13 @@ const sections = {
   total: 'dow-dividend-adjusted-return',
   real: 'dow-inflation-adjusted-return',
 }
-const labels = {
-  drawdown: 'Drawdown',
-  recovery: 'Recovery',
-  price: 'Price return',
-  total: 'Dividend-adjusted return (total return)',
-  real: 'Inflation-adjusted return (real return)',
-}
+const tabs = [
+  { key: 'price', title: 'Price return', detail: 'No dividends' },
+  { key: 'total', title: 'Total return', detail: 'With dividends' },
+  { key: 'real', title: 'Real return', detail: 'After inflation' },
+  { key: 'drawdown', title: 'Drawdown', detail: 'Loss from peak' },
+  { key: 'recovery', title: 'Recovery', detail: 'Time to regain peak' },
+] as const
 const lastFull = rows.find(row => row.year !== partialYear)!
 const latest = rows[0]
 const pct = (n?: number) => n == null ? '—' : new Intl.NumberFormat('en-US', {
@@ -170,6 +170,16 @@ function AdjustedSection({ method }: { method: Method }) {
 }
 
 export default function DowReturnSections({ children }: { children?: ReactNode }) {
+  const [activeId, setActiveId] = useState(sections.price)
+  useEffect(() => {
+    const syncHash = () => {
+      const id = window.location.hash.slice(1)
+      setActiveId(tabs.some(tab => sections[tab.key] === id) ? id : sections.price)
+    }
+    syncHash()
+    window.addEventListener('hashchange', syncHash)
+    return () => window.removeEventListener('hashchange', syncHash)
+  }, [])
   const quote = prices.intraday_quote
   const lastClose = prices.current_year
   const quoteYtd = 100 * (quote.price / lastClose.prior_year_close - 1)
@@ -181,7 +191,9 @@ export default function DowReturnSections({ children }: { children?: ReactNode }
   return <div className="dow-adjust">
     <style>{styles}</style>
     <nav id="dow-return-measures" aria-label="Dow Jones return measures">
-      {(['price', 'total', 'real', 'drawdown', 'recovery'] as const).map(key => <a key={key} href={'#' + sections[key]}>{labels[key]}</a>)}
+      {tabs.map(({ key, title, detail }) => <a key={key} href={'#' + sections[key]} aria-current={activeId === sections[key] ? 'location' : undefined}>
+        <strong>{title}</strong><span>{detail}</span>
+      </a>)}
     </nav>
     <section id={sections.price} aria-label="Price return">
       {quote.as_of.slice(0, 10) > lastClose.through_date ? <aside className="dow-price-snapshot" aria-label="Dow Jones intraday price">

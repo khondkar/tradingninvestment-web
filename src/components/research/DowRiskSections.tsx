@@ -43,28 +43,30 @@ function RiskChart({ data, base, title, control }: {
 }
 
 function Basis() {
-  return <><p className="dow-adjust-note">Calculated from daily Dow closing levels through {date(risk.through)}, excluding dividends and inflation. The 1919 closing high anchors the decline already underway when the chart begins in 1921. Older chart lines show monthly drawdown extremes and each episode’s turning points. Dates and statistics use the full daily history.</p>
+  return <><p className="dow-adjust-note">Calculated from daily Dow closing levels through {date(risk.through)}, excluding dividends and inflation. The 1919 closing high anchors the decline already underway when the chart begins in 1921. The 1- to 20-year views plot every daily close. Earlier chart segments show monthly drawdown extremes and each episode’s turning points. Dates and statistics use the full daily history.</p>
     <p className="dow-adjust-note">Sources include the <a href="https://svmiller.com/stevedata/reference/DJIA.html">historical DJIA daily series</a> through 1991 and <a href="https://finance.yahoo.com/quote/%5EDJI/history/">Yahoo Finance daily closes</a> from 1992.</p>
     <a className="dow-adjust-back" href="#dow-return-measures">Back to return measures ↑</a></>
 }
 
 export function DowDrawdown() {
   const [period, setPeriod] = useState('all')
-  const cutoff = period === 'all' ? risk.firstDate : (Number(risk.through.slice(0, 4)) - Number(period)) + risk.through.slice(4)
+  const cutoff = risk.windows.find(window => String(window.years) === period)?.firstDate ?? risk.firstDate
   const selected = points.filter(([iso]) => iso >= cutoff)
+  const deepest = selected.reduce((low, point) => point[2] < low[2] ? point : low)
   return <section id="dow-drawdown" className="dow-adjust-panel" aria-labelledby="dow-drawdown-title">
     <h2 id="dow-drawdown-title">Dow Jones drawdowns since 1921</h2>
     <p>How far did the Dow fall from its high? A $100 investment at the {date(worst.peak)} closing peak fell to <strong>${number(100 * worst.troughClose / worst.peakClose)}</strong> at the {date(worst.trough)} low, before dividends.</p>
+    <RiskChart data={selected} title="Dow closing price below its previous high" control={
+      <label>Chart period <select value={period} onChange={e => setPeriod(e.target.value)}>
+        {risk.windows.map(({ years }) => <option key={years} value={years}>{years} {years === 1 ? 'year' : 'years'}</option>)}
+        <option value="all">Since 1921</option>
+      </select></label>} />
     <div className="dow-adjust-stats">
-      <StatCard label="Deepest drawdown" value={percent(worst.loss)} detail={date(worst.peak) + ' to ' + date(worst.trough)} />
+      <StatCard label={period === 'all' ? 'Deepest drawdown since 1921' : `Deepest in ${period}-year view`} value={percent(deepest[2])} detail={date(deepest[0]) + ' close'} />
       <StatCard label="Current drawdown" value={percent(risk.currentDrawdown)} detail={'As of the ' + date(risk.through) + ' close'} />
       <StatCard label="Latest closing high" value={number(risk.peakClose)} detail={date(risk.peakDate)} />
     </div>
-    <RiskChart data={selected} title="Dow closing price below its previous high" control={
-      <label>Chart period <select value={period} onChange={e => setPeriod(e.target.value)}>
-        <option value="all">Since 1921</option><option value="20">Last 20 years</option><option value="5">Last 5 years</option>
-      </select></label>} />
-    <h3>Five deepest declines</h3>
+    <h3>Five deepest declines since 1921</h3>
     <div className="dow-adjust-table"><table><caption>Ranked by the percentage lost between a closing peak and its lowest subsequent close.</caption>
       <thead><tr><th scope="col">Peak</th><th scope="col">Trough</th><th scope="col">Drawdown</th><th scope="col">Peak to trough</th></tr></thead>
       <tbody>{ranked.slice(0, 5).map(e => <tr key={e.peak}><th scope="row">{date(e.peak)}</th><td>{date(e.trough)}</td>

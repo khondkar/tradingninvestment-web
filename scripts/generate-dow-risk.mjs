@@ -17,7 +17,17 @@ const {episodes, drawdowns} = measureDeclines(sessions, 'close')
 const first = sessions.find(row => row.date >= '1921-01-01')
 const last = sessions.at(-1)
 const high = sessions.reduce((peak, row) => row.close >= peak.close ? row : peak)
-const recentCutoff = Number(last.date.slice(0, 4)) - 5
+// Use the first actual close on or after each calendar anniversary. Cap Feb 29 at
+// the last day of February when the anniversary year is not a leap year.
+const end = new Date(last.date + 'T00:00:00Z')
+const windows = [1, 2, 3, 5, 10, 20].map(years => {
+  const year = end.getUTCFullYear() - years
+  const month = end.getUTCMonth()
+  const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate()
+  const anniversary = new Date(Date.UTC(year, month, Math.min(end.getUTCDate(), lastDay))).toISOString().slice(0, 10)
+  return {years, firstDate:sessions.find(row => row.date >= anniversary && row.date >= first.date).date}
+})
+const dailyStart = windows.at(-1).firstDate
 const episodeDates = new Set([first.date, last.date, high.date])
 const daily = new Map(sessions.map(row => [row.date, row.close]))
 // Also show a smaller open decline in Recovery, while keeping the historical 10% cutoff.
@@ -43,6 +53,6 @@ for (const {high, low} of extrema.values()) {
   episodeDates.add(sessions[low].date)
 }
 const points = sessions.flatMap(({date, close}, i) =>
-  Number(date.slice(0, 4)) >= recentCutoff || episodeDates.has(date) ? [[date, close, drawdowns[i]]] : [])
+  date >= dailyStart || episodeDates.has(date) ? [[date, close, drawdowns[i]]] : [])
 process.stdout.write(JSON.stringify({firstDate:first.date, through:last.date, currentClose:last.close,
-  currentDrawdown:drawdowns.at(-1), peakDate:high.date, peakClose:high.close, events, points})+'\n')
+  currentDrawdown:drawdowns.at(-1), peakDate:high.date, peakClose:high.close, windows, events, points})+'\n')

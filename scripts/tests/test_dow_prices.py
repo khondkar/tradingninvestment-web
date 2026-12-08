@@ -105,6 +105,16 @@ class DowPriceTest(unittest.TestCase):
         self.assertEqual((closed["loss"], closed["recovery"]), (-10.0, "2025-01-06"))
         self.assertEqual((ongoing["peak"], ongoing["loss"], ongoing["recovery"]), ("2025-01-06", -2.0, None))
 
+    def test_chart_window_starts_at_first_session_on_or_after_anniversary(self):
+        archive = ("Date,Close\n2004-03-01,98.00\n2014-02-28,100.00\n2014-03-03,99.00\n"
+                   "2021-02-26,110.00\n2021-03-01,109.00\n2022-02-28,110.00\n"
+                   "2023-02-28,111.00\n2024-02-29,115.00\n")
+        script = Path(__file__).resolve().parents[1] / "generate-dow-risk.mjs"
+        output = subprocess.check_output(["node", str(script)], input=archive, text=True)
+        windows = {row["years"]: row["firstDate"] for row in json.loads(output)["windows"]}
+        self.assertEqual(windows, {1: "2023-02-28", 2: "2022-02-28", 3: "2021-03-01",
+                                   5: "2021-02-26", 10: "2014-02-28", 20: "2004-03-01"})
+
     def test_feed_rejects_intraday_timestamp_and_wrong_symbol(self):
         close = datetime(2026, 11, 27, 13, tzinfo=NEW_YORK)
         stamp = int(close.timestamp())
