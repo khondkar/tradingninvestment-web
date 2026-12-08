@@ -5,6 +5,9 @@
 import type { AnnualReturnsAssetConfig } from "./types"
 import { kamalResearchAuthor } from "../author"
 
+const dowReturnsDescription =
+  "Dividend-adjusted returns for the Dow Jones averaged 11.15% a year from 1929 to 2025, versus a 7.11% price return and a 7.85% real return after inflation."
+
 export const dowAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   symbol: "^DJI",
   slug: "stock-market-historical-returns",
@@ -40,10 +43,10 @@ export const dowAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   seo: {
     title:
       "Stock Market Historical Returns: 100+ Years of Dow Jones Returns",
+    description: dowReturnsDescription,
     socialTitle:
       "Stock Market Historical Returns: Dow Jones Returns by Year (1921–2026)",
-    socialDescription:
-      "Dow Jones historical returns by year from 1921 to present, including 1-year, 3-year, 5-year, 10-year and 20-year performance, average returns, positive and negative years, and 2026 YTD performance.",
+    socialDescription: dowReturnsDescription,
     socialImage:
       "/images/social/stock-market-historical-returns-og.png",
   },

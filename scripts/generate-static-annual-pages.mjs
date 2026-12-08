@@ -164,13 +164,6 @@ function buildSeoDescription(
   config,
   periods,
 ) {
-  if (
-    config.slug ===
-    "stock-market-historical-returns"
-  ) {
-    return `Explore stock market historical returns from ${config.startYear} to present, including Dow Jones returns by year, YTD performance, a 100+ year historical chart, average returns, market crashes, and downloadable data.`
-  }
-
   if (config.seo?.description) {
     return config.seo.description
   }
