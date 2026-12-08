@@ -43,7 +43,7 @@ export default function DowReturnsPage() {
             data={historicalPriceData}
             config={{
               id: "dow-jones-historical-price-chart",
-              title: "Dow Jones Historical Chart: 1921–2026",
+              title: `Dow Jones Historical Chart: 1921–${dowAnnualReturns.current_year.year}`,
               subtitle:
                 `Dow Jones closing prices through ${dowAnnualReturns.current_year.through_date}. Logarithmic scale.`,
               symbol: "^DJI",

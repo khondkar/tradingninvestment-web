@@ -3,6 +3,7 @@
 // ============================================================================
 
 import type { AnnualReturnsAssetConfig } from "./types"
+import { current_year } from "../../data/charts/dowAnnualReturns.json"
 import { kamalResearchAuthor } from "../author"
 
 const dowReturnsDescription =
@@ -45,7 +46,7 @@ export const dowAnnualReturnsConfig: AnnualReturnsAssetConfig = {
       "Stock Market Historical Returns: 100+ Years of Dow Jones Returns",
     description: dowReturnsDescription,
     socialTitle:
-      "Stock Market Historical Returns: Dow Jones Returns by Year (1921–2026)",
+      `Stock Market Historical Returns: Dow Jones Returns by Year (1921–${current_year.year})`,
     socialDescription: dowReturnsDescription,
     socialImage:
       "/images/social/stock-market-historical-returns-og.png",

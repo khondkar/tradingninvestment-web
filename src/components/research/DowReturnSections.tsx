@@ -179,10 +179,13 @@ export default function DowReturnSections({ children }: { children?: ReactNode }
       {(['price', 'total', 'real'] as const).map(key => <a key={key} href={'#' + sections[key]}>{labels[key]}</a>)}
     </nav>
     <section id={sections.price} aria-label="Price return">
-      {quote.as_of.slice(0, 10) > lastClose.through_date && <aside className="dow-price-snapshot" aria-label="Dow Jones intraday price">
+      {quote.as_of.slice(0, 10) > lastClose.through_date ? <aside className="dow-price-snapshot" aria-label="Dow Jones intraday price">
         <strong>Dow intraday · {indexLevel.format(quote.price)} · {pct(quoteYtd)} YTD</strong>
         <span><time dateTime={quote.as_of}>{quoteTime}</time> · <a href={quote.source}>Yahoo Finance</a></span>
         <span>Last close on {lastClose.through_date}: {indexLevel.format(lastClose.close)} ({pct(lastClose.return_pct)} YTD). The annual chart and table use closing prices.</span>
+      </aside> : <aside className="dow-price-snapshot" aria-label="Dow Jones closing price">
+        <strong>Dow close · {indexLevel.format(lastClose.close)} · {pct(lastClose.return_pct)} YTD</strong>
+        <span>Market close on <time dateTime={lastClose.through_date}>{lastClose.through_date}</time> · <a href={quote.source}>Yahoo Finance</a></span>
       </aside>}
       {children}
     </section>
