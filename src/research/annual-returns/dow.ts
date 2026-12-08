@@ -6,7 +6,7 @@ import type { AnnualReturnsAssetConfig } from "./types"
 import { kamalResearchAuthor } from "../author"
 
 const dowReturnsDescription =
-  "Total return of 11.15% or price gains of 7.11% a year? See what dividends added to the Dow Jones from 1929 to 2025 and why inflation left a 7.85% real return."
+  "Total return with dividends averaged 11.15% for the Dow (1929–2025). Which peak took 25 years to regain? Compare 7.11% on price alone and 7.85% after inflation."
 
 export const dowAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   symbol: "^DJI",
