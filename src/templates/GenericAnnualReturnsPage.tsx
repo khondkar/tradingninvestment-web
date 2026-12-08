@@ -1078,7 +1078,7 @@ export default function GenericAnnualReturnsPage({
               <strong>How could $100 in the Dow grow to $110.55 and still buy less a year later?</strong>{' '}
               In 1979, the Dow Jones Industrial Average gained 4.19% on price alone.
               Reinvesting dividends lifted its total return to 10.55%. After inflation,
-              that $110.55 had the buying power of just $97.58 at the start of the year.
+              that $110.55 bought only what $97.58 had bought at the start of the year.
             </p>
 
               <p
@@ -1095,11 +1095,10 @@ export default function GenericAnnualReturnsPage({
                   lineHeight: 1.7,
                 }}
               >
-                The Dow’s <strong>real return was −2.42%</strong> that year. How often
-                did inflation erase a gain like that? The charts track the Dow’s price
-                return back to {config.startYear}. From 1929 onward, compare it year by
-                year with total return including reinvested dividends and real return
-                after inflation.
+                The Dow’s <strong>real return was −2.42%</strong> that year. How often did inflation erase a gain?
+                Compare price returns since {config.startYear} with total and real returns from 1929. Then trace the
+                Dow’s <a href="#dow-drawdown">89.19% drawdown</a> from September 1929 to July 1932 and its{' '}
+                <a href="#dow-recovery">recovery in November 1954</a>, 25 years after the peak.
               </p></>):(<p
                 style={{
                   maxWidth: '820px',

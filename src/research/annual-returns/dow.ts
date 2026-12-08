@@ -5,6 +5,9 @@
 import type { AnnualReturnsAssetConfig } from "./types"
 import { kamalResearchAuthor } from "../author"
 
+const dowReturnsTitle =
+  "Stock Market Historical Returns: Dow Jones Returns by Year, Drawdowns and Recovery (1921–Present)"
+
 const dowReturnsDescription =
   "Total return with dividends averaged 11.15% for the Dow (1929–2025). Which peak took 25 years to regain? Compare 7.11% on price alone and 7.85% after inflation."
 
@@ -41,11 +44,10 @@ export const dowAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   },
 
   seo: {
-    title:
-      "Stock Market Historical Returns: 100+ Years of Dow Jones Returns",
+    h1: dowReturnsTitle,
+    title: dowReturnsTitle,
     description: dowReturnsDescription,
-    socialTitle:
-      "Stock Market Historical Returns: Dow Jones Returns by Year Since 1921",
+    socialTitle: dowReturnsTitle,
     socialDescription: dowReturnsDescription,
     socialImage:
       "/images/social/stock-market-historical-returns-og.png",
