@@ -11,6 +11,7 @@ import type {
 
 import GenericAnnualReturnsPage from "../templates/GenericAnnualReturnsPage"
 import GenericHistoricalPriceChart from "../templates/GenericHistoricalPriceChart"
+import DowReturnSections from "../components/research/DowReturnSections"
 import DowHistoricalReturnsFAQ from "../components/research/DowHistoricalReturnsFAQ"
 
 const dataset =
@@ -27,6 +28,7 @@ export default function DowReturnsPage() {
     <GenericAnnualReturnsPage
       config={dowAnnualReturnsConfig}
       dataset={dataset}
+      Body={DowReturnSections}
       beforeReturnExplorer={
         <section
           style={{

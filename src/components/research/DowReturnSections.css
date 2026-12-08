@@ -1,0 +1,51 @@
+.dow-adjust > nav { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; scroll-margin-top:95px; }
+.dow-adjust > nav a { display:inline-flex; align-items:center; padding:10px 16px; border:1px solid #b7c9de; border-radius:8px; color:#18406b; background:#fff; font-size:1rem; font-weight:650; text-decoration:none; }
+.dow-adjust > nav a:hover { border-color:#18406b; }
+.dow-adjust > section { scroll-margin-top:155px; }
+@supports selector(:has(*)) {
+  .dow-adjust > .dow-adjust-panel { display:none; }
+  .dow-adjust > .dow-adjust-panel:target { display:block; }
+  .dow-adjust:has(> .dow-adjust-panel:target) > #dow-price-return { display:none; }
+  .dow-adjust:not(:has(> .dow-adjust-panel:target)) > nav a:first-child,
+  .dow-adjust:has(> #dow-dividend-adjusted-return:target) > nav a[href="#dow-dividend-adjusted-return"],
+  .dow-adjust:has(> #dow-inflation-adjusted-return:target) > nav a[href="#dow-inflation-adjusted-return"] { background:#173b64; color:#fff; border-color:#173b64; }
+}
+.dow-adjust-panel { max-width:900px; }
+.dow-adjust-panel h2 { font-size:clamp(1.65rem,4vw,2.45rem); line-height:1.15; margin:24px 0 12px; letter-spacing:-.025em; }
+.dow-adjust-panel h3 { font-size:1.35rem; line-height:1.35; margin:1.6em 0 .5em; }
+.dow-adjust-panel p { max-width:76ch; font-size:1.06rem; line-height:1.65; margin:10px 0; }
+.dow-adjust-panel p a,.dow-adjust-back { color:#194f87; text-decoration:underline; text-underline-offset:2px; }
+.dow-adjust-panel .dow-adjust-ytd { padding:10px 14px; border-left:3px solid #198474; background:#f1f7f6; }
+.dow-adjust-chart { margin:24px 0; padding:clamp(12px,3vw,24px); border:1px solid #cbd8e5; border-radius:12px; }
+.dow-adjust-chart figcaption { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+.dow-adjust-chart figcaption strong { font-size:1.1rem; }
+.dow-adjust-chart label { display:flex; align-items:center; gap:6px; font-size:.9rem; }
+.dow-adjust-chart select { color:#173b64; background:#fff; padding:6px; border:1px solid #a4b9cb; border-radius:5px; font:inherit; }
+.dow-adjust-chart ol { list-style:none; margin:0; padding:0; }
+.dow-adjust-chart li { display:grid; align-items:center; grid-template-columns:3.4em minmax(0,1fr) 5.3em; gap:.5em; font-size:.93rem; line-height:1.7; font-variant-numeric:tabular-nums; }
+.dow-adjust-chart li b { text-align:right; }
+.dow-adjust-scale { display:flex; justify-content:space-between; margin:0 7.1em 5px 4.4em; color:#475c70; font-size:.83rem; }
+.dow-adjust-track { position:relative; height:1.72em; background:linear-gradient(90deg,transparent calc(50% - .5px),#647c90 calc(50% - .5px),#647c90 calc(50% + .5px),transparent calc(50% + .5px)); }
+.dow-adjust-track i { position:absolute; top:25%; height:50%; }
+.dow-adjust-track .gain { left:50%; background:#087766; }
+.dow-adjust-track .loss { right:50%; background:#aa433c; }
+.dow-adjust-chart small { color:#536477; }
+.dow-adjust-table { max-width:100%; overflow-x:auto; }
+.dow-adjust-table table { width:100%; border-collapse:collapse; font-size:.97rem; font-variant-numeric:tabular-nums; }
+.dow-adjust-table caption { color:#526477; padding:8px 0; text-align:left; }
+.dow-adjust-table td,.dow-adjust-table th { text-align:right; padding:9px 7px; border-bottom:1px solid #e0e7ee; }
+.dow-adjust-table th:first-child { text-align:left; }
+.dow-adjust-table thead { background:#eef3f8; color:#183b60; }
+.dow-adjust-panel summary { cursor:pointer; padding:14px 4px; color:#184878; font-weight:650; }
+.dow-adjust-panel .dow-adjust-note { font-size:.9rem; color:#475c70; }
+.dow-adjust-back { display:inline-block; margin:18px 0; }
+@media (max-width:600px) {
+  .dow-adjust > nav { gap:4px; }
+  .dow-adjust > nav a { font-size:.91rem; padding:8px 10px; }
+  .dow-adjust > section { scroll-margin-top:185px; }
+  .dow-adjust-table td,.dow-adjust-table th { font-size:.9rem; padding:8px 4px; }
+}
+@media print {
+  .dow-adjust > section, .dow-adjust > .dow-adjust-panel, .dow-adjust:has(> .dow-adjust-panel:target) > #dow-price-return { display:block; }
+  .dow-adjust > nav, .dow-adjust-back { display:none; }
+}

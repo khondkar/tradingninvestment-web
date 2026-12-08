@@ -20,6 +20,7 @@ import type { AnnualReturnsPageData } from './research/annual-returns/pageShared
 import type { AnnualReturnsAssetConfig } from './research/annual-returns/types'
 import type { MonthlyReturnsDataset } from './research/monthly-returns/types'
 
+import DowReturnSections from './components/research/DowReturnSections'
 import NasdaqReturnsPage from './pages/NasdaqReturnsPage'
 import GenericAnnualReturnsPage from './templates/GenericAnnualReturnsPage'
 import StockAnnualReturnsPage from './templates/StockAnnualReturnsPage'
@@ -167,6 +168,7 @@ export function renderAnnualPage(page: AnnualPrerenderPage) {
 
   return renderToStaticMarkup(
     <GenericAnnualReturnsPage
+      Body={page.config.symbol === "^DJI" ? DowReturnSections : undefined}
       config={page.config}
       dataset={page.dataset}
       benchmarkDataset={page.benchmarkDataset}
