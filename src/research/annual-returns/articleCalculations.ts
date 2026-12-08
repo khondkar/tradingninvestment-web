@@ -93,17 +93,15 @@ function calculateMedian(
 export function calculateAnnualReturnsArticleStatistics(
   dataset: AnnualReturnsCalculationDataset,
 ): AnnualReturnsArticleStatistics {
-  const completedYears =
-    dataset.data
-      .filter(
-        (row) =>
-          row.year <
-          dataset.current_year.year,
-      )
-      .sort(
-        (a, b) =>
-          a.year - b.year,
-      )
+  return summarizeCompletedAnnualReturns(
+    dataset.data.filter(row => row.year < dataset.current_year.year),
+  )
+}
+
+export function summarizeCompletedAnnualReturns(
+  rows: AnnualReturnRow[],
+): AnnualReturnsArticleStatistics {
+  const completedYears = [...rows].sort((a, b) => a.year - b.year)
 
   if (completedYears.length === 0) {
     throw new Error(

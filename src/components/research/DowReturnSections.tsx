@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react'
 import archive from '../../data/charts/dowReturnAdjustments.json'
 import prices from '../../data/charts/dowAnnualReturns.json'
+import { summarizeCompletedAnnualReturns } from '../../research/annual-returns/articleCalculations'
+import { StatCard } from '../../research/annual-returns/pageShared'
 import styles from './DowReturnSections.css?raw'
 
 const priceByYear = new Map(prices.data.map(({ year, value }) => [year, value]))
@@ -33,13 +35,45 @@ const sections = {
   total: 'dow-dividend-adjusted-return',
   real: 'dow-inflation-adjusted-return',
 }
-const labels = { price: 'Price return', total: 'Dividend-adjusted return', real: 'Inflation-adjusted return' }
+const labels = {
+  price: 'Price return',
+  total: 'Dividend-adjusted return (total return)',
+  real: 'Inflation-adjusted return (real return)',
+}
 const lastFull = rows.find(row => row.year !== partialYear)!
 const latest = rows[0]
 const pct = (n?: number) => n == null ? '—' : new Intl.NumberFormat('en-US', {
   style: 'percent', signDisplay: 'exceptZero', minimumFractionDigits: 2, maximumFractionDigits: 2,
 }).format(n / 100)
 const periodLabel = (row: Row) => row.year === partialYear ? row.year + ' YTD' : String(row.year)
+
+function ReturnStatistics({ method }: { method: Method }) {
+  const observations = rows.flatMap(row => {
+    const value = row[method]
+    return value == null || row.year === partialYear ? [] : [{ year: row.year, value }]
+  })
+  const stats = summarizeCompletedAnnualReturns(observations)
+  const firstYear = stats.completedYears[0].year
+  const completed = `${stats.completedYearCount} completed calendar years`
+  const currentValue = latest[method]
+  const heading = method === 'total' ? 'Historical total return statistics' : 'Historical real return statistics'
+
+  return <section aria-label={heading}>
+    <h3>{heading}</h3>
+    <p>The historical statistics cover {completed} ({firstYear}–{lastFull.year}). Returns for 1929–1971 assume dividends were reinvested at year-end.</p>
+    <div className="dow-adjust-stats">
+      <StatCard label="Historical Coverage" value={`${firstYear}–${latest.year}`} detail={`Through ${through}`} />
+      <StatCard label="Average Annual Return" value={pct(stats.averageReturnPct)} detail={`Arithmetic mean of ${stats.completedYearCount} years`} />
+      <StatCard label="Median Annual Return" value={pct(stats.medianReturnPct)} detail={completed} />
+      <StatCard label="Positive / Non-Negative Years" value={String(stats.nonNegativeCount)} detail={`${stats.nonNegativeRatePct.toFixed(2)}% of completed years`} />
+      <StatCard label="Negative Years" value={String(stats.negativeCount)} detail={`${stats.negativeRatePct.toFixed(2)}% of completed years`} />
+      <StatCard label="Best Year" value={pct(stats.bestYear.value)} detail={String(stats.bestYear.year)} />
+      <StatCard label="Worst Year" value={pct(stats.worstYear.value)} detail={String(stats.worstYear.year)} />
+      <StatCard label="Current Year Return" value={pct(currentValue)} detail={`${periodLabel(latest)} · Through ${through}`}
+        valueColor={currentValue == null ? undefined : currentValue >= 0 ? '#15803d' : '#b91c1c'} detailColor="#123b73" />
+    </div>
+  </section>
+}
 
 function ReturnChart({ method, history }: { method: Method; history: Row[] }) {
   const full = history.filter(row => row.year !== partialYear && row[method] != null)
@@ -105,12 +139,12 @@ function AdjustedSection({ method }: { method: Method }) {
   const older = history.slice(recent.length)
   return (
     <section id={sections[method]} className="dow-adjust-panel" aria-labelledby={sections[method] + '-title'}>
-      <h2 id={sections[method] + '-title'}>{real ? 'Inflation-adjusted Dow Jones returns' : 'Dow Jones returns with dividends reinvested'}</h2>
+      <h2 id={sections[method] + '-title'}>{real ? 'Inflation-adjusted Dow Jones return (real return)' : 'Dividend-adjusted Dow Jones return (total return)'}</h2>
       <p>{real
         ? <>How much more could a Dow investment buy? In {lastFull.year}, reinvested dividends brought the return to <strong>{pct(lastFull.total)}</strong>. Consumer prices changed by {pct(lastFull.inflation)}, leaving a <strong>{pct(lastFull.real)} real total return</strong>.</>
         : <>What did dividends add? In {lastFull.year}, the Dow gained <strong>{pct(lastFull.price)}</strong> on price alone. With dividends reinvested, the gain reached <strong>{pct(lastFull.total)}</strong> before fees and taxes.</>}
       </p>
-      {latest.year === partialYear && <p className="dow-adjust-ytd"><strong>{periodLabel(latest)} through {through}</strong> · {pct(latest[method])} {real ? 'after dividends and inflation' : 'with dividends reinvested'}</p>}
+      <ReturnStatistics method={method} />
       <ReturnChart method={method} history={history} />
       <h3>{real ? 'Purchasing power by year' : 'Price and dividend-adjusted returns by year'}</h3>
       <p>{real

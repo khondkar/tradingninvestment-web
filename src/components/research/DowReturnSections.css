@@ -15,7 +15,7 @@
 .dow-adjust-panel h3 { font-size:1.35rem; line-height:1.35; margin:1.6em 0 .5em; }
 .dow-adjust-panel p { max-width:76ch; font-size:1.06rem; line-height:1.65; margin:10px 0; }
 .dow-adjust-panel p a,.dow-adjust-back { color:#194f87; text-decoration:underline; text-underline-offset:2px; }
-.dow-adjust-panel .dow-adjust-ytd { padding:10px 14px; border-left:3px solid #198474; background:#f1f7f6; }
+.dow-adjust-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:12px; margin:16px 0 24px; }
 .dow-adjust-chart { margin:24px 0; padding:clamp(12px,3vw,24px); border:1px solid #cbd8e5; border-radius:12px; }
 .dow-adjust-chart figcaption { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
 .dow-adjust-chart figcaption strong { font-size:1.1rem; }
@@ -44,6 +44,9 @@
   .dow-adjust > nav a { font-size:.91rem; padding:8px 10px; }
   .dow-adjust > section { scroll-margin-top:185px; }
   .dow-adjust-table td,.dow-adjust-table th { font-size:.9rem; padding:8px 4px; }
+}
+@media (min-width:340px) and (max-width:600px) {
+  .dow-adjust-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 }
 @media print {
   .dow-adjust > section, .dow-adjust > .dow-adjust-panel, .dow-adjust:has(> .dow-adjust-panel:target) > #dow-price-return { display:block; }
