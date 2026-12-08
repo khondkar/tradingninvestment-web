@@ -104,7 +104,7 @@ export type TNIAnnualReturnsChartConfig = {
 export type TNIHistoricalPricePoint = {
   date: string;
   close: number;
-  frequency?: "annual" | "monthly";
+  frequency?: "annual" | "monthly" | "daily";
   source?: string;
 };
 

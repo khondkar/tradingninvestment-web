@@ -1031,7 +1031,7 @@ export default function GenericAnnualReturnsPage({
                 letterSpacing: '0.01em',
               }}
             >
-              Market data through{' '}
+              {config.symbol === '^DJI' ? 'Price returns through the close on ' : 'Market data through '}
               {new Date(
                 `${dataset.current_year.through_date}T00:00:00`
               ).toLocaleDateString('en-US', {

@@ -10,6 +10,9 @@
 .dow-adjust > nav a:hover { border-color:var(--method-ink); }
 .dow-adjust > nav a:focus-visible, .dow-adjust-chart select:focus-visible { outline:3px solid #133d8a; outline-offset:2px; }
 .dow-adjust > section { scroll-margin-top:155px; }
+.dow-price-snapshot { display:grid; gap:5px; margin:0 0 22px; padding:14px 18px; background:#eef5fc; border-left:4px solid #164b83; color:#173957; font-variant-numeric:tabular-nums; }
+.dow-price-snapshot strong { font-size:1.12rem; }
+.dow-price-snapshot span { font-size:.94rem; }
 @supports selector(:has(*)) {
   .dow-adjust > .dow-adjust-panel { display:none; }
   .dow-adjust > .dow-adjust-panel:target { display:block; }

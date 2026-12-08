@@ -2,7 +2,7 @@
   "symbol": "^DJI",
   "name": "Dow Jones Industrial Average",
   "metric": "close",
-  "methodology": "Annual year-end observations are used for 1921\u20131991 from TNI legacy historical data. Monthly observations are used from 1992 onward from Yahoo Finance (^DJI).",
+  "methodology": "Annual year-end observations are used for 1921\u20131991 from TNI legacy historical data. Monthly observations are used from 1992 onward from Yahoo Finance (^DJI). The final daily observation shows the latest completed session in the partial month.",
   "data": [
     {
       "date": "1921-12-31",
@@ -2928,8 +2928,26 @@
     },
     {
       "date": "2026-09-01",
-      "close": 51863.69,
+      "close": 50906.05,
       "frequency": "monthly",
+      "source": "Yahoo Finance (^DJI)"
+    },
+    {
+      "date": "2026-10-01",
+      "close": 51770.31,
+      "frequency": "monthly",
+      "source": "Yahoo Finance (^DJI)"
+    },
+    {
+      "date": "2026-11-01",
+      "close": 50823.73,
+      "frequency": "monthly",
+      "source": "Yahoo Finance (^DJI)"
+    },
+    {
+      "date": "2026-12-07",
+      "close": 50420.61,
+      "frequency": "daily",
       "source": "Yahoo Finance (^DJI)"
     }
   ]

@@ -165,12 +165,27 @@ function AdjustedSection({ method }: { method: Method }) {
 }
 
 export default function DowReturnSections({ children }: { children?: ReactNode }) {
+  const quote = prices.intraday_quote
+  const lastClose = prices.current_year
+  const quoteYtd = 100 * (quote.price / lastClose.prior_year_close - 1)
+  const indexLevel = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  const quoteTime = new Date(quote.as_of).toLocaleString('en-US', {
+    month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit',
+    second: '2-digit', timeZone: 'America/New_York', timeZoneName: 'short',
+  })
   return <div className="dow-adjust">
     <style>{styles}</style>
     <nav id="dow-return-measures" aria-label="Dow Jones return measures">
       {(['price', 'total', 'real'] as const).map(key => <a key={key} href={'#' + sections[key]}>{labels[key]}</a>)}
     </nav>
-    <section id={sections.price} aria-label="Price return">{children}</section>
+    <section id={sections.price} aria-label="Price return">
+      {quote.as_of.slice(0, 10) > lastClose.through_date && <aside className="dow-price-snapshot" aria-label="Dow Jones intraday price">
+        <strong>Dow intraday · {indexLevel.format(quote.price)} · {pct(quoteYtd)} YTD</strong>
+        <span><time dateTime={quote.as_of}>{quoteTime}</time> · <a href={quote.source}>Yahoo Finance</a></span>
+        <span>Last close on {lastClose.through_date}: {indexLevel.format(lastClose.close)} ({pct(lastClose.return_pct)} YTD). The annual chart and table use closing prices.</span>
+      </aside>}
+      {children}
+    </section>
     <AdjustedSection method="total" />
     <AdjustedSection method="real" />
   </div>

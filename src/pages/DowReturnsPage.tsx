@@ -45,7 +45,7 @@ export default function DowReturnsPage() {
               id: "dow-jones-historical-price-chart",
               title: "Dow Jones Historical Chart: 1921–2026",
               subtitle:
-                "Long-term Dow Jones price history. Logarithmic scale.",
+                `Dow Jones closing prices through ${dowAnnualReturns.current_year.through_date}. Logarithmic scale.`,
               symbol: "^DJI",
               metricLabel: "Dow Jones",
               branding: {

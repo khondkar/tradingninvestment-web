@@ -31,7 +31,10 @@
   "current_year": {
     "year": 2026,
     "label": "2026 YTD",
-    "return_pct": 7.91
+    "return_pct": 4.9,
+    "through_date": "2026-12-07",
+    "close": 50420.61,
+    "prior_year_close": 48063.29
   },
   "data": [
     {
@@ -666,9 +669,14 @@
     },
     {
       "year": 2026,
-      "value": 7.9071,
+      "value": 4.9046,
       "label": "2026 YTD",
       "status": "positive"
     }
-  ]
+  ],
+  "intraday_quote": {
+    "as_of": "2026-12-08T10:27:40-05:00",
+    "price": 50512.54,
+    "source": "https://finance.yahoo.com/quote/%5EDJI/"
+  }
 }

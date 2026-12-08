@@ -1268,7 +1268,7 @@ export function renderHistoricalPriceChart(
             point.parsedDate
           )
         : d3.utcFormat(
-            "%b %Y"
+            point.frequency === "daily" ? "%b %d, %Y" : "%b %Y"
           )(
             point.parsedDate
           );

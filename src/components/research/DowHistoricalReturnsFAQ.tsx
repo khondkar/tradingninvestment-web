@@ -10,12 +10,10 @@ function calculateTrailingReturn(
   prices: TNIHistoricalPricePoint[],
   years: number,
 ) {
-  if (prices.length === 0) {
+  const latest = prices.findLast(row => row.frequency === "monthly")
+  if (!latest) {
     return null
   }
-
-  const latest =
-    prices[prices.length - 1]
 
   const latestDate =
     new Date(`${latest.date}T00:00:00`)
@@ -163,11 +161,13 @@ export default function DowHistoricalReturnsFAQ({
       return "The requested return is not available in the current historical price dataset."
     }
 
+    const through = new Date(`${result.endDate}T00:00:00Z`).toLocaleDateString("en-US", {
+      month: "long", year: "numeric", timeZone: "UTC",
+    })
     if (result.years === 1) {
-      return `The latest Dow Jones 1-year price return is ${result.cumulativePct.toFixed(2)}%, calculated from the corresponding monthly observation one year earlier through the latest available monthly observation.`
+      return `The Dow Jones 1-year price return through ${through} was ${result.cumulativePct.toFixed(2)}%, measured between completed month-end closes.`
     }
-
-    return `The latest Dow Jones ${result.years}-year annualized price return is ${result.annualizedPct.toFixed(2)}% per year. Over the full ${result.years}-year period, the cumulative price return is ${result.cumulativePct.toFixed(2)}%.`
+    return `The Dow Jones ${result.years}-year annualized price return through ${through} was ${result.annualizedPct.toFixed(2)}% per year. The cumulative price return between those month-end closes was ${result.cumulativePct.toFixed(2)}%.`
   }
 
   const faq = [
@@ -187,7 +187,7 @@ export default function DowHistoricalReturnsFAQ({
       question:
         `What is the Dow Jones ${latest.year} YTD return?`,
       answer:
-        `The Dow Jones ${latest.year} year-to-date price return in the latest dataset is ${latest.return_pct.toFixed(2)}%. The current year is incomplete and updates when the underlying dataset changes.`,
+        `The Dow Jones ${latest.year} year-to-date price return was ${latest.return_pct.toFixed(2)}% at the ${latest.through_date} close.`,
     },
     {
       question:
@@ -253,7 +253,7 @@ export default function DowHistoricalReturnsFAQ({
       question:
         "Do these Dow Jones historical returns include dividends?",
       answer:
-        "No. This research reports Dow Jones Industrial Average price returns. It does not represent total return with dividends reinvested.",
+        "The price-return view tracks changes in the Dow index level. The dividend-adjusted view includes reinvested dividends. The inflation-adjusted view shows how those total returns translate into purchasing power.",
     },
     {
       question:

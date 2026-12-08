@@ -597,7 +597,7 @@ for (
                 "@type":
                   "Answer",
                 text:
-                  `The Dow Jones ${dataset.current_year.year} year-to-date price return in the latest dataset is ${dataset.current_year.return_pct.toFixed(2)}%.`,
+                  `The Dow Jones ${dataset.current_year.year} year-to-date price return was ${dataset.current_year.return_pct.toFixed(2)}% at the ${dataset.current_year.through_date} close.`,
               },
             },
             {
@@ -657,7 +657,7 @@ for (
                 "@type":
                   "Answer",
                 text:
-                  "No. This research reports Dow Jones Industrial Average price returns. It does not represent total return with dividends reinvested.",
+                  "The price-return view tracks changes in the Dow index level. The dividend-adjusted view includes reinvested dividends. The inflation-adjusted view shows how those total returns translate into purchasing power.",
               },
             },
           ],
