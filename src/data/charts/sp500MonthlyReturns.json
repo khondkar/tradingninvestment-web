@@ -18,13 +18,13 @@
     "month": 12,
     "month_name": "December",
     "label": "December 2026 MTD",
-    "return_pct": -1.6636,
-    "through_date": "2026-12-07"
+    "return_pct": -1.1934,
+    "through_date": "2026-12-08"
   },
   "current_month_risk": {
     "month": 12,
     "month_name": "December",
-    "through_date": "2026-12-07",
+    "through_date": "2026-12-08",
     "previous_month_end_close": 7344.73,
     "current_max_drawdown_pct": -2.4769,
     "current_adverse_excursion_pct": -1.9614,
@@ -8545,7 +8545,7 @@
       "year": 2026,
       "month": 12,
       "month_name": "December",
-      "value": -1.6636,
+      "value": -1.1934,
       "status": "negative"
     }
   ]
