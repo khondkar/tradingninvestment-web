@@ -1,158 +1,158 @@
 {
   "ticker": "SNXX",
   "source": "Yahoo Finance 30-minute historical OHLC",
-  "generatedAt": "2026-12-08T08:26:50.543757+00:00",
+  "generatedAt": "2026-12-09T07:50:55.376201+00:00",
   "weekdays": {
     "Monday": {
-      "sampleSize": 13,
-      "firstDate": "2026-09-14",
+      "sampleSize": 12,
+      "firstDate": "2026-09-21",
       "lastDate": "2026-12-07",
       "intervals": [
         {
           "start": "09:30",
           "end": "10:00",
-          "averageReturnPct": -2.0403,
-          "positiveCount": 3,
+          "averageReturnPct": -2.3373,
+          "positiveCount": 2,
           "negativeCount": 10,
           "neutralCount": 0,
-          "averageGainPct": 4.5518,
+          "averageGainPct": 6.066,
           "averageLossPct": -4.018
         },
         {
           "start": "10:00",
           "end": "11:00",
-          "averageReturnPct": 0.0233,
-          "positiveCount": 8,
+          "averageReturnPct": -0.1151,
+          "positiveCount": 7,
           "negativeCount": 5,
           "neutralCount": 0,
-          "averageGainPct": 1.0538,
+          "averageGainPct": 0.9638,
           "averageLossPct": -1.6255
         },
         {
           "start": "11:00",
           "end": "12:00",
-          "averageReturnPct": 0.0532,
+          "averageReturnPct": 0.156,
           "positiveCount": 6,
-          "negativeCount": 6,
+          "negativeCount": 5,
           "neutralCount": 1,
-          "averageGainPct": 1.4854,
-          "averageLossPct": -1.3701
+          "averageGainPct": 1.4935,
+          "averageLossPct": -1.4177
         },
         {
           "start": "12:00",
           "end": "13:00",
-          "averageReturnPct": -0.6454,
-          "positiveCount": 4,
+          "averageReturnPct": -0.9629,
+          "positiveCount": 3,
           "negativeCount": 8,
           "neutralCount": 1,
-          "averageGainPct": 1.4733,
+          "averageGainPct": 0.9097,
           "averageLossPct": -1.7855
         },
         {
           "start": "13:00",
           "end": "14:00",
-          "averageReturnPct": -0.0258,
-          "positiveCount": 7,
+          "averageReturnPct": -0.2883,
+          "positiveCount": 6,
           "negativeCount": 6,
           "neutralCount": 0,
-          "averageGainPct": 1.3416,
+          "averageGainPct": 1.0446,
           "averageLossPct": -1.6212
         },
         {
           "start": "14:00",
           "end": "15:00",
-          "averageReturnPct": -0.4513,
+          "averageReturnPct": -0.3481,
           "positiveCount": 5,
-          "negativeCount": 8,
+          "negativeCount": 7,
           "neutralCount": 0,
           "averageGainPct": 1.416,
-          "averageLossPct": -1.6184
+          "averageLossPct": -1.6082
         },
         {
           "start": "15:00",
           "end": "16:00",
-          "averageReturnPct": -0.7558,
+          "averageReturnPct": -0.6783,
           "positiveCount": 4,
-          "negativeCount": 9,
+          "negativeCount": 8,
           "neutralCount": 0,
           "averageGainPct": 1.2656,
-          "averageLossPct": -1.6542
+          "averageLossPct": -1.6502
         }
       ]
     },
     "Tuesday": {
-      "sampleSize": 12,
+      "sampleSize": 13,
       "firstDate": "2026-09-15",
-      "lastDate": "2026-12-01",
+      "lastDate": "2026-12-08",
       "intervals": [
         {
           "start": "09:30",
           "end": "10:00",
-          "averageReturnPct": 2.4834,
+          "averageReturnPct": 1.81,
           "positiveCount": 7,
-          "negativeCount": 5,
+          "negativeCount": 6,
           "neutralCount": 0,
-          "averageGainPct": 5.833,
-          "averageLossPct": -2.206
+          "averageGainPct": 5.4662,
+          "averageLossPct": -2.4556
         },
         {
           "start": "10:00",
           "end": "11:00",
-          "averageReturnPct": -2.8188,
+          "averageReturnPct": -2.9079,
           "positiveCount": 5,
-          "negativeCount": 7,
+          "negativeCount": 8,
           "neutralCount": 0,
           "averageGainPct": 1.5597,
-          "averageLossPct": -5.9463
+          "averageLossPct": -5.7001
         },
         {
           "start": "11:00",
           "end": "12:00",
-          "averageReturnPct": -0.4182,
-          "positiveCount": 5,
+          "averageReturnPct": -0.2857,
+          "positiveCount": 6,
           "negativeCount": 7,
           "neutralCount": 0,
-          "averageGainPct": 1.4318,
+          "averageGainPct": 1.4104,
           "averageLossPct": -1.7395
         },
         {
           "start": "12:00",
           "end": "13:00",
-          "averageReturnPct": 0.6919,
-          "positiveCount": 8,
+          "averageReturnPct": 0.799,
+          "positiveCount": 9,
           "negativeCount": 4,
           "neutralCount": 0,
-          "averageGainPct": 1.4623,
+          "averageGainPct": 1.5313,
           "averageLossPct": -0.8488
         },
         {
           "start": "13:00",
           "end": "14:00",
-          "averageReturnPct": 0.6265,
-          "positiveCount": 7,
+          "averageReturnPct": 0.8091,
+          "positiveCount": 8,
           "negativeCount": 5,
           "neutralCount": 0,
-          "averageGainPct": 1.5205,
+          "averageGainPct": 1.7056,
           "averageLossPct": -0.6252
         },
         {
           "start": "14:00",
           "end": "15:00",
-          "averageReturnPct": -0.339,
-          "positiveCount": 4,
+          "averageReturnPct": -0.2963,
+          "positiveCount": 5,
           "negativeCount": 8,
           "neutralCount": 0,
-          "averageGainPct": 1.0925,
+          "averageGainPct": 0.9172,
           "averageLossPct": -1.0547
         },
         {
           "start": "15:00",
           "end": "16:00",
-          "averageReturnPct": 1.8341,
-          "positiveCount": 9,
+          "averageReturnPct": 1.7143,
+          "positiveCount": 10,
           "negativeCount": 3,
           "neutralCount": 0,
-          "averageGainPct": 2.6756,
+          "averageGainPct": 2.4358,
           "averageLossPct": -0.6904
         }
       ]
@@ -165,22 +165,22 @@
         {
           "start": "09:30",
           "end": "10:00",
-          "averageReturnPct": 0.4046,
+          "averageReturnPct": 0.4021,
           "positiveCount": 8,
           "negativeCount": 4,
           "neutralCount": 0,
-          "averageGainPct": 3.127,
+          "averageGainPct": 3.1233,
           "averageLossPct": -5.0402
         },
         {
           "start": "10:00",
           "end": "11:00",
-          "averageReturnPct": -1.3185,
-          "positiveCount": 5,
-          "negativeCount": 7,
+          "averageReturnPct": -1.285,
+          "positiveCount": 6,
+          "negativeCount": 6,
           "neutralCount": 0,
-          "averageGainPct": 3.4317,
-          "averageLossPct": -4.7115
+          "averageGainPct": 2.897,
+          "averageLossPct": -5.467
         },
         {
           "start": "11:00",
@@ -195,11 +195,11 @@
         {
           "start": "12:00",
           "end": "13:00",
-          "averageReturnPct": 1.0384,
+          "averageReturnPct": 1.0871,
           "positiveCount": 8,
           "negativeCount": 4,
           "neutralCount": 0,
-          "averageGainPct": 2.0431,
+          "averageGainPct": 2.116,
           "averageLossPct": -0.9708
         },
         {
@@ -215,12 +215,12 @@
         {
           "start": "14:00",
           "end": "15:00",
-          "averageReturnPct": 0.0949,
+          "averageReturnPct": 0.1364,
           "positiveCount": 6,
           "negativeCount": 6,
           "neutralCount": 0,
-          "averageGainPct": 1.4818,
-          "averageLossPct": -1.2921
+          "averageGainPct": 1.5772,
+          "averageLossPct": -1.3045
         },
         {
           "start": "15:00",
@@ -262,11 +262,11 @@
         {
           "start": "11:00",
           "end": "12:00",
-          "averageReturnPct": 0.1746,
+          "averageReturnPct": 0.17,
           "positiveCount": 5,
           "negativeCount": 6,
           "neutralCount": 0,
-          "averageGainPct": 3.0813,
+          "averageGainPct": 3.0711,
           "averageLossPct": -2.2476
         },
         {
@@ -319,22 +319,22 @@
         {
           "start": "09:30",
           "end": "10:00",
-          "averageReturnPct": -0.2496,
+          "averageReturnPct": -0.2685,
           "positiveCount": 4,
           "negativeCount": 7,
           "neutralCount": 0,
           "averageGainPct": 5.3832,
-          "averageLossPct": -3.4683
+          "averageLossPct": -3.4981
         },
         {
           "start": "10:00",
           "end": "11:00",
-          "averageReturnPct": -3.2026,
+          "averageReturnPct": -3.236,
           "positiveCount": 4,
           "negativeCount": 7,
           "neutralCount": 0,
           "averageGainPct": 1.5862,
-          "averageLossPct": -5.939
+          "averageLossPct": -5.9915
         },
         {
           "start": "11:00",
@@ -349,11 +349,11 @@
         {
           "start": "12:00",
           "end": "13:00",
-          "averageReturnPct": -1.087,
+          "averageReturnPct": -1.0843,
           "positiveCount": 4,
           "negativeCount": 7,
           "neutralCount": 0,
-          "averageGainPct": 0.7225,
+          "averageGainPct": 0.73,
           "averageLossPct": -2.121
         },
         {
@@ -379,11 +379,11 @@
         {
           "start": "15:00",
           "end": "16:00",
-          "averageReturnPct": 0.2976,
+          "averageReturnPct": 0.2974,
           "positiveCount": 5,
           "negativeCount": 6,
           "neutralCount": 0,
-          "averageGainPct": 2.802,
+          "averageGainPct": 2.8015,
           "averageLossPct": -1.7893
         }
       ]
