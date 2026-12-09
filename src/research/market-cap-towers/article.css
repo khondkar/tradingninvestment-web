@@ -1,0 +1,74 @@
+.tower-story { --ink:#14272c; --muted:#435f63; --green:#08645f; --line:#cad8d5; background:#fafbf8; color:var(--ink); font:1rem/1.55 system-ui,sans-serif; text-align:left; color-scheme:light; }
+.tower-story * { box-sizing:border-box }
+.tower-shell { max-width:1150px; margin:auto; padding:24px clamp(16px,4vw,56px) 64px }
+.tower-story h1,.tower-story h2,.tower-story h3,.tower-story p,.tower-story figure { margin:0; color:inherit }
+.tower-story h1,.tower-story h2,.tower-story .tower-deck { font-family:Georgia,serif; text-wrap:pretty }
+.tower-story h1 { font-size:clamp(2.55rem,6.8vw,5.3rem); line-height:1.02; letter-spacing:-.05em; font-weight:500; text-wrap:balance; max-width:20ch; margin:12px 0 16px }
+.tower-story h2 { font-size:clamp(1.8rem,3.5vw,2.85rem); line-height:1.12; letter-spacing:-.035em; font-weight:500 }
+.tower-story a { color:var(--green); text-underline-offset:.18em }
+.tower-story a:focus-visible,.tower-story summary:focus-visible { outline:3px solid #b77817; outline-offset:3px }
+.tower-category,.tower-year,.tower-years strong { font-weight:700; font-size:.88rem; color:var(--green); letter-spacing:.04em }
+.tower-category { text-decoration:none; border-bottom:2px solid var(--green) }
+.tower-story .tower-deck { font-size:clamp(1.17rem,2.3vw,1.6rem); line-height:1.45; max-width:52ch }
+.tower-story .tower-byline { margin:16px 0 24px; color:var(--muted); font-size:.94rem }
+.tower-byline span { padding:0 4px }
+.tower-baseline,.tower-period,.tower-notes { padding:24px 0 30px; border-top:1px solid var(--line) }
+.tower-story .tower-baseline>p,.tower-story .tower-period>p,.tower-story .tower-notes>p { font:1.16rem/1.56 Georgia,serif; max-width:68ch; margin:10px 0 18px }
+.tower-data figure { background:#0e1c24; border-radius:8px 8px 0 0; overflow:hidden }
+.tower-data figure>a { display:block }
+.tower-data img { display:block; width:100%; height:auto; margin:0 }
+.tower-data figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 10px; padding:8px 14px; color:#e5ecea; background:#142a30; font-size:.88rem }
+.tower-data figcaption a { color:#a4edcf; font-weight:600 }
+.tower-chart-actions { display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px }
+.tower-chart-actions a { display:inline-flex; min-height:44px; align-items:center }
+.tower-chart-actions .tower-download { padding:0 14px; background:#b3efd0; color:#10362d; border-radius:5px; text-decoration:none }
+.tower-chart-actions .tower-download:hover { background:#d4f7e4 }
+.tower-embed { min-width:0 }
+.tower-embed summary,.tower-embed-panel button { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; border:1px solid #8bbcb2; border-radius:5px; color:#e6f7f2; font:600 .9rem/1.2 system-ui,sans-serif; background:transparent; cursor:pointer }
+.tower-embed summary { list-style:none }
+.tower-embed summary::-webkit-details-marker { display:none }
+.tower-embed[open] { flex:1 1 100% }
+.tower-chart-actions:has(.tower-embed[open]) { flex-basis:100% }
+.tower-embed-panel { padding:12px 0 4px; color:#f0f7f5 }
+.tower-embed-panel label { display:block; margin-bottom:6px }
+.tower-embed-panel textarea { display:block; width:100%; min-width:0; padding:8px; margin-bottom:8px; border:1px solid #9fb9b4; border-radius:4px; font:1rem/1.4 monospace; background:white; color:#162b2a; resize:vertical }
+.tower-embed-panel button { background:#c3f1dc; color:#14392d }
+.tower-embed-panel [role="status"] { margin-left:10px }
+.tower-data > details { border:1px solid var(--line); background:#fff; border-radius:0 0 8px 8px; overflow:hidden }
+.tower-data > details > summary { cursor:pointer; padding:11px 14px; min-height:44px; color:var(--green); font-weight:650 }
+.tower-data table { width:100%; border-collapse:collapse; font:1rem/1.4 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+.tower-data table caption { text-align:left; font-size:.9rem; color:var(--muted); padding:8px 12px }
+.tower-data th,.tower-data td { padding:8px 10px; border-top:1px solid var(--line); text-align:left; white-space:normal }
+.tower-data thead th { font-size:.86rem; background:#edf4f1 }
+.tower-data tbody th { font-weight:550 }
+.tower-data th:last-child,.tower-data td:last-child { text-align:right; white-space:nowrap }
+.tower-data tr td:first-child { color:var(--muted); width:3.5em }
+.tower-years { margin:0 0 18px }
+.tower-years div { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin-top:8px }
+.tower-years a { display:grid; place-items:center; min-height:44px; border:1px solid var(--line); border-radius:4px; background:white; text-decoration:none; font-weight:650; font-size:.95rem }
+.tower-years a:hover,.tower-years a:focus-visible { background:#e2f1e8 }
+.tower-tools { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px }
+.tower-tools a { display:inline-flex; align-items:center; min-height:44px; padding:6px 15px; border:1px solid var(--green); border-radius:5px; text-decoration:none; font-weight:650 }
+.tower-tools a:first-child { background:var(--green); color:white }
+.tower-tools a:hover,.tower-reading a:hover { text-decoration:underline }
+.tower-video iframe { display:block; width:100%; height:auto; aspect-ratio:16/9; border:0; border-radius:8px; background:#0c1a23 }
+.tower-video figcaption { font-size:.9rem; text-align:right }
+.tower-video figcaption a { display:inline-flex; align-items:center; min-height:44px }
+.tower-reading { margin:0 0 22px; padding:12px 16px; border-left:3px solid var(--green); background:#eef4ef; font-size:1rem }
+.tower-reading ul { display:flex; flex-wrap:wrap; gap:0 24px; padding:0; margin:2px 0 0; list-style:none }
+.tower-reading a { display:inline-flex; align-items:center; min-height:44px }
+.tower-year { display:block; margin-bottom:6px }
+.tower-period { scroll-margin-top:80px }
+.tower-notes h3 { margin:20px 0 0; font-size:1.15rem }
+.tower-notes ul { padding-left:1.25em }
+.tower-notes li { padding:3px 0 }
+@media(min-width:840px) {
+  .tower-shell { padding-top:36px }
+  .tower-baseline { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr); column-gap:36px; align-content:start; padding:30px 0 36px }
+  .tower-baseline h2,.tower-baseline>p { grid-column:1 }
+  .tower-baseline .tower-data { grid-column:2; grid-row:1/4 }
+  .tower-body { display:grid; grid-template-columns:142px minmax(0,1fr); gap:clamp(24px,4vw,60px) }
+  .tower-years { position:sticky; top:80px; align-self:start; padding-top:24px; border-top:1px solid var(--line) }
+  .tower-years div { grid-template-columns:repeat(2,1fr) }
+  .tower-period { padding:30px 0 38px }
+}

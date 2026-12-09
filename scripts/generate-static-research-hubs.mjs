@@ -13,6 +13,7 @@ const vite = await createServer({ root, server: { middlewareMode: true }, appTyp
 let graph
 let App
 let backtest
+let marketCap
 let nasdaqOpen
 let january
 let januaryVideo
@@ -32,6 +33,8 @@ try {
   author = (await vite.ssrLoadModule('/src/research/author.ts')).kamalResearchAuthor
   App = appModule.default
   await appModule.prepareApp('/research/archive/')
+  marketCap = (await vite.ssrLoadModule('/src/research/market-cap-towers/publication.ts')).marketCapPublication
+  await appModule.prepareApp(marketCap.path)
   nasdaqOpen = await vite.ssrLoadModule('/src/research/nasdaq-dec7/publication.ts')
   await appModule.prepareApp(nasdaqOpen.nasdaqOpenPublication.path)
   const outlook = await vite.ssrLoadModule('/src/research/january-2027/publication.ts')
@@ -137,7 +140,25 @@ const nasdaqHead = `<title>${escape(nasdaqArticle.title)}</title><link rel="cano
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${nasdaqImage}">
 <meta name="twitter:title" content="${escape(nasdaqArticle.title)}"><meta name="twitter:description" content="${escape(nasdaqArticle.description)}">
 <script type="application/ld+json">${JSON.stringify(nasdaqSchema)}</script>`
+const marketCapUrl = origin + marketCap.path
+const marketCapImage = origin + marketCap.image
+const marketCapSchema = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting',
+  headline: marketCap.title, description: marketCap.description, mainEntityOfPage: marketCapUrl,
+  datePublished: marketCap.publishedAt, dateModified: marketCap.modifiedAt, image: marketCapImage, inLanguage: 'en-US',
+  author: { '@type': 'Person', name: author.name, url: origin + author.url },
+  publisher: { '@type': 'Organization', name: 'TradingNInvestment', url: origin },
+}
+const marketCapHead = `<title>${escape(marketCap.title)}</title><link rel="canonical" href="${marketCapUrl}">
+<meta name="description" content="${escape(marketCap.description)}"><meta name="author" content="${escape(author.name)}">
+<meta property="og:type" content="article"><meta property="og:url" content="${marketCapUrl}">
+<meta property="og:title" content="${escape(marketCap.title)}"><meta property="og:description" content="${escape(marketCap.description)}">
+<meta property="article:published_time" content="${marketCap.publishedAt}"><meta property="article:modified_time" content="${marketCap.modifiedAt}"><meta property="og:image" content="${marketCapImage}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${marketCapImage}">
+<meta name="twitter:title" content="${escape(marketCap.title)}"><meta name="twitter:description" content="${escape(marketCap.description)}">
+<script type="application/ld+json">${JSON.stringify(marketCapSchema)}</script>`
 for (const [route, head, marker] of [
+  [marketCap.path, marketCapHead, 'The 1929 starting line'],
   [nasdaqArticle.path, nasdaqHead, 'Three Nasdaq levels to watch into the close'],
   [january.path, januaryHead, 'January downside risk'],
   ['/qqq-vs-tqqq-dca-vs-buy-and-hold/', fs.readFileSync(path.join(root, 'src/pages/QqqTqqqDcaHead.html'), 'utf8'), 'How $12,000 Became $285,705'],

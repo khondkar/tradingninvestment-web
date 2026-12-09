@@ -1,4 +1,10 @@
 {
+  "/top-10-us-companies-by-market-cap-by-decade/": {
+    "homepagePlacement": "regular",
+    "image": "/research-media/market-cap-towers/2026-social.jpg",
+    "socialImage": "/research-media/market-cap-towers/2026-social.jpg",
+    "socialImageAlt": "Ten towers rank the largest U.S. companies on December 4, 2026, from Broadcom at $1.51 trillion to Apple at $5.03 trillion."
+  },
   "/average-stock-market-return/": {
     "homepagePlacement": "featured"
   },

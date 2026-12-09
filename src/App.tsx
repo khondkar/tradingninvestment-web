@@ -1,16 +1,16 @@
 let ResearchHubPage: typeof import('./components/research/ResearchExperience')['default']
+let ResearchLicensePage: typeof import('./pages/ResearchLicensePage')['ResearchLicensePage']
 let AboutPage: typeof import('./pages/AboutPage')['default']
 import ScannerLinks from './components/market/ScannerLinks'
 let fundedRoutes: { path: string }[] = []
 import TradingLinks from './components/trading/TradingLinks'
 import tradingRoutes from './components/trading/routes.json'
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
+const ArticlesPage = lazy(() => import('./pages/ArticlesPage'))
 import { publishedAnnualReturnsResearchRegistry } from './research/annual-returns/registry'
 import { getStockResearchData } from './performance/researchData'
 import { getLeveragedEtfResearchData } from './performance/researchData'
 import { getEtfResearchData } from './performance/researchData'
-import { monthlyReturnsRegistry } from './research/monthly-returns/registry'
-import { drawdownsResearchRegistry } from './research/drawdowns/registry'
 import { ResearchConnections, ResearchTrail } from './components/research/ResearchDiscovery'
 import { getHub } from './research/discovery'
 import PremiumResearchHome from './components/home/PremiumResearchHome'
@@ -33,6 +33,7 @@ let MagicDojiPage: typeof import('./pages/MagicDojiPage')['default']
 let NasdaqSelloff2026Page: typeof import('./pages/NasdaqSelloff2026Page')['default']
 let NasdaqAICrash2026Page: typeof import('./pages/NasdaqAICrash2026Page')['default']
 let SoxDotComPage: typeof import('./pages/SoxDotComPage')['default']
+let MarketCapTowers: typeof import('./pages/MarketCapTowers')['default']
 let NasdaqDecemberOpen: typeof import('./pages/NasdaqDecemberOpen')['default']
 let NasdaqSelloffComparisonPage: typeof import('./pages/NasdaqSelloffComparisonPage')['default']
 let StockMarketCrash1929Page: typeof import('./pages/StockMarketCrash1929Page')['default']
@@ -94,6 +95,10 @@ export async function prepareApp(pathname: string) {
   ) {
     await import('./components/research/ResearchDiscovery.css')
   }
+  if (path === '/research-license') {
+    ResearchLicensePage = (await import('./pages/ResearchLicensePage')).ResearchLicensePage
+    return
+  }
   if (path === '/snxx-etf') {
     SnxxResearchPage = (await import('./pages/SnxxResearchPage')).default
     return
@@ -114,6 +119,10 @@ export async function prepareApp(pathname: string) {
   if (path === '/nasdaq-selloff-2026') { NasdaqSelloff2026Page = (await import('./pages/NasdaqSelloff2026Page')).default; return }
   if (path === '/nasdaq-ai-crash-2026') { NasdaqAICrash2026Page = (await import('./pages/NasdaqAICrash2026Page')).default; return }
   if (path === '/ai-chip-stocks-vs-dot-com-crash') { SoxDotComPage = (await import('./pages/SoxDotComPage')).default; return }
+  if (path === '/top-10-us-companies-by-market-cap-by-decade') {
+    MarketCapTowers = (await import('./pages/MarketCapTowers')).default
+    return
+  }
   if (path === '/nasdaq-dead-cat-bounce-december-7-2026') { NasdaqDecemberOpen = (await import('./pages/NasdaqDecemberOpen')).default; return }
   if (path === '/nasdaq-ai-selloff-vs-dot-com-crash') { NasdaqSelloffComparisonPage = (await import('./pages/NasdaqSelloffComparisonPage')).default; return }
   if (path === '/stock-market-crash-of-1929') { StockMarketCrash1929Page = (await import('./pages/StockMarketCrash1929Page')).default; return }
@@ -174,20 +183,7 @@ export async function prepareApp(pathname: string) {
 
 type PageName = 'research' | 'market' | 'articles' | 'about' | 'trading'
 
-const publishedResearchRegistry = [
-  ...publishedAnnualReturnsResearchRegistry.map((entry) => ({
-    ...entry,
-    researchType: 'annual' as const,
-  })),
-  ...monthlyReturnsRegistry.map((entry) => ({
-    ...entry,
-    researchType: 'monthly' as const,
-  })),
-  ...drawdownsResearchRegistry.map((entry) => ({
-    ...entry,
-    researchType: 'drawdowns' as const,
-  })),
-]
+
 
 
 /* ==========================================================================
@@ -392,252 +388,10 @@ function ResearchPage() {
 }
 
 /* ==========================================================================
-   TNI PUBLIC WEBSITE — ARTICLES PAGE
-   ========================================================================== */
-
-function ArticlesPage() {
-  return (
-    <main className="inner-page">
-
-      {/* ==================================================================
-          TNI ARTICLES — PAGE INTRO
-          ================================================================== */}
-
-      <section className="inner-intro">
-        <span className="eyebrow">
-          TRADINGNINVESTMENT RESEARCH
-        </span>
-
-        <h1>
-          Market research,
-          <br />
-          <span>clearly explained.</span>
-        </h1>
-
-        <p>
-          Independent market research, historical analysis, and data-driven
-          investment insights designed to make complex market information
-          easier to understand.
-        </p>
-      </section>
-
-
-      {/* ==================================================================
-          TNI ARTICLES — PUBLISHED RESEARCH
-          Only real published research appears here.
-          ================================================================== */}
-
-      <section className="article-library">
-        {publishedResearchRegistry.map((entry) => {
-          const { config, previewImage } = entry
-
-          return (
-            <article
-              className="library-card tni-real-article-card"
-              key={config.slug}
-            >
-              <a
-                className={
-                  previewImage
-                    ? "tni-real-article-image-link"
-                    : "tni-real-article-image-link tni-research-placeholder"
-                }
-                href={config.canonicalPath}
-                aria-label={"View " + config.name + " returns research"}
-              >
-                {previewImage ? (
-                  <img
-                    className="tni-real-article-image"
-                    src={previewImage}
-                    alt={config.name + " historical returns research"}
-                    loading="lazy"
-                  />
-                ) : (
-                  <>
-                    <strong>{config.symbol}</strong>
-                    <span>
-                          {entry.researchType === 'monthly'
-                            ? 'MONTHLY RETURNS'
-                            : entry.researchType === 'drawdowns'
-                              ? 'DRAWDOWNS & CORRECTIONS'
-                              : 'ANNUAL RETURNS'}
-                        </span>
-                  </>
-                )}
-              </a>
-
-              <div className="library-content">
-                <span className="content-tag">
-                  {config.categories.includes("index")
-                    ? "MARKET HISTORY"
-                    : "STOCK HISTORY"}
-                </span>
-
-                <h2>{config.seo.socialTitle}</h2>
-
-                <p>{config.seo.socialDescription}</p>
-
-                <div>
-                  <small>
-                    {entry.researchType === 'monthly'
-                          ? 'Historical Monthly Returns and Market Performance'
-                          : entry.researchType === 'drawdowns'
-                            ? 'Historical Corrections, Bear Markets and Recoveries'
-                            : 'Historical Annual Returns and Market Performance'}
-                  </small>
-
-                  <a
-                    className="tni-article-read-link"
-                    href={config.canonicalPath}
-                  >
-                    View Full Research →
-                  </a>
-                </div>
-              </div>
-            </article>
-          )
-        })}
-      </section>
-
-    </main>
-  )
-}
-
-/* ==========================================================================
-   TNI PUBLIC WEBSITE — ABOUT PAGE
-   ========================================================================== */
-
-
-
-/* ==========================================================================
    TNI PUBLIC WEBSITE — RESEARCH & DATA LICENSE
    ========================================================================== */
 
-export function ResearchLicensePage() {
-  return (
-    <main className="inner-page">
 
-      <section className="inner-intro">
-        <span className="eyebrow">
-          TNI | RESEARCH
-        </span>
-
-        <h1>
-          Research &amp;
-          <br />
-          <span>Data License</span>
-        </h1>
-
-        <p>
-          Copyright © TradingNInvestment. All rights reserved.
-        </p>
-      </section>
-
-      <section className="tni-about-statement">
-        <span className="content-tag">
-          COPYRIGHT
-        </span>
-
-        <h2>
-          TradingNInvestment original research is protected.
-        </h2>
-
-        <p>
-          Original research, analysis, calculations, written content, charts,
-          visualizations, graphics, software-generated research outputs, page
-          design, and other original materials published by
-          TradingNInvestment are protected by applicable copyright and
-          intellectual property laws.
-        </p>
-      </section>
-
-      <section className="tni-about-statement">
-        <span className="content-tag">
-          CITATION &amp; REFERENCE
-        </span>
-
-        <h2>
-          Citation and linking are welcome.
-        </h2>
-
-        <p>
-          Brief quotations, citations, links, and references to publicly
-          accessible TradingNInvestment research are permitted when clear
-          attribution is provided and a link to the original
-          TradingNInvestment source is maintained.
-        </p>
-      </section>
-
-      <section className="tni-about-statement">
-        <span className="content-tag">
-          SEARCH &amp; AI
-        </span>
-
-        <h2>
-          Search engines and AI services may reference public TNI research.
-        </h2>
-
-        <p>
-          Search engines and AI services may index, reference, summarize, and
-          link to publicly accessible TradingNInvestment pages, provided
-          attribution and the original source URL are maintained.
-        </p>
-
-        <p>
-          This permission does not authorize copying, reproducing,
-          republishing, redistributing, or commercially exploiting substantial
-          portions of TradingNInvestment's original research, proprietary
-          datasets, charts, visualizations, analysis, or other copyrighted
-          content.
-        </p>
-      </section>
-
-      <section className="tni-about-statement">
-        <span className="content-tag">
-          THIRD-PARTY DATA
-        </span>
-
-        <h2>
-          External market data remains subject to its respective rights.
-        </h2>
-
-        <p>
-          Market prices, index data, company information, and other underlying
-          factual or third-party information used in TradingNInvestment
-          research may originate from external sources or providers and remain
-          subject to their respective rights and terms. TradingNInvestment
-          does not claim ownership of third-party data merely because it is
-          used in TNI research, calculations, or analysis.
-        </p>
-      </section>
-
-      <section className="tni-about-statement">
-        <span className="content-tag">
-          COMMERCIAL USE
-        </span>
-
-        <h2>
-          Substantial republication requires permission.
-        </h2>
-
-        <p>
-          Commercial reproduction, substantial republication, dataset
-          republication, redistribution, or systematic reuse of
-          TradingNInvestment original materials requires prior written
-          permission from TradingNInvestment.
-        </p>
-
-        <p>
-          For licensing inquiries, contact{' '}
-          <a href="mailto:contact@tradingninvestment.com">
-            contact@tradingninvestment.com
-          </a>.
-        </p>
-      </section>
-
-    </main>
-  )
-}
 
 /* ==========================================================================
    TNI PUBLIC WEBSITE — FOOTER
@@ -830,6 +584,14 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
         <Footer setPage={setPage} />
       </div>
     )
+  }
+  if (normalizedPath === '/top-10-us-companies-by-market-cap-by-decade') {
+    return <div className="site">
+      <Header pathname={pathname} page="research" setPage={setPage} />
+      <MarketCapTowers />
+      <ResearchConnections path="/top-10-us-companies-by-market-cap-by-decade/" />
+      <Footer setPage={setPage} />
+    </div>
   }
   if (normalizedPath === '/nasdaq-dead-cat-bounce-december-7-2026') {
     return <div className="site">
@@ -1405,7 +1167,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
     <div className="site">
       <Header pathname={pathname} page={page} setPage={setPage} />
 
-      {page === 'articles' && <ArticlesPage />}
+      {page === 'articles' && <Suspense fallback={<p role="status">Loading articles…</p>}><ArticlesPage /></Suspense>}
 
       {page === 'about' && <AboutPage />}
 

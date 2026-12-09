@@ -41,7 +41,7 @@ let ResearchLicensePage
 
 try {
   ;({ ResearchLicensePage } =
-    await vite.ssrLoadModule('/src/App.tsx'))
+    await vite.ssrLoadModule('/src/pages/ResearchLicensePage.tsx'))
 } finally {
   await vite.close()
 }

@@ -1,3 +1,4 @@
+import { marketCapPublication } from './market-cap-towers/publication'
 import { nasdaqOpenPublication } from './nasdaq-dec7/publication'
 import { januaryPublication } from './january-2027/publication'
 import { backtestPublication } from './qqq-qld-tqqq/publication'
@@ -20,6 +21,10 @@ import type { ResearchItem } from './discovery'
 // }
 
 export const additionalPublications: ResearchItem[] = [
+  {
+    ...marketCapPublication, name: 'U.S. market leaders', symbol: '',
+    categories: ['market-history', 'comparison'], kind: 'article', topics: ['history', 'comparisons'],
+  },
   {
     ...nasdaqOpenPublication,
     name: 'Nasdaq Composite', symbol: 'IXIC', categories: ['index', 'nasdaq', 'drawdowns', 'market-crash', 'trading'],

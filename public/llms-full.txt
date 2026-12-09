@@ -315,3 +315,10 @@ Type: annual
 Subject: ProShares UltraPro S&P500
 Symbol: UPRO
 Description: Compare UPRO, TQQQ and SPY over matching dates: historical returns, maximum drawdowns and time from the low to recovery.
+
+## The 10 Most Valuable U.S. Companies by Decade, 1920–2026
+
+URL: https://tradingninvestment.com/top-10-us-companies-by-market-cap-by-decade/
+Type: article
+Subject: U.S. market leaders
+Description: From the telephone boom of 1920 to Apple at $5 trillion in 2026, explore the ten biggest U.S. companies by market cap. The first full ranking is from 1929.
