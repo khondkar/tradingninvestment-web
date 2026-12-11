@@ -18,16 +18,16 @@
     "month": 12,
     "month_name": "December",
     "label": "December 2026 MTD",
-    "return_pct": -1.6987,
-    "through_date": "2026-12-09"
+    "return_pct": -4.6769,
+    "through_date": "2026-12-10"
   },
   "current_month_risk": {
     "month": 12,
     "month_name": "December",
-    "through_date": "2026-12-09",
+    "through_date": "2026-12-10",
     "previous_month_end_close": 24479.2109,
-    "current_max_drawdown_pct": -3.9275,
-    "current_adverse_excursion_pct": -3.2854,
+    "current_max_drawdown_pct": -5.9101,
+    "current_adverse_excursion_pct": -4.8038,
     "historical_observations": 54,
     "average_max_drawdown_pct": -4.6044,
     "median_max_drawdown_pct": -4.0537,
@@ -37,7 +37,7 @@
     "median_adverse_excursion_pct": -2.3446,
     "worst_adverse_excursion_pct": -15.5564,
     "worst_adverse_excursion_year": 2018,
-    "drawdown_percentile": 55.56
+    "drawdown_percentile": 20.37
   },
   "leaders": {
     "highest_positive_frequency": {
@@ -4849,7 +4849,7 @@
       "year": 2026,
       "month": 12,
       "month_name": "December",
-      "value": -1.6987,
+      "value": -4.6769,
       "status": "negative"
     }
   ]
