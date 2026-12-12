@@ -5,6 +5,7 @@ import { monthlyReturnsRegistry } from './monthly-returns/registry'
 import { drawdownsResearchRegistry } from './drawdowns/registry'
 import { additionalPublications } from './additional-publications'
 import { backtestPublication } from './qqq-qld-tqqq/publication'
+import { paydayPublication } from './tqqq-payday/publication'
 
 export type ResearchItem = {
   slug: string
@@ -259,6 +260,12 @@ export function getItemHubs(item: ResearchItem) {
 
 export function getRelatedItems(item: ResearchItem, limit = 3) {
   const curatedPaths: Record<string, string[]> = {
+    [backtestPublication.path]: [paydayPublication.path],
+    [paydayPublication.path]: [
+      '/stock-market-historical-returns/',
+      '/100-years-dow-jones-industrial-average-djia-events-history-chart/',
+      '/nasdaq-historical-annual-returns/',
+    ],
     '/tqqq-returns/': [backtestPublication.path],
     '/qqq-returns/': [backtestPublication.path],
     '/sp-500-monthly-returns/': [backtestPublication.path],

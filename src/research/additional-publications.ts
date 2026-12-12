@@ -2,6 +2,7 @@ import { marketCapPublication } from './market-cap-towers/publication'
 import { nasdaqOpenPublication } from './nasdaq-dec7/publication'
 import { januaryPublication } from './january-2027/publication'
 import { backtestPublication } from './qqq-qld-tqqq/publication'
+import { paydayPublication } from './tqqq-payday/publication'
 import type { ResearchItem } from './discovery'
 
 // Register a new article once its canonical page has been published. The
@@ -21,6 +22,10 @@ import type { ResearchItem } from './discovery'
 // }
 
 export const additionalPublications: ResearchItem[] = [
+  {
+    ...paydayPublication, name: 'QQQ, QLD and TQQQ', symbol: 'TQQQ', additionalEtfSymbols: ['QQQ', 'QLD'],
+    kind: 'article', categories: ['etf', 'leveraged-etf', 'nasdaq', 'comparison'], topics: ['comparisons', 'risk'],
+  },
   {
     ...marketCapPublication, name: 'U.S. market leaders', symbol: '',
     categories: ['market-history', 'comparison'], kind: 'article', topics: ['history', 'comparisons'],
