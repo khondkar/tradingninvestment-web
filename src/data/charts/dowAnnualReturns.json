@@ -31,9 +31,9 @@
   "current_year": {
     "year": 2026,
     "label": "2026 YTD",
-    "return_pct": 2.26,
-    "through_date": "2026-12-10",
-    "close": 49148.59,
+    "return_pct": 1.94,
+    "through_date": "2026-12-11",
+    "close": 48993.88,
     "prior_year_close": 48063.29
   },
   "data": [
@@ -669,7 +669,7 @@
     },
     {
       "year": 2026,
-      "value": 2.2581,
+      "value": 1.9362,
       "label": "2026 YTD",
       "status": "positive"
     }
