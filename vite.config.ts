@@ -1,3 +1,4 @@
+import { dowHistory } from './scripts/dow-history.ts'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -5,6 +6,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [
     react(),
+    dowHistory(),
     {
       name: 'serve-etf-comparison-in-dev',
       configureServer(server) {

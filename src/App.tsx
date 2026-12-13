@@ -39,6 +39,8 @@ let NasdaqSelloffComparisonPage: typeof import('./pages/NasdaqSelloffComparisonP
 let StockMarketCrash1929Page: typeof import('./pages/StockMarketCrash1929Page')['default']
 let SP500ReturnsPage: typeof import('./pages/SP500ReturnsPage')['default']
 let AverageStockMarketReturnPage: typeof import('./pages/AverageStockMarketReturnPage')['default']
+const dowHistoryPath = '/100-years-dow-jones-industrial-average-djia-events-history-chart'
+let DowHistoricalArticle: typeof import('./pages/DowHistoricalArticle')['default']
 let DowReturnsPage: typeof import('./pages/DowReturnsPage')['default']
 let NasdaqReturnsPage: typeof import('./pages/NasdaqReturnsPage')['default']
 let SP500MonthlyReturnsPage: typeof import('./pages/SP500MonthlyReturnsPage')['default']
@@ -133,6 +135,10 @@ export async function prepareApp(pathname: string) {
   if (path === '/stock-market-today') { StockMarketTodayPage = (await import('./pages/StockMarketTodayPage')).default; return }
   if (path === '/sp-500-returns') { SP500ReturnsPage = (await import('./pages/SP500ReturnsPage')).default; return }
   if (path === '/average-stock-market-return') { AverageStockMarketReturnPage = (await import('./pages/AverageStockMarketReturnPage')).default; return }
+  if (path === dowHistoryPath || path === dowHistoryPath + '/index.html') {
+    DowHistoricalArticle = (await import('./pages/DowHistoricalArticle')).default
+    return
+  }
   if (path === '/stock-market-historical-returns') { DowReturnsPage = (await import('./pages/DowReturnsPage')).default; return }
   if (path === '/sp-500-monthly-returns') { SP500MonthlyReturnsPage = (await import('./pages/SP500MonthlyReturnsPage')).default; return }
   if (path === '/stock-market-prediction-january-2027') { January2027Outlook = (await import('./pages/January2027Outlook')).default; return }
@@ -743,6 +749,18 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   // Legacy canonical URL preserved:
   // /stock-market-historical-returns/
   // ========================================================================
+
+  if (normalizedPath === dowHistoryPath || normalizedPath === dowHistoryPath + '/index.html') {
+    return (
+      <div className="site">
+        <Header pathname={pathname} page="research" setPage={setPage} />
+        <ResearchTrail path={dowHistoryPath + '/'} />
+        <DowHistoricalArticle />
+        <ResearchConnections path={dowHistoryPath + '/'} />
+        <Footer setPage={setPage} />
+      </div>
+    )
+  }
 
   if (normalizedPath === '/stock-market-historical-returns') {
     return (

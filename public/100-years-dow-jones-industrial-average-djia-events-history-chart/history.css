@@ -1,0 +1,356 @@
+#history {
+  color-scheme:light;
+  --ink:#102844;--muted:#51667b;--blue:#145bba;--pale:#eaf3ff;--line:#d9e3ed;
+  --up:#087b63;--down:#be3b2b;
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);letter-spacing:0;text-align:left;
+}
+#history,#history * {box-sizing:border-box}
+html[data-chart-only] body {margin:0;background:white}
+#history [hidden] {display:none!important}
+:where(#history).container {max-width:1232px;margin:0 auto;padding-inline:32px}
+:where(#history) .topline,:where(#history) .footline,:where(#history) .event-head,:where(#history) .event-bottom {display:flex;align-items:center;justify-content:space-between;gap:16px}
+:where(#history).container a {color:var(--blue);text-underline-offset:3px}
+:where(#history) .footline a,:where(#history) .scope a {font-weight:600;text-decoration:none}
+:where(#history).container a:hover {text-decoration:underline}
+:where(#history) .intro {margin:30px 0 21px}
+:where(#history) .kicker {font-weight:750;color:var(--blue);font-size:12px;letter-spacing:1.7px;text-transform:uppercase}
+:where(#history) .kicker span {color:#8399b3;padding:0 6px}
+:where(#history) h1,:where(#history) h2,:where(#history) p {margin:0}
+:where(#history) h1,:where(#history) h2,:where(#history) h3 {color:var(--ink);font-family:inherit;font-weight:750}
+:where(#history) h1 {font-size:clamp(36px,4.3vw,56px);letter-spacing:-.045em;line-height:1.14;margin:6px 0 10px}
+:where(#history) h1 span {font-weight:400;letter-spacing:-.045em;color:#496889;white-space:nowrap;margin-left:.13em}
+:where(#history) .intro p {font-size:18px;color:var(--muted)}
+:where(#history).container :is(button,select,input) {font:inherit;color:inherit;border:0;background:transparent;border-radius:7px}
+:where(#history).container :is(select,button,summary) {cursor:pointer}
+:where(#history).container :focus-visible {outline:3px solid #448cf2;outline-offset:3px}
+:where(#history).container button:disabled {cursor:default;color:#95a7bc}
+:where(#history) .explorer {border:1px solid #d5e0eb;border-radius:19px;background:white;box-shadow:0 5px 21px #203b5a08;scroll-margin-top:126px}
+:where(#history) .topline {padding:18px 26px;border-bottom:1px solid var(--line)}
+:where(#history) .switch {display:flex;gap:4px;background:#edf2f8;border-radius:11px;padding:4px}
+:where(#history) .switch button {display:flex;align-items:center;justify-content:center;gap:9px;font-weight:650;min-height:42px;padding:7px 19px;color:#395570}
+:where(#history) .switch button[aria-pressed=true] {background:#133c6d;color:white;box-shadow:0 1px 4px #172c4933}
+:where(#history) .switch svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.3}
+:where(#history) .asof {font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+:where(#history) .toolbar,:where(#history) #presets,:where(#history) .limits,:where(#history) .step,:where(#history) .scope,:where(#history) .filters,:where(#history) #legend,:where(#history) #scale-label {display:flex;align-items:center}
+:where(#history) .toolbar {padding:16px 26px 0;gap:20px;font-size:15px}
+:where(#history) #presets {gap:4px}
+:where(#history) #presets button {min-width:50px;min-height:36px;font-weight:650;padding:6px 11px}
+:where(#history) #presets button[aria-pressed=true],:where(#history) #presets button:hover,:where(#history) .step button:not(:disabled):hover {color:var(--blue);background:var(--pale)}
+:where(#history) .limits,:where(#history) .step,:where(#history) .filters {gap:8px}
+:where(#history) .limits select,:where(#history) .step select,:where(#history) .filters :is(input,select) {border:1px solid #ccd8e3;background:white;min-height:37px;padding:4px 9px;font-weight:600}
+:where(#history) #scale-label,:where(#history) #legend {margin-left:auto;gap:7px;font-weight:550;color:#39536c}
+:where(#history) #scale-label {cursor:pointer}
+:where(#history) #log {width:18px;height:18px;accent-color:var(--blue);margin:0}
+:where(#history) #legend i {width:10px;height:10px;border-radius:2px;background:var(--up)}
+:where(#history) #legend i+i {background:var(--down);margin-left:9px}
+:where(#history) #readout {display:grid;grid-template-columns:repeat(4,1fr);margin:20px 26px 4px;line-height:1.25;gap:10px;font-variant-numeric:tabular-nums}
+:where(#history) #readout div+div {border-left:1px solid #e1e8ee;padding-left:clamp(14px,2vw,32px)}
+:where(#history) #readout span {font-size:14px;color:var(--muted);font-weight:550}
+:where(#history) #readout strong {display:block;font-size:clamp(20px,2.15vw,30px);letter-spacing:-.032em;margin-top:4px}
+:where(#history) #active-date {font-weight:600}
+:where(#history) #close {color:var(--blue)}
+:where(#history) .gain {color:var(--up)}
+:where(#history) .loss {color:var(--down)}
+:where(#history) #plot {margin:6px 20px 0;height:clamp(322px,38vh,420px);position:relative;touch-action:pan-y;cursor:crosshair}
+:where(#history) #chart {width:100%;height:100%;display:block;overflow:visible;font-variant-numeric:tabular-nums}
+:where(#history) #chart text {fill:#46627c;font-weight:500;font-size:14px}
+:where(#history) .footline {margin:0 26px;padding:13px 0 17px;border-top:1px solid #e0e8f0;color:var(--muted);font-size:14px}
+:where(#history) .step {gap:0;color:var(--ink);font-size:16px;border:1px solid #ccd8e3;background:white;border-radius:9px}
+:where(#history) .step button {height:38px;width:39px;font:23px/1 Arial}
+:where(#history) .step select {border:0;border-radius:0;border-inline:1px solid var(--line);font-size:16px}
+:where(#history) .footline a {white-space:nowrap;font-size:15px}
+:where(#history) .scope {font-size:14px;gap:10px 18px;flex-wrap:wrap;color:var(--muted);margin:13px 1px}
+:where(#history) .scope span+span:before {content:"·";margin-right:18px}
+:where(#history) .scope a {margin-left:auto}
+:where(#history) #decade {margin:34px 0 24px;scroll-margin-top:126px}
+:where(#history) h2 {font-size:29px;line-height:1.25;letter-spacing:-.036em}
+:where(#history) .filters :is(input,select) {font-weight:500;min-height:42px;max-width:191px;min-width:0;font-size:16px}
+:where(#history) #events {display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}
+:where(#history) #events button {background:white;border:1px solid var(--line);border-radius:13px;padding:17px 18px;text-align:left;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+:where(#history) #events button:hover,:where(#history) #events button.selected {border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+:where(#history) #events button small {color:var(--blue);font-weight:650;font-size:14px}
+:where(#history) #events button strong {font-size:18px;line-height:1.22}
+:where(#history) #events button span {font-size:15px;color:var(--muted);line-height:1.46}
+:where(#history) .event-bottom {color:var(--muted);font-size:15px}
+:where(#history) #more {font-weight:650;color:var(--blue);padding:6px 0}
+:where(#history) .fold {scroll-margin-top:126px;background:white;border:1px solid var(--line);border-radius:13px;padding:0 22px;margin-bottom:12px}
+:where(#history) .fold summary {list-style:none;padding:18px 0;font-size:19px;font-weight:650;letter-spacing:-.025em}
+:where(#history) .fold summary::-webkit-details-marker {display:none}
+:where(#history) .fold summary:before {content:"+";float:right;color:var(--blue);line-height:1.2;font-size:24px}
+:where(#history) .fold[open] summary:before {content:"−"}
+:where(#history) .fold summary span {color:var(--muted);margin-left:7px;font-weight:400;white-space:nowrap}
+:where(#history) .fold p {max-width:850px;margin:0 0 16px;line-height:1.65}
+:where(#history) .fold img,:where(#history) .original-research img {max-width:100%;height:auto;display:block;margin:14px auto 28px}
+:where(#history) .scroll-table {max-height:450px;overflow:auto;margin-bottom:20px}
+:where(#history) .scroll-table table {border-spacing:0;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+:where(#history) .scroll-table th,:where(#history) .scroll-table td {padding:10px;border-bottom:1px solid #e5ecf2;white-space:nowrap}
+:where(#history) .scroll-table thead th {position:sticky;top:0;background:#eef3f7;font-size:14px}
+:where(#history) .scroll-table th:first-child {text-align:left}
+:where(#history) .scroll-table button {color:var(--blue);padding:1px 5px}
+:where(#history) .scroll-table tbody tr:hover,:where(#history) .scroll-table tr.selected {background:var(--pale)}
+:where(#history) .scroll-table td:last-child {font-weight:650}
+:where(#history) .original-research {max-width:905px;margin:46px auto 70px;overflow-wrap:anywhere;font-size:18px;line-height:1.72}
+:where(#history) .original-research h2 {margin:32px 0 16px}
+:where(#history) .original-research p,:where(#history) .original-research li {margin-bottom:1em}
+:where(#history) .original-research .archive-note {font-size:16px;color:var(--muted);border-left:3px solid var(--blue);padding-left:17px}
+:where(#history) .original-research h2 a {font-size:18px;line-height:1.4;color:var(--blue)!important}
+:where(#history) .original-research figure {margin:24px auto}
+:where(#history) .original-research figcaption {font-size:15px;color:var(--muted)}
+@media (max-width:900px) {
+  :where(#history).container {padding-inline:20px}
+  :where(#history) #events {grid-template-columns:1fr 1fr}
+  :where(#history) .event-head {flex-wrap:wrap;gap:12px}
+  :where(#history) #readout {margin-inline:19px}
+  :where(#history) #readout div+div {padding-left:12px}
+  :where(#history) .topline,:where(#history) .toolbar {padding-inline:18px}
+  :where(#history) .footline {margin-inline:18px}
+  :where(#history) #plot {margin-inline:12px}
+  :where(#history) .toolbar {gap:10px}
+  :where(#history) #presets button {min-width:44px;padding-inline:8px}
+  :where(#history) .switch button {padding-inline:12px}
+}
+@media(max-width:720px) {
+  :where(#history).container {padding-inline:14px}
+  :where(#history) .intro {margin:20px 2px 16px}
+  :where(#history) .intro p {font-size:16px;line-height:1.4}
+  :where(#history) h1 {font-size:clamp(29px,7.9vw,39px);margin:5px 0 8px}
+  :where(#history) h1 span {display:block;margin:3px 0 0;font-size:.74em}
+  :where(#history) .explorer {border-radius:14px}
+  :where(#history) .topline {padding:12px 11px;border:0;gap:8px;flex-direction:column-reverse;align-items:start}
+  :where(#history) .asof {font-size:13px}
+  :where(#history) .switch {width:100%;padding:3px}
+  :where(#history) .switch button {flex:1;white-space:nowrap;padding-inline:4px;gap:6px;font-size:15px}
+  :where(#history) .toolbar {padding:0 12px;display:grid;grid-template-columns:1fr auto;gap:8px}
+  :where(#history) .limits {grid-row:2;grid-column:1/3;font-size:16px}
+  :where(#history) .limits select {flex:1}
+  :where(#history) #scale-label,:where(#history) #legend {font-size:14px;gap:5px}
+  :where(#history) #presets button {padding:5px 7px;min-width:38px;min-height:38px}
+  :where(#history) #readout {grid-template-columns:1.15fr 1fr 1fr;margin:16px 12px 3px;gap:6px}
+  :where(#history) #readout div+div {padding-left:6px}
+  :where(#history) #readout div:last-child {display:none}
+  :where(#history) #readout span {font-size:12px}
+  :where(#history) #readout strong {font-size:clamp(15px,4.45vw,22px);white-space:nowrap}
+  :where(#history) #plot {margin:5px 7px 0;height:clamp(232px,33vh,320px)}
+  :where(#history) #chart text {font-size:12px}
+
+  :where(#history) .footline {margin:0 12px;padding:10px 0;display:grid;grid-template-columns:1fr auto;gap:9px}
+  :where(#history) .step {width:fit-content}
+  :where(#history) .step button {width:40px;height:40px}
+  :where(#history) #hint {grid-column:1/3;grid-row:2;font-size:13px}
+  :where(#history) .scope {font-size:13px;gap:4px 8px}
+  :where(#history) .scope span+span:before {margin-right:7px}
+  :where(#history) .scope a {margin-left:0}
+  :where(#history) #decade {margin-top:25px}
+  :where(#history) h2 {font-size:25px}
+  :where(#history) .filters {width:100%}
+  :where(#history) .filters :is(input,select) {flex:1;width:50%;max-width:none;padding-inline:7px}
+  :where(#history) #events {grid-template-columns:1fr;gap:8px}
+  :where(#history) #events button {padding:14px}
+  :where(#history) #events button span {font-size:16px}
+  :where(#history) .fold {padding-inline:14px}
+  :where(#history) .fold summary {font-size:18px}
+  :where(#history) .fold summary span {display:block;margin:0;font-size:15px}
+  :where(#history) .scroll-table :is(th,td) {padding:9px 3px;font-size:15px}
+  :where(#history) .scroll-table :is(th,td):nth-child(2),:where(#history) .scroll-table :is(th,td):nth-child(3) {display:none}
+  :where(#history) .original-research {font-size:18px}
+}
+@media(max-width:380px) {
+  :where(#history) .switch svg {display:none}
+  :where(#history).container {padding-inline:9px}
+  :where(#history) #readout {margin-inline:7px;gap:4px}
+  :where(#history) #readout div+div {padding-left:4px}
+  :where(#history) .toolbar {padding-inline:8px}
+  :where(#history) #presets {gap:0}
+  :where(#history) #presets button {padding-inline:4px;min-width:33px}
+  :where(#history) .step button {width:33px}
+  :where(#history) .footline {margin-inline:8px;gap:3px}
+  :where(#history) .footline a {font-size:14px}
+}
+:where(#history) #chart .zero {stroke:#6c8197;stroke-width:1.3}
+:where(#history) #context {margin:4px 22px 15px;padding:10px 15px;background:#edf5ff;border-left:3px solid var(--blue);font-size:16px;line-height:1.5}
+@media(max-width:720px) {#context {margin:5px 12px 12px;padding:9px 11px;font-size:15px}}
+:where(#history) #stats {display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:15px;margin:2px 26px 13px;font-variant-numeric:tabular-nums}
+:where(#history) #stats button {background:#f1f5fa;padding:8px 12px}
+:where(#history) #stats button:hover {background:#e2edf9}
+:where(#history) #stats span {margin-left:auto;color:var(--muted)}
+:where(#history) #stats strong {margin-left:3px}
+@media(max-width:720px) {
+  :where(#history) #stats {margin:0 11px 12px;font-size:14px;gap:6px}
+  :where(#history) #stats button {flex:1;padding:6px 3px}
+  :where(#history) #stats span {width:100%;text-align:center}
+  :where(#history) #stats strong {display:block;margin-left:0}
+}
+:where(#history) .scope a+a {margin-left:0}
+:where(#history) #pullback {margin-top:25px;padding:25px 27px 20px;scroll-margin-top:126px;background:#fff;border:1px solid var(--line);border-radius:16px}
+:where(#history) #pullback h2 {margin:6px 0 10px}
+:where(#history) #pullback>p {font-size:18px;line-height:1.5;max-width:950px}
+:where(#history) .comparison {display:grid;grid-template-columns:310px minmax(0,1fr);gap:38px;padding:20px 0}
+:where(#history) .comparison h3 {font-size:17px;margin:0 0 12px}
+:where(#history) #bases {display:grid;gap:7px}
+:where(#history) #bases button {font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 14px;border:1px solid var(--line)}
+:where(#history) #bases button span {font-size:15px;font-weight:500}
+:where(#history) #bases button[aria-pressed=true] {color:#fff;background:#123e71;border-color:#123e71}
+:where(#history) #threshold {margin-top:14px;color:var(--muted);font-size:15px;line-height:1.65}
+:where(#history) #threshold b {float:right;color:var(--ink)}
+:where(#history) #moves {display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px}
+:where(#history) #moves div+div {text-align:right}
+:where(#history) #moves strong {display:block;color:var(--ink);font-size:25px;line-height:1.2;letter-spacing:-.04em}
+:where(#history) #decline {display:block;width:100%;height:180px;font-size:13px;fill:#486079;margin:6px auto}
+:where(#history) #finding {color:#244568;font-size:16px;font-weight:600}
+:where(#history) .compare-note {border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:14px}
+@media(max-width:850px){
+  :where(#history) .comparison {grid-template-columns:1fr;gap:16px;padding:14px 0}
+  :where(#history) #pullback {padding:17px 14px}
+  :where(#history) #pullback>p {font-size:16px}
+  :where(#history) #bases {grid-template-columns:repeat(3,1fr);gap:5px}
+  :where(#history) #bases button {flex-direction:column;gap:2px;padding:8px 2px}
+  :where(#history) #bases button span {font-size:13px;line-height:1.25}
+  :where(#history) #threshold {margin-top:9px}
+  :where(#history) #decline {font-size:12px}
+  :where(#history) #finding {font-size:15px}
+}
+
+/* Annotated history, with the original TNI timeline's colors. */
+:where(#history) #periods {display:grid;grid-template-columns:repeat(6,1fr);background:#edf3fa;border-radius:18px 18px 0 0;overflow:hidden;border-bottom:1px solid #cfdcea}
+:where(#history) #periods button {border-radius:0;min-height:46px;font-weight:650;color:#304a69;font-size:16px;letter-spacing:-.015em}
+:where(#history) #periods button+button {border-left:1px solid #d4e0ef}
+:where(#history) #periods button:hover {background:#e2ecf9;color:#103f81}
+:where(#history) #periods button[aria-pressed=true] {background:#154884;color:white}
+:where(#history) #periods button:focus-visible {outline-offset:-3px}
+:where(#history) #figure-head,:where(#history) #phase-info,:where(#history) #phase-key,:where(#history) #phase-key span,:where(#history) #phase-info label {display:flex;align-items:center}
+:where(#history) #figure-head {margin:22px 26px 0;gap:6px 15px;justify-content:space-between;flex-wrap:wrap}
+:where(#history) #figure-title span {white-space:nowrap;font-weight:550;color:#34598c}
+:where(#history) #figure-title {color:#193e88;font-size:clamp(19px,2vw,25px);letter-spacing:-.03em}
+:where(#history) #phase-key {gap:15px;font-size:14px;color:#263d59;font-weight:550}
+:where(#history) #phase-key span {gap:6px;white-space:nowrap}
+:where(#history) #phase-key span:before {content:"";height:13px;width:13px;border-radius:3px;background:var(--swatch);border:1px solid #24385420}
+:where(#history) .bull {--wash:#cbead8;--swatch:#87cfaa;--phase:#096747}
+:where(#history) .bear {--wash:#f6cad0;--swatch:#ee929c;--phase:#ad2036}
+:where(#history) .correction {--wash:#ffe2b0;--swatch:#f2bc5d;--phase:#8b4d00}
+:where(#history) #phase-info {font-size:14px;gap:12px;justify-content:space-between;margin:6px 26px 12px;color:#445b74}
+:where(#history) #phase-info label {gap:6px;white-space:nowrap;font-weight:550;cursor:pointer}
+:where(#history) #shading {width:17px;height:17px;margin:0;accent-color:#145bba}
+:where(#history) #phase-text {color:var(--phase, #485e78);text-align:right}
+:where(#history) #phase-text[class]:not([class=""]) {font-weight:650}
+:where(#history) #plot:has(.vertical-grid) {height:clamp(390px,42vw,535px);margin-top:0}
+:where(#history) #chart .shade {fill:var(--wash)}
+:where(#history) #chart .grid,:where(#history) #chart .vertical-grid {stroke:#4b6883;stroke-opacity:.16;stroke-width:1}
+:where(#history) #chart .vertical-grid {stroke-opacity:.11}
+:where(#history) #chart .year-tick {fill:#744276;font-weight:600}
+:where(#history) #chart .phase-name {fill:var(--phase);font-weight:750;letter-spacing:-.025em;paint-order:stroke;stroke:#ffffff85;stroke-width:2.5px;stroke-linejoin:round}
+:where(#history) #chart .phase-name.bull {fill:#173f91}
+:where(#history) #chart .note circle {fill:var(--mark);stroke:white;stroke-width:1.5}
+:where(#history) #chart .note line {stroke:var(--mark);stroke-width:1.25;opacity:.8}
+:where(#history) .peak {--mark:#87217d}
+:where(#history) .low {--mark:#aa2030}
+:where(#history) .rally {--mark:#00623d}
+:where(#history) #markers button {position:absolute;transform:translate(-50%,-50%);font-size:16px;line-height:1.18;white-space:nowrap;font-weight:750;padding:4px 6px;color:var(--mark);letter-spacing:-.018em;text-shadow:0 0 5px #fff,0 0 2px #fffc}
+:where(#history) #markers button span {display:block;margin-top:3px;font-size:14px;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:0}
+:where(#history) #markers button:hover,:where(#history) #markers button.selected,:where(#history) #markers button:focus-visible {background:#fffffff5;box-shadow:0 0 0 1.5px var(--mark)}
+@media(max-width:900px) {
+  :where(#history) #figure-head,:where(#history) #phase-info {margin-inline:16px}
+  :where(#history) #periods button {font-size:15px}
+  :where(#history) #phase-key {font-size:13px;gap:10px}
+  :where(#history) #markers button {font-size:14px}
+  :where(#history) #markers button span {font-size:13px}
+}
+@media(max-width:720px) {
+  :where(#history) #periods {grid-template-columns:repeat(3,1fr);border-radius:13px 13px 0 0}
+  :where(#history) #periods button {font-size:14px;min-height:39px;padding-inline:0}
+  :where(#history) #periods button:nth-child(4) {border-left:none}
+  :where(#history) #periods button:nth-child(n+4) {border-top:1px solid #d4e0ef}
+  :where(#history) #plot:has(.vertical-grid) {height:clamp(335px,83vw,420px)}
+  :where(#history) #figure-head {margin:15px 10px 0;justify-content:center;gap:7px}
+  :where(#history) #figure-title {font-size:clamp(15px,4.25vw,20px);text-align:center}
+  :where(#history) #phase-key {font-size:clamp(12px,3.28vw,14px);gap:10px}
+  :where(#history) #phase-key span {gap:4px}
+  :where(#history) #phase-key span:before {width:10px;height:10px}
+  :where(#history) #phase-info {flex-wrap:wrap;gap:4px;margin:4px 12px 7px;font-size:13px}
+  :where(#history) #phase-text {min-height:39px;width:100%;text-align:left}
+  :where(#history) #markers button,:where(#history) #markers button span {font-size:12px;line-height:1.2}
+  :where(#history) #markers button {padding:3px}
+  :where(#history) #markers button span {margin-top:0}
+  :where(#history) #phase-info label {min-height:30px}
+  :where(#history) .intro p {font-size:15px}
+}
+@media(max-width:360px) {
+  :where(#history) #figure-title span {display:block}
+  :where(#history) #phase-key {gap:6px;font-size:11.5px}
+  :where(#history) #periods button {font-size:13px}
+}
+
+/* Public sharing controls. */
+:where(#history) .chart-actions {display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+:where(#history).container .chart-actions button,:where(#history) #copy-code {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-radius:8px;padding:9px 13px;border:1px solid #c6d6e9;color:#164475;background:#fff}
+:where(#history).container .chart-actions button:hover {background:#f2f7ff;border-color:#85abd9}
+:where(#history).container .chart-actions .download,:where(#history) #copy-code {background:#143f70;color:white;border-color:#143f70}
+:where(#history).container .chart-actions .download:hover,:where(#history) #copy-code:hover {background:#15529b}
+:where(#history).container .chart-actions button:disabled {opacity:.6}
+:where(#history) #decline-actions {margin:0 0 14px}
+:where(#history) .archived-actions {justify-content:center;margin:12px 0 26px}
+:where(#history) #artwork .archived-actions {margin-top:12px}
+:where(#history) #embed-dialog {padding:0;border:1px solid var(--line);border-radius:16px;color:var(--ink);width:min(570px,94vw);box-shadow:0 12px 80px #041c4233}
+:where(#history) #embed-dialog::backdrop {background:#0d223a75}
+:where(#history) #embed-dialog form {padding:22px}
+:where(#history) .dialog-top,:where(#history) .dialog-bottom {display:flex;align-items:center;justify-content:space-between;gap:12px}
+:where(#history) .dialog-top button {width:37px;height:37px;background:#eef3fb;font-size:25px}
+:where(#history) #embed-description {font-weight:650;margin:12px 0 6px}
+:where(#history) #embed-instructions,:where(#history) #copy-status {font-size:15px;color:#50667f}
+:where(#history) #embed-code {border:1px solid #c6d5e7;background:#f3f7fc;border-radius:9px;padding:13px;font:14px/1.5 monospace;color:var(--ink);display:block;width:100%;resize:vertical;margin:14px 0;overflow-wrap:anywhere}
+:where(#history) #copy-code {flex-shrink:0}
+:where(#history) #download-status {position:fixed;z-index:1000;bottom:18px;background:#651929;color:white;margin:0 auto;left:15px;right:15px;border-radius:12px;padding:12px;max-width:560px}
+@media(max-width:1060px) {
+  :where(#history) .footline {display:grid;grid-template-columns:auto 1fr auto}
+  :where(#history) #hint {grid-column:1/-1;grid-row:2}
+  :where(#history) #table-link {justify-self:center}
+}
+@media(max-width:720px) {
+  :where(#history) .footline {grid-template-columns:1fr auto}
+  :where(#history) #history-actions {grid-column:1/-1;grid-row:3}
+  :where(#history) #history-actions,:where(#history) #decline-actions {justify-content:center}
+  :where(#history) #history-actions button,:where(#history) #decline-actions button {flex:1 1 auto}
+  :where(#history).container .chart-actions button {font-size:14px;min-height:42px;padding-inline:10px}
+  :where(#history) #embed-dialog form {padding:15px}
+}
+
+:where(#history) #plot.png-layout,:where(#history) #decline.png-layout {position:fixed;left:-3000px;top:0;width:1120px;height:530px;margin:0}
+:where(#history) #decline.png-layout {height:390px;font-size:15px}
+:where(#history) .png-layout #chart text {font-size:14px}
+:where(#history) .png-layout #markers button {font-size:16px;padding:4px 6px}
+:where(#history) .png-layout #markers button span {font-size:14px;margin-top:3px}
+
+/* A separate noindex page exposes only the requested chart and attribution. */
+html[data-chart-only] {background:white}
+[data-chart-only] #history {padding:0;max-width:none}
+[data-chart-only] #history > :not(.explorer,#pullback,.frame-link),
+[data-chart-only]:not(.show-pullback) #pullback,[data-chart-only].show-pullback .explorer,
+[data-chart-only] :is(#periods,#table-link,.chart-actions,.compare-note,#pullback>p,#hint) {display:none!important}
+[data-chart-only] .frame-link {display:block;font-size:14px;font-weight:600;text-align:center;padding:8px}
+[data-chart-only] :is(.explorer,#pullback) {margin:0;border-radius:8px}
+[data-chart-only] #plot {height:clamp(268px,43vh,370px)}
+[data-chart-only] .topline {padding:8px 12px}
+[data-chart-only] #context {font-size:14px;line-height:1.35;padding:7px 10px;margin-bottom:8px}
+[data-chart-only] #readout,[data-chart-only] #figure-head {margin-top:10px}
+[data-chart-only] .footline {display:flex;padding-block:6px}
+[data-chart-only] #phase-info {margin-bottom:6px}
+[data-chart-only] .asof {font-size:13px}
+[data-chart-only] #decline {height:190px}
+[data-chart-only] .comparison {padding:7px 0 4px}
+[data-chart-only] #pullback h2 {font-size:22px}
+[data-chart-only] .frame-link {font-size:13px}
+[data-chart-only] .comparison h3 {font-size:15px;margin-bottom:6px}
+[data-chart-only] #phase-text {min-height:0}
+[data-chart-only] #pullback .kicker {display:none}
+@media(max-width:720px) {
+  [data-chart-only] .asof {display:none}
+  [data-chart-only] #plot {height:310px}
+  [data-chart-only] #phase-info {margin-bottom:2px}
+  [data-chart-only] #phase-text {font-size:12px}
+  [data-chart-only] #pullback {padding:10px}
+  [data-chart-only] #pullback h2 {font-size:19px}
+  [data-chart-only] #bases button {padding-block:6px}
+  [data-chart-only] #threshold {font-size:14px}
+  [data-chart-only] #decline {height:158px}
+  [data-chart-only] .comparison {gap:10px}
+}

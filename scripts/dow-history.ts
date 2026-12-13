@@ -1,0 +1,166 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import type { Plugin } from 'vite'
+
+const route = '/100-years-dow-jones-industrial-average-djia-events-history-chart'
+const day = 86_400_000
+const number = (n: number) => n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})
+
+// Four 1920s year ends in the daily archive repeat the preceding quote.
+// S&P Dow Jones Indices, The Dow Turns 120, closing values by year.
+// Apply these only to this view, without editing a shared market data source.
+const historicalClose = new Map([[1921, 81.10], [1922, 98.73], [1925, 156.66], [1927, 202.40]])
+
+export function historyData(csv: string) {
+  const [header, ...lines] = csv.trim().split(/\r?\n/)
+  if (header !== 'Date,Close') throw Error('Expected Date,Close in the Dow archive')
+  const points: number[][] = []
+  const ends = new Map<number, number>()
+  for (const line of lines) {
+    const [date, raw] = line.split(',')
+    const time = Date.parse(date + 'T00:00:00Z') / day
+    const close = Number(raw)
+    if (!Number.isInteger(time) || !(close > 0) || !Number.isFinite(close) ||
+        (points.length && time <= points.at(-1)![0])) throw Error('Invalid Dow session ' + line)
+    const year = Number(date.slice(0, 4))
+    if (year < 1919) continue
+    ends.set(year, points.length)
+    points.push([time, close])
+  }
+  const lastYear = Array.from(ends.keys()).at(-1)
+  if (!ends.has(1919) || !lastYear || lastYear < 1920) throw Error('Missing base for 1920')
+  for (const [year, close] of historicalClose) {
+    const end = ends.get(year)
+    if (end !== undefined) points[end][1] = close
+  }
+  const years = []
+  for (let year = 1920; year <= lastYear; year++) {
+    const end = ends.get(year)
+    if (end === undefined) throw Error('Missing year in Dow archive ' + year)
+    const [time, close] = points[end]
+    const previous = points[ends.get(year - 1)!][1]
+    const date = new Date(time * day).toISOString().slice(0, 10)
+    // A weekend on December 31 makes Friday the final scheduled session.
+    const lastDay = Date.UTC(year, 11, 31)
+    const weekday = new Date(lastDay).getUTCDay()
+    const lastSession = lastDay / day - (weekday === 0 ? 2 : weekday === 6 ? 1 : 0)
+    const partial = year === lastYear && time < lastSession
+    years.push({year, date, close, previous, pct: (close / previous - 1) * 100, partial})
+  }
+  return {points: points.slice(ends.get(1919)!), years}
+}
+
+export function renderHistory(html: string, csv: string) {
+  const {points, years} = historyData(csv)
+  const last = years.at(-1)!
+  const stamp = new Date(last.date).toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+  const table = years.slice().reverse().map(({year, date, previous, close, pct, partial}) =>
+    `<tr data-year="${year}"${partial ? ' data-ytd' : ''}><th scope="row"><button type="button" aria-label="Show ${year} on chart">${year}${partial ? ' YTD' : ''}</button></th>` +
+    `<td>${date}</td><td>${number(previous)}</td><td>${number(close)}</td>` +
+    `<td class="${pct >= 0 ? 'gain' : 'loss'}">${pct > 0 ? '+' : ''}${number(pct)}%</td></tr>`
+  ).join('\n')
+  return html.replaceAll('{{year}}', String(last.year)).replaceAll('{{stamp}}', stamp)
+    .replace('{{series}}', JSON.stringify(points)).replace('{{rows}}', table)
+}
+
+// Separate iframe document so the site's search, analytics, email prompts and
+// archived illustrations are never loaded by a third-party chart embed.
+export function embedHistory(page: string) {
+  const main = page.slice(page.indexOf('<section class="explorer"'),page.indexOf('  <details class="fold" id="method">'))
+  const data = page.slice(page.indexOf('<script type="application/json" id="sessions">'),page.length)
+  return `<!doctype html>
+<html lang="en" data-chart-only>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Dow Jones history | TradingNInvestment</title>
+  <link rel="stylesheet" href="${route}/history.css">
+  <script defer src="${route}/history.js"></script>
+</head>
+<body><main class="container" id="history">
+${main}
+<a class="frame-link" href="https://tradingninvestment.com${route}/" target="_blank" rel="noopener">Explore the full history at TradingNInvestment ↗</a>
+${data}
+</main>
+</body>
+</html>`
+}
+
+// Serve the same data in the React article and in the independent chart embed.
+export function dowHistory(): Plugin {
+  const virtual = 'virtual:dow-history'
+  const moduleId = '\0' + virtual
+  let root = ''
+  let production = false
+  function files() {
+    return [resolve(root,'src/research/dow-history/article.html'),resolve(root,'src/data/market/dow/daily.csv')]
+  }
+  function article() {
+    const [source, data] = files().map(path => readFileSync(path,'utf8'))
+    const last = data.trim().split('\n').at(-1)!.slice(0,10)
+    const stamp = new Date(last).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric', timeZone:'UTC'})
+    return {markup:renderHistory(source,data), last, stamp, year:last.slice(0,4)}
+  }
+  return {
+    name: 'dow-history',
+    configResolved(config) {
+      root = config.root
+      production = config.command === 'build'
+    },
+    resolveId(id) { if (id === virtual) return moduleId },
+    load(id, options) {
+      if (id !== moduleId) return
+      for (const file of files()) this.addWatchFile(file)
+      const {markup, ...dates} = article()
+      // Production hydrates the server-rendered table and daily series already
+      // in the article. Avoid shipping the archive again in a JavaScript chunk.
+      const body = production && !options?.ssr
+        ? "document.getElementById('dow-content').innerHTML"
+        : JSON.stringify(markup)
+      return `export default {...${JSON.stringify(dates)}, markup:${body}}`
+    },
+    configureServer(server) {
+      server.middlewares.use((req,res,next) => {
+        if ((req.url || '').split('?')[0] !== route + '/embed/chart.html') return next()
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.end(embedHistory(article().markup))
+      })
+    },
+    writeBundle({dir}) {
+      if (!dir || this.environment.name !== 'client') return
+      const {markup,year} = article()
+      const base = resolve(dir, '.' + route)
+      mkdirSync(resolve(base,'embed'), {recursive:true})
+      writeFileSync(resolve(base,'embed/chart.html'), embedHistory(markup))
+      // Supply metadata and the Vite application entry. The standard research
+      // prerenderer fills the root with the full App and enables hydration.
+      const home = readFileSync(resolve(dir,'index.html'),'utf8')
+      const assets = home.match(/<script type="module"[^>]*><\/script>|<link rel="(?:stylesheet|modulepreload)"[^>]*>/g)
+      if (!assets?.some(tag => tag.includes('type="module"'))) throw Error('Missing TNI application entry')
+      const tracking = home.match(/<script async src="https:\/\/www.googletagmanager.com[^]*?<\/script>\s*<script>[^]*?<\/script>/)?.[0] || ''
+      const title = `Dow Jones History Chart &amp; Yearly Returns, 1920–${year} | TNI`
+      const description = 'How did the Dow finish the year after Black Monday? Explore daily levels and annual returns since 1920, with bull markets, crashes and recoveries marked on the chart.'
+      const canonical = 'https://tradingninvestment.com' + route + '/'
+      const head = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg">
+  <title>${title}</title>
+  <meta name="description" content="${description}">
+  <link rel="canonical" href="${canonical}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${title}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:description" content="${description}">
+  <meta name="twitter:title" content="${title}">
+  <meta name="twitter:description" content="${description}">
+  ${assets.join('\n  ')}
+  ${tracking}
+</head>`
+      writeFileSync(resolve(base,'index.html'), head + '\n<body><div id="root"></div></body></html>\n')
+    },
+  }
+}

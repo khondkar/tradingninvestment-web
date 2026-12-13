@@ -22,6 +22,7 @@ const routes = new Map([
   ['/stock-market-today/earnings-calendar/', 'src/pages/StockMarketEarningsCalendarPage.tsx'],
   ['/sp-500-returns/', 'src/pages/SP500ReturnsPage.tsx'],
   ['/average-stock-market-return/', 'src/pages/AverageStockMarketReturnPage.tsx'],
+  ['/100-years-dow-jones-industrial-average-djia-events-history-chart/', 'src/pages/DowHistoricalArticle.tsx'],
   ['/stock-market-historical-returns/', 'src/pages/DowReturnsPage.tsx'],
   ['/nasdaq-historical-annual-returns/', 'src/pages/NasdaqReturnsPage.tsx'],
   ['/sp-500-monthly-returns/', 'src/pages/SP500MonthlyReturnsPage.tsx'],
