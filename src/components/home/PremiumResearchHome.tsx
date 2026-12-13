@@ -313,6 +313,7 @@ export default function PremiumResearchHome() {
           <FeaturedStudy />
         </div>
         <SignalResultsSummary market={market} track={track} />
+        <ResearchDiscussion />
         <section id="trial">
           <div className="sh">
             <div>
@@ -592,8 +593,6 @@ export default function PremiumResearchHome() {
             </div>
           </div>
         </section>
-
-        <ResearchDiscussion />
 
         <section id="tools">
           <div className="sh">

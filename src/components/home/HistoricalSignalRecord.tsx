@@ -122,14 +122,6 @@ export function SignalResultsSummary({ market, track }: Props) {
           .
         </p>
       </details>
-      <div className="inl">
-        <span>
-          See which individual stocks the model rates Buy, Hold or Sell today.
-        </span>
-        <a className="btn sm" href={trialUrl}>
-          Start free 15-day trial
-        </a>
-      </div>
     </section>
   )
 }
