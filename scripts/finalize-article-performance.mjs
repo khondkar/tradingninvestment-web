@@ -12,7 +12,7 @@ const vite = await createServer({ root, server: { middlewareMode: true }, appTyp
 try {
   const { publishedAnnualReturnsResearchRegistry: annual } = await vite.ssrLoadModule('/src/research/annual-returns/registry.ts')
   const { default: App, prepareApp } = await vite.ssrLoadModule('/src/App.tsx')
-  const routes = [...new Set([...annual.map(({ config }) => config.canonicalPath), '/sp-500-monthly-returns/', '/nasdaq-monthly-returns/'])]
+  const routes = [...new Set([...annual.map(({ config }) => config.canonicalPath), '/sp-500-monthly-returns/', '/nasdaq-monthly-returns/', '/100-years-dow-jones-industrial-average-djia-events-history-chart/'])]
   let maxCss = 0
   for (const route of routes) {
     const filename = path.join(dist, route, 'index.html')
@@ -28,6 +28,8 @@ try {
     html = html.replace(/<link\b[^>]*>/gi, tag => {
       if (!/\brel=["']stylesheet["']/i.test(tag)) return tag
       const href = tag.match(/\bhref=["']([^"']+)["']/i)?.[1]
+      // The Dow chart shares its own scoped stylesheet with the iframe.
+      if (href === route + 'history.css') return tag
       if (!href || !/^\/assets\/[^/]+\.css$/.test(href)) throw new Error(`Unexpected article CSS: ${href}`)
       const css = fs.readFileSync(path.join(dist, href.slice(1)), 'utf8')
       if (/@import\s/i.test(css)) throw new Error(`Resolve CSS imports: ${href}`)

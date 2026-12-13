@@ -1,0 +1,91 @@
+// Run with node --test scripts/tests/dow-history.test.mjs (Node 24).
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { embedHistory, historyData, renderHistory } from '../dow-history.ts'
+
+const read = path => readFileSync(new URL('../../' + path, import.meta.url), 'utf8')
+const csv = read('src/data/market/dow/daily.csv')
+const template = read('src/research/dow-history/article.html')
+const { years, points } = historyData(csv)
+const daily = new Map(points.map(([time, value]) => [new Date(time * 86400000).toISOString().slice(0, 10), value]))
+
+test('the 1919 baseline and corrected year ends carry through to the next year', () => {
+  assert.equal(daily.keys().next().value, '1919-12-31')
+  for (const [year, level, ret] of [[1920,71.95,'-32.90'], [1921,81.1,'12.72'], [1933,99.90,'66.69'], [1987,1938.83,'2.26']]) {
+    const row = years.find(y => y.year === year)
+    assert.equal(row.close, level)
+    assert.equal(row.pct.toFixed(2), ret)
+  }
+  for (const [i, row] of years.entries()) {
+    assert.equal(row.close, daily.get(row.date))
+    assert.equal(row.previous, i ? years[i-1].close : daily.get('1919-12-31'))
+  }
+})
+
+test('the server table covers the selectable years and every landmark has a close', () => {
+  const html = renderHistory(template, csv)
+  assert.doesNotMatch(html, /{{(year|stamp|series|rows)}}/)
+  assert.equal(html.match(/<tr data-year="/g).length, years.length)
+  const events = JSON.parse(html.match(/id="landmarks">([\s\S]*?)<\/script>/)[1])
+  assert.ok(events.length >= 32)
+  for (const {date} of events) assert.ok(daily.has(date), date)
+})
+
+test('changing the starting high distinguishes the November drawdown from December', () => {
+  const record = daily.get('2026-08-05')
+  const low = daily.get('2026-11-20')
+  const close = daily.get('2026-12-11')
+  const change = (end, start) => (100 * (end / start - 1)).toFixed(2)
+  const period = Array.from(daily).filter(([date]) => date <= '2026-12-11')
+  assert.equal(record, Math.max(...period.map(row => row[1])))
+  assert.equal(low, Math.min(...period.filter(([date]) => date >= '2026-08-05').map(row => row[1])))
+  assert.equal(change(low, record), '-11.41')
+  assert.equal(change(low, daily.get('2026-11-04')), '-9.76')
+  assert.equal(change(close, record), '-9.85')
+  assert.equal(change(close, daily.get('2026-12-02')), '-4.42')
+  assert.equal((close - 0.9 * record).toFixed(2), '79.67')
+})
+
+test('YTD ends at the last scheduled close, including a Friday before a weekend year end', () => {
+  const partial = 'Date,Close\n1919-12-31,100\n1920-12-30,120'
+  assert.equal(historyData(partial).years.at(-1).partial, true)
+  const complete = partial + '\n1920-12-31,121\n1921-12-30,81.10'
+  assert.ok(historyData(complete).years.every(row => !row.partial))
+  assert.throws(() => historyData(partial + '\n1920-12-30,120'), /Invalid Dow session/)
+  assert.throws(() => historyData(partial + '\n1922-12-29,88'), /Missing year/)
+})
+
+test('shading uses real, ordered trading sessions and the correct size of move', () => {
+  const phases = JSON.parse(template.match(/id="phases">([\s\S]*?)<\/script>/)[1])
+  let priorEnd = ''
+  for (const [start, end, kind, title] of phases) {
+    assert.ok(start >= priorEnd && start < end, title)
+    assert.ok(daily.has(start) && daily.has(end), title)
+    const move = daily.get(end)/daily.get(start) - 1
+    const expected = move >= .2 ? 'bull' : move <= -.2 ? 'bear' : move <= -.1 ? 'correction' : 'neutral'
+    assert.equal(kind, expected, title)
+    priorEnd = end
+  }
+  assert.ok(phases.some(([start,end,kind]) => start === '1929-09-03' && end === '1932-07-08' && kind === 'bear'))
+  assert.ok(phases.some(([start,end,kind]) => start === '2026-08-05' && end === '2026-11-20' && kind === 'correction'))
+})
+
+test('the October plunge and reopening gain use the previous session', () => {
+  const dates = Array.from(daily.keys())
+  for (const [date,pct] of [['1929-10-24','-2.09'],['1929-10-28','-12.82'],['1933-03-15','15.34']]) {
+    const previous = dates[dates.indexOf(date)-1]
+    assert.equal((100 * (daily.get(date) / daily.get(previous)-1)).toFixed(2), pct)
+  }
+})
+
+test('embedded charts exclude the article, site utilities and tracking', () => {
+  const html = embedHistory(renderHistory(template, csv))
+  assert.match(html, /<html lang="en" data-chart-only>/)
+  assert.match(html, /name="robots" content="noindex"/)
+  const frame = html.slice(html.indexOf('<main class="container" id="history">'),html.indexOf('</main>'))
+  for (const id of ['chart','decline','sessions','landmarks','phases','annual']) {
+    assert.ok(frame.includes('id="' + id + '"'), id)
+  }
+  assert.doesNotMatch(html, /googletagmanager|tni-email-dialog|site-search|original-research|chart-sharing.js|<img /)
+})
