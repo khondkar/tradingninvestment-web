@@ -1,257 +1,817 @@
-import { lazy, Suspense, useRef, useState } from 'react'
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+} from 'react'
 import { researchItems } from '../../research/discovery'
-import featuredArticles from './featuredArticles.json'
 import MiniPredictionLab from './MiniPredictionLab'
-
+import {
+  HistoricalSignalRecord,
+  SignalResultsSummary,
+} from './HistoricalSignalRecord'
+import scorecard from './historicalScorecard.json'
+import ResearchDiscussion from './ResearchDiscussion'
+import { FeaturedStudy, StockOffer } from './HomeOffer'
+import { markets, studyUrl, publicLab, trialUrl } from './homeLinks'
+import { track, trialEvent } from './miniLabEvents'
+import featuredArticles from './featuredArticles.json'
 const HomeSearch = lazy(() => import('./HomeSearch'))
-const videoTitle = 'We’re About to See a Raging Bull Market in 2027. why?'
-
-const featuredPaths = new Set(featuredArticles.map(article => article.path))
-const moreResearch = researchItems.filter(item =>
-  (item.homepagePlacement === 'featured' || item.homepagePlacement === 'regular') && !featuredPaths.has(item.path)
-).slice(0, 8)
-
-function HomeBrand() {
-  return <a className="brandlink" href="#home">
-    <span className="wordmark">T<i>N</i>I</span>
-    <span className="brandtxt"><b>TradingNInvestment</b><small>RESEARCH · DATA · INTELLIGENCE</small></span>
-  </a>
+const videoTitle = 'TQQQ vs. QLD vs. QQQ. Who won 40 backtests?'
+const coreReading: string[][] = [
+  [
+    '/new-iphone-release-apple-stock-price-history/',
+    'Do iPhone launches move Apple stock? Price history around every release',
+  ],
+  [
+    '/tqqq-returns/',
+    'TQQQ drawdowns, recovery and returns: yearly, monthly, weekly and daily',
+  ],
+  [
+    '/100-years-dow-jones-industrial-average-djia-events-history-chart/',
+    'Dow Jones history chart and annual returns since 1920',
+  ],
+  ['/stock-market-historical-returns/', 'Dow Jones returns by year, 1921–2026'],
+  [
+    '/nasdaq-historical-annual-returns/',
+    'Nasdaq returns by year, recovery times and drawdowns',
+  ],
+  [
+    '/look-berkshire-hathaway-stock-brk-b-berkshire-hathaway-performance-vs-sp-500/',
+    'Is Berkshire really safer than the S&amp;P 500?',
+  ],
+  ['/msft-stock-returns/', 'Microsoft (MSFT) stock returns'],
+  ['/aapl-stock-yearly-return/', 'Apple (AAPL) stock returns'],
+  ['/gs-stock-returns/', 'Goldman Sachs (GS) stock returns'],
+  ['/googl-stock-returns/', 'Alphabet (GOOGL) stock returns'],
+]
+const featuredPaths = new Set(featuredArticles.map((item) => item.path))
+const reading = [...coreReading]
+for (const item of researchItems
+  .filter(
+    (item) =>
+      (item.homepagePlacement === 'featured' ||
+        item.homepagePlacement === 'regular') &&
+      !featuredPaths.has(item.path),
+  )
+  .slice(0, 8)) {
+  if (!reading.some(([path]) => path === item.path))
+    reading.push([item.path, item.title])
 }
-
+function conversion(event: MouseEvent<HTMLDivElement>) {
+  if (!(event.target instanceof Element)) return
+  const anchor = event.target.closest('a')
+  if (!anchor) return
+  const href = anchor.getAttribute('href') || ''
+  const action = href.startsWith(trialUrl)
+    ? 'trial_click'
+    : href.startsWith(publicLab)
+      ? 'public_record_click'
+      : href.includes('Signal%20CSV')
+        ? 'csv_request_click'
+        : ''
+  if (!action) return
+  const where =
+    anchor.dataset.placement ||
+    anchor.closest('section,header,.hero')?.id ||
+    'homepage'
+  trialEvent(action, where)
+}
 export default function PremiumResearchHome() {
+  const [selected, setSelected] = useState(0)
+  const market = markets[selected].ticker
+  const [sticky, setSticky] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [searchLoaded, setSearchLoaded] = useState(false)
   const searchDialog = useRef<HTMLDialogElement>(null)
-
+  const menu = useRef<HTMLDetailsElement>(null)
   function openSearch() {
     setSearchLoaded(true)
     searchDialog.current?.showModal()
   }
-
-  return <div className="tni-redesign">
-    <header className="mast" id="home">
-      <div className="wrap">
-        <HomeBrand />
-        <nav className="topnav">
-          <a href="/stock-market-today/">Stock Market Today</a>
-          <a href="/research/">Research</a>
-          <a href="#work">Work with TNI</a>
-        </nav>
-        <div className="menus">
-          <button id="find" aria-label="Search TradingNInvestment" className="search-trigger" type="button" onClick={openSearch}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="10" cy="10" r="6.5" />
-              <path d="m15 15 6 6" />
-            </svg>
-          </button>
-          <details>
-            <summary>Menu</summary>
-            <nav onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')}>
-              <a href="#prediction-lab">Prediction Lab</a>
-              <a href="#news">News Agent</a>
-              <a href="#references">Cited &amp; Referenced By</a>
-              <a href="#video">Featured Video</a>
+  useEffect(() => {
+    const check = () =>
+      setSticky(
+        window.scrollY > 800 &&
+          document.documentElement.scrollHeight -
+            window.innerHeight -
+            window.scrollY >
+            220,
+      )
+    const close = (e: Event) => {
+      if (menu.current && !menu.current.contains(e.target as Node))
+        menu.current.open = false
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    document.addEventListener('pointerdown', close)
+    return () => {
+      window.removeEventListener('scroll', check)
+      document.removeEventListener('pointerdown', close)
+    }
+  }, [])
+  return (
+    <div className="tni-redesign" id="home" onClick={conversion}>
+      <header className="mast" id="header">
+        <div className="w">
+          <div className="bar">
+            <a className="logo" href="#home">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                aria-hidden="true"
+              >
+                <rect width="32" height="32" rx="8" fill="#0f766e" />
+                <path
+                  d="M7 22l6-8 5 4 7-10"
+                  fill="none"
+                  stroke="#fff"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>
+                TradingNInvestment<small>RESEARCH · DATA · INTELLIGENCE</small>
+              </span>
+            </a>
+            <nav className="wide-nav" aria-label="Main navigation">
+              <a href="/stock-market-today/">Stock Market Today</a>
               <a href="/research/">Research</a>
+              <a href="#prediction-lab-intro">Prediction Lab</a>
+              <a href="https://app.tradingninvestment.com/live/news">
+                News Agent
+              </a>
               <a href="#tools">Market tools</a>
               <a href="#work">Work with TNI</a>
-              <a href="/about/">About TNI</a>
+              <a href="/about/">About</a>
             </nav>
-          </details>
+
+            <div className="menus">
+              <button
+                id="find"
+                aria-label="Search TradingNInvestment"
+                type="button"
+                onClick={openSearch}
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="10" cy="10" r="6.5" />
+                  <path d="m15 15 6 6" />
+                </svg>
+              </button>
+              <a
+                className="login"
+                href="https://app.tradingninvestment.com/sign-in"
+              >
+                Sign in
+              </a>
+              <a className="btn sm" href={trialUrl} data-placement="navigation">
+                Free trial
+              </a>
+              <details
+                ref={menu}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    e.currentTarget.open = false
+                    e.currentTarget.querySelector('summary')?.focus()
+                  }
+                }}
+              >
+                <summary aria-label="Menu">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M3 6h18M3 12h18M3 18h18" />
+                  </svg>
+                </summary>
+                <nav
+                  aria-label="More links"
+                  onClick={() => {
+                    if (menu.current) menu.current.open = false
+                  }}
+                >
+                  <a href="/stock-market-today/">Stock Market Today</a>
+                  <a href="/research/">Research</a>
+                  <a href="#prediction-lab-intro">Prediction Lab</a>
+                  <a href="#news">News Agent</a>
+                  <a href="#results">Signal results</a>
+                  <a href="#tools">Market tools</a>
+                  <a href="#work">Work with TNI</a>
+                  <a href="/about/">About</a>
+                  <a href="https://app.tradingninvestment.com/sign-in">
+                    Sign in
+                  </a>
+                </nav>
+              </details>
+            </div>
+          </div>
         </div>
-      </div>
-    </header>
-    <dialog ref={searchDialog} aria-label="Search TradingNInvestment" onKeyDown={event => {
-      if (event.key === 'Escape') event.currentTarget.close()
-    }} onClick={event => {
-      if (event.target === event.currentTarget) searchDialog.current?.close()
-    }}>
-      <div className="searchhead"><h2>Search TNI</h2><button type="button" aria-label="Close search" onClick={() => searchDialog.current?.close()}>×</button></div>
-      {searchLoaded && <Suspense fallback={<p>Loading search…</p>}><HomeSearch /></Suspense>}
-    </dialog>
-    <main className="wrap" id="top">
-      <div className="firstrow">
-        <section className="labstage" aria-label="Prediction Lab" id="tni-mini-lab">
-          <div className="labintro">
+      </header>
+      <dialog
+        ref={searchDialog}
+        aria-label="Search TradingNInvestment"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') event.currentTarget.close()
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget)
+            searchDialog.current?.close()
+        }}
+      >
+        <div className="searchhead">
+          <h2>Search TNI</h2>
+          <button
+            type="button"
+            aria-label="Close search"
+            onClick={() => searchDialog.current?.close()}
+          >
+            ×
+          </button>
+        </div>
+        {searchLoaded && (
+          <Suspense fallback={<p>Loading search…</p>}>
+            <HomeSearch />
+          </Suspense>
+        )}
+      </dialog>
+
+      <main className="w" id="top">
+        <div id="tni-mini-lab" className="hero unity">
+          <StockOffer />
+        </div>
+        <div className="proof">
+          <div>
+            <b>Research cited by</b> Florida State University Law Review,
+            Sorbonne University, Debt.org and NFP.{' '}
+            <a href="#references">See citations</a>
+          </div>
+          <div>
+            <b>Discussed on LinkedIn</b> in the Algorithmic Traders Association
+            group. <a href="#discussion">Read the comments</a>
+          </div>
+          <div>
+            <b>Check the record.</b> See how {scorecard.highScore.signals} buys
+            scoring {100 * scorecard.highScore.minimumScore} or higher compared
+            with all {scorecard.eligible.signals.toLocaleString('en-US')} buys.{' '}
+            <a href="#results">See results</a>
+          </div>
+        </div>
+        <div className="freepair">
+          <div className="lab card" id="try-an-etf">
+            <div className="lab-label">
+              <span>ETF demo</span>
+              <span>No signup needed</span>
+            </div>
+            <h2>Try a free ETF signal</h2>
+            <p className="lead">
+              Make your call, then compare it with TNI’s. No account needed.
+            </p>
+            <div id="workspace">
+              <MiniPredictionLab
+                selected={selected}
+                setSelected={setSelected}
+              />
+            </div>
+          </div>
+          <div className="card following" id="news">
+            <div className="side-label">News Agent</div>
+            <h2>What’s moving markets?</h2>
+            <p>
+              See which stocks a story affects, check its market impact or
+              listen to the audio brief.
+            </p>
+            <a href="https://app.tradingninvestment.com/live/news">
+              Open News Agent →
+            </a>
+            <div className="side-label divided">ETF research</div>
+            <h2>When did waiting pay off?</h2>
+            <p>
+              Buying the dip put one TQQQ investor $57,567 ahead in a backtest.
+              Monthly investing won 67 of 82 overlapping ten-year periods.
+            </p>
+            <a href="/qqq-qld-tqqq-monthly-vs-dip-vs-200-day-sma/">
+              Explore the 82 backtests →
+            </a>
+          </div>
+        </div>
+        <div className="study-row">
+          <FeaturedStudy />
+        </div>
+        <SignalResultsSummary market={market} track={track} />
+        <section id="trial">
+          <div className="sh">
             <div>
-              <h1>Prediction <em>Lab</em></h1>
-              <p className="hook">Pick an ETF. Make your call, then compare it with TNI’s live signal.</p>
+              <h2 className="s">What the free trial adds</h2>
+              <p className="sub">
+                The SPY, QQQ and IWM outlooks are public. The trial opens the
+                rest of Prediction Lab.
+              </p>
             </div>
-            <details className="lab-help">
-              <summary>How it works</summary>
-              <div>
-                <p><strong>Your call</strong> records your vote for the selected ETF and its model horizon.</p>
-                <p><strong>TNI outlook</strong> shows the decision, reasoning, time, and Risk Agent link.</p>
-                <p><strong>Signal replay</strong> lets you step through recorded prices and model decisions. Both the outlook and replay offer shareable cards.</p>
-              </div>
-            </details>
           </div>
-          <div id="workspace">
-            <MiniPredictionLab />
+          <div className="tgrid">
+            <div className="card tcard">
+              <span className="bdg">Free for 15 days, no credit card</span>
+              <ul className="tl2">
+                <li>
+                  <b>Individual-stock signals</b>Buy, hold and sell ratings for
+                  individual stocks.
+                </li>
+                <li>
+                  <b>The evidence behind each call</b>Detailed quant, news and
+                  risk reasoning, so you can judge the call yourself.
+                </li>
+                <li>
+                  <b>Historical model evaluation</b>How the model’s past
+                  decisions held up against real prices.
+                </li>
+                <li>
+                  <b>Recorded paper trading</b>Performance tracked as it
+                  happens. Paper trades are not real-money results.
+                </li>
+              </ul>
+              <a className="btn" href={trialUrl}>
+                Start my free 15-day trial →
+              </a>
+              <p className="fine">
+                We’ll email a setup link. The trial starts when you set your
+                password.
+              </p>
+              <details className="fold">
+                <summary>Questions before you start</summary>
+                <p>
+                  <b>Do I need a credit card?</b> No.
+                </p>
+                <p>
+                  <b>When does the trial start?</b> When you set your password
+                  from the setup link we email you.
+                </p>
+                <p>
+                  <b>Can I check the results first?</b> Yes. The SPY, QQQ and
+                  IWM records are public, and the signal file is available on
+                  request.
+                </p>
+                <p>
+                  <b>Is this investment advice?</b> No. TNI provides research
+                  and education only.
+                </p>
+              </details>
+            </div>
+            <HistoricalSignalRecord
+              market={market}
+              key={market}
+              track={track}
+            />
           </div>
         </section>
-        <section id="news">
-          <a className="news" href="https://app.tradingninvestment.com/live/news" aria-labelledby="news-agent-cta">
-            <div className="newsbrand">
-              <p className="eyebrow">Market intelligence</p>
-              <h2>News Agent</h2>
+        <section id="research">
+          <div className="sh">
+            <div>
+              <h2 className="s" id="featured-research">
+                Featured research
+              </h2>
+              <p className="sub">Original studies with the data behind them.</p>
             </div>
-            <div className="newslead">
-              <div>
-                <h3>What’s moving markets?</h3>
-                <p>Explore market impact ratings for earnings, guidance, and macro developments.</p>
+            <a href="/research/" aria-label="Explore all research">
+              <b>Research library</b>
+            </a>
+          </div>
+          <div className="cards">
+            <a
+              className="card rc"
+              href="/amd-stock-returns-drawdowns-and-recovery/"
+            >
+              <div className="viz">
+                <div className="tm" aria-label="AMD timeline">
+                  <div className="ln"></div>
+                  <div className="ln ok"></div>
+                  <div className="mk" style={{ left: '0' }}></div>
+                  <div className="mk" style={{ left: '73.4%' }}></div>
+                  <div className="mk" style={{ left: '77.2%' }}></div>
+                  <div
+                    className="mk"
+                    style={{ left: 'calc(100% - 2px)' }}
+                  ></div>
+                  <div className="lb" style={{ left: '0', top: '52px' }}>
+                    Jun 2000
+                    <br />
+                    closing high
+                  </div>
+                  <div
+                    className="lb"
+                    style={{ right: '26.6%', top: '4px', textAlign: 'right' }}
+                  >
+                    Oct 2014
+                    <br />
+                    Lisa Su CEO
+                  </div>
+                  <div
+                    className="lb"
+                    style={{ right: '22.8%', top: '52px', textAlign: 'right' }}
+                  >
+                    Jul 2015
+                    <br />
+                    trough
+                  </div>
+                  <div
+                    className="lb"
+                    style={{ right: '0', top: '4px', textAlign: 'right' }}
+                  >
+                    Jan 2020
+                    <br />
+                    back to even
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className="newsaction">
-              <span id="news-agent-cta">Open News Agent</span>
-            </div>
-            <div className="briefnote">
-              <strong>Audio brief</strong>
-              <p>Listen to the stories that matter.</p>
-            </div>
-          </a>
-        </section>
-      </div>
-      <section id="references" className="cites">
-        <div className="sectiontitle">
-          <h2>Cited &amp; Referenced By</h2>
-          <a href="https://app.tradingninvestment.com/research/citations">View citations</a>
-        </div>
-        <div className="refrow">
-          <a href="https://ir.law.fsu.edu/lr/vol46/iss4/3/" target="_blank" rel="noopener">
-            <img src="/images/citations/fsu.svg" alt="" loading="lazy" decoding="async" />
+              <div className="rb">
+                <span className="k">Equity research</span>
+                <h3>AMD took nearly 20 years to get back to even</h3>
+                <p>
+                  Peak, trough and recovery, compared with Nvidia, the Nasdaq
+                  and the S&amp;P 500 year by year.
+                </p>
+              </div>
+            </a>
+            <a className="card rc" href="/sp-500-returns/">
+              <div className="viz dd">
+                <div className="r">
+                  <span>
+                    <b>−55%</b> SPY, Oct 2007 – Mar 2009
+                  </span>
+                  <div className="t">
+                    <div className="f" style={{ width: '55%' }}></div>
+                  </div>
+                </div>
+                <div className="r" style={{ margin: '0' }}>
+                  <span>
+                    <b>−34%</b> SPY, Feb–Mar 2020
+                  </span>
+                  <div className="t">
+                    <div className="f" style={{ width: '34%' }}></div>
+                  </div>
+                  <span style={{ color: 'var(--mut)' }}>
+                    SPY still gained 18.33% in 2020 with dividends
+                  </span>
+                </div>
+              </div>
+              <div className="rb">
+                <span className="k">Market history</span>
+                <h3>
+                  S&amp;P 500 returns and drawdowns vs. the Dow and Nasdaq
+                </h3>
+                <p>
+                  A calendar-year return can hide a deep drop. See how far each
+                  decline went and how long the climb back took.
+                </p>
+              </div>
+            </a>
+            <a className="card rc" href={studyUrl}>
+              <div className="viz">
+                <h4
+                  style={{
+                    margin: '0 0 8px',
+                    fontSize: '13px',
+                    fontWeight: '600',
+                  }}
+                >
+                  Monthly TQQQ account, end of 2022
+                </h4>
+                <div className="bg" style={{ margin: '0' }}>
+                  <div className="r">
+                    <span>Cash</span>
+                    <div className="tr">
+                      <div className="fl" style={{ width: '100%' }}></div>
+                    </div>
+                    <span className="v">$4,600</span>
+                  </div>
+                  <div className="r">
+                    <span>In TQQQ</span>
+                    <div className="tr">
+                      <div className="fl hi" style={{ width: '14.9%' }}></div>
+                    </div>
+                    <span className="v">$686</span>
+                  </div>
+                </div>
+              </div>
+              <div className="rb">
+                <span className="k">ETF study</span>
+                <h3>
+                  After the 2022 selloff, a monthly buyer still held $4,600 in
+                  cash
+                </h3>
+                <p>
+                  Monthly buying moved TQQQ from eighth to first over five
+                  years, because most of the budget was still waiting.
+                </p>
+              </div>
+            </a>
+          </div>
+          <div className="more">
+            {reading.map(([href, title]) => (
+              <a href={href} key={href}>
+                {title}
+              </a>
+            ))}
+          </div>
+          <div className="inl">
             <span>
+              These studies come from the same research behind Prediction Lab.
+            </span>
+            <a className="btn sm" href={trialUrl}>
+              See the stock signals free
+            </a>
+          </div>
+        </section>
+
+        <section id="video">
+          <div className="sh">
+            <h2 className="s">Featured video</h2>
+          </div>
+          <div className="card vid">
+            {playing ? (
+              <iframe
+                title={videoTitle}
+                src="https://www.youtube-nocookie.com/embed/LRVcsUDcwmQ?autoplay=1"
+                allow="autoplay;encrypted-media;picture-in-picture"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            ) : (
+              <button
+                className="vp"
+                type="button"
+                aria-label={'Play ' + videoTitle}
+                onClick={() => setPlaying(true)}
+              >
+                <span>TNI Market Intelligence</span>
+                <b>{videoTitle}</b>
+                <span className="play" aria-hidden="true">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M7 4l14 8-14 8z" />
+                  </svg>
+                </span>
+              </button>
+            )}
+            <div className="vt">
+              <h3>What the walkthrough covers</h3>
+              <ul>
+                <li>
+                  Four portfolios: QQQ, QLD, TQQQ and a 50/50 QQQ–QLD split.
+                </li>
+                <li>
+                  Two purchase rules: all at once, or $100 on the first trading
+                  day of each month.
+                </li>
+                <li>
+                  Five holding periods from one to ten years, 40 backtests in
+                  all.
+                </li>
+              </ul>
+              <a href={studyUrl}>
+                <b>Read the study and download the CSV</b>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <ResearchDiscussion />
+
+        <section id="tools">
+          <div className="sh">
+            <div>
+              <h2 className="s">Explore markets</h2>
+            </div>
+          </div>
+          <div className="tools">
+            <a href="/stock-market-today/">
+              Stock Market Today<small>Live market snapshot</small>
+            </a>
+            <a href="/stock-market-today/heatmap/">
+              S&amp;P 500 Heatmap<small>See what is moving</small>
+            </a>
+            <a href="/stock-market-today/sector-health/">
+              Sector Health<small>Sector-by-sector view</small>
+            </a>
+            <a href="/trading/strategies/">
+              Trading Strategies<small>Tested rule sets</small>
+            </a>
+            <a href="/research/scanners/leveraged-etf/">
+              ETF Scanner<small>Leveraged ETF scanner</small>
+            </a>
+            <a href="/stock-market-today/earnings-calendar/">
+              Earnings Calendar<small>Upcoming reports</small>
+            </a>
+          </div>
+          <div className="dash">
+            <b>Charts and interactive dashboards</b>
+            <a href="https://public.tableau.com/app/profile/kamalkhondkar/viz/SPhistoricalreturnwithdividendYield/StockmarketReturn">
+              S&amp;P 500 historical returns
+            </a>
+            <a href="https://public.tableau.com/app/profile/kamalkhondkar/viz/AAPLYearlyReturn/AAPLyearlyreturn">
+              Apple yearly returns
+            </a>
+            <a href="https://public.tableau.com/app/profile/kamalkhondkar/viz/WarrenBuffetportfolioTracker/Buffetportfolio">
+              Warren Buffett portfolio tracker
+            </a>
+            <a href="https://public.tableau.com/app/profile/kamalkhondkar/viz/BRKReturn/BirkshireHathawayYearlyreturn">
+              Berkshire Hathaway yearly returns
+            </a>
+          </div>
+        </section>
+
+        <section id="references">
+          <div className="sh">
+            <div>
+              <h2 className="s">Cited and referenced by</h2>
+            </div>
+            <a href="https://app.tradingninvestment.com/research/citations">
+              <b>View citations</b>
+            </a>
+          </div>
+          <div className="cites">
+            <a className="card" href="https://ir.law.fsu.edu/lr/vol46/iss4/3/">
               <b>Florida State University</b>
               <small>Law Review</small>
-            </span>
-          </a>
-          <a href="https://ecm.univ-paris1.fr/nuxeo/nxfile/default/2a2e1785-2b20-4751-9203-7f8819df8e62/file%3Acontent/2023-04%20PEREZ%20Inf.pdf" target="_blank" rel="noopener">
-            <img src="/images/home-thumbnails/sorbonne-160.webp" alt="" loading="lazy" decoding="async" />
-            <span>
+            </a>
+            <a
+              className="card"
+              href="https://ecm.univ-paris1.fr/nuxeo/nxfile/default/2a2e1785-2b20-4751-9203-7f8819df8e62/file%3Acontent/2023-04%20PEREZ%20Inf.pdf"
+            >
               <b>Sorbonne University</b>
               <small>Academic reference</small>
-            </span>
-          </a>
-          <a href="https://www.debt.org/advice/the-truth-about-dave-ramseys-baby-steps-do-they-work/" target="_blank" rel="noopener">
-            <img src="/images/citations/debt-org.png" alt="" loading="lazy" decoding="async" />
-            <span>
+            </a>
+            <a
+              className="card"
+              href="https://www.debt.org/advice/the-truth-about-dave-ramseys-baby-steps-do-they-work/"
+            >
               <b>Debt.org</b>
               <small>Publication reference</small>
-            </span>
-          </a>
-          <a href="https://webfiles2.nfp.com/webfiles/public/2020_emails/COVID-19/JH_three_insurance_opportunities.pdf" target="_blank" rel="noopener">
-            <img src="/images/citations/nfp-aon.svg" alt="" loading="lazy" decoding="async" />
-            <span>
-              <b>NFP · An Aon Company</b>
+            </a>
+            <a
+              className="card"
+              href="https://webfiles2.nfp.com/webfiles/public/2020_emails/COVID-19/JH_three_insurance_opportunities.pdf"
+            >
+              <b>NFP, an Aon company</b>
               <small>Industry reference</small>
-            </span>
-          </a>
-        </div>
-        <p>References to TNI research. References are not endorsements.</p>
-      </section>
-      <section id="video" className="watch block">
-        <div className="sectiontitle">
-          <h2>Featured Video</h2>
-        </div>
-        <div className="film">
-          {playing ? (
-            <iframe title={videoTitle} src="https://www.youtube-nocookie.com/embed/Bg8qVzz9Fkk?autoplay=1"
-              allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
-          ) : (
-            <button id="loadfilm" aria-label={`Play ${videoTitle}`} type="button" onClick={() => setPlaying(true)}>
-              <img src="/images/homepage/bull-market-2027.webp" alt="" loading="lazy" decoding="async" />
-              <span aria-hidden="true">▶</span>
-            </button>
-          )}
-          <div className="filmtext">
-            <p className="eyebrow">TNI Market Intelligence · YouTube</p>
-            <h3>{videoTitle}</h3>
-            <a href="https://www.youtube.com/watch?v=Bg8qVzz9Fkk" target="_blank" rel="noopener">Watch on YouTube</a>
+            </a>
           </div>
-        </div>
-      </section>
-      <section id="research" className="block">
-        <div className="sectiontitle">
-          <h2 id="featured-research">Featured Research Articles</h2>
-          <a href="/research/" aria-label="Explore all research">Research library</a>
-        </div>
-        <div className="stories">
-          {featuredArticles.map(article => <a key={article.path} className="story" href={article.path}>
-            <img src={article.thumbnail} loading="lazy" decoding="async" alt="" />
-            <div><small>{article.category}</small><h3>{article.title}</h3></div>
-          </a>)}
-        </div>
-        <details className="expand">
-          <summary>More original research</summary>
-          <div className="linklist">
-            {moreResearch.map(item => <a key={item.path} href={item.path}>{item.title}</a>)}
+          <p className="fine" style={{ marginTop: '10px' }}>
+            References to TNI research. References are not endorsements.
+          </p>
+        </section>
+
+        <section>
+          <div className="sh">
+            <div>
+              <h2 className="s">Explore Prediction Lab</h2>
+              <p className="sub">
+                Choose a trial, explore the public records or request the data.
+              </p>
+            </div>
           </div>
-        </details>
-      </section>
-      <section id="tools" className="tools block">
-        <div className="sectiontitle">
-          <h2>Explore Markets</h2>
-        </div>
-        <div className="toolgrid">
-          <a href="/stock-market-today/">Stock Market Today</a>
-          <a href="/stock-market-today/heatmap/">S&amp;P 500 Heatmap</a>
-          <a href="/stock-market-today/sector-health/">Sector Health</a>
-          <a href="/trading/strategies/">Trading Strategies</a>
-          <a href="/research/scanners/leveraged-etf/">ETF Scanner</a>
-          <a href="/stock-market-today/earnings-calendar/">Earnings Calendar</a>
-        </div>
-        <details className="expand">
-          <summary>Market charts &amp; interactive dashboards</summary>
-          <div className="linklist">
-            <a href="https://public.tableau.com/app/profile/kamalkhondkar/viz/SPhistoricalreturnwithdividendYield/StockmarketReturn">S&amp;P 500 Historical Returns</a>
-            <a href="https://public.tableau.com/app/profile/kamalkhondkar/viz/AAPLYearlyReturn/AAPLyearlyreturn">Apple (AAPL) Yearly Returns</a>
-            <a href="https://public.tableau.com/app/profile/kamalkhondkar/viz/WarrenBuffetportfolioTracker/Buffetportfolio">Warren Buffett Portfolio Tracker</a>
-            <a href="https://public.tableau.com/app/profile/kamalkhondkar/viz/BRKReturn/BirkshireHathawayYearlyreturn">Berkshire Hathaway Yearly Returns</a>
+          <div className="paths">
+            <div className="card pth main">
+              <h3>Start the free trial</h3>
+              <p>
+                15 days of stock signals and the evidence behind every call. No
+                credit card. Your trial starts when you set your password.
+              </p>
+              <a className="btn" href={trialUrl}>
+                See the stock signals free
+              </a>
+            </div>
+            <div className="card pth">
+              <h3>Check the record first</h3>
+              <p>
+                The SPY, QQQ and IWM signals are public, with dates and
+                outcomes.
+              </p>
+              <a href={publicLab + '?ticker=' + market}>
+                <b>Open the public record</b>
+              </a>
+            </div>
+            <div className="card pth">
+              <h3>Get the signal file</h3>
+              <p>
+                Every date, score, entry and exit from the January–August test.
+              </p>
+              <a href="mailto:contact@tradingninvestment.com?subject=Request%20Prediction%20Lab%20signal%20CSV">
+                <b>Request the CSV</b>
+              </a>
+            </div>
           </div>
-        </details>
-      </section>
-      <section id="work" className="work">
-        <div>
-          <p className="eyebrow">Work with TNI</p>
-          <h2>Build intelligence<br /> from your data.</h2>
-        </div>
-        <div>
-          <p>TNI works with organizations, financial technology teams, publishers, and research groups on specialized financial research and market intelligence.</p>
-          <ul>
-            <li>Quantitative &amp; ML signal research</li>
-            <li>News-based predictive modeling &amp; event ratings</li>
-            <li>Financial data research &amp; custom visualization</li>
-            <li>Sponsored research</li>
-          </ul>
-          <a className="solid" href="mailto:contact@tradingninvestment.com?subject=TNI%20Research%20Project">Discuss your project</a>
-        </div>
-      </section>
-      <section className="newsletter" id="tni-sitewide-email">
-        <div>
-          <h2>Get TNI research by email</h2>
-          <p>Quant signals, original research, and market news.</p>
-        </div>
-        <form method="post" target="_blank" action="https://app.kit.com/forms/10046716/subscriptions">
-          <label className="sr" htmlFor="addr">Email address</label>
-          <input type="email" id="addr" name="email_address" placeholder="Your email address" required autoComplete="email" />
-          <button type="submit">Subscribe</button>
-        </form>
-      </section>
-    </main>
-    <footer className="end">
-      <div className="wrap">
-        <div className="endtop">
-          <HomeBrand />
+        </section>
+
+        <section id="work">
+          <div className="work">
+            <div>
+              <h2>Build intelligence from your data.</h2>
+              <p>
+                TNI works with organizations, financial technology teams,
+                publishers and research groups on specialized financial research
+                and market intelligence.
+              </p>
+            </div>
+            <div>
+              <ul>
+                <li>Quantitative and ML signal research</li>
+                <li>News-based predictive modeling and event ratings</li>
+                <li>Financial data research and custom visualization</li>
+                <li>Sponsored research</li>
+              </ul>
+              <a
+                className="btn"
+                href="mailto:contact@tradingninvestment.com?subject=TNI%20Research%20Project"
+              >
+                Discuss your project
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="subscribe">
+          <div className="card newsletter" id="tni-sitewide-email">
+            <div>
+              <h2 className="s">Get TNI research by email</h2>
+              <p className="sub">
+                Quant signals, original research and market news.
+              </p>
+            </div>
+            <form
+              className="nl"
+              method="post"
+              target="_blank"
+              rel="noopener"
+              action="https://app.kit.com/forms/10046716/subscriptions"
+            >
+              <input
+                type="email"
+                name="email_address"
+                placeholder="Email address"
+                aria-label="Email address"
+                autoComplete="email"
+                required
+              />
+              <button className="btn" type="submit">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div className="w">
+          <div className="logo" style={{ fontSize: '19px' }}>
+            TradingNInvestment
+          </div>
           <nav>
             <a href="/research/">Research</a>
             <a href="/about/">About</a>
             <a href="mailto:contact@tradingninvestment.com">Contact</a>
             <a href="/research-license/">Research &amp; Data License</a>
           </nav>
+          <h4>Educational &amp; research purposes only</h4>
+          All content, data, charts, research, analysis and tools provided by
+          TradingNInvestment (TNI) are for educational and research purposes
+          only and do not constitute investment, financial, trading, legal or
+          tax advice. Information may contain errors, omissions or delays. Users
+          should independently verify information, conduct their own due
+          diligence, and consult qualified professionals where appropriate
+          before making investment or commercial decisions. Past performance
+          does not guarantee future results.
+          <br />© 2026 TradingNInvestment (TNI). All rights reserved.
         </div>
-        <h3>Educational &amp; Research Purposes Only</h3>
-        <p>All content, data, charts, research, analysis, and tools provided by TradingNInvestment (TNI) are for educational and research purposes only and do not constitute investment, financial, trading, legal, or tax advice. Information may contain errors, omissions, or delays. Users should independently verify information, conduct their own due diligence, and consult qualified professionals where appropriate before making investment or commercial decisions. Past performance does not guarantee future results.</p>
-        <small>© 2026 TradingNInvestment (TNI). All rights reserved.</small>
-      </div>
-    </footer>
-  </div>
+      </footer>
+
+      {sticky && (
+        <div className="stk on" role="region" aria-label="Free trial">
+          <span>
+            Free 15-day trial<small>Stock signals · No credit card</small>
+          </span>
+          <a className="btn sm" href={trialUrl} data-placement="sticky">
+            Start free
+          </a>
+        </div>
+      )}
+    </div>
+  )
 }
