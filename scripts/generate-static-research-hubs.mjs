@@ -13,6 +13,8 @@ const vite = await createServer({ root, server: { middlewareMode: true }, appTyp
 let graph
 let App
 let backtest
+let payday
+let paydaySocial
 let marketCap
 let nasdaqOpen
 let january
@@ -43,6 +45,10 @@ try {
   januaryImageAlt = outlook.januaryImageAlt
   await appModule.prepareApp(january.path)
   await appModule.prepareApp(backtest.path)
+  const partTwo = await vite.ssrLoadModule('/src/research/tqqq-payday/publication.ts')
+  payday = partTwo.paydayPublication
+  paydaySocial = partTwo.paydaySocial
+  await appModule.prepareApp(payday.path)
   await appModule.prepareApp('/qqq-vs-tqqq-dca-vs-buy-and-hold/')
 } finally {
   await vite.close()
@@ -98,6 +104,31 @@ const backtestHead = `<title>${escape(searchTitle)}</title><link rel="canonical"
 <meta name="twitter:image:alt" content="${escape(imageAlt)}">
 <meta name="twitter:title" content="${escape(searchTitle)}"><meta name="twitter:description" content="${escape(backtest.description)}">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>`
+const paydayUrl = origin + payday.path
+const paydayImage = origin + payday.image
+const paydaySchema = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: payday.title,
+  alternativeHeadline: paydaySocial.title, description: payday.description,
+  datePublished: payday.publishedAt, mainEntityOfPage: paydayUrl,
+  image: paydayImage, articleSection: 'ETF Research', inLanguage: 'en-US',
+  author: { '@type': 'Person', name: author.name, url: origin + author.url },
+  publisher: { '@id': origin + '/#organization' },
+  about: ['QQQ', 'QLD', 'TQQQ', 'Monthly investing', 'Buying a 20% QQQ dip', '200-day simple moving average']
+    .map(name => ({ '@type': 'Thing', name })),
+}
+const paydayHead = `<title>${escape(payday.title)}</title><link rel="canonical" href="${paydayUrl}">
+<meta name="description" content="${escape(payday.description)}">
+<meta name="author" content="${escape(author.name)}"><meta property="article:author" content="${origin + author.url}">
+<meta property="article:published_time" content="${payday.publishedAt}"><meta property="article:section" content="ETF Research">
+<meta property="og:type" content="article"><meta property="og:url" content="${paydayUrl}">
+<meta property="og:site_name" content="TradingNInvestment"><meta property="og:title" content="${escape(paydaySocial.title)}">
+<meta property="og:description" content="${escape(paydaySocial.description)}"><meta property="og:image" content="${paydayImage}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${escape(paydaySocial.imageAlt)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${paydayImage}">
+<meta name="twitter:image:alt" content="${escape(paydaySocial.imageAlt)}">
+<meta name="twitter:title" content="${escape(paydaySocial.title)}"><meta name="twitter:description" content="${escape(paydaySocial.description)}">
+<script type="application/ld+json">${JSON.stringify(paydaySchema)}</script>`
 const januaryUrl = origin + january.path
 const januaryImage = origin + january.image
 const januarySchema = {
@@ -162,6 +193,7 @@ for (const [route, head, marker] of [
   [nasdaqArticle.path, nasdaqHead, 'Three Nasdaq levels to watch into the close'],
   [january.path, januaryHead, 'January downside risk'],
   ['/qqq-vs-tqqq-dca-vs-buy-and-hold/', fs.readFileSync(path.join(root, 'src/pages/QqqTqqqDcaHead.html'), 'utf8'), 'How $12,000 Became $285,705'],
+  [payday.path, paydayHead, 'Why did Sam buy on Christmas Eve?'],
   [backtest.path, backtestHead, 'Who won when all eight accounts counted?'],
 ]) {
   const markup = renderToString(React.createElement(App, { pathname: route }))

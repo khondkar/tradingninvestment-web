@@ -43,6 +43,7 @@ let DowReturnsPage: typeof import('./pages/DowReturnsPage')['default']
 let NasdaqReturnsPage: typeof import('./pages/NasdaqReturnsPage')['default']
 let SP500MonthlyReturnsPage: typeof import('./pages/SP500MonthlyReturnsPage')['default']
 let January2027Outlook: typeof import('./pages/January2027Outlook')['default']
+let TqqqPaydayPage: typeof import('./pages/TqqqPaydayPage')['default']
 let QqqQldTqqqBacktestPage: typeof import('./pages/QqqQldTqqqBacktestPage')['default']
 let QqqTqqqDcaPage: typeof import('./pages/QqqTqqqDcaPage')['default']
 let NasdaqMonthlyReturnsPage: typeof import('./pages/NasdaqMonthlyReturnsPage')['default']
@@ -135,6 +136,7 @@ export async function prepareApp(pathname: string) {
   if (path === '/stock-market-historical-returns') { DowReturnsPage = (await import('./pages/DowReturnsPage')).default; return }
   if (path === '/sp-500-monthly-returns') { SP500MonthlyReturnsPage = (await import('./pages/SP500MonthlyReturnsPage')).default; return }
   if (path === '/stock-market-prediction-january-2027') { January2027Outlook = (await import('./pages/January2027Outlook')).default; return }
+  if (path === '/qqq-qld-tqqq-monthly-vs-dip-vs-200-day-sma') { TqqqPaydayPage = (await import('./pages/TqqqPaydayPage')).default; return }
   if (path === '/qqq-qld-tqqq-dca-vs-buy-and-hold') { QqqQldTqqqBacktestPage = (await import('./pages/QqqQldTqqqBacktestPage')).default; return }
   if (path === '/qqq-vs-tqqq-dca-vs-buy-and-hold') { QqqTqqqDcaPage = (await import('./pages/QqqTqqqDcaPage')).default; return }
   if (path === '/nasdaq-monthly-returns') { NasdaqMonthlyReturnsPage = (await import('./pages/NasdaqMonthlyReturnsPage')).default; return }
@@ -789,6 +791,15 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
         <Header pathname={pathname} page="research" setPage={setPage} />
         <January2027Outlook />
         <ResearchConnections path="/stock-market-prediction-january-2027/" />
+      </div>
+    )
+  }
+  if (normalizedPath === '/qqq-qld-tqqq-monthly-vs-dip-vs-200-day-sma') {
+    return (
+      <div className="site">
+        <Header pathname={pathname} page="research" setPage={setPage} />
+        <TqqqPaydayPage />
+        <ResearchConnections path="/qqq-qld-tqqq-monthly-vs-dip-vs-200-day-sma/" />
       </div>
     )
   }
