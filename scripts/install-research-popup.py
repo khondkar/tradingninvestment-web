@@ -132,6 +132,14 @@ for p in dist.rglob('*.html'):
             '<link rel="stylesheet" href="/tni-email-dialog/dialog.css">\n</head>', 1)
         html = html.replace('</body>', template + '\n'
             '<script defer src="/tni-email-dialog/dialog.js"></script>\n</body>', 1)
+    # Keep the homepage's first render free of blocking stylesheet requests,
+    # including when this postbuild step is rerun against an existing dist.
+    if p == dist / 'index.html':
+        dialog_url = '/tni-email-dialog/dialog.css'
+        style = f'<style data-tni-home-css="{dialog_url}">{(assets / "dialog.css").read_text()}</style>'
+        html = re.sub(r'<style data-tni-home-css="/tni-email-dialog/dialog\.css">.*?</style>',
+                      lambda _: style, html, count=1, flags=re.S)
+        html = html.replace(f'<link rel="stylesheet" href="{dialog_url}">', style, 1)
     assert html.count('id="tni-email-dialog-template"') == 1, p
     p.write_text(html)
     installed += 1
