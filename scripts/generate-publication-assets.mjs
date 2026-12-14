@@ -9,12 +9,20 @@ const vite = await createServer({root,server:{middlewareMode:true},appType:'cust
 try {
   const { researchItems } = await vite.ssrLoadModule('/src/research/discovery.ts')
   const settings = JSON.parse(fs.readFileSync(path.join(root,'src/research/publication-settings.json'),'utf8'))
-  // Render the opening chart once, before publication checks and thumbnail generation.
-  // Vite copies this same dated image into the build for cards and social previews.
+  // Build from the same data as the interactive charts before the image audit.
+  // Vite copies each dated image once for research cards and social previews.
+  async function renderCard(route, svg) {
+    const file = localImage(path.join(root, 'public'), settings[route]?.image)
+    if (!file) throw new Error('Missing chart image for ' + route)
+    await sharp(Buffer.from(svg)).png().toFile(file)
+  }
   const { rollingSocial } = await vite.ssrLoadModule('/src/research/market-returns/rollingSocial.ts')
-  const chart = localImage(path.join(root, 'public'), settings['/average-stock-market-return/'].image)
-  if (!chart) throw new Error('Missing local market return card path')
-  await sharp(Buffer.from(rollingSocial())).png().toFile(chart)
+  await renderCard('/average-stock-market-return/', rollingSocial())
+
+  const { dowHistoryCard } = await vite.ssrLoadModule('/scripts/dow-history-card.ts')
+  const csv = fs.readFileSync(path.join(root, 'src/data/market/dow/daily.csv'), 'utf8')
+  const template = fs.readFileSync(path.join(root, 'src/research/dow-history/article.html'), 'utf8')
+  await renderCard('/100-years-dow-jones-industrial-average-djia-events-history-chart/', dowHistoryCard(csv, template))
 
   const {mapping,actions} = await generatePublicationAssets(root,researchItems,settings)
   const target = path.join(root,'src/research/generated/publication-images.json')

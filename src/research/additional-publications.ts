@@ -151,7 +151,6 @@ export const additionalPublications: ResearchItem[] = [
     description: 'Explore Dow Jones history from 1920 to 2026, including major market events, historical charts, crashes, and recoveries.',
     name: 'Dow Jones Industrial Average',
     symbol: 'DJIA',
-    image: '/wp-content/uploads/2015/12/Dow-Jones-History-1920-to-1940-r43.jpg',
     categories: ['index', 'dow', 'market-history'],
     kind: 'article',
     publishedAt: '2026-10-14',
