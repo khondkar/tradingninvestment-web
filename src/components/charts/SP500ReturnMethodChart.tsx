@@ -53,7 +53,7 @@ const dataset =
 const MODE_CONFIG = {
   price_return: {
     title:
-      'Historical U.S. Equity / S&P 500 Price Returns by Year',
+      'U.S. stock price returns',
 
     metricLabel:
       'Annual Price Return',
@@ -61,7 +61,7 @@ const MODE_CONFIG = {
 
   total_return: {
     title:
-      'Historical U.S. Equity / S&P 500 Total Returns by Year',
+      'U.S. stock total returns',
 
     metricLabel:
       'Annual Total Return',
@@ -69,7 +69,7 @@ const MODE_CONFIG = {
 
   real_total_return: {
     title:
-      'Historical U.S. Equity / S&P 500 Real Total Returns by Year',
+      'Real U.S. stock returns',
 
     metricLabel:
       'Inflation-Adjusted Total Return',
@@ -92,14 +92,6 @@ export default function SP500ReturnMethodChart({
 
   const sourceRows =
     data ?? dataset.data
-
-  const latestRow =
-    sourceRows[
-      sourceRows.length - 1
-    ] ??
-    dataset.data[
-      dataset.data.length - 1
-    ]
 
   const chartData =
     useMemo<
@@ -135,15 +127,8 @@ export default function SP500ReturnMethodChart({
       + ` · ${modeConfig.metricLabel}`
     )
 
-  const sourceLabel =
-    mode === 'price_return'
-      ? latestRow.price_source
-      : mode === 'total_return'
-        ? latestRow.total_return_source
-        : (
-          `${latestRow.total_return_source}; `
-          + latestRow.inflation_source
-        )
+  // A selection can span several sources. The article lists them by date.
+  const sourceLabel = 'TNI · see methodology below'
 
   const chartConfig =
     useMemo<
@@ -161,7 +146,7 @@ export default function SP500ReturnMethodChart({
       subtitle,
 
       symbol:
-        'S&P 500',
+        'U.S. stocks',
 
       metricLabel:
         modeConfig.metricLabel,
@@ -177,7 +162,7 @@ export default function SP500ReturnMethodChart({
           'TradingNInvestment',
 
         watermarkText:
-          'TradingNInvestment.com | TNI Research',
+          'TradingNInvestment.com',
 
         sourceLabel,
       },

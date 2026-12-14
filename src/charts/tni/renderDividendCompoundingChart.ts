@@ -17,6 +17,7 @@ export type TNIDividendCompoundingChartConfig = {
   subtitle: string
   data: TNIDividendCompoundingPoint[]
   height?: number
+  studyLayout?: boolean
 }
 
 const dividendChartColors = {
@@ -95,6 +96,8 @@ export function renderDividendCompoundingChart(
   const isMobile =
     width < 720
 
+  const compact = config.studyLayout && width < 810
+
   const height =
     isMobile
       ? 420
@@ -115,17 +118,17 @@ export function renderDividendCompoundingChart(
       : {
           top: 88,
           right: 34,
-          bottom: 80,
+          bottom: config.studyLayout && width < 950 ? 124 : 80,
           left: 82,
         }
 
   const axisFontSize =
-    isMobile
+    compact ? 13 : isMobile
       ? 22
       : 15
 
   const yearFontSize =
-    isMobile
+    compact ? 13 : isMobile
       ? 20
       : 15
 
@@ -180,7 +183,7 @@ export function renderDividendCompoundingChart(
 
   svg
     .append('text')
-    .attr('x', margin.left)
+    .attr('x', compact ? 16 : margin.left)
     .attr('y', 30)
     .attr(
       'fill',
@@ -195,11 +198,11 @@ export function renderDividendCompoundingChart(
             .titleSize,
     )
     .attr('font-weight', 700)
-    .text(config.title)
+    .text(compact ? 'Growth of $10,000' : config.title)
 
   svg
     .append('text')
-    .attr('x', margin.left)
+    .attr('x', compact ? 16 : margin.left)
     .attr('y', 54)
     .attr(
       'fill',
@@ -213,7 +216,7 @@ export function renderDividendCompoundingChart(
         : tniChartTheme.typography
             .subtitleSize,
     )
-    .text(config.subtitle)
+    .text(compact ? config.subtitle.split(' · ').slice(0, 2).join(' · ') : config.subtitle)
 
   const chart =
     svg
@@ -422,6 +425,8 @@ export function renderDividendCompoundingChart(
       )
       .tickSizeOuter(0)
 
+  if (config.studyLayout) xAxis.tickFormat(d3.format('d'))
+
   const xAxisGroup =
     chart
       .append('g')
@@ -608,12 +613,13 @@ export function renderDividendCompoundingChart(
   /*
    * Legend
    */
+  const stacked = config.studyLayout && width < 950
   const legend =
     svg
       .append('g')
       .attr(
         'transform',
-        `translate(${margin.left},${height - 18})`,
+        stacked ? `translate(16,${height - 75})` : `translate(${margin.left},${height - 18})`,
       )
 
   const legendItems = [
@@ -638,7 +644,7 @@ export function renderDividendCompoundingChart(
     },
   ]
 
-  let legendX = 0
+  let legendX = 0, legendY = 0
 
   for (
     const item
@@ -649,7 +655,7 @@ export function renderDividendCompoundingChart(
         .append('g')
         .attr(
           'transform',
-          `translate(${legendX},0)`,
+          `translate(${legendX},${legendY})`,
         )
 
     if (item.area) {
@@ -695,12 +701,13 @@ export function renderDividendCompoundingChart(
       )
       .attr(
         'font-size',
-        isMobile
+        stacked ? 12 : isMobile
           ? 9
           : 11,
       )
       .text(item.label)
 
+    if (stacked) { legendY += 20; continue }
     legendX +=
       isMobile
         ? (

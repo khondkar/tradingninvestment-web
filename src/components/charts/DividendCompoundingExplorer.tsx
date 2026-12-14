@@ -30,6 +30,7 @@ type PeriodKey =
 type Props = {
   data: ReturnMethodRow[]
   assetName?: string
+  studyLayout?: boolean
 }
 
 type WealthPoint = {
@@ -272,6 +273,7 @@ function buildWealthSeries(
 export default function DividendCompoundingExplorer({
   data,
   assetName,
+  studyLayout = false,
 }: Props) {
   const [
     selectedPeriod,
@@ -309,6 +311,56 @@ export default function DividendCompoundingExplorer({
       ],
     )
 
+  useEffect(() => {
+    const container =
+      chartRef.current
+
+    if (
+      container === null ||
+      analysis === null
+    ) {
+      return
+    }
+
+    const render = () =>
+      renderDividendCompoundingChart(
+        container,
+        {
+          studyLayout,
+          title:
+            assetName
+              ? `Growth of ${formatCurrency(
+                  analysis.startingInvestment,
+                )} Invested in ${assetName}`
+              : `Growth of ${formatCurrency(
+                  analysis.startingInvestment,
+                )}: Price Return vs. Total Return`,
+
+          subtitle:
+            `${analysis.startYear}–${analysis.endYear}`
+            + ` · ${analysis.observationCount} completed years`
+            + ' · Dividends reinvested in total return',
+
+          data:
+            analysis.points,
+
+          height: 540,
+        },
+      )
+
+    let cleanup = render()
+    if (!studyLayout) return cleanup
+    let width = container.clientWidth
+    const observer = new ResizeObserver(() => {
+      if (container.clientWidth === width || !container.clientWidth) return
+      width = container.clientWidth
+      cleanup()
+      cleanup = render()
+    })
+    observer.observe(container)
+    return () => { observer.disconnect(); cleanup() }
+  }, [analysis, assetName, studyLayout])
+
   if (analysis === null) {
     return null
   }
@@ -331,45 +383,6 @@ export default function DividendCompoundingExplorer({
     setSelectedPeriod(key)
     setShowAllRows(false)
   }
-
-  useEffect(() => {
-    const container =
-      chartRef.current
-
-    if (
-      container === null ||
-      analysis === null
-    ) {
-      return
-    }
-
-    const cleanup =
-      renderDividendCompoundingChart(
-        container,
-        {
-          title:
-            assetName
-              ? `Growth of ${formatCurrency(
-                  analysis.startingInvestment,
-                )} Invested in ${assetName}`
-              : `Growth of ${formatCurrency(
-                  analysis.startingInvestment,
-                )}: Price Return vs. Total Return`,
-
-          subtitle:
-            `${analysis.startYear}–${analysis.endYear}`
-            + ` · ${analysis.observationCount} completed years`
-            + ' · Dividends reinvested in total return',
-
-          data:
-            analysis.points,
-
-          height: 540,
-        },
-      )
-
-    return cleanup
-  }, [analysis, assetName])
 
   return (
     <div className="tni-dividend-explorer">
@@ -419,11 +432,11 @@ export default function DividendCompoundingExplorer({
             <thead>
               <tr>
                 <th>
-                  Return Component
+                  {studyLayout ? 'Source' : 'Return Component'}
                 </th>
 
                 <th>
-                  Ending Value
+                  {studyLayout ? 'Value' : 'Ending Value'}
                 </th>
 
                 <th>
@@ -431,7 +444,7 @@ export default function DividendCompoundingExplorer({
                 </th>
 
                 <th>
-                  Contribution
+                  {studyLayout ? 'Share' : 'Contribution'}
                 </th>
               </tr>
             </thead>
@@ -467,8 +480,7 @@ export default function DividendCompoundingExplorer({
 
               <tr className="is-contribution">
                 <th>
-                  Dividend +
-                  Reinvestment
+                  {studyLayout ? 'Reinvested dividends' : 'Dividend + Reinvestment'}
                 </th>
 
                 <td>
@@ -533,6 +545,7 @@ export default function DividendCompoundingExplorer({
           </strong>
         </div>
 
+        {studyLayout && <small className="mr-table-tip">Scroll the table sideways to see every column.</small>}
         <div className="tni-dividend-explorer__table-wrap">
           <table data-tni-readable-table="data">
             <thead>

@@ -18,7 +18,8 @@
     "socialImageAlt": "Ten towers rank the largest U.S. companies on December 4, 2026, from Broadcom at $1.51 trillion to Apple at $5.03 trillion."
   },
   "/average-stock-market-return/": {
-    "homepagePlacement": "featured"
+    "homepagePlacement": "featured",
+    "socialImageAlt": "Annual U.S. stock returns with dividends reinvested from 1872 to 2026 YTD. Blue bars show gains and red bars show losses."
   },
   "/sp-500-returns/": {
     "homepagePlacement": "featured"
