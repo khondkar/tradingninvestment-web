@@ -31,7 +31,7 @@ export default function IndexCumulativeReturns() {
   }
   return <section id="index-cumulative-comparison">
     <h2>Cumulative returns of the S&amp;P 500, Dow and Nasdaq</h2>
-    <p>Each index starts at 0% at the final close before the selected start year. The lines track price gains and losses through each month’s last available close. They exclude dividends.</p>
+    <p>Each line starts at 0% on the final trading day before your selected start year. The three comparison charts track prices without dividends.</p>
     <div className="tni-index-values">
       <label>From <select value={start} onChange={e => { setStart(+e.target.value); setInspect('') }}>{years.filter(k => k <= end).map(k => <option key={k}>{k}</option>)}</select></label>
       <label>Through <select value={end} onChange={e => { setEnd(+e.target.value); setInspect('') }}>{years.filter(k => k >= start).map(k => <option key={k} value={k}>{k === yearOf(last) ? k + ' YTD' : k}</option>)}</select></label>
@@ -60,7 +60,7 @@ export default function IndexCumulativeReturns() {
       }
     }}>{exporting ? 'Preparing PNG…' : 'Download chart PNG'}</button>}</div>
     {downloadError && <p role="alert">The PNG could not be created. Please try again.</p>}
-    <details><summary>Data and calculation</summary><p>Each value is the index close divided by its baseline close, minus one, expressed as a percentage. The chart uses the last common trading date in each month. The latest observation is {last}.</p>
+    <details><summary>Data and calculation</summary><p>For each month, we use the last trading date shared by all three indexes. We divide each closing level by its starting level, subtract one and express the result as a percentage.</p>
     <p><a href="https://finance.yahoo.com/quote/%5EGSPC/history/">S&amp;P 500</a> · <a href="https://svmiller.com/stevedata/reference/DJIA.html">Historical Dow</a> · <a href="https://finance.yahoo.com/quote/%5EDJI/history/">Dow Jones</a> · <a href="https://fred.stlouisfed.org/series/NASDAQCOM">Nasdaq Composite via FRED</a></p></details>
   </section>
 }

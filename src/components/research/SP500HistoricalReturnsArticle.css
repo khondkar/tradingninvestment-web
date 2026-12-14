@@ -1,0 +1,42 @@
+.sp500-period-study.sp500-research-article {
+  max-width: 860px;
+  margin: 0 auto 44px;
+  text-align: left;
+}
+.tni-annual-page .sp500-period-study p { font-size: clamp(16px, 2.4vw, 19px); line-height: 1.65 }
+.sp500-period-study h2 { scroll-margin-top: 16px }
+@media (min-width: 1200px) {
+  .sp500-period-study h2, #sp500-annual-returns, #index-cumulative-comparison, #sp500-dow-drawdown { scroll-margin-top: 136px }
+}
+.sp500-period-study :is(h2, h3) {
+  margin: 0 0 12px;
+  color: #10233f;
+  font-weight: 730;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.sp500-period-study h2 { font-size: clamp(25px, 3vw, 34px) }
+.sp500-period-study h3 { font-size: clamp(21px, 2.4vw, 26px); margin-top: 30px }
+.sp500-period-study table {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: clamp(13px, 2.8vw, 17px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  margin: 0 0 20px;
+}
+.sp500-period-study caption { text-align: left; color: #52657b; padding: 0 0 10px; font-size: 14px }
+.sp500-period-study :is(th, td) { text-align: right; padding: 12px 14px; border-bottom: 1px solid #dce5ef }
+.sp500-period-study th:first-child { text-align: left; width: 27% }
+.sp500-period-study thead th { color: white; background: #102b47; font-weight: 650 }
+.sp500-period-study thead th:first-child { border-radius: 10px 0 0 0 }
+.sp500-period-study thead th:last-child { border-radius: 0 10px 0 0 }
+.sp500-period-study tbody tr:nth-child(even) { background: #f5f8fc }
+.sp500-period-study small { display: block; font-size: .88em; color: #52657b; font-weight: 500 }
+.sp500-period-study td:last-child { font-weight: 750 }
+.sp500-period-study a { color: #075faa; text-underline-offset: 3px; font-weight: 650 }
+@media (max-width: 610px) {
+  .sp500-period-study :is(th, td) { padding: 10px 4px }
+}
