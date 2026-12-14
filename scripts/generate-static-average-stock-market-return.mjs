@@ -1,4 +1,5 @@
 import fs from "node:fs"
+import sharp from "sharp"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { build } from "vite"
@@ -54,13 +55,9 @@ const canonicalPath =
 const canonicalUrl =
   siteOrigin + canonicalPath
 
-const imageUrl =
-  siteOrigin +
-  "/images/social/average-stock-market-return-og.png"
-
-const imageAlt =
-  "Annual U.S. stock returns with dividends reinvested from 1872 to 2026 YTD. Blue bars show gains and red bars show losses."
-
+const settings = JSON.parse(fs.readFileSync(path.join(rootDir, "src/research/publication-settings.json"), "utf8"))
+const { socialImage, socialImageAlt: imageAlt } = settings[canonicalPath]
+const imageUrl = siteOrigin + socialImage
 
 const datasetPath =
   path.join(
@@ -181,6 +178,9 @@ const lastObservation = researchDataset.data.at(-1)
 const csvPath = path.join(distDir, rollingFile.slice(1))
 fs.mkdirSync(path.dirname(csvPath), { recursive: true })
 fs.writeFileSync(csvPath, rollingCsv(), "utf8")
+const chartSvg = Buffer.from(prerenderModule.defaultRollingGraphic())
+await sharp(Buffer.from(prerenderModule.rollingSocial())).png().toFile(path.join(distDir, socialImage))
+await sharp(chartSvg, { density: 144 }).png().toFile(path.join(distDir, "data/us-stock-market-rolling-returns.png"))
 
 const staticContent =
   prerenderModule
@@ -220,6 +220,13 @@ html = replaceRequired(
   "meta description",
 )
 
+
+html = replaceRequired(
+  html,
+  /<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/,
+  `<meta property="og:type" content="article" />`,
+  "og:type",
+)
 
 html = replaceRequired(
   html,
@@ -403,7 +410,7 @@ const structuredData =
           "Historical U.S. Stock Market Returns — Price, Total and Real Returns",
 
         description:
-          `Annual U.S. stock market return series covering ${datasetCoverage}, including price return, total return with dividends reinvested, and inflation-adjusted real total return.`,
+          `Annual U.S. stock market return series covering ${datasetCoverage}, with price, dividend-reinvested and real returns. Rolling annualized returns cover completed 1, 5, 10, 15, 20 and 30-year periods.`,
 
         url:
           canonicalUrl,
@@ -441,6 +448,9 @@ const structuredData =
           "Price return measures changes in the market index level. Total return includes dividends and assumes reinvestment. Real total return adjusts dividend-reinvested total return for changes in consumer prices.",
 
         variableMeasured: [
+          "Rolling annualized price return",
+          "Rolling annualized total return with dividends reinvested",
+          "Rolling annualized inflation-adjusted total return",
           "Annual price return",
           "Annual total return with dividends reinvested",
           "Annual inflation-adjusted real total return",
@@ -521,7 +531,9 @@ const structuredDataScript =
 html = replaceRequired(
   html,
   /<\/head>/,
-  `  ${structuredDataScript}\n</head>`,
+  `  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="author" content="Kamal Khondkar" />
+  ${structuredDataScript}\n</head>`,
   "structured data",
 )
 

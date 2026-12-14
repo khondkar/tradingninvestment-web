@@ -24,6 +24,12 @@ try {
     await vite.ssrLoadModule(
       '/src/research/discovery.ts',
     ))
+  // Use the article's calculated figures without importing the complete
+  // market history into the client-side research directory.
+  const { pageUrl, reportMetadata } = await vite.ssrLoadModule('/src/research/market-returns/report.ts')
+  researchItems = researchItems.map(item => siteOrigin + item.path === pageUrl
+    ? { ...item, title: reportMetadata.title, description: reportMetadata.description }
+    : item)
 } finally {
   await vite.close()
 }

@@ -3,9 +3,9 @@ import { ArticleAuthorBio } from './AuthorBiography'
 import ResearchShareButton from './ResearchShareButton'
 import AnnualExplorer, { CurrentYear } from '../../research/market-returns/AnnualExplorer'
 import RollingReturns from '../../research/market-returns/RollingReturns'
-import { median, rolling, summarize } from '../../research/market-returns/math'
+import { median, summarize } from '../../research/market-returns/math'
 import {
-  annualFile, complete, date, end, money, nominal, pageUrl, pct, price, priceYtd, quote, real,
+  annualFile, complete, date, decadeSeries as tens, end, headline, hook, money, nominal, pageUrl, pct, price, priceYtd, quote, real,
   reportMetadata, rollingFile, rows, start,
 } from '../../research/market-returns/report'
 import './SP500ReturnMethodsResearch.css'
@@ -20,7 +20,6 @@ const periods = [...new Set([1, 2, 3, 5, 10, 15, 20, 30, 50, 100, 150, complete.
       total: summarize(data, 'total_return'), real: summarize(data, 'real_total_return'),
     }
   })
-const tens = rolling(complete, 10)
 const lost = tens.filter(t => t.total_return < 0)
 const realLosses = tens.filter(t => t.real_total_return < 0)
 const positive = complete.filter(r => r.total_return > 0).length
@@ -152,14 +151,14 @@ export default function SP500ReturnMethodsResearch() {
   }, [])
   return <article className="mr-study">
     <header className="mr-head">
-      <div className="mr-tag">U.S. market history <span> / </span> {complete.length} complete years</div>
-      <h1>Average Stock Market Return</h1>
-      <p>U.S. stocks averaged <strong>{pct(nominal.mean)} a year</strong> from {start} through {end} with dividends reinvested. An investment held for the full period compounded at <strong>{pct(nominal.cagr)} a year</strong>, or <strong>{pct(real.cagr)} after inflation</strong>.</p>
+      <div className="mr-tag mr-asof">Market data through <time dateTime={quote.date}>{date(quote.date)}</time></div>
+      <h1>{headline} <span>— {hook}</span></h1>
       <div className="mr-byline">
         <span>By <a href="/about/#kamal-khondkar" rel="author">Kamal Khondkar</a></span>
-        <span>Updated <time dateTime={reportMetadata.updated}>{date(reportMetadata.updated)}</time></span>
+        <span>Page updated <time dateTime={reportMetadata.updated}>{date(reportMetadata.updated)}</time></span>
         <ResearchShareButton title={reportMetadata.title} text={reportMetadata.description} url={pageUrl} />
       </div>
+      <p>U.S. stocks averaged <strong>{pct(nominal.mean)} a year</strong> from {start} through {end} with dividends reinvested. An investment held for the full period compounded at <strong>{pct(nominal.cagr)} a year</strong>, or <strong>{pct(real.cagr)} after inflation</strong>.</p>
       <MarketClose />
       <nav aria-label="Stock market return research">
         <a href="#historical-return-summary">Returns by period</a>

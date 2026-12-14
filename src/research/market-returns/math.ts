@@ -43,3 +43,31 @@ export function rolling(rows: Observation[], length: number) {
     }
   })
 }
+
+// Compound each path independently. The wealth gap includes the later
+// returns on reinvested dividends, and can shrink in a falling market.
+export function dividendPath(rows: Observation[], principal = 10000) {
+  let price = principal, total = principal
+  return rows.map(row => {
+    price *= 1 + row.price_return / 100
+    total *= 1 + row.total_return / 100
+    const gap = total - price
+    return { year: row.year, price, total, gap, share: total > 0 ? 100 * gap / total : null }
+  })
+}
+
+// A single investment held through each successively later December.
+// Pass the same validated complete calendar years used by rolling().
+export function fromInception(rows: Observation[]) {
+  let price = 1, total = 1, real = 1
+  return rows.map((row, i) => {
+    price *= 1 + row.price_return / 100
+    total *= 1 + row.total_return / 100
+    real *= 1 + row.real_total_return / 100
+    const annualized = (value: number) => (value ** (1 / (i + 1)) - 1) * 100
+    return {
+      start: rows[0].year, end: row.year,
+      price_return: annualized(price), total_return: annualized(total), real_total_return: annualized(real),
+    }
+  })
+}
