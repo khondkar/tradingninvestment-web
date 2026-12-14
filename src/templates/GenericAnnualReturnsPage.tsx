@@ -1,3 +1,4 @@
+import SP500HistoricalReturnsArticle from '../components/research/SP500HistoricalReturnsArticle'
 import Sp500IndexComparisons from "../components/research/Sp500IndexComparisons"
 import { ArticleAuthorBio } from "../components/research/AuthorBiography"
 // ============================================================================
@@ -108,6 +109,8 @@ export default function GenericAnnualReturnsPage({
   afterMethodology,
   finalSection,
 }: GenericAnnualReturnsPageProps) {
+  const isSP500 = config.slug === 'sp-500-returns'
+
 
   // ==========================================================================
   // TNI ANNUAL RETURNS — ASSET-DERIVED DOM / SCHEMA IDS
@@ -151,7 +154,7 @@ export default function GenericAnnualReturnsPage({
   // TNI ANNUAL RETURNS — RECENT ARTICLE WINDOW STATISTICS
   // ==========================================================================
 
-  const recentWindowArticleStatistics =
+  const recentWindowArticleStatistics = isSP500 ? [] :
     [3, 5, 10, 20].map(
       (windowYears) =>
         calculateRecentWindowArticleStatistics(
@@ -1058,8 +1061,8 @@ export default function GenericAnnualReturnsPage({
           )}
 
           {(config.slug === 'sp-500-returns' ? <div className="tni-sp500-article-intro">
-            <p>The S&amp;P 500 gained 16.26% in 2020. By March 23 of that same year, it had fallen 33.92% from its February high. The Dow fell even further, losing 37.09%. The S&amp;P recovered its high in August. Dow investors waited until November.</p>
-            <p>Which index came out ahead over your holding period? Start with S&amp;P 500 returns by year going back to 1928, then choose a start and end year to compare cumulative price returns for the S&amp;P 500, Dow Jones, and Nasdaq Composite. The drawdown chart shows how far the S&amp;P and Dow fell along the way and how long each took to recover.</p>
+            <p>The S&amp;P 500 finished 2020 up <strong>16.26%</strong>. At its March low, it had lost more than a third of its value from the February peak. How long did investors in the S&amp;P 500 and the Dow have to wait to break even?</p>
+            <p>Choose a start and end year to compare the S&amp;P 500, Dow Jones and Nasdaq Composite. The <a href="#sp500-dow-drawdown">drawdown chart</a> shows the losses and recoveries behind the annual figures.</p>
           </div> : introContent) ?? (config.slug===
             'stock-market-historical-returns'? (<><p
               style={{
@@ -1260,9 +1263,11 @@ export default function GenericAnnualReturnsPage({
               lineHeight: 1.7,
             }}
           >
-            Historical {config.name} annual price-return
-            statistics from {dataset.summary.start_year} to present, with the
-            current year reported separately as year-to-date.{" "}
+            {isSP500 ? <>Annual price returns since {dataset.summary.start_year}. YTD tracks the current year.</> : <>
+              Historical {config.name} annual price-return
+              statistics from {dataset.summary.start_year} to present, with the
+              current year reported separately as year-to-date.
+            </>}{' '}
             {dataset.current_year.through_date && (
               <strong
                 style={{
@@ -1415,10 +1420,15 @@ export default function GenericAnnualReturnsPage({
               lineHeight: 1.7,
             }}
           >
-            Period returns are compounded from the latest completed
-            calendar-year {config.name} price returns.
-            Multi-year cards also show the annualized return for the same
-            completed-year period.
+            {isSP500 ? (
+              <>Multi-year figures show annualized price returns through December {articleStatistics.completedYears.at(-1)!.year}.{' '}
+                <a href="#tni-search-ai-context">See what $10,000 grew to</a>.</>
+            ) : (
+              <>Period returns are compounded from the latest completed
+              calendar-year {config.name} price returns.
+              Multi-year cards also show the annualized return for the same
+              completed-year period.</>
+            )}
           </p>
 
           <div
@@ -2766,10 +2776,12 @@ export default function GenericAnnualReturnsPage({
                 1.6,
             }}
           >
-            Statistics below update with the selected filters. Average,
-            median, best and worst annual returns use completed calendar years
-            only, so the current YTD period does not distort historical annual
-            statistics.
+            {isSP500 ? 'These figures reflect the completed years in your selection.' : (
+              <>Statistics below update with the selected filters. Average,
+              median, best and worst annual returns use completed calendar years
+              only, so the current YTD period does not distort historical annual
+              statistics.</>
+            )}
           </p>
 
           <div
@@ -2861,122 +2873,115 @@ export default function GenericAnnualReturnsPage({
           </div>
         </section>
 
-        {/* =================================================================
-            TNI ANNUAL RETURNS — DATA CONTEXT
-        ================================================================= */}
+        {isSP500 ? (
+          <SP500HistoricalReturnsArticle periods={periodReturns} statistics={articleStatistics} />
+        ) : (
+          <>
+            <section
+              style={{
+                display: 'grid',
 
-        <section
-          style={{
-            display: 'grid',
+                gridTemplateColumns:
+                  'repeat(auto-fit, minmax(220px, 1fr))',
 
-            gridTemplateColumns:
-              'repeat(auto-fit, minmax(220px, 1fr))',
+                gap: '12px',
 
-            gap: '12px',
+                marginBottom:
+                  '42px',
+              }}
+            >
+              <InfoCard
+                label="Historical Coverage"
+                value={`${dataset.summary.start_year} to Present`}
+              />
 
-            marginBottom:
-              '42px',
-          }}
-        >
-          <InfoCard
-            label="Historical Coverage"
-            value={`${dataset.summary.start_year} to Present`}
-          />
+              <InfoCard
+                label="Return Type"
+                value={config.returnType}
+              />
 
-          <InfoCard
-            label="Return Type"
-            value={config.returnType}
-          />
+              <InfoCard
+                label="Data Source"
+                value={config.sourceLabel}
+              />
+            </section>
 
-          <InfoCard
-            label="Data Source"
-            value={config.sourceLabel}
-          />
-        </section>
+            <GenericAnnualReturnsArticle
+              config={config}
+              dataset={dataset}
+              statistics={articleStatistics}
+              recentWindowStatistics={recentWindowArticleStatistics}
+            />
 
-        {/* =================================================================
-            TNI ANNUAL RETURNS — METHODOLOGY & SOURCE
-        ================================================================= */}
+            <section
+              aria-labelledby="tni-search-ai-context"
+              style={{
+                margin: '0 0 42px',
+                padding: '24px 26px',
+                border: '1px solid #e4ebf3',
+                borderRadius: '14px',
+                background: '#f8fbff',
+              }}
+            >
+              <div
+                style={{
+                  marginBottom: '7px',
+                  color: '#1677ff',
+                  fontSize: '11px',
+                  fontWeight: 800,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                Research Context
+              </div>
 
+              <h2
+                id="tni-search-ai-context"
+                style={{
+                  margin: '0 0 10px',
+                  color: '#10233f',
+                  fontSize: '22px',
+                  letterSpacing: '-0.02em',
+                }}
+              >
+                {config.name} Historical Returns Research
+              </h2>
 
-        {/* ==================================================================
-            TNI S&P 500 RETURNS — LONG-FORM HISTORICAL RESEARCH ARTICLE
-            Crawlable HTML content for the canonical /sp-500-returns/ page.
-        ================================================================== */}
-        <GenericAnnualReturnsArticle
-          config={config}
-          dataset={dataset}
-          statistics={articleStatistics}
-          recentWindowStatistics={recentWindowArticleStatistics}
-        />
+              <p
+                style={{
+                  margin: '0 0 10px',
+                  maxWidth: '850px',
+                  color: '#52657b',
+                  fontSize: "16px",
+                  lineHeight: 1.75,
+                }}
+              >
+                This TNI research page examines {config.name} annual price
+                returns by calendar year. The published dataset covers
+                {` ${dataset.summary.start_year}–${dataset.summary.end_year}`}
+                and separates completed historical years from current-year
+                performance.
+              </p>
 
-        <section
-          aria-labelledby="tni-search-ai-context"
-          style={{
-            margin: '0 0 42px',
-            padding: '24px 26px',
-            border: '1px solid #e4ebf3',
-            borderRadius: '14px',
-            background: '#f8fbff',
-          }}
-        >
-          <div
-            style={{
-              marginBottom: '7px',
-              color: '#1677ff',
-              fontSize: '11px',
-              fontWeight: 800,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-            }}
-          >
-            Research Context
-          </div>
-
-          <h2
-            id="tni-search-ai-context"
-            style={{
-              margin: '0 0 10px',
-              color: '#10233f',
-              fontSize: '22px',
-              letterSpacing: '-0.02em',
-            }}
-          >
-            {config.name} Historical Returns Research
-          </h2>
-
-          <p
-            style={{
-              margin: '0 0 10px',
-              maxWidth: '850px',
-              color: '#52657b',
-              fontSize: "16px",
-              lineHeight: 1.75,
-            }}
-          >
-            This TNI research page examines {config.name} annual price
-            returns by calendar year. The published dataset covers
-            {` ${dataset.summary.start_year}–${dataset.summary.end_year}`}
-            and separates completed historical years from current-year
-            performance.
-          </p>
-
-          <p
-            style={{
-              margin: 0,
-              maxWidth: '850px',
-              color: '#52657b',
-              fontSize: "16px",
-              lineHeight: 1.75,
-            }}
-          >
-            Annual price return is calculated from the final available
-            closing price of each calendar year relative to the final
-            available closing price of the prior calendar year. The page
-            provides the year-by-year dataset, historical statistics,
-            interactive visualization, and research methodology.
-          </p>
-        </section>
+              <p
+                style={{
+                  margin: 0,
+                  maxWidth: '850px',
+                  color: '#52657b',
+                  fontSize: "16px",
+                  lineHeight: 1.75,
+                }}
+              >
+                Annual price return is calculated from the final available
+                closing price of each calendar year relative to the final
+                available closing price of the prior calendar year. The page
+                provides the year-by-year dataset, historical statistics,
+                interactive visualization, and research methodology.
+              </p>
+            </section>
+          </>
+        )}
 
         {afterArticle}
 
@@ -3050,7 +3055,7 @@ export default function GenericAnnualReturnsPage({
                   1.25,
               }}
             >
-              Explore S&P 500 Returns by Month
+              Which months had the most gains?
             </h2>
 
             <p
@@ -3071,11 +3076,7 @@ export default function GenericAnnualReturnsPage({
                   1.75,
               }}
             >
-              Analyze S&P 500 monthly returns from 1928
-              to the present, including positive and
-              negative month frequency, historical
-              average returns, seasonal patterns, and
-              the complete month-by-month return history.
+              Compare how often each month finished higher with the size of its average move since 1928.
             </p>
 
             <a
@@ -3352,8 +3353,10 @@ export default function GenericAnnualReturnsPage({
                 1.8,
             }}
           >
-            {dataset.methodology.calculation}{' '}
-            {dataset.methodology.current_year}
+            {isSP500 ? (
+              <>We divide each year’s final closing level by the previous year’s final close and subtract one.
+              The historical series includes the predecessor index before the S&amp;P 500 launched in 1957.</>
+            ) : <>{dataset.methodology.calculation}{' '}{dataset.methodology.current_year}</>}
           </p>
 
           <p
@@ -3374,8 +3377,9 @@ export default function GenericAnnualReturnsPage({
                 1.8,
             }}
           >
-            Data Source: {config.sourceLabel}. Return Type:{' '}
-            {config.returnType}.
+            {isSP500 ? (
+              <a href="https://finance.yahoo.com/quote/%5EGSPC/history/">S&amp;P 500 closing prices from Yahoo Finance</a>
+            ) : <>Data Source: {config.sourceLabel}. Return Type:{' '}{config.returnType}.</>}
           </p>
         </section>
 

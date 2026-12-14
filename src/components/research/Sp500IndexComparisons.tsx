@@ -46,7 +46,7 @@ function ReturnsChart() {
   }
   return <section id="index-annual-comparison">
     <h2>S&amp;P 500, Dow and Nasdaq returns by year</h2>
-    <p>Compare calendar-year price returns from 1928 through {end}. The Nasdaq Composite joins in 1972, its first full calendar year in this dataset. Dividends are excluded.</p>
+    <p>The S&amp;P and Dow series span 1928–{end}. The Nasdaq Composite joins in 1972, its first full calendar year in this dataset.</p>
     <label>Period <select value={period} onChange={e => setPeriod(Number(e.target.value))}>
       <option value={0}>1928–{end}</option><option value={20}>Last 20 years</option><option value={10}>Last 10 years</option>
     </select></label>
@@ -110,9 +110,9 @@ function DrawdownChart() {
     <p>Each line measures the percentage below its own highest daily close since January 3, 1928. A return to zero means the index has regained its prior closing high. Both series run through November 13, 2026.</p>
     {error && <p role="status">Daily drawdown history could not be loaded. <a href="/data/sp500-dow-closing-drawdowns.json">Open the chart data</a>.</p>}
     <div ref={ref} className="tni-index-drawdown"/>
-    <h3>2020: the same trough, two recovery dates</h3>
-    <p>Both indexes bottomed on March 23. The S&amp;P 500 fell 33.92% from its February 19 closing high and recovered it on August 18. The Dow fell 37.09% from its February 12 high and regained it on November 16. Both finished 2020 higher: the S&amp;P gained 16.26% and the Dow gained 7.25%.</p>
-    <details><summary>Daily data and methodology</summary><p>Drawdown is calculated from each index’s own daily closes before aligning dates. The chart plots dates available for both. Price returns exclude dividends. Early S&amp;P history includes the predecessor index.</p>
+    <h3>Which index recovered first in 2020?</h3>
+    <p>Both indexes bottomed on March 23. The S&amp;P 500 fell 33.92% from its February 19 high and regained it on August 18. The Dow fell 37.09% from its February 12 high and took until November 16 to recover, nearly three months longer.</p>
+    <details><summary>Daily data and methodology</summary><p>We calculate each drawdown before matching trading dates, so a missing Dow close cannot change the S&amp;P high. The chart shows only dates with both closing prices.</p>
     <p><a href="https://finance.yahoo.com/quote/%5EGSPC/history/">S&amp;P index history</a> · <a href="https://svmiller.com/stevedata/reference/DJIA.html">Dow daily history before 1992</a> · <a href="https://finance.yahoo.com/quote/%5EDJI/history/">Dow history from 1992</a></p></details>
   </section>
 }
