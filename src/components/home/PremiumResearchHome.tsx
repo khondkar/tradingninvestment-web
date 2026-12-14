@@ -192,6 +192,7 @@ export default function PremiumResearchHome() {
                   <svg
                     width="22"
                     height="22"
+                    aria-hidden="true"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -397,7 +398,11 @@ export default function PremiumResearchHome() {
               href="/amd-stock-returns-drawdowns-and-recovery/"
             >
               <div className="viz">
-                <div className="tm" aria-label="AMD timeline">
+                <div
+                  className="tm"
+                  role="img"
+                  aria-label="AMD reached a closing high in June 2000. Lisa Su became CEO in October 2014. The stock bottomed in July 2015 and regained its high in January 2020."
+                >
                   <div className="ln"></div>
                   <div className="ln ok"></div>
                   <div className="mk" style={{ left: '0' }}></div>
@@ -448,7 +453,11 @@ export default function PremiumResearchHome() {
               </div>
             </a>
             <a className="card rc" href="/sp-500-returns/">
-              <div className="viz dd">
+              <div
+                className="viz dd"
+                role="img"
+                aria-label="SPY fell 55% from October 2007 to March 2009 and 34% from February to March 2020. Its full-year 2020 return with dividends was positive 18.33%."
+              >
                 <div className="r">
                   <span>
                     <b>−55%</b> SPY, Oct 2007 – Mar 2009
@@ -491,7 +500,12 @@ export default function PremiumResearchHome() {
                 >
                   Monthly TQQQ account, end of 2022
                 </h4>
-                <div className="bg" style={{ margin: '0' }}>
+                <div
+                  className="bg"
+                  role="img"
+                  aria-label="At the end of 2022, the monthly investment account held $4,600 in cash and $686 in TQQQ."
+                  style={{ margin: '0' }}
+                >
                   <div className="r">
                     <span>Cash</span>
                     <div className="tr">

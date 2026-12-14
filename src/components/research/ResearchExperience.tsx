@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getHub, getHubItems, getResearchBreadcrumbs, getResearchCompanies, getResearchTopics, researchHubs, researchSectors, researchTopics, sortResearch, uniqueResearch, type ResearchHub, type ResearchItem } from '../../research/discovery'
 import { getHubSearch } from '../../research/search-metadata'
+import { getPublicationImageAlt } from '../../research/publication'
 import './ResearchExperience.css'
 
 const PAGE_SIZE = 12
@@ -14,7 +15,7 @@ function StudyCard({ item, eager = false }: { item: ResearchItem; eager?: boolea
     ? '/images/social/research/iwm-returns-tni-og.png'
     : item.image?.startsWith('/') || item.image?.startsWith('https://') ? item.image : undefined
   return <a className="tni-r-study" href={item.path}>
-    {image && !broken ? <div className="tni-r-study-art"><img src={image} alt={item.title} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setBroken(true)} /></div>
+    {image && !broken ? <div className="tni-r-study-art"><img src={image} alt={getPublicationImageAlt(item.path, image, item.title)} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setBroken(true)} /></div>
       : <div className="tni-r-study-art tni-r-editorial-art"><span>TRADINGNINVESTMENT / ORIGINAL RESEARCH</span><strong>{item.name}</strong><small>{researchTopics.find((topic) => topic.id === getResearchTopics(item)[0])?.name || 'Research'}</small></div>}
     <div className="tni-r-study-body"><span className="tni-r-kicker">{researchTopics.find((topic) => topic.id === getResearchTopics(item)[0])?.name || 'Research'}</span><h3>{item.title}</h3><p>{item.description}</p><span className="tni-r-card-footer">Explore study <span aria-hidden="true">↗</span></span></div>
   </a>

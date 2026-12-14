@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const vite = await createServer({root,server:{middlewareMode:true},appType:'custom',logLevel:'error'})
 try {
   const {researchItems} = await vite.ssrLoadModule('/src/research/discovery.ts')
-  const {publicationSettings,publicationImages} = await vite.ssrLoadModule('/src/research/publication.ts')
+  const {publicationSettings,publicationImages,getPublicationImageAlt} = await vite.ssrLoadModule('/src/research/publication.ts')
   const home = fs.readFileSync(path.join(root,'dist/index.html'),'utf8')
   for (const [url,options] of Object.entries(publicationSettings)) {
     if (!['none','regular','featured'].includes(options.homepagePlacement || 'none')) throw new Error(`Invalid homepage placement: ${url}`)
@@ -38,7 +38,7 @@ try {
     }
     const target = path.join(root,'dist',item.path.slice(1),'index.html')
     if (!fs.existsSync(target)) throw new Error(`Missing published article: ${item.path}`)
-    const html = applyArticleImage(fs.readFileSync(target,'utf8'),`https://tradingninvestment.com${socialImage}`,publicationSettings[item.path]?.socialImageAlt)
+    const html = applyArticleImage(fs.readFileSync(target,'utf8'),`https://tradingninvestment.com${socialImage}`,getPublicationImageAlt(item.path, socialImage))
     fs.writeFileSync(target,html)
     if (item.homepagePlacement === 'none' && home.includes(`href="${item.path}"`)) throw new Error(`Research-only article unexpectedly linked on homepage: ${item.path}`)
     if (expectedHomePaths.has(item.path) && !home.includes(`href="${item.path}"`)) throw new Error(`Required homepage article is absent: ${item.path}`)
