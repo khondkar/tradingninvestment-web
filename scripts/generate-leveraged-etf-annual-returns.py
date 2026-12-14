@@ -8,7 +8,6 @@ import sys
 from pathlib import Path
 
 import pandas as pd
-import yfinance as yf
 
 
 def extract_series(
@@ -36,6 +35,8 @@ def calculate_annual_returns(
     pd.Timestamp,
     pd.Series,
 ]:
+    import yfinance as yf
+
     history = yf.download(
         ticker,
         start=start,
@@ -243,8 +244,10 @@ def build_annual_payload(
     ticker: str,
     annual: pd.DataFrame,
     asset_type: str,
+    *,
+    as_of_year: int | None = None,
 ) -> dict:
-    current_year = pd.Timestamp.now().year
+    current_year = as_of_year if as_of_year is not None else pd.Timestamp.now().year
 
     completed = annual[
         annual["year"] < current_year

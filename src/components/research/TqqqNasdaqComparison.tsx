@@ -89,7 +89,7 @@ export default function TqqqNasdaqComparison() {
   const stats = useMemo(() => nasdaqFunds.map(fund => ({
     ...fund, ...pairStats(rows, fund.key)!,
   })), [rows])
-  const periods = useMemo(() => comparisonPeriods(dataset.data, frequency), [frequency])
+  const periods = useMemo(() => comparisonPeriods(dataset.data, frequency, dataset.next_session), [frequency])
   const start = rows[0], end = rows[rows.length - 1]
 
   return <div className="tni-nasdaq-comparison" id="tqqq-qld-qqq" aria-labelledby="tqqq-qld-qqq-heading">
@@ -157,6 +157,12 @@ export default function TqqqNasdaqComparison() {
 
     <section className="tni-nasdaq-section" id="nasdaq-period-returns" aria-labelledby="nasdaq-period-heading">
     <h3 id="nasdaq-period-heading">Yearly, monthly, weekly and daily returns</h3>
+    <div className="tni-nasdaq-close">
+      <span>Closing prices · <time dateTime={dataset.through}>{dataset.through}</time></span>
+      {nasdaqFunds.map(fund => <span key={fund.key}>
+        <strong style={{ color: fund.color }}>{fund.ticker}</strong> ${dataset.latest_close[fund.key].toFixed(2)}
+      </span>)}
+    </div>
     <div className="tni-nasdaq-controls" aria-label="Return frequency">
       {frequencies.map(value => <button type="button" key={value} aria-pressed={frequency === value}
         onClick={() => { setFrequency(value); setVisiblePeriods(20) }}>{value}</button>)}
@@ -165,7 +171,10 @@ export default function TqqqNasdaqComparison() {
       <caption>{frequency} total returns over the full common history. Most recent periods first.</caption>
       <thead><tr><th scope="col">Period ending</th>{nasdaqFunds.map(fund => <th scope="col" key={fund.key}>{fund.ticker}</th>)}<th scope="col">Period</th></tr></thead>
       <tbody>{periods.slice(0, visiblePeriods).map(period => <tr key={period.date}>
-        <th scope="row">{period.date}</th>{nasdaqFunds.map(fund => <td key={fund.key}>{percent(period[fund.key])}</td>)}
+        <th scope="row">
+          {period.date}
+          {period.partial && <span className="tni-nasdaq-partial">In progress</span>}
+        </th>{nasdaqFunds.map(fund => <td key={fund.key}>{percent(period[fund.key])}</td>)}
         <td>{period.partial ? 'In progress' : 'Complete'}</td>
       </tr>)}</tbody>
     </table></div>
@@ -176,7 +185,7 @@ export default function TqqqNasdaqComparison() {
       <a className="tni-nasdaq-download" href="/data/tqqq-qld-qqq-comparison.csv" download="TNI-TQQQ-QLD-QQQ-comparison.csv">Download comparison data (CSV)</a>
       <a className="tni-nasdaq-download" href="/images/social/tqqq-qld-qqq-drawdown-recovery-og.png" download="TNI-TQQQ-QLD-QQQ-Drawdown-Recovery.png">Download research card (PNG)</a>
     </div>
-    <p className="tni-nasdaq-note">Source — Yahoo Finance adjusted daily closes. QQQ and TQQQ use the article’s saved snapshot. QLD is matched to exactly those dates. Data through {dataset.through}. Historical results depend on the selected period.</p>
+    <p className="tni-nasdaq-note">Source — Yahoo Finance. Closing prices show the regular session close. Total returns use distribution-adjusted closes on matching trading days through {dataset.through}.</p>
     <p className="tni-nasdaq-note">Fund objectives and documents — <a href="https://www.invesco.com/qqq-etf/en/home.html">Invesco QQQ</a>, <a href="https://www.proshares.com/our-etfs/leveraged-and-inverse/qld">ProShares QLD</a>, <a href="https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq">ProShares TQQQ</a>.</p>
   </div>
 }

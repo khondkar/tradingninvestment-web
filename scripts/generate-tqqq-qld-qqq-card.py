@@ -18,8 +18,8 @@ FUNDS = [("tqqq", "TQQQ", "3× daily", "#b22238"),
          ("qqq", "QQQ", "Nasdaq-100", "#075ac8")]
 
 
-def generate():
-    dataset = json.loads((ROOT / "src/data/charts/tqqqQldQqqComparison.json").read_text())
+def generate(root=ROOT):
+    dataset = json.loads((root / "src/data/charts/tqqqQldQqqComparison.json").read_text())
     prices = pd.DataFrame(dataset["data"]).set_index("date")
     prices.index = pd.to_datetime(prices.index)
     if prices.index.has_duplicates or not prices.index.is_monotonic_increasing:
@@ -81,7 +81,7 @@ def generate():
     fig.text(.035, .043, "Source: Yahoo Finance · Recovery in calendar days", fontsize=11, weight="bold")
     fig.text(.965, .043, "TRADINGNINVESTMENT.COM", ha="right", fontsize=12, weight="bold")
 
-    output = ROOT / "public/images/social/tqqq-qld-qqq-drawdown-recovery-og.png"
+    output = root / "public/images/social/tqqq-qld-qqq-drawdown-recovery-og.png"
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, dpi=100, facecolor=fig.get_facecolor())
     plt.close(fig)
