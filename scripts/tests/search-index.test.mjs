@@ -1,0 +1,57 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { origin, publicPath, readMap, writeMap } from '../search-sitemap.mjs'
+import { updateMap } from '../finalize-sitemap.mjs'
+import { changedPaths, submit } from '../indexnow.mjs'
+
+const path = '/research/etfs/tqqq/'
+const key = 'd'.repeat(32)
+const html = (route, body = 'Returns', asset = 'one') =>
+  `<head><title>TQQQ</title><meta name="description" content="TQQQ results"><link rel="canonical" href="${origin + route}"></head><body><main>${body}</main><script src="/${asset}.js"></script></body>`
+const build = (date, previous, text, asset) => updateMap([path], previous, date, route => html(route, text, asset))
+test('dates survive rebuilds and asset changes, including a second update on the same day', () => {
+  const first = build('2026-11-05', new Map())
+  const next = build('2026-11-10', readMap(writeMap(first)), 'Returns', 'two')
+  assert.deepEqual(next, first)
+  assert.deepEqual(changedPaths(next, first), [])
+  const edit = build('2026-11-11', next, 'New research')
+  assert.equal(edit.get(path).date, '2026-11-11')
+  assert.deepEqual(changedPaths(build('2026-11-11', edit, 'Revised research'), edit), [path])
+  assert.deepEqual(changedPaths(first, null, Date.parse('2026-11-15')), [])
+  assert.deepEqual(changedPaths(first, new Map()), [path])
+})
+test('only public canonical pages with distinct metadata can be published', () => {
+  for (const url of ['https://app.tradingninvestment.com/', origin + '/?foo', origin + '/a/../b/', origin + '/x/#hash']) {
+    assert.throws(() => publicPath(url))
+  }
+  assert.throws(() => updateMap([path, '/about/'], new Map(), '2026-11-10', html), /Duplicate title/)
+  assert.throws(() => updateMap([path], new Map(), '2026-11-10', p => html(p).replace('</head>', '<meta name="robots" content="noindex"></head>')))
+  assert.throws(() => updateMap([path], new Map(), '2026-11-10', () => html('/')))
+})
+test('empty batches, private URLs and incorrect verification files never POST', async () => {
+  const noNetwork = () => assert.fail('Unexpected call')
+  await submit([], key, noNetwork)
+  await assert.rejects(submit(['/spy-opening-gaps-drawdowns-recovery/'], key, noNetwork), /Restricted/)
+  await assert.rejects(submit([path], key, async (_, opts) => {
+    assert.ok(!opts.method)
+    return new Response('<html>SPA fallback</html>')
+  }), /verification file/)
+})
+test('single deduplicated batch checks ownership, accepts 200/202 and rejects errors', async () => {
+  for (const status of [200, 202, 403, 429, 500]) {
+    let posts = 0
+    const result = submit([path, path], key, async (url, opts) => {
+      if (!opts.method) {
+        assert.equal(url, origin + '/' + key + '.txt')
+        return new Response(key)
+      }
+      posts++
+      assert.equal(url, 'https://api.indexnow.org/indexnow')
+      assert.deepEqual(JSON.parse(opts.body).urlList, [origin + path])
+      return new Response('', { status })
+    })
+    if (status > 202) await assert.rejects(result, /IndexNow HTTP/)
+    else assert.equal(await result, status)
+    assert.equal(posts, 1)
+  }
+})

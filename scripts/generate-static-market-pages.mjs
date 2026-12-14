@@ -16,17 +16,17 @@ const pages = [
   {
     path: '/stock-market-today/heatmap/',
     title: 'S&P 500 Heatmap Today | TradingNInvestment',
-    description: 'Explore the S&P 500 heatmap to compare daily stock moves and see market leaders and laggards.',
+    description: 'Scan the S&P 500 heatmap for daily gainers and losers. Compare sectors and select a stock to see its price, percentage change and industry.',
   },
   {
     path: '/stock-market-today/sector-health/',
     title: 'Stock Market Sector Health Today | TradingNInvestment',
-    description: 'Track stock market sector health, breadth, and daily performance across S&P 500 sectors.',
+    description: 'Compare S&P 500 sector performance today, this week, this month and year to date. Check market breadth to see how many stocks are moving together.',
   },
   {
     path: '/stock-market-today/earnings-calendar/',
     title: 'Stock Market Earnings Calendar | TradingNInvestment',
-    description: 'Explore upcoming company earnings and recent earnings results in the TNI earnings calendar.',
+    description: 'Check the TNI earnings calendar for upcoming company reports and recent results. Find the stocks reporting this week and review their earnings dates.',
   },
 ]
 

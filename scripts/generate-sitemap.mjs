@@ -3,9 +3,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
+import { assertPublic, readMap, writeMap } from './search-sitemap.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const siteOrigin = 'https://tradingninvestment.com'
+
 const marketTodayPaths = [
   '/stock-market-today/',
   '/stock-market-today/heatmap/',
@@ -36,12 +37,10 @@ const paths = [
   ...researchHubs.map((hub) => hub.path),
 ]
 const uniquePaths = [...new Set(paths)]
-const xml = [
-  '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...uniquePaths.flatMap((url) => ['  <url>', `    <loc>${siteOrigin}${url}</loc>`, '  </url>']),
-  '</urlset>',
-  '',
-].join('\n')
-fs.writeFileSync(path.join(root, 'public', 'sitemap.xml'), xml)
-console.log(`TNI sitemap generated: ${uniquePaths.length} URLs`)
+assertPublic(uniquePaths)
+// Keep existing page dates until the final HTML is available after prerendering.
+const file = path.join(root, 'public', 'sitemap.xml')
+const previous = fs.existsSync(file) ? readMap(fs.readFileSync(file, 'utf8')) : new Map()
+const pages = new Map(uniquePaths.map(url => [url, previous.get(url)]))
+fs.writeFileSync(file, writeMap(pages))
+console.log(`TNI sitemap generated: ${pages.size} URLs`)

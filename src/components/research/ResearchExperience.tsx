@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getHub, getHubItems, getResearchBreadcrumbs, getResearchCompanies, getResearchTopics, researchHubs, researchSectors, researchTopics, sortResearch, uniqueResearch, type ResearchHub, type ResearchItem } from '../../research/discovery'
+import { getHubSearch } from '../../research/search-metadata'
 import './ResearchExperience.css'
 
 const PAGE_SIZE = 12
@@ -83,13 +84,14 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
     setQuery(params.get('q') || '')
     const context = getHub(params.get('from') || '')
     setFrom((context?.view === 'directory' || context?.view === 'funds') && items.some((item) => context.match(item)) ? context : undefined)
-    document.title = `${hub.title} | TradingNInvestment`
+    const search = getHubSearch(hub)
+    document.title = search.title
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.append(canonical) }
     canonical.href = `https://tradingninvestment.com${hub.path}`
     let description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
     if (!description) { description = document.createElement('meta'); description.name = 'description'; document.head.append(description) }
-    description.content = hub.description
+    description.content = search.description
   }, [hub, items])
   const breadcrumbs = from && hub.view === 'company' ? [...getResearchBreadcrumbs(from), hub] : getResearchBreadcrumbs(hub)
   const featuredPaths = isLanding ? ['/sp-500-returns/', '/stock-market-correction-myth-and-reality/'] : []

@@ -364,6 +364,8 @@ export function sortResearch(items: ResearchItem[], sort: 'newest' | 'title' = '
 export function getResearchCompanies(items: ResearchItem[], category: 'stock' | 'etf' = 'stock') {
   const companies = new Map<string, { symbol: string; name: string; path: string; count: number; sector?: string }>()
   for (const item of uniqueResearch(items).filter((item) => has(item, category))) {
+    // An index study may discuss ETFs without being a fund itself.
+    if (category === 'etf' && has(item, 'index')) continue
     const existing = companies.get(item.symbol)
     if (existing) existing.count += 1
     else companies.set(item.symbol, { symbol: item.symbol, name: item.name,
@@ -453,6 +455,17 @@ newHub({ path: '/research/etfs/regular/', title: 'Regular ETFs',
   match: (item) => has(item, 'etf') && !has(item, 'leveraged-etf') })
 const leveragedHub = getHub('/research/etfs/leveraged/')!
 leveragedHub.title = 'Leveraged ETFs'
+// Retain the two established IXIC URLs and give them index breadcrumbs.
+const chipSelloff: ResearchHub = {
+  path: '/research/etfs/ixic/', title: 'Nasdaq Composite and Semiconductor ETFs',
+  description: 'How the Nasdaq Composite, semiconductor stocks and leveraged ETFs moved during the 2026 selloff.',
+  parent: '/research/indexes/nasdaq/', view: 'topics',
+  match: (item) => item.symbol === 'IXIC' && has(item, 'etf'),
+}
+if (getHubItems(chipSelloff).length) {
+  newHub(chipSelloff)
+  topicHubs(chipSelloff, getHubItems(chipSelloff))
+}
 for (const fund of getResearchCompanies(researchItems, 'etf')) {
   const hub: ResearchHub = { path: fund.path, title: `${fund.name} Fund Research`,
     description: 'Explore published fund performance, risk, and benchmark studies.',
