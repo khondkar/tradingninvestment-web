@@ -9,6 +9,7 @@ on:
       - Update Leveraged ETF Daily Data
       - Update Dow closing prices
       - Update Nasdaq monthly and annual returns
+      - Update TQQQ closing prices
       - Update S&P 500 Research
     types: [completed]
     branches: [main]

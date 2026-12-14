@@ -1,0 +1,63 @@
+name: Update TQQQ closing prices
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Same UTC slot as the Nasdaq annual and monthly articles.
+    - cron: "15 22 * * 1-5"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/update-tqqq-prices.yml
+      - scripts/generate-tqqq-three-fund-comparison.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-tqqq-prices
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install calendar and chart dependencies
+        run: python -m pip install 'pandas>=2.2,<3' 'pandas-market-calendars>=5,<6' matplotlib
+      - name: Check session selection, prices and annual rollover
+        run: python -m unittest discover -s scripts/tests -p test_tqqq_prices.py
+      - name: Refresh through the latest completed Nasdaq session
+        run: |
+          for delay in 0 30 90; do
+            sleep "$delay"
+            if python scripts/generate-tqqq-three-fund-comparison.py; then exit 0; fi
+          done
+          exit 1
+      - name: Verify displayed returns against the published data
+        run: node --test scripts/tests/tqqq-prices.test.mjs
+      - name: Publish only updated TQQQ research files
+        run: |
+          git add src/data/charts/tqqq{AnnualReturns,BenchmarkAnnualReturns,ReturnMethods,QldQqqComparison,VsQqqDrawdowns,VsQqqPeriodReturns}.json \
+            public/data/tqqq-{annual-returns,qld-qqq-comparison}.csv \
+            public/images/social/tqqq-qld-qqq-drawdown-recovery-{og.png,thumbnail.webp}
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "TNI Research Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Refresh TQQQ returns and QQQ, QLD and TQQQ closing prices"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1

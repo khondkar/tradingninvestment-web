@@ -26,6 +26,23 @@
 .tni-nasdaq-summary p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; text-align: left; }
 .tni-nasdaq-summary b { display: block; font-weight: 800; }
 .tni-nasdaq-table-heading { margin: 24px 0 10px; font-size: 20px; font-weight: 800; }
+.tni-nasdaq-close {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  padding: 12px 16px;
+  background: #f2f6fb;
+  border-radius: 8px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.tni-nasdaq-close span { white-space: nowrap; }
+.tni-nasdaq-close span:first-child { margin-right: auto; }
+@media (max-width: 740px) {
+  .tni-nasdaq-close { justify-content: space-between; gap: 6px; padding: 10px; font-size: 14px; }
+  .tni-nasdaq-close span:first-child { flex-basis: 100%; white-space: normal; }
+  .tni-nasdaq-close strong { display: block; }
+}
 .tni-nasdaq-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
 .tni-nasdaq-controls button, .tni-nasdaq-more {
   min-height: 44px;
@@ -65,4 +82,33 @@
   .tni-nasdaq-controls button { padding: 8px 11px; }
   .tni-nasdaq-summary { grid-template-columns: 1fr; }
   .tni-nasdaq-summary article { padding: 15px; }
+}
+
+/* Keep all three funds in view. On phones the status sits under its date. */
+.tni-nasdaq-partial { display: none; }
+@media (max-width: 740px) {
+  #nasdaq-period-returns .tni-nasdaq-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  #nasdaq-period-returns .tni-nasdaq-controls button {
+    padding: 8px 0;
+    font-size: clamp(12px, 3.5vw, 15px);
+  }
+  #nasdaq-period-returns table {
+    min-width: 0;
+    table-layout: fixed;
+    font-size: clamp(12px, 3.3vw, 15px);
+    font-variant-numeric: tabular-nums;
+  }
+  #nasdaq-period-returns caption { font-size: 14px; }
+  #nasdaq-period-returns :is(th,td) { padding: 12px 2px; text-align: right; }
+  #nasdaq-period-returns th:first-child { width: 30%; text-align: left; }
+  #nasdaq-period-returns tr > :last-child { display: none; }
+  #nasdaq-period-returns .tni-nasdaq-partial { display: block; font-size: 11px; color: #475971; }
+}
+@media (max-width: 355px) {
+  #nasdaq-period-returns .tni-nasdaq-table { margin-inline: -9px; }
+  #nasdaq-period-returns table { font-size: 11px; }
 }

@@ -23,15 +23,17 @@ function periodEnd(date: string, frequency: ComparisonFrequency): string {
   }
 }
 
-export function comparisonPeriods(data: NasdaqPoint[], frequency: ComparisonFrequency) {
+export function comparisonPeriods(data: NasdaqPoint[], frequency: ComparisonFrequency, nextSession: string) {
   const groups = new Map<string, NasdaqPoint>()
   for (const point of data) groups.set(periodEnd(point.date, frequency), point)
   const closes = [...groups.entries()]
+  const nextEnd = periodEnd(nextSession, frequency)
   return closes.slice(1).map(([end, point], index) => {
     const previous = closes[index][1]
     return {
       date: point.date,
-      partial: end > data[data.length - 1].date,
+      // The final trading day can precede a Friday holiday or a weekend month-end.
+      partial: end === nextEnd,
       qqq: (point.qqq / previous.qqq - 1) * 100,
       qld: (point.qld / previous.qld - 1) * 100,
       tqqq: (point.tqqq / previous.tqqq - 1) * 100,
