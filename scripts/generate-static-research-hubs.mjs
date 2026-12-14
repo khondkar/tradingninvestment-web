@@ -11,6 +11,7 @@ const origin = 'https://tradingninvestment.com'
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const vite = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
 let graph
+let getHubSearch
 let App
 let backtest
 let payday
@@ -25,6 +26,7 @@ let imageAlt
 let video
 let author
 try {
+  getHubSearch = (await vite.ssrLoadModule('/src/research/search-metadata.ts')).getHubSearch
   graph = await vite.ssrLoadModule('/src/research/discovery.ts')
   const appModule = await vite.ssrLoadModule('/src/App.tsx')
   const publication = await vite.ssrLoadModule('/src/research/qqq-qld-tqqq/publication.ts')
@@ -62,15 +64,15 @@ const researchStyles = fs.readFileSync(path.join(root, 'src/components/research/
 for (const hub of researchHubs) {
   // Render the same React route used by the browser, including the site shell.
   const markup = renderToString(React.createElement(App, { pathname: hub.path }))
-  const title = `${hub.title} | TradingNInvestment`
+  const { title, description } = getHubSearch(hub)
   let html = template
     .replace('</head>', `<style id="tni-research-initial-styles">${researchStyles}</style></head>`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(title)}</title>`)
-    .replace(/(<meta\s+name="description"\s+content=")[^"]*("\s*\/>)/, `$1${escape(hub.description)}$2`)
+    .replace(/(<meta\s+name="description"\s+content=")[^"]*("\s*\/>)/, `$1${escape(description)}$2`)
     .replace(/(<meta\s+property="og:title"\s+content=")[^"]*("\s*\/>)/, `$1${escape(title)}$2`)
-    .replace(/(<meta\s+property="og:description"\s+content=")[^"]*("\s*\/>)/, `$1${escape(hub.description)}$2`)
+    .replace(/(<meta\s+property="og:description"\s+content=")[^"]*("\s*\/>)/, `$1${escape(description)}$2`)
     .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*("\s*\/>)/, `$1${escape(title)}$2`)
-    .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*("\s*\/>)/, `$1${escape(hub.description)}$2`)
+    .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*("\s*\/>)/, `$1${escape(description)}$2`)
     .replace(/(<meta\s+property="og:url"\s+content=")[^"]*("\s*\/>)/, `$1${origin + hub.path}$2`)
     .replace(/(<meta\s+property="og:type"\s+content=")[^"]*("\s*\/>)/, '$1website$2')
     .replace(/(<link\s+rel="canonical"\s+href=")[^"]*("\s*\/>)/, `$1${origin + hub.path}$2`)

@@ -34,6 +34,7 @@ export default function GenericMonthlyReturnsChart({
 
   return (
     <section
+      id="monthly-returns-chart"
       className="tni-monthly-chart-card"
       aria-label={`${name} average return by calendar month`}
     >

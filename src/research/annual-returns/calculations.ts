@@ -23,6 +23,7 @@ export type CompletedPeriodReturn = {
   endYear: number
   cumulativeReturnPct: number
   annualizedReturnPct: number
+  arithmeticMeanPct: number
 }
 
 export function calculateCompletedPeriodReturn(
@@ -108,5 +109,6 @@ export function calculateCompletedPeriodReturn(
       ].year,
     cumulativeReturnPct,
     annualizedReturnPct,
+    arithmeticMeanPct: selectedYears.reduce((sum, row) => sum + row.value, 0) / years,
   }
 }

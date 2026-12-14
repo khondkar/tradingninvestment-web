@@ -6,7 +6,7 @@ import '../components/home/SiteSearch.css'
 import './DowHistoricalArticle.css'
 
 const path = '/100-years-dow-jones-industrial-average-djia-events-history-chart/'
-const title = 'Dow Jones history chart and yearly returns, 1920–' + article.year
+const title = 'Dow Jones 100-Year Chart & Yearly Returns, 1920–' + article.year
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -31,7 +31,7 @@ function loadChartScript(name: string) {
 export default function DowHistoricalArticle() {
   const [failed,setFailed] = useState(false)
   useEffect(() => {
-    if (import.meta.env.DEV) document.title = title + ' | TNI'
+    if (import.meta.env.DEV) document.title = title
     // Wait until the article has hydrated before attaching the SVG controls.
     const start = requestAnimationFrame(() => {
       loadChartScript('chart-sharing.js')

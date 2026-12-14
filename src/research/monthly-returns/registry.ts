@@ -22,11 +22,8 @@ export const monthlyReturnsRegistry = [
       seo: {
         ...sp500MonthlyReturnsConfig.seo,
 
-        socialTitle:
-          "S&P 500 Monthly Returns: Historical Returns by Month",
-
-        socialDescription:
-          "Explore S&P 500 monthly returns from 1928 to the present, including average returns by month, positive and negative frequency, seasonal patterns, historical monthly performance, and current month-to-date performance.",
+        socialTitle: sp500MonthlyReturnsConfig.seo.title,
+        socialDescription: sp500MonthlyReturnsConfig.seo.description,
       },
     },
 

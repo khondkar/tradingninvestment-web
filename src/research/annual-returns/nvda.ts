@@ -33,7 +33,7 @@ export const nvdaAnnualReturnsConfig: AnnualReturnsAssetConfig = {
     socialImage: "/images/social/nvda-sp500-drawdown-og.png",
     title: `NVIDIA (NVDA) Returns, Drawdowns & Recovery, 2000–${nvdaAnnualReturns.current_year.year} | Charts & Data`,
     h1: `NVIDIA (NVDA) Returns, Drawdowns & Recovery, 2000–${nvdaAnnualReturns.current_year.year}`,
-    description: `Explore NVIDIA returns, drawdowns and recovery times from 2000–${nvdaAnnualReturns.current_year.year}. Compare NVDA with the S&P 500 using interactive charts and download annual return data.`,
+    description: `How long did NVDA stock take to recover from past declines? Compare NVIDIA drawdowns, recovery times and yearly price returns with the S&P 500 since 2000.`,
     socialTitle: "NVIDIA Returns, Drawdowns & Recovery vs. S&P 500",
     socialDescription: `How deep were NVIDIA’s biggest losses, and how long did recovery take? Explore NVDA vs. S&P 500 drawdowns and annual returns from 2000–${nvdaAnnualReturns.current_year.year}.`,
   },

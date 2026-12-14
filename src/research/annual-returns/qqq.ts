@@ -49,7 +49,10 @@ export const qqqAnnualReturnsConfig: AnnualReturnsAssetConfig = {
 
   seo: {
     title:
-      "QQQ Returns: Historical Annual Returns by Year",
+      "QQQ Returns by Year Since 2000 | QQQ vs. SPY",
+
+    description:
+      "Look up QQQ returns by year since 2000. Compare annual price returns with SPY, identify winning and losing years and see how returns compounded over 20 years.",
 
     socialTitle:
       "QQQ Historical Returns by Year",

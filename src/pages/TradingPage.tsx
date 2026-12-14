@@ -40,7 +40,7 @@ function TradingContent({path}:{path:string}) {
    document.title = `${route.title} | TradingNInvestment`
    for (const [selector, tag, attr, key, value] of [
      ['link[rel="canonical"]','link','rel','canonical',`https://tradingninvestment.com${route.path}`],
-     ['meta[name="description"]','meta','name','description',route.description],
+     ['meta[name="description"]','meta','name','description',route.metaDescription ?? route.description],
    ]) { let el = document.querySelector(selector); if (!el) { el=document.createElement(tag);el.setAttribute(attr,key);document.head.append(el) } el.setAttribute(tag==='link'?'href':'content',value) }
  },[route])
  const overview=path==='/trading/';const brokerage=path.includes('/brokerage/')

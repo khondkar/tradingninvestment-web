@@ -56,9 +56,9 @@ export const sp500MonthlyReturnsConfig:
 
   seo: {
     title:
-      "S&P 500 Monthly Returns: Historical Returns by Month",
+      "S&P 500 Monthly Returns | Chart and Table Since 1928",
 
     description:
-      "Explore S&P 500 monthly returns from 1928 to the present, including historical returns by month, positive and negative month frequency, average returns, seasonal patterns, and current month performance.",
+      "See S&P 500 monthly returns since 1928 in a chart and year-by-year table. Compare this month’s price return with its historical average and median.",
   },
 }

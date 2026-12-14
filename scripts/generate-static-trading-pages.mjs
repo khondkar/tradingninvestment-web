@@ -19,8 +19,10 @@ collect('src/pages/TradingPage.tsx')
 if(![...css].some(file=>file.includes('TradingPage')))throw new Error('Trading page CSS missing from build manifest')
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 for(const route of routes){
- let html=template.replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(route.title)} | TradingNInvestment</title>`)
- for(const [key,value] of [['description',route.description],['og:title',route.title+' | TradingNInvestment'],['og:description',route.description],['og:url','https://tradingninvestment.com'+route.path],['og:type','website'],['twitter:title',route.title+' | TradingNInvestment'],['twitter:description',route.description]]){
+ const title=(route.metaTitle ?? route.title)+' | TradingNInvestment'
+ const description=route.metaDescription ?? route.description
+ let html=template.replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(title)}</title>`)
+ for(const [key,value] of [['description',description],['og:title',title],['og:description',description],['og:url','https://tradingninvestment.com'+route.path],['og:type','website'],['twitter:title',title],['twitter:description',description]]){
   html=html.replace(new RegExp(`(<meta\\s+(?:name|property)="${key}"\\s+content=")[^"]*(")`),(_,a,b)=>a+esc(value)+b)
  }
  html=html.replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/,(_,a,b)=>a+'https://tradingninvestment.com'+route.path+b)

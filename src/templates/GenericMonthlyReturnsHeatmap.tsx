@@ -80,7 +80,7 @@ export default function GenericMonthlyReturnsHeatmap({
     )
 
   return (
-    <section className="tni-monthly-history">
+    <section id="monthly-returns-table" className="tni-monthly-history">
 
       <div className="tni-monthly-section-header">
         <div>

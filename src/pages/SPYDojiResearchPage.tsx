@@ -40,7 +40,7 @@ export default function SPYDojiResearchPage() {
     }
 
     description.content =
-      'A 26-year empirical study of Doji candlestick patterns using 6,726 SPY trading sessions, market context, confirmation signals, and bootstrap validation.'
+      'Original 26-year SPY research testing 676 Doji patterns across 6,726 trading sessions, including market regimes, confirmation signals, and bootstrap validation.'
   }, [])
 
   return (

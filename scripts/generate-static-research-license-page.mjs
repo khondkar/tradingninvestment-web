@@ -16,7 +16,7 @@ const title =
   'Research & Data License | TradingNInvestment'
 
 const description =
-  'Copyright, attribution, research, data, chart, and AI usage terms for TradingNInvestment.'
+  'Review TradingNInvestment’s terms for quoting research, sharing charts, using market data and citing original studies, including guidelines for AI use.'
 
 const canonical =
   'https://tradingninvestment.com/research-license/'

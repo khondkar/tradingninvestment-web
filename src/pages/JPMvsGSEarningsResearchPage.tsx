@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { bankEarningsSearch } from '../research/search-metadata'
 import data from '../data/research/jpm-gs-earnings.json'
 import {
   BankEPSCharts,
@@ -106,8 +107,7 @@ function ReactionTable() {
 
 export default function JPMvsGSEarningsResearchPage() {
   useEffect(() => {
-    document.title =
-      'JPMorgan vs. Goldman Sachs Earnings: Historical EPS, Revenue & Market Reactions | TradingNInvestment'
+    document.title = bankEarningsSearch.title!
 
     let canonical =
       document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
@@ -129,8 +129,7 @@ export default function JPMvsGSEarningsResearchPage() {
       document.head.appendChild(description)
     }
 
-    description.content =
-      'Compare JPMorgan and Goldman Sachs across 46 historical earnings announcements, including EPS versus consensus, revenue trends, and early market reactions.'
+    description.content = bankEarningsSearch.description
   }, [])
 
   return (

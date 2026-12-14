@@ -15,12 +15,6 @@ const articlePath =
   '/research/jpm-vs-gs-earnings-analysis/'
 
 const origin = 'https://tradingninvestment.com'
-const title =
-  'JPMorgan vs. Goldman Sachs A 26-Year SPY Study | TradingNInvestment'
-
-const description =
-  'Original 26-year SPY research testing 676 Doji patterns across 6,726 trading sessions, including market regimes, confirmation signals, and bootstrap validation.'
-
 const escapeHtml = (value) =>
   String(value)
     .replaceAll('&', '&amp;')
@@ -40,9 +34,11 @@ const vite = await createServer({
   logLevel: 'error',
 })
 
-let App
+let App, title, description
 
 try {
+  const { bankEarningsSearch } = await vite.ssrLoadModule('/src/research/search-metadata.ts')
+  ;({ title, description } = bankEarningsSearch)
   const appModule = await vite.ssrLoadModule('/src/App.tsx')
   App = appModule.default
 
