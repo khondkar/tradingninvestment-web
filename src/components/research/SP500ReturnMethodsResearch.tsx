@@ -5,7 +5,7 @@ import AnnualExplorer, { CurrentYear } from '../../research/market-returns/Annua
 import RollingReturns from '../../research/market-returns/RollingReturns'
 import { median, rolling, summarize } from '../../research/market-returns/math'
 import {
-  annualFile, complete, date, end, latest, money, nominal, pageUrl, pct, price, real,
+  annualFile, complete, date, end, money, nominal, pageUrl, pct, price, priceYtd, quote, real,
   reportMetadata, rollingFile, rows, start,
 } from '../../research/market-returns/report'
 import './SP500ReturnMethodsResearch.css'
@@ -30,6 +30,30 @@ const decades = [1911, 1929, 1965, 2000, recent.first].map(first => {
   const data = complete.filter(r => r.year >= first && r.year < first + 10)
   return { first, dollars: summarize(data,'total_return').multiple * 10000, real: summarize(data,'real_total_return').multiple * 10000 }
 })
+
+const points = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const signed = (n: number, value: string) => (n > 0 ? '+' : n < 0 ? '−' : '') + value
+const movement = (n: number) => n < 0 ? 'mr-minus' : n > 0 ? 'mr-up' : ''
+
+function MarketClose() {
+  const change = quote.close - quote.previous_close
+  const percent = 100 * change / quote.previous_close
+  return <aside className="mr-close" aria-label="Latest S&P 500 close">
+    <div>
+      <a href="/sp-500-returns/">S&amp;P 500 close</a>
+      <time dateTime={quote.date}>{date(quote.date)}</time>
+    </div>
+    <div><span>Index level</span><strong>{points(quote.close)}</strong></div>
+    <div><span>Daily change</span>
+      <strong className={movement(change)} title={'Previous close on ' + date(quote.previous_date) + ' · ' + points(quote.previous_close)}>
+        {signed(change, points(Math.abs(change)))} ({signed(percent, pct(Math.abs(percent)))})
+      </strong>
+    </div>
+    {priceYtd != null && <div><span>YTD price return</span>
+      <strong className={movement(priceYtd)}>{signed(priceYtd, pct(Math.abs(priceYtd)))}</strong>
+    </div>}
+  </aside>
+}
 
 function PeriodTable() {
   return <section id="historical-return-summary" className="mr-section">
@@ -111,7 +135,7 @@ function Methods() {
     <dl className="mr-sources">
       <div><dt>1872–1927</dt><dd>From <a href="https://shillerdata.com/">Robert Shiller’s monthly data</a>, TNI divides the annual dividend estimate by 12, adds it to each month’s average price and divides by the previous month’s average price. Multiplying those monthly factors gives the annual growth factor. Shiller’s historical consumer price series supplies inflation.</dd></div>
       <div><dt>1928–2022</dt><dd>TNI combines its annual large-cap price history with <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html">Aswath Damodaran’s NYU Stern series</a> for dividend-inclusive returns and inflation. The pre-launch segment uses predecessor data. Different inputs make the dividend comparison an estimate.</dd></div>
-      <div><dt>2023–present</dt><dd>Yahoo Finance supplies closing levels for the S&amp;P 500 <a href="https://finance.yahoo.com/quote/%5EGSPC/">price index</a> and <a href="https://finance.yahoo.com/quote/%5ESP500TR/">total return index</a>. The <a href="https://fred.stlouisfed.org/series/CPIAUCNS">BLS CPI-U series via FRED</a> measures consumer prices without seasonal adjustment.</dd></div>
+      <div><dt>2023–present</dt><dd>Yahoo Finance supplies closing levels for the S&amp;P 500 <a href="https://finance.yahoo.com/quote/%5EGSPC/">price index</a> and <a href="https://finance.yahoo.com/quote/%5ESP500TR/">total return index</a>. The daily change compares the two most recent closing levels of the price index. YTD price return uses the previous year’s final close. The <a href="https://fred.stlouisfed.org/series/CPIAUCNS">BLS CPI-U series via FRED</a> measures consumer prices without seasonal adjustment.</dd></div>
     </dl>
     <p>For complete years, the real return equals (1 + total return) ÷ (1 + inflation) − 1, with rates expressed as decimals. For a partial year, TNI matches the market close at the end of the latest available CPI month to that month’s inflation reading. Both start from the prior December.</p>
     <p>TNI compounds the published annual rates before rounding results for display. Rolling periods advance one year at a time and exclude YTD. The calculations assume a single starting investment, full reinvestment for total returns and no fees, taxes or subsequent contributions. The historical ranges are not forecasts.</p>
@@ -133,9 +157,10 @@ export default function SP500ReturnMethodsResearch() {
       <p>U.S. stocks averaged <strong>{pct(nominal.mean)} a year</strong> from {start} through {end} with dividends reinvested. An investment held for the full period compounded at <strong>{pct(nominal.cagr)} a year</strong>, or <strong>{pct(real.cagr)} after inflation</strong>.</p>
       <div className="mr-byline">
         <span>By <a href="/about/#kamal-khondkar" rel="author">Kamal Khondkar</a></span>
-        <span>Updated {date(reportMetadata.updated)} · Market data through <time dateTime={latest.data_through}>{date(latest.data_through)}</time></span>
+        <span>Updated <time dateTime={reportMetadata.updated}>{date(reportMetadata.updated)}</time></span>
         <ResearchShareButton title={reportMetadata.title} text={reportMetadata.description} url={pageUrl} />
       </div>
+      <MarketClose />
       <nav aria-label="Stock market return research">
         <a href="#historical-return-summary">Returns by period</a>
         <a href="#rolling-returns">Rolling returns</a>

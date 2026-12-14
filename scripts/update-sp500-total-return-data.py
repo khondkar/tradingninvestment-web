@@ -619,6 +619,19 @@ def december_cpi(cpi, year):
 # MODERN 2023+
 # ============================================================
 
+def january_release_pending(price, total, cpi, today):
+    # The yearly page can already have new closes before December CPI is out.
+    # Leave the dated, validated return-methods files intact during that gap.
+    if today.month != 1:
+        return False
+    if today.day <= 4 and any(final_market_observation(df, today.year) is None
+                              for df in (price, total)):
+        return True
+    if cpi.empty:
+        return False
+    return cpi["date"].max().to_period("M") == pd.Period(f"{today.year - 1}-11")
+
+
 def build_modern(price, total, cpi):
     current_year = date.today().year
 
@@ -661,6 +674,16 @@ def build_modern(price, total, cpi):
             raise RuntimeError(
                 f"Missing modern market levels for {year}"
             )
+
+        # A provider can publish the price index before its total-return
+        # counterpart. Use one actual session for both returns and their date.
+        if price_end[0] != total_end[0]:
+            sessions = price.index.intersection(total.index)
+            common = sessions[sessions.year == year]
+            if common.empty:
+                raise RuntimeError(f"No common market session for {year}")
+            price_end = market_on_or_before(price, common.max())
+            total_end = market_on_or_before(total, common.max())
 
         price_ret = pct_return(
             price_end[1],
@@ -1195,6 +1218,13 @@ def main():
     )
 
     cpi = load_fred_cpi()
+
+    if january_release_pending(price, total, cpi, date.today()):
+        for file in (SRC_OUTPUT_JSON_PATH, OUTPUT_JSON_PATH, OUTPUT_PATH):
+            require_file(file)
+        print("Awaiting December CPI or the first January session. "
+              "Retaining dated comparisons while annual closes update.")
+        return
 
     print(
         "7/8 Building 2023-present modern history..."
