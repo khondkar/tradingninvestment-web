@@ -623,5 +623,11 @@
       "label": "2025",
       "status": "positive"
     }
-  ]
+  ],
+  "latest_close": {
+    "date": "2026-12-11",
+    "close": 7066.17,
+    "previous_date": "2026-12-10",
+    "previous_close": 7046.57
+  }
 }

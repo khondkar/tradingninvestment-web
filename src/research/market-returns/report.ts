@@ -1,3 +1,4 @@
+import annual from '../../data/charts/sp500AnnualReturns.json'
 import dataset from '../../data/sp500-historical-return-methods.json'
 import { completeYears, holdingPeriods, rolling, summarize } from './math'
 
@@ -6,6 +7,11 @@ export const complete = completeYears(rows)
 export const start = complete[0].year
 export const end = complete[complete.length - 1].year
 export const latest = rows[rows.length - 1]
+// The same after-close snapshot used by the annual S&P 500 research run.
+// Total returns and CPI have their own through dates in the methods file.
+export const quote = annual.latest_close
+export const priceYtd = annual.current_year?.through_date === quote.date ? annual.current_year.return_pct : null
+const marketDate = quote.date > latest.data_through ? quote.date : latest.data_through
 export const nominal = summarize(complete, 'total_return')
 export const real = summarize(complete, 'real_total_return')
 export const price = summarize(complete, 'price_return')
@@ -18,7 +24,7 @@ export const date = (s: string) => s ? new Date(s + 'T00:00:00Z').toLocaleDateSt
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
 }) : 'pending'
 export const reportMetadata = {
-  updated: latest.data_through > '2026-12-14' ? latest.data_through : '2026-12-14',
+  updated: marketDate > '2026-12-14' ? marketDate : '2026-12-14',
   title: `Average Stock Market Return by Year (${start}–${latest.year})`,
   description: `U.S. stocks averaged ${pct(nominal.mean)} a year from ${start} to ${end} with dividends. Compare 10, 20, 30 and 100-year returns, adjust for inflation and download the data.`,
 }

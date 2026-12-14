@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -23,6 +24,22 @@ def extract_series(
         return series.dropna()
 
     return data[field].dropna()
+
+
+def sp500_closes(close: pd.Series) -> dict:
+    # Reuse the yearly chart's unadjusted closes, including across weekends
+    # and year boundaries. An index level is reported in points.
+    pair = close.dropna().sort_index().tail(2)
+    if len(pair) != 2 or pair.index[0].date() >= pair.index[1].date():
+        raise ValueError("Expected two distinct S&P 500 closing sessions")
+    if any(not math.isfinite(v) or v <= 0 for v in pair):
+        raise ValueError("Invalid S&P 500 closing level")
+    return {
+        "date": pair.index[1].date().isoformat(),
+        "close": round(float(pair.iloc[1]), 2),
+        "previous_date": pair.index[0].date().isoformat(),
+        "previous_close": round(float(pair.iloc[0]), 2),
+    }
 
 
 def main() -> None:
@@ -227,6 +244,12 @@ def main() -> None:
         "current_year": current_snapshot,
         "data": records,
     }
+
+    if ticker == "^GSPC" and not args.methods_only:
+        snapshot = sp500_closes(close)
+        if current_snapshot is not None:
+            current_snapshot["through_date"] = snapshot["date"]
+        payload["latest_close"] = snapshot
 
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)

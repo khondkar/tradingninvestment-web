@@ -222,3 +222,20 @@
   .mr-dividend .tni-dividend-explorer__history tr > :first-child { position:sticky; left:0; background:#f1f6fb }
   .mr-dividend .tni-dividend-explorer__periods { flex-wrap:wrap }
 }
+
+.mr-close {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  padding:14px 22px; gap:8px 22px; margin-top:16px; border-radius:10px;
+  background:#eaf2f8; font-size:14px; line-height:1.45; color:var(--muted)
+}
+.mr-close div { display:grid; gap:1px }
+.mr-close a { font-size:16px; text-decoration:none }
+.mr-close strong { font-size:18px; color:var(--ink); white-space:nowrap }
+.mr-close .mr-up { color:var(--sea) }
+.mr-close .mr-minus { color:#ac2a23 }
+@media(max-width:700px) {
+  .mr-close { padding:10px; font-size:clamp(10px,3.15vw,14px); gap:7px 3px }
+  .mr-close div:first-child { flex-basis:100%; display:flex; align-items:center; justify-content:space-between; font-size:13px }
+  .mr-close a { font-size:14px }
+  .mr-close strong { font-size:clamp(12px,3.55vw,16px); letter-spacing:-.018em }
+}
