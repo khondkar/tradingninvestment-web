@@ -70,3 +70,16 @@ test('the social image matches the chart balances and separate YTD reporting dat
     assert.ok(svg.includes(value), value)
   }
 })
+
+test('the article card and social preview share the opening chart and its description', async () => {
+  const { publicationSettings, getPublicationImage, getPublicationImageAlt } =
+    await vite.ssrLoadModule('/src/research/publication.ts')
+  const path = new URL(pageUrl).pathname
+  const { image, socialImage, socialImageAlt } = publicationSettings[path]
+  const card = getPublicationImage(path, path.split('/')[1])
+  assert.equal(card, '/images/social/average-stock-market-return-rolling.png')
+  assert.equal(image, card)
+  assert.equal(socialImage ?? image, card)
+  assert.equal(getPublicationImageAlt(path, card), socialImageAlt)
+  assert.match(socialImageAlt, /dividends.*inflation.*YTD/)
+})

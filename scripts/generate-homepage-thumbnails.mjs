@@ -5,10 +5,11 @@ import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const out = path.join(root, 'public/images/home-thumbnails')
+const settings = JSON.parse(fs.readFileSync(path.join(root, 'src/research/publication-settings.json'), 'utf8'))
 fs.mkdirSync(out, { recursive: true })
 for (const [name, source, widths] of [
   ['spy-doji', 'images/social/research/doji-candlestick-spy-26-year-study-tni-og.png', [480, 960]],
-  ['market-history', 'images/social/average-stock-market-return-og.png', [480, 960]],
+  ['market-history', settings['/average-stock-market-return/'].image, [480, 960]],
   ['sorbonne', 'images/citations/sorbonne.png', [160]],
 ]) {
   for (const width of widths) {

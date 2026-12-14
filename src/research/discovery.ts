@@ -83,7 +83,7 @@ export const researchItems: ResearchItem[] = ([
 // Source metadata is retained for the build-time image audit; final image paths
 // are shared by the research cards, homepage cards, and article social metadata.
 for (const item of researchItems) {
-  item.sourceImage = item.image || (item.path === '/average-stock-market-return/' ? '/images/social/average-stock-market-return-og.png' : undefined)
+  item.sourceImage = item.image
   item.image = getPublicationImage(item.path, item.slug, item.sourceImage)
   item.homepagePlacement = getHomepagePlacement(item.path)
 }
