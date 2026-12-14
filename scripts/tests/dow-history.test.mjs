@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { embedHistory, historyData, renderHistory } from '../dow-history.ts'
+import { dowHistoryCard } from '../dow-history-card.ts'
 
 const read = path => readFileSync(new URL('../../' + path, import.meta.url), 'utf8')
 const csv = read('src/data/market/dow/daily.csv')
@@ -88,4 +89,28 @@ test('embedded charts exclude the article, site utilities and tracking', () => {
     assert.ok(frame.includes('id="' + id + '"'), id)
   }
   assert.doesNotMatch(html, /googletagmanager|tni-email-dialog|site-search|original-research|chart-sharing.js|<img /)
+})
+
+test('the Dow card plots every close since 1920 and keeps both TNI marks', () => {
+  const svg = dowHistoryCard(csv, template)
+  const path = svg.match(/<polyline points="([^"]+)"/)[1].split(' ')
+  assert.equal(path.length, points.length - 1) // omit only the 1919 return baseline
+  assert.match(svg, /width="1200" height="630"/)
+  assert.ok(svg.includes('1920–' + years.at(-1).year))
+  assert.equal(svg.match(/aria-label="TNI"/g).length, 2)
+  assert.ok(svg.includes('TradingNInvestment.com'))
+  assert.doesNotMatch(svg, /NaN|Infinity|<image\b/)
+  const chart = path.map(p => p.split(',').map(Number))
+  assert.ok(chart.every(([x], i) => !i || x > chart[i-1][0]))
+  const levels = points.slice(1).map(p => p[1])
+  const floor = Math.max(...chart.map(p => p[1]))
+  assert.equal(chart.findIndex(([,y]) => y === floor), levels.indexOf(Math.min(...levels)))
+})
+
+test('the Dow card date, price and return follow the same latest session as the article', () => {
+  const sample = csv.trim().split('\n').filter(line => line === 'Date,Close' || line.slice(0,10) <= '2026-12-11').join('\n')
+  const svg = dowHistoryCard(sample, template)
+  for (const value of ['Dec 11, 2026', '48,993.88', '+1.94% YTD']) assert.ok(svg.includes(value))
+  const next = dowHistoryCard(sample + '\n2026-12-14,48063.29', template)
+  for (const value of ['Dec 14, 2026', '48,063.29', '0.00% YTD']) assert.ok(next.includes(value))
 })

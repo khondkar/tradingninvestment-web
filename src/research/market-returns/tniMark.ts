@@ -1,6 +1,6 @@
 import type { RollingChart } from './rollingChart'
 
-// Dark-background version of the header wordmark. Outlines keep the tight
+// Use dark lettering on light charts. Outlines keep the tight
 // letter spacing intact in embeds and PNGs without loading a font or image.
 export const tniMark = {
   width: 119, height: 63,
@@ -19,7 +19,7 @@ export function markOnRight({ bars }: RollingChart) {
   return left < 0.23 && late.every(bar => bar.top > left)
 }
 
-export function tniMarkSvg(x: number, y: number, width: number, opacity = 0.5) {
-  const paths = tniMark.paths.map(({ fill, d }) => `<path fill="${fill}" d="${d}"/>`).join('')
+export function tniMarkSvg(x: number, y: number, width: number, opacity = 0.5, foreground = '#fff') {
+  const paths = tniMark.paths.map(({ fill, d }) => `<path fill="${fill === '#fff' ? foreground : fill}" d="${d}"/>`).join('')
   return `<g aria-label="TNI" transform="translate(${x} ${y}) scale(${width / tniMark.width})" opacity="${opacity}">${paths}</g>`
 }

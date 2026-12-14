@@ -9,7 +9,9 @@
     "homepagePlacement": "featured"
   },
   "/100-years-dow-jones-industrial-average-djia-events-history-chart/": {
-    "homepagePlacement": "regular"
+    "homepagePlacement": "regular",
+    "image": "/images/social/dow-jones-full-history.png",
+    "socialImageAlt": "Dow Jones Industrial Average daily closes from 1920 to 2026 on a logarithmic scale. The chart marks the 1929 peak, 1932 low, first close above 1,000, 1987 crash and the 2009 and 2020 lows."
   },
   "/top-10-us-companies-by-market-cap-by-decade/": {
     "homepagePlacement": "regular",
