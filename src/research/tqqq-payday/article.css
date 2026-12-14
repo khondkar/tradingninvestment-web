@@ -159,14 +159,6 @@
 .bt-study .bt-video {
   margin: 1.5em 0;
 }
-.bt-video video {
-  width: 100%;
-  background: #0a1e2c;
-  height: auto;
-  display: block;
-  aspect-ratio: 16/9;
-  border-radius: 9px;
-}
 .bt-study .bt-links,
 .bt-study .bt-jump,
 .bt-study .bt-foot {
@@ -982,6 +974,15 @@
 
 .bt-study :is(section, figure, header, div)[id] {
   scroll-margin-top: 90px;
+}
+@media (min-width: 751px) {
+  .bt-study #study-video {
+    scroll-margin-top: 132px;
+  }
+}
+/* Leave the playback controls clear until the viewer scrolls past the video. */
+body:has(#study-video[data-in-view]) .tni-kit-slide:not(:focus-within) {
+  visibility: hidden;
 }
 .bt-study .bt2-hero {
   margin-bottom: 18px;
