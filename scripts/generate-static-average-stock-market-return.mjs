@@ -56,7 +56,7 @@ const canonicalUrl =
   siteOrigin + canonicalPath
 
 const settings = JSON.parse(fs.readFileSync(path.join(rootDir, "src/research/publication-settings.json"), "utf8"))
-const { socialImage, socialImageAlt: imageAlt } = settings[canonicalPath]
+const { image: socialImage, socialImageAlt: imageAlt } = settings[canonicalPath]
 const imageUrl = siteOrigin + socialImage
 
 const datasetPath =
@@ -179,7 +179,6 @@ const csvPath = path.join(distDir, rollingFile.slice(1))
 fs.mkdirSync(path.dirname(csvPath), { recursive: true })
 fs.writeFileSync(csvPath, rollingCsv(), "utf8")
 const chartSvg = Buffer.from(prerenderModule.defaultRollingGraphic())
-await sharp(Buffer.from(prerenderModule.rollingSocial())).png().toFile(path.join(distDir, socialImage))
 await sharp(chartSvg, { density: 144 }).png().toFile(path.join(distDir, "data/us-stock-market-rolling-returns.png"))
 
 const staticContent =

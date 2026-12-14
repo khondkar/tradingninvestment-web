@@ -28,3 +28,6 @@ dist-ssr
 
 # Local source backups
 *.bak*
+
+# Rebuilt from the market returns dataset before development and production builds.
+/public/images/social/average-stock-market-return-rolling.png
