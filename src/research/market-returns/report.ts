@@ -1,6 +1,6 @@
 import annual from '../../data/charts/sp500AnnualReturns.json'
 import dataset from '../../data/sp500-historical-return-methods.json'
-import { completeYears, holdingPeriods, rolling, summarize } from './math'
+import { completeYears, fromInception, holdingPeriods, rolling, summarize } from './math'
 
 export const rows = dataset.data
 export const complete = completeYears(rows)
@@ -23,10 +23,14 @@ export const money = (n: number) => n.toLocaleString('en-US', { style: 'currency
 export const date = (s: string) => s ? new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
 }) : 'pending'
+export const fullSeries = fromInception(complete)
+export const decadeSeries = rolling(complete, 10)
+export const headline = `Average Stock Market Return Since ${start}`
+export const hook = `What ${pct(nominal.mean)} Hides`
 export const reportMetadata = {
   updated: marketDate > '2026-12-14' ? marketDate : '2026-12-14',
-  title: `Average Stock Market Return by Year (${start}–${latest.year})`,
-  description: `U.S. stocks averaged ${pct(nominal.mean)} a year from ${start} to ${end} with dividends. Compare 10, 20, 30 and 100-year returns, adjust for inflation and download the data.`,
+  title: `${headline} — ${hook}`,
+  description: `U.S. stocks averaged ${pct(nominal.mean)} but compounded at ${pct(nominal.cagr)} a year. Compare price, total and real returns across ${decadeSeries.length} ten-year periods and see what dividends added.`,
 }
 
 export function rollingCsv() {
@@ -35,6 +39,18 @@ export function rollingCsv() {
     for (const r of rolling(complete, n)) {
       lines.push([n, r.start, r.end, r.price_return.toFixed(6), r.total_return.toFixed(6), r.real_total_return.toFixed(6)].join(','))
     }
+  }
+  return lines.join('\n') + '\n'
+}
+
+export function historyCsv() {
+  const lines = ['start_year,end_year,years_held,price_cagr_pct,total_cagr_pct,real_total_cagr_pct,price_usd,total_usd,real_start_year_usd,dividend_contribution_usd']
+  for (const r of fullSeries) {
+    const held = r.end - r.start + 1
+    const rates = [r.price_return, r.total_return, r.real_total_return]
+    const balances = rates.map(rate => 10000 * (1 + rate / 100) ** held)
+    lines.push([r.start, r.end, held, ...rates.map(v => v.toFixed(6)),
+      ...balances.map(v => v.toFixed(2)), (balances[1] - balances[0]).toFixed(2)].join(','))
   }
   return lines.join('\n') + '\n'
 }

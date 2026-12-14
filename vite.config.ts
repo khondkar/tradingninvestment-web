@@ -20,5 +20,12 @@ export default defineConfig({
       },
     },
   ],
-  build: { manifest: true, rolldownOptions: { input: { index: 'index.html', siteSearch: 'src/site-search-entry.tsx' } } },
+  build: {
+    manifest: true,
+    rolldownOptions: { input: {
+      index: 'index.html',
+      siteSearch: 'src/site-search-entry.tsx',
+      returnsEmbed: 'average-stock-market-return/embed/chart.html',
+    } },
+  },
 })

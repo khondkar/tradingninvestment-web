@@ -19,7 +19,8 @@
   },
   "/average-stock-market-return/": {
     "homepagePlacement": "featured",
-    "socialImageAlt": "Annual U.S. stock returns with dividends reinvested from 1872 to 2026 YTD. Blue bars show gains and red bars show losses."
+    "socialImage": "/images/social/average-stock-market-return-rolling.png",
+    "socialImageAlt": "What $10,000 became over the last complete 10 years in U.S. stocks. Gold shows price return, green includes reinvested dividends and purple adjusts for inflation. The chart compares 10-year periods since 1872 with YTD above."
   },
   "/sp-500-returns/": {
     "homepagePlacement": "featured"

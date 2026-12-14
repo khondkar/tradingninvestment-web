@@ -208,8 +208,8 @@ export const additionalPublications: ResearchItem[] = [
   {
     slug: 'average-stock-market-return',
     path: '/average-stock-market-return/',
-    title: 'Average Stock Market Return by Year Since 1872',
-    description: 'Compare U.S. stock returns over 10, 20, 30 and 100 years. See how dividends, inflation and your starting year changed the outcome of a $10,000 investment.',
+    title: 'Average Stock Market Return Since 1872',
+    description: 'How often did U.S. stocks lose money over ten years? Compare the average with compound growth, adjust for inflation and download the chart or annual data.',
     name: 'U.S. Stock Market',
     symbol: 'SP500',
     categories: ['index', 'sp500', 'market-history'],
