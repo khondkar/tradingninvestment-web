@@ -15,7 +15,7 @@ const canonical =
   'https://tradingninvestment.com/magic-doji-or-myth-and-how-to-use-doji-for-stock-trading/'
 const title = 'Magic Doji or Myth and How to Use Doji for Stock Trading | TradingNInvestment'
 const description =
-  'An original TNI guide to Doji candlestick patterns, formation, bearish and bullish signals, and trade setups.'
+  'See how a Doji candlestick forms, compare bullish and bearish chart examples, and explore what happened after 676 Doji patterns in 26 years of SPY data.'
 const image =
   'https://tradingninvestment.com/images/social/research/magic-doji-or-myth-and-how-to-use-doji-for-stock-trading-tni-og.png'
 

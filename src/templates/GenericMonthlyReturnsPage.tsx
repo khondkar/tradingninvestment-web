@@ -109,7 +109,7 @@ export default function GenericMonthlyReturnsPage({
 
     canonical.setAttribute(
       "href",
-      `${window.location.origin}${config.canonicalPath}`,
+      `https://tradingninvestment.com${config.canonicalPath}`,
     )
 
   }, [config])
@@ -321,11 +321,10 @@ export default function GenericMonthlyReturnsPage({
         </h1>
 
         <p className="tni-monthly-lead">
-          Historical {config.name} monthly price
-          returns from {config.startYear} to present,
-          including seasonal patterns, positive and
-          negative month frequency, and current-month
-          performance.
+          Explore {config.name} monthly price returns since {config.startYear}.
+          See the <a href="#monthly-returns-chart">average return by month</a>{' '}
+          or look up a specific month in the{' '}
+          <a href="#monthly-returns-table">year-by-year table</a>.
         </p>
 
         <div className="tni-monthly-author-bio">

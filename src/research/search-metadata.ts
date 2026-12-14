@@ -345,7 +345,7 @@ const pages: Record<string, SearchCopy> = {
     description: "How far did stocks fall and how long did rebounds last? Explore S&P 500 corrections, Nasdaq selloffs and the losses investors faced in chip stocks.",
   },
   '/research/market-risk/topics/history/': {
-    description: "Compare AI chip stocks with the broader Nasdaq during the 2026 selloff. Compare the drawdowns and rebounds with the dot-com period.",
+    description: "How did AI chip stocks fare against the Nasdaq in the 2026 selloff? Compare the size of the declines and rebounds with the dot-com period.",
   },
   '/research/market-risk/topics/risk/': {
     description: "Explore downside risk in the S&P 500, Nasdaq and AI chip stocks. Compare corrections, losses from prior highs and the strength of market rebounds.",

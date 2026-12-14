@@ -13,7 +13,7 @@ export default function MagicDojiPage() {
     canonical.href = `https://tradingninvestment.com${path}`
     let description = document.querySelector<HTMLMetaElement>('meta[name=\"description\"]')
     if (!description) { description = document.createElement('meta'); description.name = 'description'; document.head.appendChild(description) }
-    description.content = 'An original TNI guide to Doji candlestick patterns, formation, bearish and bullish signals, and trade setups.'
+    description.content = 'See how a Doji candlestick forms, compare bullish and bearish chart examples, and explore what happened after 676 Doji patterns in 26 years of SPY data.'
   }, [])
   return <main className="tni-doji">
     <nav className="tni-doji-breadcrumb" aria-label="Breadcrumb"><a href="/research/">Research</a><span>›</span><a href="/research/trading/">Technical Analysis</a><span>›</span><a href="/research/trading/candlestick-patterns/">Candlestick Patterns</a></nav>

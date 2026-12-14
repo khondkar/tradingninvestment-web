@@ -3,7 +3,7 @@ import { kamalResearchAuthor } from "../author"
 
 const title = "Nasdaq Returns by Year, Recovery Times and Drawdowns"
 const description =
-  "The Nasdaq gained 50% in 2003. Why did it take until 2015 to recover from the 78% drawdown that followed its 2000 peak?"
+  "See Nasdaq Composite returns by year since 1972. Compare the 20-year average with compound growth, then track drawdowns and the time it took to recover."
 
 export const nasdaqAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   symbol: "^IXIC",

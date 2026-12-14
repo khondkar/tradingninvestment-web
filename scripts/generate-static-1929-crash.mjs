@@ -15,7 +15,7 @@ const canonical =
   'https://tradingninvestment.com/stock-market-crash-of-1929/'
 const title = 'Stock Market Crash of 1929 | TradingNInvestment'
 const description =
-  'The Roaring Twenties, the Dow Jones peak, the 1929 crash timeline, and the prolonged decline that followed.'
+  'Trace the 1929 stock market crash from the September peak through Black Tuesday. See when the Dow hit bottom in 1932 and regained its high in 1954.'
 const image =
   'https://tradingninvestment.com/wp-content/uploads/2016/03/Dow-Jones-History-1920-to-1940.jpg'
 
