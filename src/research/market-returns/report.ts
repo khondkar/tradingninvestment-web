@@ -1,0 +1,34 @@
+import dataset from '../../data/sp500-historical-return-methods.json'
+import { completeYears, holdingPeriods, rolling, summarize } from './math'
+
+export const rows = dataset.data
+export const complete = completeYears(rows)
+export const start = complete[0].year
+export const end = complete[complete.length - 1].year
+export const latest = rows[rows.length - 1]
+export const nominal = summarize(complete, 'total_return')
+export const real = summarize(complete, 'real_total_return')
+export const price = summarize(complete, 'price_return')
+export const annualFile = '/data/sp500-historical-return-methods.csv'
+export const rollingFile = '/data/us-stock-market-rolling-returns.csv'
+export const pageUrl = 'https://tradingninvestment.com/average-stock-market-return/'
+export const pct = (n: number) => n.toFixed(n !== 0 && Math.abs(n) < 0.005 ? 4 : 2).replace('-', '−') + '%'
+export const money = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+export const date = (s: string) => s ? new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+}) : 'pending'
+export const reportMetadata = {
+  updated: latest.data_through > '2026-12-14' ? latest.data_through : '2026-12-14',
+  title: `Average Stock Market Return by Year (${start}–${latest.year})`,
+  description: `U.S. stocks averaged ${pct(nominal.mean)} a year from ${start} to ${end} with dividends. Compare 10, 20, 30 and 100-year returns, adjust for inflation and download the data.`,
+}
+
+export function rollingCsv() {
+  const lines = ['holding_years,start_year,end_year,price_cagr_pct,total_cagr_pct,real_total_cagr_pct']
+  for (const n of holdingPeriods) {
+    for (const r of rolling(complete, n)) {
+      lines.push([n, r.start, r.end, r.price_return.toFixed(6), r.total_return.toFixed(6), r.real_total_return.toFixed(6)].join(','))
+    }
+  }
+  return lines.join('\n') + '\n'
+}

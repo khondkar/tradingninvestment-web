@@ -208,8 +208,8 @@ export const additionalPublications: ResearchItem[] = [
   {
     slug: 'average-stock-market-return',
     path: '/average-stock-market-return/',
-    title: 'Average Stock Market Return: The Power of Reinvested Dividends',
-    description: '$10,000 grew to $8.12 billion in a 1872–2025 historical model. Dividends and reinvestment explain 99.8% of ending wealth versus price-only growth. Explore the data.',
+    title: 'Average Stock Market Return by Year Since 1872',
+    description: 'Compare U.S. stock returns over 10, 20, 30 and 100 years. See how dividends, inflation and your starting year changed the outcome of a $10,000 investment.',
     name: 'U.S. Stock Market',
     symbol: 'SP500',
     categories: ['index', 'sp500', 'market-history'],

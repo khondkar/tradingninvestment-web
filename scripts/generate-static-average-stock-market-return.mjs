@@ -54,21 +54,12 @@ const canonicalPath =
 const canonicalUrl =
   siteOrigin + canonicalPath
 
-const title =
-  "Average Stock Market Return: The Power of Reinvested Dividends"
-
-const description =
-  "$10,000 grew to $8.12 billion in a 1872–2025 historical model. Dividends and reinvestment explain 99.8% of ending wealth versus price-only growth. Explore the data."
-
-const ogTitle =
-  "Average Stock Market Return: The Power of Reinvested Dividends"
-
 const imageUrl =
   siteOrigin +
   "/images/social/average-stock-market-return-og.png"
 
 const imageAlt =
-  "Historical annual U.S. stock market total returns with dividends reinvested from 1872 through the latest available year — TradingNInvestment Research"
+  "Annual U.S. stock returns with dividends reinvested from 1872 to 2026 YTD. Blue bars show gains and red bars show losses."
 
 
 const datasetPath =
@@ -125,7 +116,7 @@ function replaceRequired(
 
   return source.replace(
     pattern,
-    replacement,
+    () => replacement,
   )
 }
 
@@ -182,6 +173,14 @@ if (
   )
 }
 
+
+const { reportMetadata, rollingCsv, rollingFile, annualFile } = prerenderModule
+const { title, description } = reportMetadata
+const ogTitle = title
+const lastObservation = researchDataset.data.at(-1)
+const csvPath = path.join(distDir, rollingFile.slice(1))
+fs.mkdirSync(path.dirname(csvPath), { recursive: true })
+fs.writeFileSync(csvPath, rollingCsv(), "utf8")
 
 const staticContent =
   prerenderModule
@@ -307,8 +306,8 @@ const structuredData =
         "@id":
           `${canonicalUrl}#article`,
 
-        headline:
-          title,
+        headline: title,
+        dateModified: reportMetadata.updated,
 
         description,
 
@@ -409,8 +408,12 @@ const structuredData =
         url:
           canonicalUrl,
 
-        temporalCoverage:
-          `${datasetStartYear}/${datasetEndYear}`,
+        temporalCoverage: `${datasetStartYear}-01-01/${lastObservation.data_through}`,
+        dateModified: lastObservation.data_through,
+        distribution: [
+          { "@type": "DataDownload", name: "Annual price, total and real returns", encodingFormat: "text/csv", contentUrl: siteOrigin + annualFile },
+          { "@type": "DataDownload", name: "Rolling annualized returns for complete years", encodingFormat: "text/csv", contentUrl: siteOrigin + rollingFile },
+        ],
 
         creator: {
           "@type":
