@@ -31,8 +31,16 @@ export default function TqqqPaydayPage() {
       }
     }
     const detach = attachCharts(root.current, results)
+    const player = root.current.querySelector('#study-video')
+    const visibility = new IntersectionObserver(([entry]) => {
+      entry.target.toggleAttribute('data-in-view', entry.isIntersecting)
+    })
+    if (player) visibility.observe(player)
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
-    return detach
+    return () => {
+      visibility.disconnect()
+      detach()
+    }
   }, [])
 
   return (
