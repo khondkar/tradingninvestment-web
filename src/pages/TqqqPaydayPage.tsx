@@ -1,10 +1,14 @@
 import { useEffect, useRef } from 'react'
 import baseStyles from '../research/qqq-qld-tqqq/article.css?raw'
 import styles from '../research/tqqq-payday/article.css?raw'
-import article from '../research/tqqq-payday/article.html?raw'
+import template from '../research/tqqq-payday/article.html?raw'
 import results from '../research/tqqq-payday/results.json'
 import { attachCharts } from '../research/tqqq-payday/charts'
-import { paydayPublication, paydaySocial } from '../research/tqqq-payday/publication'
+import { paydayPublication, paydaySocial, paydayVideo } from '../research/tqqq-payday/publication'
+
+const article = template
+  .replace('{{video.embedUrl}}', paydayVideo.embedUrl)
+  .replace('{{video.url}}', paydayVideo.url)
 
 export default function TqqqPaydayPage() {
   const root = useRef<HTMLElement>(null)

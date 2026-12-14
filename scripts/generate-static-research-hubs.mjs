@@ -16,6 +16,7 @@ let App
 let backtest
 let payday
 let paydaySocial
+let paydayVideo
 let marketCap
 let nasdaqOpen
 let january
@@ -50,6 +51,7 @@ try {
   const partTwo = await vite.ssrLoadModule('/src/research/tqqq-payday/publication.ts')
   payday = partTwo.paydayPublication
   paydaySocial = partTwo.paydaySocial
+  paydayVideo = partTwo.paydayVideo
   await appModule.prepareApp(payday.path)
   await appModule.prepareApp('/qqq-vs-tqqq-dca-vs-buy-and-hold/')
 } finally {
@@ -112,6 +114,7 @@ const paydaySchema = {
   '@context': 'https://schema.org', '@type': 'Article', headline: payday.title,
   alternativeHeadline: paydaySocial.title, description: payday.description,
   datePublished: payday.publishedAt, mainEntityOfPage: paydayUrl,
+  video: { '@type': 'VideoObject', ...paydayVideo },
   image: paydayImage, articleSection: 'ETF Research', inLanguage: 'en-US',
   author: { '@type': 'Person', name: author.name, url: origin + author.url },
   publisher: { '@id': origin + '/#organization' },

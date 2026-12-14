@@ -158,14 +158,7 @@
 }
 .bt-study .bt-video {
   margin: 1.5em 0;
-}
-.bt-video video {
-  width: 100%;
-  background: #0a1e2c;
-  height: auto;
-  display: block;
-  aspect-ratio: 16/9;
-  border-radius: 9px;
+  scroll-margin-top: 100px;
 }
 .bt-study .bt-links,
 .bt-study .bt-jump,
