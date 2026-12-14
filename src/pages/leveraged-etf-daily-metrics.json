@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T10:09:41+00:00",
+  "updatedAt": "2026-12-14T10:56:35+00:00",
   "source": "Yahoo Finance via yfinance (research only)",
   "refreshSummary": {
     "requested": 272,
@@ -15,7 +15,7 @@
       "sessionDate": "2026-12-11",
       "aum": 16772744192.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TQQQ": {
       "price": 45.91999816894531,
@@ -24,7 +24,7 @@
       "sessionDate": "2026-12-11",
       "aum": 30842462208.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SQQQ": {
       "price": 47.459999084472656,
@@ -33,7 +33,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1318052480.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SOXS": {
       "price": 48.619998931884766,
@@ -42,7 +42,7 @@
       "sessionDate": "2026-12-11",
       "aum": 820744768.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "NVDL": {
       "price": 9.6899995803833,
@@ -51,7 +51,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1953060096.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TSLL": {
       "price": 7.909999847412109,
@@ -60,7 +60,7 @@
       "sessionDate": "2026-12-11",
       "aum": 3571886080.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "LABU": {
       "price": 230.89999389648438,
@@ -69,7 +69,7 @@
       "sessionDate": "2026-12-11",
       "aum": 611881984.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UPRO": {
       "price": 110.16000366210938,
@@ -78,7 +78,7 @@
       "sessionDate": "2026-12-11",
       "aum": 4780114432.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TMF": {
       "price": 29.969999313354492,
@@ -87,7 +87,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1813326976.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "QLD": {
       "price": 69.11000061035156,
@@ -96,7 +96,7 @@
       "sessionDate": "2026-12-11",
       "aum": 11937124352.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SPXL": {
       "price": 200.99000549316406,
@@ -105,7 +105,7 @@
       "sessionDate": "2026-12-11",
       "aum": 5989024256.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SPXS": {
       "price": 30.420000076293945,
@@ -114,7 +114,7 @@
       "sessionDate": "2026-12-11",
       "aum": 232704544.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TNA": {
       "price": 46.459999084472656,
@@ -123,7 +123,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1086126592.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TZA": {
       "price": 54.13999938964844,
@@ -132,7 +132,7 @@
       "sessionDate": "2026-12-11",
       "aum": 170361856.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "FAS": {
       "price": 141.8300018310547,
@@ -141,7 +141,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1916004992.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "FAZ": {
       "price": 37.29999923706055,
@@ -150,7 +150,7 @@
       "sessionDate": "2026-12-11",
       "aum": 77317096.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "ERX": {
       "price": 88.4800033569336,
@@ -159,7 +159,7 @@
       "sessionDate": "2026-12-11",
       "aum": 207199680.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "DRIP": {
       "price": 46.86000061035156,
@@ -168,7 +168,7 @@
       "sessionDate": "2026-12-11",
       "aum": 117336048.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "GUSH": {
       "price": 30.040000915527344,
@@ -177,7 +177,7 @@
       "sessionDate": "2026-12-11",
       "aum": 156163072.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "DUST": {
       "price": 42.33000183105469,
@@ -186,7 +186,7 @@
       "sessionDate": "2026-12-11",
       "aum": 62380012.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "NUGT": {
       "price": 110.58999633789062,
@@ -195,7 +195,7 @@
       "sessionDate": "2026-12-11",
       "aum": 798358912.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "JNUG": {
       "price": 94.83000183105469,
@@ -204,7 +204,7 @@
       "sessionDate": "2026-12-11",
       "aum": 323688960.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "JDST": {
       "price": 29.760000228881836,
@@ -213,7 +213,7 @@
       "sessionDate": "2026-12-11",
       "aum": 30108596.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BOIL": {
       "price": 20.969999313354492,
@@ -222,7 +222,7 @@
       "sessionDate": "2026-12-11",
       "aum": 276277632.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "KOLD": {
       "price": 23.329999923706055,
@@ -231,7 +231,7 @@
       "sessionDate": "2026-12-11",
       "aum": 76793504.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UCO": {
       "price": 43.41999816894531,
@@ -240,7 +240,7 @@
       "sessionDate": "2026-12-11",
       "aum": 375267840.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SCO": {
       "price": 22.65999984741211,
@@ -249,7 +249,7 @@
       "sessionDate": "2026-12-11",
       "aum": 779376128.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UGL": {
       "price": 35.61000061035156,
@@ -258,7 +258,7 @@
       "sessionDate": "2026-12-11",
       "aum": 545206464.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "GLL": {
       "price": 30.6200008392334,
@@ -267,7 +267,7 @@
       "sessionDate": "2026-12-11",
       "aum": 73151168.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "AGQ": {
       "price": 32.369998931884766,
@@ -276,7 +276,7 @@
       "sessionDate": "2026-12-11",
       "aum": 721417920.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "ZSL": {
       "price": 47.59000015258789,
@@ -285,7 +285,7 @@
       "sessionDate": "2026-12-11",
       "aum": 43497168.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UVXY": {
       "price": 22.219999313354492,
@@ -294,7 +294,7 @@
       "sessionDate": "2026-12-11",
       "aum": 87726112.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SVXY": {
       "price": 51.56999969482422,
@@ -303,7 +303,7 @@
       "sessionDate": "2026-12-11",
       "aum": 245045696.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "VXX": {
       "price": 22.309999465942383,
@@ -312,7 +312,7 @@
       "sessionDate": "2026-12-11",
       "aum": 262840272.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SSO": {
       "price": 58.02000045776367,
@@ -321,7 +321,7 @@
       "sessionDate": "2026-12-11",
       "aum": 6552056832.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SDS": {
       "price": 63.2599983215332,
@@ -330,7 +330,7 @@
       "sessionDate": "2026-12-11",
       "aum": 381381952.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SH": {
       "price": 35.189998626708984,
@@ -339,7 +339,7 @@
       "sessionDate": "2026-12-11",
       "aum": 924654784.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "PSQ": {
       "price": 28.3799991607666,
@@ -348,7 +348,7 @@
       "sessionDate": "2026-12-11",
       "aum": 588745216.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "QID": {
       "price": 67.01000213623047,
@@ -357,7 +357,7 @@
       "sessionDate": "2026-12-11",
       "aum": 201851520.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "QQQM": {
       "price": 263.7200012207031,
@@ -366,7 +366,7 @@
       "sessionDate": "2026-12-11",
       "aum": 107937783808.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TBT": {
       "price": 37.939998626708984,
@@ -375,7 +375,7 @@
       "sessionDate": "2026-12-11",
       "aum": 252183440.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TLT": {
       "price": 81.77999877929688,
@@ -384,7 +384,7 @@
       "sessionDate": "2026-12-11",
       "aum": 49064390656.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TBF": {
       "price": 25.459999084472656,
@@ -393,7 +393,7 @@
       "sessionDate": "2026-12-11",
       "aum": 107185024.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TMV": {
       "price": 42.20000076293945,
@@ -402,7 +402,7 @@
       "sessionDate": "2026-12-11",
       "aum": 174098944.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TYD": {
       "price": 21.68000030517578,
@@ -411,7 +411,7 @@
       "sessionDate": "2026-12-11",
       "aum": 30060620.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UBT": {
       "price": 29.579999923706055,
@@ -420,7 +420,7 @@
       "sessionDate": "2026-12-11",
       "aum": 64316620.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "DIG": {
       "price": 57.41999816894531,
@@ -429,7 +429,7 @@
       "sessionDate": "2026-12-11",
       "aum": 74586648.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "DUG": {
       "price": 33.18000030517578,
@@ -438,7 +438,7 @@
       "sessionDate": "2026-12-11",
       "aum": 35215488.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UYM": {
       "price": 27.530000686645508,
@@ -447,7 +447,7 @@
       "sessionDate": "2026-12-11",
       "aum": 37831652.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SMN": {
       "price": 20.719999313354492,
@@ -456,7 +456,7 @@
       "sessionDate": "2026-12-11",
       "aum": 4364334.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "ROM": {
       "price": 31.950000762939453,
@@ -465,7 +465,7 @@
       "sessionDate": "2026-12-11",
       "aum": 902375616.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "REW": {
       "price": 29.469999313354492,
@@ -474,7 +474,7 @@
       "sessionDate": "2026-12-11",
       "aum": 5436118.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TECL": {
       "price": 80.7699966430664,
@@ -483,7 +483,7 @@
       "sessionDate": "2026-12-11",
       "aum": 3418277632.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TECS": {
       "price": 83.22000122070312,
@@ -492,7 +492,7 @@
       "sessionDate": "2026-12-11",
       "aum": 70287336.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "WEBL": {
       "price": 19.690000534057617,
@@ -501,7 +501,7 @@
       "sessionDate": "2026-12-11",
       "aum": 63124080.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "WEBS": {
       "price": 17.3700008392334,
@@ -510,7 +510,7 @@
       "sessionDate": "2026-12-11",
       "aum": 6109917.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "FNGU": {
       "price": 20.209999084472656,
@@ -519,7 +519,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1674601472.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "FNGD": {
       "price": 32.58000183105469,
@@ -528,7 +528,7 @@
       "sessionDate": "2026-12-11",
       "aum": 64718420.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BULZ": {
       "price": 17.520000457763672,
@@ -537,7 +537,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1694539776.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BERZ": {
       "price": 25.549999237060547,
@@ -546,7 +546,7 @@
       "sessionDate": "2026-12-11",
       "aum": 8310214.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "DPST": {
       "price": 76.62999725341797,
@@ -555,7 +555,7 @@
       "sessionDate": "2026-12-11",
       "aum": 261569072.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "DRV": {
       "price": 19.219999313354492,
@@ -564,7 +564,7 @@
       "sessionDate": "2026-12-11",
       "aum": 26312472.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "CURE": {
       "price": 149.0500030517578,
@@ -573,7 +573,7 @@
       "sessionDate": "2026-12-11",
       "aum": 192343440.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "LABD": {
       "price": 6.21999979019165,
@@ -582,7 +582,7 @@
       "sessionDate": "2026-12-11",
       "aum": 60778568.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "YINN": {
       "price": 18.860000610351562,
@@ -591,7 +591,7 @@
       "sessionDate": "2026-12-11",
       "aum": 481130304.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "YANG": {
       "price": 39.86000061035156,
@@ -600,7 +600,7 @@
       "sessionDate": "2026-12-11",
       "aum": 87461616.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "CHAU": {
       "price": 16.246000289916992,
@@ -609,7 +609,7 @@
       "sessionDate": "2026-12-11",
       "aum": 71768032.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "FXP": {
       "price": 25.440000534057617,
@@ -618,7 +618,7 @@
       "sessionDate": "2026-12-11",
       "aum": 6382552.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "EDC": {
       "price": 43.849998474121094,
@@ -627,7 +627,7 @@
       "sessionDate": "2026-12-11",
       "aum": 107342112.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "EDZ": {
       "price": 20.43000030517578,
@@ -636,7 +636,7 @@
       "sessionDate": "2026-12-11",
       "aum": 16994564.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "EURL": {
       "price": 36.75,
@@ -645,7 +645,7 @@
       "sessionDate": "2026-12-11",
       "aum": 36875152.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "EUO": {
       "price": 35.130001068115234,
@@ -654,7 +654,7 @@
       "sessionDate": "2026-12-11",
       "aum": 41318568.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "ULE": {
       "price": 10.979999542236328,
@@ -663,7 +663,7 @@
       "sessionDate": "2026-12-11",
       "aum": 2803561.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "YCS": {
       "price": 57.47999954223633,
@@ -672,7 +672,7 @@
       "sessionDate": "2026-12-11",
       "aum": 25075660.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "YCL": {
       "price": 17.309999465942383,
@@ -681,7 +681,7 @@
       "sessionDate": "2026-12-11",
       "aum": 23908534.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BRZU": {
       "price": 59.34000015258789,
@@ -690,7 +690,7 @@
       "sessionDate": "2026-12-11",
       "aum": 112518312.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BZQ": {
       "price": 23.350000381469727,
@@ -699,7 +699,7 @@
       "sessionDate": "2026-12-11",
       "aum": 2219115.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "INDL": {
       "price": 50.7400016784668,
@@ -708,7 +708,7 @@
       "sessionDate": "2026-12-11",
       "aum": 56133964.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "INDZ": {
       "price": 26.420000076293945,
@@ -717,7 +717,7 @@
       "sessionDate": "2026-12-11",
       "aum": 5773082.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "KORU": {
       "price": 6.639999866485596,
@@ -726,7 +726,7 @@
       "sessionDate": "2026-12-11",
       "aum": 880055616.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MEXX": {
       "price": 21.07900047302246,
@@ -735,7 +735,7 @@
       "sessionDate": "2026-12-11",
       "aum": 13800743.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "NAIL": {
       "price": 29.760000228881836,
@@ -744,7 +744,7 @@
       "sessionDate": "2026-12-11",
       "aum": 492103296.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "PILL": {
       "price": 15.74899959564209,
@@ -753,7 +753,7 @@
       "sessionDate": "2026-12-11",
       "aum": 18205456.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "RETL": {
       "price": 7.699999809265137,
@@ -762,7 +762,7 @@
       "sessionDate": "2026-12-11",
       "aum": 27275216.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "WANT": {
       "price": 36.61000061035156,
@@ -771,7 +771,7 @@
       "sessionDate": "2026-12-11",
       "aum": 20951740.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "PASS": {
       "price": null,
@@ -789,7 +789,7 @@
       "sessionDate": "2026-12-11",
       "aum": 60631944.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "HIBS": {
       "price": 22.31999969482422,
@@ -798,7 +798,7 @@
       "sessionDate": "2026-12-11",
       "aum": 16614441.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MIDU": {
       "price": 53.65999984741211,
@@ -807,7 +807,7 @@
       "sessionDate": "2026-12-11",
       "aum": 61130752.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MZZ": {
       "price": 27.299999237060547,
@@ -816,7 +816,7 @@
       "sessionDate": "2026-12-11",
       "aum": 4649322.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SAA": {
       "price": 29.56999969482422,
@@ -825,7 +825,7 @@
       "sessionDate": "2026-12-11",
       "aum": 24996498.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SDD": {
       "price": 9.90999984741211,
@@ -834,7 +834,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1329637.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "URTY": {
       "price": 53.959999084472656,
@@ -843,7 +843,7 @@
       "sessionDate": "2026-12-11",
       "aum": 251005296.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SRTY": {
       "price": 30.489999771118164,
@@ -852,7 +852,7 @@
       "sessionDate": "2026-12-11",
       "aum": 55409632.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UDOW": {
       "price": 54.119998931884766,
@@ -861,7 +861,7 @@
       "sessionDate": "2026-12-11",
       "aum": 754765312.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SDOW": {
       "price": 28.65999984741211,
@@ -870,7 +870,7 @@
       "sessionDate": "2026-12-11",
       "aum": 129122608.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "DDM": {
       "price": 55.97999954223633,
@@ -879,7 +879,7 @@
       "sessionDate": "2026-12-11",
       "aum": 475685600.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "DXD": {
       "price": 38.959999084472656,
@@ -888,7 +888,7 @@
       "sessionDate": "2026-12-11",
       "aum": 42854248.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "DOG": {
       "price": 23.25,
@@ -897,7 +897,7 @@
       "sessionDate": "2026-12-11",
       "aum": 96899640.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "RXL": {
       "price": 65.20999908447266,
@@ -906,7 +906,7 @@
       "sessionDate": "2026-12-11",
       "aum": 105906224.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "RXD": {
       "price": 13.130000114440918,
@@ -915,7 +915,7 @@
       "sessionDate": "2026-12-11",
       "aum": 2505581.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UTSL": {
       "price": 33.349998474121094,
@@ -924,7 +924,7 @@
       "sessionDate": "2026-12-11",
       "aum": 49548164.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SRS": {
       "price": 40.93000030517578,
@@ -933,7 +933,7 @@
       "sessionDate": "2026-12-11",
       "aum": 16124569.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TSLS": {
       "price": 55.119998931884766,
@@ -942,7 +942,7 @@
       "sessionDate": "2026-12-11",
       "aum": 36905764.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "NVD": {
       "price": 6.170000076293945,
@@ -951,7 +951,7 @@
       "sessionDate": "2026-12-11",
       "aum": 47020636.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SBIT": {
       "price": 85.62000274658203,
@@ -960,7 +960,7 @@
       "sessionDate": "2026-12-11",
       "aum": 151403776.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BITX": {
       "price": 5.570000171661377,
@@ -969,7 +969,7 @@
       "sessionDate": "2026-12-11",
       "aum": 548019392.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BITU": {
       "price": 4.28000020980835,
@@ -978,7 +978,7 @@
       "sessionDate": "2026-12-11",
       "aum": 275359232.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BITI": {
       "price": 59.04999923706055,
@@ -987,7 +987,7 @@
       "sessionDate": "2026-12-11",
       "aum": 90800496.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "ETHU": {
       "price": 7.920000076293945,
@@ -996,7 +996,7 @@
       "sessionDate": "2026-12-11",
       "aum": 458466880.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "ETHT": {
       "price": 5.010000228881836,
@@ -1005,7 +1005,7 @@
       "sessionDate": "2026-12-11",
       "aum": 126390224.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MSTU": {
       "price": 4.840000152587891,
@@ -1014,7 +1014,7 @@
       "sessionDate": "2026-12-11",
       "aum": 193312576.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MSTZ": {
       "price": 10.90999984741211,
@@ -1023,7 +1023,7 @@
       "sessionDate": "2026-12-11",
       "aum": 90381088.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "CONL": {
       "price": 1.350000023841858,
@@ -1032,7 +1032,7 @@
       "sessionDate": "2026-12-11",
       "aum": 195380224.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "CONI": {
       "price": 61.40999984741211,
@@ -1041,7 +1041,7 @@
       "sessionDate": "2026-12-11",
       "aum": 6761789.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "AMDL": {
       "price": 28.959999084472656,
@@ -1050,7 +1050,7 @@
       "sessionDate": "2026-12-11",
       "aum": 566443904.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "AMDS": {
       "price": null,
@@ -1068,7 +1068,7 @@
       "sessionDate": "2026-12-11",
       "aum": 997111360.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "GGLS": {
       "price": 72.30899810791016,
@@ -1077,7 +1077,7 @@
       "sessionDate": "2026-12-11",
       "aum": 11710520.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "AAPU": {
       "price": 37.689998626708984,
@@ -1086,7 +1086,7 @@
       "sessionDate": "2026-12-11",
       "aum": 111218696.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "AAPD": {
       "price": 10.170000076293945,
@@ -1095,7 +1095,7 @@
       "sessionDate": "2026-12-11",
       "aum": 48042768.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MSFU": {
       "price": 26.15999984741211,
@@ -1104,7 +1104,7 @@
       "sessionDate": "2026-12-11",
       "aum": 240782368.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MSFD": {
       "price": 11.510000228881836,
@@ -1113,7 +1113,7 @@
       "sessionDate": "2026-12-11",
       "aum": 9920214.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SNXX": {
       "price": 14.619999885559082,
@@ -1122,7 +1122,7 @@
       "sessionDate": "2026-12-11",
       "aum": 510271040.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "USD": {
       "price": 38.15999984741211,
@@ -1131,7 +1131,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1447838720.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "GDXU": {
       "price": 57.4900016784668,
@@ -1140,7 +1140,7 @@
       "sessionDate": "2026-12-11",
       "aum": 859334912.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MULL": {
       "price": 9.84000015258789,
@@ -1149,7 +1149,7 @@
       "sessionDate": "2026-12-11",
       "aum": 218525584.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "FNGO": {
       "price": 115.27400207519531,
@@ -1158,7 +1158,7 @@
       "sessionDate": "2026-12-11",
       "aum": 586294912.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UYG": {
       "price": 85.12000274658203,
@@ -1167,7 +1167,7 @@
       "sessionDate": "2026-12-11",
       "aum": 769967680.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SPYU": {
       "price": 21.81999969482422,
@@ -1176,7 +1176,7 @@
       "sessionDate": "2026-12-11",
       "aum": 413836000.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "NVDU": {
       "price": 38.529998779296875,
@@ -1185,7 +1185,7 @@
       "sessionDate": "2026-12-11",
       "aum": 332970432.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "NVDX": {
       "price": 5.429999828338623,
@@ -1194,7 +1194,7 @@
       "sessionDate": "2026-12-11",
       "aum": 261434944.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "INTW": {
       "price": 4.630000114440918,
@@ -1203,7 +1203,7 @@
       "sessionDate": "2026-12-11",
       "aum": 163925856.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "PTIR": {
       "price": 17.770000457763672,
@@ -1212,7 +1212,7 @@
       "sessionDate": "2026-12-11",
       "aum": 211507040.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "AMZU": {
       "price": 32.93000030517578,
@@ -1221,7 +1221,7 @@
       "sessionDate": "2026-12-11",
       "aum": 236853744.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MSTX": {
       "price": 2.200000047683716,
@@ -1230,7 +1230,7 @@
       "sessionDate": "2026-12-11",
       "aum": 99534200.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MVLL": {
       "price": 8.5600004196167,
@@ -1239,7 +1239,7 @@
       "sessionDate": "2026-12-11",
       "aum": 113837584.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SPUU": {
       "price": 185.52000427246094,
@@ -1248,7 +1248,7 @@
       "sessionDate": "2026-12-11",
       "aum": 238084384.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "DFEN": {
       "price": 52.880001068115234,
@@ -1257,7 +1257,7 @@
       "sessionDate": "2026-12-11",
       "aum": 254107520.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MQQQ": {
       "price": 176.48399353027344,
@@ -1266,7 +1266,7 @@
       "sessionDate": "2026-12-11",
       "aum": 47983832.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "NBIL": {
       "price": 2.1700000762939453,
@@ -1275,7 +1275,7 @@
       "sessionDate": "2026-12-11",
       "aum": 79010224.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UWM": {
       "price": 49.79999923706055,
@@ -1284,7 +1284,7 @@
       "sessionDate": "2026-12-11",
       "aum": 191761824.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "XDEC": {
       "price": 43.15599822998047,
@@ -1293,7 +1293,7 @@
       "sessionDate": "2026-12-11",
       "aum": 207903312.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "NOWL": {
       "price": 1.7899999618530273,
@@ -1302,7 +1302,7 @@
       "sessionDate": "2026-12-11",
       "aum": 53425656.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "AVGX": {
       "price": 33.31999969482422,
@@ -1311,7 +1311,7 @@
       "sessionDate": "2026-12-11",
       "aum": 126383248.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "DLLL": {
       "price": 7.889999866485596,
@@ -1320,7 +1320,7 @@
       "sessionDate": "2026-12-11",
       "aum": 140187408.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "CWEB": {
       "price": 14.84000015258789,
@@ -1329,7 +1329,7 @@
       "sessionDate": "2026-12-11",
       "aum": 107540568.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "FBL": {
       "price": 26.940000534057617,
@@ -1338,7 +1338,7 @@
       "sessionDate": "2026-12-11",
       "aum": 143142672.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MVV": {
       "price": 75.04000091552734,
@@ -1347,7 +1347,7 @@
       "sessionDate": "2026-12-11",
       "aum": 140300176.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SMCX": {
       "price": 3.0299999713897705,
@@ -1356,7 +1356,7 @@
       "sessionDate": "2026-12-11",
       "aum": 78997672.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "XJUN": {
       "price": 43.89799880981445,
@@ -1365,7 +1365,7 @@
       "sessionDate": "2026-12-11",
       "aum": 134519024.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BABX": {
       "price": 10.140000343322754,
@@ -1374,7 +1374,7 @@
       "sessionDate": "2026-12-11",
       "aum": 83343048.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "FNGG": {
       "price": 160.5500030517578,
@@ -1383,7 +1383,7 @@
       "sessionDate": "2026-12-11",
       "aum": 87940632.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "NRGU": {
       "price": 38.21099853515625,
@@ -1392,7 +1392,7 @@
       "sessionDate": "2026-12-11",
       "aum": 67449056.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "IONX": {
       "price": 8.739999771118164,
@@ -1401,7 +1401,7 @@
       "sessionDate": "2026-12-11",
       "aum": 71346776.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "XSEP": {
       "price": 43.83000183105469,
@@ -1410,7 +1410,7 @@
       "sessionDate": "2026-12-11",
       "aum": 95120216.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "ROBN": {
       "price": 10.010000228881836,
@@ -1419,7 +1419,7 @@
       "sessionDate": "2026-12-11",
       "aum": 47387344.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "XBJA": {
       "price": 33.92499923706055,
@@ -1428,7 +1428,7 @@
       "sessionDate": "2026-12-11",
       "aum": 91050000.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "OILU": {
       "price": 35.584999084472656,
@@ -1437,7 +1437,7 @@
       "sessionDate": "2026-12-11",
       "aum": 66372572.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "OKLL": {
       "price": 1.7599999904632568,
@@ -1446,7 +1446,7 @@
       "sessionDate": "2026-12-11",
       "aum": 32191470.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BIB": {
       "price": 60.869998931884766,
@@ -1455,7 +1455,7 @@
       "sessionDate": "2026-12-11",
       "aum": 105913088.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TSLR": {
       "price": 13.739999771118164,
@@ -1464,7 +1464,7 @@
       "sessionDate": "2026-12-11",
       "aum": 76251304.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "XDSQ": {
       "price": 41.13600158691406,
@@ -1473,7 +1473,7 @@
       "sessionDate": "2026-12-11",
       "aum": 64206040.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "CRWL": {
       "price": 69.30999755859375,
@@ -1482,7 +1482,7 @@
       "sessionDate": "2026-12-11",
       "aum": 63201680.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "APPX": {
       "price": 21.690000534057617,
@@ -1491,7 +1491,7 @@
       "sessionDate": "2026-12-11",
       "aum": 73026984.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SPCU": {
       "price": 10.779999732971191,
@@ -1500,7 +1500,7 @@
       "sessionDate": "2026-12-11",
       "aum": 41364940.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MSFL": {
       "price": 18.594999313354492,
@@ -1509,7 +1509,7 @@
       "sessionDate": "2026-12-11",
       "aum": 40117944.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "XBOC": {
       "price": 34.87699890136719,
@@ -1518,7 +1518,7 @@
       "sessionDate": "2026-12-11",
       "aum": 59830992.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "GOOX": {
       "price": 40.0,
@@ -1527,7 +1527,7 @@
       "sessionDate": "2026-12-11",
       "aum": 41106896.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TSYY": {
       "price": 17.582000732421875,
@@ -1536,7 +1536,7 @@
       "sessionDate": "2026-12-11",
       "aum": 52003404.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "HIMZ": {
       "price": 4.099999904632568,
@@ -1545,7 +1545,7 @@
       "sessionDate": "2026-12-11",
       "aum": 16372148.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "IONL": {
       "price": 5.019999980926514,
@@ -1554,7 +1554,7 @@
       "sessionDate": "2026-12-11",
       "aum": 42384132.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "QCML": {
       "price": 11.920000076293945,
@@ -1563,7 +1563,7 @@
       "sessionDate": "2026-12-11",
       "aum": 31015392.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "RDTL": {
       "price": 3.680000066757202,
@@ -1572,7 +1572,7 @@
       "sessionDate": "2026-12-11",
       "aum": 23957582.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "AMZZ": {
       "price": 31.27899932861328,
@@ -1581,7 +1581,7 @@
       "sessionDate": "2026-12-11",
       "aum": 41270244.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "WTIU": {
       "price": 16.38800048828125,
@@ -1590,7 +1590,7 @@
       "sessionDate": "2026-12-11",
       "aum": 29944066.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MSOX": {
       "price": 1.2000000476837158,
@@ -1599,7 +1599,7 @@
       "sessionDate": "2026-12-11",
       "aum": 31330820.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TEMT": {
       "price": 14.557000160217285,
@@ -1608,7 +1608,7 @@
       "sessionDate": "2026-12-11",
       "aum": 17275714.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "AVGU": {
       "price": 24.59000015258789,
@@ -1617,7 +1617,7 @@
       "sessionDate": "2026-12-11",
       "aum": 23729308.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "DUSL": {
       "price": 65.8499984741211,
@@ -1626,7 +1626,7 @@
       "sessionDate": "2026-12-11",
       "aum": 38903120.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TSMU": {
       "price": 36.755001068115234,
@@ -1635,7 +1635,7 @@
       "sessionDate": "2026-12-11",
       "aum": 32155850.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SEMY": {
       "price": 9.46399974822998,
@@ -1644,7 +1644,7 @@
       "sessionDate": "2026-12-11",
       "aum": 27886100.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "EET": {
       "price": 25.59000015258789,
@@ -1653,7 +1653,7 @@
       "sessionDate": "2026-12-11",
       "aum": 25411954.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "VRTL": {
       "price": 9.350000381469727,
@@ -1662,7 +1662,7 @@
       "sessionDate": "2026-12-11",
       "aum": 24084424.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SPAL": {
       "price": 14.15999984741211,
@@ -1671,7 +1671,7 @@
       "sessionDate": "2026-12-11",
       "aum": 29183172.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SMCL": {
       "price": 4.3379998207092285,
@@ -1680,7 +1680,7 @@
       "sessionDate": "2026-12-11",
       "aum": 21298332.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UBRL": {
       "price": 9.609999656677246,
@@ -1689,7 +1689,7 @@
       "sessionDate": "2026-12-11",
       "aum": 21491728.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MVPL": {
       "price": 35.733001708984375,
@@ -1698,7 +1698,7 @@
       "sessionDate": "2026-12-11",
       "aum": 29087484.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "QTJA": {
       "price": 32.790000915527344,
@@ -1707,7 +1707,7 @@
       "sessionDate": "2026-12-11",
       "aum": 39229528.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BNKU": {
       "price": 22.08099937438965,
@@ -1716,7 +1716,7 @@
       "sessionDate": "2026-12-11",
       "aum": 27529860.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "GMEU": {
       "price": 5.699999809265137,
@@ -1725,7 +1725,7 @@
       "sessionDate": "2026-12-11",
       "aum": 21862328.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "QQUP": {
       "price": 44.44300079345703,
@@ -1734,7 +1734,7 @@
       "sessionDate": "2026-12-11",
       "aum": 20500472.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UMDD": {
       "price": 27.030000686645508,
@@ -1743,7 +1743,7 @@
       "sessionDate": "2026-12-11",
       "aum": 24827908.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "NFLU": {
       "price": 11.020000457763672,
@@ -1752,7 +1752,7 @@
       "sessionDate": "2026-12-11",
       "aum": 22479820.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MRAL": {
       "price": 4.590000152587891,
@@ -1761,7 +1761,7 @@
       "sessionDate": "2026-12-11",
       "aum": 14744282.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UXI": {
       "price": 47.599998474121094,
@@ -1770,7 +1770,7 @@
       "sessionDate": "2026-12-11",
       "aum": 24903164.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "EFO": {
       "price": 62.95000076293945,
@@ -1779,7 +1779,7 @@
       "sessionDate": "2026-12-11",
       "aum": 22661020.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "NVYY": {
       "price": 8.375,
@@ -1788,7 +1788,7 @@
       "sessionDate": "2026-12-11",
       "aum": 17677694.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UBOT": {
       "price": 14.680000305175781,
@@ -1797,7 +1797,7 @@
       "sessionDate": "2026-12-11",
       "aum": 17583978.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "XTAP": {
       "price": 45.763999938964844,
@@ -1806,7 +1806,7 @@
       "sessionDate": "2026-12-11",
       "aum": 19781520.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "AAPB": {
       "price": 43.85599899291992,
@@ -1815,7 +1815,7 @@
       "sessionDate": "2026-12-11",
       "aum": 16817736.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MSFX": {
       "price": 18.344999313354492,
@@ -1824,7 +1824,7 @@
       "sessionDate": "2026-12-11",
       "aum": 12100413.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "XTOC": {
       "price": 34.874000549316406,
@@ -1833,7 +1833,7 @@
       "sessionDate": "2026-12-11",
       "aum": 19902370.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "XTJL": {
       "price": 39.54499816894531,
@@ -1842,7 +1842,7 @@
       "sessionDate": "2026-12-11",
       "aum": 16454727.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "XTJA": {
       "price": 34.141998291015625,
@@ -1851,7 +1851,7 @@
       "sessionDate": "2026-12-11",
       "aum": 16689251.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "QTOC": {
       "price": 34.584999084472656,
@@ -1860,7 +1860,7 @@
       "sessionDate": "2026-12-11",
       "aum": 15970386.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MSTP": {
       "price": 3.4800000190734863,
@@ -1869,7 +1869,7 @@
       "sessionDate": "2026-12-11",
       "aum": 3665554.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SMHB": {
       "price": 2.799999952316284,
@@ -1878,7 +1878,7 @@
       "sessionDate": "2026-12-11",
       "aum": 15870920.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "GOU": {
       "price": 14.329999923706055,
@@ -1887,7 +1887,7 @@
       "sessionDate": "2026-12-11",
       "aum": 21779372.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TPOR": {
       "price": 29.360000610351562,
@@ -1896,7 +1896,7 @@
       "sessionDate": "2026-12-11",
       "aum": 16665459.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "COYY": {
       "price": 9.779999732971191,
@@ -1905,7 +1905,7 @@
       "sessionDate": "2026-12-11",
       "aum": 10508611.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "RIOX": {
       "price": 11.880000114440918,
@@ -1914,7 +1914,7 @@
       "sessionDate": "2026-12-11",
       "aum": 13652470.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UPSX": {
       "price": 3.940000057220459,
@@ -1923,7 +1923,7 @@
       "sessionDate": "2026-12-11",
       "aum": 5332909.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "KPDD": {
       "price": 4.855000019073486,
@@ -1932,7 +1932,7 @@
       "sessionDate": "2026-10-29",
       "aum": 14190265.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TARK": {
       "price": 30.570999145507812,
@@ -1941,7 +1941,7 @@
       "sessionDate": "2026-12-11",
       "aum": 7413282.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "QQQP": {
       "price": 166.93800354003906,
@@ -1950,7 +1950,7 @@
       "sessionDate": "2026-12-11",
       "aum": 9439300.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "RVNL": {
       "price": 12.25,
@@ -1959,7 +1959,7 @@
       "sessionDate": "2026-12-11",
       "aum": 11612789.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UPW": {
       "price": 19.690000534057617,
@@ -1968,7 +1968,7 @@
       "sessionDate": "2026-12-11",
       "aum": 12675489.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SPYQ": {
       "price": 160.8419952392578,
@@ -1977,7 +1977,7 @@
       "sessionDate": "2026-12-11",
       "aum": 9962546.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "EZJ": {
       "price": 53.65999984741211,
@@ -1986,7 +1986,7 @@
       "sessionDate": "2026-12-11",
       "aum": 9178285.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "QUBX": {
       "price": 9.479999542236328,
@@ -1995,7 +1995,7 @@
       "sessionDate": "2026-12-11",
       "aum": 6616686.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TSL": {
       "price": 12.739999771118164,
@@ -2004,7 +2004,7 @@
       "sessionDate": "2026-12-11",
       "aum": 10906960.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UPV": {
       "price": 85.80999755859375,
@@ -2013,7 +2013,7 @@
       "sessionDate": "2026-12-11",
       "aum": 9320955.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "HOOX": {
       "price": 11.269000053405762,
@@ -2022,7 +2022,7 @@
       "sessionDate": "2026-12-11",
       "aum": 5178281.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "ISUL": {
       "price": 15.34000015258789,
@@ -2031,7 +2031,7 @@
       "sessionDate": "2026-12-11",
       "aum": 6831645.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "RBLU": {
       "price": 10.180000305175781,
@@ -2040,7 +2040,7 @@
       "sessionDate": "2026-12-11",
       "aum": 9376633.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MLPR": {
       "price": 62.16600036621094,
@@ -2049,7 +2049,7 @@
       "sessionDate": "2026-12-11",
       "aum": 9478770.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "AAPX": {
       "price": 39.83000183105469,
@@ -2058,7 +2058,7 @@
       "sessionDate": "2026-12-11",
       "aum": 7053747.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "AMYY": {
       "price": 10.52299976348877,
@@ -2067,7 +2067,7 @@
       "sessionDate": "2026-12-11",
       "aum": 7305695.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UGE": {
       "price": 20.799999237060547,
@@ -2076,7 +2076,7 @@
       "sessionDate": "2026-12-11",
       "aum": 11791503.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "HOYY": {
       "price": 3.4100000858306885,
@@ -2085,7 +2085,7 @@
       "sessionDate": "2026-12-11",
       "aum": 4716036.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UCC": {
       "price": 44.13999938964844,
@@ -2094,7 +2094,7 @@
       "sessionDate": "2026-12-11",
       "aum": 9879176.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SMHD": {
       "price": 51.91999816894531,
@@ -2103,7 +2103,7 @@
       "sessionDate": "2026-12-11",
       "aum": 25761380.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "YSPY": {
       "price": 13.817000389099121,
@@ -2112,7 +2112,7 @@
       "sessionDate": "2026-12-11",
       "aum": 6150409.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "XPP": {
       "price": 16.049999237060547,
@@ -2121,7 +2121,7 @@
       "sessionDate": "2026-12-11",
       "aum": 6473545.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "PDDL": {
       "price": 13.840999603271484,
@@ -2130,7 +2130,7 @@
       "sessionDate": "2026-12-11",
       "aum": 5450825.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SKYU": {
       "price": 39.4379997253418,
@@ -2139,7 +2139,7 @@
       "sessionDate": "2026-12-11",
       "aum": 2653146.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "DJTU": {
       "price": 0.9480000138282776,
@@ -2148,7 +2148,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1861835.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BDCX": {
       "price": 16.909000396728516,
@@ -2157,7 +2157,7 @@
       "sessionDate": "2026-12-11",
       "aum": 6380780.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "KMLI": {
       "price": 8.930000305175781,
@@ -2166,7 +2166,7 @@
       "sessionDate": "2026-10-29",
       "aum": 6291396.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "SMYY": {
       "price": 4.34499979019165,
@@ -2175,7 +2175,7 @@
       "sessionDate": "2026-12-11",
       "aum": 4041759.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "RGTU": {
       "price": 27.201000213623047,
@@ -2184,7 +2184,7 @@
       "sessionDate": "2026-12-11",
       "aum": 3292243.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "NUGY": {
       "price": 10.079999923706055,
@@ -2193,7 +2193,7 @@
       "sessionDate": "2026-12-11",
       "aum": 5208229.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TQQY": {
       "price": 10.368000030517578,
@@ -2202,7 +2202,7 @@
       "sessionDate": "2026-12-11",
       "aum": 4319609.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "FLYU": {
       "price": 38.02399826049805,
@@ -2211,7 +2211,7 @@
       "sessionDate": "2026-12-11",
       "aum": 6099606.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "RTYY": {
       "price": 5.770999908447266,
@@ -2220,7 +2220,7 @@
       "sessionDate": "2026-12-11",
       "aum": 6620531.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "LTL": {
       "price": 23.309999465942383,
@@ -2229,7 +2229,7 @@
       "sessionDate": "2026-12-11",
       "aum": 4313942.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "HDLB": {
       "price": 15.852999687194824,
@@ -2238,7 +2238,7 @@
       "sessionDate": "2026-12-11",
       "aum": 5391744.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "ARCX": {
       "price": 3.359999895095825,
@@ -2247,7 +2247,7 @@
       "sessionDate": "2026-12-11",
       "aum": 2770448.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MAAY": {
       "price": 3.1050000190734863,
@@ -2256,7 +2256,7 @@
       "sessionDate": "2026-12-11",
       "aum": 4093567.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "UBR": {
       "price": 19.559999465942383,
@@ -2265,7 +2265,7 @@
       "sessionDate": "2026-12-11",
       "aum": 2179399.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "IOYY": {
       "price": 4.485000133514404,
@@ -2274,7 +2274,7 @@
       "sessionDate": "2026-12-11",
       "aum": 3292994.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "KBAB": {
       "price": 6.445000171661377,
@@ -2283,7 +2283,7 @@
       "sessionDate": "2026-10-29",
       "aum": 2533152.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "CARU": {
       "price": 17.19499969482422,
@@ -2292,7 +2292,7 @@
       "sessionDate": "2026-12-11",
       "aum": 3030018.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "RGYY": {
       "price": 4.050000190734863,
@@ -2301,7 +2301,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1978388.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "PLYY": {
       "price": 7.230000019073486,
@@ -2310,7 +2310,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1833686.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "AZYY": {
       "price": 13.640000343322754,
@@ -2319,7 +2319,7 @@
       "sessionDate": "2026-12-11",
       "aum": 2059721.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "PUL": {
       "price": 32.31999969482422,
@@ -2328,7 +2328,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1343754.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "QBY": {
       "price": 4.050000190734863,
@@ -2337,7 +2337,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1602071.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "CRY": {
       "price": 10.890000343322754,
@@ -2346,7 +2346,7 @@
       "sessionDate": "2026-12-11",
       "aum": 2099627.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BIOY": {
       "price": 17.780000686645508,
@@ -2355,7 +2355,7 @@
       "sessionDate": "2026-12-11",
       "aum": 2024603.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "MTYY": {
       "price": 14.454999923706055,
@@ -2364,7 +2364,7 @@
       "sessionDate": "2026-12-11",
       "aum": 938736.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "CWY": {
       "price": 11.40999984741211,
@@ -2373,7 +2373,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1023941.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "KBDU": {
       "price": 8.739999771118164,
@@ -2382,7 +2382,7 @@
       "sessionDate": "2026-10-29",
       "aum": 778718.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "HMYY": {
       "price": 4.324999809265137,
@@ -2391,7 +2391,7 @@
       "sessionDate": "2026-12-11",
       "aum": 773988.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TMYY": {
       "price": 18.139999389648438,
@@ -2400,7 +2400,7 @@
       "sessionDate": "2026-12-11",
       "aum": 542983.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BBUL": {
       "price": 16.360000610351562,
@@ -2409,7 +2409,7 @@
       "sessionDate": "2026-12-11",
       "aum": 1236839.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "FINY": {
       "price": 24.149999618530273,
@@ -2418,7 +2418,7 @@
       "sessionDate": "2026-12-11",
       "aum": 724027.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "BBYY": {
       "price": 7.519999980926514,
@@ -2427,7 +2427,7 @@
       "sessionDate": "2026-12-11",
       "aum": 533717.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "XCOM": {
       "price": 20.5,
@@ -2436,7 +2436,7 @@
       "sessionDate": "2026-12-11",
       "aum": 321534.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "TECY": {
       "price": 17.020000457763672,
@@ -2445,7 +2445,7 @@
       "sessionDate": "2026-12-11",
       "aum": 170054.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     },
     "FBYY": {
       "price": 9.595000267028809,
@@ -2454,7 +2454,7 @@
       "sessionDate": "2026-12-11",
       "aum": 190370.0,
       "expenseRatioPct": null,
-      "fundAsOf": "2026-12-13"
+      "fundAsOf": "2026-12-14"
     }
   }
 }
