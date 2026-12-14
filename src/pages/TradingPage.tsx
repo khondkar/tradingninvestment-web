@@ -6,6 +6,7 @@ import TradingLinks from '../components/trading/TradingLinks'
 import routes from '../components/trading/routes.json'
 import { getHub, getHubItems, sortResearch, type ResearchItem } from '../research/discovery'
 import '../components/market/MarketSectionNavigation.css'
+import { getPublicationImageAlt } from '../research/publication'
 import './TradingPage.css'
 
 export const tradingCollection = (path: string) => { const hub = getHub(path); return hub ? sortResearch(getHubItems(hub)) : [] }
@@ -29,7 +30,7 @@ const studies = sortResearch([
 ].filter(item => isArticlePublic(item.path)))
 const tools = [...equityScanners,{path:'/research/scanners/leveraged-etf/',title:'Leveraged ETF Scanner',description:'Search leveraged and inverse funds, compare ETFs, and explore historical research.'},{path:'/stock-market-today/heatmap/',title:'S&P 500 Heatmap',description:'Explore stock moves and sector performance in the latest available market snapshot.'}]
 function Candles() { return <svg viewBox="0 0 600 220" aria-hidden="true"><path d="M0 180 80 168 150 180 230 120 300 140 390 78 460 98 600 15" fill="none" stroke="#1a71ac" strokeWidth="2"/>{Array.from({length:19},(_,i)=><g key={i} fill={i%4===1?'#f06476':'#31d5b2'} stroke={i%4===1?'#f06476':'#31d5b2'}><path d={`M${22+i*31} ${170-i*7-(i%3)*12}v55`} /><rect x={17+i*31} y={180-i*7-(i%3)*12} width="10" height={18+(i%3)*7} rx="1"/></g>)}</svg> }
-function StudyCard({item}: {item:ResearchItem}) { const [broken,setBroken]=useState(false); return <a className="tni-tr-study" href={item.path}>{item.image&&!broken?<img src={item.image} alt="" loading="lazy" decoding="async" width="600" height="320" onError={()=>setBroken(true)}/>:<div className="tni-tr-fallback"><Candles/></div>}<div><span className="tni-tr-kicker">TRADINGNINVESTMENT RESEARCH</span><h3>{item.title}</h3><p>{item.description}</p><b>Read research <span aria-hidden="true">→</span></b></div></a> }
+function StudyCard({item}: {item:ResearchItem}) { const [broken,setBroken]=useState(false); return <a className="tni-tr-study" href={item.path}>{item.image&&!broken?<img src={item.image} alt={getPublicationImageAlt(item.path, item.image, item.title)} loading="lazy" decoding="async" width="600" height="320" onError={()=>setBroken(true)}/>:<div className="tni-tr-fallback"><Candles/></div>}<div><span className="tni-tr-kicker">TRADINGNINVESTMENT RESEARCH</span><h3>{item.title}</h3><p>{item.description}</p><b>Read research <span aria-hidden="true">→</span></b></div></a> }
 export default function TradingPage({path='/trading/'}:{path?:string}) {
  if (path.startsWith('/trading/brokerage/funded-accounts/')) return <FundedAccountsPage path={path}/>
  return <TradingContent path={path}/>
