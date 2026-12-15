@@ -5,6 +5,11 @@ import { getPublicationImageAlt } from '../../research/publication'
 import './ResearchExperience.css'
 
 const PAGE_SIZE = 12
+const landingFeatures = [
+  '/average-stock-market-return/',
+  '/100-years-dow-jones-industrial-average-djia-events-history-chart/',
+]
+const articleDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 const collectionPaths = ['/research/indexes/', '/research/stocks/', '/research/stock-forecasts/', '/research/etfs/', '/research/history-and-risk/', '/research/trading/']
 const collectionNames = ['Indexes', 'Stocks', 'Stock Forecasts', 'ETFs', 'History & Risk', 'Technical Analysis']
 const collectionDescriptions = ['The broad market, in perspective.', 'One company. A deeper understanding.', '15-day stock outlooks from TNI Prediction Lab.', 'Look beneath the fund.', 'Past cycles. Enduring lessons.', 'Patterns, price action, and trading evidence.']
@@ -19,6 +24,32 @@ function StudyCard({ item, eager = false }: { item: ResearchItem; eager?: boolea
       : <div className="tni-r-study-art tni-r-editorial-art"><span>TRADINGNINVESTMENT / ORIGINAL RESEARCH</span><strong>{item.name}</strong><small>{researchTopics.find((topic) => topic.id === getResearchTopics(item)[0])?.name || 'Research'}</small></div>}
     <div className="tni-r-study-body"><span className="tni-r-kicker">{researchTopics.find((topic) => topic.id === getResearchTopics(item)[0])?.name || 'Research'}</span><h3>{item.title}</h3><p>{item.description}</p><span className="tni-r-card-footer">Explore study <span aria-hidden="true">↗</span></span></div>
   </a>
+}
+function LatestArticles({ items, featured }: { items: ResearchItem[]; featured: ResearchItem[] }) {
+  const excluded = new Set(featured.map(item => item.path))
+  const now = Date.now()
+  const latest = items
+    .filter(item => item.kind === 'article' && !excluded.has(item.path))
+    .map(item => ({ item, published: Date.parse(item.publishedAt ?? '') }))
+    .filter(({ published }) => published <= now)
+    .sort((a, b) => b.published - a.published || a.item.title.localeCompare(b.item.title, 'en'))
+    .slice(0, 3)
+
+  if (!latest.length) return null
+  return <section className="tni-r-latest" aria-labelledby="latest-articles">
+    <h2 id="latest-articles">Latest articles</h2>
+    <ol>
+      {latest.map(({ item, published }) => (
+        <li key={item.path}>
+          <a href={item.path}>
+            <time dateTime={item.publishedAt}>{articleDate.format(published)}</time>
+            <span>{item.title}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
 }
 function SectionTitle({ title, label, href }: { title: string; label?: string; href?: string }) {
   return <div className="tni-r-section-title"><h2>{title}</h2>{label && (href ? <a href={href}>{label} <span aria-hidden="true">↗</span></a> : <span>{label}</span>)}</div>
@@ -95,7 +126,7 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
     description.content = search.description
   }, [hub, items])
   const breadcrumbs = from && hub.view === 'company' ? [...getResearchBreadcrumbs(from), hub] : getResearchBreadcrumbs(hub)
-  const featuredPaths = isLanding ? ['/sp-500-returns/', '/stock-market-correction-myth-and-reality/'] : []
+  const featuredPaths = isLanding ? landingFeatures : []
   const featuredPool = isLanding ? items : indexItems
   const featured = uniqueResearch([...featuredPaths.map((path) => featuredPool.find((item) => item.path === path)).filter((item): item is ResearchItem => Boolean(item)), ...sortResearch(featuredPool)]).slice(0, 2)
   const title = hub.view === 'company' ? items.find((item) => item.symbol === hub.symbol)?.name || hub.title : hub.title
@@ -117,7 +148,8 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
             ))}
           </div>
         </section>}
-        {(isLanding || isIndex) && featured.length > 0 && <section><SectionTitle title={isLanding ? 'A deeper perspective.' : 'Essential perspectives'} label={isLanding ? 'Selected research' : 'Index-level research'} /><div className="tni-r-featured">{featured.map((item, index) => <StudyCard key={item.path} item={item} eager={index === 0} />)}</div></section>}
+        {isLanding && <LatestArticles items={items} featured={featured} />}
+        {(isLanding || isIndex) && featured.length > 0 && <section><SectionTitle title={isLanding ? 'A deeper perspective.' : 'Essential perspectives'} label={isLanding ? 'Featured articles' : 'Index-level research'} /><div className="tni-r-featured">{featured.map((item, index) => <StudyCard key={item.path} item={item} eager={index === 0} />)}</div></section>}
         {isLanding && <section><SectionTitle title="Follow your curiosity." label="Explore all research" href="/research/archive/" /><div className="tni-r-collections">{collectionPaths.map((path, index) => <a href={path} key={path}><span>0{index + 1}</span><h3>{collectionNames[index]}</h3><p>{collectionDescriptions[index]}</p><small>Explore collection ↗</small></a>)}</div><div className="tni-r-closing"><h2>Complex markets.<br />Clearer questions.</h2><p>Every path leads to the evidence.<br />Explore by index, company, or the question on your mind.</p></div></section>}
         {hub.view === 'indexes' && <section><SectionTitle title={hub.path === '/research/etfs/' ? 'Two ways to explore funds.' : 'A wider lens.'} /><div className="tni-r-hubs">{children.filter((child) => getHubItems(child).length > 0 && (hub.path !== '/research/etfs/' || ['/research/etfs/regular/', '/research/etfs/leveraged/'].includes(child.path))).map((child) => <HubCard key={child.path} hub={child} label={hub.path === '/research/etfs/' ? `${getResearchCompanies(getHubItems(child), 'etf').length} funds with research` : 'Index intelligence'} />)}</div></section>}
         {isIndex && <><section><SectionTitle title="Explore the complete collection" /><div className="tni-r-hubs">{topics.length > 0 && <a className="tni-r-hub-card" href="#index-topics"><span className="tni-r-kicker">Research topics</span><h3>Index-level studies</h3><p>Returns, risk, seasonality, and market history.</p><span className="tni-r-card-footer">Choose a topic ↗</span></a>}{[['sectors/', 'Browse by sector'], ['companies/', 'Find a company'], ['studies/', 'All index studies']].map(([suffix, name]) => { const child = getHub(hub.path + suffix); return child && <HubCard key={child.path} hub={{ ...child, title: name }} label="Explore the collection" /> })}</div></section><section id="index-topics"><SectionTitle title="Start with a question." /><div className="tni-r-hubs">{topics.map((topic) => <HubCard key={topic.path} hub={topic} label={`${getHubItems(topic).length} published ${getHubItems(topic).length === 1 ? 'study' : 'studies'}`} />)}</div></section></>}

@@ -17,3 +17,47 @@
   min-height: 0;
   aspect-ratio: 1200 / 630;
 }
+
+/* Three headline links below the Research landing page search. */
+.tni-r-latest {
+  display: grid;
+  grid-template-columns: 18% minmax(0, 1fr);
+  border-block: 1px solid var(--r-line);
+}
+.tni-r-latest h2 {
+  margin: 13px 0 0;
+  color: var(--r-ink);
+  font: 400 23px/1.25 Georgia, serif;
+  letter-spacing: -.4px;
+}
+.tni-r-latest ol { list-style: none; margin: 0; padding: 0 }
+.tni-r-latest li + li { border-top: 1px solid var(--r-line) }
+.tni-r-latest a {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px;
+  min-height: 52px;
+  padding: 10px 3px;
+  font: 400 18px/1.35 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.tni-r-latest time { color: var(--r-muted); font: 12px/1.4 Arial, sans-serif; font-variant-numeric: tabular-nums }
+.tni-r-latest [aria-hidden] { color: var(--r-gold); font: 17px/1 Arial, sans-serif }
+.tni-r-latest a:is(:hover, :focus-visible) span:first-of-type {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--r-gold);
+}
+@media (min-width: 761px) {
+  .tni-r-landing .tni-r-featured { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 980px) {
+  .tni-r-latest { grid-template-columns: minmax(0, 1fr) }
+  .tni-r-latest h2 { margin: 16px 0 4px }
+  .tni-r-latest a { font-size: 17px; min-height: 46px; padding-inline: 0 }
+}
+@media (max-width: 640px) {
+  .tni-r-latest a { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; padding-block: 12px }
+  .tni-r-latest time { grid-column: 1 / -1 }
+}
