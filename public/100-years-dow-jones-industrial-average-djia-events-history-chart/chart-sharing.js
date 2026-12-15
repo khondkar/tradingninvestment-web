@@ -145,7 +145,7 @@ window.setupDowSharing = function setupDowSharing(views) {
       }
     }
     const legend = view==='annual' ? 'Price returns through ' + item.through + ' • Dividends excluded' :
-      view==='pullback' ? 'Daily closes through Dec 11, 2026 • Dashed line marks a 10% decline' :
+      view==='pullback' ? 'Daily closes through ' + item.through + ' • Dashed line marks a 10% decline' :
       'Daily closes through ' + item.through + ' • ' + (log ? 'Log scale' : 'Linear scale')
     write(legend,1160,116,16,500,'#475e7d','right')
     ctx.drawImage(img,40,136)

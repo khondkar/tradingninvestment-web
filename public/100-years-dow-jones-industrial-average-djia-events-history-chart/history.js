@@ -35,7 +35,9 @@
     event.i = indices.get(Date.parse(event.date) / day)
     eventAt.set(event.i, event)
   }
-  const highlighted = ['1929-09-03','1987-10-19','2020-03-23','2026-11-20']
+  // Keep the chart pin, comparison and shared image on the same closing date.
+  const correctionDate = byId('pullback').dataset.through
+  const highlighted = ['1929-09-03','1987-10-19','2020-03-23',correctionDate]
   // Each note stays attached to its trading session at any scale. Rates with
   // a comparison date are drawdowns, and "day" uses the preceding session.
   const notes = {
@@ -44,7 +46,7 @@
     '1987-10-19':['Black Monday','low','day'],
     '2009-03-09':['Financial crisis low','low'],
     '2020-03-23':['COVID low','low','2020-02-12'],
-    '2026-11-20':['2026 correction','low','2026-08-05'],
+    [correctionDate]:['Correction low','low','2026-08-05'],
     '1954-11-23':['1929 high regained','rally'],
     '1972-11-14':['First close over 1,000','rally'],
     '1999-03-29':['Dow breaks 10,000','rally'],
@@ -139,7 +141,7 @@
     if (full) {
       focus = ['1929-09-03','1932-07-08','1987-10-19','2009-03-09','2026-08-05','2020-03-23','1954-11-23','1972-11-14','1999-03-29']
     } else if (lo >= 2016) {
-      focus = ['2026-08-05','2026-11-20','2020-03-23','2022-09-30','2017-01-25','2025-04-08','2024-05-17']
+      focus = ['2026-08-05',correctionDate,'2020-03-23','2022-09-30','2017-01-25','2025-04-08','2024-05-17']
     } else if (lo === 1920 && hi <= 1940) {
       focus = ['1929-09-03','1932-07-08','1933-03-15','1929-10-28','1929-11-13','1937-03-10','1923-10-30']
     }
@@ -161,7 +163,7 @@
       const stamp = dateFormat.format(d)
       const terse = compact || (classic && width<805)
       const label = terse ? title.replace('Financial crisis low','2009 low').replace('Depression low','1932 low')
-        .replace('Dow breaks ','').replace('First close over ','').replace('2026 correction','Nov 2026').replace('Trading resumes','Mar 1933').replace('October crash','Oct 1929').replace('August record','Aug 2026') :
+        .replace('Dow breaks ','').replace('First close over ','').replace('Trading resumes','Mar 1933').replace('October crash','Oct 1929').replace('August record','Aug 2026') :
         full ? ({'1932-07-08':'1932 low','2026-08-05':'2026 high','1954-11-23':'1954 recovery','2009-03-09':'2009 low','1987-10-19':'Black Monday, 1987','1972-11-14':'1972 · First 1,000','1999-03-29':'1999 · First 10,000'}[date] || title) : title
       const start = base === 'day' ? i-1 : base && indexOfDate(base)
       const amount = base ? percent((data[i][1]/data[start][1]-1)*100) : price.format(data[i][1])
@@ -703,11 +705,13 @@
   // Fixed chapter of the timeline. Later market updates should not move its end date.
   const decline = byId('decline')
   const monthDay = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'})
+  const correctionEnd = indexOfDate(correctionDate)
+  const endLabel = monthDay.format(dateOf(correctionEnd))
   function comparison() {
     if (!decline.isConnected) return
     const date = byId('bases').querySelector('[aria-pressed="true"]').dataset.base
     const a = indices.get(Date.parse(date) / day)
-    const b = indices.get(Date.parse('2026-12-11') / day)
+    const b = correctionEnd
     const base = data[a][1], threshold = base * .9
     let low = a
     for (let j = a; j <= b; j++) if (data[j][1] < data[low][1]) low = j
@@ -716,17 +720,18 @@
     const crossed = data[low][1] <= threshold
     byId('threshold').innerHTML = 'Starting close <b>' + price.format(base) + '</b><br>10% below <b>' + price.format(threshold) + '</b>'
     const metric = (label,j) => '<div>' + label + '<strong>' + percent(move(j)) + '</strong>' + price.format(data[j][1]) + '</div>'
-    byId('moves').innerHTML = (low === b ? metric('Starting high · ' + name(a),a) : metric('Low · ' + name(low),low)) + metric('Dec 11 close',b)
-    byId('finding').textContent = crossed
-      ? 'On Dec 11 the Dow closed ' + price.format(data[b][1] - threshold) + ' points above the 10% line.'
-      : 'Even at the low, the Dow stayed ' + price.format(data[low][1] - threshold) + ' points above a 10% drop from ' + name(a) + '.'
-    decline.setAttribute('aria-label', 'Dow from ' + name(a) + ', 2026. Lowest close ' + percent(move(low)) + ' on ' + name(low) + '. December 11 ' + percent(move(b)) + '.')
+    byId('moves').innerHTML = (low === b ? metric('Starting high · ' + name(a),a) : metric('Low · ' + name(low),low)) + metric(endLabel + ' close',b)
+    const gap = data[b][1] - threshold
+    const distance = Math.abs(gap) < .005 ? 'on' : price.format(Math.abs(gap)) + ' points ' + (gap < 0 ? 'below' : 'above')
+    byId('finding').textContent = 'On ' + endLabel + ', the Dow closed ' + distance + ' the 10% line for the ' + name(a) + ' high.'
+    decline.setAttribute('aria-label', 'Dow from ' + name(a) + ', 2026. Lowest close ' + percent(move(low)) + ' on ' + name(low) + '. ' + endLabel + ' close ' + price.format(data[b][1]) + ', ' + percent(move(b)) + '.')
     const w = decline.clientWidth, h = decline.clientHeight
     if (w < 65 || !h) return
     const x = j => 41 + (w-64) * (data[j][0]-data[a][0]) / (data[b][0]-data[a][0])
-    const y = pct => 12 - pct * (h-44)/12
-    const parts = [`<rect x="41" y="${y(-10)}" width="${w-64}" height="${y(-12)-y(-10)}" fill="#fff0ec"/>`]
-    for (const tick of [0,-5,-10]) {
+    const depth = Math.max(12, Math.ceil(-move(low)) + 1)
+    const y = pct => 12 - pct * (h-44)/depth
+    const parts = [`<rect x="41" y="${y(-10)}" width="${w-64}" height="${y(-depth)-y(-10)}" fill="#fff0ec"/>`]
+    for (let tick = 0; tick >= -depth; tick -= 5) {
       const py = y(tick)
       parts.push(`<line x1="41" y1="${py}" x2="${w-23}" y2="${py}" stroke="${tick === -10 ? '#bc462c' : '#ccdae8'}" stroke-dasharray="${tick === -10 ? '5 3' : 'none'}"/>
         <text text-anchor="end" x="36" y="${py+4}">${tick}%</text>`)
@@ -782,12 +787,12 @@
       },
       pullback() {
         const base = [...bases].find(b => b.getAttribute('aria-pressed') === 'true').dataset.base
-        const start = indexOfDate(base), end = indexOfDate('2026-12-11')
+        const start = indexOfDate(base), end = correctionEnd
         const ref = data[start][1], low = Math.min(...data.slice(start,end+1).map(p=>p[1]))
         const title = 'Dow Jones decline from ' + dateFormat.format(dateOf(start))
-        const detail = 'Starting close  ' + price.format(ref) + '   ·   Low  ' + percent((low/ref-1)*100) +
-          '   ·   Dec 11  ' + percent((data[end][1]/ref-1)*100) + '   ·   10% line  ' + price.format(.9*ref)
-        return {params:{view:'pullback',base},title,detail,draw:comparison,svg:decline,box:decline,filename:'Dow-Pullback-'+base}
+        const detail = (low < data[end][1] ? 'Low  ' + percent((low/ref-1)*100) : 'Close  ' + price.format(data[end][1])) +
+          '   ·   ' + endLabel + '  ' + percent((data[end][1]/ref-1)*100) + '   ·   10% line  ' + price.format(.9*ref)
+        return {params:{view:'pullback',base},title,detail,through:dateFormat.format(dateOf(end)),draw:comparison,svg:decline,box:decline,filename:'Dow-Pullback-'+base}
       }
     })
   }

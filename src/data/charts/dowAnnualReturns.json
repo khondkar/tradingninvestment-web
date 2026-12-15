@@ -31,9 +31,9 @@
   "current_year": {
     "year": 2026,
     "label": "2026 YTD",
-    "return_pct": 0.91,
-    "through_date": "2026-12-14",
-    "close": 48499.55,
+    "return_pct": -0.73,
+    "through_date": "2026-12-15",
+    "close": 47713.51,
     "prior_year_close": 48063.29
   },
   "data": [
@@ -669,9 +669,9 @@
     },
     {
       "year": 2026,
-      "value": 0.9077,
+      "value": -0.7277,
       "label": "2026 YTD",
-      "status": "positive"
+      "status": "negative"
     }
   ],
   "intraday_quote": {

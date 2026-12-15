@@ -48,6 +48,22 @@ test('changing the starting high distinguishes the November drawdown from Decemb
   assert.equal((close - 0.9 * record).toFixed(2), '79.67')
 })
 
+test('the December 15 close sets a lower correction low and leaves the YTD return negative', () => {
+  const date = '2026-12-15'
+  const close = daily.get(date)
+  const pct = base => (100 * (close / daily.get(base) - 1)).toFixed(2)
+  assert.equal(close, 47713.51)
+  assert.equal(Array.from(daily).findLast(([d, price]) => d < date && price < close)[0], '2026-04-07')
+  assert.equal((close - daily.get('2026-12-14')).toFixed(2), '-786.04')
+  assert.equal((close - daily.get('2026-11-20')).toFixed(2), '-433.82')
+  assert.equal(pct('2026-08-05'), '-12.21')
+  assert.equal(pct('2026-11-04'), '-10.58')
+  assert.equal(pct('2026-12-02'), '-6.91')
+  assert.equal(pct('2025-12-31'), '-0.73')
+  const events = JSON.parse(template.match(/id="landmarks">([\s\S]*?)<\/script>/)[1])
+  assert.ok(events.some(event => event.date === date && event.description.includes('47,713.51')))
+})
+
 test('YTD ends at the last scheduled close, including a Friday before a weekend year end', () => {
   const partial = 'Date,Close\n1919-12-31,100\n1920-12-30,120'
   assert.equal(historyData(partial).years.at(-1).partial, true)
@@ -69,7 +85,10 @@ test('shading uses real, ordered trading sessions and the correct size of move',
     priorEnd = end
   }
   assert.ok(phases.some(([start,end,kind]) => start === '1929-09-03' && end === '1932-07-08' && kind === 'bear'))
-  assert.ok(phases.some(([start,end,kind]) => start === '2026-08-05' && end === '2026-11-20' && kind === 'correction'))
+  const through = template.match(/id="pullback"[^>]+data-through="([^"]+)"/)[1]
+  const period = Array.from(daily).filter(([date]) => date >= '2026-08-05' && date <= through)
+  assert.equal(daily.get(through), Math.min(...period.map(row => row[1])))
+  assert.ok(phases.some(([start,end,kind]) => start === '2026-08-05' && end === through && kind === 'correction'))
 })
 
 test('the October plunge and reopening gain use the previous session', () => {
@@ -108,9 +127,9 @@ test('the Dow card plots every close since 1920 and keeps both TNI marks', () =>
 })
 
 test('the Dow card date, price and return follow the same latest session as the article', () => {
-  const sample = csv.trim().split('\n').filter(line => line === 'Date,Close' || line.slice(0,10) <= '2026-12-11').join('\n')
+  const sample = csv.trim().split('\n').filter(line => line === 'Date,Close' || line.slice(0,10) <= '2026-12-15').join('\n')
   const svg = dowHistoryCard(sample, template)
-  for (const value of ['Dec 11, 2026', '48,993.88', '+1.94% YTD']) assert.ok(svg.includes(value))
-  const next = dowHistoryCard(sample + '\n2026-12-14,48063.29', template)
-  for (const value of ['Dec 14, 2026', '48,063.29', '0.00% YTD']) assert.ok(next.includes(value))
+  for (const value of ['Dec 15, 2026', '47,713.51', '−0.73% YTD']) assert.ok(svg.includes(value))
+  const next = dowHistoryCard(sample + '\n2026-12-16,48063.29', template)
+  for (const value of ['Dec 16, 2026', '48,063.29', '0.00% YTD']) assert.ok(next.includes(value))
 })
