@@ -1,3 +1,5 @@
+import { StockWindows, ReturnGuide } from '../research/market-cap-towers/StockWindows'
+import { Turnover } from '../research/market-cap-towers/Turnover'
 import { useEffect } from 'react'
 import { kamalResearchAuthor as author } from '../research/author'
 import { marketCapPublication as article, marketCapVideoUrl, marketCapEmbedUrl } from '../research/market-cap-towers/publication'
@@ -27,38 +29,46 @@ function TowerFigure({ snapshot }: { snapshot: Snapshot }) {
         </div>
       </figcaption>
     </figure>
-    <details>
-      <summary>See all 10 companies and market caps</summary>
-      <table>
-        <caption>Top ten U.S. companies by market cap · {date}</caption>
-        <thead><tr><th scope="col">Rank</th><th scope="col">Company</th><th scope="col">Market cap</th></tr></thead>
-        <tbody>{companies.map(([name, value], index) => <tr key={name}>
-          <td>{index + 1}</td><th scope="row">{name}</th><td>{value}</td>
-        </tr>)}</tbody>
-      </table>
-    </details>
+    <StockWindows snapshot={snapshot}/>
   </div>
 }
 
 export default function MarketCapTowers() {
-  useEffect(() => { document.title = article.title }, [])
+  useEffect(() => {
+    document.title = article.title
+    document.querySelectorAll<HTMLMetaElement>('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')
+      .forEach(tag => { tag.content = article.description })
+    document.querySelectorAll<HTMLMetaElement>('meta[property="og:title"], meta[name="twitter:title"]')
+      .forEach(tag => { tag.content = article.title })
+  }, [])
   return <main className="tower-story"><style>{styles}</style><article className="tower-shell">
     <header className="tower-head">
       <a className="tower-category" href="/research/market-history/topics/history/">Market History</a>
-      <h1>{article.title}</h1>
-      <p className="tower-deck">What would it take to knock a trillion-dollar company out of the top ten? By December 2026, Apple’s entire 2019 valuation would have landed below tenth place. In 1920, the United States had 13.3 million telephones. By 1929, it had 20.1 million, and AT&amp;T led our first market-cap ranking.</p>
-      <p className="tower-byline">By <a href={author.url} rel="author">{author.name}</a> <span>·</span> <time dateTime={article.publishedAt}>December 8, 2026</time></p>
+      <h1>{article.title.split(/(Each Decade|Market Cap|5-Year Returns|\(\d{4}–\d{4}\))/g).map((part, i) =>
+        i % 2 ? <span key={i}>{part}</span> : part
+      )}</h1>
+      <p className="tower-deck">Five of the ten leaders in 2009 made the list again in 2019. All ten companies in the 2009 ranking delivered positive returns through 2014. Explore who held a place at the top and what shareholders earned.</p>
+      <p className="tower-byline">By <a href={author.url} rel="author">{author.name}</a> <span>·</span> <time dateTime={article.publishedAt}>December 8, 2026</time> · Updated <time dateTime={article.modifiedAt}>December 15, 2026</time></p>
       <nav className="tower-tools" aria-label="TNI market tools">
+        <a href="#turnover">Compare rankings</a>
+        <a href="#film">Watch video</a>
+        <a href="#five-year-returns">Five-year returns</a>
+        <a href="#year-1929">See the rankings</a>
         <a href="https://app.tradingninvestment.com/prediction-lab">TNI Prediction Lab</a>
         <a href="https://app.tradingninvestment.com/live/news">TNI News Agent</a>
       </nav>
     </header>
-    <figure className="tower-video">
+    <figure className="tower-video" id="film">
       <iframe src={marketCapEmbedUrl} title="Watch the most valuable U.S. companies by decade, 1920–2026"
         width="960" height="540" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
         allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-      <figcaption><a href={marketCapVideoUrl}>Watch on YouTube</a></figcaption>
+      <figcaption>
+        <span>TNI Market Intelligence · U.S. market leaders by decade, 1920–2026</span>
+        <a href={marketCapVideoUrl} target="_blank" rel="noopener">Watch on YouTube ↗</a>
+      </figcaption>
     </figure>
+    <ReturnGuide />
+    <Turnover />
     <nav className="tower-reading" aria-label="Related research">
       <strong>Related research</strong>
       <ul>
@@ -68,7 +78,7 @@ export default function MarketCapTowers() {
       </ul>
     </nav>
     <div className="tower-baseline" id="year-1929">
-      <h2>{baseline.title}</h2><p>{baseline.copy}</p>
+      <h2>{baseline.title}</h2><p>In 1920, the United States had 13.3 million telephones. By 1929, it had 20.1 million. {baseline.copy}</p>
       <TowerFigure snapshot={baseline}/>
     </div>
     <div className="tower-body">
