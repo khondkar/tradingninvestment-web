@@ -212,7 +212,7 @@ html[data-chart-only] body {margin:0;background:white}
 }
 
 /* Annotated history, with the original TNI timeline's colors. */
-:where(#history) #periods {display:grid;grid-template-columns:repeat(6,1fr);background:#edf3fa;border-radius:18px 18px 0 0;overflow:hidden;border-bottom:1px solid #cfdcea}
+:where(#history) #periods {display:grid;grid-template-columns:repeat(7,1fr);background:#edf3fa;border-radius:18px 18px 0 0;overflow:hidden;border-bottom:1px solid #cfdcea}
 :where(#history) #periods button {border-radius:0;min-height:46px;font-weight:650;color:#304a69;font-size:16px;letter-spacing:-.015em}
 :where(#history) #periods button+button {border-left:1px solid #d4e0ef}
 :where(#history) #periods button:hover {background:#e2ecf9;color:#103f81}
@@ -256,10 +256,10 @@ html[data-chart-only] body {margin:0;background:white}
   :where(#history) #markers button span {font-size:13px}
 }
 @media(max-width:720px) {
-  :where(#history) #periods {grid-template-columns:repeat(3,1fr);border-radius:13px 13px 0 0}
-  :where(#history) #periods button {font-size:14px;min-height:39px;padding-inline:0}
-  :where(#history) #periods button:nth-child(4) {border-left:none}
-  :where(#history) #periods button:nth-child(n+4) {border-top:1px solid #d4e0ef}
+  :where(#history) #periods {grid-template-columns:repeat(12,1fr);border-radius:13px 13px 0 0}
+  :where(#history) #periods button {grid-column:span 3;font-size:clamp(12px,3.45vw,14px);min-height:42px;padding-inline:0}
+  :where(#history) #periods button:nth-child(5) {border-left:none}
+  :where(#history) #periods button:nth-child(n+5) {grid-column:span 4;border-top:1px solid #d4e0ef}
   :where(#history) #plot:has(.vertical-grid) {height:clamp(335px,83vw,420px)}
   :where(#history) #figure-head {margin:15px 10px 0;justify-content:center;gap:7px}
   :where(#history) #figure-title {font-size:clamp(15px,4.25vw,20px);text-align:center}
@@ -277,7 +277,7 @@ html[data-chart-only] body {margin:0;background:white}
 @media(max-width:360px) {
   :where(#history) #figure-title span {display:block}
   :where(#history) #phase-key {gap:6px;font-size:11.5px}
-  :where(#history) #periods button {font-size:13px}
+  :where(#history) #periods button {font-size:11.5px}
 }
 
 /* Public sharing controls. */
@@ -353,4 +353,55 @@ html[data-chart-only] {background:white}
   [data-chart-only] #threshold {font-size:14px}
   [data-chart-only] #decline {height:158px}
   [data-chart-only] .comparison {gap:10px}
+}
+
+/* The article timeline follows the chart range, independently of event search. */
+#history #range-events {
+  margin:24px 0; padding:24px 26px; border:1px solid var(--line); border-radius:16px;
+  background:white; scroll-margin-top:126px
+}
+#history .range-head {display:flex;gap:16px;align-items:center;justify-content:space-between}
+#history #range-heading {margin:5px 0 0;color:var(--ink);text-wrap:balance}
+#history #range-toggle {
+  flex:none;min-height:42px;border:1px solid #bbcee5;border-radius:9px;
+  padding:8px 15px;background:#f4f8fd;color:#104d96;font-size:15px;font-weight:650
+}
+#history #range-toggle:hover {background:#e7f1ff}
+#history #range-toggle:after {content:'+';display:inline-block;margin-left:9px}
+#history #range-toggle[aria-expanded=true]:after {content:'−'}
+#history #range-status {font-size:15px;margin:8px 0 0;color:var(--muted)}
+#history #range-note {font-size:14px;color:#415b73;line-height:1.5;background:#f2f6fb;border-radius:8px;padding:10px 14px;margin:15px 0 0}
+#history #range-list {list-style:none;margin:16px 0 0;padding:0}
+#history #range-list li {
+  display:grid;grid-template-columns:175px minmax(0,1fr);gap:24px;
+  padding:18px 0;border-top:1px solid #e2eaf3;margin:0
+}
+#history .range-stamp {font-size:15px;font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums}
+#history .range-stamp button {
+  color:var(--blue);padding:0;font-weight:650;text-decoration:underline;text-underline-offset:3px;
+  text-align:left;background:none;font-size:inherit
+}
+#history .range-stamp button:hover {color:#102844}
+#history .range-text {position:relative;padding-left:22px;border-left:2px solid #d8e7fa}
+#history .range-text:before {
+  content:'';position:absolute;top:6px;left:-6px;width:10px;height:10px;
+  border-radius:50%;background:#2464b0;box-shadow:0 0 0 4px #eef5ff
+}
+#history .range-text h3 {font-size:18px;line-height:1.3;margin:0 0 5px;font-weight:700;color:var(--ink);letter-spacing:-.015em}
+#history .range-text p {font-size:16px;line-height:1.55;margin:3px 0 0;max-width:85ch;color:#2e475e}
+#history .range-archive {margin:5px 0 0}
+#history .range-archive>strong {display:block;margin-top:12px}
+#history .range-archive>summary,#history .range-archive>span {font-size:13px;color:#52677f;font-weight:650}
+#history .range-archive>summary {cursor:pointer;width:fit-content;padding:3px 0;color:var(--blue)}
+#history .range-return {font-size:15px;font-weight:650;display:inline-block;padding:8px 0 0}
+@media(max-width:720px){
+  #history #range-events {padding:17px 14px;margin:18px 0}
+  #history #range-heading {font-size:22px}
+  #history .range-head {gap:8px;align-items:start}
+  #history #range-toggle {padding:6px 9px;font-size:13px}
+  #history #range-list li {grid-template-columns:1fr;gap:5px;padding:14px 0}
+  #history .range-stamp {padding-left:17px;font-size:14px}
+  #history .range-text {padding-left:15px}
+  #history .range-text h3 {font-size:17px}
+  #history .range-text p {font-size:15px}
 }

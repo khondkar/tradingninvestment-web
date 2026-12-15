@@ -241,7 +241,10 @@
     }
   }
 
-  let lo = firstYear, hi = lastYear, active = final, annual = false
+  const inFrame = document.documentElement.hasAttribute('data-chart-only')
+  const initialPeriod = !inFrame && periodButtons.find(button => button.getAttribute('aria-pressed') === 'true')
+  let lo = initialPeriod ? Number(initialPeriod.dataset.period.split('-')[0]) : firstYear
+  let hi = lastYear, active = final, annual = false
   let hitTest, xy, top, bottom
   let shown = -1
 
@@ -456,7 +459,116 @@
     select(active)
   }
 
+  // A date is attached to the original paragraph, never inferred from numbers
+  // in its text. A slash denotes an interval that may cross a range boundary.
+  function timelineEntries() {
+    const entries = new Map(events.map(event => [event.date, {
+      start:event.date, end:event.date, title:event.title, description:event.description, notes:[]
+    }]))
+    const clean = text => text.replace(/\s+/g, ' ').trim()
+    for (const source of root.querySelectorAll('#original-research [data-dow-when]')) {
+      const when = source.dataset.dowWhen
+      const [start, end = start] = when.split('/')
+      const copy = source.cloneNode(true)
+      const inline = copy.querySelector('strong')
+      const heading = inline || source.previousElementSibling
+      const title = source.dataset.dowLabel ||
+        clean(heading.textContent).replace(/^\d*\.|:$/g, '').trim()
+      if (inline) inline.remove()
+      // Acknowledge the 2008/2009 typo only in the excerpt. The archive stays verbatim.
+      const corrections = copy.querySelectorAll('[data-dow-year-fix]')
+      for (const fix of corrections) {
+        fix.textContent = '[' + fix.dataset.dowYearFix + ']'
+      }
+      const text = clean(copy.textContent).replace(/^(?:\d\.?:?|:)\s*(?=[A-Za-z])/, '')
+      if (!entries.has(when)) entries.set(when, {start,end,title,notes:[]})
+      entries.get(when).notes.push({title,text,corrected:corrections.length > 0})
+    }
+    return [...entries.values()].sort((a,b) => a.start.localeCompare(b.start))
+  }
+
+  function inRange(entries, from, to) {
+    return entries.filter(item => Number(item.start.slice(0,4)) <= to && Number(item.end.slice(0,4)) >= from)
+  }
+
+  function connectTimeline() {
+    const panel = byId('range-events')
+    if (!panel || inFrame) return () => {}
+    const entries = timelineEntries()
+    const list = byId('range-list'), toggle = byId('range-toggle'), body = byId('range-body')
+    const month = new Intl.DateTimeFormat('en-US', {month:'short', year:'numeric', timeZone:'UTC'})
+    const label = date => date.length === 4 ? date : date.length === 7
+      ? month.format(new Date(date + '-01T00:00:00Z'))
+      : dateFormat.format(new Date(date + 'T00:00:00Z'))
+    const add = (parent, tag, text, style) => {
+      const child = document.createElement(tag)
+      if (style) child.className = style
+      if (text) child.textContent = text
+      parent.append(child)
+      return child
+    }
+
+    const sessionIndex = item => item.start === item.end && item.start.length === 10
+      ? indexOfDate(item.start) : undefined
+    function row(item) {
+      const li = document.createElement('li')
+      const dates = item.start === item.end ? label(item.start) : label(item.start) + ' – ' + label(item.end)
+      const index = sessionIndex(item)
+      const stamp = add(li,'div',null,'range-stamp')
+      if (index !== undefined) {
+        const button = add(stamp,'button',dates)
+        button.type = 'button'
+        button.setAttribute('aria-label','Show ' + dates + ' on the Dow chart')
+        button.onclick = () => { annual = false; jump(index) }
+      } else add(stamp,'span',dates)
+      const content = add(li,'div',null,'range-text')
+      add(content,'h3',item.title)
+      if (item.description) add(content,'p',item.description)
+      if (item.notes.length) {
+        const archive = add(content,item.description ? 'details' : 'div',null,'range-archive')
+        add(archive,item.description ? 'summary' : 'span','2016 archive')
+        for (const note of item.notes) {
+          if (note.title !== item.title && !item.description) add(archive,'strong',note.title)
+          add(archive,'p',note.text)
+        }
+      }
+      return li
+    }
+
+    let lastRange = '', matches = []
+    function expand(open) {
+      if (open && !list.childElementCount) list.replaceChildren(...matches.map(row))
+      body.hidden = !open
+      toggle.setAttribute('aria-expanded',String(open))
+      toggle.textContent = open ? 'Hide events' : 'Show events'
+    }
+    toggle.onclick = () => expand(body.hidden)
+    return () => {
+      const range = lo === hi ? String(lo) : lo + '–' + hi
+      if (range === lastRange) return
+      lastRange = range
+      const all = lo === firstYear && hi === lastYear
+      matches = inRange(entries,lo,hi)
+      list.replaceChildren()
+      panel.hidden = false
+      byId('range-heading').textContent = 'Market events, ' + range
+      const count = matches.length === 1 ? '1 event' : matches.length + ' events'
+      const hint = matches.some(item => sessionIndex(item) !== undefined)
+        ? ' Select an underlined date to see it on the chart.' : ''
+      byId('range-status').textContent = !matches.length
+        ? 'No events in this article match ' + range + '. Try a wider year range.'
+        : all ? count + ' in the article. Choose a period above to see its events here.'
+        : count + ' in this period.' + hint
+      byId('range-note').hidden = !matches.some(item => item.notes.length)
+      byId('range-correction').hidden = !matches.some(item => item.notes.some(note => note.corrected))
+      toggle.hidden = !matches.length
+      expand(!all && matches.length > 0)
+    }
+  }
+  const updateTimeline = connectTimeline()
+
   function refresh() {
+    updateTimeline()
     start.value = String(lo)
     end.value = String(hi)
     for (const option of yearPick.options) option.disabled = Number(option.value) < lo || Number(option.value) > hi
@@ -636,7 +748,6 @@
   new ResizeObserver(comparison).observe(decline)
   comparison()
 
-  const inFrame = document.documentElement.hasAttribute('data-chart-only')
   if (inFrame) {
     const params = new URLSearchParams(location.search)
     const view = params.get('view')
