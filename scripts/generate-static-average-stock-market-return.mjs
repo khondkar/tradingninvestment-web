@@ -2,7 +2,7 @@ import fs from "node:fs"
 import sharp from "sharp"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { build } from "vite"
+import { buildResearchPrerender } from "./build-research-prerender.mjs"
 
 const scriptDir =
   path.dirname(
@@ -25,19 +25,6 @@ const prerenderDir =
   path.join(
     rootDir,
     ".tni-average-return-prerender",
-  )
-
-const prerenderEntry =
-  path.join(
-    rootDir,
-    "src",
-    "entry-prerender.tsx",
-  )
-
-const prerenderBundle =
-  path.join(
-    prerenderDir,
-    "entry-prerender.js",
   )
 
 const templatePath =
@@ -125,39 +112,7 @@ if (!fs.existsSync(templatePath)) {
 }
 
 
-fs.rmSync(
-  prerenderDir,
-  {
-    recursive: true,
-    force: true,
-  },
-)
-
-
-await build({
-  configFile: false,
-
-  build: {
-    ssr: prerenderEntry,
-
-    outDir: prerenderDir,
-
-    emptyOutDir: true,
-
-    rollupOptions: {
-      output: {
-        entryFileNames:
-          "entry-prerender.js",
-      },
-    },
-  },
-})
-
-
-const prerenderModule =
-  await import(
-    `${prerenderBundle}?t=${Date.now()}`
-  )
+const prerenderModule = await buildResearchPrerender(rootDir, prerenderDir)
 
 
 if (

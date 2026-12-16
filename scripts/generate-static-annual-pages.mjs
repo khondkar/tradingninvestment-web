@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
-import { fileURLToPath, pathToFileURL } from "node:url"
-import { execFileSync } from "node:child_process"
+import { fileURLToPath } from "node:url"
+import { buildResearchPrerender } from "./build-research-prerender.mjs"
 
 const scriptDir =
   path.dirname(
@@ -30,19 +30,6 @@ const prerenderDir =
   path.join(
     rootDir,
     ".tni-prerender",
-  )
-
-const prerenderEntry =
-  path.join(
-    rootDir,
-    "src",
-    "entry-prerender.tsx",
-  )
-
-const prerenderBundle =
-  path.join(
-    prerenderDir,
-    "entry-prerender.js",
   )
 
 const siteOrigin =
@@ -196,42 +183,12 @@ if (!fs.existsSync(templatePath)) {
   )
 }
 
-fs.rmSync(
-  prerenderDir,
-  {
-    recursive: true,
-    force: true,
-  },
-)
-
-execFileSync(
-  "npx",
-  [
-    "vite",
-    "build",
-    "--ssr",
-    prerenderEntry,
-    "--outDir",
-    prerenderDir,
-  ],
-  {
-    cwd: rootDir,
-    stdio: "inherit",
-  },
-)
-
 const {
   annualPrerenderPages,
   renderAnnualPage,
   monthlyPrerenderPages,
   renderMonthlyPage,
-} =
-  await import(
-    pathToFileURL(
-      prerenderBundle,
-    ).href +
-      `?t=${Date.now()}`
-  )
+} = await buildResearchPrerender(rootDir, prerenderDir)
 
 const template =
   fs.readFileSync(
