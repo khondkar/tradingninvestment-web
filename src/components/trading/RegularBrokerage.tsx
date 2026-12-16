@@ -1,31 +1,12 @@
 import { Fragment, useRef, useState } from 'react'
-import { brokers, directory, feeShare, filters, findBrokers, reviewed, type Broker, type Brokerage } from './regularBrokers'
-import './RegularBrokerage.css'
+import { brokers, directory, feeShare, filters, findBrokers, reviewed, type Broker } from './regularBrokers'
+import { Icon, Name, Website, BrokerDirectory } from './BrokerageUI'
 
 const usd = (n: number) => '$' + n.toLocaleString('en-US')
 const maxFee = Math.max(...brokers.map(b => b.transfer))
 const limit = 4
 const reviewDate = new Date(reviewed).toLocaleDateString('en-US', {timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric'})
 
-function Icon({name}: {name: 'search'|'down'|'compare'|'open'|'close'|'calendar'|'check'|'list'}) {
-  const paths = {
-    search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
-    list:'M8 6h13M8 12h13M8 18h13M3 6h.25M3 12h.25M3 18h.25', down:'m6 9 6 6 6-6', compare:'M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4',
-    open:'M6 18 18 6M7 6h11v11', close:'M6 6l12 12M18 6 6 18',
-    calendar:'M6 3v4m12-4v4M3 10h18M3 5h18v16H3z', check:'m4 12 5 5L20 6',
-  }
-  return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>
-}
-
-function Name({b}:{b:Brokerage}) {
-  return <span className="rb-name"><span aria-hidden="true" style={{backgroundColor:b.color}}>{b.mark}</span>
-    <span>{b.name}{b.id === 'ibkr' && <small>IBKR Lite</small>}</span></span>
-}
-function Website({b}:{b:Brokerage}) {
-  return <a className="rb-visit" href={b.website} target="_blank" rel="noopener noreferrer"
-    aria-label={'Visit '+b.name+' website (opens in a new tab)'}>Visit site <Icon name="open"/></a>
-}
 function Sources({b}:{b:Broker}) {
   const titles = {pricing:'Pricing',fractions:'Fractional shares',recurring:'Recurring orders',transfer:'Transfers'}
   return <div className="rb-sources">{Object.entries(b.sources).map(([key,url])=>
@@ -44,7 +25,6 @@ export default function RegularBrokerage() {
   const [amount,setAmount]=useState('5,000')
   const [open,setOpen]=useState('')
   const [ids,setIds]=useState<string[]>([])
-  const picker=useRef<HTMLDialogElement>(null)
   const modal=useRef<HTMLDialogElement>(null)
   const amountText=amount.replaceAll(',','').trim()
   const balance=/^\d{1,12}(\.\d{0,2})?$/.test(amountText)?Number(amountText):0
@@ -96,8 +76,7 @@ export default function RegularBrokerage() {
         <div><h2 id="rb-heading">Broker comparison <span aria-live="polite">{results.length}</span></h2>
           <p>{ids.length===limit?'Four selected. Deselect a broker to add another.':'Select 2–4 brokers to compare side by side.'}</p></div>
         <div className="rb-actions">
-          <button type="button" className="rb-directory" aria-haspopup="dialog"
-            onClick={()=>picker.current?.showModal()}><Icon name="list"/> All brokerages ({directory.length})</button>
+          <BrokerDirectory directory={directory} compared={brokers.length}/>
           <button type="button" className="rb-primary" onClick={()=>modal.current?.showModal()}><Icon name="compare"/> Compare ({ids.length})</button>
         </div>
       </div>
@@ -146,17 +125,6 @@ export default function RegularBrokerage() {
       <section><h3>Order minimums</h3><p>The minimum is the smallest eligible purchase, separate from any balance needed to open an account. The table distinguishes a one-time order from an automatic investment plan.</p></section></div>
       <p>Source links lead to each broker’s own pricing and product disclosures. Terms may change. This comparison is for education and does not rank brokers.</p>
     </section>
-
-    <dialog className="rb-dialog rb-picker" ref={picker} aria-labelledby="rb-picker-title">
-      <div className="rb-head">
-        <h2 id="rb-picker-title">All brokerages ({directory.length})</h2>
-        <button type="button" className="rb-disclose" aria-label="Close brokerage list" onClick={()=>picker.current?.close()}><Icon name="close"/></button>
-      </div>
-      <p>Each link opens the broker’s official site in a new tab. We compare fees for {brokers.length} of these {directory.length} firms.</p>
-      <ul className="rb-options">
-        {directory.map(b=><li key={b.id}><Name b={b}/><Website b={b}/></li>)}
-      </ul>
-    </dialog>
 
     <dialog className="rb-dialog" ref={modal} aria-labelledby="rb-compare-title">
       <div className="rb-head"><h2 id="rb-compare-title">Compare brokers</h2><button type="button" className="rb-disclose" aria-label="Close comparison" onClick={()=>modal.current?.close()}><Icon name="close"/></button></div>

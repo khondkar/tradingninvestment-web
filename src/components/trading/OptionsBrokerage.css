@@ -1,0 +1,51 @@
+.ob .rb-hero { background:linear-gradient(115deg,#071c34 12%,#0a354a 67%,#075752) }
+.ob .rb-hero::before {
+  background:repeating-radial-gradient(ellipse 50% 205% at 87% -72%,transparent 0 18px,#85e4d121 19px,transparent 20px)
+}
+.ob .rb-presets { grid-template-columns:repeat(5,1fr) }
+.ob-stepper { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:6px 0 12px }
+.ob-stepper input { appearance:textfield; flex:1; font-size:32px; font-weight:650; line-height:1.45; text-align:center }
+.ob-stepper input::-webkit-inner-spin-button,.ob-stepper input::-webkit-outer-spin-button { appearance:none }
+.ob-stepper button {
+  width:36px; height:36px; border-radius:8px; color:var(--mint); font-size:23px;
+  font-weight:500; border:1px solid #c1efea55; background:#ffffff0c
+}
+.ob-stepper button:enabled:hover { background:#ffffff28 }
+.ob-stepper button:disabled { opacity:.45; cursor:default }
+.ob #ob-impact { color:#dceff3; font-size:13px; margin-top:12px; line-height:1.55; text-wrap:pretty }
+.ob #ob-impact strong { color:var(--mint); font-size:15px }
+.ob-assumptions { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; padding:11px var(--pad); background:#eaf7f5; color:#305866; font-size:13px }
+.ob-assumptions strong { color:#005c53 }
+.ob-total { display:grid; align-items:center; grid-template-columns:60px minmax(35px,94px); gap:6px; color:var(--accent) }
+.ob .rb-extra td>div:first-child { grid-template-columns:1.6fr 1fr; gap:5cqi }
+.ob-breakdown { margin:0; max-width:340px }
+.ob-breakdown div { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding-block:3px }
+.ob-breakdown dd { margin:0; font-weight:650 }
+.ob-breakdown div:last-child { border-top:1px solid #c9dce3; color:var(--accent); font-weight:700; padding-top:7px; margin-top:5px }
+.ob-pick { display:flex; flex-wrap:wrap; align-items:center; gap:7px; padding:0 var(--pad) 10px }
+.ob-pick select { background:white; font-weight:550; border:1px solid #b9cdd9; padding:8px; font-size:14px; border-radius:7px }
+.ob-pick button { color:var(--accent); background:#e7f6f2; padding:8px 10px; font-size:13px; border-radius:7px }
+.ob-pick button:hover { background:#d5efe8 }
+.ob-compare tbody tr:first-child td { color:var(--accent); font-weight:750; font-size:16px }
+.ob-compare .rb-scroll .rb-sources { margin:0 }
+.ob #options-method { scroll-margin-top:100px }
+@container brokerage (max-width:980px) {
+  .ob .rb-chips { order:3; width:100% }
+}
+@container brokerage (min-width:781px) and (max-width:910px) {
+  .ob-total { display:block }
+  .ob-total .rb-track { display:block; margin-top:5px; max-width:62px }
+}
+@container brokerage (max-width:780px) {
+  .ob .rb-extra td>div:first-child { grid-template-columns:1fr; gap:14px }
+  .ob .rb-website .rb-visit { min-height:36px }
+}
+@container brokerage (max-width:465px) {
+  .ob .rb-chips { display:grid; grid-template-columns:1fr 1fr }
+  .ob .rb-chips button { padding:3px 6px }
+  .ob-total { display:block }
+  .ob-stepper input { font-size:27px }
+  .ob-stepper { margin:2px 0 9px }
+  .ob-pick select { font-size:16px; width:100% }
+  .ob-compare .rb-visit { white-space:normal; padding:6px; font-size:12px }
+}
