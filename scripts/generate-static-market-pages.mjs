@@ -25,14 +25,39 @@ const pages = [
   },
   {
     path: '/stock-market-today/earnings-calendar/',
-    title: 'Stock Market Earnings Calendar | TradingNInvestment',
-    description: 'Check the TNI earnings calendar for upcoming company reports and recent results. Find the stocks reporting this week and review their earnings dates.',
+    title: 'S&P 500 Earnings Calendar, EPS & Stock Returns | TradingNInvestment',
+    description: 'Search S&P 500 earnings dates and reporting times. Compare EPS estimates with results, see earnings surprises and check stock returns one and five sessions later.',
   },
 ]
 
 const escapeHtml = (value) =>
   value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+
+function earningsPreview() {
+  const file = path.join(root, 'src/data/market-today/earnings-calendar.json')
+  const { earnings, as_of, through } = JSON.parse(fs.readFileSync(file, 'utf8'))
+  const upcoming = earnings.filter(e => e.report_date >= as_of && e.actual_eps == null)
+  const results = earnings.filter(e => e.actual_eps != null).reverse()
+  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+  const eps = value => value == null ? '—' : money.format(value)
+  const pct = value => value == null ? '—' : value.toFixed(2) + '%'
+  const times = { 'pre-market': 'Before open', 'post-market': 'After close', unspecified: 'Unspecified' }
+  function table(title, list, reported) {
+    const body = list.slice(0, 12).map(e => {
+      const cells = [e.report_date, e.ticker, e.company, times[e.timing], eps(e.eps_estimate)]
+      if (reported) cells.push(eps(e.actual_eps), pct(e.surprise), pct(e.prices?.day1?.change), pct(e.prices?.day5?.change))
+      return '<tr>' + cells.map(cell => '<td>' + escapeHtml(cell) + '</td>').join('') + '</tr>'
+    }).join('')
+    return '<section><h2>' + title + '</h2><div style="overflow:auto"><table><thead><tr>' +
+      '<th>Date</th><th>Ticker</th><th>Company</th><th>Time (ET)</th><th>Est. EPS</th>' +
+      (reported ? '<th>Actual EPS</th><th>Surprise</th><th>1-day return</th><th>5-day return</th>' : '') +
+      '</tr></thead><tbody>' + body + '</tbody></table></div></section>'
+  }
+  return '<p>Updated ' + escapeHtml(as_of) + ' · Schedule through ' + escapeHtml(through) + '</p>' +
+    table('Upcoming earnings', upcoming, false) + table('Recently reported earnings', results, true) +
+    '<p>Nasdaq provides earnings dates, estimates and results. Dates may change. Price returns use Yahoo Finance closes from the report date to one and five trading sessions later, excluding dividends.</p>'
+}
 
 for (const page of pages) {
   const canonical = origin + page.path
@@ -74,7 +99,7 @@ for (const page of pages) {
     '/stock-market-today/sector-health/':
       'Stock Market Sector Health Today',
     '/stock-market-today/earnings-calendar/':
-      'Stock Market Earnings Calendar',
+      'S&P 500 Earnings Calendar',
   }
 
   const links = [
@@ -149,6 +174,7 @@ for (const page of pages) {
           <p>${escapeHtml(page.description)}</p>
         </section>
         ${marketGuideHtml}
+        ${page.path === '/stock-market-today/earnings-calendar/' ? earningsPreview() : ''}
       </main>
     </div>
   `

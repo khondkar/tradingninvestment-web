@@ -89,9 +89,8 @@ export type MarketTodaySnapshot = {
   failures: unknown[]
 }
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  'https://quant-ai-agent.onrender.com'
+export const marketApiBase = import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? '' : 'https://quant-ai-agent.onrender.com')
 
 const fallback =
   fallbackSnapshot as MarketTodaySnapshot
@@ -102,7 +101,7 @@ let requestPromise: Promise<MarketTodaySnapshot> | null = null
 async function fetchSnapshot() {
   if (!requestPromise) {
     requestPromise = fetch(
-      `${API_BASE_URL}/market/today`,
+      `${marketApiBase}/market/today`,
       { cache: 'no-store' },
     )
       .then((response) => {

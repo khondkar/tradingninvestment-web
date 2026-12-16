@@ -1,0 +1,42 @@
+name: Refresh S&P 500 earnings calendar
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Morning and after the close, including the weekend ahead of a new week.
+    - cron: '23 11,23 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: earnings-calendar-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test calendar calculations
+        run: node --test scripts/tests/earnings-calendar.test.mjs
+      - name: Refresh dates, earnings and completed sessions
+        run: node scripts/refresh-earnings.mjs
+      - name: Publish the validated calendar
+        run: |
+          git add src/data/market-today/earnings-calendar.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "TNI Research Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Refresh S&P 500 earnings calendar"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1

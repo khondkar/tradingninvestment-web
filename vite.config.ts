@@ -6,6 +6,13 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    // Serve the two public TNI feeds to local previews on the same origin.
+    proxy: {
+      '^/market/today$': { target: 'https://quant-ai-agent.onrender.com', changeOrigin: true },
+      '^/news/live[?]': { target: 'https://quant-ai-agent.onrender.com', changeOrigin: true },
+    },
+  },
   plugins: [
     react(),
     dowHistory(),

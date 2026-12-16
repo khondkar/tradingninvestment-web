@@ -1,4982 +1,1771 @@
 {
-  "schema_version": 1,
-  "calendar": "S&P 500 Earnings",
-  "source": "Alpha Vantage",
-  "horizon": "3month",
-  "generated_at_utc": "2026-09-16T17:24:17.462955+00:00",
-  "generated_at_et": "2026-09-16T13:24:17.462955-04:00",
-  "universe": {
-    "index": "S&P 500",
-    "securities": 503
-  },
-  "summary": {
-    "events": 451,
-    "pre_market": 34,
-    "post_market": 8,
-    "unspecified_time": 409,
-    "with_eps_estimate": 450
-  },
+  "schema_version": 2,
+  "source": "Nasdaq",
+  "generated_at_utc": "2026-12-16T18:21:57.495Z",
+  "as_of": "2026-12-16",
+  "history_start": "2026-11-11",
+  "through": "2027-01-20",
   "earnings": [
-    {
-      "ticker": "LEN",
-      "company": "Lennar",
-      "sector": "Consumer Discretionary",
-      "industry": "Homebuilding",
-      "report_date": "2026-09-16",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 1.3,
-      "currency": "USD",
-      "timing": "post-market"
-    },
-    {
-      "ticker": "AZO",
-      "company": "AutoZone",
-      "sector": "Consumer Discretionary",
-      "industry": "Automotive Retail",
-      "report_date": "2026-09-22",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 54.97,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "CTAS",
-      "company": "Cintas",
-      "sector": "Industrials",
-      "industry": "Diversified Support Services",
-      "report_date": "2026-09-23",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 1.35,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "GIS",
-      "company": "General Mills",
-      "sector": "Consumer Staples",
-      "industry": "Packaged Foods & Meats",
-      "report_date": "2026-09-23",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 0.71,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "PAYX",
-      "company": "Paychex",
-      "sector": "Industrials",
-      "industry": "Human Resource & Employment Services",
-      "report_date": "2026-09-23",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 1.33,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "DRI",
-      "company": "Darden Restaurants",
-      "sector": "Consumer Discretionary",
-      "industry": "Restaurants",
-      "report_date": "2026-09-24",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 2.06,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "COST",
-      "company": "Costco",
-      "sector": "Consumer Staples",
-      "industry": "Consumer Staples Merchandise Retail",
-      "report_date": "2026-09-24",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 6.48,
-      "currency": "USD",
-      "timing": "post-market"
-    },
-    {
-      "ticker": "FDS",
-      "company": "FactSet",
-      "sector": "Financials",
-      "industry": "Financial Exchanges & Data",
-      "report_date": "2026-09-30",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 4.3,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "JBL",
-      "company": "Jabil",
-      "sector": "Information Technology",
-      "industry": "Electronic Manufacturing Services",
-      "report_date": "2026-09-30",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 3.86,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "MU",
-      "company": "Micron Technology",
-      "sector": "Information Technology",
-      "industry": "Semiconductors",
-      "report_date": "2026-09-30",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 31.17,
-      "currency": "USD",
-      "timing": "post-market"
-    },
-    {
-      "ticker": "ACN",
-      "company": "Accenture",
-      "sector": "Information Technology",
-      "industry": "IT Consulting & Other Services",
-      "report_date": "2026-10-01",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 3.19,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "MKC",
-      "company": "McCormick & Company",
-      "sector": "Consumer Staples",
-      "industry": "Packaged Foods & Meats",
-      "report_date": "2026-10-01",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 0.75,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "NKE",
-      "company": "Nike, Inc.",
-      "sector": "Consumer Discretionary",
-      "industry": "Apparel, Accessories & Luxury Goods",
-      "report_date": "2026-10-01",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 0.45,
-      "currency": "USD",
-      "timing": "post-market"
-    },
-    {
-      "ticker": "CCL",
-      "company": "Carnival Corporation",
-      "sector": "Consumer Discretionary",
-      "industry": "Hotels, Resorts & Cruise Lines",
-      "report_date": "2026-10-05",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 1.36,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "STZ",
-      "company": "Constellation Brands",
-      "sector": "Consumer Staples",
-      "industry": "Distillers & Vintners",
-      "report_date": "2026-10-05",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 3.63,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PEP",
-      "company": "PepsiCo",
-      "sector": "Consumer Staples",
-      "industry": "Soft Drinks & Non-alcoholic Beverages",
-      "report_date": "2026-10-08",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.3,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "DAL",
-      "company": "Delta Air Lines",
-      "sector": "Industrials",
-      "industry": "Passenger Airlines",
-      "report_date": "2026-10-08",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.03,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "C",
-      "company": "Citigroup",
-      "sector": "Financials",
-      "industry": "Diversified Banks",
-      "report_date": "2026-10-13",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.67,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "GS",
-      "company": "Goldman Sachs",
-      "sector": "Financials",
-      "industry": "Investment Banking & Brokerage",
-      "report_date": "2026-10-13",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 15.62,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "JNJ",
-      "company": "Johnson & Johnson",
-      "sector": "Health Care",
-      "industry": "Pharmaceuticals",
-      "report_date": "2026-10-13",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.95,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
     {
       "ticker": "JPM",
       "company": "JPMorgan Chase",
       "sector": "Financials",
-      "industry": "Diversified Banks",
       "report_date": "2026-10-13",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 5.84,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "BLK",
-      "company": "BlackRock",
-      "sector": "Financials",
-      "industry": "Asset Management & Custody Banks",
-      "report_date": "2026-10-13",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 14.24,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DPZ",
-      "company": "Domino's",
-      "sector": "Consumer Discretionary",
-      "industry": "Restaurants",
-      "report_date": "2026-10-13",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.33,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WFC",
-      "company": "Wells Fargo",
-      "sector": "Financials",
-      "industry": "Diversified Banks",
-      "report_date": "2026-10-13",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.84,
-      "currency": "USD",
-      "timing": "unspecified"
+      "period": "Sep/2026",
+      "timing": "unspecified",
+      "eps_estimate": 5.94,
+      "actual_eps": 5.75,
+      "surprise": -3.1987,
+      "analysts": 6,
+      "prices": {
+        "base": 331.43,
+        "day1": {
+          "date": "2026-10-14",
+          "close": 335.28,
+          "change": 1.1616
+        },
+        "day5": {
+          "date": "2026-10-20",
+          "close": 335.26,
+          "change": 1.1556
+        }
+      }
     },
     {
       "ticker": "BAC",
       "company": "Bank of America",
       "sector": "Financials",
-      "industry": "Diversified Banks",
       "report_date": "2026-10-14",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.18,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "FAST",
-      "company": "Fastenal",
-      "sector": "Industrials",
-      "industry": "Trading Companies & Distributors",
-      "report_date": "2026-10-14",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.34,
-      "currency": "USD",
-      "timing": "pre-market"
+      "period": "Sep/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.11,
+      "actual_eps": 1.08,
+      "surprise": -2.7027,
+      "analysts": 7,
+      "prices": {
+        "base": 51.39,
+        "day1": {
+          "date": "2026-10-15",
+          "close": 51.7,
+          "change": 0.6032
+        },
+        "day5": {
+          "date": "2026-10-21",
+          "close": 50.78,
+          "change": -1.187
+        }
+      }
     },
     {
       "ticker": "MS",
       "company": "Morgan Stanley",
       "sector": "Financials",
-      "industry": "Investment Banking & Brokerage",
       "report_date": "2026-10-14",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.01,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "PLD",
-      "company": "Prologis",
-      "sector": "Real Estate",
-      "industry": "Industrial REITs",
-      "report_date": "2026-10-15",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.58,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "PNC",
-      "company": "PNC Financial Services",
-      "sector": "Financials",
-      "industry": "Diversified Banks",
-      "report_date": "2026-10-15",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.98,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "BNY",
-      "company": "BNY Mellon",
-      "sector": "Financials",
-      "industry": "Asset Management & Custody Banks",
-      "report_date": "2026-10-15",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.25,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CSX",
-      "company": "CSX Corporation",
-      "sector": "Industrials",
-      "industry": "Rail Transportation",
-      "report_date": "2026-10-15",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.54,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "IBKR",
-      "company": "Interactive Brokers",
-      "sector": "Financials",
-      "industry": "Investment Banking & Brokerage",
-      "report_date": "2026-10-15",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.67,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MRSH",
-      "company": "Marsh McLennan",
-      "sector": "Financials",
-      "industry": "Insurance Brokers",
-      "report_date": "2026-10-15",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.96,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SCHW",
-      "company": "Charles Schwab Corporation",
-      "sector": "Financials",
-      "industry": "Investment Banking & Brokerage",
-      "report_date": "2026-10-15",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.67,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SNA",
-      "company": "Snap-on",
-      "sector": "Industrials",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "report_date": "2026-10-15",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.92,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TRV",
-      "company": "Travelers Companies (The)",
-      "sector": "Financials",
-      "industry": "Property & Casualty Insurance",
-      "report_date": "2026-10-15",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 6.77,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "USB",
-      "company": "U.S. Bancorp",
-      "sector": "Financials",
-      "industry": "Diversified Banks",
-      "report_date": "2026-10-15",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.32,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MTB",
-      "company": "M&T Bank",
-      "sector": "Financials",
-      "industry": "Regional Banks",
-      "report_date": "2026-10-16",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.98,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "RF",
-      "company": "Regions Financial Corporation",
-      "sector": "Financials",
-      "industry": "Regional Banks",
-      "report_date": "2026-10-16",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.67,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "SLB",
-      "company": "Schlumberger",
-      "sector": "Energy",
-      "industry": "Oil & Gas Equipment & Services",
-      "report_date": "2026-10-16",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.62,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "STT",
-      "company": "State Street Corporation",
-      "sector": "Financials",
-      "industry": "Asset Management & Custody Banks",
-      "report_date": "2026-10-16",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.6,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TFC",
-      "company": "Truist Financial",
-      "sector": "Financials",
-      "industry": "Diversified Banks",
-      "report_date": "2026-10-16",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FITB",
-      "company": "Fifth Third Bancorp",
-      "sector": "Financials",
-      "industry": "Regional Banks",
-      "report_date": "2026-10-19",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.08,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "STLD",
-      "company": "Steel Dynamics",
-      "sector": "Materials",
-      "industry": "Steel",
-      "report_date": "2026-10-19",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 5.75,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WRB",
-      "company": "W. R. Berkley Corporation",
-      "sector": "Financials",
-      "industry": "Property & Casualty Insurance",
-      "report_date": "2026-10-19",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.13,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "KEY",
-      "company": "KeyCorp",
-      "sector": "Financials",
-      "industry": "Regional Banks",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.46,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "MSCI",
-      "company": "MSCI",
-      "sector": "Financials",
-      "industry": "Financial Exchanges & Data",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 5.01,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "CB",
-      "company": "Chubb Limited",
-      "sector": "Financials",
-      "industry": "Property & Casualty Insurance",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 6.22,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "COF",
-      "company": "Capital One",
-      "sector": "Financials",
-      "industry": "Consumer Finance",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 5.38,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DGX",
-      "company": "Quest Diagnostics",
-      "sector": "Health Care",
-      "industry": "Health Care Services",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.85,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DHR",
-      "company": "Danaher Corporation",
-      "sector": "Health Care",
-      "industry": "Life Sciences Tools & Services",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.96,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EFX",
-      "company": "Equifax",
-      "sector": "Industrials",
-      "industry": "Research & Consulting Services",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.21,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ELV",
-      "company": "Elevance Health",
-      "sector": "Health Care",
-      "industry": "Managed Health Care",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.72,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EQT",
-      "company": "EQT Corporation",
-      "sector": "Energy",
-      "industry": "Oil & Gas Exploration & Production",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.49,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GE",
-      "company": "GE Aerospace",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.01,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GM",
-      "company": "General Motors",
-      "sector": "Consumer Discretionary",
-      "industry": "Automobile Manufacturers",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.37,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GPC",
-      "company": "Genuine Parts Company",
-      "sector": "Consumer Discretionary",
-      "industry": "Distributors",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.1,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HAL",
-      "company": "Halliburton",
-      "sector": "Energy",
-      "industry": "Oil & Gas Equipment & Services",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.58,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ISRG",
-      "company": "Intuitive Surgical",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.13,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "KO",
-      "company": "Coca-Cola Company (The)",
-      "sector": "Consumer Staples",
-      "industry": "Soft Drinks & Non-alcoholic Beverages",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.87,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "LMT",
-      "company": "Lockheed Martin",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 7.28,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MMM",
-      "company": "3M",
-      "sector": "Industrials",
-      "industry": "Industrial Conglomerates",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.4,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NDAQ",
-      "company": "Nasdaq, Inc.",
-      "sector": "Financials",
-      "industry": "Financial Exchanges & Data",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.02,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NFLX",
-      "company": "Netflix",
-      "sector": "Communication Services",
-      "industry": "Movies & Entertainment",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.82,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NOC",
-      "company": "Northrop Grumman",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 7.26,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "OMC",
-      "company": "Omnicom Group",
-      "sector": "Communication Services",
-      "industry": "Advertising",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.7,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PCAR",
-      "company": "Paccar",
-      "sector": "Industrials",
-      "industry": "Construction Machinery & Heavy Transportation Equipment",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.61,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PM",
-      "company": "Philip Morris International",
-      "sector": "Consumer Staples",
-      "industry": "Tobacco",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.34,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PNR",
-      "company": "Pentair",
-      "sector": "Industrials",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.08,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "RTX",
-      "company": "RTX Corporation",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.75,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TXN",
-      "company": "Texas Instruments",
-      "sector": "Information Technology",
-      "industry": "Semiconductors",
-      "report_date": "2026-10-20",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.39,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CME",
-      "company": "CME Group",
-      "sector": "Financials",
-      "industry": "Financial Exchanges & Data",
-      "report_date": "2026-10-21",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.96,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "NTRS",
-      "company": "Northern Trust",
-      "sector": "Financials",
-      "industry": "Asset Management & Custody Banks",
-      "report_date": "2026-10-21",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.82,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "T",
-      "company": "AT&T",
-      "sector": "Communication Services",
-      "industry": "Integrated Telecommunication Services",
-      "report_date": "2026-10-21",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.62,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "ABT",
-      "company": "Abbott Laboratories",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-10-21",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.43,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CFG",
-      "company": "Citizens Financial Group",
-      "sector": "Financials",
-      "industry": "Regional Banks",
-      "report_date": "2026-10-21",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.4,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "JBHT",
-      "company": "J.B. Hunt",
-      "sector": "Industrials",
-      "industry": "Cargo Ground Transportation",
-      "report_date": "2026-10-21",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.12,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PGR",
-      "company": "Progressive Corporation",
-      "sector": "Financials",
-      "industry": "Property & Casualty Insurance",
-      "report_date": "2026-10-21",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.01,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SYF",
-      "company": "Synchrony Financial",
-      "sector": "Financials",
-      "industry": "Consumer Finance",
-      "report_date": "2026-10-21",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.38,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "UAL",
-      "company": "United Airlines Holdings",
-      "sector": "Industrials",
-      "industry": "Passenger Airlines",
-      "report_date": "2026-10-21",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.01,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "IBM",
-      "company": "IBM",
-      "sector": "Information Technology",
-      "industry": "IT Consulting & Other Services",
-      "report_date": "2026-10-21",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.9,
-      "currency": "USD",
-      "timing": "post-market"
-    },
-    {
-      "ticker": "HBAN",
-      "company": "Huntington Bancshares",
-      "sector": "Financials",
-      "industry": "Regional Banks",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.4,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "PHM",
-      "company": "PulteGroup",
-      "sector": "Consumer Discretionary",
-      "industry": "Homebuilding",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.63,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "VLO",
-      "company": "Valero Energy",
-      "sector": "Energy",
-      "industry": "Oil & Gas Refining & Marketing",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 15.31,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "ALLE",
-      "company": "Allegion",
-      "sector": "Industrials",
-      "industry": "Building Products",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.48,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BKR",
-      "company": "Baker Hughes",
-      "sector": "Energy",
-      "industry": "Oil & Gas Equipment & Services",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.59,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BX",
-      "company": "Blackstone Inc.",
-      "sector": "Financials",
-      "industry": "Asset Management & Custody Banks",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.36,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CBRE",
-      "company": "CBRE Group",
-      "sector": "Real Estate",
-      "industry": "Real Estate Services",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.93,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CNP",
-      "company": "CenterPoint Energy",
-      "sector": "Utilities",
-      "industry": "Multi-Utilities",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.5,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DECK",
-      "company": "Deckers Brands",
-      "sector": "Consumer Discretionary",
-      "industry": "Footwear",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.82,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DLR",
-      "company": "Digital Realty",
-      "sector": "Real Estate",
-      "industry": "Data Center REITs",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.98,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DOC",
-      "company": "Healthpeak Properties",
-      "sector": "Real Estate",
-      "industry": "Health Care REITs",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.43,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DOV",
-      "company": "Dover Corporation",
-      "sector": "Industrials",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.86,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DOW",
-      "company": "Dow Inc.",
-      "sector": "Materials",
-      "industry": "Commodity Chemicals",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.78,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "F",
-      "company": "Ford Motor Company",
-      "sector": "Consumer Discretionary",
-      "industry": "Automobile Manufacturers",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.41,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FCX",
-      "company": "Freeport-McMoRan",
-      "sector": "Materials",
-      "industry": "Copper",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.73,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FIX",
-      "company": "Comfort Systems USA",
-      "sector": "Industrials",
-      "industry": "Construction & Engineering",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 12.06,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HAS",
-      "company": "Hasbro",
-      "sector": "Consumer Discretionary",
-      "industry": "Leisure Products",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.88,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HON",
-      "company": "Honeywell Technologies",
-      "sector": "Industrials",
-      "industry": "Industrial Conglomerates",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.16,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "INTC",
-      "company": "Intel",
-      "sector": "Information Technology",
-      "industry": "Semiconductors",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.28,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NEM",
-      "company": "Newmont",
-      "sector": "Materials",
-      "industry": "Gold",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.88,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NSC",
-      "company": "Norfolk Southern",
-      "sector": "Industrials",
-      "industry": "Rail Transportation",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.56,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PCG",
-      "company": "PG&E Corporation",
-      "sector": "Utilities",
-      "industry": "Multi-Utilities",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.42,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ROP",
-      "company": "Roper Technologies",
-      "sector": "Information Technology",
-      "industry": "Electronic Equipment & Instruments",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 5.79,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TMUS",
-      "company": "T-Mobile US",
-      "sector": "Communication Services",
-      "industry": "Wireless Telecommunication Services",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.85,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TSCO",
-      "company": "Tractor Supply",
-      "sector": "Consumer Discretionary",
-      "industry": "Other Specialty Retail",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.4,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TXT",
-      "company": "Textron",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.52,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "UNP",
-      "company": "Union Pacific Corporation",
-      "sector": "Industrials",
-      "industry": "Rail Transportation",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.43,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "VRSN",
-      "company": "Verisign",
-      "sector": "Information Technology",
-      "industry": "Internet Services & Infrastructure",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.42,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WST",
-      "company": "West Pharmaceutical Services",
-      "sector": "Health Care",
-      "industry": "Health Care Supplies",
-      "report_date": "2026-10-22",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.18,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AXP",
-      "company": "American Express",
-      "sector": "Financials",
-      "industry": "Consumer Finance",
-      "report_date": "2026-10-23",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.58,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "GD",
-      "company": "General Dynamics",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "report_date": "2026-10-23",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.14,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HCA",
-      "company": "HCA Healthcare",
-      "sector": "Health Care",
-      "industry": "Health Care Facilities",
-      "report_date": "2026-10-23",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 6.8,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ITW",
-      "company": "Illinois Tool Works",
-      "sector": "Industrials",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "report_date": "2026-10-23",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.98,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PG",
-      "company": "Procter & Gamble",
-      "sector": "Consumer Staples",
-      "industry": "Personal Care Products",
-      "report_date": "2026-10-23",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.89,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ACGL",
-      "company": "Arch Capital Group",
-      "sector": "Financials",
-      "industry": "Property & Casualty Insurance",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.88,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BRO",
-      "company": "Brown & Brown",
-      "sector": "Financials",
-      "industry": "Insurance Brokers",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.09,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CDNS",
-      "company": "Cadence Design Systems",
-      "sector": "Information Technology",
-      "industry": "Application Software",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.6,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CINF",
-      "company": "Cincinnati Financial",
-      "sector": "Financials",
-      "industry": "Property & Casualty Insurance",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.88,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EG",
-      "company": "Everest Group",
-      "sector": "Financials",
-      "industry": "Reinsurance",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 8.49,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FFIV",
-      "company": "F5, Inc.",
-      "sector": "Information Technology",
-      "industry": "Communications Equipment",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.32,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HIG",
-      "company": "Hartford (The)",
-      "sector": "Financials",
-      "industry": "Property & Casualty Insurance",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "KDP",
-      "company": "Keurig Dr Pepper",
-      "sector": "Consumer Staples",
-      "industry": "Soft Drinks & Non-alcoholic Beverages",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.64,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NUE",
-      "company": "Nucor",
-      "sector": "Materials",
-      "industry": "Steel",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 5.95,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PFG",
-      "company": "Principal Financial Group",
-      "sector": "Financials",
-      "industry": "Life & Health Insurance",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.53,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "RVTY",
-      "company": "Revvity",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.28,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "UHS",
-      "company": "Universal Health Services",
-      "sector": "Health Care",
-      "industry": "Health Care Facilities",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 5.41,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WELL",
-      "company": "Welltower",
-      "sector": "Real Estate",
-      "industry": "Health Care REITs",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.63,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WM",
-      "company": "Waste Management",
-      "sector": "Industrials",
-      "industry": "Environmental & Facilities Services",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.18,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ARE",
-      "company": "Alexandria Real Estate Equities",
-      "sector": "Real Estate",
-      "industry": "Office REITs",
-      "report_date": "2026-10-26",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.52,
-      "currency": "USD",
-      "timing": "post-market"
-    },
-    {
-      "ticker": "CNC",
-      "company": "Centene Corporation",
-      "sector": "Health Care",
-      "industry": "Managed Health Care",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.07,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "AMT",
-      "company": "American Tower",
-      "sector": "Real Estate",
-      "industry": "Telecom Tower REITs",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.76,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AOS",
-      "company": "A. O. Smith",
-      "sector": "Industrials",
-      "industry": "Building Products",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.9,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BKNG",
-      "company": "Booking Holdings",
-      "sector": "Consumer Discretionary",
-      "industry": "Hotels, Resorts & Cruise Lines",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.46,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BXP",
-      "company": "BXP, Inc.",
-      "sector": "Real Estate",
-      "industry": "Office REITs",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.8,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CARR",
-      "company": "Carrier Global",
-      "sector": "Industrials",
-      "industry": "Building Products",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.81,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CSGP",
-      "company": "CoStar Group",
-      "sector": "Real Estate",
-      "industry": "Real Estate Services",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.28,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DHI",
-      "company": "D. R. Horton",
-      "sector": "Consumer Discretionary",
-      "industry": "Homebuilding",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.06,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ECL",
-      "company": "Ecolab",
-      "sector": "Materials",
-      "industry": "Specialty Chemicals",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.18,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EIX",
-      "company": "Edison International",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.05,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EXE",
-      "company": "Expand Energy",
-      "sector": "Energy",
-      "industry": "Oil & Gas Exploration & Production",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.33,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GLW",
-      "company": "Corning Inc.",
-      "sector": "Information Technology",
-      "industry": "Electronic Components",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.88,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HUBB",
-      "company": "Hubbell Incorporated",
-      "sector": "Industrials",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 5.76,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "INCY",
-      "company": "Incyte",
-      "sector": "Health Care",
-      "industry": "Biotechnology",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": -3.58,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "IQV",
-      "company": "IQVIA",
-      "sector": "Health Care",
-      "industry": "Life Sciences Tools & Services",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.96,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "IVZ",
-      "company": "Invesco",
-      "sector": "Financials",
-      "industry": "Asset Management & Custody Banks",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.75,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "LH",
-      "company": "Labcorp",
-      "sector": "Health Care",
-      "industry": "Health Care Services",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.65,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MDLZ",
-      "company": "Mondelez International",
-      "sector": "Consumer Staples",
-      "industry": "Packaged Foods & Meats",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.72,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NEE",
-      "company": "NextEra Energy",
-      "sector": "Utilities",
-      "industry": "Multi-Utilities",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.17,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "OKE",
-      "company": "Oneok",
-      "sector": "Energy",
-      "industry": "Oil & Gas Storage & Transportation",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.45,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PPG",
-      "company": "PPG Industries",
-      "sector": "Materials",
-      "industry": "Specialty Chemicals",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.13,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PYPL",
-      "company": "PayPal",
-      "sector": "Financials",
-      "industry": "Transaction & Payment Processing Services",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.32,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "RCL",
-      "company": "Royal Caribbean Group",
-      "sector": "Consumer Discretionary",
-      "industry": "Hotels, Resorts & Cruise Lines",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 6.35,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "REG",
-      "company": "Regency Centers",
-      "sector": "Real Estate",
-      "industry": "Retail REITs",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.22,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "REGN",
-      "company": "Regeneron Pharmaceuticals",
-      "sector": "Health Care",
-      "industry": "Biotechnology",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 12.89,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SHW",
-      "company": "Sherwin-Williams",
-      "sector": "Materials",
-      "industry": "Specialty Chemicals",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.66,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "STX",
-      "company": "Seagate Technology",
-      "sector": "Information Technology",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 7.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SWKS",
-      "company": "Skyworks Solutions",
-      "sector": "Information Technology",
-      "industry": "Semiconductors",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.9,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SYY",
-      "company": "Sysco",
-      "sector": "Consumer Staples",
-      "industry": "Food Distributors",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.17,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TER",
-      "company": "Teradyne",
-      "sector": "Information Technology",
-      "industry": "Semiconductor Materials & Equipment",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.03,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "UNH",
-      "company": "UnitedHealth Group",
-      "sector": "Health Care",
-      "industry": "Managed Health Care",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.03,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "UPS",
-      "company": "United Parcel Service",
-      "sector": "Industrials",
-      "industry": "Air Freight & Logistics",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.63,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "V",
-      "company": "Visa Inc.",
-      "sector": "Financials",
-      "industry": "Transaction & Payment Processing Services",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.43,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "VLTO",
-      "company": "Veralto",
-      "sector": "Industrials",
-      "industry": "Environmental & Facilities Services",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.09,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "VMRK",
-      "company": "Vivmark Residential",
-      "sector": "Real Estate",
-      "industry": "Multi-Family Residential REITs",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.97,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "XYL",
-      "company": "Xylem Inc.",
-      "sector": "Industrials",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.47,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ZBRA",
-      "company": "Zebra Technologies",
-      "sector": "Information Technology",
-      "industry": "Electronic Equipment & Instruments",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NXPI",
-      "company": "NXP Semiconductors",
-      "sector": "Information Technology",
-      "industry": "Semiconductors",
-      "report_date": "2026-10-27",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.77,
-      "currency": "USD",
-      "timing": "post-market"
-    },
-    {
-      "ticker": "APH",
-      "company": "Amphenol",
-      "sector": "Information Technology",
-      "industry": "Electronic Components",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.72,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AVY",
-      "company": "Avery Dennison",
-      "sector": "Materials",
-      "industry": "Paper & Plastic Packaging Products & Materials",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.3,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BSX",
-      "company": "Boston Scientific",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.8,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CCI",
-      "company": "Crown Castle",
-      "sector": "Real Estate",
-      "industry": "Telecom Tower REITs",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.16,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FDXF",
-      "company": "FedEx Freight",
-      "sector": "Industrials",
-      "industry": "Cargo Ground Transportation",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-08-31",
-      "eps_estimate": 1.38,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FE",
-      "company": "FirstEnergy",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.94,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GEV",
-      "company": "GE Vernova",
-      "sector": "Industrials",
-      "industry": "Heavy Electrical Equipment",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.08,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GL",
-      "company": "Globe Life",
-      "sector": "Financials",
-      "industry": "Life & Health Insurance",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.89,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HLT",
-      "company": "Hilton Worldwide",
-      "sector": "Consumer Discretionary",
-      "industry": "Hotels, Resorts & Cruise Lines",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.35,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "KMI",
-      "company": "Kinder Morgan",
-      "sector": "Energy",
-      "industry": "Oil & Gas Storage & Transportation",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.34,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "LII",
-      "company": "Lennox International",
-      "sector": "Industrials",
-      "industry": "Building Products",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 7.52,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "LRCX",
-      "company": "Lam Research",
-      "sector": "Information Technology",
-      "industry": "Semiconductor Materials & Equipment",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.15,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "LUV",
-      "company": "Southwest Airlines",
-      "sector": "Industrials",
-      "industry": "Passenger Airlines",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.62,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "LVS",
-      "company": "Las Vegas Sands",
-      "sector": "Consumer Discretionary",
-      "industry": "Casinos & Gaming",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.77,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MCO",
-      "company": "Moody's Corporation",
-      "sector": "Financials",
-      "industry": "Financial Exchanges & Data",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.26,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NVR",
-      "company": "NVR, Inc.",
-      "sector": "Consumer Discretionary",
-      "industry": "Homebuilding",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 108.9,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ORLY",
-      "company": "O'Reilly Automotive",
-      "sector": "Consumer Discretionary",
-      "industry": "Automotive Retail",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.92,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PKG",
-      "company": "Packaging Corporation of America",
-      "sector": "Materials",
-      "industry": "Paper & Plastic Packaging Products & Materials",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.95,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "RJF",
-      "company": "Raymond James Financial",
-      "sector": "Financials",
-      "industry": "Investment Banking & Brokerage",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.39,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TDY",
-      "company": "Teledyne Technologies",
-      "sector": "Information Technology",
-      "industry": "Electronic Equipment & Instruments",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 6.15,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TMO",
-      "company": "Thermo Fisher Scientific",
-      "sector": "Health Care",
-      "industry": "Life Sciences Tools & Services",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 6.4,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TSLA",
-      "company": "Tesla, Inc.",
-      "sector": "Consumer Discretionary",
-      "industry": "Automobile Manufacturers",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.26,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "URI",
-      "company": "United Rentals",
-      "sector": "Industrials",
-      "industry": "Trading Companies & Distributors",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 13.68,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "VRT",
-      "company": "Vertiv",
-      "sector": "Industrials",
-      "industry": "Electrical Components & Equipment",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.83,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WAB",
-      "company": "Wabtec",
-      "sector": "Industrials",
-      "industry": "Construction Machinery & Heavy Transportation Equipment",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.69,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CMG",
-      "company": "Chipotle Mexican Grill",
-      "sector": "Consumer Discretionary",
-      "industry": "Restaurants",
-      "report_date": "2026-10-28",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.29,
-      "currency": "USD",
-      "timing": "post-market"
-    },
-    {
-      "ticker": "LLY",
-      "company": "Lilly (Eli)",
-      "sector": "Health Care",
-      "industry": "Pharmaceuticals",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 9.56,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "MO",
-      "company": "Altria",
-      "sector": "Consumer Staples",
-      "industry": "Tobacco",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.5,
-      "currency": "USD",
-      "timing": "pre-market"
-    },
-    {
-      "ticker": "AAPL",
-      "company": "Apple Inc.",
-      "sector": "Information Technology",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.98,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AJG",
-      "company": "Arthur J. Gallagher & Co.",
-      "sector": "Financials",
-      "industry": "Insurance Brokers",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.04,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AME",
-      "company": "Ametek",
-      "sector": "Industrials",
-      "industry": "Electrical Components & Equipment",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AMP",
-      "company": "Ameriprise Financial",
-      "sector": "Financials",
-      "industry": "Asset Management & Custody Banks",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 11.59,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AMZN",
-      "company": "Amazon",
-      "sector": "Consumer Discretionary",
-      "industry": "Broadline Retail",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.03,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "APTV",
-      "company": "Aptiv",
-      "sector": "Consumer Discretionary",
-      "industry": "Automotive Parts & Equipment",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.33,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BAX",
-      "company": "Baxter International",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.52,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BIIB",
-      "company": "Biogen",
-      "sector": "Health Care",
-      "industry": "Biotechnology",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.31,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BLDR",
-      "company": "Builders FirstSource",
-      "sector": "Industrials",
-      "industry": "Building Products",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.14,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BMY",
-      "company": "Bristol Myers Squibb",
-      "sector": "Health Care",
-      "industry": "Pharmaceuticals",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.68,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CAH",
-      "company": "Cardinal Health",
-      "sector": "Health Care",
-      "industry": "Health Care Distributors",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.92,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CI",
-      "company": "Cigna",
-      "sector": "Health Care",
-      "industry": "Health Care Services",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 7.46,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CMCSA",
-      "company": "Comcast",
-      "sector": "Communication Services",
-      "industry": "Cable & Satellite",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.01,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CMS",
-      "company": "CMS Energy",
-      "sector": "Utilities",
-      "industry": "Multi-Utilities",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.16,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "COIN",
-      "company": "Coinbase",
-      "sector": "Financials",
-      "industry": "Financial Exchanges & Data",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": -0.21,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DTE",
-      "company": "DTE Energy",
-      "sector": "Utilities",
-      "industry": "Multi-Utilities",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.49,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DXCM",
-      "company": "Dexcom",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.66,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EL",
-      "company": "Est\u00e9e Lauder Companies (The)",
-      "sector": "Consumer Staples",
-      "industry": "Personal Care Products",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.51,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EME",
-      "company": "Emcor",
-      "sector": "Industrials",
-      "industry": "Construction & Engineering",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 8.31,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ERIE",
-      "company": "Erie Indemnity",
-      "sector": "Financials",
-      "industry": "Insurance Brokers",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.41,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EW",
-      "company": "Edwards Lifesciences",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.73,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FOX",
-      "company": "Fox Corporation (Class B)",
-      "sector": "Communication Services",
-      "industry": "Broadcasting",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.04,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FOXA",
-      "company": "Fox Corporation (Class A)",
-      "sector": "Communication Services",
-      "industry": "Broadcasting",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.99,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FSLR",
-      "company": "First Solar",
-      "sector": "Information Technology",
-      "industry": "Semiconductors",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.59,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GDDY",
-      "company": "GoDaddy",
-      "sector": "Information Technology",
-      "industry": "Internet Services & Infrastructure",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.81,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GILD",
-      "company": "Gilead Sciences",
-      "sector": "Health Care",
-      "industry": "Biotechnology",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.15,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HII",
-      "company": "Huntington Ingalls Industries",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.44,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HSY",
-      "company": "Hershey Company (The)",
-      "sector": "Consumer Staples",
-      "industry": "Packaged Foods & Meats",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HWM",
-      "company": "Howmet Aerospace",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.36,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ICE",
-      "company": "Intercontinental Exchange",
-      "sector": "Financials",
-      "industry": "Financial Exchanges & Data",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.9,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "IP",
-      "company": "International Paper",
-      "sector": "Materials",
-      "industry": "Paper & Plastic Packaging Products & Materials",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.33,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "IR",
-      "company": "Ingersoll Rand",
-      "sector": "Industrials",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.85,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "KIM",
-      "company": "Kimco Realty",
-      "sector": "Real Estate",
-      "industry": "Retail REITs",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.46,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "KMB",
-      "company": "Kimberly-Clark",
-      "sector": "Consumer Staples",
-      "industry": "Household Products",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.73,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "LHX",
-      "company": "L3Harris",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.01,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MA",
-      "company": "Mastercard",
-      "sector": "Financials",
-      "industry": "Transaction & Payment Processing Services",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 5.12,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MPWR",
-      "company": "Monolithic Power Systems",
-      "sector": "Information Technology",
-      "industry": "Semiconductors",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 6.5,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MRK",
-      "company": "Merck & Co.",
-      "sector": "Health Care",
-      "industry": "Pharmaceuticals",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.27,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MSI",
-      "company": "Motorola Solutions",
-      "sector": "Information Technology",
-      "industry": "Communications Equipment",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.99,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PWR",
-      "company": "Quanta Services",
-      "sector": "Industrials",
-      "industry": "Construction & Engineering",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.56,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "RDDT",
-      "company": "Reddit",
-      "sector": "Communication Services",
-      "industry": "Interactive Media & Services",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.33,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "RMD",
-      "company": "ResMed|",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.73,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "RSG",
-      "company": "Republic Services",
-      "sector": "Industrials",
-      "industry": "Environmental & Facilities Services",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.92,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SO",
-      "company": "Southern Company",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.65,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SPGI",
-      "company": "S&P Global",
-      "sector": "Financials",
-      "industry": "Financial Exchanges & Data",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.43,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SYK",
-      "company": "Stryker Corporation",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.62,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TT",
-      "company": "Trane Technologies",
-      "sector": "Industrials",
-      "industry": "Building Products",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.74,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "VICI",
-      "company": "Vici Properties",
-      "sector": "Real Estate",
-      "industry": "Hotel & Resort REITs",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.61,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "VMC",
-      "company": "Vulcan Materials Company",
-      "sector": "Materials",
-      "industry": "Construction Materials",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.98,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WDC",
-      "company": "Western Digital",
-      "sector": "Information Technology",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.97,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WEC",
-      "company": "WEC Energy Group",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.91,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WTW",
-      "company": "Willis Towers Watson",
-      "sector": "Financials",
-      "industry": "Insurance Brokers",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.61,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WY",
-      "company": "Weyerhaeuser",
-      "sector": "Real Estate",
-      "industry": "Timber REITs",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.08,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "XEL",
-      "company": "Xcel Energy",
-      "sector": "Utilities",
-      "industry": "Multi-Utilities",
-      "report_date": "2026-10-29",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.35,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ABBV",
-      "company": "AbbVie",
-      "sector": "Health Care",
-      "industry": "Biotechnology",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.86,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AON",
-      "company": "Aon plc",
-      "sector": "Financials",
-      "industry": "Insurance Brokers",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.39,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CBOE",
-      "company": "Cboe Global Markets",
-      "sector": "Financials",
-      "industry": "Financial Exchanges & Data",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.36,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CHD",
-      "company": "Church & Dwight",
-      "sector": "Consumer Staples",
-      "industry": "Household Products",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.9,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CHTR",
-      "company": "Charter Communications",
-      "sector": "Communication Services",
-      "industry": "Cable & Satellite",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 10.13,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CL",
-      "company": "Colgate-Palmolive",
-      "sector": "Consumer Staples",
-      "industry": "Household Products",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.92,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CVX",
-      "company": "Chevron Corporation",
-      "sector": "Energy",
-      "industry": "Integrated Oil & Gas",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.89,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "D",
-      "company": "Dominion Energy",
-      "sector": "Utilities",
-      "industry": "Multi-Utilities",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.19,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FRT",
-      "company": "Federal Realty Investment Trust",
-      "sector": "Real Estate",
-      "industry": "Retail REITs",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.86,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GWW",
-      "company": "W. W. Grainger",
-      "sector": "Industrials",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 11.61,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "LIN",
-      "company": "Linde plc",
-      "sector": "Materials",
-      "industry": "Industrial Gases",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.52,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "LYB",
-      "company": "LyondellBasell",
-      "sector": "Materials",
-      "industry": "Specialty Chemicals",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.77,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TROW",
-      "company": "T. Rowe Price",
-      "sector": "Financials",
-      "industry": "Asset Management & Custody Banks",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.62,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "XOM",
-      "company": "ExxonMobil",
-      "sector": "Energy",
-      "industry": "Integrated Oil & Gas",
-      "report_date": "2026-10-30",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.78,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ARES",
-      "company": "Ares Management",
-      "sector": "Financials",
-      "industry": "Asset Management & Custody Banks",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.34,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CLX",
-      "company": "Clorox",
-      "sector": "Consumer Staples",
-      "industry": "Household Products",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.99,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FANG",
-      "company": "Diamondback Energy",
-      "sector": "Energy",
-      "industry": "Oil & Gas Exploration & Production",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.66,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "IDXX",
-      "company": "Idexx Laboratories",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.7,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "KVUE",
-      "company": "Kenvue",
-      "sector": "Consumer Staples",
-      "industry": "Personal Care Products",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.28,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "L",
-      "company": "Loews Corporation",
-      "sector": "Financials",
-      "industry": "Multi-line Insurance",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": null,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "O",
-      "company": "Realty Income",
-      "sector": "Real Estate",
-      "industry": "Retail REITs",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ON",
-      "company": "ON Semiconductor",
-      "sector": "Information Technology",
-      "industry": "Semiconductors",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.9,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PEG",
-      "company": "Public Service Enterprise Group",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.19,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PLTR",
-      "company": "Palantir Technologies",
-      "sector": "Information Technology",
-      "industry": "Application Software",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.33,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PNW",
-      "company": "Pinnacle West Capital",
-      "sector": "Utilities",
-      "industry": "Multi-Utilities",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SBAC",
-      "company": "SBA Communications",
-      "sector": "Real Estate",
-      "industry": "Telecom Tower REITs",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.93,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SPG",
-      "company": "Simon Property Group",
-      "sector": "Real Estate",
-      "industry": "Retail REITs",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.32,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "VRTX",
-      "company": "Vertex Pharmaceuticals",
-      "sector": "Health Care",
-      "industry": "Biotechnology",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.4,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WMB",
-      "company": "Williams Companies",
-      "sector": "Energy",
-      "industry": "Oil & Gas Storage & Transportation",
-      "report_date": "2026-11-02",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.56,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ADM",
-      "company": "Archer Daniels Midland",
-      "sector": "Consumer Staples",
-      "industry": "Agricultural Products & Services",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.52,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AES",
-      "company": "AES Corporation",
-      "sector": "Utilities",
-      "industry": "Independent Power Producers & Energy Traders",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.6,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AFL",
-      "company": "Aflac",
-      "sector": "Financials",
-      "industry": "Life & Health Insurance",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.81,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AIG",
-      "company": "American International Group",
-      "sector": "Financials",
-      "industry": "Multi-line Insurance",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.8,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AIZ",
-      "company": "Assurant",
-      "sector": "Financials",
-      "industry": "Multi-line Insurance",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.57,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AMD",
-      "company": "Advanced Micro Devices",
-      "sector": "Information Technology",
-      "industry": "Semiconductors",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.64,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AMGN",
-      "company": "Amgen",
-      "sector": "Health Care",
-      "industry": "Biotechnology",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 5.69,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ANET",
-      "company": "Arista Networks",
-      "sector": "Information Technology",
-      "industry": "Communications Equipment",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.97,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "APO",
-      "company": "Apollo Global Management",
-      "sector": "Financials",
-      "industry": "Asset Management & Custody Banks",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.12,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AXON",
-      "company": "Axon Enterprise",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.48,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BALL",
-      "company": "Ball Corporation",
-      "sector": "Materials",
-      "industry": "Metal, Glass & Plastic Containers",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.05,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BR",
-      "company": "Broadridge Financial Solutions",
-      "sector": "Industrials",
-      "industry": "Data Processing & Outsourced Services",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.37,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CDW",
-      "company": "CDW Corporation",
-      "sector": "Information Technology",
-      "industry": "Technology Distributors",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.77,
-      "currency": "USD",
-      "timing": "unspecified"
+      "period": "Sep/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.83,
+      "actual_eps": 3.03,
+      "surprise": 7.0671,
+      "analysts": 5,
+      "prices": {
+        "base": 181.51,
+        "day1": {
+          "date": "2026-10-15",
+          "close": 182.1,
+          "change": 0.3251
+        },
+        "day5": {
+          "date": "2026-10-21",
+          "close": 187.01,
+          "change": 3.0301
+        }
+      }
     },
     {
       "ticker": "CTVA",
       "company": "Corteva",
       "sector": "Materials",
-      "industry": "Fertilizers & Agricultural Chemicals",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": -0.41,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ES",
-      "company": "Eversource Energy",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.02,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ETN",
-      "company": "Eaton Corporation",
-      "sector": "Industrials",
-      "industry": "Electrical Components & Equipment",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.53,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EXC",
-      "company": "Exelon",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.86,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EXPD",
-      "company": "Expeditors International",
-      "sector": "Industrials",
-      "industry": "Air Freight & Logistics",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.12,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GPN",
-      "company": "Global Payments",
-      "sector": "Financials",
-      "industry": "Transaction & Payment Processing Services",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.57,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HSIC",
-      "company": "Henry Schein",
-      "sector": "Health Care",
-      "industry": "Health Care Distributors",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.34,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "IFF",
-      "company": "International Flavors & Fragrances",
-      "sector": "Materials",
-      "industry": "Specialty Chemicals",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.8,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "IT",
-      "company": "Gartner",
-      "sector": "Information Technology",
-      "industry": "IT Consulting & Other Services",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.86,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "JKHY",
-      "company": "Jack Henry & Associates",
-      "sector": "Financials",
-      "industry": "Transaction & Payment Processing Services",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "LDOS",
-      "company": "Leidos",
-      "sector": "Industrials",
-      "industry": "Diversified Support Services",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.0,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "LITE",
-      "company": "Lumentum",
-      "sector": "Information Technology",
-      "industry": "Communications Equipment",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.82,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "LYV",
-      "company": "Live Nation Entertainment",
-      "sector": "Communication Services",
-      "industry": "Movies & Entertainment",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.67,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MAR",
-      "company": "Marriott International",
-      "sector": "Consumer Discretionary",
-      "industry": "Hotels, Resorts & Cruise Lines",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.84,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MLM",
-      "company": "Martin Marietta Materials",
-      "sector": "Materials",
-      "industry": "Construction Materials",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 6.6,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MOS",
-      "company": "Mosaic Company (The)",
-      "sector": "Materials",
-      "industry": "Fertilizers & Agricultural Chemicals",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
+      "report_date": "2026-11-11",
+      "period": "Sep/2026",
+      "timing": "unspecified",
       "eps_estimate": 0.09,
-      "currency": "USD",
-      "timing": "unspecified"
+      "actual_eps": -0.04,
+      "surprise": -144.4444,
+      "analysts": 4,
+      "prices": {
+        "base": 12.14,
+        "day1": {
+          "date": "2026-11-12",
+          "close": 9.19,
+          "change": -24.2998
+        },
+        "day5": {
+          "date": "2026-11-18",
+          "close": 8.36,
+          "change": -31.1367
+        }
+      }
     },
     {
-      "ticker": "MPC",
-      "company": "Marathon Petroleum",
-      "sector": "Energy",
-      "industry": "Oil & Gas Refining & Marketing",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 18.99,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NCLH",
-      "company": "Norwegian Cruise Line Holdings",
-      "sector": "Consumer Discretionary",
-      "industry": "Hotels, Resorts & Cruise Lines",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.83,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PFE",
-      "company": "Pfizer",
-      "sector": "Health Care",
-      "industry": "Pharmaceuticals",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.79,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PSKY",
-      "company": "Paramount Skydance Corporation",
-      "sector": "Communication Services",
-      "industry": "Movies & Entertainment",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.22,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SMCI",
-      "company": "Supermicro",
+      "ticker": "AMAT",
+      "company": "Applied Materials",
       "sector": "Information Technology",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.95,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SWK",
-      "company": "Stanley Black & Decker",
-      "sector": "Industrials",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.53,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TAP",
-      "company": "Molson Coors Beverage Company",
-      "sector": "Consumer Staples",
-      "industry": "Brewers",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.5,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "UBER",
-      "company": "Uber",
-      "sector": "Industrials",
-      "industry": "Passenger Ground Transportation",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.09,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WAT",
-      "company": "Waters Corporation",
-      "sector": "Health Care",
-      "industry": "Life Sciences Tools & Services",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.01,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "YUM",
-      "company": "Yum! Brands",
-      "sector": "Consumer Discretionary",
-      "industry": "Restaurants",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.56,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ZTS",
-      "company": "Zoetis",
-      "sector": "Health Care",
-      "industry": "Pharmaceuticals",
-      "report_date": "2026-11-03",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.52,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ADP",
-      "company": "Automatic Data Processing",
-      "sector": "Industrials",
-      "industry": "Human Resource & Employment Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.78,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AEE",
-      "company": "Ameren",
-      "sector": "Utilities",
-      "industry": "Multi-Utilities",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.27,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AEP",
-      "company": "American Electric Power",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.01,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ALB",
-      "company": "Albemarle Corporation",
-      "sector": "Materials",
-      "industry": "Specialty Chemicals",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.55,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ALGN",
-      "company": "Align Technology",
-      "sector": "Health Care",
-      "industry": "Health Care Supplies",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.34,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ALL",
-      "company": "Allstate",
-      "sector": "Financials",
-      "industry": "Property & Casualty Insurance",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 6.63,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AMCR",
-      "company": "Amcor",
-      "sector": "Materials",
-      "industry": "Paper & Plastic Packaging Products & Materials",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.96,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "APA",
-      "company": "APA Corporation",
-      "sector": "Energy",
-      "industry": "Oil & Gas Exploration & Production",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.18,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "APP",
-      "company": "AppLovin",
-      "sector": "Communication Services",
-      "industry": "Advertising",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.95,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ATO",
-      "company": "Atmos Energy",
-      "sector": "Utilities",
-      "industry": "Gas Utilities",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.2,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AWK",
-      "company": "American Water Works",
-      "sector": "Utilities",
-      "industry": "Water Utilities",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BA",
-      "company": "Boeing",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": -0.15,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BG",
-      "company": "Bunge Global",
-      "sector": "Consumer Staples",
-      "industry": "Agricultural Products & Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.45,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CAT",
-      "company": "Caterpillar Inc.",
-      "sector": "Industrials",
-      "industry": "Construction Machinery & Heavy Transportation Equipment",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 6.95,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CF",
-      "company": "CF Industries",
-      "sector": "Materials",
-      "industry": "Fertilizers & Agricultural Chemicals",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.97,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CHRW",
-      "company": "C.H. Robinson",
-      "sector": "Industrials",
-      "industry": "Air Freight & Logistics",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.65,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "COHR",
-      "company": "Coherent Corp.",
-      "sector": "Information Technology",
-      "industry": "Electronic Components",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.77,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "COR",
-      "company": "Cencora",
-      "sector": "Health Care",
-      "industry": "Health Care Distributors",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.51,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CPAY",
-      "company": "Corpay",
-      "sector": "Financials",
-      "industry": "Transaction & Payment Processing Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 6.72,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CRH",
-      "company": "CRH plc",
-      "sector": "Materials",
-      "industry": "Construction Materials",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.23,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CRL",
-      "company": "Charles River Laboratories",
-      "sector": "Health Care",
-      "industry": "Life Sciences Tools & Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.96,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CTSH",
-      "company": "Cognizant",
-      "sector": "Information Technology",
-      "industry": "IT Consulting & Other Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.44,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CVNA",
-      "company": "Carvana",
-      "sector": "Consumer Discretionary",
-      "industry": "Automotive Retail",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.5,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CVS",
-      "company": "CVS Health",
-      "sector": "Health Care",
-      "industry": "Health Care Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.61,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DASH",
-      "company": "DoorDash",
-      "sector": "Consumer Discretionary",
-      "industry": "Specialized Consumer Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.83,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DVA",
-      "company": "DaVita",
-      "sector": "Health Care",
-      "industry": "Health Care Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.78,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DVN",
-      "company": "Devon Energy",
-      "sector": "Energy",
-      "industry": "Oil & Gas Exploration & Production",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.2,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EBAY",
-      "company": "eBay Inc.",
-      "sector": "Consumer Discretionary",
-      "industry": "Broadline Retail",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EMR",
-      "company": "Emerson Electric",
-      "sector": "Industrials",
-      "industry": "Electrical Components & Equipment",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.84,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EQIX",
-      "company": "Equinix",
-      "sector": "Real Estate",
-      "industry": "Data Center REITs",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 9.28,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ESS",
-      "company": "Essex Property Trust",
-      "sector": "Real Estate",
-      "industry": "Multi-Family Residential REITs",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.0,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ETR",
-      "company": "Entergy",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.65,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EXR",
-      "company": "Extra Space Storage",
-      "sector": "Real Estate",
-      "industry": "Self-Storage REITs",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.1,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FICO",
-      "company": "Fair Isaac",
-      "sector": "Information Technology",
-      "industry": "Application Software",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 9.44,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FIS",
-      "company": "Fidelity National Information Services",
-      "sector": "Financials",
-      "industry": "Transaction & Payment Processing Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.6,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FISV",
-      "company": "Fiserv",
-      "sector": "Financials",
-      "industry": "Transaction & Payment Processing Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.74,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FLEX",
-      "company": "Flex Ltd.",
-      "sector": "Information Technology",
-      "industry": "Electronic Manufacturing Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.97,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FTNT",
-      "company": "Fortinet",
-      "sector": "Information Technology",
-      "industry": "Systems Software",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.76,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "FTV",
-      "company": "Fortive",
-      "sector": "Industrials",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.7,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GEHC",
-      "company": "GE HealthCare",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.21,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GNRC",
-      "company": "Generac",
-      "sector": "Industrials",
-      "industry": "Heavy Electrical Equipment",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.4,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GOOG",
-      "company": "Alphabet Inc. (Class C)",
-      "sector": "Communication Services",
-      "industry": "Interactive Media & Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.93,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GOOGL",
-      "company": "Alphabet Inc. (Class A)",
-      "sector": "Communication Services",
-      "industry": "Interactive Media & Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.93,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GRMN",
-      "company": "Garmin",
-      "sector": "Consumer Discretionary",
-      "industry": "Consumer Electronics",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.38,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HONA",
-      "company": "Honeywell Aerospace",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.0,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HOOD",
-      "company": "Robinhood Markets",
-      "sector": "Financials",
-      "industry": "Investment Banking & Brokerage",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.52,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HST",
-      "company": "Host Hotels & Resorts",
-      "sector": "Real Estate",
-      "industry": "Hotel & Resort REITs",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.38,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "HUM",
-      "company": "Humana",
-      "sector": "Health Care",
-      "industry": "Managed Health Care",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.0,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "IEX",
-      "company": "IDEX Corporation",
-      "sector": "Industrials",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.23,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "INVH",
-      "company": "Invitation Homes",
-      "sector": "Real Estate",
-      "industry": "Single-Family Residential REITs",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.47,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "IRM",
-      "company": "Iron Mountain",
-      "sector": "Real Estate",
-      "industry": "Other Specialized REITs",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.35,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "JCI",
-      "company": "Johnson Controls",
-      "sector": "Industrials",
-      "industry": "Building Products",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.58,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "KHC",
-      "company": "Kraft Heinz",
-      "sector": "Consumer Staples",
-      "industry": "Packaged Foods & Meats",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.43,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "KLAC",
-      "company": "KLA Corporation",
-      "sector": "Information Technology",
-      "industry": "Semiconductor Materials & Equipment",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.17,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MAA",
-      "company": "Mid-America Apartment Communities",
-      "sector": "Real Estate",
-      "industry": "Multi-Family Residential REITs",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.1,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MAS",
-      "company": "Masco",
-      "sector": "Industrials",
-      "industry": "Building Products",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.01,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MCD",
-      "company": "McDonald's",
-      "sector": "Consumer Discretionary",
-      "industry": "Restaurants",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.39,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MCK",
-      "company": "McKesson Corporation",
-      "sector": "Health Care",
-      "industry": "Health Care Distributors",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 10.75,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MET",
-      "company": "MetLife",
-      "sector": "Financials",
-      "industry": "Life & Health Insurance",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.55,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "META",
-      "company": "Meta Platforms",
-      "sector": "Communication Services",
-      "industry": "Interactive Media & Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 6.33,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MGM",
-      "company": "MGM Resorts",
-      "sector": "Consumer Discretionary",
-      "industry": "Casinos & Gaming",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.27,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MSFT",
-      "company": "Microsoft",
-      "sector": "Information Technology",
-      "industry": "Systems Software",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.67,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NI",
-      "company": "NiSource",
-      "sector": "Utilities",
-      "industry": "Multi-Utilities",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.2,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NOW",
-      "company": "ServiceNow",
-      "sector": "Information Technology",
-      "industry": "Systems Software",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.57,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ODFL",
-      "company": "Old Dominion",
-      "sector": "Industrials",
-      "industry": "Cargo Ground Transportation",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.6,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "OTIS",
-      "company": "Otis Worldwide",
-      "sector": "Industrials",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.99,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PPL",
-      "company": "PPL Corporation",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.52,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PRU",
-      "company": "Prudential Financial",
-      "sector": "Financials",
-      "industry": "Life & Health Insurance",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.45,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PSA",
-      "company": "Public Storage",
-      "sector": "Real Estate",
-      "industry": "Self-Storage REITs",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.3,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PSX",
-      "company": "Phillips 66",
-      "sector": "Energy",
-      "industry": "Oil & Gas Refining & Marketing",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 8.73,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PTC",
-      "company": "PTC Inc.",
-      "sector": "Information Technology",
-      "industry": "Application Software",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.61,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "QCOM",
-      "company": "Qualcomm",
-      "sector": "Information Technology",
-      "industry": "Semiconductors",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.47,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ROL",
-      "company": "Rollins, Inc.",
-      "sector": "Industrials",
-      "industry": "Environmental & Facilities Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.35,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SBUX",
-      "company": "Starbucks",
-      "sector": "Consumer Discretionary",
-      "industry": "Restaurants",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.71,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SRE",
-      "company": "Sempra",
-      "sector": "Utilities",
-      "industry": "Multi-Utilities",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "STE",
-      "company": "Steris",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.68,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SW",
-      "company": "Smurfit Westrock",
-      "sector": "Materials",
-      "industry": "Paper & Plastic Packaging Products & Materials",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.6,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TECH",
-      "company": "Bio-Techne",
-      "sector": "Health Care",
-      "industry": "Life Sciences Tools & Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.4,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TEL",
-      "company": "TE Connectivity",
-      "sector": "Information Technology",
-      "industry": "Electronic Manufacturing Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.07,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TKO",
-      "company": "TKO Group Holdings",
-      "sector": "Communication Services",
-      "industry": "Movies & Entertainment",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.42,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TPL",
-      "company": "Texas Pacific Land Corporation",
-      "sector": "Energy",
-      "industry": "Oil & Gas Exploration & Production",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.35,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TRGP",
-      "company": "Targa Resources",
-      "sector": "Energy",
-      "industry": "Oil & Gas Storage & Transportation",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.66,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TRMB",
-      "company": "Trimble Inc.",
-      "sector": "Information Technology",
-      "industry": "Application Software",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.72,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TYL",
-      "company": "Tyler Technologies",
-      "sector": "Information Technology",
-      "industry": "Application Software",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.7,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "UDR",
-      "company": "UDR, Inc.",
-      "sector": "Real Estate",
-      "industry": "Multi-Family Residential REITs",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.64,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "VRSK",
-      "company": "Verisk Analytics",
-      "sector": "Industrials",
-      "industry": "Research & Consulting Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.92,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "VTR",
-      "company": "Ventas",
-      "sector": "Real Estate",
-      "industry": "Health Care REITs",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.98,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "VZ",
-      "company": "Verizon",
-      "sector": "Communication Services",
-      "industry": "Integrated Telecommunication Services",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.29,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ZBH",
-      "company": "Zimmer Biomet",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-11-04",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.89,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ABNB",
-      "company": "Airbnb",
-      "sector": "Consumer Discretionary",
-      "industry": "Hotels, Resorts & Cruise Lines",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.88,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "AKAM",
-      "company": "Akamai Technologies",
-      "sector": "Information Technology",
-      "industry": "Internet Services & Infrastructure",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.93,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "APD",
-      "company": "Air Products",
-      "sector": "Materials",
-      "industry": "Industrial Gases",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.6,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BDX",
-      "company": "Becton Dickinson",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
+      "report_date": "2026-11-12",
+      "period": "Oct/2026",
+      "timing": "unspecified",
       "eps_estimate": 4.06,
-      "currency": "USD",
-      "timing": "unspecified"
+      "actual_eps": 4.16,
+      "surprise": 2.4631,
+      "analysts": 10,
+      "prices": {
+        "base": 380.95,
+        "day1": {
+          "date": "2026-11-13",
+          "close": 370.5,
+          "change": -2.7431
+        },
+        "day5": {
+          "date": "2026-11-19",
+          "close": 338.93,
+          "change": -11.0303
+        }
+      }
     },
     {
-      "ticker": "CMI",
-      "company": "Cummins",
-      "sector": "Industrials",
-      "industry": "Construction Machinery & Heavy Transportation Equipment",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 8.46,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "COP",
-      "company": "ConocoPhillips",
-      "sector": "Energy",
-      "industry": "Oil & Gas Exploration & Production",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.58,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CPT",
-      "company": "Camden Property Trust",
-      "sector": "Real Estate",
-      "industry": "Multi-Family Residential REITs",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.69,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DD",
-      "company": "DuPont",
-      "sector": "Industrials",
-      "industry": "Industrial Conglomerates",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.87,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DDOG",
-      "company": "Datadog",
+      "ticker": "CSCO",
+      "company": "Cisco",
       "sector": "Information Technology",
-      "industry": "Application Software",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.18,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "DUK",
-      "company": "Duke Energy",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.89,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ECHO",
-      "company": "EchoStar",
-      "sector": "Communication Services",
-      "industry": "Wireless Telecommunication Services",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.0,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ED",
-      "company": "Consolidated Edison",
-      "sector": "Utilities",
-      "industry": "Multi-Utilities",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.15,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EOG",
-      "company": "EOG Resources",
-      "sector": "Energy",
-      "industry": "Oil & Gas Exploration & Production",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.28,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EVRG",
-      "company": "Evergy",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.17,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "EXPE",
-      "company": "Expedia Group",
-      "sector": "Consumer Discretionary",
-      "industry": "Hotels, Resorts & Cruise Lines",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 8.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "GEN",
-      "company": "Gen Digital",
-      "sector": "Information Technology",
-      "industry": "Systems Software",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.65,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "LNT",
-      "company": "Alliant Energy",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.21,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MCHP",
-      "company": "Microchip Technology",
-      "sector": "Information Technology",
-      "industry": "Semiconductors",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.8,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MNST",
-      "company": "Monster Beverage",
-      "sector": "Consumer Staples",
-      "industry": "Soft Drinks & Non-alcoholic Beverages",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.29,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MRNA",
-      "company": "Moderna",
-      "sector": "Health Care",
-      "industry": "Biotechnology",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": -1.08,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "MTD",
-      "company": "Mettler Toledo",
-      "sector": "Health Care",
-      "industry": "Life Sciences Tools & Services",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 12.11,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NRG",
-      "company": "NRG Energy",
-      "sector": "Utilities",
-      "industry": "Independent Power Producers & Energy Traders",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.65,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NWS",
-      "company": "News Corp (Class B)",
-      "sector": "Communication Services",
-      "industry": "Publishing",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.27,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "NWSA",
-      "company": "News Corp (Class A)",
-      "sector": "Communication Services",
-      "industry": "Publishing",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.27,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PH",
-      "company": "Parker Hannifin",
-      "sector": "Industrials",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 8.1,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "PODD",
-      "company": "Insulet Corporation",
-      "sector": "Health Care",
-      "industry": "Health Care Equipment",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.59,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "RL",
-      "company": "Ralph Lauren Corporation",
-      "sector": "Consumer Discretionary",
-      "industry": "Apparel, Accessories & Luxury Goods",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 4.21,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "ROK",
-      "company": "Rockwell Automation",
-      "sector": "Industrials",
-      "industry": "Electrical Components & Equipment",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.52,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SNDK",
-      "company": "Sandisk",
-      "sector": "Information Technology",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 45.22,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "SOLV",
-      "company": "Solventum",
-      "sector": "Health Care",
-      "industry": "Health Care Technology",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.37,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TPR",
-      "company": "Tapestry, Inc.",
-      "sector": "Consumer Discretionary",
-      "industry": "Apparel, Accessories & Luxury Goods",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.55,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TTD",
-      "company": "Trade Desk (The)",
-      "sector": "Communication Services",
-      "industry": "Advertising",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.08,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "TTWO",
-      "company": "Take-Two Interactive",
-      "sector": "Communication Services",
-      "industry": "Interactive Home Entertainment",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.4,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "VST",
-      "company": "Vistra Corp.",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 2.85,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "VTRS",
-      "company": "Viatris",
-      "sector": "Health Care",
-      "industry": "Pharmaceuticals",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.67,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WBD",
-      "company": "Warner Bros. Discovery",
-      "sector": "Communication Services",
-      "industry": "Broadcasting",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.02,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "WYNN",
-      "company": "Wynn Resorts",
-      "sector": "Consumer Discretionary",
-      "industry": "Casinos & Gaming",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.88,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "XYZ",
-      "company": "Block, Inc.",
-      "sector": "Financials",
-      "industry": "Transaction & Payment Processing Services",
-      "report_date": "2026-11-05",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.67,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "BEN",
-      "company": "Franklin Resources",
-      "sector": "Financials",
-      "industry": "Asset Management & Custody Banks",
-      "report_date": "2026-11-06",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.75,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "CEG",
-      "company": "Constellation Energy",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "report_date": "2026-11-06",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 3.96,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "KKR",
-      "company": "KKR & Co.",
-      "sector": "Financials",
-      "industry": "Asset Management & Custody Banks",
-      "report_date": "2026-11-06",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.42,
-      "currency": "USD",
-      "timing": "unspecified"
-    },
-    {
-      "ticker": "OXY",
-      "company": "Occidental Petroleum",
-      "sector": "Energy",
-      "industry": "Oil & Gas Exploration & Production",
-      "report_date": "2026-11-09",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 1.37,
-      "currency": "USD",
-      "timing": "unspecified"
+      "report_date": "2026-11-12",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.15,
+      "actual_eps": 1.21,
+      "surprise": 5.2174,
+      "analysts": 8,
+      "prices": {
+        "base": 102.01,
+        "day1": {
+          "date": "2026-11-13",
+          "close": 95.64,
+          "change": -6.2445
+        },
+        "day5": {
+          "date": "2026-11-19",
+          "close": 94.7,
+          "change": -7.166
+        }
+      }
     },
     {
       "ticker": "TSN",
       "company": "Tyson Foods",
       "sector": "Consumer Staples",
-      "industry": "Packaged Foods & Meats",
-      "report_date": "2026-11-09",
-      "fiscal_date_ending": "2026-09-30",
-      "eps_estimate": 0.82,
-      "currency": "USD",
-      "timing": "unspecified"
+      "report_date": "2026-11-16",
+      "period": "Sep/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.65,
+      "actual_eps": 0.61,
+      "surprise": -6.1538,
+      "analysts": 4,
+      "prices": {
+        "base": 63.95,
+        "day1": {
+          "date": "2026-11-17",
+          "close": 63.65,
+          "change": -0.4691
+        },
+        "day5": {
+          "date": "2026-11-23",
+          "close": 62.95,
+          "change": -1.5637
+        }
+      }
+    },
+    {
+      "ticker": "DIS",
+      "company": "Walt Disney Company (The)",
+      "sector": "Communication Services",
+      "report_date": "2026-11-17",
+      "period": "Sep/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.67,
+      "actual_eps": 1.77,
+      "surprise": 5.988,
+      "analysts": 9,
+      "prices": {
+        "base": 116.94,
+        "day1": {
+          "date": "2026-11-18",
+          "close": 122.36,
+          "change": 4.6349
+        },
+        "day5": {
+          "date": "2026-11-24",
+          "close": 122.51,
+          "change": 4.7631
+        }
+      }
+    },
+    {
+      "ticker": "HD",
+      "company": "Home Depot (The)",
+      "sector": "Consumer Discretionary",
+      "report_date": "2026-11-17",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 3.86,
+      "actual_eps": 3.86,
+      "surprise": 0,
+      "analysts": 11,
+      "prices": {
+        "base": 339.01,
+        "day1": {
+          "date": "2026-11-18",
+          "close": 337.64,
+          "change": -0.4041
+        },
+        "day5": {
+          "date": "2026-11-24",
+          "close": 353.69,
+          "change": 4.3303
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "company": "Nvidia",
+      "sector": "Information Technology",
+      "report_date": "2026-11-17",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.47,
+      "actual_eps": 2.68,
+      "surprise": 8.502,
+      "analysts": 14,
+      "prices": {
+        "base": 155.46,
+        "day1": {
+          "date": "2026-11-18",
+          "close": 150.96,
+          "change": -2.8946
+        },
+        "day5": {
+          "date": "2026-11-24",
+          "close": 155.38,
+          "change": -0.0515
+        }
+      }
+    },
+    {
+      "ticker": "LOW",
+      "company": "Lowe's",
+      "sector": "Consumer Discretionary",
+      "report_date": "2026-11-18",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.86,
+      "actual_eps": 3.1,
+      "surprise": 8.3916,
+      "analysts": 11,
+      "prices": {
+        "base": 222.78,
+        "day1": {
+          "date": "2026-11-19",
+          "close": 219.14,
+          "change": -1.6339
+        },
+        "day5": {
+          "date": "2026-11-25",
+          "close": 235.65,
+          "change": 5.777
+        }
+      }
+    },
+    {
+      "ticker": "PANW",
+      "company": "Palo Alto Networks",
+      "sector": "Information Technology",
+      "report_date": "2026-11-18",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.52,
+      "actual_eps": 0.46,
+      "surprise": -11.5385,
+      "analysts": 16,
+      "prices": {
+        "base": 339.92,
+        "day1": {
+          "date": "2026-11-19",
+          "close": 361.73,
+          "change": 6.4162
+        },
+        "day5": {
+          "date": "2026-11-25",
+          "close": 356.14,
+          "change": 4.7717
+        }
+      }
+    },
+    {
+      "ticker": "TGT",
+      "company": "Target Corporation",
+      "sector": "Consumer Staples",
+      "report_date": "2026-11-18",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.05,
+      "actual_eps": 2.15,
+      "surprise": 4.878,
+      "analysts": 13,
+      "prices": {
+        "base": 165.93,
+        "day1": {
+          "date": "2026-11-19",
+          "close": 167.46,
+          "change": 0.9221
+        },
+        "day5": {
+          "date": "2026-11-25",
+          "close": 172.22,
+          "change": 3.7908
+        }
+      }
+    },
+    {
+      "ticker": "TJX",
+      "company": "TJX Companies",
+      "sector": "Consumer Discretionary",
+      "report_date": "2026-11-18",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.33,
+      "actual_eps": 1.34,
+      "surprise": 0.7519,
+      "analysts": 7,
+      "prices": {
+        "base": 140.3,
+        "day1": {
+          "date": "2026-11-19",
+          "close": 139.41,
+          "change": -0.6344
+        },
+        "day5": {
+          "date": "2026-11-25",
+          "close": 146.09,
+          "change": 4.1269
+        }
+      }
+    },
+    {
+      "ticker": "INTU",
+      "company": "Intuit",
+      "sector": "Information Technology",
+      "report_date": "2026-11-19",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.47,
+      "actual_eps": 2.91,
+      "surprise": 17.8138,
+      "analysts": 9,
+      "prices": {
+        "base": 310.02,
+        "day1": {
+          "date": "2026-11-20",
+          "close": 270.44,
+          "change": -12.7669
+        },
+        "day5": {
+          "date": "2026-11-27",
+          "close": 271.94,
+          "change": -12.2831
+        }
+      }
+    },
+    {
+      "ticker": "KEYS",
+      "company": "Keysight Technologies",
+      "sector": "Information Technology",
+      "report_date": "2026-11-19",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 3.09,
+      "actual_eps": 3.36,
+      "surprise": 8.7379,
+      "analysts": 2,
+      "prices": {
+        "base": 281.42,
+        "day1": {
+          "date": "2026-11-20",
+          "close": 261.51,
+          "change": -7.0748
+        },
+        "day5": {
+          "date": "2026-11-27",
+          "close": 278.74,
+          "change": -0.9523
+        }
+      }
+    },
+    {
+      "ticker": "ROST",
+      "company": "Ross Stores",
+      "sector": "Consumer Discretionary",
+      "report_date": "2026-11-19",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.85,
+      "actual_eps": 1.91,
+      "surprise": 3.2432,
+      "analysts": 7,
+      "prices": {
+        "base": 219.88,
+        "day1": {
+          "date": "2026-11-20",
+          "close": 213.46,
+          "change": -2.9198
+        },
+        "day5": {
+          "date": "2026-11-27",
+          "close": 224.21,
+          "change": 1.9693
+        }
+      }
+    },
+    {
+      "ticker": "WMT",
+      "company": "Walmart",
+      "sector": "Consumer Staples",
+      "report_date": "2026-11-19",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.64,
+      "actual_eps": 0.65,
+      "surprise": 1.5625,
+      "analysts": 13,
+      "prices": {
+        "base": 126.04,
+        "day1": {
+          "date": "2026-11-20",
+          "close": 127.95,
+          "change": 1.5154
+        },
+        "day5": {
+          "date": "2026-11-27",
+          "close": 133.13,
+          "change": 5.6252
+        }
+      }
+    },
+    {
+      "ticker": "WSM",
+      "company": "Williams-Sonoma, Inc.",
+      "sector": "Consumer Discretionary",
+      "report_date": "2026-11-19",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.18,
+      "actual_eps": 2.19,
+      "surprise": 0.4587,
+      "analysts": 11,
+      "prices": {
+        "base": 220.66,
+        "day1": {
+          "date": "2026-11-20",
+          "close": 210.7,
+          "change": -4.5137
+        },
+        "day5": {
+          "date": "2026-11-27",
+          "close": 212.86,
+          "change": -3.5348
+        }
+      }
+    },
+    {
+      "ticker": "A",
+      "company": "Agilent Technologies",
+      "sector": "Health Care",
+      "report_date": "2026-11-23",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.72,
+      "actual_eps": 1.86,
+      "surprise": 8.1395,
+      "analysts": 7,
+      "prices": {
+        "base": 176.04,
+        "day1": {
+          "date": "2026-11-24",
+          "close": 183.52,
+          "change": 4.249
+        },
+        "day5": {
+          "date": "2026-12-01",
+          "close": 179.81,
+          "change": 2.1416
+        }
+      }
+    },
+    {
+      "ticker": "CRWD",
+      "company": "CrowdStrike",
+      "sector": "Information Technology",
+      "report_date": "2026-11-23",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0,
+      "actual_eps": 0.05,
+      "surprise": null,
+      "analysts": 13,
+      "prices": {
+        "base": 208.97,
+        "day1": {
+          "date": "2026-11-24",
+          "close": 210.86,
+          "change": 0.9044
+        },
+        "day5": {
+          "date": "2026-12-01",
+          "close": 232.97,
+          "change": 11.4849
+        }
+      }
+    },
+    {
+      "ticker": "HPE",
+      "company": "Hewlett Packard Enterprise",
+      "sector": "Information Technology",
+      "report_date": "2026-11-23",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.18,
+      "actual_eps": 1.37,
+      "surprise": 16.1017,
+      "analysts": 7,
+      "prices": {
+        "base": 48.02,
+        "day1": {
+          "date": "2026-11-24",
+          "close": 40.19,
+          "change": -16.3057
+        },
+        "day5": {
+          "date": "2026-12-01",
+          "close": 46.67,
+          "change": -2.8113
+        }
+      }
+    },
+    {
+      "ticker": "J",
+      "company": "Jacobs Solutions",
+      "sector": "Industrials",
+      "report_date": "2026-11-23",
+      "period": "Sep/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.11,
+      "actual_eps": 2.2,
+      "surprise": 4.2654,
+      "analysts": 3,
+      "prices": {
+        "base": 157.53,
+        "day1": {
+          "date": "2026-11-24",
+          "close": 151.98,
+          "change": -3.5231
+        },
+        "day5": {
+          "date": "2026-12-01",
+          "close": 150.15,
+          "change": -4.6848
+        }
+      }
+    },
+    {
+      "ticker": "ADI",
+      "company": "Analog Devices",
+      "sector": "Information Technology",
+      "report_date": "2026-11-24",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 3.89,
+      "actual_eps": 4.06,
+      "surprise": 4.3702,
+      "analysts": 10,
+      "prices": {
+        "base": 312.95,
+        "day1": {
+          "date": "2026-11-25",
+          "close": 333.11,
+          "change": 6.4419
+        },
+        "day5": {
+          "date": "2026-12-02",
+          "close": 351.77,
+          "change": 12.4045
+        }
+      }
+    },
+    {
+      "ticker": "ADSK",
+      "company": "Autodesk",
+      "sector": "Information Technology",
+      "report_date": "2026-11-24",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.27,
+      "actual_eps": 2.86,
+      "surprise": 25.9912,
+      "analysts": 10,
+      "prices": {
+        "base": 255.7,
+        "day1": {
+          "date": "2026-11-25",
+          "close": 246.79,
+          "change": -3.4846
+        },
+        "day5": {
+          "date": "2026-12-02",
+          "close": 246.87,
+          "change": -3.4533
+        }
+      }
+    },
+    {
+      "ticker": "BBY",
+      "company": "Best Buy",
+      "sector": "Consumer Discretionary",
+      "report_date": "2026-11-24",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.48,
+      "actual_eps": 1.62,
+      "surprise": 9.4595,
+      "analysts": 10,
+      "prices": {
+        "base": 99.62,
+        "day1": {
+          "date": "2026-11-25",
+          "close": 102.58,
+          "change": 2.9713
+        },
+        "day5": {
+          "date": "2026-12-02",
+          "close": 103.82,
+          "change": 4.216
+        }
+      }
+    },
+    {
+      "ticker": "DELL",
+      "company": "Dell Technologies",
+      "sector": "Information Technology",
+      "report_date": "2026-11-24",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 6.55,
+      "actual_eps": 9.16,
+      "surprise": 39.8473,
+      "analysts": 8,
+      "prices": {
+        "base": 295.28,
+        "day1": {
+          "date": "2026-11-25",
+          "close": 297.06,
+          "change": 0.6028
+        },
+        "day5": {
+          "date": "2026-12-02",
+          "close": 357.15,
+          "change": 20.953
+        }
+      }
+    },
+    {
+      "ticker": "DLTR",
+      "company": "Dollar Tree",
+      "sector": "Consumer Staples",
+      "report_date": "2026-11-24",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.89,
+      "actual_eps": 1.16,
+      "surprise": 30.3371,
+      "analysts": 10,
+      "prices": {
+        "base": 154.65,
+        "day1": {
+          "date": "2026-11-25",
+          "close": 152.21,
+          "change": -1.5778
+        },
+        "day5": {
+          "date": "2026-12-02",
+          "close": 147.69,
+          "change": -4.5005
+        }
+      }
+    },
+    {
+      "ticker": "HPQ",
+      "company": "HP Inc.",
+      "sector": "Information Technology",
+      "report_date": "2026-11-24",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.74,
+      "actual_eps": 0.83,
+      "surprise": 12.1622,
+      "analysts": 5,
+      "prices": {
+        "base": 27.94,
+        "day1": {
+          "date": "2026-11-25",
+          "close": 31.15,
+          "change": 11.4889
+        },
+        "day5": {
+          "date": "2026-12-02",
+          "close": 31.78,
+          "change": 13.7437
+        }
+      }
+    },
+    {
+      "ticker": "MDT",
+      "company": "Medtronic",
+      "sector": "Health Care",
+      "report_date": "2026-11-24",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.34,
+      "actual_eps": 1.34,
+      "surprise": 0,
+      "analysts": 8,
+      "prices": {
+        "base": 96.13,
+        "day1": {
+          "date": "2026-11-25",
+          "close": 96.06,
+          "change": -0.0728
+        },
+        "day5": {
+          "date": "2026-12-02",
+          "close": 94.56,
+          "change": -1.6332
+        }
+      }
+    },
+    {
+      "ticker": "SJM",
+      "company": "J.M. Smucker Company (The)",
+      "sector": "Consumer Staples",
+      "report_date": "2026-11-24",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.57,
+      "actual_eps": 3.2,
+      "surprise": 24.5136,
+      "analysts": 5,
+      "prices": {
+        "base": 130.85,
+        "day1": {
+          "date": "2026-11-25",
+          "close": 130.06,
+          "change": -0.6037
+        },
+        "day5": {
+          "date": "2026-12-02",
+          "close": 131.9,
+          "change": 0.8024
+        }
+      }
+    },
+    {
+      "ticker": "WDAY",
+      "company": "Workday, Inc.",
+      "sector": "Information Technology",
+      "report_date": "2026-11-24",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.28,
+      "actual_eps": 1.07,
+      "surprise": -16.4062,
+      "analysts": 10,
+      "prices": {
+        "base": 179.23,
+        "day1": {
+          "date": "2026-11-25",
+          "close": 180.44,
+          "change": 0.6751
+        },
+        "day5": {
+          "date": "2026-12-02",
+          "close": 176.15,
+          "change": -1.7185
+        }
+      }
+    },
+    {
+      "ticker": "DE",
+      "company": "Deere & Company",
+      "sector": "Industrials",
+      "report_date": "2026-11-25",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 4.07,
+      "actual_eps": 3.89,
+      "surprise": -4.4226,
+      "analysts": 9,
+      "prices": {
+        "base": 641.02,
+        "day1": {
+          "date": "2026-11-27",
+          "close": 654.24,
+          "change": 2.0623
+        },
+        "day5": {
+          "date": "2026-12-03",
+          "close": 665.79,
+          "change": 3.8642
+        }
+      }
+    },
+    {
+      "ticker": "CPRT",
+      "company": "Copart",
+      "sector": "Industrials",
+      "report_date": "2026-12-01",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.4,
+      "actual_eps": 0.37,
+      "surprise": -7.5,
+      "analysts": 4,
+      "prices": {
+        "base": 30.23,
+        "day1": {
+          "date": "2026-12-02",
+          "close": 29.66,
+          "change": -1.8855
+        },
+        "day5": {
+          "date": "2026-12-08",
+          "close": 29.68,
+          "change": -1.8194
+        }
+      }
+    },
+    {
+      "ticker": "MRVL",
+      "company": "Marvell Technology",
+      "sector": "Information Technology",
+      "report_date": "2026-12-01",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.79,
+      "actual_eps": 0.85,
+      "surprise": 7.5949,
+      "analysts": 12,
+      "prices": {
+        "base": 153.67,
+        "day1": {
+          "date": "2026-12-02",
+          "close": 153.92,
+          "change": 0.1627
+        },
+        "day5": {
+          "date": "2026-12-08",
+          "close": 146.79,
+          "change": -4.4771
+        }
+      }
+    },
+    {
+      "ticker": "NTAP",
+      "company": "NetApp",
+      "sector": "Information Technology",
+      "report_date": "2026-12-01",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.14,
+      "actual_eps": 2.35,
+      "surprise": 9.8131,
+      "analysts": 8,
+      "prices": {
+        "base": 179.74,
+        "day1": {
+          "date": "2026-12-02",
+          "close": 167.55,
+          "change": -6.782
+        },
+        "day5": {
+          "date": "2026-12-08",
+          "close": 176.27,
+          "change": -1.9306
+        }
+      }
+    },
+    {
+      "ticker": "CRM",
+      "company": "Salesforce",
+      "sector": "Information Technology",
+      "report_date": "2026-12-02",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.41,
+      "actual_eps": 3.08,
+      "surprise": 27.8008,
+      "analysts": 13,
+      "prices": {
+        "base": 192.37,
+        "day1": {
+          "date": "2026-12-03",
+          "close": 182.88,
+          "change": -4.9332
+        },
+        "day5": {
+          "date": "2026-12-09",
+          "close": 174.77,
+          "change": -9.149
+        }
+      }
+    },
+    {
+      "ticker": "BF.B",
+      "company": "Brown–Forman",
+      "sector": "Consumer Staples",
+      "report_date": "2026-12-03",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.46,
+      "actual_eps": 0.48,
+      "surprise": 4.3478,
+      "analysts": 4,
+      "prices": {
+        "base": 29.61,
+        "day1": {
+          "date": "2026-12-04",
+          "close": 30.45,
+          "change": 2.8369
+        },
+        "day5": {
+          "date": "2026-12-10",
+          "close": 28.97,
+          "change": -2.1614
+        }
+      }
+    },
+    {
+      "ticker": "COO",
+      "company": "Cooper Companies (The)",
+      "sector": "Health Care",
+      "report_date": "2026-12-03",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.07,
+      "actual_eps": 1.08,
+      "surprise": 0.9346,
+      "analysts": 7,
+      "prices": {
+        "base": 57.78,
+        "day1": {
+          "date": "2026-12-04",
+          "close": 61.06,
+          "change": 5.6767
+        },
+        "day5": {
+          "date": "2026-12-10",
+          "close": 60.52,
+          "change": 4.7421
+        }
+      }
+    },
+    {
+      "ticker": "DG",
+      "company": "Dollar General",
+      "sector": "Consumer Staples",
+      "report_date": "2026-12-03",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.41,
+      "actual_eps": 1.49,
+      "surprise": 5.6738,
+      "analysts": 13,
+      "prices": {
+        "base": 134.02,
+        "day1": {
+          "date": "2026-12-04",
+          "close": 138.17,
+          "change": 3.0966
+        },
+        "day5": {
+          "date": "2026-12-10",
+          "close": 134.83,
+          "change": 0.6044
+        }
+      }
+    },
+    {
+      "ticker": "HRL",
+      "company": "Hormel Foods",
+      "sector": "Consumer Staples",
+      "report_date": "2026-12-03",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.38,
+      "actual_eps": 0.34,
+      "surprise": -10.5263,
+      "analysts": 5,
+      "prices": {
+        "base": 19.51,
+        "day1": {
+          "date": "2026-12-04",
+          "close": 20.3,
+          "change": 4.0492
+        },
+        "day5": {
+          "date": "2026-12-10",
+          "close": 19.06,
+          "change": -2.3065
+        }
+      }
+    },
+    {
+      "ticker": "KR",
+      "company": "Kroger",
+      "sector": "Consumer Staples",
+      "report_date": "2026-12-03",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.16,
+      "actual_eps": 1.23,
+      "surprise": 6.0345,
+      "analysts": 9,
+      "prices": {
+        "base": 67.75,
+        "day1": {
+          "date": "2026-12-04",
+          "close": 70.3,
+          "change": 3.7638
+        },
+        "day5": {
+          "date": "2026-12-10",
+          "close": 67.63,
+          "change": -0.1771
+        }
+      }
+    },
+    {
+      "ticker": "ULTA",
+      "company": "Ulta Beauty",
+      "sector": "Consumer Discretionary",
+      "report_date": "2026-12-03",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 5.71,
+      "actual_eps": 5.9,
+      "surprise": 3.3275,
+      "analysts": 12,
+      "prices": {
+        "base": 636.45,
+        "day1": {
+          "date": "2026-12-04",
+          "close": 673.89,
+          "change": 5.8826
+        },
+        "day5": {
+          "date": "2026-12-10",
+          "close": 636.55,
+          "change": 0.0157
+        }
+      }
+    },
+    {
+      "ticker": "VEEV",
+      "company": "Veeva Systems",
+      "sector": "Health Care",
+      "report_date": "2026-12-03",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.68,
+      "actual_eps": 1.79,
+      "surprise": 6.5476,
+      "analysts": 7,
+      "prices": {
+        "base": 267.48,
+        "day1": {
+          "date": "2026-12-04",
+          "close": 274.73,
+          "change": 2.7105
+        },
+        "day5": {
+          "date": "2026-12-10",
+          "close": 270.39,
+          "change": 1.0879
+        }
+      }
+    },
+    {
+      "ticker": "AZO",
+      "company": "AutoZone",
+      "sector": "Consumer Discretionary",
+      "report_date": "2026-12-08",
+      "period": "Nov/2026",
+      "timing": "unspecified",
+      "eps_estimate": 36.06,
+      "actual_eps": 37.51,
+      "surprise": 4.0211,
+      "analysts": 10,
+      "prices": {
+        "base": 3018.95,
+        "day1": {
+          "date": "2026-12-09",
+          "close": 3080.5,
+          "change": 2.0388
+        },
+        "day5": {
+          "date": "2026-12-15",
+          "close": 2954.1799,
+          "change": -2.1455
+        }
+      }
+    },
+    {
+      "ticker": "CASY",
+      "company": "Casey's",
+      "sector": "Consumer Staples",
+      "report_date": "2026-12-08",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 5.78,
+      "actual_eps": 5.95,
+      "surprise": 2.9412,
+      "analysts": 8,
+      "prices": {
+        "base": 720.5,
+        "day1": {
+          "date": "2026-12-09",
+          "close": 737.91,
+          "change": 2.4164
+        },
+        "day5": {
+          "date": "2026-12-15",
+          "close": 765,
+          "change": 6.1763
+        }
+      }
+    },
+    {
+      "ticker": "LULU",
+      "company": "Lululemon Athletica",
+      "sector": "Consumer Discretionary",
+      "report_date": "2026-12-08",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.99,
+      "actual_eps": 1.18,
+      "surprise": 19.1919,
+      "analysts": 10,
+      "prices": {
+        "base": 96.12,
+        "day1": {
+          "date": "2026-12-09",
+          "close": 99.64,
+          "change": 3.6621
+        },
+        "day5": {
+          "date": "2026-12-15",
+          "close": 90.46,
+          "change": -5.8885
+        }
+      }
+    },
+    {
+      "ticker": "SNPS",
+      "company": "Synopsys",
+      "sector": "Information Technology",
+      "report_date": "2026-12-08",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 3.09,
+      "actual_eps": 3.38,
+      "surprise": 9.3851,
+      "analysts": 6,
+      "prices": {
+        "base": 419.81,
+        "day1": {
+          "date": "2026-12-09",
+          "close": 457.33,
+          "change": 8.9374
+        },
+        "day5": {
+          "date": "2026-12-15",
+          "close": 447.22,
+          "change": 6.5291
+        }
+      }
+    },
+    {
+      "ticker": "ADBE",
+      "company": "Adobe Inc.",
+      "sector": "Information Technology",
+      "report_date": "2026-12-09",
+      "period": "Nov/2026",
+      "timing": "unspecified",
+      "eps_estimate": 5.11,
+      "actual_eps": 5.14,
+      "surprise": 0.5871,
+      "analysts": 12,
+      "prices": {
+        "base": 208.1,
+        "day1": {
+          "date": "2026-12-10",
+          "close": 204.02,
+          "change": -1.9606
+        },
+        "day5": null
+      }
+    },
+    {
+      "ticker": "AVGO",
+      "company": "Broadcom",
+      "sector": "Information Technology",
+      "report_date": "2026-12-09",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 3.45,
+      "actual_eps": 3.6,
+      "surprise": 4.3478,
+      "analysts": 11,
+      "prices": {
+        "base": 316.37,
+        "day1": {
+          "date": "2026-12-10",
+          "close": 322.66,
+          "change": 1.9882
+        },
+        "day5": null
+      }
+    },
+    {
+      "ticker": "CIEN",
+      "company": "Ciena",
+      "sector": "Information Technology",
+      "report_date": "2026-12-10",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.77,
+      "actual_eps": 1.6,
+      "surprise": -9.6045,
+      "analysts": 8,
+      "prices": {
+        "base": 233.57,
+        "day1": {
+          "date": "2026-12-11",
+          "close": 243.01,
+          "change": 4.0416
+        },
+        "day5": null
+      }
+    },
+    {
+      "ticker": "COST",
+      "company": "Costco",
+      "sector": "Consumer Staples",
+      "report_date": "2026-12-10",
+      "period": "Nov/2026",
+      "timing": "unspecified",
+      "eps_estimate": 4.92,
+      "actual_eps": 4.93,
+      "surprise": 0.2033,
+      "analysts": 11,
+      "prices": {
+        "base": 1066.3199,
+        "day1": {
+          "date": "2026-12-11",
+          "close": 1048.88,
+          "change": -1.6355
+        },
+        "day5": null
+      }
+    },
+    {
+      "ticker": "ORCL",
+      "company": "Oracle Corporation",
+      "sector": "Information Technology",
+      "report_date": "2026-12-14",
+      "period": "Nov/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.56,
+      "actual_eps": 1.68,
+      "surprise": 7.6923,
+      "analysts": 10,
+      "prices": {
+        "base": 98.6,
+        "day1": {
+          "date": "2026-12-15",
+          "close": 108.32,
+          "change": 9.858
+        },
+        "day5": null
+      }
+    },
+    {
+      "ticker": "NDSN",
+      "company": "Nordson Corporation",
+      "sector": "Industrials",
+      "report_date": "2026-12-15",
+      "period": "Oct/2026",
+      "timing": "unspecified",
+      "eps_estimate": 3.46,
+      "actual_eps": 3.52,
+      "surprise": 1.7341,
+      "analysts": 4
+    },
+    {
+      "ticker": "JBL",
+      "company": "Jabil",
+      "sector": "Information Technology",
+      "report_date": "2026-12-16",
+      "period": "Nov/2026",
+      "timing": "pre-market",
+      "eps_estimate": 3.54,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 3
+    },
+    {
+      "ticker": "LEN",
+      "company": "Lennar",
+      "sector": "Consumer Discretionary",
+      "report_date": "2026-12-16",
+      "period": "Nov/2026",
+      "timing": "post-market",
+      "eps_estimate": 1.44,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "ACN",
+      "company": "Accenture",
+      "sector": "Information Technology",
+      "report_date": "2026-12-17",
+      "period": "Nov/2026",
+      "timing": "pre-market",
+      "eps_estimate": 3.9,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "CTAS",
+      "company": "Cintas",
+      "sector": "Industrials",
+      "report_date": "2026-12-17",
+      "period": "Nov/2026",
+      "timing": "pre-market",
+      "eps_estimate": 1.36,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
+    },
+    {
+      "ticker": "FDS",
+      "company": "FactSet",
+      "sector": "Financials",
+      "report_date": "2026-12-17",
+      "period": "Nov/2026",
+      "timing": "pre-market",
+      "eps_estimate": 5.03,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "GIS",
+      "company": "General Mills",
+      "sector": "Consumer Staples",
+      "report_date": "2026-12-17",
+      "period": "Nov/2026",
+      "timing": "pre-market",
+      "eps_estimate": 0.95,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "MU",
+      "company": "Micron Technology",
+      "sector": "Information Technology",
+      "report_date": "2026-12-17",
+      "period": "Nov/2026",
+      "timing": "post-market",
+      "eps_estimate": 38.22,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "NKE",
+      "company": "Nike, Inc.",
+      "sector": "Consumer Discretionary",
+      "report_date": "2026-12-17",
+      "period": "Nov/2026",
+      "timing": "post-market",
+      "eps_estimate": 0.36,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 11
+    },
+    {
+      "ticker": "CCL",
+      "company": "Carnival Corporation",
+      "sector": "Consumer Discretionary",
+      "report_date": "2026-12-18",
+      "period": "Nov/2026",
+      "timing": "pre-market",
+      "eps_estimate": 0.23,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "DRI",
+      "company": "Darden Restaurants",
+      "sector": "Consumer Discretionary",
+      "report_date": "2026-12-18",
+      "period": "Nov/2026",
+      "timing": "pre-market",
+      "eps_estimate": 2.26,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 10
+    },
+    {
+      "ticker": "PAYX",
+      "company": "Paychex",
+      "sector": "Industrials",
+      "report_date": "2026-12-22",
+      "period": "Nov/2026",
+      "timing": "pre-market",
+      "eps_estimate": 1.29,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "STZ",
+      "company": "Constellation Brands",
+      "sector": "Consumer Staples",
+      "report_date": "2027-01-06",
+      "period": "Nov/2026",
+      "timing": "post-market",
+      "eps_estimate": 2.74,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "BNY",
+      "company": "BNY Mellon",
+      "sector": "Financials",
+      "report_date": "2027-01-12",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.36,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "DAL",
+      "company": "Delta Air Lines",
+      "sector": "Industrials",
+      "report_date": "2027-01-12",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.41,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "C",
+      "company": "Citigroup",
+      "sector": "Financials",
+      "report_date": "2027-01-14",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 2.39,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "JPM",
+      "company": "JPMorgan Chase",
+      "sector": "Financials",
+      "report_date": "2027-01-14",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 5.91,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "WFC",
+      "company": "Wells Fargo",
+      "sector": "Financials",
+      "report_date": "2027-01-14",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 1.85,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "BAC",
+      "company": "Bank of America",
+      "sector": "Financials",
+      "report_date": "2027-01-15",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 1.12,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "MTB",
+      "company": "M&T Bank",
+      "sector": "Financials",
+      "report_date": "2027-01-15",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 5,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "PNC",
+      "company": "PNC Financial Services",
+      "sector": "Financials",
+      "report_date": "2027-01-15",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 5.09,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "RF",
+      "company": "Regions Financial Corporation",
+      "sector": "Financials",
+      "report_date": "2027-01-15",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.7,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 10
+    },
+    {
+      "ticker": "STT",
+      "company": "State Street Corporation",
+      "sector": "Financials",
+      "report_date": "2027-01-15",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 3.64,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "USB",
+      "company": "U.S. Bancorp",
+      "sector": "Financials",
+      "report_date": "2027-01-15",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 1.41,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
+    },
+    {
+      "ticker": "DHI",
+      "company": "D. R. Horton",
+      "sector": "Consumer Discretionary",
+      "report_date": "2027-01-19",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 1.33,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 21
+    },
+    {
+      "ticker": "FAST",
+      "company": "Fastenal",
+      "sector": "Industrials",
+      "report_date": "2027-01-19",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 0.31,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "FITB",
+      "company": "Fifth Third Bancorp",
+      "sector": "Financials",
+      "report_date": "2027-01-19",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.2,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "IBKR",
+      "company": "Interactive Brokers",
+      "sector": "Financials",
+      "report_date": "2027-01-19",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.72,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 4
+    },
+    {
+      "ticker": "KEY",
+      "company": "KeyCorp",
+      "sector": "Financials",
+      "report_date": "2027-01-19",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.49,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "MMM",
+      "company": "3M",
+      "sector": "Industrials",
+      "report_date": "2027-01-19",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.05,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 5
+    },
+    {
+      "ticker": "UAL",
+      "company": "United Airlines Holdings",
+      "sector": "Industrials",
+      "report_date": "2027-01-19",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.26,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "CFG",
+      "company": "Citizens Financial Group",
+      "sector": "Financials",
+      "report_date": "2027-01-20",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.48,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
+    },
+    {
+      "ticker": "JNJ",
+      "company": "Johnson & Johnson",
+      "sector": "Health Care",
+      "report_date": "2027-01-20",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.65,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "KMI",
+      "company": "Kinder Morgan",
+      "sector": "Energy",
+      "report_date": "2027-01-20",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.37,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
+    },
+    {
+      "ticker": "SCHW",
+      "company": "Charles Schwab Corporation",
+      "sector": "Financials",
+      "report_date": "2027-01-20",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.71,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 11
+    },
+    {
+      "ticker": "TDY",
+      "company": "Teledyne Technologies",
+      "sector": "Information Technology",
+      "report_date": "2027-01-20",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 6.76,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 3
+    },
+    {
+      "ticker": "TEL",
+      "company": "TE Connectivity",
+      "sector": "Information Technology",
+      "report_date": "2027-01-20",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 3.3,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 3
+    },
+    {
+      "ticker": "TFC",
+      "company": "Truist Financial",
+      "sector": "Financials",
+      "report_date": "2027-01-20",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 1.22,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
     }
   ]
 }

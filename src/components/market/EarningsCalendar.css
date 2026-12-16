@@ -1,906 +1,163 @@
-/* ==========================================================================
-   TNI EARNINGS CALENDAR
-   Clean, scan-first institutional interface
-   ========================================================================== */
-
-.earnings-calendar {
-  display: grid;
-  gap: 24px;
-  margin-top: 22px;
-}
-
-/* PAGE TITLE */
-
-.earnings-page-title {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  margin: 0;
-  color: #0b2d55;
-}
-
-.earnings-page-title > span {
-  font: inherit;
-}
-
-.earnings-page-title > small {
-  color: #718096;
-  font-size: 0.48em;
-  font-weight: 650;
-  line-height: 1.4;
-}
-
-/* TOOLBAR */
-
-.earnings-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-
-  padding: 12px 16px;
-
-  background: #f8fafc;
-  border: 1px solid #e4eaf1;
-  border-radius: 12px;
-}
-
-.earnings-range-tabs {
-  display: flex;
-  gap: 5px;
-}
-
-.earnings-range-tabs button {
-  min-height: 39px;
-  padding: 9px 16px;
-
-  color: #66788d;
-  background: transparent;
-  border: 0;
-  border-radius: 7px;
-
-  font: inherit;
-  font-size: 0.92rem;
-  font-weight: 750;
-
-  cursor: pointer;
-
-  transition:
-    background 120ms ease,
-    color 120ms ease;
-}
-
-.earnings-range-tabs button:hover {
-  color: #0b4f94;
-  background: #edf4fb;
-}
-
-.earnings-range-tabs button.active {
-  color: #ffffff;
-  background: #0b67c8;
-}
-
-.earnings-range-tabs button:focus-visible {
-  outline: 2px solid #0b67c8;
-  outline-offset: 2px;
-}
-
-.earnings-updated {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-}
-
-.earnings-updated span {
-  color: #9aa6b4;
-  font-size: 0.67rem;
-  font-weight: 850;
-  letter-spacing: 0.09em;
-}
-
-.earnings-updated strong {
-  color: #38516d;
-  font-size: 0.84rem;
-  font-weight: 700;
-}
-
-.earnings-stale {
-  display: grid;
-  gap: 5px;
-  margin-top: -8px;
-  padding: 14px 17px;
-  border: 1px solid #ead7b3;
-  border-radius: 10px;
-  background: #fffaf0;
-  color: #674a1c;
-}
-
-.earnings-stale strong { font-size: 0.88rem; }
-.earnings-stale span { font-size: 0.78rem; line-height: 1.55; }
-
-/* DATE GROUPS */
-
-.earnings-days {
-  display: grid;
-  gap: 22px;
-}
-
-.earnings-day {
-  overflow: hidden;
-
-  background: #ffffff;
-  border: 1px solid #e1e7ee;
-  border-radius: 12px;
-}
-
-.earnings-day.today {
-  border-color: #b8d6f5;
-  box-shadow: 0 8px 26px rgba(26, 83, 139, 0.06);
-}
-
-.earnings-day-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-
-  padding: 15px 20px;
-
-  background: #f8fafc;
-  border-bottom: 1px solid #e7ecf2;
-}
-
-.earnings-day.today .earnings-day-header {
-  background:
-    linear-gradient(
-      90deg,
-      #f1f7fd,
-      #fbfdff
-    );
-}
-
-.earnings-day-header span {
-  display: block;
-  margin-bottom: 3px;
-
-  color: #0878e8;
-
-  font-size: 0.68rem;
-  font-weight: 850;
-  letter-spacing: 0.11em;
-}
-
-.earnings-day-header h2 {
-  margin: 0;
-
-  color: #102f51;
-
-  font-size: 1.12rem;
-  font-weight: 760;
-  line-height: 1.25;
-}
-
-.earnings-day-header > strong {
-  color: #8795a5;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-/* COMPANY LIST */
-
-.earnings-list {
-  display: grid;
-}
-
-button.earnings-company {
-  appearance: none;
-
-  display: grid;
-  grid-template-columns:
-    minmax(300px, 1fr)
-    minmax(105px, 0.24fr)
-    minmax(145px, 0.28fr)
-    20px;
-
-  align-items: center;
-  gap: 20px;
-
-  width: 100%;
-  min-height: 76px;
-  padding: 12px 20px;
-
-  color: inherit;
+.earnings-calendar-page .ec-backup { margin: -8px 0 14px; color: #764e0c; font-size: 12px; text-align: left; }
+.ec {
+  --ink: #0a2342;
+  --muted: #50667c;
+  --line: #dce6ee;
+  --blue: #075bb5;
+  --teal: #006c60;
+  color: var(--ink);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
   text-align: left;
-
-  background: #ffffff;
-  border: 0;
-  border-bottom: 1px solid #edf1f5;
-
-  font: inherit;
-
-  cursor: pointer;
-
-  transition:
-    background 120ms ease,
-    box-shadow 120ms ease;
-}
-
-button.earnings-company:last-child {
-  border-bottom: 0;
-}
-
-button.earnings-company:hover {
-  background: #f8fbff;
-}
-
-button.earnings-company:focus-visible {
-  position: relative;
-  z-index: 1;
-
-  outline: 2px solid #1680e8;
-  outline-offset: -2px;
-}
-
-/* COMPANY IDENTITY */
-
-.earnings-symbol {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-
-  min-width: 0;
-}
-
-.earnings-ticker {
-  display: grid;
-  place-items: center;
-
-  flex: 0 0 55px;
-  height: 40px;
-
-  color: #0a5bab;
-  background: #eff7ff;
-  border: 1px solid #d8eafa;
-  border-radius: 7px;
-
-  font-size: 0.9rem;
-  font-weight: 850;
-  letter-spacing: 0.02em;
-}
-
-.earnings-symbol > div:last-child {
-  min-width: 0;
-}
-
-.earnings-symbol strong {
-  display: block;
-  overflow: hidden;
-
-  color: #152f4d;
-
-  font-size: 0.98rem;
-  font-weight: 760;
-  line-height: 1.25;
-
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.earnings-symbol span {
-  display: block;
-  margin-top: 3px;
-
-  overflow: hidden;
-
-  color: #8c9aaa;
-
-  font-size: 0.76rem;
-  line-height: 1.3;
-
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* EPS */
-
-.earnings-metric span {
-  display: block;
-  margin-bottom: 3px;
-
-  color: #9aa6b3;
-
-  font-size: 0.64rem;
-  font-weight: 850;
-  letter-spacing: 0.07em;
-}
-
-.earnings-metric strong {
-  color: #173754;
-
-  font-size: 0.96rem;
-  font-weight: 760;
   font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+  color-scheme: light;
+}
+.ec *, .ec *::before, .ec *::after { box-sizing: border-box; }
+.ec button, .ec input, .ec select { font: inherit; color: inherit; }
+.ec button { cursor: pointer; background: none; border: 0; padding: 0; }
+.ec :focus-visible { outline: 3px solid #2783de; outline-offset: 2px; }
+.ec a { color: var(--blue); text-underline-offset: 3px; }
+.ec .ec-intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 25px 0 24px; }
+.ec .ec-intro h1 { font-size: clamp(26px, 4.2cqw, 44px); line-height: 1.12; letter-spacing: -.045em; font-weight: 780; margin: 0; color: var(--ink); }
+.ec .ec-intro p { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 9px 0 0; }
+.ec-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.ec .ec-tools a {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 13px;
+  font-weight: 700; text-decoration: none; color: var(--ink); background: #fff;
+  padding: 9px 13px; border: 1px solid #c9d7e6; border-radius: 8px;
+}
+.ec .ec-tools a:first-child { color: #fff; background: var(--ink); border-color: var(--ink); }
+.ec .ec-tools a:hover { background: var(--blue); color: white; border-color: var(--blue); }
+.ec .ec-warning { background: #fff5dc; color: #764e0c; padding: 12px; border-radius: 8px; font-size: 14px; }
+.ec-toolbar { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; align-items: center; }
+.ec-tabs { display: flex; gap: 3px; padding: 4px; border-radius: 10px; background: #f0f4f8; }
+.ec-tabs button { font-weight: 650; padding: 9px 13px; border-radius: 7px; line-height: 1.25; color: var(--muted); font-size: 13px; }
+.ec-tabs button:hover { color: var(--blue); }
+.ec-tabs button[aria-pressed=true] { background: #fff; box-shadow: 0 1px 4px #0a27482b; color: var(--blue); }
+.ec-filters { display: flex; gap: 9px; align-items: center; }
+.ec-filters label { display: flex; align-items: center; position: relative; }
+.ec-filters svg { position: absolute; left: 12px; color: var(--muted); pointer-events: none; }
+.ec-filters input, .ec-filters select {
+  min-width: 0; height: 42px; font-size: 14px; background-color: white;
+  border: 1px solid #cbd8e4; border-radius: 9px; padding: 0 10px;
+}
+.ec-filters input { width: 207px; padding-left: 38px; }
+.ec-filters select { cursor: pointer; }
+.ec-week { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; margin-top: 16px; }
+.ec-week button {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px;
+  text-align: left; padding: 13px 16px; background: #fff; color: var(--ink); border: 1px solid var(--line);
+  border-radius: 11px; box-shadow: 0 2px 5px #15325506;
+}
+.ec-week button > span { font-weight: 700; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.ec-week strong { grid-column: 1; font-size: 19px; line-height: 1.25; font-weight: 740; letter-spacing: -.025em; white-space: nowrap; }
+.ec-week small { grid-column: 2; grid-row: 1 / 3; font-size: 12px; font-weight: 650; color: var(--teal); background: #e6f6f1; padding: 4px 9px; border-radius: 16px; }
+.ec-week button[aria-current], .ec-week button:hover { background: #f0f7ff; border-color: #5196de; }
+.ec-week button[aria-current] > span { color: var(--blue); }
+.ec-week button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: white; }
+.ec-week button[aria-pressed=true] > span { color: #b6e2ff; }
+.ec-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 13px; margin: 18px 1px 10px; }
+.ec-status b { color: var(--ink); }
+.ec-status button, .ec-empty button { color: var(--blue); font-weight: 650; }
+.ec-status button:hover, .ec-empty button:hover { text-decoration: underline; }
+.ec-list { border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: white; }
+.ec-list table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0; color: var(--ink); font-size: 14px; }
+.ec-list th, .ec-list td { text-align: right; padding: 13px 12px; white-space: nowrap; border: none; }
+.ec-list tr > :first-child, .ec-list tr > :nth-child(2) { text-align: left; }
+.ec-list tr > :first-child { padding-left: 20px; }
+.ec-list tr > :last-child { padding-right: 20px; }
+.ec-list thead th { color: #f0f7ff; background: var(--ink); font-size: 12px; font-weight: 650; }
+.ec-list .ec-date th { font-size: 13px; padding-block: 10px; background: #eef4fa; color: #284763; font-weight: 700; }
+.ec-date span { margin-left: 10px; font-size: 11px; text-transform: uppercase; color: var(--blue); letter-spacing: .06em; }
+.ec-row { position: relative; }
+.ec-row + .ec-row td { border-top: 1px solid #e8eef3; }
+.ec-row:hover, .ec-row:focus-within { background: #f4faff; }
+.ec-row td { font-weight: 550; }
+.ec-row button { display: flex; align-items: center; gap: 10px; text-align: left; font-weight: 500; }
+.ec-row button::after { position: absolute; content: ""; inset: 0; }
+.ec-row button strong { color: var(--blue); font-size: 14px; min-width: 51px; font-weight: 760; }
+.ec-row button span { color: var(--muted); font-size: 13px; max-width: 17cqw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ec-time { font-weight: 600; display: inline-flex; align-items: center; gap: 7px; color: #647588; font-size: 12px; }
+.ec-time::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.ec-time.pre-market { color: #935300; }
+.ec-time.pre-market::before { background: #e69a18; }
+.ec-time.post-market { color: #5349aa; }
+.ec-up { color: #007451; }
+.ec-down { color: #bf3042; }
+.ec-empty { background: #f6f9fc; text-align: center; padding: 32px 16px; border-radius: 12px; }
+.ec-empty h2, .ec-notes h2 { font-size: 17px; margin: 0; color: var(--ink); letter-spacing: -.02em; }
+.ec-empty p, .ec-notes p, .ec-details p, .ec-archive > p { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 8px 0; }
+.ec-notes { padding: 25px 2px 0; max-width: 920px; }
+
+@container (max-width: 1020px) {
+  .ec-week button { padding: 12px; }
+  .ec-week small { grid-column: 1; grid-row: auto; justify-self: start; padding: 0; background: none; }
+  .ec-week button[aria-pressed=true] small { color: #a5eddc; }
+  .ec-list th, .ec-list td { padding-inline: 8px; }
+  .ec-list tr > :first-child { padding-left: 13px; }
+  .ec-list tr > :last-child { padding-right: 13px; }
+  .ec-row button { align-items: flex-start; flex-direction: column; gap: 1px; }
+  .ec-row button span { max-width: 19cqw; }
+}
+@container (max-width: 890px) {
+  .ec-filters, .ec-tabs { width: 100%; }
+  .ec-tabs button, .ec-filters label { flex: 1; white-space: nowrap; }
+  .ec-filters input { width: 100%; }
+}
+@container (max-width: 740px) {
+  .ec .ec-intro { margin: 18px 0; gap: 12px; }
+  .ec .ec-intro p { font-size: 12px; }
+  .ec-list table, .ec-list tbody, .ec-list .ec-date, .ec-list .ec-date th { display: block; }
+  .ec-list thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .ec-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; padding: 13px 12px; row-gap: 12px; }
+  .ec-row + .ec-row { border-top: 1px solid var(--line); }
+  .ec-list .ec-row > td { border: 0; display: block; text-align: center; font-size: 13px; padding: 0; }
+  .ec-list .ec-row td:first-child { grid-column: span 3; text-align: left; }
+  .ec-list .ec-row td:nth-child(2) { grid-column: span 2; text-align: right; }
+  .ec-row button { max-width: 100%; }
+  .ec-row button span { max-width: 100%; }
+  .ec-row td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
+  .ec-status span:last-child { display: none; }
+  .ec-week { gap: 5px; margin-top: 12px; }
+  .ec-week button { padding: 9px 0; justify-items: center; grid-template-columns: 1fr; border-radius: 8px; }
+  .ec-week strong { font-size: 15px; }
+  .ec-week small { justify-self: center; }
+}
+@container (max-width: 520px) {
+  .ec-tabs { gap: 0; padding: 3px; }
+  .ec-tabs button { white-space: normal; padding: 6px 1px; font-size: clamp(11px,3.2cqw,13px); }
+  .ec-filters label { min-width: 0; }
+  .ec-filters input { font-size: 16px; }
+  .ec-filters input::placeholder { font-size: 13px; }
+  .ec-filters select { padding: 0 4px; font-size: 13px; }
+  .ec-week strong { font-size: clamp(12px,3.6cqw,15px); }
+  .ec-week button > span { font-size: 10px; }
+  .ec-week small { background: #e6f6f1; padding: 2px 7px; font-size: 11px; }
+  .ec-week button[aria-pressed=true] small { color: var(--teal); }
+  .ec-week small span { display: none; }
+  .ec-list .ec-row > td { font-size: clamp(11px,3.4cqw,13px); overflow-wrap: anywhere; white-space: normal; }
+  .ec-row { padding: 12px 5px; }
+  .ec-row td:first-child button { padding-left: 7px; }
+  .ec-time { margin-right: 7px; }
+  .ec-row td[data-label]::before { font-size: clamp(9px,2.85cqw,11px); }
 }
 
-/* TIMING */
-
-.earnings-timing {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 7px;
-
-  color: #758599;
-
-  font-size: 0.79rem;
-  font-weight: 720;
-
-  white-space: nowrap;
-}
-
-.earnings-timing i {
-  flex: 0 0 auto;
-
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-  background: #a4afbc;
-}
-
-.earnings-timing.before {
-  color: #16724d;
-}
-
-.earnings-timing.before i {
-  background: #0d9d61;
-}
-
-.earnings-timing.after {
-  color: #315f91;
-}
-
-.earnings-timing.after i {
-  background: #236fc2;
-}
-
-.earnings-timing.unknown {
-  color: #8794a4;
-}
-
-.earnings-open {
-  color: #9eabb8;
-
-  font-size: 1.45rem;
-  font-weight: 400;
-  line-height: 1;
-
-  transition:
-    color 120ms ease,
-    transform 120ms ease;
-}
-
-button.earnings-company:hover .earnings-open {
-  color: #0878e8;
-  transform: translateX(2px);
-}
-
-/* EMPTY */
-
-.earnings-empty {
-  display: grid;
-  gap: 8px;
-
-  padding: 44px 24px;
-
-  text-align: center;
-
-  background: #f8fafc;
-  border: 1px solid #e3e9f1;
-  border-radius: 12px;
-}
-
-.earnings-empty strong {
-  color: #173552;
-  font-size: 1rem;
-}
-
-.earnings-empty span {
-  color: #8b99aa;
-  font-size: 0.84rem;
-}
-
-/* METHODOLOGY */
-
-.earnings-methodology {
-  max-width: 780px;
-  margin: 6px auto 12px;
-
-  text-align: center;
-}
-
-.earnings-methodology strong {
-  color: #40566e;
-
-  font-size: 0.86rem;
-  font-weight: 750;
-}
-
-.earnings-methodology p {
-  margin: 7px 0;
-
-  color: #8794a3;
-
-  font-size: 0.79rem;
-  line-height: 1.65;
-}
-
-.earnings-methodology span {
-  color: #a0aab5;
-  font-size: 0.72rem;
-}
-
-/* TABLET */
-
-@media (max-width: 800px) {
-  .earnings-page-title {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .earnings-page-title > small {
-    font-size: 0.45em;
-  }
-
-  button.earnings-company {
-    grid-template-columns:
-      minmax(210px, 1fr)
-      95px
-      minmax(125px, auto)
-      18px;
-
-    gap: 13px;
-  }
-}
-
-/* ==========================================================================
-   TNI EARNINGS CALENDAR — CANONICAL RESPONSIVE SYSTEM
-   ========================================================================== */
-
-/* EPS is intentionally visually distinct */
-.earnings-metric strong {
-  color: #6d3fc0;
-}
-
-/* Actual ticker badge */
-.earnings-ticker {
-  color: #0878ff;
-  background: #edf6ff;
-  border: 1px solid #c9e2ff;
-}
-
-
-/* --------------------------------------------------------------------------
-   TABLET
-   -------------------------------------------------------------------------- */
-
-@media (max-width: 900px) {
-
-  button.earnings-company {
-    grid-template-columns:
-      minmax(0, 1fr)
-      90px
-      minmax(120px, auto)
-      18px;
-
-    gap: 12px;
-  }
-
-  .earnings-ticker {
-    flex-basis: 50px;
-  }
-}
-
-
-/* --------------------------------------------------------------------------
-   MOBILE
-   -------------------------------------------------------------------------- */
-
-@media (max-width: 700px) {
-
-  .earnings-calendar {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-  }
-
-  .earnings-calendar *,
-  .earnings-calendar *::before,
-  .earnings-calendar *::after {
-    box-sizing: border-box;
-  }
-
-
-  /* TOOLBAR */
-
-  .earnings-toolbar {
-    width: 100%;
-    max-width: 100%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-
-    gap: 10px;
-
-    padding: 10px;
-  }
-
-  .earnings-range-tabs {
-    width: 100%;
-
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 4px;
-  }
-
-  .earnings-range-tabs button {
-    width: 100%;
-    min-width: 0;
-
-    padding: 9px 4px;
-
-    font-size: 0.72rem;
-
-    white-space: nowrap;
-  }
-
-  .earnings-updated {
-    align-items: flex-start;
-
-    padding: 0 4px 2px;
-  }
-
-
-  /* DAYS */
-
-  .earnings-days,
-  .earnings-day,
-  .earnings-list {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-  }
-
-  .earnings-days {
-    gap: 16px;
-  }
-
-  .earnings-day {
-    overflow: hidden;
-
-    border-radius: 10px;
-  }
-
-  .earnings-day-header {
-    min-width: 0;
-
-    gap: 8px;
-  }
-
-
-  /* ==============================================================
-     MOBILE COMPANY ROW
-
-     Row 1:
-     [TICKER] Company                     EPS      >
-
-     Row 2:
-              Sector                     Timing
-     ============================================================== */
-
-  button.earnings-company {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-
-    display: grid;
-
-    grid-template-columns:
-      minmax(0, 1fr)
-      76px
-      16px;
-
-    grid-template-rows:
-      auto
-      auto;
-
-    column-gap: 9px;
-    row-gap: 4px;
-
-    align-items: center;
-
-    min-height: 76px;
-
-    padding: 12px 11px;
-  }
-
-
-  /* LEFT SIDE */
-
-  .earnings-symbol {
-    grid-column: 1;
-    grid-row: 1 / 3;
-
-    display: flex;
-    align-items: center;
-
-    gap: 9px;
-
-    width: 100%;
-    min-width: 0;
-
-    overflow: hidden;
-  }
-
-  .earnings-ticker {
-    display: grid;
-    place-items: center;
-
-    flex: 0 0 46px;
-
-    width: 46px;
-    height: 36px;
-
-    padding: 0;
-
-    border: 1px solid #c9e2ff;
-    border-radius: 6px;
-
-    background: #edf6ff;
-    color: #0878ff;
-
-    font-size: 0.76rem;
-    font-weight: 850;
-    letter-spacing: 0.025em;
-
-    white-space: nowrap;
-  }
-
-  .earnings-symbol > div:last-child {
-    flex: 1 1 auto;
-
-    width: 0;
-    min-width: 0;
-
-    overflow: hidden;
-  }
-
-  .earnings-symbol strong {
-    display: block;
-
-    width: 100%;
-    max-width: 100%;
-
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-
-    color: #152f4d;
-
-    font-size: 0.86rem;
-    font-weight: 760;
-    line-height: 1.2;
-  }
-
-  .earnings-symbol span {
-    display: block;
-
-    width: 100%;
-    max-width: 100%;
-
-    margin-top: 3px;
-
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-
-    font-size: 0.66rem;
-    line-height: 1.2;
-  }
-
-
-  /* EPS */
-
-  .earnings-metric {
-    grid-column: 2;
-    grid-row: 1;
-
-    width: 76px;
-    min-width: 0;
-
-    align-self: end;
-    justify-self: end;
-
-    text-align: right;
-  }
-
-  .earnings-metric span {
-    display: block;
-
-    margin-bottom: 2px;
-
-    font-size: 0.52rem;
-    line-height: 1;
-    letter-spacing: 0.055em;
-  }
-
-  .earnings-metric strong {
-    display: block;
-
-    color: #6d3fc0;
-
-    font-size: 0.88rem;
-    line-height: 1.1;
-
-    white-space: nowrap;
-  }
-
-
-  /* TIMING */
-
-  .earnings-timing {
-    grid-column: 2;
-    grid-row: 2;
-
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-
-    gap: 4px;
-
-    width: 76px;
-    min-width: 0;
-
-    padding: 0;
-    margin: 0;
-
-    font-size: 0.59rem;
-    line-height: 1.15;
-
-    white-space: nowrap;
-  }
-
-  .earnings-timing i {
-    flex: 0 0 6px;
-
-    width: 6px;
-    height: 6px;
-  }
-
-
-  /* OPEN ARROW */
-
-  .earnings-open {
-    grid-column: 3;
-    grid-row: 1 / 3;
-
-    align-self: center;
-    justify-self: end;
-
-    width: 16px;
-
-    font-size: 1.2rem;
-  }
-
-
-  /* METHODOLOGY */
-
-  .earnings-methodology {
-    max-width: 100%;
-
-    padding-left: 4px;
-    padding-right: 4px;
-  }
-}
-
-
-/* --------------------------------------------------------------------------
-   SMALL PHONE
-   -------------------------------------------------------------------------- */
-
-@media (max-width: 390px) {
-
-  button.earnings-company {
-    grid-template-columns:
-      minmax(0, 1fr)
-      68px
-      13px;
-
-    column-gap: 6px;
-
-    padding-left: 9px;
-    padding-right: 8px;
-  }
-
-  .earnings-symbol {
-    gap: 7px;
-  }
-
-  .earnings-ticker {
-    flex-basis: 41px;
-
-    width: 41px;
-    height: 34px;
-
-    font-size: 0.68rem;
-  }
-
-  .earnings-symbol strong {
-    font-size: 0.8rem;
-  }
-
-  .earnings-symbol span {
-    font-size: 0.61rem;
-  }
-
-  .earnings-metric,
-  .earnings-timing {
-    width: 68px;
-  }
-
-  .earnings-metric strong {
-    font-size: 0.82rem;
-  }
-
-  .earnings-timing {
-    font-size: 0.54rem;
-  }
-
-  .earnings-open {
-    width: 13px;
-  }
-}
-
-
-/* TNI EARNINGS INTELLIGENCE DRAWER */
-
-/* ==========================================================================
-   DRAWER LAYER
-   ========================================================================== */
-
-.earnings-drawer-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-
-  display: flex;
-  justify-content: flex-end;
-}
-
-.earnings-drawer-backdrop {
-  position: absolute;
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  padding: 0;
-  border: 0;
-
-  background: rgba(7, 20, 38, 0.34);
-
-  cursor: default;
-}
-
-
-/* ==========================================================================
-   DESKTOP DRAWER
-   ========================================================================== */
+body:has(.ec-modal[open]) { overflow: hidden; }
+.ec-modal { background: transparent; border: 0; margin: 0; padding: 0; width: 100%; max-width: none; height: 100%; max-height: none; color: var(--ink); }
+.ec-modal[open] { display: flex; justify-content: flex-end; align-items: end; }
+.ec-modal::backdrop { background: #06192e65; }
+.ec-details { padding-bottom: 12px; }
+.ec-details h3, .ec-archive > h3 { margin: 20px 0 6px; font-size: 16px; letter-spacing: -.01em; }
+.ec-details dl { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin: 14px 0; }
+.ec-details dl div { padding: 12px 9px; background: #f0f5fa; border-radius: 8px; }
+.ec-details dt { font-size: 12px; color: var(--muted); }
+.ec-details dd { font-weight: 750; margin: 4px 0 0; font-size: 16px; }
+.ec-price { display: grid; grid-template-columns: 1.9fr 1fr 1fr; gap: 5px; padding: 10px 0; font-size: 13px; text-align: right; border-bottom: 1px solid var(--line); }
+.ec-price span:first-child { text-align: left; }
+.ec-modal .ec-tools { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.ec-modal .earnings-drawer-close { font-size: 22px; background: #edf3f9; color: var(--ink); }
 
 .earnings-drawer {
   position: relative;
@@ -1090,73 +347,6 @@ button.earnings-company:hover .earnings-open {
 
 
 /* ==========================================================================
-   UPCOMING EARNINGS
-   ========================================================================== */
-
-.earnings-drawer-event {
-  padding: 26px 0;
-
-  border-bottom: 1px solid #edf1f5;
-}
-
-.earnings-drawer-event-grid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
-  gap: 12px;
-
-  margin-top: 14px;
-}
-
-.earnings-drawer-event-grid > div {
-  min-width: 0;
-
-  padding: 15px;
-
-  background: #f8fafc;
-
-  border: 1px solid #e7edf4;
-  border-radius: 9px;
-}
-
-.earnings-drawer-event-grid span {
-  display: block;
-
-  margin-bottom: 6px;
-
-  color: #94a0ae;
-
-  font-size: 0.57rem;
-  font-weight: 850;
-  letter-spacing: 0.07em;
-}
-
-.earnings-drawer-event-grid strong {
-  display: block;
-
-  overflow: hidden;
-
-  color: #173754;
-
-  font-size: 0.86rem;
-  font-weight: 760;
-  line-height: 1.3;
-
-  text-overflow: ellipsis;
-}
-
-.earnings-drawer-event-grid
-.earnings-drawer-eps {
-  color: #6d3fc0;
-
-  font-size: 1.05rem;
-  font-weight: 850;
-}
-
-
-/* ==========================================================================
    TNI NEWS INTELLIGENCE
    ========================================================================== */
 
@@ -1186,94 +376,6 @@ button.earnings-company:hover .earnings-open {
   line-height: 1.3;
 }
 
-.earnings-drawer-live {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  flex: 0 0 auto;
-
-  min-height: 24px;
-
-  padding: 0 8px;
-
-  color: #0878ff;
-  background: #edf6ff;
-
-  border: 1px solid #d3e8ff;
-  border-radius: 999px;
-
-  font-size: 0.56rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-}
-
-.earnings-drawer-news-placeholder {
-  margin-top: 16px;
-
-  padding: 18px;
-
-  background: #f8fafc;
-
-  border: 1px solid #e6edf5;
-  border-radius: 10px;
-}
-
-.earnings-drawer-news-placeholder strong {
-  display: block;
-
-  color: #173754;
-
-  font-size: 0.9rem;
-  font-weight: 800;
-}
-
-.earnings-drawer-news-placeholder p {
-  margin: 7px 0 0;
-
-  color: #75869a;
-
-  font-size: 0.76rem;
-  line-height: 1.55;
-}
-
-
-/* ==========================================================================
-   FOOTER
-   ========================================================================== */
-
-.earnings-drawer-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 12px;
-
-  margin-top: 10px;
-  padding-top: 20px;
-
-  border-top: 1px solid #edf1f5;
-}
-
-.earnings-drawer-footer span {
-  color: #173754;
-
-  font-size: 0.65rem;
-  font-weight: 850;
-  letter-spacing: 0.055em;
-}
-
-.earnings-drawer-footer small {
-  color: #9aa6b3;
-
-  font-size: 0.62rem;
-}
-
-
-/* ==========================================================================
-   TABLET
-   ========================================================================== */
-
 @media (max-width: 900px) {
 
   .earnings-drawer {
@@ -1288,9 +390,6 @@ button.earnings-company:hover .earnings-open {
 
 @media (max-width: 700px) {
 
-  .earnings-drawer-layer {
-    align-items: flex-end;
-  }
 
   .earnings-drawer {
     width: 100%;
@@ -1356,39 +455,15 @@ button.earnings-company:hover .earnings-open {
     padding: 20px 0;
   }
 
-  .earnings-drawer-event-grid {
-    gap: 8px;
 
-    margin-top: 12px;
-  }
 
-  .earnings-drawer-event-grid > div {
-    padding: 12px;
-  }
 
-  .earnings-drawer-event-grid strong {
-    font-size: 0.8rem;
-  }
-
-  .earnings-drawer-event-grid
-  .earnings-drawer-eps {
-    font-size: 0.98rem;
-  }
 
   .earnings-drawer-news {
     padding: 21px 0;
   }
 
-  .earnings-drawer-news-placeholder {
-    padding: 15px;
-  }
 
-  .earnings-drawer-footer {
-    align-items: flex-start;
-    flex-direction: column;
-
-    gap: 4px;
-  }
 }
 
 
@@ -1411,22 +486,9 @@ button.earnings-company:hover .earnings-open {
     font-size: 1rem;
   }
 
-  .earnings-drawer-event-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
 
-  .earnings-drawer-event-grid > div {
-    padding: 10px;
-  }
 
-  .earnings-drawer-event-grid span {
-    font-size: 0.52rem;
-  }
 
-  .earnings-drawer-event-grid strong {
-    font-size: 0.74rem;
-  }
 
   .earnings-drawer-news-heading h3 {
     font-size: 0.92rem;
