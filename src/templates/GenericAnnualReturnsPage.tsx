@@ -123,6 +123,7 @@ export default function GenericAnnualReturnsPage({
   finalSection,
 }: GenericAnnualReturnsPageProps) {
   const isSP500 = config.slug === 'sp-500-returns'
+  const useShortStockIntro = config.symbol === 'AAPL'
 
 
   // ==========================================================================
@@ -138,7 +139,7 @@ export default function GenericAnnualReturnsPage({
   const pageHeadline = config.symbol === "BRK.B"
     ? "Is Berkshire Really Safer Than the S&P 500?"
     : buildAnnualReturnsHeadline(config)
-  const [mainHeading, returnMeasures] = config.symbol === '^IXIC'
+  const [mainHeading, returnMeasures] = adjustedReturnsThrough
     ? pageHeadline.split(' — ')
     : [pageHeadline]
 
@@ -1055,14 +1056,14 @@ export default function GenericAnnualReturnsPage({
               }}
             >
               <span>
-                {config.symbol === '^DJI' || config.symbol === '^IXIC' ? 'Price returns through the close on ' : 'Market data through '}
+                {config.categories.includes('stock') && adjustedReturnsThrough ? 'Price and total returns through the close on ' : config.symbol === '^DJI' || config.symbol === '^IXIC' ? 'Price returns through the close on ' : 'Market data through '}
                 <time dateTime={dataset.current_year.through_date}>
                   {formatReturnDate(dataset.current_year.through_date)}
                 </time>
               </span>
               {adjustedReturnsThrough && (
                 <span style={{ display: 'block', marginTop: '3px' }}>
-                  Total and real returns through{' '}
+                  {config.categories.includes('stock') ? 'Real returns through ' : 'Total and real returns through '}
                   <time dateTime={adjustedReturnsThrough}>{formatReturnDate(adjustedReturnsThrough)}</time>
                 </span>
               )}
@@ -1289,7 +1290,9 @@ export default function GenericAnnualReturnsPage({
               lineHeight: 1.7,
             }}
           >
-            {isSP500 ? <>Annual price returns since {dataset.summary.start_year}. YTD tracks the current year.</> : <>
+            {useShortStockIntro ? (
+              <>{config.shortName}’s annual price returns since {dataset.summary.start_year}.</>
+            ) : isSP500 ? <>Annual price returns since {dataset.summary.start_year}. YTD tracks the current year.</> : <>
               Historical {config.name} annual price-return
               statistics from {dataset.summary.start_year} to present, with the
               current year reported separately as year-to-date.
@@ -1301,15 +1304,9 @@ export default function GenericAnnualReturnsPage({
                   fontWeight: 700,
                 }}
               >
-                (Market data through{" "}
-                {new Date(
-                  `${dataset.current_year.through_date}T00:00:00`
-                ).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-                )
+                {useShortStockIntro
+                  ? `YTD through ${formatReturnDate(dataset.current_year.through_date)}.`
+                  : `(Market data through ${formatReturnDate(dataset.current_year.through_date)})`}
               </strong>
             )}
           </p>

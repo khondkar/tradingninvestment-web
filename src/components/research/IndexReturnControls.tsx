@@ -4,7 +4,7 @@ import { StatCard } from '../../research/annual-returns/pageShared'
 import styles from './DowReturnSections.css?raw'
 
 type Row = {
-  year: number, price?: number, inflation: number, total?: number, real?: number,
+  year: number, price?: number, inflation?: number, total?: number, real?: number,
   realPrice?: number, estimated?: boolean, partial?: boolean
 }
 export type Method = 'total' | 'real'
@@ -42,7 +42,7 @@ export function IndexNavigation({prefix, name}: {prefix: string, name: string}) 
     // A client-rendered section can mount after the browser resolved the
     // fragment. Reapply the anchor so the CSS :target panel is displayed.
     const anchor = window.location.hash.slice(1)
-    if (prefix === 'nasdaq' && (Object.values(sections).includes(anchor) || anchor === 'nasdaq-price-distribution')) {
+    if (Object.values(sections).includes(anchor) || anchor === 'nasdaq-price-distribution') {
       const target = document.getElementById(anchor)
       if (target && !target.matches(':target')) window.location.replace('#' + anchor)
     }

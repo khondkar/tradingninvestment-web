@@ -10,7 +10,7 @@ type Props = {
       recovery: string | null, recoveryClose: number | null, loss: number }[],
     points: (number | string)[][]
   }
-  prefix: 'dow' | 'nasdaq'
+  prefix: string
   name: string
   shortName: string
   basis: ReactNode
@@ -20,6 +20,8 @@ const days = (start: string, end: string) => (Date.parse(end) - Date.parse(start
 const formatDay = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' })
 export const date = (iso: string) => formatDay.format(new Date(iso))
 const number = (value: number) => value.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })
+const closingPrice = (prefix: string, value: number) =>
+  prefix === 'dow' || prefix === 'nasdaq' ? number(value) : '$' + value.toFixed(value < 1 ? 4 : 2)
 const percent = (value: number) => number(value) + '%'
 const duration = (count: number) => count.toLocaleString('en-US') + (count === 1 ? ' day' : ' days')
 
@@ -62,7 +64,7 @@ export function IndexDrawdown({risk, prefix, name, shortName, basis}: Props) {
   const deepest = selected.reduce((low, point) => point[2] < low[2] ? point : low)
   return <section id={prefix + "-drawdown"} className="dow-adjust-panel" aria-labelledby={prefix + "-drawdown-title"}>
     <h2 id={prefix + "-drawdown-title"}>{name} drawdowns since {since}</h2>
-    <p>{prefix === 'nasdaq' ? <>From {date(worst.peak)} to {date(worst.trough)}, the Nasdaq Composite fell from {number(worst.peakClose)} to {number(worst.troughClose)}, a <strong>{number(-worst.loss)}% decline</strong>.</> : <>How far did the Dow fall from its high? A $100 investment at the {date(worst.peak)} closing peak fell to <strong>${number(100 * worst.troughClose / worst.peakClose)}</strong> at the {date(worst.trough)} low, before dividends.</>}</p>
+    <p>{prefix !== 'dow' ? <>From {date(worst.peak)} to {date(worst.trough)}, {prefix === 'nasdaq' ? 'the Nasdaq Composite' : shortName} fell from {closingPrice(prefix, worst.peakClose)} to {closingPrice(prefix, worst.troughClose)}, a decline of <strong>{number(-worst.loss)}%</strong>.</> : <>How far did the Dow fall from its high? A $100 investment at the {date(worst.peak)} closing peak fell to <strong>${number(100 * worst.troughClose / worst.peakClose)}</strong> at the {date(worst.trough)} low, before dividends.</>}</p>
     <RiskChart data={selected} title={shortName + " closing price below its previous high"} control={
       <label>Chart period <select value={period} onChange={e => setPeriod(e.target.value)}>
         {risk.windows.map(({ years }) => <option key={years} value={years}>{years} {years === 1 ? 'year' : 'years'}</option>)}
@@ -71,7 +73,7 @@ export function IndexDrawdown({risk, prefix, name, shortName, basis}: Props) {
     <div className="dow-adjust-stats">
       <StatCard label={period === 'all' ? 'Deepest drawdown since ' + since : `Deepest in ${period}-year view`} value={percent(deepest[2])} detail={date(deepest[0]) + ' close'} />
       <StatCard label="Current drawdown" value={percent(risk.currentDrawdown)} detail={'As of the ' + date(risk.through) + ' close'} />
-      <StatCard label="Latest closing high" value={number(risk.peakClose)} detail={date(risk.peakDate)} />
+      <StatCard label="Latest closing high" value={closingPrice(prefix, risk.peakClose)} detail={date(risk.peakDate)} />
     </div>
     <h3>Five deepest declines since {since}</h3>
     <div className="dow-adjust-table"><table><caption>Ranked by the percentage lost between a closing peak and its lowest subsequent close.</caption>
@@ -90,10 +92,10 @@ export function IndexRecovery({risk, prefix, shortName, basis}: Props) {
   const end = e.recovery ?? risk.through
   const data = points.filter(([iso]) => iso >= e.peak && iso <= end)
   return <section id={prefix + "-recovery"} className="dow-adjust-panel" aria-labelledby={prefix + "-recovery-title"}>
-    <h2 id={prefix + "-recovery-title"}>How long did the {shortName} take to recover?</h2>
+    <h2 id={prefix + "-recovery-title"}>How long did {prefix === 'dow' || prefix === 'nasdaq' ? 'the ' : ''}{shortName} take to recover?</h2>
     <p>Recovery starts with a closing peak and ends on the first close back at or above that level. Select a decline to see how long the fall lasted and how much longer it took to regain the high. All durations use calendar days.</p>
-    <RiskChart data={data} base={e.peakClose} shareOfPeak={prefix === 'nasdaq'}
-      title={prefix === 'nasdaq' ? 'Nasdaq close as a percentage of its peak' : 'Value of $100 invested at the peak'} control={
+    <RiskChart data={data} base={e.peakClose} shareOfPeak={prefix !== 'dow'}
+      title={prefix !== 'dow' ? shortName + ' close as a percentage of its peak' : 'Value of $100 invested at the peak'} control={
       <label>Market peak <select value={peak} onChange={event => setPeak(event.target.value)}>
         {[...risk.events].reverse().map(row => <option key={row.peak} value={row.peak}>{date(row.peak)} · {percent(row.loss)}{row.recovery ? '' : ' · Ongoing'}</option>)}
       </select></label>} />
@@ -102,11 +104,11 @@ export function IndexRecovery({risk, prefix, shortName, basis}: Props) {
       <StatCard label={e.recovery ? 'Trough to recovery' : 'Since the trough'} value={duration(days(e.trough, end))} detail={e.recovery ? 'Recovered ' + date(end) : 'Ongoing through ' + date(end)} />
       <StatCard label={e.recovery ? 'Total time to recover' : 'Time below peak so far'} value={duration(days(e.peak, end))} detail={date(e.peak) + ' to ' + date(end)} />
     </div>
-    <div className="dow-adjust-table"><table><caption>Closing index levels for the selected decline</caption>
+    <div className="dow-adjust-table"><table><caption>{prefix === 'dow' || prefix === 'nasdaq' ? 'Closing index levels' : 'Split-adjusted closing prices'} for the selected decline</caption>
       <thead><tr><th scope="col">Milestone</th><th scope="col">Date</th><th scope="col">{shortName} close</th></tr></thead>
-      <tbody><tr><th scope="row">Peak</th><td>{date(e.peak)}</td><td>{number(e.peakClose)}</td></tr>
-        <tr><th scope="row">Trough</th><td>{date(e.trough)}</td><td>{number(e.troughClose)}</td></tr>
-        <tr><th scope="row">{e.recovery ? 'First recovery' : 'Latest close · ongoing'}</th><td>{date(end)}</td><td>{number(e.recoveryClose ?? risk.currentClose)}</td></tr></tbody>
+      <tbody><tr><th scope="row">Peak</th><td>{date(e.peak)}</td><td>{closingPrice(prefix, e.peakClose)}</td></tr>
+        <tr><th scope="row">Trough</th><td>{date(e.trough)}</td><td>{closingPrice(prefix, e.troughClose)}</td></tr>
+        <tr><th scope="row">{e.recovery ? 'First recovery' : 'Latest close · ongoing'}</th><td>{date(end)}</td><td>{closingPrice(prefix, e.recoveryClose ?? risk.currentClose)}</td></tr></tbody>
     </table></div>
     <p className="dow-adjust-note">The selector includes declines of at least 10% and any open decline. A rebound below the previous peak stays within the same episode.</p>
     {basis}

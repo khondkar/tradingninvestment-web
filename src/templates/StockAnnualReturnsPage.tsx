@@ -1,3 +1,6 @@
+import { useMemo, type ReactNode } from 'react'
+import type { StockStudy } from '../research/annual-returns/stockDataRegistry'
+import { StockIntro, StockReturnSections } from '../components/research/StockReturnSections'
 import AmdAnnualComparison, { AmdCompanyResearch, AmdFourWayChart } from "../components/research/AmdAnnualComparison"
 import BerkshireCashBuybacks from "../components/research/BerkshireCashBuybacks"
 import brkbMarketEvents from "../data/charts/brkbMarketEvents.json"
@@ -37,6 +40,7 @@ import CompanyContext from '../components/research/CompanyContext'
 // ============================================================================
 
 type StockAnnualReturnsPageProps = {
+  study?: StockStudy
   config: AnnualReturnsAssetConfig
   dataset: AnnualReturnsPageData
   returnMethodsData?: ReturnMethodRow[]
@@ -50,10 +54,21 @@ const benchmarkDataset =
 
 export default function StockAnnualReturnsPage({
   config,
+  study,
   dataset,
   returnMethodsData,
   drawdownData,
 }: StockAnnualReturnsPageProps) {
+  // Keep the component identity stable while a reader changes chart filters.
+  const Body = useMemo(() => {
+    if (!study || !returnMethodsData) return undefined
+    return function Measures({children}: {children?: ReactNode}) {
+      return <StockReturnSections config={config} study={study} methods={returnMethodsData}>
+        {children}
+      </StockReturnSections>
+    }
+  }, [config, study, returnMethodsData])
+
   const effectiveDrawdownData =
     drawdownData ??
     (config.symbol === "BRK.B"
@@ -68,10 +83,16 @@ export default function StockAnnualReturnsPage({
     <GenericAnnualReturnsPage
       config={config}
       dataset={dataset}
+      Body={Body}
+      showStatisticsHeading={!study}
+      showPeriodReturns={!study}
+      assetAsOfDate={study?.risk.through}
+      benchmarkAsOfDate={study && benchmarkDataset.current_year.through_date}
+      adjustedReturnsThrough={study?.real.at(-1)?.date}
       benchmarkDataset={benchmarkDataset}
       benchmarkName="S&P 500"
       finalSection={config.symbol === "AMD" ? <AmdAnnualComparison /> : config.symbol === "BRK.B" ? <BerkshireCashBuybacks /> : undefined}
-      introContent={config.symbol === "BRK.B" ? (
+      introContent={study ? <StockIntro study={study} config={config} /> : config.symbol === "BRK.B" ? (
         <>
           <p style={{ maxWidth: 900, margin: "18px 0 0", color: "#10233f", fontSize: 18, fontWeight: 700, lineHeight: 1.75 }}>
             Berkshire had a shallower drawdown than the S&amp;P 500 in

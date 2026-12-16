@@ -11,7 +11,7 @@ import { sp500AnnualReturnsConfig } from './research/annual-returns/sp500'
 import { dowAnnualReturnsConfig } from './research/annual-returns/dow'
 import { nasdaqAnnualReturnsConfig } from './research/annual-returns/nasdaq'
 import { publishedAnnualReturnsResearchRegistry } from './research/annual-returns/registry'
-import { getStockResearchData } from './research/annual-returns/stockDataRegistry'
+import { getStockResearchData, type StockStudy } from './research/annual-returns/stockDataRegistry'
 import { getEtfResearchData } from './research/annual-returns/etfDataRegistry'
 import { getLeveragedEtfResearchData } from './research/annual-returns/leveragedEtfDataRegistry'
 import { sp500MonthlyReturnsConfig } from './research/monthly-returns/sp500'
@@ -38,6 +38,7 @@ export type AnnualPrerenderPage = {
   benchmarkName?: string
   assetAsOfDate?: string
   benchmarkAsOfDate?: string
+  study?: StockStudy
   returnMethodsData?: ReturnMethodRow[]
   drawdownData?: LeveragedEtfDrawdownDataset
 }
@@ -108,6 +109,7 @@ function resolveAnnualPrerenderPage(
     return {
       config,
       dataset: data.annualReturns,
+      study: data.study,
       benchmarkDataset: sp500AnnualReturns as AnnualReturnsPageData,
       benchmarkName: "S&P 500",
       returnMethodsData: data.returnMethods,
@@ -158,6 +160,7 @@ export function renderAnnualPage(page: AnnualPrerenderPage) {
   if (page.returnMethodsData || page.config.symbol === 'AMD') {
     return renderToStaticMarkup(
       <StockAnnualReturnsPage
+        study={page.study}
         config={page.config}
         dataset={page.dataset}
         returnMethodsData={page.returnMethodsData}

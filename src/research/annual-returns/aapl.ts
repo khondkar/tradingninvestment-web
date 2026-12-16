@@ -74,16 +74,11 @@ export const aaplAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   },
 
   seo: {
-    title:
-      "Apple (AAPL) Stock Returns: Historical & 5-Year Performance",
-
-    socialTitle:
-      "Apple (AAPL) Stock Returns",
-
-    socialDescription:
-      "Explore Apple (AAPL) stock returns by year, historical performance, 5-year and 10-year returns, positive and negative years, major gains and declines, current-year performance, and comparison with the S&P 500.",
-
-    socialImage:
-      "/images/social/aapl-stock-intelligence-og.png",
+    title: "Apple (AAPL) Stock Returns, Drawdowns & Recovery Since 1981",
+    h1: "Apple (AAPL) Stock Returns by Year, Drawdowns and Recovery — Price, Total and Real Returns",
+    description: "Explore Apple stock returns by year since 1981. Compare price, total and real returns. See the biggest drawdowns and find how long each recovery took.",
+    socialTitle: "Apple (AAPL) Returns, Drawdowns and Recovery",
+    socialDescription: "How far did AAPL fall from its peak, and how long did recovery take? Compare annual returns since 1981, with dividends and after inflation.",
+    socialImage: "/images/social/aapl-stock-intelligence-og.png",
   },
 }

@@ -32,6 +32,20 @@ import amdAnnualReturns from "../../data/charts/amdAnnualReturns.json"
 import amdDrawdowns from "../../data/charts/amdVsSp500Drawdowns.json"
 import nvdaAnnualReturns from "../../data/charts/nvdaAnnualReturns.json"
 import nvdaDrawdowns from "../../data/charts/nvdaVsSp500Drawdowns.json"
+import aaplCloses from "../../data/market/aapl/daily.csv?raw"
+import { priceHistory } from "./priceHistory"
+
+export type StockStudy = {
+  risk: ReturnType<typeof priceHistory>["risk"]
+  real: typeof aaplReturnMethods.real
+}
+
+function stockStudy(csv: string, methods: typeof aaplReturnMethods, annual: AnnualReturnsPageData): StockStudy {
+  const {risk} = priceHistory(csv)
+  if (risk.through !== methods.data.at(-1)?.data_through || risk.through !== annual.current_year.through_date)
+    throw Error("Mismatched daily and annual closes for " + annual.ticker)
+  return {risk, real: methods.real}
+}
 
 import type {
   AnnualReturnsPageData,
@@ -44,6 +58,7 @@ import type {
 
 export type StockResearchData = {
   annualReturns: AnnualReturnsPageData
+  study?: StockStudy
   returnMethods?: ReturnMethodRow[]
   drawdownData?: LeveragedEtfDrawdownDataset
 }
@@ -52,6 +67,7 @@ export type StockResearchData = {
 export const stockResearchDataRegistry:
   Record<string, StockResearchData> = {
     AAPL: {
+      study: stockStudy(aaplCloses, aaplReturnMethods, aaplAnnualReturns),
       annualReturns:
         aaplAnnualReturns as AnnualReturnsPageData,
 

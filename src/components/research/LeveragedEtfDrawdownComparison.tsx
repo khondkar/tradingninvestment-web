@@ -327,7 +327,9 @@ export default function LeveragedEtfDrawdownComparison({
         </h2>
 
         <p className="tni-leveraged-drawdown__lede">
-          {dataset.asset_type === "index" ? (
+          {dataset.price_basis === "close" && dataset.asset_type === "stock" ? (
+            <>Both lines show the decline from each series’ own closing high on common trading days. The stock prices reflect splits. Both series exclude dividends.</>
+          ) : dataset.asset_type === "index" ? (
             <>Each line shows how far the index closed below its own previous high. At −20%, the index is one-fifth below that high. At zero, it has recovered. Compare the two lines on the same date to see which index fell further.</>
           ) : dataset.asset === "SPY" ? <>SPY uses daily closes adjusted for reinvested distributions. The S&amp;P 500 price index excludes dividends. Each line measures the distance below its own previous closing high. A return to zero marks recovery.</> : isBerkshire ? (
             <>
@@ -546,7 +548,7 @@ export default function LeveragedEtfDrawdownComparison({
 
       <p className="tni-leveraged-drawdown__methodology">
         Source: {dataset.source}. Drawdowns are calculated
-        from synchronized daily {dataset.price_basis === "close" ? "closing levels" : "adjusted-close observations"}
+        from synchronized daily {dataset.price_basis === "close" ? "closing levels" : "adjusted-close observations"}{' '}
         from {dataset.range.first_date} through{' '}
         {dataset.range.last_date}. Each series is measured
         from its own running peak over the identical comparison

@@ -1102,6 +1102,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
           />
 
           <StockAnnualReturnsPage
+            study={stockData.study}
             config={
               dynamicStockEntry.config
             }

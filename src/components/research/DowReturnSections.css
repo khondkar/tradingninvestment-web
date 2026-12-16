@@ -1,14 +1,14 @@
 .dow-adjust { container: dow-article / inline-size; min-width:0; --method-fill:#164b83; --method-tint:#edf4fb; --method-ink:#173957; }
-.dow-adjust :is(:is(#dow-dividend-adjusted-return,#nasdaq-dividend-adjusted-return), [href$="-dividend-adjusted-return"]) {
+.dow-adjust :is([id$="-dividend-adjusted-return"], [href$="-dividend-adjusted-return"]) {
   --method-fill:#ffd15a; --method-tint:#fff1c2; --method-ink:#442e09;
 }
-.dow-adjust :is(:is(#dow-inflation-adjusted-return,#nasdaq-inflation-adjusted-return), [href$="-inflation-adjusted-return"]) {
+.dow-adjust :is([id$="-inflation-adjusted-return"], [href$="-inflation-adjusted-return"]) {
   --method-fill:#5dded1; --method-tint:#ccf6f0; --method-ink:#063f42;
 }
-.dow-adjust :is(:is(#dow-drawdown,#nasdaq-drawdown), [href$="-drawdown"]) {
+.dow-adjust :is([id$="-drawdown"], [href$="-drawdown"]) {
   --method-fill:#ffc1bd; --method-tint:#ffebe8; --method-ink:#752c30;
 }
-.dow-adjust :is(:is(#dow-recovery,#nasdaq-recovery), [href$="-recovery"]) {
+.dow-adjust :is([id$="-recovery"], [href$="-recovery"]) {
   --method-fill:#a9dfbd; --method-tint:#e2f6e9; --method-ink:#174f37;
 }
 .dow-adjust > nav {
@@ -38,12 +38,12 @@
 @supports selector(:has(*)) {
   .dow-adjust > .dow-adjust-panel { display:none; }
   .dow-adjust > .dow-adjust-panel:target { display:block; }
-  .dow-adjust:has(> .dow-adjust-panel:target) > :is(#dow-price-return,#nasdaq-price-return) { display:none; }
+  .dow-adjust:has(> .dow-adjust-panel:target) > [id$="-price-return"] { display:none; }
   .dow-adjust:not(:has(> .dow-adjust-panel:target)) > nav a:first-child,
-  .dow-adjust:has(> :is(#dow-dividend-adjusted-return,#nasdaq-dividend-adjusted-return):target) > nav a[href$="-dividend-adjusted-return"],
-  .dow-adjust:has(> :is(#dow-inflation-adjusted-return,#nasdaq-inflation-adjusted-return):target) > nav a[href$="-inflation-adjusted-return"],
-  .dow-adjust:has(> :is(#dow-drawdown,#nasdaq-drawdown):target) > nav a[href$="-drawdown"],
-  .dow-adjust:has(> :is(#dow-recovery,#nasdaq-recovery):target) > nav a[href$="-recovery"] { background:#173a56; color:#fff; border-color:#173a56; box-shadow:inset 0 -3px #76b1d6; }
+  .dow-adjust:has(> [id$="-dividend-adjusted-return"]:target) > nav a[href$="-dividend-adjusted-return"],
+  .dow-adjust:has(> [id$="-inflation-adjusted-return"]:target) > nav a[href$="-inflation-adjusted-return"],
+  .dow-adjust:has(> [id$="-drawdown"]:target) > nav a[href$="-drawdown"],
+  .dow-adjust:has(> [id$="-recovery"]:target) > nav a[href$="-recovery"] { background:#173a56; color:#fff; border-color:#173a56; box-shadow:inset 0 -3px #76b1d6; }
 }
 .dow-adjust-panel { max-width:900px; }
 .dow-adjust-panel h2 { font-size:clamp(1.65rem,4vw,2.45rem); line-height:1.15; margin:24px 0 12px; letter-spacing:-.025em; }
@@ -82,10 +82,10 @@
 }
 @media (min-width:340px) and (max-width:600px) {
   .dow-adjust-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-  :is(#dow-drawdown,#nasdaq-drawdown) .dow-adjust-stats > :first-child, :is(#dow-recovery,#nasdaq-recovery) .dow-adjust-stats > :last-child { grid-column:1 / -1; }
+  [id$="-drawdown"] .dow-adjust-stats > :first-child, [id$="-recovery"] .dow-adjust-stats > :last-child { grid-column:1 / -1; }
 }
 @media print {
-  .dow-adjust > section, .dow-adjust > .dow-adjust-panel, .dow-adjust:has(> .dow-adjust-panel:target) > :is(#dow-price-return,#nasdaq-price-return) { display:block; }
+  .dow-adjust > section, .dow-adjust > .dow-adjust-panel, .dow-adjust:has(> .dow-adjust-panel:target) > [id$="-price-return"] { display:block; }
   .dow-adjust > nav, .dow-adjust-back { display:none; }
 }
 

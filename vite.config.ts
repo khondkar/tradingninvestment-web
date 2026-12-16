@@ -1,3 +1,4 @@
+import { stockComparisonPlugin } from './scripts/stock-comparison.mjs'
 import { nasdaqData } from './scripts/nasdaq-history.ts'
 import { dowHistory } from './scripts/dow-history.ts'
 import react from '@vitejs/plugin-react'
@@ -9,6 +10,7 @@ export default defineConfig({
     react(),
     dowHistory(),
     nasdaqData(),
+    stockComparisonPlugin(),
     {
       name: 'serve-etf-comparison-in-dev',
       configureServer(server) {
