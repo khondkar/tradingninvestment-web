@@ -139,7 +139,7 @@ export default function LeveragedEtfDrawdownComparison({
   dataset,
   view = "combined",
 }: Props) {
-  const showStockRecovery = dataset.asset === 'NVDA' || dataset.asset === 'AMD'
+  const showStockRecovery = dataset.price_basis !== 'close' && (dataset.asset === 'NVDA' || dataset.asset === 'AMD')
   const stockName = dataset.asset === 'NVDA' ? 'NVIDIA' : dataset.asset
   const isBerkshire = ["BRK.B", "BRK-B"].includes(dataset.asset)
 

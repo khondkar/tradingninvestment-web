@@ -31,8 +31,9 @@ import msftAnnualReturns from "../../data/charts/msftAnnualReturns.json"
 import amdAnnualReturns from "../../data/charts/amdAnnualReturns.json"
 import amdDrawdowns from "../../data/charts/amdVsSp500Drawdowns.json"
 import nvdaAnnualReturns from "../../data/charts/nvdaAnnualReturns.json"
-import nvdaDrawdowns from "../../data/charts/nvdaVsSp500Drawdowns.json"
+import nvdaReturnMethods from "../../data/charts/nvdaReturnMethods.json"
 import aaplCloses from "../../data/market/aapl/daily.csv?raw"
+import nvdaCloses from "../../data/market/nvda/daily.csv?raw"
 import { priceHistory } from "./priceHistory"
 
 export type StockStudy = {
@@ -155,7 +156,8 @@ export const stockResearchDataRegistry:
     NVDA: {
       annualReturns:
         nvdaAnnualReturns as AnnualReturnsPageData,
-      drawdownData: nvdaDrawdowns as LeveragedEtfDrawdownDataset,
+      study: stockStudy(nvdaCloses, nvdaReturnMethods, nvdaAnnualReturns),
+      returnMethods: nvdaReturnMethods.data,
     },
     JNJ: {
       annualReturns: jnjAnnualReturns as AnnualReturnsPageData,

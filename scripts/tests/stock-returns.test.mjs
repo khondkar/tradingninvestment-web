@@ -13,6 +13,7 @@ const tail = read('src/data/market/stock-sp500-tail.csv')
 
 for (const [ticker, first, peak, trough, recovery] of [
   ['AAPL', '1980-12-12', '1991-04-02', '1997-12-23', '1999-09-03'],
+  ['NVDA', '1999-01-22', '2002-01-03', '2002-10-09', '2006-11-13'],
 ]) {
   const id = ticker.toLowerCase()
   const daily = read('src/data/market/' + id + '/daily.csv')

@@ -12,7 +12,9 @@ function comparison(load: () => Promise<typeof import('virtual:stock-comparison/
   })
 }
 const Apple = comparison(() => import('virtual:stock-comparison/aapl'))
+const Nvidia = comparison(() => import('virtual:stock-comparison/nvda'))
 
 export default function StockRiskComparison({ticker, view}: View & {ticker: string}) {
-  return <Suspense fallback={<p>Loading {ticker} and S&amp;P 500 data…</p>}><Apple view={view} /></Suspense>
+  const Chart = ticker === 'AAPL' ? Apple : Nvidia
+  return <Suspense fallback={<p>Loading {ticker} and S&amp;P 500 data…</p>}><Chart view={view} /></Suspense>
 }

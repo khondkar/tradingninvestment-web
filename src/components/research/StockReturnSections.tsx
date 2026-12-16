@@ -20,6 +20,7 @@ export function StockIntro({ config, study }: Props) {
         : <>It was still below that high on {date(study.risk.through)}.</>}</p>
     <p>Compare <a href={'#' + prefix + '-price-return'}>annual returns since {config.startYear}</a>, reinvested dividends
       and purchasing power. Explore <a href={'#' + prefix + '-drawdown'}>drawdowns</a> from daily closing prices.
+      {config.symbol === 'NVDA' && <> For comparison, see <a href="/aapl-stock-yearly-return/">Apple (AAPL) returns, drawdowns and recoveries</a>.</>}
     </p>
   </div>
 }

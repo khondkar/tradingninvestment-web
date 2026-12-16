@@ -123,7 +123,7 @@ export default function GenericAnnualReturnsPage({
   finalSection,
 }: GenericAnnualReturnsPageProps) {
   const isSP500 = config.slug === 'sp-500-returns'
-  const useShortStockIntro = config.symbol === 'AAPL'
+  const useShortStockIntro = config.symbol === 'AAPL' || config.symbol === 'NVDA'
 
 
   // ==========================================================================

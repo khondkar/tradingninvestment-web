@@ -34,7 +34,7 @@ export function stockComparison(ticker, stock, benchmark, tail = 'Date,Close') {
 }
 
 export function stockComparisonPlugin() {
-  const match = /^virtual:stock-comparison\/(aapl)$/
+  const match = /^virtual:stock-comparison\/(aapl|nvda)$/
   return {
     name: 'stock-market-comparison',
     resolveId(id) { if (match.test(id)) return '\0' + id },

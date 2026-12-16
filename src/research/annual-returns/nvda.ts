@@ -1,4 +1,3 @@
-import nvdaAnnualReturns from "../../data/charts/nvdaAnnualReturns.json"
 import type { AnnualReturnsAssetConfig } from "./types"
 import { kamalResearchAuthor } from "../author"
 
@@ -30,11 +29,11 @@ export const nvdaAnnualReturnsConfig: AnnualReturnsAssetConfig = {
     height: 540,
   },
   seo: {
+    title: "NVIDIA (NVDA) Stock Returns, Drawdowns & Recovery Since 2000",
+    h1: "NVIDIA (NVDA) Stock Returns by Year, Drawdowns and Recovery — Price, Total and Real Returns",
+    description: "Explore NVIDIA stock returns by year since 2000. Compare price, total and real returns. See the biggest drawdowns and find how long each recovery took.",
+    socialTitle: "NVIDIA (NVDA) Returns, Drawdowns and Recovery",
+    socialDescription: "How far did NVDA fall from its peak, and how long did recovery take? Compare annual returns since 2000, with dividends and after inflation.",
     socialImage: "/images/social/nvda-sp500-drawdown-og.png",
-    title: `NVIDIA (NVDA) Returns, Drawdowns & Recovery, 2000–${nvdaAnnualReturns.current_year.year} | Charts & Data`,
-    h1: `NVIDIA (NVDA) Returns, Drawdowns & Recovery, 2000–${nvdaAnnualReturns.current_year.year}`,
-    description: `How long did NVDA stock take to recover from past declines? Compare NVIDIA drawdowns, recovery times and yearly price returns with the S&P 500 since 2000.`,
-    socialTitle: "NVIDIA Returns, Drawdowns & Recovery vs. S&P 500",
-    socialDescription: `How deep were NVIDIA’s biggest losses, and how long did recovery take? Explore NVDA vs. S&P 500 drawdowns and annual returns from 2000–${nvdaAnnualReturns.current_year.year}.`,
   },
 }

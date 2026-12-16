@@ -36,6 +36,10 @@ export function IndexNavigation({prefix, name}: {prefix: string, name: string}) 
         id = [sections.price, sections.recovery, sections.drawdown][legacy]
         window.location.replace('#' + id)
       }
+      if (prefix === 'nvda' && (id === 'nvda-drawdown-recovery' || id === 'nvda-return-research')) {
+        id = id === 'nvda-drawdown-recovery' ? sections.drawdown : sections.price
+        window.location.replace('#' + id)
+      }
       setActiveId(tabs.some(tab => sections[tab.key] === id) ? id : sections.price)
     }
     syncHash()
