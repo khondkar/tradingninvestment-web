@@ -476,6 +476,7 @@ export function renderHistoricalPriceChart(
   const mobileAnnotationYears =
     new Set([
       1929,
+      ...(config.symbol === "^IXIC" ? [2000] : []),
       1987,
       2009,
       2020,
@@ -543,7 +544,7 @@ export function renderHistoricalPriceChart(
             ${dateLabel}
           </div>
           <div style="margin-top:3px">
-            Dow: ${formatPrice(annotation.price)}
+            ${config.symbol === "^IXIC" ? "Nasdaq" : "Dow"}: ${formatPrice(annotation.price)}
           </div>
           ${declineLine}
           ${noteLine}
@@ -873,7 +874,7 @@ export function renderHistoricalPriceChart(
           11
         )
         .text(
-          `Dow: ${formatPrice(annotation.price)}`
+          `${config.symbol === "^IXIC" ? "Nasdaq" : "Dow"}: ${formatPrice(annotation.price)}`
         );
     }
 
@@ -1083,7 +1084,7 @@ export function renderHistoricalPriceChart(
           10.5
         )
         .text(
-          `Dow: ${formatPrice(annotation.price)}`
+          `${config.symbol === "^IXIC" ? "Nasdaq" : "Dow"}: ${formatPrice(annotation.price)}`
         );
     }
   });
@@ -1138,6 +1139,7 @@ export function renderHistoricalPriceChart(
             );
 
           tooltip
+            .style("left", "0px")
             .style(
               "opacity",
               "0"
@@ -1384,6 +1386,7 @@ export function renderHistoricalPriceChart(
             );
 
           tooltip
+            .style("left", "0px")
             .style(
               "opacity",
               "0"

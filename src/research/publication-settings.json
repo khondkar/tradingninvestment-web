@@ -32,7 +32,9 @@
     "image": "/images/social/nvda-sp500-drawdown-og.png"
   },
   "/nasdaq-historical-annual-returns/": {
-    "homepagePlacement": "featured"
+    "homepagePlacement": "featured",
+    "socialImageAlt": "Nasdaq Composite annual price return distribution since 1972. Red bars show negative returns, deep green bars show non-negative returns and bright blue marks the most frequent range.",
+    "image": "/images/social/nasdaq-returns-distribution.png"
   },
   "/stock-market-historical-returns/": {
     "homepagePlacement": "featured"

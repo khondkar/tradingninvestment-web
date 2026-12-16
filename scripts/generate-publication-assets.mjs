@@ -24,6 +24,10 @@ try {
   const template = fs.readFileSync(path.join(root, 'src/research/dow-history/article.html'), 'utf8')
   await renderCard('/100-years-dow-jones-industrial-average-djia-events-history-chart/', dowHistoryCard(csv, template))
 
+  const { nasdaqDistributionCard } = await vite.ssrLoadModule('/scripts/nasdaq-distribution-card.ts')
+  const nasdaq = JSON.parse(fs.readFileSync(path.join(root, 'src/data/charts/nasdaqAnnualReturns.json'), 'utf8'))
+  await renderCard('/nasdaq-historical-annual-returns/', nasdaqDistributionCard(nasdaq.data, nasdaq.summary.end_year))
+
   const {mapping,actions} = await generatePublicationAssets(root,researchItems,settings)
   const target = path.join(root,'src/research/generated/publication-images.json')
   fs.mkdirSync(path.dirname(target),{recursive:true})

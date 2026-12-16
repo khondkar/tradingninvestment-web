@@ -1,3 +1,4 @@
+import './SpyHistory.css'
 import { history, episodes } from "../../data/charts/nasdaqRecovery.json"
 import RiskHistoryPanel from "./RiskHistoryPanel"
 

@@ -64,20 +64,29 @@ import './AnnualReturnsResearch.css'
 // The shared S&P visual hierarchy remains unchanged.
 // ============================================================================
 
+const returnDate = new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+})
+const formatReturnDate = (iso: string) => returnDate.format(new Date(iso))
+
 export type GenericAnnualReturnsPageProps = {
   config: AnnualReturnsAssetConfig
   dataset: AnnualReturnsPageData
   benchmarkDataset?: AnnualReturnsPageData
   benchmarkName?: string
   assetAsOfDate?: string
+  adjustedReturnsThrough?: string
   benchmarkAsOfDate?: string
   Body?: ComponentType<{ children?: ReactNode }>
   introContent?: ReactNode
   afterIntroduction?: ReactNode
   beforeGrowthExplorer?: ReactNode
   beforeReturnExplorer?: ReactNode
+  showStatisticsHeading?: boolean
+  showPeriodReturns?: boolean
   afterPeriodReturns?: ReactNode
   beforeAnnualChart?: ReactNode
+  afterAnnualChart?: (rows: { year: number, value: number }[]) => ReactNode
   afterBenchmarkComparison?: ReactNode
   afterRollingComparison?: ReactNode
   afterArticle?: ReactNode
@@ -95,14 +104,18 @@ export default function GenericAnnualReturnsPage({
   benchmarkDataset,
   benchmarkName = 'S&P 500',
   assetAsOfDate,
+  adjustedReturnsThrough,
   benchmarkAsOfDate,
   Body = Fragment,
   introContent,
   afterIntroduction,
   beforeGrowthExplorer,
   beforeReturnExplorer,
+  showStatisticsHeading = true,
+  showPeriodReturns = true,
   afterPeriodReturns,
   beforeAnnualChart,
+  afterAnnualChart,
   afterBenchmarkComparison,
   afterRollingComparison,
   afterArticle,
@@ -1018,7 +1031,7 @@ export default function GenericAnnualReturnsPage({
               TNI S&P 500 RETURNS — PRIMARY RESEARCH HEADLINE
               Dedicated typography prevents multi-line headline overlap.
           ============================================================= */}
-          <h1 className="tni-sp500-research-title">
+          <h1 className="tni-sp500-research-title" style={adjustedReturnsThrough ? { textWrap: 'balance' } : undefined}>
             {config.symbol === "BRK.B"
               ? "Is Berkshire Really Safer Than the S&P 500?"
               : buildAnnualReturnsHeadline(config)}
@@ -1034,14 +1047,18 @@ export default function GenericAnnualReturnsPage({
                 letterSpacing: '0.01em',
               }}
             >
-              {config.symbol === '^DJI' ? 'Price returns through the close on ' : 'Market data through '}
-              {new Date(
-                `${dataset.current_year.through_date}T00:00:00`
-              ).toLocaleDateString('en-US', {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric',
-              })}
+              <span>
+                {config.symbol === '^DJI' || config.symbol === '^IXIC' ? 'Price returns through the close on ' : 'Market data through '}
+                <time dateTime={dataset.current_year.through_date}>
+                  {formatReturnDate(dataset.current_year.through_date)}
+                </time>
+              </span>
+              {adjustedReturnsThrough && (
+                <span style={{ display: 'block', marginTop: '3px' }}>
+                  Total and real returns through{' '}
+                  <time dateTime={adjustedReturnsThrough}>{formatReturnDate(adjustedReturnsThrough)}</time>
+                </span>
+              )}
             </div>
           )}
 
@@ -1237,12 +1254,14 @@ export default function GenericAnnualReturnsPage({
         ================================================================= */}
 
         <section
-          aria-labelledby={historicalStatisticsId}
+          id={showStatisticsHeading ? undefined : historicalStatisticsId}
+          aria-labelledby={showStatisticsHeading ? historicalStatisticsId : undefined}
+          aria-label={showStatisticsHeading ? undefined : 'Annual price return statistics'}
           style={{
             marginBottom: '34px',
           }}
         >
-          <h2
+          {showStatisticsHeading && <h2
             id={historicalStatisticsId}
             style={{
               margin: '0 0 8px',
@@ -1252,7 +1271,7 @@ export default function GenericAnnualReturnsPage({
             }}
           >
             {config.name} Historical Return Statistics
-          </h2>
+          </h2>}
 
           <p
             style={{
@@ -1388,7 +1407,7 @@ export default function GenericAnnualReturnsPage({
             Compounded from the latest completed calendar-year observations.
         ================================================================= */}
 
-        <section
+        {showPeriodReturns && <section
           aria-labelledby={periodReturnsId}
           style={{
             marginBottom: '34px',
@@ -1472,7 +1491,7 @@ export default function GenericAnnualReturnsPage({
               },
             )}
           </div>
-        </section>
+        </section>}
 
         {afterPeriodReturns}
 
@@ -2029,6 +2048,8 @@ export default function GenericAnnualReturnsPage({
             </div>
           )}
         </section>
+
+        {afterAnnualChart?.(completedFilteredData)}
 
         {benchmarkDataset && (
           <AnnualReturnsBenchmarkComparison

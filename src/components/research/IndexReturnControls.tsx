@@ -1,0 +1,163 @@
+import { useEffect, useState, type ReactNode } from 'react'
+import { summarizeCompletedAnnualReturns } from '../../research/annual-returns/articleCalculations'
+import { StatCard } from '../../research/annual-returns/pageShared'
+import styles from './DowReturnSections.css?raw'
+
+type Row = {
+  year: number, price?: number, inflation: number, total?: number, real?: number,
+  realPrice?: number, estimated?: boolean, partial?: boolean
+}
+export type Method = 'total' | 'real'
+
+export const sectionIds = (prefix: string) => ({
+  drawdown: prefix + '-drawdown',
+  recovery: prefix + '-recovery',
+  price: prefix + '-price-return',
+  total: prefix + '-dividend-adjusted-return',
+  real: prefix + '-inflation-adjusted-return',
+})
+const tabs = [
+  { key: 'price', title: 'Price return', detail: 'No dividends' },
+  { key: 'total', title: 'Total return', detail: 'With dividends' },
+  { key: 'real', title: 'Real return', detail: 'After inflation' },
+  { key: 'drawdown', title: 'Drawdown', detail: 'Loss from peak' },
+  { key: 'recovery', title: 'Recovery', detail: 'Time to regain peak' },
+] as const
+
+export function IndexNavigation({prefix, name}: {prefix: string, name: string}) {
+  const sections = sectionIds(prefix)
+  const [activeId, setActiveId] = useState(sections.price)
+  useEffect(() => {
+    const syncHash = () => {
+      let id = window.location.hash.slice(1)
+      // Keep links to the original three Nasdaq tabs working.
+      const legacy = ['nasdaq-tab-0','nasdaq-tab-1','nasdaq-tab-2'].indexOf(id)
+      if (prefix === 'nasdaq' && legacy >= 0) {
+        id = [sections.price, sections.recovery, sections.drawdown][legacy]
+        window.location.replace('#' + id)
+      }
+      setActiveId(tabs.some(tab => sections[tab.key] === id) ? id : sections.price)
+    }
+    syncHash()
+    // A client-rendered section can mount after the browser resolved the
+    // fragment. Reapply the anchor so the CSS :target panel is displayed.
+    const anchor = window.location.hash.slice(1)
+    if (prefix === 'nasdaq' && (Object.values(sections).includes(anchor) || anchor === 'nasdaq-price-distribution')) {
+      const target = document.getElementById(anchor)
+      if (target && !target.matches(':target')) window.location.replace('#' + anchor)
+    }
+    window.addEventListener('hashchange', syncHash)
+    return () => window.removeEventListener('hashchange', syncHash)
+  }, [prefix])
+  return <>
+    <style>{styles}</style>
+    <nav id={prefix + "-return-measures"} aria-label={name + " return measures"}>
+      {tabs.map(({ key, title, detail }) => <a key={key} href={'#' + sections[key]} aria-current={activeId === sections[key] ? 'location' : undefined}>
+        <strong>{title}</strong><span>{detail}</span>
+      </a>)}
+    </nav>
+  </>
+}
+
+export const pct = (n?: number) => n == null ? '—' : new Intl.NumberFormat('en-US', {
+  style: 'percent', signDisplay: 'exceptZero', minimumFractionDigits: 2, maximumFractionDigits: 2,
+}).format(n / 100)
+const periodLabel = (row: Row) => row.partial ? row.year + ' YTD' : String(row.year)
+
+export function ReturnStatistics({ method, rows, through, note }: {
+  method: Method, rows: Row[], through: string, note?: ReactNode
+}) {
+  const latest = rows[0]
+  const lastFull = rows.find(row => !row.partial)!
+  const observations = rows.flatMap(row => {
+    const value = row[method]
+    return value == null || row.partial ? [] : [{ year: row.year, value }]
+  })
+  const stats = summarizeCompletedAnnualReturns(observations)
+  const firstYear = stats.completedYears[0].year
+  const completed = `${stats.completedYearCount} completed calendar years`
+  const currentValue = latest[method]
+  const heading = method === 'total' ? 'Historical total return statistics' : 'Historical real return statistics'
+
+  return <section aria-label={heading}>
+    <h3>{heading}</h3>
+    <p>The historical statistics cover {completed} ({firstYear}–{lastFull.year}). {note}</p>
+    <div className="dow-adjust-stats">
+      <StatCard label="Historical Coverage" value={`${firstYear}–${latest.year}`} detail={`Through ${through}`} />
+      <StatCard label="Average Annual Return" value={pct(stats.averageReturnPct)} detail={`Arithmetic mean of ${stats.completedYearCount} years`} />
+      <StatCard label="Median Annual Return" value={pct(stats.medianReturnPct)} detail={completed} />
+      <StatCard label="Positive / Non-Negative Years" value={String(stats.nonNegativeCount)} detail={`${stats.nonNegativeRatePct.toFixed(2)}% of completed years`} />
+      <StatCard label="Negative Years" value={String(stats.negativeCount)} detail={`${stats.negativeRatePct.toFixed(2)}% of completed years`} />
+      <StatCard label="Best Year" value={pct(stats.bestYear.value)} detail={String(stats.bestYear.year)} />
+      <StatCard label="Worst Year" value={pct(stats.worstYear.value)} detail={String(stats.worstYear.year)} />
+      <StatCard label={latest.partial ? "Current Year Return" : "Latest Year Return"} value={pct(currentValue)} detail={`${periodLabel(latest)} · Through ${through}`}
+        valueColor={currentValue == null ? undefined : currentValue >= 0 ? '#15803d' : '#b91c1c'} detailColor="#123b73" />
+    </div>
+  </section>
+}
+
+export function ReturnChart({ method, history, showYearOptions = false }: {
+  method: Method; history: Row[]; showYearOptions?: boolean
+}) {
+  const full = history.filter(row => !row.partial && row[method] != null)
+  const decades = [...new Set(full.map(row => Math.floor(row.year / 10) * 10))]
+  const [range, setRange] = useState('recent')
+  const selected = full.filter((row, index) => {
+    if (range === 'all') return true
+    if (range === 'recent') return index < 10
+    if (range.startsWith('year-')) return range === 'year-' + row.year
+    return Math.floor(row.year / 10) * 10 === Number(range)
+  })
+  const limit = Math.max(10, Math.ceil(Math.max(...selected.map(row => Math.abs(row[method]!))) / 10) * 10)
+
+  return (
+    <figure className="dow-adjust-chart">
+      <figcaption>
+        <strong>{method === 'total' ? 'Returns with dividends reinvested' : 'Returns after dividends and inflation'}</strong>
+        <label>Chart period <select value={range} onChange={event => setRange(event.target.value)}>
+          {showYearOptions && <option value="all">All years</option>}
+          <option value="recent">Last 10 complete years</option>
+          {decades.map(decade => <option key={decade} value={decade}>{decade}s</option>)}
+          {showYearOptions && <optgroup label="Individual years">
+            {full.map(({ year }) => <option key={year} value={'year-' + year}>{year}</option>)}
+          </optgroup>}
+        </select></label>
+      </figcaption>
+      <div className="dow-adjust-scale" aria-hidden="true"><span>−{limit}%</span><span>0%</span><span>+{limit}%</span></div>
+      <ol aria-label="Annual returns, oldest first">
+        {selected.slice().reverse().map(row => {
+          const value = row[method]!
+          return <li key={row.year}>
+            <span>{row.year}{row.estimated ? '*' : ''}</span>
+            <span className="dow-adjust-track" aria-hidden="true">
+              <i className={value < 0 ? 'loss' : 'gain'} style={{ width: Math.abs(value) / limit * 50 + '%' }} />
+            </span>
+            <b>{pct(value)}</b>
+          </li>
+        })}
+      </ol>
+      {selected.some(row => row.estimated) && <small>* Estimated using year-end dividend reinvestment.</small>}
+    </figure>
+  )
+}
+
+export function ReturnTable({ method, history, caption }: { method: Method; history: Row[]; caption: string }) {
+  return (
+    <div className="dow-adjust-table" role="region" aria-label={caption} tabIndex={0}>
+      <table>
+        <caption>{caption}</caption>
+        <thead><tr><th scope="col">Year</th>
+          {method === 'total'
+            ? <><th scope="col">Price return¹</th><th scope="col">With dividends</th></>
+            : <><th scope="col">Inflation</th><th scope="col">Real price return¹</th><th scope="col">Real total return</th></>}
+        </tr></thead>
+        <tbody>{history.map(row => <tr key={row.year}>
+          <th scope="row">{periodLabel(row)}{row.estimated ? '*' : ''}</th>
+          {method === 'total'
+            ? <><td>{pct(row.price)}</td><td><b>{pct(row.total)}</b></td></>
+            : <><td>{pct(row.inflation)}</td><td>{pct(row.realPrice)}</td><td><b>{pct(row.real)}</b></td></>}
+        </tr>)}</tbody>
+      </table>
+    </div>
+  )
+}

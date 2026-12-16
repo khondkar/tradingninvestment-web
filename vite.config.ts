@@ -1,3 +1,4 @@
+import { nasdaqData } from './scripts/nasdaq-history.ts'
 import { dowHistory } from './scripts/dow-history.ts'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
@@ -7,6 +8,7 @@ export default defineConfig({
   plugins: [
     react(),
     dowHistory(),
+    nasdaqData(),
     {
       name: 'serve-etf-comparison-in-dev',
       configureServer(server) {

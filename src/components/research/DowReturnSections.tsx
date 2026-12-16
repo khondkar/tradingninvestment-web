@@ -1,10 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { IndexNavigation, ReturnChart, ReturnStatistics, ReturnTable, sectionIds, pct, type Method } from './IndexReturnControls'
 import archive from '../../data/charts/dowReturnAdjustments.json'
 import { DowDrawdown, DowRecovery } from './DowRiskSections'
 import prices from '../../data/charts/dowAnnualReturns.json'
-import { summarizeCompletedAnnualReturns } from '../../research/annual-returns/articleCalculations'
-import { StatCard } from '../../research/annual-returns/pageShared'
-import styles from './DowReturnSections.css?raw'
+
 
 const priceByYear = new Map(prices.data.map(({ year, value }) => [year, value]))
 const month = new Date(archive.throughMonth + '-01T00:00:00Z')
@@ -23,119 +22,14 @@ const rows = archive.years.map((point, index) => {
   const price = point.year === partialYear ? undefined : priceByYear.get(point.year)
   const purchasingPower = (pct?: number) => pct == null ? undefined : 100 * ((1 + pct / 100) / cpiRatio - 1)
   return {
-    year: point.year, total, estimated, price,
+    year: point.year, partial: point.year === partialYear, total, estimated, price,
     inflation: (cpiRatio - 1) * 100, real: purchasingPower(total), realPrice: purchasingPower(price),
   }
 }).reverse()
 
-type Row = typeof rows[number]
-type Method = 'total' | 'real'
-
-const sections = {
-  drawdown: 'dow-drawdown',
-  recovery: 'dow-recovery',
-  price: 'dow-price-return',
-  total: 'dow-dividend-adjusted-return',
-  real: 'dow-inflation-adjusted-return',
-}
-const tabs = [
-  { key: 'price', title: 'Price return', detail: 'No dividends' },
-  { key: 'total', title: 'Total return', detail: 'With dividends' },
-  { key: 'real', title: 'Real return', detail: 'After inflation' },
-  { key: 'drawdown', title: 'Drawdown', detail: 'Loss from peak' },
-  { key: 'recovery', title: 'Recovery', detail: 'Time to regain peak' },
-] as const
+const sections = sectionIds('dow')
 const lastFull = rows.find(row => row.year !== partialYear)!
 const latest = rows[0]
-const pct = (n?: number) => n == null ? '—' : new Intl.NumberFormat('en-US', {
-  style: 'percent', signDisplay: 'exceptZero', minimumFractionDigits: 2, maximumFractionDigits: 2,
-}).format(n / 100)
-const periodLabel = (row: Row) => row.year === partialYear ? row.year + ' YTD' : String(row.year)
-
-function ReturnStatistics({ method }: { method: Method }) {
-  const observations = rows.flatMap(row => {
-    const value = row[method]
-    return value == null || row.year === partialYear ? [] : [{ year: row.year, value }]
-  })
-  const stats = summarizeCompletedAnnualReturns(observations)
-  const firstYear = stats.completedYears[0].year
-  const completed = `${stats.completedYearCount} completed calendar years`
-  const currentValue = latest[method]
-  const heading = method === 'total' ? 'Historical total return statistics' : 'Historical real return statistics'
-
-  return <section aria-label={heading}>
-    <h3>{heading}</h3>
-    <p>The historical statistics cover {completed} ({firstYear}–{lastFull.year}). Returns for 1929–1971 assume dividends were reinvested at year-end.</p>
-    <div className="dow-adjust-stats">
-      <StatCard label="Historical Coverage" value={`${firstYear}–${latest.year}`} detail={`Through ${through}`} />
-      <StatCard label="Average Annual Return" value={pct(stats.averageReturnPct)} detail={`Arithmetic mean of ${stats.completedYearCount} years`} />
-      <StatCard label="Median Annual Return" value={pct(stats.medianReturnPct)} detail={completed} />
-      <StatCard label="Positive / Non-Negative Years" value={String(stats.nonNegativeCount)} detail={`${stats.nonNegativeRatePct.toFixed(2)}% of completed years`} />
-      <StatCard label="Negative Years" value={String(stats.negativeCount)} detail={`${stats.negativeRatePct.toFixed(2)}% of completed years`} />
-      <StatCard label="Best Year" value={pct(stats.bestYear.value)} detail={String(stats.bestYear.year)} />
-      <StatCard label="Worst Year" value={pct(stats.worstYear.value)} detail={String(stats.worstYear.year)} />
-      <StatCard label="Current Year Return" value={pct(currentValue)} detail={`${periodLabel(latest)} · Through ${through}`}
-        valueColor={currentValue == null ? undefined : currentValue >= 0 ? '#15803d' : '#b91c1c'} detailColor="#123b73" />
-    </div>
-  </section>
-}
-
-function ReturnChart({ method, history }: { method: Method; history: Row[] }) {
-  const full = history.filter(row => row.year !== partialYear && row[method] != null)
-  const decades = [...new Set(full.map(row => Math.floor(row.year / 10) * 10))]
-  const [range, setRange] = useState('recent')
-  const selected = range === 'recent'
-    ? full.slice(0, 10)
-    : full.filter(row => Math.floor(row.year / 10) * 10 === Number(range))
-  const limit = Math.max(10, Math.ceil(Math.max(...selected.map(row => Math.abs(row[method]!))) / 10) * 10)
-
-  return (
-    <figure className="dow-adjust-chart">
-      <figcaption>
-        <strong>{method === 'total' ? 'Returns with dividends reinvested' : 'Returns after dividends and inflation'}</strong>
-        <label>Chart period <select value={range} onChange={event => setRange(event.target.value)}>
-          <option value="recent">Last 10 complete years</option>
-          {decades.map(decade => <option key={decade} value={decade}>{decade}s</option>)}
-        </select></label>
-      </figcaption>
-      <div className="dow-adjust-scale" aria-hidden="true"><span>−{limit}%</span><span>0%</span><span>+{limit}%</span></div>
-      <ol aria-label="Annual returns, oldest first">
-        {selected.slice().reverse().map(row => {
-          const value = row[method]!
-          return <li key={row.year}>
-            <span>{row.year}{row.estimated ? '*' : ''}</span>
-            <span className="dow-adjust-track" aria-hidden="true">
-              <i className={value < 0 ? 'loss' : 'gain'} style={{ width: Math.abs(value) / limit * 50 + '%' }} />
-            </span>
-            <b>{pct(value)}</b>
-          </li>
-        })}
-      </ol>
-      {selected.some(row => row.estimated) && <small>* Estimated using year-end dividend reinvestment.</small>}
-    </figure>
-  )
-}
-
-function ReturnTable({ method, history, caption }: { method: Method; history: Row[]; caption: string }) {
-  return (
-    <div className="dow-adjust-table" role="region" aria-label={caption} tabIndex={0}>
-      <table>
-        <caption>{caption}</caption>
-        <thead><tr><th scope="col">Year</th>
-          {method === 'total'
-            ? <><th scope="col">Price return¹</th><th scope="col">With dividends</th></>
-            : <><th scope="col">Inflation</th><th scope="col">Real price return¹</th><th scope="col">Real total return</th></>}
-        </tr></thead>
-        <tbody>{history.map(row => <tr key={row.year}>
-          <th scope="row">{periodLabel(row)}{row.estimated ? '*' : ''}</th>
-          {method === 'total'
-            ? <><td>{pct(row.price)}</td><td><b>{pct(row.total)}</b></td></>
-            : <><td>{pct(row.inflation)}</td><td>{pct(row.realPrice)}</td><td><b>{pct(row.real)}</b></td></>}
-        </tr>)}</tbody>
-      </table>
-    </div>
-  )
-}
 
 function AdjustedSection({ method }: { method: Method }) {
   const real = method === 'real'
@@ -149,7 +43,7 @@ function AdjustedSection({ method }: { method: Method }) {
         ? <>How much more could a Dow investment buy? In {lastFull.year}, reinvested dividends brought the return to <strong>{pct(lastFull.total)}</strong>. Consumer prices changed by {pct(lastFull.inflation)}, leaving a <strong>{pct(lastFull.real)} real total return</strong>.</>
         : <>What did dividends add? In {lastFull.year}, the Dow gained <strong>{pct(lastFull.price)}</strong> on price alone. With dividends reinvested, the gain reached <strong>{pct(lastFull.total)}</strong> before fees and taxes.</>}
       </p>
-      <ReturnStatistics method={method} />
+      <ReturnStatistics method={method} rows={rows} through={through} note="Returns for 1929–1971 assume dividends were reinvested at year-end." />
       <ReturnChart method={method} history={history} />
       <h3>{real ? 'Purchasing power by year' : 'Price and dividend-adjusted returns by year'}</h3>
       <p>{real
@@ -170,16 +64,6 @@ function AdjustedSection({ method }: { method: Method }) {
 }
 
 export default function DowReturnSections({ children }: { children?: ReactNode }) {
-  const [activeId, setActiveId] = useState(sections.price)
-  useEffect(() => {
-    const syncHash = () => {
-      const id = window.location.hash.slice(1)
-      setActiveId(tabs.some(tab => sections[tab.key] === id) ? id : sections.price)
-    }
-    syncHash()
-    window.addEventListener('hashchange', syncHash)
-    return () => window.removeEventListener('hashchange', syncHash)
-  }, [])
   const quote = prices.intraday_quote
   const lastClose = prices.current_year
   const quoteYtd = 100 * (quote.price / lastClose.prior_year_close - 1)
@@ -189,12 +73,7 @@ export default function DowReturnSections({ children }: { children?: ReactNode }
     second: '2-digit', timeZone: 'America/New_York', timeZoneName: 'short',
   })
   return <div className="dow-adjust">
-    <style>{styles}</style>
-    <nav id="dow-return-measures" aria-label="Dow Jones return measures">
-      {tabs.map(({ key, title, detail }) => <a key={key} href={'#' + sections[key]} aria-current={activeId === sections[key] ? 'location' : undefined}>
-        <strong>{title}</strong><span>{detail}</span>
-      </a>)}
-    </nav>
+    <IndexNavigation prefix="dow" name="Dow Jones" />
     <section id={sections.price} aria-label="Price return">
       {quote.as_of.slice(0, 10) > lastClose.through_date ? <aside className="dow-price-snapshot" aria-label="Dow Jones intraday price">
         <strong>Dow intraday · {indexLevel.format(quote.price)} · {pct(quoteYtd)} YTD</strong>

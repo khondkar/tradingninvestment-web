@@ -1,9 +1,9 @@
 import type { AnnualReturnsAssetConfig } from "./types"
 import { kamalResearchAuthor } from "../author"
 
-const title = "Nasdaq Returns by Year, Recovery Times and Drawdowns"
+const title = "Nasdaq Returns by Year, Distribution & Drawdowns Since 1972"
 const description =
-  "See Nasdaq Composite returns by year since 1972. Compare the 20-year average with compound growth, then track drawdowns and the time it took to recover."
+  "Nasdaq annual price returns ranged from −40.54% to +85.59% since 1972. Which range was most common? Compare price, total and real returns, drawdowns and recovery."
 
 export const nasdaqAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   symbol: "^IXIC",
@@ -38,12 +38,12 @@ export const nasdaqAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   },
 
   seo: {
-    h1: "Nasdaq Composite Returns by Year, Recovery Times and Drawdowns",
+    h1: "Nasdaq Composite Price, Total and Real Returns by Year, Distribution and Recovery",
     title,
     description,
     socialTitle: title,
     socialDescription: description,
     socialImage:
-      "/images/social/nasdaq-vs-sp500-historical-returns-og.svg",
+      "/images/social/nasdaq-returns-distribution.png",
   },
 } as const

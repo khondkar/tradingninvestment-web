@@ -83,7 +83,7 @@ export const annualReturnsResearchRegistry:
       legacyPublished: true,
       featured: false,
       previewImage:
-        "/images/social/nasdaq-vs-sp500-historical-returns-og.svg",
+        nasdaqAnnualReturnsConfig.seo.socialImage,
     },
     {
       config: amdAnnualReturnsConfig, legacyPublished: true, featured: false,
