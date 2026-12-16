@@ -8,9 +8,9 @@ import { renderToString } from 'react-dom/server'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const route = "/10-sec-accounting-cases-enron-nvidia-stock-recovery/"
 const origin = 'https://tradingninvestment.com'
-const title = "10 Landmark SEC Cases: What Enron and Nvidia Reveal About Stock Returns and Recovery"
-const description = "What happened to $100 after accounting news broke? See stock returns from day one to one year across 10 SEC cases, from Enron’s collapse to Nvidia’s recovery."
-const headline = "10 Landmark SEC Cases: What Enron and Nvidia Reveal About Stock Returns and Recovery"
+const title = "Is NVDA Following the Path of Enron? (10 Landmark SEC Cases)"
+const description = "Nvidia lost $2.91 trillion in market value. Is NVDA following Enron’s path? Compare their stock declines, SEC investigations and 10 landmark cases."
+const headline = "Is NVDA Following the Path of Enron? (10 Landmark SEC Cases)"
 const image = "https://tradingninvestment.com/images/social/research/10-sec-accounting-cases-enron-nvidia-stock-recovery-tni-og.png"
 const imageAlt = "Stock returns and recovery after ten SEC accounting cases"
 const template = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8')
@@ -21,7 +21,8 @@ try {
   await prepareApp(route)
   markup = renderToString(React.createElement(App, { pathname: route }))
 } finally { await vite.close() }
-if (!markup.includes(headline) || (markup.match(/<figure\b/g) || []).length !== 15 || (markup.match(/class="sec-official-source"/g) || []).length !== 10) throw new Error('SEC article verification failed')
+const pageHeading = markup.match(/<h1>(.*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, '')
+if (pageHeading !== headline || (markup.match(/<figure\b/g) || []).length !== 17 || !markup.includes('id="nvda-enron"') || !markup.includes('id="nvda-comparison"') || (markup.match(/class="sec-official-source"/g) || []).length !== 10) throw new Error('SEC article verification failed')
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 let html = template.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(title)}</title>`)
 for (const [attribute, name, content] of [
@@ -36,7 +37,11 @@ for (const [attribute, name, content] of [
 html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${origin + route}" />`)
 html = html.replace('<div id="root"></div>', `<div id="root" data-tni-hydrate="article">${markup}</div>`)
 
-const schema = {"@context": "https://schema.org", "@type": "Article", "headline": "10 Landmark SEC Cases: What Enron and Nvidia Reveal About Stock Returns and Recovery", "description": "What happened to $100 after accounting news broke? See stock returns from day one to one year across 10 SEC cases, from Enron’s collapse to Nvidia’s recovery.", "url": "https://tradingninvestment.com/10-sec-accounting-cases-enron-nvidia-stock-recovery/", "author": {"@type": "Person", "name": "Kamal Khondkar", "url": "https://tradingninvestment.com/about/#kamal-khondkar"}}
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Article', headline, description,
+  url: origin + route, image, datePublished: '2026-11-21', dateModified: '2026-12-15',
+  author: { '@type': 'Person', name: 'Kamal Khondkar', url: origin + '/about/#kamal-khondkar' },
+}
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'dist/.vite/manifest.json'), 'utf8'))
 const assets = new Set()
 const seen = new Set()
@@ -54,4 +59,4 @@ html = html.replace('</head>', `${cssLinks}\n<script type="application/ld+json">
 const destination = path.join(root, 'dist', route.slice(1), 'index.html')
 fs.mkdirSync(path.dirname(destination), { recursive: true })
 fs.writeFileSync(destination, html)
-console.log('Built SEC article with 15 charts and 10 official sources.')
+console.log('Built SEC article with 15 study charts, two comparisons and 10 case records.')
