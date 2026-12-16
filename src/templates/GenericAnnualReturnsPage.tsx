@@ -2058,6 +2058,19 @@ export default function GenericAnnualReturnsPage({
 
         {afterAnnualChart?.(completedFilteredData)}
 
+        {config.symbol === '^DJI' && (
+          <p style={{ maxWidth: "820px", margin: "0 0 30px", lineHeight: 1.7 }}>
+            <strong>How did the Dow finish ahead after trailing the Nasdaq in 1999?</strong>{" "}
+            The Nasdaq Composite gained 85.59% that year, compared with 25.22% for the Dow.
+            In 2000, the Nasdaq fell 39.29% while the Dow lost 6.17%. Over both years, the
+            Dow gained <strong>17.50%</strong> and the Nasdaq gained <strong>12.67%</strong>,
+            excluding dividends. See where 1999 and 2000 fall in the{" "}
+            <a href="/nasdaq-historical-annual-returns/#nasdaq-price-distribution">
+              Nasdaq Composite return distribution
+            </a>.
+          </p>
+        )}
+
         {benchmarkDataset && (
           <AnnualReturnsBenchmarkComparison
             assetName={config.name}
