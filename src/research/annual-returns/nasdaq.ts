@@ -38,7 +38,7 @@ export const nasdaqAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   },
 
   seo: {
-    h1: "Nasdaq Composite Price, Total and Real Returns by Year, Distribution and Recovery",
+    h1: "Nasdaq Composite Returns by Year, Distribution and Recovery — Price, Total and Real Returns",
     title,
     description,
     socialTitle: title,

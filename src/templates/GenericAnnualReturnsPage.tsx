@@ -135,6 +135,13 @@ export default function GenericAnnualReturnsPage({
   const datasetSchemaId =
     "tni-" + config.slug + "-dataset-schema"
 
+  const pageHeadline = config.symbol === "BRK.B"
+    ? "Is Berkshire Really Safer Than the S&P 500?"
+    : buildAnnualReturnsHeadline(config)
+  const [mainHeading, returnMeasures] = config.symbol === '^IXIC'
+    ? pageHeadline.split(' — ')
+    : [pageHeadline]
+
   const historicalStatisticsId =
     config.slug + "-historical-statistics"
 
@@ -192,11 +199,6 @@ export default function GenericAnnualReturnsPage({
         config,
         availablePeriodYears,
       )
-
-    const pageHeadline =
-      config.symbol === "BRK.B"
-        ? "Is Berkshire Really Safer Than the S&P 500?"
-        : buildAnnualReturnsHeadline(config)
 
     const canonicalUrl =
       `https://tradingninvestment.com${config.canonicalPath}`
@@ -1031,10 +1033,15 @@ export default function GenericAnnualReturnsPage({
               TNI S&P 500 RETURNS — PRIMARY RESEARCH HEADLINE
               Dedicated typography prevents multi-line headline overlap.
           ============================================================= */}
-          <h1 className="tni-sp500-research-title" style={adjustedReturnsThrough ? { textWrap: 'balance' } : undefined}>
-            {config.symbol === "BRK.B"
-              ? "Is Berkshire Really Safer Than the S&P 500?"
-              : buildAnnualReturnsHeadline(config)}
+          <h1 className="tni-sp500-research-title"
+            aria-label={returnMeasures ? pageHeadline : undefined}
+            style={returnMeasures ? { textWrap: 'balance' } : undefined}>
+            {mainHeading}
+            {returnMeasures && <>{' '}<span style={{
+              display: 'block', marginTop: '10px', color: '#164b83',
+              fontSize: 'clamp(18px, 2vw, 26px)', fontWeight: 700,
+              letterSpacing: '-0.015em', lineHeight: 1.3,
+            }}>{returnMeasures}</span></>}
           </h1>
 
           {dataset.current_year.through_date && (
