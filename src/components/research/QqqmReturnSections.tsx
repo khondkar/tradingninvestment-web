@@ -45,7 +45,7 @@ export default function QqqmReturnSections({config,study,methods,children}:Props
   const annual={risk,real:study.real}
   const annualDownloads=<FundAnnualDownloads ticker="QQQM" page={config.slug} study={annual} methods={methods} />
   return <>
-    <MarketTools ticker="QQQM" />
+    <MarketTools ticker="QQQM" miniLabTicker="QQQ" />
     <div className="dow-adjust dow-holdings-first qqqm-tabs">
       <IndexNavigation prefix="qqqm" name="QQQM" holdings risk compare="QQQ · IQQQ · VUG · SCHG" />
       <aside className="dow-price-snapshot" aria-label="QQQM closing price">

@@ -12,6 +12,11 @@ export default function MiniPredictionLab({
   const [visible, setVisible] = useState(false)
   const section = useRef<HTMLElement>(null)
   useEffect(() => {
+    if (window.location.hash === '#prediction-lab') {
+      const ticker = new URLSearchParams(window.location.search).get('ticker')?.toUpperCase()
+      const index = markets.findIndex((market) => market.ticker === ticker)
+      if (index >= 0) setSelected(index)
+    }
     if (typeof window.IntersectionObserver !== 'function') {
       const fallback = window.requestAnimationFrame(() => setVisible(true))
       return () => window.cancelAnimationFrame(fallback)
@@ -27,7 +32,7 @@ export default function MiniPredictionLab({
     )
     if (section.current) observer.observe(section.current)
     return () => observer.disconnect()
-  }, [])
+  }, [setSelected])
   const market = markets[selected]
   return (
     <section

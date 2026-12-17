@@ -1,6 +1,11 @@
 .soxl-tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0 0 14px; }
 .soxl-tools a { display:flex; min-height:44px; align-items:center; justify-content:center; gap:9px; border-radius:8px; background:#eef5fb; border:1px solid #bdd3e9; color:#154c7e; font-size:clamp(.86rem,2vw,1rem); text-decoration:none; font-weight:700; }
 .soxl-tools a:last-child { background:#edf8f6; color:#125e56; border-color:#bedfd7; }
+.soxl-tools .mini-lab-link { grid-column:1/-1; background:#f3f1fc; color:#503777; border-color:#d7c8ee; }
+@media (min-width:700px) {
+  .soxl-tools.with-mini-lab { grid-template-columns:1.3fr 1fr 1fr; }
+  .soxl-tools .mini-lab-link { grid-column:auto; }
+}
 .soxl-tools a:hover { border-color:currentColor; text-decoration:underline; }
 .soxl-tools svg, .soxl-downloads svg { width:1.2em; height:1.2em; stroke:currentColor; stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round; }
 .soxl-related { display:flex; flex-wrap:wrap; gap:10px 24px; padding-top:20px; margin:30px 0 0; border-top:1px solid #d3e1ee; }

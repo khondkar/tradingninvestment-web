@@ -1,9 +1,19 @@
 import SoxlDownloads from './SoxlDownloads'
 import { date } from './IndexRiskSections'
+import type { markets } from '../home/homeLinks'
 
-export function MarketTools({ticker}:{ticker?:string}) {
+export function MarketTools({ticker, miniLabTicker}:{
+  ticker?: string
+  miniLabTicker?: (typeof markets)[number]['ticker']
+}) {
   return (
-    <nav className="soxl-tools" aria-label="TNI market tools">
+    <nav className={miniLabTicker ? 'soxl-tools with-mini-lab' : 'soxl-tools'} aria-label="TNI market tools">
+      {miniLabTicker && (
+        <a className="mini-lab-link" href={'/?ticker=' + miniLabTicker + '#prediction-lab'}>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3M7 14h10" /></svg>
+          Mini Prediction Lab · {miniLabTicker}
+        </a>
+      )}
       <a href={'https://app.tradingninvestment.com/prediction-lab' + (ticker ? '?ticker='+encodeURIComponent(ticker) : '')}>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l5-6 4 3 6-8m-5 0h5v5" /></svg>
         Prediction Lab
