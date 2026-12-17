@@ -4,7 +4,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 
-test('the homepage offers email-only trial setup before the stock examples', async () => {
+test('homepage signup starts with email and offers a password inline', async () => {
   const server = await createServer({
     appType: 'custom', logLevel: 'error',
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
@@ -29,6 +29,8 @@ test('the homepage offers email-only trial setup before the stock examples', asy
     assert.match(form, /type="submit"/)
     assert.match(form, /15 days/)
     assert.match(form, /set your password/)
+    assert.doesNotMatch(html, /setup link|check your inbox/i)
+    assert.match(html, /class="trial-confirm"/)
   } finally {
     await server.close()
   }

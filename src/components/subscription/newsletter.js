@@ -1,3 +1,5 @@
+import { prepareTrial } from './trialFrame.js'
+
 // Loaded once on each published page. Account trials use their own endpoint.
 (() => {
   const template = document.getElementById('tni-email-dialog-template')
@@ -10,6 +12,7 @@
   const inFlight = new WeakSet()
   const started = new WeakSet()
   const fallback = new WeakSet()
+  const offers = new WeakMap()
   let slide, priorFocus, timer
   let seen = false
 
@@ -42,6 +45,7 @@
       track('dismiss')
     }
     const restore = slide.contains(document.activeElement)
+    offers.get(slide.querySelector('form'))?.destroy()
     slide.remove()
     slide = null
     if (restore && priorFocus?.isConnected) priorFocus.focus({ preventScroll: true })
@@ -59,7 +63,7 @@
       document.querySelector('dialog[open], [aria-modal="true"], #study-video[data-in-view]') ||
       document.fullscreenElement
     if (slide) {
-      if (competing && !slide.contains(document.activeElement) && !slide.querySelector('[aria-busy="true"]')) {
+      if (competing && !slide.contains(document.activeElement) && !slide.querySelector('[aria-busy="true"], .tni-lab-offer:not([hidden])')) {
         removeSlide()
       }
       return
@@ -119,12 +123,51 @@
     } catch { /* Use the original Kit form if a challenge cannot be opened. */ }
   }
 
+  function prepareOffer(form, where) {
+    if (offers.has(form)) return offers.get(form)
+    const offer = document.createElement('div')
+    offer.className = 'tni-lab-offer'
+    offer.hidden = true
+    const host = document.createElement('div')
+    const skip = document.createElement('button')
+    skip.type = 'button'
+    skip.textContent = 'Skip account setup'
+    offer.append(host, skip)
+    const box = responseBox(form)
+    box.after(offer)
+    function close() {
+      offers.get(form)?.destroy()
+      offers.delete(form)
+      box.focus({ preventScroll: true })
+    }
+    skip.onclick = close
+    const panel = prepareTrial(host, null, step => track(step, where))
+    const entry = {
+      show(address) {
+        offer.hidden = false
+        panel.open(address)
+      },
+      destroy() {
+        panel.destroy()
+        offer.remove()
+      },
+    }
+    offers.set(form, entry)
+    return entry
+  }
+
   async function subscribe(form, where) {
     const box = responseBox(form)
     const submit = form.querySelector('button[type="submit"]')
     const email = form.elements.namedItem('email_address')
     const original = submit.textContent
     const data = new FormData(form)
+    // A slow newsletter provider must never delay the optional password offer.
+    prepareOffer(form, where).show(email.value.trim())
+    if (where === 'popup') {
+      slide.querySelector('.tni-kit-coverage').hidden = true
+      slide.querySelector('.tni-kit-pitch').hidden = true
+    }
     data.set('host', location.origin + location.pathname)
     inFlight.add(form)
     submit.disabled = true
@@ -164,7 +207,6 @@
         const verify = nextStep(box, 'Continue with Kit ↗', url)
         verify.rel = 'noopener noreferrer'
         verify.target = '_blank'
-        box.focus({ preventScroll: true })
         return
       }
       if (result.status !== 'success') throw new Error('No confirmation')
@@ -176,11 +218,10 @@
         slide.querySelector('h2').textContent = 'Your returns table is ready'
         slide.querySelector('.tni-kit-pitch').hidden = true
       }
-      box.textContent = 'Check your inbox for a confirmation email from TNI. Your download is ready.'
+      box.textContent = ''
       const link = nextStep(box, 'Download the CSV ↓', download)
       link.download = 'TNI-annual-price-returns.csv'
       link.addEventListener('click', () => track('download_click', where))
-      box.focus({ preventScroll: true })
     } catch {
       // No automatic second POST if Kit received the first one but the response was lost.
       fallback.add(form)
@@ -197,9 +238,19 @@
     }
   }
 
+  document.addEventListener('focusin', event => {
+    const form = event.target.form
+    const where = placement(form)
+    if (where && !fallback.has(form)) prepareOffer(form, where)
+  })
   document.addEventListener('input', event => {
     const form = event.target.form
     const where = placement(form)
+    if (where && form.parentElement.querySelector('.tni-lab-offer:not([hidden])')) {
+      // A rejected newsletter address may be edited and submitted again.
+      offers.get(form)?.destroy()
+      offers.delete(form)
+    }
     if (where && !started.has(form)) {
       started.add(form)
       track('start', where)

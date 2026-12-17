@@ -99,6 +99,31 @@
 .tni-news-response:empty { display: none; }
 .tni-news-next { display: block; width: fit-content; margin-top: 8px; color: inherit; font-weight: 700; text-decoration: underline; }
 .tni-kit-slide .tni-news-next { margin-top: 12px; }
+.tni-lab-offer {
+  margin-top: 16px;
+  min-width: 0;
+  color: #fff;
+  font: 500 14px/1.4 system-ui,sans-serif;
+}
+.tni-kit-slide .tni-lab-offer { padding-top: 12px; border-top: 1px solid #ffffff38; }
+#tni-sitewide-email .tni-lab-offer {
+  box-sizing: border-box;
+  background: #0c283b;
+  border-radius: 14px;
+  padding: 16px;
+  width: min(100%, 460px);
+  flex: 1 1 320px;
+}
+.tni-lab-offer button, .tni-lab-offer a {
+  cursor: pointer;
+  background: none;
+  color: #a2f3df;
+  font: inherit;
+  padding: 5px;
+  border: 0;
+  text-decoration: underline;
+}
+.tni-lab-offer > button { display: block; margin: 2px auto 0; color: #d4e3ed; }
 .tni-kit-slide [hidden], #tni-sitewide-email [hidden] { display: none !important; }
 @media (max-width: 600px) {
   .tni-kit-slide {

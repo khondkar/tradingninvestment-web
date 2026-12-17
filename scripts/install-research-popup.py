@@ -12,6 +12,7 @@ assets = dist / 'tni-email-dialog'
 assets.mkdir(exist_ok=True)
 shutil.copyfile(source / 'TniKitSubscriptionPopup.css', assets / 'dialog.css')
 shutil.copyfile(source / 'newsletter.js', assets / 'dialog.js')
+shutil.copyfile(source / 'trialFrame.js', assets / 'trialFrame.js')
 
 
 def returns_download():
@@ -79,7 +80,9 @@ for p in dist.rglob('*.html'):
         html = html.replace('</head>',
             '<link rel="stylesheet" href="/tni-email-dialog/dialog.css">\n</head>', 1)
         html = html.replace('</body>', template + '\n'
-            '<script defer src="/tni-email-dialog/dialog.js"></script>\n</body>', 1)
+            '<script type="module" src="/tni-email-dialog/dialog.js"></script>\n</body>', 1)
+    html = html.replace('<script defer src="/tni-email-dialog/dialog.js">',
+                        '<script type="module" src="/tni-email-dialog/dialog.js">')
     # Keep the homepage's first render free of blocking stylesheet requests,
     # including when this postbuild step is rerun against an existing dist.
     if p == dist / 'index.html':

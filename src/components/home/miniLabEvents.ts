@@ -8,13 +8,13 @@ export function track(name: string, ticker: string) {
   else (w.dataLayer ??= []).push({ event: name, ...params })
 }
 
-// This is the request step only. Activation happens in the app after password setup.
+// Only record steps and placement. The app handles all account credentials.
 export function trialEvent(action: string, placement = 'hero') {
   const w = window as Window & {
     gtag?: (...args: unknown[]) => void
     dataLayer?: Record<string, string>[]
   }
-  const params = { placement, design: 'email_only_trial' }
+  const params = { placement, design: 'instant_trial' }
   if (w.gtag) w.gtag('event', action, params)
   else (w.dataLayer ??= []).push({ event: action, ...params })
 }

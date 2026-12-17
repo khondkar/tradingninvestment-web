@@ -242,7 +242,7 @@ export function HistoricalSignalRecord({ market, track }: Props) {
       <div className="signal-history-account">
         <div>
           <h3>Follow stock signals in Prediction Lab</h3>
-          <p>Start the 15-day trial from your emailed setup link.</p>
+          <p>Choose a password to start your free 15-day trial.</p>
         </div>
         <div>
           <a

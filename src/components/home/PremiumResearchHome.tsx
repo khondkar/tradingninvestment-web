@@ -83,7 +83,7 @@ function conversion(event: MouseEvent<HTMLDivElement>) {
     !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
   ) {
     const signup = document.getElementById('start-trial')
-    const field = signup?.querySelector<HTMLElement>('#trial-email, .trial-confirm')
+    const field = signup?.querySelector<HTMLElement>('form:not([hidden]) #trial-email, .trial-confirm:not([hidden]) iframe')
     if (!signup || !field) return
     event.preventDefault()
     if (window.location.hash !== trialUrl) window.history.pushState(null, '', trialUrl)
@@ -362,8 +362,7 @@ export default function PremiumResearchHome() {
                 Start my free 15-day trial →
               </a>
               <p className="fine">
-                We’ll email a setup link. The trial starts when you set your
-                password.
+                Enter your email and choose a password to start your trial.
               </p>
               <details className="fold">
                 <summary>Questions before you start</summary>
@@ -371,8 +370,7 @@ export default function PremiumResearchHome() {
                   <b>Do I need a credit card?</b> No.
                 </p>
                 <p>
-                  <b>When does the trial start?</b> When you set your password
-                  from the setup link we email you.
+                  <b>When does the trial start?</b> As soon as you create your account.
                 </p>
                 <p>
                   <b>Can I check the results first?</b> Yes. The SPY, QQQ and
