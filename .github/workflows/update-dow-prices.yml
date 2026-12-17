@@ -27,10 +27,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install exchange calendar
-        run: python -m pip install 'pandas-market-calendars>=5,<6'
+      - name: Install exchange calendar and holdings reader
+        run: python -m pip install 'pandas-market-calendars>=5,<6' 'openpyxl>=3.1,<4'
       - name: Check close and rollover handling
-        run: python -m unittest discover -s scripts/tests -p test_dow_prices.py
+        run: python -m unittest discover -s scripts/tests -p 'test_dow_*.py'
       - name: Refresh the latest completed session
         run: |
           for delay in 0 30 90; do
@@ -38,9 +38,21 @@ jobs:
             if python scripts/update_dow_prices.py; then exit 0; fi
           done
           exit 1
+      - name: Verify all 30 constituents and update comparison and risk data
+        id: study
+        continue-on-error: true
+        run: |
+          for delay in 0 30 90; do
+            sleep "$delay"
+            if python scripts/update_dow_research.py; then exit 0; fi
+          done
+          exit 1
       - name: Publish updated prices
         run: |
           git add src/data/charts/dowAnnualReturns.json src/data/charts/dowHistoricalPrices.json public/data/dow-annual-returns.csv src/data/market/dow/daily.csv src/data/charts/dowRisk.json
+          if [ "${{ steps.study.outcome }}" = "success" ]; then
+            git add src/data/market/dow/holdings.json src/data/market/dow/dia.csv
+          fi
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "TNI Research Bot"
           git config user.email "actions@users.noreply.github.com"
@@ -50,4 +62,9 @@ jobs:
             if git push origin HEAD:main; then exit 0; fi
             sleep 5
           done
+          exit 1
+      - name: Flag a missed holdings refresh without blocking the Dow close
+        if: steps.study.outcome == 'failure'
+        run: |
+          echo "::error::The last complete, dated Dow holdings snapshot was retained."
           exit 1

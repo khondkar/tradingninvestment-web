@@ -90,7 +90,7 @@ export default function MarketRiskPanel({points,range,setRange,ranges,ytd,asset,
       {source}
       <p>For each interval we subtract the most recent <a href="https://fred.stlouisfed.org/series/DGS3MO">three-month U.S. Treasury yield</a> on or before the starting close, prorated by calendar days over 365. We carry yields forward for up to seven days. The latest observation is from {date(treasuryThrough)}.</p>
       <p><strong>Sharpe</strong> divides average daily excess return by its sample standard deviation. <strong>Sortino</strong> uses the root mean square of daily shortfalls below the Treasury rate, counting other days as zero. We multiply both ratios by √252.</p>
-      <p><strong>Volatility</strong> measures the sample standard deviation of daily total returns. <strong>Downside deviation</strong> measures the shortfalls used for Sortino. We annualize both with √252. The rolling chart uses earlier trading days when available to complete the first window.</p>
+      <p><strong>Volatility</strong> measures the sample standard deviation of daily {price ? 'price' : 'total'} returns. <strong>Downside deviation</strong> measures the shortfalls used for Sortino. We annualize both with √252. The rolling chart uses earlier trading days when available to complete the first window.</p>
       <p><strong>Calmar</strong> divides the compound annual growth rate by the magnitude of the largest drawdown within the period. The <a href={'#'+prefix+'-drawdown'}>Drawdown tab</a> tracks price alone.</p>
     </details>
     <p>Choose <strong>All</strong> to see {asset} from {date(points[0].date)}. {comparison}</p>

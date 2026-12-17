@@ -2,13 +2,13 @@ import { useState, type CSSProperties } from 'react'
 import { distribution, distributionColors, type Observation } from '../../research/annual-returns/nasdaqMeasures'
 import { pct } from './IndexReturnControls'
 
-type Props = { method: 'price' | 'total' | 'real', rows: Observation[] }
+type Props = { method: 'price' | 'total' | 'real', rows: Observation[], index?: 'nasdaq' | 'dow' }
 const labels = { price: 'price', total: 'total', real: 'real total' }
 const edge = (n: number) => (n < 0 ? '−' : n > 0 ? '+' : '') + Math.abs(n) + '%'
 const range = (b: {lo:number, hi:number}) => edge(b.lo) + ' to under ' + edge(b.hi)
 const years = (n: number) => n === 1 ? '1 year' : n + ' years'
 
-export function NasdaqDistribution({method, rows}: Props) {
+export function NasdaqDistribution({method, rows, index = 'nasdaq'}: Props) {
   const [width, setWidth] = useState(10)
   const [selection, setSelection] = useState<number | null>(null)
   if (!rows.length) return <p>No completed years match the selected filters.</p>
@@ -19,7 +19,7 @@ export function NasdaqDistribution({method, rows}: Props) {
   const active = bins.find(b => b.lo === selection && b.years.length) ?? modes[0]
   const low = sorted.reduce((a,b) => a.value < b.value ? a : b)
   const high = sorted.reduce((a,b) => a.value > b.value ? a : b)
-  const id = 'nasdaq-' + method + '-distribution'
+  const id = index + '-' + method + '-distribution'
   const count = bins.length
   const column = Math.max(15, Math.min(30, 292 / max))
   const tick = Math.max(1, Math.ceil(max / 5))
@@ -32,7 +32,7 @@ export function NasdaqDistribution({method, rows}: Props) {
   return <section id={id} className="nas-dist" style={colors as CSSProperties} aria-labelledby={id + '-heading'}>
     <header>
       <div>
-        <span>NASDAQ COMPOSITE &nbsp; / &nbsp; {sorted[0].year}{sorted.length > 1 && '–' + sorted.at(-1)!.year}</span>
+        <span>{index === 'dow' ? 'DOW JONES INDUSTRIAL AVERAGE' : 'NASDAQ COMPOSITE'} &nbsp; / &nbsp; {sorted[0].year}{sorted.length > 1 && '–' + sorted.at(-1)!.year}</span>
         <h2 id={id + '-heading'}>Annual {labels[method]} return distribution</h2>
       </div>
       <label>Interval

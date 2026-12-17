@@ -11,8 +11,6 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
-from pypdf import PdfReader
-
 ROOT = Path(__file__).resolve().parents[1]
 MARKET = ROOT / "src/data/market"
 ARCHIVE = MARKET / "nasdaq"
@@ -45,6 +43,7 @@ def weights(text):
 
 
 def constituents(through, previous):
+    from pypdf import PdfReader
     try:
         as_of, stocks = weights(PdfReader(io.BytesIO(fetch(FACTS))).pages[0].extract_text())
         if as_of > through or as_of < previous.get("asOf", ""):
@@ -62,7 +61,7 @@ def closes(path):
         return {r["Date"]: float(r["Close"]) for r in csv.DictReader(f)}
 
 
-def yahoo(ticker, dates, close_time, allow_listing=False):
+def yahoo(ticker, dates, close_time, allow_listing=False, *, adjusted=False):
     def midnight(iso):
         return int(datetime.fromisoformat(iso).replace(tzinfo=timezone.utc).timestamp())
 
@@ -76,8 +75,10 @@ def yahoo(ticker, dates, close_time, allow_listing=False):
             if (meta["symbol"] != ticker or meta["currency"] != "USD" or meta["dataGranularity"] != "1d"
                     or meta["regularMarketTime"] < close_time):
                 raise ValueError("Unconfirmed market close for " + ticker)
+            values = (raw["indicators"]["adjclose"][0]["adjclose"] if adjusted
+                      else raw["indicators"]["quote"][0]["close"])
             prices = dict(zip([datetime.fromtimestamp(t, timezone.utc).date().isoformat() for t in raw["timestamp"]],
-                              raw["indicators"]["quote"][0]["close"], strict=True))
+                              values, strict=True))
             first = next(iter(prices))
             if first != dates[0]:
                 listed = datetime.fromtimestamp(meta["firstTradeDate"], timezone.utc).date().isoformat()

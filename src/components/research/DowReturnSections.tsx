@@ -1,8 +1,16 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { IndexNavigation, ReturnChart, ReturnStatistics, ReturnTable, sectionIds, pct, type Method } from './IndexReturnControls'
 import archive from '../../data/charts/dowReturnAdjustments.json'
 import { DowDrawdown, DowRecovery } from './DowRiskSections'
 import prices from '../../data/charts/dowAnnualReturns.json'
+import snapshot from '../../data/market/dow/holdings.json'
+import type { PairRange } from '../../research/leveraged-etf/uproTqqqComparison'
+import { NasdaqDistribution } from './NasdaqDistribution'
+import { MarketTools } from './MarketTools'
+import { DowComparison, DowRiskStats } from './DowIndexStudy'
+import StockHoldings from './StockHoldings'
+import SoxlDownloads from './SoxlDownloads'
+import styles from './NasdaqDistribution.css?raw'
 
 
 const priceByYear = new Map(prices.data.map(({ year, value }) => [year, value]))
@@ -31,9 +39,31 @@ const sections = sectionIds('dow')
 const lastFull = rows.find(row => row.year !== partialYear)!
 const latest = rows[0]
 
+const annual = prices.data.slice().reverse().map(row => ({
+  ...row, adjusted:rows.find(entry => entry.year === row.year),
+}))
+
+function AnnualDownloads() {
+  return <SoxlDownloads page="stock-market-historical-returns" filename={'Dow-annual-returns-'+prices.current_year.through_date}
+    report={()=>({
+      title:'Dow Jones Industrial Average   /   Annual returns',
+      subtitle:'Prices through '+prices.current_year.through_date+'   /   Dividend and inflation data through '+through,
+      table:[['Year','Price return','Total return','Inflation','Real price','Real total'], ...annual.map(r=>
+        [r.label,pct(r.value),pct(r.adjusted?.total),pct(r.adjusted?.inflation),pct(r.adjusted?.realPrice),pct(r.adjusted?.real)])],
+      widths:[.16,.17,.17,.16,.17,.17],
+      note:'A dash means unavailable. Total returns for 1929–1971 are estimates. Sources · TNI, Yahoo Finance, DIA, First Trust and BLS.',
+    })} data={()=>[
+      ['Year','Price return (%) through '+prices.current_year.through_date,'Adjusted period end','Matched price return (%)','Total return (%)','Inflation (%)','Real price return (%)','Real total return (%)','Dividend basis'],
+      ...annual.map(r=>[r.label,r.value,r.adjusted ? (r.adjusted.partial ? archive.throughMonth : r.year+'-12') : '',
+        r.adjusted?.price ?? '', r.adjusted?.total ?? '', r.adjusted?.inflation ?? '', r.adjusted?.realPrice ?? '',r.adjusted?.real ?? '',
+        r.adjusted?.total == null ? '' : r.adjusted.estimated ? 'Year-end estimate' : 'Monthly reinvestment']),
+    ]} />
+}
+
 function AdjustedSection({ method }: { method: Method }) {
   const real = method === 'real'
   const history = real ? rows : rows.filter(row => row.total != null)
+  const completed = history.flatMap(row => row.partial || row[method] == null ? [] : [{year:row.year, value:row[method]}])
   const recent = history.filter(row => row.year >= lastFull.year - 9)
   const older = history.slice(recent.length)
   return (
@@ -44,7 +74,9 @@ function AdjustedSection({ method }: { method: Method }) {
         : <>What did dividends add? In {lastFull.year}, the Dow gained <strong>{pct(lastFull.price)}</strong> on price alone. With dividends reinvested, the gain reached <strong>{pct(lastFull.total)}</strong> before fees and taxes.</>}
       </p>
       <ReturnStatistics method={method} rows={rows} through={through} note="Returns for 1929–1971 assume dividends were reinvested at year-end." />
-      <ReturnChart method={method} history={history} />
+      <ReturnChart method={method} history={history} showYearOptions />
+      <NasdaqDistribution index="dow" method={method} rows={completed} />
+      <AnnualDownloads />
       <h3>{real ? 'Purchasing power by year' : 'Price and dividend-adjusted returns by year'}</h3>
       <p>{real
         ? 'Real price return measures the change in the index after inflation. Real total return also includes reinvested dividends. Before 1929, the available records support only the real price calculation.'
@@ -64,6 +96,7 @@ function AdjustedSection({ method }: { method: Method }) {
 }
 
 export default function DowReturnSections({ children }: { children?: ReactNode }) {
+  const [range,setRange] = useState<PairRange>('1Y')
   const quote = prices.intraday_quote
   const lastClose = prices.current_year
   const quoteYtd = 100 * (quote.price / lastClose.prior_year_close - 1)
@@ -72,22 +105,38 @@ export default function DowReturnSections({ children }: { children?: ReactNode }
     month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit',
     second: '2-digit', timeZone: 'America/New_York', timeZoneName: 'short',
   })
-  return <div className="dow-adjust">
-    <IndexNavigation prefix="dow" name="Dow Jones" />
-    <section id={sections.price} aria-label="Price return">
-      {quote.as_of.slice(0, 10) > lastClose.through_date ? <aside className="dow-price-snapshot" aria-label="Dow Jones intraday price">
+  const intraday = quote.as_of.slice(0, 10) > lastClose.through_date
+  return <>
+    <MarketTools showMiniLab />
+    <div className="dow-adjust dow-holdings-first dow-nasdaq-tabs">
+    <style>{styles}</style>
+    <IndexNavigation prefix="dow" name="Dow Jones" holdings risk compare="Nasdaq · S&amp;P 500" />
+    <aside className="dow-price-snapshot" aria-label="Dow Jones market update">
+      {intraday ? <>
         <strong>Dow intraday · {indexLevel.format(quote.price)} · {pct(quoteYtd)} YTD</strong>
         <span><time dateTime={quote.as_of}>{quoteTime}</time> · <a href={quote.source}>Yahoo Finance</a></span>
         <span>Last close on {lastClose.through_date}: {indexLevel.format(lastClose.close)} ({pct(lastClose.return_pct)} YTD). The annual chart and table use closing prices.</span>
-      </aside> : <aside className="dow-price-snapshot" aria-label="Dow Jones closing price">
+      </> : <>
         <strong>Dow close · {indexLevel.format(lastClose.close)} · {pct(lastClose.return_pct)} YTD</strong>
         <span>Market close on <time dateTime={lastClose.through_date}>{lastClose.through_date}</time> · <a href={quote.source}>Yahoo Finance</a></span>
-      </aside>}
+      </>}
+      <nav className="nas-yearly-links" aria-label="Other index returns by year">
+        <a href="/nasdaq-historical-annual-returns/">Nasdaq yearly returns</a>
+        <a href="/sp-500-returns/">S&amp;P 500 yearly returns</a>
+        <a href="/100-years-dow-jones-industrial-average-djia-events-history-chart/">100 years of Dow history</a>
+      </nav>
+    </aside>
+    <StockHoldings snapshot={snapshot} market="dow" />
+    <section id={sections.price} aria-label="Price return">
+      <AnnualDownloads />
       {children}
     </section>
     <AdjustedSection method="total" />
     <AdjustedSection method="real" />
+    <DowRiskStats range={range} setRange={setRange} />
     <DowDrawdown />
     <DowRecovery />
-  </div>
+    <DowComparison range={range} setRange={setRange} />
+    </div>
+  </>
 }

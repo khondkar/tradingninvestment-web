@@ -2,16 +2,17 @@ import SoxlDownloads from './SoxlDownloads'
 import { date } from './IndexRiskSections'
 import type { markets } from '../home/homeLinks'
 
-export function MarketTools({ticker, miniLabTicker}:{
+export function MarketTools({ticker, miniLabTicker, showMiniLab = Boolean(miniLabTicker)}:{
   ticker?: string
   miniLabTicker?: (typeof markets)[number]['ticker']
+  showMiniLab?: boolean
 }) {
   return (
-    <nav className={miniLabTicker ? 'soxl-tools with-mini-lab' : 'soxl-tools'} aria-label="TNI market tools">
-      {miniLabTicker && (
-        <a className="mini-lab-link" href={'/?ticker=' + miniLabTicker + '#prediction-lab'}>
+    <nav className={showMiniLab ? 'soxl-tools with-mini-lab' : 'soxl-tools'} aria-label="TNI market tools">
+      {showMiniLab && (
+        <a className="mini-lab-link" href={miniLabTicker ? '/?ticker=' + miniLabTicker + '#prediction-lab' : '/#prediction-lab'}>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3M7 14h10" /></svg>
-          Mini Prediction Lab · {miniLabTicker}
+          Mini Prediction Lab{miniLabTicker && ' · ' + miniLabTicker}
         </a>
       )}
       <a href={'https://app.tradingninvestment.com/prediction-lab' + (ticker ? '?ticker='+encodeURIComponent(ticker) : '')}>
@@ -26,7 +27,9 @@ export function MarketTools({ticker, miniLabTicker}:{
   )
 }
 
-export function declineDownloads(asset:'SOXL'|'Nasdaq'|'QQQM', page?:string) {
+export function declineDownloads(asset:'SOXL'|'Nasdaq'|'QQQM'|'Dow', page?:string) {
+  const index = asset === 'Nasdaq' || asset === 'Dow'
+  const name = asset === 'Nasdaq' ? 'Nasdaq Composite' : asset === 'Dow' ? 'Dow Jones Industrial Average' : asset
   return function riskDownloads(points:[string, number, number][], base?:number) {
     const first = points[0], last = points[points.length-1]
     const title = base ? 'Recovery' : 'Drawdown'
@@ -34,15 +37,15 @@ export function declineDownloads(asset:'SOXL'|'Nasdaq'|'QQQM', page?:string) {
     const value = (row:typeof first) => base ? row[1]/base*100 : row[2]
     const low = points.reduce((a,b)=>value(b)<value(a) ? b : a)
     const summary = [['Milestone','Date','Close',measure],
-      ...[first,low,last].map((row,i)=>[['Start','Low','End'][i],date(row[0]),(asset === 'Nasdaq' ? '' : '$')+row[1].toFixed(2),value(row).toFixed(2)+'%'])]
+      ...[first,low,last].map((row,i)=>[['Start','Low','End'][i],date(row[0]),(index ? '' : '$')+row[1].toFixed(2),value(row).toFixed(2)+'%'])]
     return <SoxlDownloads page={page} filename={asset+'-'+title+'-'+first[0]+'-'+last[0]} report={()=>({
       title:asset+'   /   ' + title,
       subtitle:date(first[0])+' – '+date(last[0])+'   /   '+measure,
       chart:{dates:points.map(p=>p[0]),lines:[{label:asset,color:base ? '#08715b' : '#ab372d',values:points.map(value)}]},
       table:summary,
-      note:asset === 'Nasdaq' ? 'Nasdaq Composite price index. Earlier periods use the plotted extremes and turning points. Source · Yahoo Finance.' : 'Split-adjusted prices exclude distributions. Source · Yahoo Finance.',
+      note:index ? name+' price index. Earlier periods use plotted extremes and turning points. Sources · TNI and Yahoo Finance.' : 'Split-adjusted prices exclude distributions. Source · Yahoo Finance.',
     })} data={()=>[
-      ['Date',asset === 'Nasdaq' ? 'Nasdaq Composite close' : asset+' close ($)',measure+' (%)'],
+      ['Date',index ? name+' close' : asset+' close ($)',measure+' (%)'],
       ...points.map(row=>[row[0],row[1],+value(row).toFixed(6)]),
     ]} />
   }

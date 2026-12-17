@@ -1,4 +1,7 @@
 import dowAnnualReturns from "../data/charts/dowAnnualReturns.json"
+import adjustments from "../data/charts/dowReturnAdjustments.json"
+import sp500AnnualReturns from "../data/charts/sp500AnnualReturns.json"
+import { NasdaqDistribution } from "../components/research/NasdaqDistribution"
 import dowHistoricalPrices from "../data/charts/dowHistoricalPrices.json"
 import dowHistoricalAnnotations from "../data/charts/dowHistoricalAnnotations.json"
 
@@ -29,11 +32,19 @@ export default function DowReturnsPage() {
       config={dowAnnualReturnsConfig}
       dataset={dataset}
       Body={DowReturnSections}
-      beforeReturnExplorer={
+      showStatisticsHeading={false}
+      showPeriodReturns={false}
+      benchmarkDataset={sp500AnnualReturns as AnnualReturnsPageData}
+      benchmarkName="S&P 500"
+      assetAsOfDate={dowAnnualReturns.current_year.through_date}
+      benchmarkAsOfDate={sp500AnnualReturns.current_year.through_date}
+      adjustedReturnsThrough={new Date(Date.UTC(Number(adjustments.throughMonth.slice(0,4)),Number(adjustments.throughMonth.slice(5)),0)).toISOString().slice(0,10)}
+      afterAnnualChart={rows => <NasdaqDistribution index="dow" method="price" rows={rows} />}
+      beforeGrowthExplorer={
         <section
           style={{
             marginBottom: "30px",
-            padding: "22px",
+            padding: "clamp(10px, 2vw, 22px)",
             border: "1px solid #e4ebf3",
             borderRadius: "14px",
             background: "#ffffff",
