@@ -29,6 +29,8 @@ import soxlReturnMethods from "../../data/charts/soxlReturnMethods.json"
 import smhAnnualReturns from "../../data/charts/smhAnnualReturns.json"
 import soxlCloses from "../../data/market/soxl/daily.csv?raw"
 import soxlVolumes from "../../data/market/soxl/volume.csv?raw"
+import treasuryYields from "../../data/market/soxl/treasury-3m.csv?raw"
+import { parseTreasury, type TreasuryPoint } from "../leveraged-etf/fundRisk"
 import { averageFundVolumes, type FundVolumes } from "../leveraged-etf/semiconductorFunds"
 import { priceHistory } from "./priceHistory"
 import type { StockStudy } from "./stockDataRegistry"
@@ -47,7 +49,12 @@ import type {
 
 
 export type SemiconductorPoint = {date: string, smh: number, soxl: number, usd: number}
-export type SoxlStudy = StockStudy & { comparison: SemiconductorPoint[], volume50: FundVolumes }
+export type SoxlStudy = StockStudy & {
+  comparison: SemiconductorPoint[]
+  earlyCloses: Pick<SemiconductorPoint, 'date' | 'soxl'>[]
+  treasury: TreasuryPoint[]
+  volume50: FundVolumes
+}
 
 export type LeveragedEtfResearchData = {
   study?: SoxlStudy
@@ -61,8 +68,14 @@ export type LeveragedEtfResearchData = {
 
 const soxlRisk = priceHistory(soxlCloses).risk
 // Use the inception of VanEck's current fund, excluding the earlier SMH HOLDRS.
-const comparison = soxlCloses.trim().split(/\r?\n/).slice(1)
-  .filter(line => line.slice(0,10) >= '2011-12-20')
+const soxlRows = soxlCloses.trim().split(/\r?\n/).slice(1)
+const sharedStart = soxlRows.findIndex(line => line.startsWith('2011-12-20,'))
+if (sharedStart < 1) throw Error('Missing SMH inception date')
+const earlyCloses = soxlRows.slice(0,sharedStart).map(line => {
+  const [date, , adjusted] = line.split(',')
+  return {date, soxl:+adjusted}
+})
+const comparison = soxlRows.slice(sharedStart)
   .map(line => {
     const [date, , soxl, smh, usd] = line.split(',')
     if (![smh, soxl, usd].every(value => Number.isFinite(+value) && +value > 0))
@@ -159,7 +172,8 @@ export const leveragedEtfResearchDataRegistry:
       benchmarkName:
         "SMH",
 
-      study: { risk: soxlRisk, real: soxlReturnMethods.real, comparison, volume50: averageFundVolumes(soxlVolumes, comparison) },
+      study: { risk: soxlRisk, real: soxlReturnMethods.real, comparison, earlyCloses,
+        treasury:parseTreasury(treasuryYields), volume50: averageFundVolumes(soxlVolumes, comparison) },
     },
   }
 

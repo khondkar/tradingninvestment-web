@@ -1,0 +1,38 @@
+.dow-adjust .soxl-risk { max-width:none; color:#102d46; font-variant-numeric:tabular-nums; }
+.soxl-risk h2 { margin-top:0; font-size:clamp(1.45rem,3.3cqi,2rem); }
+.soxl-risk > .soxl-choices { border:1px solid #d7e2eb; border-radius:10px; }
+.soxl-risk .soxl-choices h3 { margin:0; font-size:1.12rem; }
+.soxl-risk .soxl-chart-box p { margin:2px 16px 14px; max-width:none; }
+.soxl-risk-cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:16px 0 20px; }
+.soxl-risk-cards > div { background:#f6f9fc; padding:16px 14px; border:1px solid #d7e2eb; border-radius:10px; }
+.soxl-risk-cards dt { font-size:clamp(.88rem,1.48cqi,1rem); font-weight:650; line-height:1.25; }
+.soxl-risk-cards dd { font-size:clamp(1.5rem,3cqi,2rem); line-height:1.2; font-weight:750; margin:8px 0 0; }
+.soxl-risk-cards small { display:block; color:#435d74; font-size:.85rem; line-height:1.4; font-weight:450; margin-top:6px; }
+.soxl-risk table { border-collapse:collapse; width:100%; font-size:clamp(.8rem,2.2cqi,1rem); }
+.soxl-risk :is(th,td) { text-align:right; padding:10px 12px; line-height:1.35; border-bottom:1px solid #d6e1eb; }
+.soxl-risk th:first-child { text-align:left; }
+.soxl-risk tbody tr:nth-child(even) { background:#f6f9fc; }
+.soxl-risk thead { background:#eaf1f7; }
+.soxl-risk details { margin:20px 0; border-block:1px solid #d6e1eb; padding:14px 0; }
+.soxl-risk summary { cursor:pointer; font-weight:650; }
+@container dow-article (min-width:47rem) and (max-width:63rem) {
+  .soxl-risk-cards dt { min-height:2.5em; }
+}
+@container dow-article (max-width:47rem) {
+  .soxl-risk-cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .soxl-risk-cards > div { padding:12px 10px; }
+  .soxl-risk-cards > div:last-child { grid-column:1/-1; }
+  .soxl-risk-cards small { font-size:.8rem; }
+  .soxl-risk .soxl-series figcaption { display:flex; font-size:.9rem; }
+  .soxl-risk .soxl-series figcaption b { display:inline; }
+  .soxl-risk :is(th,td) { padding:9px 3px; }
+}
+@container dow-article (max-width:30rem) {
+  .soxl-risk .soxl-choices { font-size:.9rem; }
+  .soxl-risk .soxl-choices button { padding:9px 6px; }
+  .soxl-risk table { font-size:clamp(.68rem,3.4cqi,.84rem); }
+  .soxl-risk :is(th,td) { padding:10px 1px; }
+  .soxl-risk th:first-child { width:12%; }
+  .soxl-risk .soxl-series figcaption { font-size:.79rem; }
+  .soxl-risk .soxl-chart-box p { margin-inline:10px; }
+}

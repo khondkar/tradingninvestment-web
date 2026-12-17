@@ -9,6 +9,8 @@ import { AdjustedSection } from './StockReturnSections'
 import SoxlHoldings from './SoxlHoldings'
 import SoxlRecoveryComparison from './SoxlRecoveryComparison'
 import SoxlFundComparison from './SoxlFundComparison'
+import SoxlRisk from './SoxlRisk'
+import type { PairRange } from '../../research/leveraged-etf/uproTqqqComparison'
 import SoxlDownloads from './SoxlDownloads'
 
 type Props = {
@@ -40,6 +42,7 @@ function riskDownloads(points:[string, number, number][], base?:number) {
 
 export default function SoxlReturnSections({config, study, methods, children}: Props) {
   const [videoOpen, setVideoOpen] = useState(true)
+  const [range, setRange] = useState<PairRange>('1Y')
   useEffect(() => {
     const update = () => setVideoOpen(window.location.hash === '#soxl-video')
     update()
@@ -80,7 +83,7 @@ export default function SoxlReturnSections({config, study, methods, children}: P
       </a>
     </nav>
     <div className="dow-adjust dow-holdings-first">
-    <IndexNavigation prefix="soxl" name="SOXL" holdings video="Watch · 8:12" compare="SMH · SOXL · USD" />
+    <IndexNavigation prefix="soxl" name="SOXL" holdings risk video="Watch · 8:12" compare="SMH · SOXL · USD" />
     <aside className="dow-price-snapshot" aria-label="SOXL closing price">
       <strong>SOXL close · ${risk.currentClose.toFixed(2)} · {pct(methods.at(-1)!.price_return)} YTD</strong>
       <small className="soxl-facts">
@@ -96,6 +99,7 @@ export default function SoxlReturnSections({config, study, methods, children}: P
     </section>
     <AdjustedSection config={config} study={study} methods={methods} method="total" downloads={annualDownloads} />
     <AdjustedSection config={config} study={study} methods={methods} method="real" downloads={annualDownloads} />
+    <SoxlRisk study={study} ytd={!!methods.at(-1)?.is_ytd} range={range} setRange={setRange} />
     <IndexDrawdown {...shared} basis={<>{basis}
       <p><a href="#soxl-recovery">Compare recovery times with SMH and the Nasdaq Composite →</a></p>{back}</>} />
     <IndexRecovery {...shared} basis={<>
@@ -115,7 +119,7 @@ export default function SoxlReturnSections({config, study, methods, children}: P
         <p><a href="https://youtu.be/-L0TU7_usDY">Watch on YouTube (8:12)</a></p>
         {back}
       </section>
-    <SoxlFundComparison history={study.comparison} volume50={study.volume50} />
+    <SoxlFundComparison history={study.comparison} volume50={study.volume50} treasury={study.treasury} range={range} setRange={setRange} />
     </div>
     <nav className="soxl-related" aria-label="Related market research">
       <a href="/nasdaq-historical-annual-returns/">Nasdaq returns</a>
