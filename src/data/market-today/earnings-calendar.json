@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2026-12-17T03:18:19.909Z",
-  "as_of": "2026-12-16",
+  "generated_at_utc": "2026-12-17T17:14:32.369Z",
+  "as_of": "2026-12-17",
   "history_start": "2026-11-11",
-  "through": "2027-01-20",
+  "through": "2027-01-21",
   "earnings": [
     {
       "ticker": "JPM",
@@ -1348,8 +1348,8 @@
       "period": "Nov/2026",
       "timing": "pre-market",
       "eps_estimate": 3.54,
-      "actual_eps": null,
-      "surprise": null,
+      "actual_eps": 4.41,
+      "surprise": 24.5763,
       "analysts": 3
     },
     {
@@ -1360,8 +1360,8 @@
       "period": "Nov/2026",
       "timing": "post-market",
       "eps_estimate": 1.44,
-      "actual_eps": null,
-      "surprise": null,
+      "actual_eps": 0.79,
+      "surprise": -45.1389,
       "analysts": 7
     },
     {
@@ -1557,6 +1557,18 @@
       "analysts": 7
     },
     {
+      "ticker": "CFG",
+      "company": "Citizens Financial Group",
+      "sector": "Financials",
+      "report_date": "2027-01-15",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 1.48,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
+    },
+    {
       "ticker": "MTB",
       "company": "M&T Bank",
       "sector": "Financials",
@@ -1598,7 +1610,7 @@
       "sector": "Financials",
       "report_date": "2027-01-15",
       "period": "Dec/2026",
-      "timing": "unspecified",
+      "timing": "pre-market",
       "eps_estimate": 3.64,
       "actual_eps": null,
       "surprise": null,
@@ -1650,7 +1662,7 @@
       "eps_estimate": 1.2,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 8
+      "analysts": 9
     },
     {
       "ticker": "IBKR",
@@ -1659,7 +1671,7 @@
       "report_date": "2027-01-19",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 0.72,
+      "eps_estimate": 0.71,
       "actual_eps": null,
       "surprise": null,
       "analysts": 4
@@ -1674,7 +1686,7 @@
       "eps_estimate": 0.49,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 8
+      "analysts": 9
     },
     {
       "ticker": "MMM",
@@ -1701,25 +1713,13 @@
       "analysts": 7
     },
     {
-      "ticker": "CFG",
-      "company": "Citizens Financial Group",
-      "sector": "Financials",
-      "report_date": "2027-01-20",
-      "period": "Dec/2026",
-      "timing": "unspecified",
-      "eps_estimate": 1.48,
-      "actual_eps": null,
-      "surprise": null,
-      "analysts": 9
-    },
-    {
       "ticker": "JNJ",
       "company": "Johnson & Johnson",
       "sector": "Health Care",
       "report_date": "2027-01-20",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 2.65,
+      "eps_estimate": 2.53,
       "actual_eps": null,
       "surprise": null,
       "analysts": 7
@@ -1783,6 +1783,90 @@
       "actual_eps": null,
       "surprise": null,
       "analysts": 9
+    },
+    {
+      "ticker": "BLK",
+      "company": "BlackRock",
+      "sector": "Financials",
+      "report_date": "2027-01-21",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 15.49,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "GS",
+      "company": "Goldman Sachs",
+      "sector": "Financials",
+      "report_date": "2027-01-21",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 15.38,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "JBHT",
+      "company": "J.B. Hunt",
+      "sector": "Industrials",
+      "report_date": "2027-01-21",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.04,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "MS",
+      "company": "Morgan Stanley",
+      "sector": "Financials",
+      "report_date": "2027-01-21",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.91,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "NFLX",
+      "company": "Netflix",
+      "sector": "Communication Services",
+      "report_date": "2027-01-21",
+      "period": "Dec/2026",
+      "timing": "post-market",
+      "eps_estimate": 0.67,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 12
+    },
+    {
+      "ticker": "PLD",
+      "company": "Prologis",
+      "sector": "Real Estate",
+      "report_date": "2027-01-21",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 1.55,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 2
+    },
+    {
+      "ticker": "TRV",
+      "company": "Travelers Companies (The)",
+      "sector": "Financials",
+      "report_date": "2027-01-21",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 9.78,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 11
     }
   ]
 }
