@@ -10,7 +10,7 @@ export const soxlAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   author: kamalResearchAuthor,
 
   intelligenceEyebrow:
-    "SOXL STOCK LEVERAGED ETF INTELLIGENCE",
+    "LEVERAGED ETF RESEARCH",
 
   canonicalPath:
     "/soxl-etf/",
@@ -87,13 +87,13 @@ export const soxlAnnualReturnsConfig: AnnualReturnsAssetConfig = {
 
   seo: {
     title:
-      "SOXL ETF Returns, Drawdown & Recovery Time vs. SMH and Nasdaq",
+      "SOXL ETF Holdings, Returns and Recovery vs. SMH and Nasdaq",
 
     h1:
-      "SOXL ETF Drawdowns, Recovery Times & Historical Returns",
+      "SOXL ETF Holdings and Returns After a 90% Drawdown",
 
     description:
-      "SOXL gained 224.72% in 2023. Why did recovery from its 2022 low take 1,230 days? See annual returns and compare drawdowns with SMH and the Nasdaq Composite.",
+      "See SOXL’s top 10 stocks, fund weights and losses from their highs. Why did SOXL take 1,230 days to recover from its 2022 low despite a 224.72% gain in 2023?",
 
     socialTitle:
       "SOXL ETF: Performance, Holdings & Historical Returns",

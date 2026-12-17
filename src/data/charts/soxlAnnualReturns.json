@@ -1,20 +1,13 @@
 {
   "symbol": "Direxion Daily Semiconductor Bull 3X Shares",
   "ticker": "SOXL",
-  "asset_type": "leveraged_etf",
-  "issuer": "Direxion",
-  "leverage": "3",
-  "direction": "long",
-  "benchmark": "NYSE Semiconductor Index",
-  "benchmark_ticker": "ICESEMIT",
-  "inception_date": "2010-03-11",
   "metric": "Annual Price Return %",
   "return_type": "price_return",
   "source": "Yahoo Finance / SOXL",
   "development_source_only": true,
   "methodology": {
-    "calculation": "Annual price return is calculated using the final available close of each calendar year relative to the final available close of the prior calendar year.",
-    "current_year": "The current calendar year is shown as YTD and is excluded from completed-year summary statistics."
+    "calculation": "Annual price return compares the final split-adjusted close of each year with the previous year-end close. It excludes dividends.",
+    "current_year": "The current year is shown separately as YTD and excluded from historical statistics."
   },
   "summary": {
     "completed_years_analyzed": 15,
@@ -38,8 +31,8 @@
   "current_year": {
     "year": 2026,
     "label": "2026 YTD",
-    "return_pct": -26.53,
-    "through_date": "2026-11-20"
+    "return_pct": -14.4421,
+    "through_date": "2026-12-16"
   },
   "data": [
     {
@@ -132,5 +125,12 @@
       "label": "2025",
       "status": "positive"
     }
-  ]
+  ],
+  "asset_type": "leveraged_etf",
+  "issuer": "Direxion",
+  "leverage": "3",
+  "direction": "long",
+  "benchmark": "NYSE Semiconductor Index",
+  "benchmark_ticker": "ICESEMIT",
+  "inception_date": "2010-03-11"
 }

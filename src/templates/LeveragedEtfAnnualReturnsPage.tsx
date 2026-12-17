@@ -1,4 +1,6 @@
-import SoxlRecoveryComparison from "../components/research/SoxlRecoveryComparison"
+import { useMemo, type ReactNode } from "react"
+import type { SoxlStudy } from "../research/annual-returns/leveragedEtfDataRegistry"
+import SoxlReturnSections from "../components/research/SoxlReturnSections"
 import UproTqqqComparison from "../components/research/UproTqqqComparison"
 import TqqqNasdaqComparison from "../components/research/TqqqNasdaqComparison"
 import type {
@@ -36,6 +38,7 @@ import AmdlLeveragedComparison from "../components/research/AmdlLeveragedCompari
 // ============================================================================
 
 type LeveragedEtfAnnualReturnsPageProps = {
+  study?: SoxlStudy
   config: AnnualReturnsAssetConfig
   dataset: AnnualReturnsPageData
   benchmarkDataset: AnnualReturnsPageData
@@ -46,6 +49,7 @@ type LeveragedEtfAnnualReturnsPageProps = {
 
 
 export default function LeveragedEtfAnnualReturnsPage({
+  study,
   config,
   dataset,
   benchmarkDataset,
@@ -53,8 +57,23 @@ export default function LeveragedEtfAnnualReturnsPage({
   returnMethodsData,
   drawdownData,
 }: LeveragedEtfAnnualReturnsPageProps) {
+  const Body = useMemo(() => {
+    if (config.symbol !== "SOXL") return undefined
+    if (!study || !returnMethodsData) throw Error("Missing SOXL return history")
+    return function Measures({children}: {children?: ReactNode}) {
+      return <SoxlReturnSections config={config} study={study} methods={returnMethodsData}>
+        {children}
+      </SoxlReturnSections>
+    }
+  }, [config, study, returnMethodsData])
   return (
     <GenericAnnualReturnsPage
+      Body={Body}
+      showStatisticsHeading={!study}
+      showPeriodReturns={!study}
+      assetAsOfDate={study?.risk.through}
+      adjustedReturnsThrough={study?.real.at(-1)?.date}
+      benchmarkAsOfDate={study && benchmarkDataset.current_year.through_date}
       config={config}
       dataset={dataset}
       benchmarkDataset={benchmarkDataset}
@@ -69,7 +88,8 @@ export default function LeveragedEtfAnnualReturnsPage({
           <p>QLD gained 121% in 2009. An investor who bought at the 2007 peak still had to wait until 2012 to break even. How can a fund more than double in one year and leave that investor underwater?</p>
         </>
       ) : config.symbol === "SOXL" ? (
-        <p>SOXL and SMH hit bottom on the same day in 2022. From that low, SMH took <strong>272 days</strong> to regain its previous high. SOXL took <strong>1,230 days</strong>, even after gaining 224.72% in 2023. How deep was the loss that a gain that large still left investors waiting?</p>
+        <p>SOXL and SMH bottomed on the same day in 2022. With distributions reinvested, SMH regained its high in <strong>272 days</strong>.
+          SOXL took <a href="#soxl-recovery">1,230 days</a>, despite a 224.72% price gain in 2023.</p>
       ) : config.symbol === "TQQQ" ? (
         <>
         <p style={{ color: "#10233f", fontSize: 18, fontWeight: 600, lineHeight: 1.7 }}>
@@ -94,24 +114,7 @@ export default function LeveragedEtfAnnualReturnsPage({
           <p>How does UPRO compare with TQQQ and SPY? Explore returns across matching holding periods, compare losses from previous peaks, and see how long each fund took to recover. Use the interactive UPRO vs TQQQ chart and tables below to compare YTD, 1-, 3-, 5- and 10-year outcomes and growth of $10,000.</p>
         </div>
       ) : undefined}
-      afterIntroduction={config.symbol === "SOXL" ? (
-        <>
-          <section aria-labelledby="soxl-video-title">
-            <h2 id="soxl-video-title">Watch how a 225% SOXL rebound left $100 worth $46</h2>
-            <iframe
-              title="SOXL returns, drawdowns and recovery compared with SMH and the Nasdaq"
-              src="https://www.youtube-nocookie.com/embed/-L0TU7_usDY"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-              style={{ display: "block", width: "100%", aspectRatio: "16 / 9", height: "auto", border: 0 }}
-            />
-            <p><a href="https://youtu.be/-L0TU7_usDY">Watch on YouTube (8:12)</a></p>
-          </section>
-          <SoxlRecoveryComparison />
-        </>
-      ) : config.symbol === "TQQQ" ? (
+      afterIntroduction={config.symbol === "TQQQ" ? (
         <>
           <section aria-labelledby="tqqq-video-title">
             <h2 id="tqqq-video-title">Watch the 10-year TQQQ vs. QQQ backtest</h2>
@@ -138,7 +141,7 @@ export default function LeveragedEtfAnnualReturnsPage({
           <p>Fund objective and documents: <a href={config.leveragedEtf?.officialUrl}>ProShares {config.symbol}</a>.</p>
         </section>
       ) : undefined}
-      afterPeriodReturns={
+      afterPeriodReturns={!study &&
         <>
           <LeveragedEtfResearchContext
             symbol={config.symbol}

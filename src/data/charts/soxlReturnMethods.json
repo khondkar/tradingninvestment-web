@@ -1,13 +1,6 @@
 {
   "dataset": "Direxion Daily Semiconductor Bull 3X Shares price return and total return",
   "ticker": "SOXL",
-  "asset_type": "leveraged_etf",
-  "issuer": "Direxion",
-  "leverage": "3",
-  "direction": "long",
-  "benchmark": "NYSE Semiconductor Index",
-  "benchmark_ticker": "ICESEMIT",
-  "inception_date": "2010-03-11",
   "start_year": 2011,
   "end_year": 2026,
   "current_year_is_ytd": true,
@@ -17,7 +10,7 @@
       "price_return": -48.0696,
       "total_return": -48.0696,
       "is_ytd": false,
-      "data_through": "2011-12-31",
+      "data_through": "2011-12-30",
       "price_source": "Yahoo Finance SOXL Close",
       "total_return_source": "Yahoo Finance SOXL Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
@@ -45,7 +38,7 @@
     {
       "year": 2014,
       "price_return": 95.3347,
-      "total_return": 95.3417,
+      "total_return": 95.3416,
       "is_ytd": false,
       "data_through": "2014-12-31",
       "price_source": "Yahoo Finance SOXL Close",
@@ -67,7 +60,7 @@
       "price_return": 113.2985,
       "total_return": 123.4798,
       "is_ytd": false,
-      "data_through": "2016-12-31",
+      "data_through": "2016-12-30",
       "price_source": "Yahoo Finance SOXL Close",
       "total_return_source": "Yahoo Finance SOXL Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
@@ -75,9 +68,9 @@
     {
       "year": 2017,
       "price_return": 141.5061,
-      "total_return": 141.7053,
+      "total_return": 141.7052,
       "is_ytd": false,
-      "data_through": "2017-12-31",
+      "data_through": "2017-12-29",
       "price_source": "Yahoo Finance SOXL Close",
       "total_return_source": "Yahoo Finance SOXL Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
@@ -105,7 +98,7 @@
     {
       "year": 2020,
       "price_return": 69.7402,
-      "total_return": 70.0379,
+      "total_return": 70.0378,
       "is_ytd": false,
       "data_through": "2020-12-31",
       "price_source": "Yahoo Finance SOXL Close",
@@ -127,7 +120,7 @@
       "price_return": -85.7815,
       "total_return": -85.6631,
       "is_ytd": false,
-      "data_through": "2022-12-31",
+      "data_through": "2022-12-30",
       "price_source": "Yahoo Finance SOXL Close",
       "total_return_source": "Yahoo Finance SOXL Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
@@ -135,9 +128,9 @@
     {
       "year": 2023,
       "price_return": 224.7156,
-      "total_return": 226.9805,
+      "total_return": 226.9804,
       "is_ytd": false,
-      "data_through": "2023-12-31",
+      "data_through": "2023-12-29",
       "price_source": "Yahoo Finance SOXL Close",
       "total_return_source": "Yahoo Finance SOXL Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
@@ -145,7 +138,7 @@
     {
       "year": 2024,
       "price_return": -13.0255,
-      "total_return": -12.3075,
+      "total_return": -12.3074,
       "is_ytd": false,
       "data_through": "2024-12-31",
       "price_source": "Yahoo Finance SOXL Close",
@@ -164,13 +157,150 @@
     },
     {
       "year": 2026,
-      "price_return": -26.5287,
-      "total_return": -26.4805,
+      "price_return": -14.4421,
+      "total_return": -14.386,
       "is_ytd": true,
-      "data_through": "2026-11-20",
+      "data_through": "2026-12-16",
       "price_source": "Yahoo Finance SOXL Close",
       "total_return_source": "Yahoo Finance SOXL Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
     }
-  ]
+  ],
+  "real": [
+    {
+      "year": 2011,
+      "partial": false,
+      "date": "2011-12-30",
+      "realPrice": -49.5637,
+      "real": -49.5637,
+      "inflation": 2.9624
+    },
+    {
+      "year": 2012,
+      "partial": false,
+      "date": "2012-12-31",
+      "realPrice": 1.8099,
+      "real": 1.8099,
+      "inflation": 1.741
+    },
+    {
+      "year": 2013,
+      "partial": false,
+      "date": "2013-12-31",
+      "realPrice": 152.8775,
+      "real": 152.8775,
+      "inflation": 1.5017
+    },
+    {
+      "year": 2014,
+      "partial": false,
+      "date": "2014-12-31",
+      "realPrice": 93.8681,
+      "real": 93.875,
+      "inflation": 0.7565
+    },
+    {
+      "year": 2015,
+      "partial": false,
+      "date": "2015-12-31",
+      "realPrice": -21.1508,
+      "real": -21.1508,
+      "inflation": 0.7295
+    },
+    {
+      "year": 2016,
+      "partial": false,
+      "date": "2016-12-30",
+      "realPrice": 108.9633,
+      "real": 118.9377,
+      "inflation": 2.0746
+    },
+    {
+      "year": 2017,
+      "partial": false,
+      "date": "2017-12-29",
+      "realPrice": 136.5177,
+      "real": 136.7127,
+      "inflation": 2.1091
+    },
+    {
+      "year": 2018,
+      "partial": false,
+      "date": "2018-12-31",
+      "realPrice": -40.7119,
+      "real": -40.2119,
+      "inflation": 1.9102
+    },
+    {
+      "year": 2019,
+      "partial": false,
+      "date": "2019-12-31",
+      "realPrice": 222.4679,
+      "real": 224.4134,
+      "inflation": 2.2851
+    },
+    {
+      "year": 2020,
+      "partial": false,
+      "date": "2020-12-31",
+      "realPrice": 67.4594,
+      "real": 67.753,
+      "inflation": 1.362
+    },
+    {
+      "year": 2021,
+      "partial": false,
+      "date": "2021-12-31",
+      "realPrice": 104.3146,
+      "real": 104.4528,
+      "inflation": 7.0364
+    },
+    {
+      "year": 2022,
+      "partial": false,
+      "date": "2022-12-30",
+      "realPrice": -86.6436,
+      "real": -86.5324,
+      "inflation": 6.4544
+    },
+    {
+      "year": 2023,
+      "partial": false,
+      "date": "2023-12-29",
+      "realPrice": 214.1838,
+      "real": 216.3752,
+      "inflation": 3.3521
+    },
+    {
+      "year": 2024,
+      "partial": false,
+      "date": "2024-12-31",
+      "realPrice": -15.4668,
+      "real": -14.769,
+      "inflation": 2.8881
+    },
+    {
+      "year": 2025,
+      "partial": false,
+      "date": "2025-12-31",
+      "realPrice": 49.8871,
+      "real": 50.8715,
+      "inflation": 2.6771
+    },
+    {
+      "year": 2026,
+      "partial": true,
+      "date": "2026-11-30",
+      "realPrice": -9.1422,
+      "real": -9.0826,
+      "inflation": 3.6988
+    }
+  ],
+  "asset_type": "leveraged_etf",
+  "issuer": "Direxion",
+  "leverage": "3",
+  "direction": "long",
+  "benchmark": "NYSE Semiconductor Index",
+  "benchmark_ticker": "ICESEMIT",
+  "inception_date": "2010-03-11"
 }

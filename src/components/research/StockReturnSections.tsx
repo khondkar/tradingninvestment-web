@@ -69,7 +69,7 @@ export function GoldmanSachsReturnsStudy({ study, methods }: Pick<Measures, 'stu
   </section>
 }
 
-function AdjustedSection({ config, methods, study, method }: Measures & {method: Method}) {
+export function AdjustedSection({ config, methods, study, method }: Measures & {method: Method}) {
   const prefix = config.symbol.toLowerCase()
   const id = sectionIds(prefix)[method]
   const real = method === 'real'

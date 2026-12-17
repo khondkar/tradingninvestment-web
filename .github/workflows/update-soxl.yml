@@ -1,0 +1,62 @@
+name: Update SOXL closing prices, holdings and SMH / USD comparison
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Morning holdings refresh and after-close price refresh (UTC).
+    - cron: '17 13,23 * * 1-5'
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/update-soxl.yml
+      - scripts/update_soxl_prices.py
+      - scripts/refresh-soxl.mjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: soxl-return-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'pandas-market-calendars>=5,<6'
+      - run: npm ci
+      - name: Refresh and verify prices through the latest completed session
+        run: |
+          for delay in 0 30 90; do
+            sleep "$delay"
+            if npm run update:soxl; then exit 0; fi
+          done
+          exit 1
+      - name: Publish only the verified SOXL files
+        run: |
+          git add src/data/market/soxl/daily.csv public/data/soxl-annual-returns.csv \
+            src/data/charts/soxl{TopStocks,AnnualReturns,ReturnMethods,ThreeWayRecovery}.json \
+            src/data/charts/smhAnnualReturns.json src/performance/generated/leveraged-SOXL.json \
+            public/images/research/soxl-three-way-{history,latest,recovery}.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "TNI Research Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Refresh SOXL holdings and returns through $EXPECTED_CLOSE"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1

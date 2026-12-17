@@ -27,7 +27,9 @@ import tsllVsTslaDrawdowns from "../../data/charts/tsllVsTslaDrawdowns.json"
 import soxlAnnualReturns from "../../data/charts/soxlAnnualReturns.json"
 import soxlReturnMethods from "../../data/charts/soxlReturnMethods.json"
 import smhAnnualReturns from "../../data/charts/smhAnnualReturns.json"
-import soxlVsSmhDrawdowns from "../../data/charts/soxlVsSmhDrawdowns.json"
+import soxlCloses from "../../data/market/soxl/daily.csv?raw"
+import { priceHistory } from "./priceHistory"
+import type { StockStudy } from "./stockDataRegistry"
 
 import type {
   AnnualReturnsPageData,
@@ -42,7 +44,11 @@ import type {
 } from "../../components/research/LeveragedEtfDrawdownComparison"
 
 
+export type SemiconductorPoint = {date: string, smh: number, soxl: number, usd: number}
+export type SoxlStudy = StockStudy & { comparison: SemiconductorPoint[] }
+
 export type LeveragedEtfResearchData = {
+  study?: SoxlStudy
   annualReturns: AnnualReturnsPageData
   returnMethods?: ReturnMethodRow[]
   benchmarkAnnualReturns: AnnualReturnsPageData
@@ -50,6 +56,21 @@ export type LeveragedEtfResearchData = {
   drawdownData?: LeveragedEtfDrawdownDataset
 }
 
+
+const soxlRisk = priceHistory(soxlCloses).risk
+// Use the inception of VanEck's current fund, excluding the earlier SMH HOLDRS.
+const comparison = soxlCloses.trim().split(/\r?\n/).slice(1)
+  .filter(line => line.slice(0,10) >= '2011-12-20')
+  .map(line => {
+    const [date, , soxl, smh, usd] = line.split(',')
+    if (![smh, soxl, usd].every(value => Number.isFinite(+value) && +value > 0))
+      throw Error('Missing semiconductor ETF price on ' + date)
+    return {date, smh: +smh, soxl: +soxl, usd: +usd}
+  })
+if (soxlRisk.through !== soxlReturnMethods.data.at(-1)?.data_through ||
+    soxlRisk.through !== soxlAnnualReturns.current_year.through_date ||
+    soxlRisk.through !== smhAnnualReturns.current_year.through_date)
+  throw Error("SOXL daily, annual and benchmark dates must match")
 
 export const leveragedEtfResearchDataRegistry:
   Record<string, LeveragedEtfResearchData> = {
@@ -136,8 +157,7 @@ export const leveragedEtfResearchDataRegistry:
       benchmarkName:
         "SMH",
 
-      drawdownData:
-        soxlVsSmhDrawdowns as LeveragedEtfDrawdownDataset,
+      study: { risk: soxlRisk, real: soxlReturnMethods.real, comparison },
     },
   }
 

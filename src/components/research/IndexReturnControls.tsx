@@ -24,9 +24,14 @@ const tabs = [
   { key: 'recovery', title: 'Recovery', detail: 'Time to regain peak' },
 ] as const
 
-export function IndexNavigation({prefix, name}: {prefix: string, name: string}) {
-  const sections = sectionIds(prefix)
-  const [activeId, setActiveId] = useState(sections.price)
+const holdingsTab = { key: 'holdings', title: 'Holdings', detail: 'Top 10 stocks' } as const
+
+export function IndexNavigation({prefix, name, holdings = false, compare}: {prefix: string, name: string, holdings?: boolean, compare?: string}) {
+  const sections = {...sectionIds(prefix), holdings: prefix + '-holdings', compare: prefix + '-compare'}
+  const visibleTabs = [...(holdings ? [holdingsTab] : []), ...tabs,
+    ...(compare ? [{key:'compare' as const, title:'Compare', detail:compare}] : [])]
+  const defaultId = holdings ? sections.holdings : sections.price
+  const [activeId, setActiveId] = useState(defaultId)
   useEffect(() => {
     const syncHash = () => {
       let id = window.location.hash.slice(1)
@@ -40,7 +45,17 @@ export function IndexNavigation({prefix, name}: {prefix: string, name: string}) 
         id = id === 'nvda-drawdown-recovery' ? sections.drawdown : sections.price
         window.location.replace('#' + id)
       }
-      setActiveId(tabs.some(tab => sections[tab.key] === id) ? id : sections.price)
+      if (prefix === 'soxl') {
+        const legacyIds: Record<string, string> = {
+          'soxl-annual-returns': sections.price, 'soxl-stock-holdings': sections.holdings,
+          'soxl-drawdown-recovery': sections.recovery, 'soxl-video-title': sections.recovery,
+        }
+        if (Object.hasOwn(legacyIds, id)) {
+          id = legacyIds[id]
+          window.location.replace('#' + id)
+        }
+      }
+      setActiveId(visibleTabs.some(tab => sections[tab.key] === id) ? id : defaultId)
     }
     syncHash()
     // A client-rendered section can mount after the browser resolved the
@@ -52,11 +67,11 @@ export function IndexNavigation({prefix, name}: {prefix: string, name: string}) 
     }
     window.addEventListener('hashchange', syncHash)
     return () => window.removeEventListener('hashchange', syncHash)
-  }, [prefix])
+  }, [prefix, holdings, compare])
   return <>
     <style>{styles}</style>
     <nav id={prefix + "-return-measures"} aria-label={name + " return measures"}>
-      {tabs.map(({ key, title, detail }) => <a key={key} href={'#' + sections[key]} aria-current={activeId === sections[key] ? 'location' : undefined}>
+      {visibleTabs.map(({ key, title, detail }) => <a key={key} href={'#' + sections[key]} aria-current={activeId === sections[key] ? 'location' : undefined}>
         <strong>{title}</strong><span>{detail}</span>
       </a>)}
     </nav>

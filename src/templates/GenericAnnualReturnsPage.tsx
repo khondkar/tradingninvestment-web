@@ -127,7 +127,7 @@ export default function GenericAnnualReturnsPage({
   finalSection,
 }: GenericAnnualReturnsPageProps) {
   const isSP500 = config.slug === 'sp-500-returns'
-  const useShortStockIntro = config.categories.includes('stock') && Boolean(adjustedReturnsThrough)
+  const useShortStockIntro = (config.categories.includes('stock') || config.symbol === 'SOXL') && Boolean(adjustedReturnsThrough)
 
 
   // ==========================================================================
@@ -1060,25 +1060,18 @@ export default function GenericAnnualReturnsPage({
               }}
             >
               <span>
-                {config.categories.includes('stock') && adjustedReturnsThrough ? 'Price and total returns through the close on ' : config.symbol === '^DJI' || config.symbol === '^IXIC' ? 'Price returns through the close on ' : 'Market data through '}
+                {useShortStockIntro ? 'Price and total returns through the close on ' : config.symbol === '^DJI' || config.symbol === '^IXIC' ? 'Price returns through the close on ' : 'Market data through '}
                 <time dateTime={dataset.current_year.through_date}>
                   {formatReturnDate(dataset.current_year.through_date)}
                 </time>
               </span>
               {adjustedReturnsThrough && (
                 <span style={{ display: 'block', marginTop: '3px' }}>
-                  {config.categories.includes('stock') ? 'Real returns through ' : 'Total and real returns through '}
+                  {useShortStockIntro ? 'Real returns through ' : 'Total and real returns through '}
                   <time dateTime={adjustedReturnsThrough}>{formatReturnDate(adjustedReturnsThrough)}</time>
                 </span>
               )}
             </div>
-          )}
-
-          {config.symbol === 'SOXL' && (
-            <nav className="tni-index-jumps" aria-label="In this article">
-              <a href="#soxl-drawdown-recovery">Drawdown &amp; recovery</a>
-              <a href="#soxl-annual-returns">Returns by year</a>
-            </nav>
           )}
 
           {config.slug === 'sp-500-returns' && (

@@ -39,6 +39,8 @@ export default defineConfig({
       returnsEmbed: 'average-stock-market-return/embed/chart.html',
       gsAnnualEmbed: 'embed/gs-stock-returns/index.html',
       gsGrowthEmbed: 'embed/gs-stock-returns/10000-growth/index.html',
+      soxlAnnualEmbed: 'embed/soxl-etf/index.html',
+      soxlGrowthEmbed: 'embed/soxl-etf/10000-growth/index.html',
     } },
   },
 })

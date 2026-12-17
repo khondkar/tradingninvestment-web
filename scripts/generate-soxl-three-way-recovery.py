@@ -42,7 +42,8 @@ def measure(dates, closes):
 def write_chart(dates, series, start, suffix):
     first = next(i for i, d in enumerate(dates) if d >= start)
     start, end = dates[first], dates[-1]
-    span = days(start, end)
+    # On the first session of a new year the YTD chart has just one point.
+    span = max(1, days(start, end))
     def x(d):
         return 43 + 495 * days(start, d) / span
     def y(v):
@@ -65,23 +66,26 @@ def write_chart(dates, series, start, suffix):
     for i, anchor in [(first, 'start'), ((first+len(dates)-1)//2, 'middle'), (len(dates)-1, 'end')]:
         label = date.fromisoformat(dates[i]).strftime('%b %Y')
         parts.append(f'<text x="{x(dates[i]):.1f}" y="244" text-anchor="{anchor}">{label}</text>')
-    (IMAGES / f'soxl-three-way-{suffix}.svg').write_text('\n'.join(parts + ['</g></svg>\n']))
+    (IMAGES / f'soxl-three-way-{suffix}.svg').write_text('\n'.join(parts + ['</g></svg>\n']), newline='\n')
 
 
 if __name__ == "__main__":
-    source = json.loads((CHARTS / 'soxlVsSmhDrawdowns.json').read_text())
+    with (ROOT / 'src/data/market/soxl/daily.csv').open() as f:
+        records = list(csv.DictReader(f))
     with (ROOT / 'src/data/market/nasdaq/daily.csv').open() as f:
         index = {r['Date']: float(r['Close']) for r in csv.DictReader(f)}
-    records = source['data']
-    dates = [r['date'] for r in records]
-    if dates != sorted(set(dates)) or any(d not in index for d in dates):
+    # The Nasdaq archive has its own update time. Use the latest common close.
+    max_date = max(index)
+    records = [r for r in records if r['Date'] <= max_date]
+    dates = [r['Date'] for r in records]
+    if not dates or dates != sorted(set(dates)) or any(d not in index for d in dates):
         raise ValueError("Missing or disordered common trading sessions")
-    series = [[r[k] for r in records] for k in ('asset_adjusted_close', 'benchmark_adjusted_close')]
+    series = [[float(r[k]) for r in records] for k in ('Adj Close', 'SMH Adj Close')]
     series.append([index[d] for d in dates])
     results = [measure(dates, c) for c in series]
     summary = dict(start=dates[0], end=dates[-1], sessions=len(dates),
                    assets=[dict(name=n, color=c, **r[1]) for n, c, r in zip(NAMES, COLORS, results)])
-    (CHARTS / 'soxlThreeWayRecovery.json').write_text(json.dumps(summary, indent=2) + '\n')
+    (CHARTS / 'soxlThreeWayRecovery.json').write_text(json.dumps(summary, indent=2) + '\n', newline='\n')
     IMAGES.mkdir(parents=True, exist_ok=True)
     for start, suffix in [(dates[0], 'history'), ('2021-11-01', 'recovery'), (dates[-1][:4]+'-01-01', 'latest')]:
         write_chart(dates, [r[0] for r in results], start, suffix)

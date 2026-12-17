@@ -19,16 +19,18 @@ const iso = n => new Date(n * 1000).toISOString().slice(0, 10)
 const seconds = date => Date.parse(date + 'T00:00:00Z') / 1000
 const positive = n => Number.isFinite(n) && n > 0
 
-async function fetchText(url) {
+export async function fetchText(url) {
   const response = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TNI Research)' },
     signal: AbortSignal.timeout(30000) })
   if (!response.ok) throw Error(response.status + ' from ' + url.hostname)
   return response.text()
 }
 
-export function closes(result, ticker, first, through, required) {
+export function closes(result, ticker, first, through, required, closeTime) {
   if (result?.meta?.symbol !== ticker || result.meta.currency !== 'USD' ||
       result.meta.dataGranularity !== '1d') throw Error('Incorrect daily series for ' + ticker)
+  if (closeTime != null && (!Number.isFinite(result.meta.regularMarketTime) || result.meta.regularMarketTime < closeTime))
+    throw Error(ticker + ' feed has not confirmed the ' + through + ' market close')
   const quote = result.indicators.quote[0].close
   const adjusted = result.indicators.adjclose[0].adjclose
   let previous = ''
@@ -49,10 +51,10 @@ export function closes(result, ticker, first, through, required) {
   return rows
 }
 
-async function download(stock, through, required) {
+export async function download(stock, through, required, {checkArchive = true, closeTime} = {}) {
   const { first, ticker } = stock
   const path = ticker === '^GSPC' ? 'src/data/market/stock-sp500-tail.csv' : 'src/data/market/' + ticker.toLowerCase() + '/daily.csv'
-  if (existsSync(resolve(root, path))) {
+  if (checkArchive && existsSync(resolve(root, path))) {
     const old = read(path).trim().split(/\r?\n/).slice(1).map(row => row.slice(0, 10))
     if (old.at(-1) > through) throw Error('Refusing to move ' + ticker + ' backwards')
     required = [...required, ...old]
@@ -65,7 +67,7 @@ async function download(stock, through, required) {
       period2: seconds(through) + 86400, includeAdjustedClose: 'true' })
     try {
       const data = JSON.parse(await fetchText(url))
-      const rows = closes(data.chart.result?.[0], ticker, first, through, required)
+      const rows = closes(data.chart.result?.[0], ticker, first, through, required, closeTime)
       return { ...stock, path, rows }
     } catch (error) {
       if (host === 'query2') throw error
