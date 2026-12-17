@@ -778,7 +778,7 @@ export default function PremiumResearchHome() {
             <div>
               <h2 className="s">Get TNI research by email</h2>
               <p className="sub">
-                Quant signals, original research and market news.
+                Stock and ETF research plus a free CSV of annual market returns.
               </p>
             </div>
             <form
@@ -797,7 +797,7 @@ export default function PremiumResearchHome() {
                 required
               />
               <button className="btn" type="submit">
-                Subscribe
+                Subscribe &amp; get the CSV
               </button>
             </form>
           </div>

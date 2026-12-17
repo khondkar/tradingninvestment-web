@@ -1,139 +1,117 @@
 .tni-kit-slide {
   position: fixed;
   z-index: 2147480000;
-  right: max(24px, env(safe-area-inset-right));
+  right: max(22px, env(safe-area-inset-right));
   bottom: max(22px, env(safe-area-inset-bottom));
-  width: min(404px, calc(100vw - 28px));
-  max-height: calc(100dvh - 25px);
-  margin: 0;
-  padding: 0;
+  width: min(382px, 100vw - 44px);
+  max-height: calc(100dvh - 48px);
   overflow: auto;
   overscroll-behavior: contain;
-  isolation: isolate;
-  box-sizing: border-box;
-  border: 1px solid #9db3be;
-  border-radius: 13px;
-  background: #f1f6f7;
-  color: #102f43;
+  margin: 0;
+  padding: 21px 23px 17px;
+  border: 1px solid #346072;
+  border-radius: 18px;
+  background: linear-gradient(122deg,#0c1c30,#0c3644 85%,#0c424c);
+  color: #fff;
   color-scheme: light;
-  box-shadow: 0 12px 40px #15304138, 0 2px 7px #15304120;
-  font: 16px/1.48 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  box-shadow: 0 10px 36px #071d3245;
+  font: 500 15px/1.42 "Instrument Sans",system-ui,sans-serif;
   text-align: left;
-  animation: tni-kit-arrive .48s cubic-bezier(.18, .8, .18, 1) both;
+  animation: tni-kit-arrive .25s ease-out;
 }
-.tni-kit-slide *, .tni-kit-slide *::before, .tni-kit-slide *::after { box-sizing: border-box; }
-.tni-kit-slide[data-closing] { animation: tni-kit-leave .18s ease-in both; }
-@keyframes tni-kit-arrive {
-  from { transform: translateY(calc(100% + 28px)); opacity: .25; }
-  to { transform: translateY(0); opacity: 1; }
-}
-@keyframes tni-kit-leave {
-  to { transform: translateY(calc(100% + 28px)); opacity: 0; }
-}
-.tni-kit-slide .tni-kit-letterhead {
-  position: relative;
-  padding: 18px 22px 17px;
-  background: #133548;
-  color: #f6faf9;
-  border-bottom: 3px solid #66b8aa;
-}
-.tni-kit-brand { display: flex; align-items: center; gap: 10px; padding-right: 42px; }
-.tni-kit-mark { color: #f6faf9; font: 800 25px/.9 Arial, sans-serif; letter-spacing: -.095em; }
-.tni-kit-mark i { color: #8cc6d9; font-style: normal; }
-.tni-kit-publication {
-  border-left: 1px solid #577580;
-  padding-left: 10px;
-  color: #d4e9ee;
-  font-size: 12px;
-  font-weight: 650;
-  line-height: 1;
-  letter-spacing: .035em;
-}
-.tni-kit-slide .tni-kit-letterhead h2 {
-  margin: 15px 0 0;
-  padding: 0;
-  color: #f6faf9;
-  font-family: inherit;
-  font-size: clamp(26px, 2.1vw, 30px);
-  font-weight: 660;
-  line-height: 1.1;
-  letter-spacing: -.046em;
-}
+.tni-kit-slide, .tni-kit-slide * { box-sizing: border-box; }
+@keyframes tni-kit-arrive { from { transform: translateY(22px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tni-kit-slide { animation: none; } }
 .tni-kit-slide button, .tni-kit-slide input { font: inherit; touch-action: manipulation; }
 .tni-kit-slide button { cursor: pointer; }
 .tni-kit-slide .tni-kit-close {
   position: absolute;
   top: 7px;
-  right: 8px;
+  right: 7px;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 7px;
+  border-radius: 50%;
   background: transparent;
-  color: #deeced;
-  font: 27px/1 Arial, sans-serif;
+  color: #ecf6fa;
 }
-.tni-kit-slide .tni-kit-close:hover { background: #254b5d; }
-.tni-kit-body { padding: 15px 22px 16px; }
-.tni-kit-slide .tni-kit-pitch { margin: 0 0 13px; color: #344e5c; font-size: 15px; line-height: 1.45; }
-.tni-kit-slide form { margin: 0; }
-.tni-kit-slide label { display: block; margin: 0 0 5px; color: #274651; font-size: 13px; font-weight: 650; }
-.tni-kit-slide .formkit-fields { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
-.tni-kit-slide .formkit-field { min-width: 0; }
-.tni-kit-slide input {
-  min-width: 0;
+.tni-kit-slide .tni-kit-close:hover { background: #ffffff1f; }
+.tni-kit-brand {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 750;
+  color: #89f5d9;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.tni-kit-slide h2 {
+  margin: 10px 0 7px;
+  padding: 0;
+  color: white;
+  font: 700 28px/1.07 "Bricolage Grotesque",system-ui,sans-serif;
+  text-wrap: balance;
+  letter-spacing: -.035em;
+}
+.tni-kit-slide .tni-kit-pitch { margin: 0; color: #e4eff6; font: inherit; }
+.tni-kit-coverage {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin: 15px 0;
+  padding: 11px 0;
+  border-block: 1px solid #ffffff40;
+  text-align: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+}
+.tni-kit-coverage span + span { border-left: 1px solid #ffffff40; }
+.tni-kit-coverage b { display: block; font-size: 13px; color: #98ebdb; font-weight: 550; }
+.tni-kit-slide form { display: grid; gap: 9px; margin: 0; }
+.tni-kit-slide input, .tni-kit-slide button[type="submit"], .tni-kit-slide .tni-news-next {
   width: 100%;
-  height: 45px;
-  padding: 8px 11px;
-  border: 1px solid #9eb4bb;
-  border-radius: 6px;
-  background: #fff;
-  color: #183b46;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 9px;
   font-size: 16px;
 }
-.tni-kit-slide input::placeholder { color: #667983; }
-.tni-kit-slide .formkit-submit {
-  min-height: 45px;
-  padding: 8px 15px;
-  border: 1px solid #095651;
-  border-radius: 6px;
-  background: #096b63;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 680;
+.tni-kit-slide input { color: #102f43; background: #fff; }
+.tni-kit-slide input::placeholder { color: #536571; }
+.tni-kit-slide button[type="submit"], .tni-kit-slide .tni-news-next {
+  background: #78f1d3;
+  color: #072d32;
+  font-weight: 720;
+  text-align: center;
+  text-decoration: none;
 }
-.tni-kit-slide .formkit-submit:hover { background: #09564f; }
-.tni-kit-slide :is(button, input):focus-visible { outline: 3px solid #1d8bbc; outline-offset: 3px; }
-.tni-kit-slide .tni-kit-privacy { margin: 8px 0 0; color: #536972; font-size: 12px; }
+.tni-kit-slide button[type="submit"]:hover, .tni-kit-slide .tni-news-next:hover { background: #99ffe6; }
+.tni-kit-slide button:disabled { opacity: .75; cursor: progress; }
+.tni-kit-slide :is(a,button,input):focus-visible { outline: 2px solid #82efd7; outline-offset: 2px; }
+.tni-kit-slide small { display: block; margin-top: 9px; text-align: center; font-size: 12px; color: #c9dfe9; }
+.tni-news-response { margin-top: 12px; font: 500 15px/1.45 system-ui,sans-serif; overflow-wrap: anywhere; }
+.tni-news-response:empty { display: none; }
+.tni-news-next { display: block; width: fit-content; margin-top: 8px; color: inherit; font-weight: 700; text-decoration: underline; }
+.tni-kit-slide .tni-news-next { margin-top: 12px; }
+.tni-kit-slide [hidden], #tni-sitewide-email [hidden] { display: none !important; }
 @media (max-width: 600px) {
   .tni-kit-slide {
-    /* Some article tables widen the layout viewport. Keep the card inside the screen. */
-    --inset-left: max(8px, env(safe-area-inset-left));
-    --inset-right: max(8px, env(safe-area-inset-right));
+    left: max(9px, env(safe-area-inset-left), (min(100%, 100vw) - 382px) / 2);
     right: auto;
-    left: max(var(--inset-left), calc((100vw - 460px) / 2));
-    bottom: max(8px, env(safe-area-inset-bottom));
-    bottom: calc(100% - 100dvh + max(8px, env(safe-area-inset-bottom)));
-    width: min(460px, calc(100vw - var(--inset-left) - var(--inset-right)));
+    bottom: max(9px, env(safe-area-inset-bottom));
+    width: min(382px, min(100%, 100vw) - 18px - env(safe-area-inset-left) - env(safe-area-inset-right));
     max-height: calc(100dvh - 60px);
-    border-radius: 12px;
+    padding: 15px 16px 12px;
+    border-radius: 14px;
+    font-size: 14px;
   }
-  .tni-kit-slide .tni-kit-letterhead { padding: 14px 16px 12px; }
-  .tni-kit-slide .tni-kit-letterhead h2 { margin-top: 10px; font-size: 25px; }
-  .tni-kit-slide .tni-kit-close { top: 3px; right: 4px; }
-  .tni-kit-mark { font-size: 23px; }
-  .tni-kit-body { padding: 11px 16px 12px; }
-  .tni-kit-slide .tni-kit-pitch { margin-bottom: 8px; line-height: 1.35; }
-  .tni-kit-slide .formkit-fields { gap: 6px; }
-  .tni-kit-slide .formkit-submit { padding-inline: 13px; }
-  .tni-kit-slide .tni-kit-privacy { margin-top: 6px; }
-}
-@media (max-height: 445px) {
-  .tni-kit-slide { max-height: calc(100dvh - 64px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tni-kit-slide, .tni-kit-slide[data-closing] { animation: none; }
+  .tni-kit-slide h2 { font-size: 23px; margin: 6px 0; }
+  .tni-kit-coverage { margin: 11px 0; padding: 7px 0; font-size: 13px; }
+  .tni-kit-coverage b { font-size: 12px; }
 }

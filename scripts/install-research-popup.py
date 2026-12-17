@@ -1,118 +1,52 @@
+import csv
+import json
+import math
 from pathlib import Path
 from html.parser import HTMLParser
 import re
 import shutil
 
 dist = Path("dist")
-component = Path("src/components/subscription/TniKitSubscriptionPopup.tsx")
-source = component.read_text()
-start = source.index('<aside className="tni-kit-slide"')
-end = source.index('</aside>', start) + len('</aside>')
-
-# The static pages and React layout use the same form. Strip the two React-only bindings.
-slide_html = (source[start:end].replace('className=', 'class=')
-              .replace('autoComplete=', 'autocomplete=')
-              .replace('htmlFor=', 'for=')
-              .replace(' ref={panel}', '')
-              .replace(' onClick={dismiss}', '')
-              .replace(' />', '>'))
-if '{' in slide_html or '10046716/subscriptions' not in slide_html:
-    raise SystemExit("Could not extract the subscription form.")
-
+source = Path("src/components/subscription")
 assets = dist / 'tni-email-dialog'
 assets.mkdir(exist_ok=True)
-shutil.copyfile(component.with_suffix('.css'), assets / 'dialog.css')
-(assets / 'dialog.js').write_text("""
-(() => {
-  const template = document.getElementById('tni-email-dialog-template');
-  if (!template) return;
+shutil.copyfile(source / 'TniKitSubscriptionPopup.css', assets / 'dialog.css')
+shutil.copyfile(source / 'newsletter.js', assets / 'dialog.js')
 
-  let page, timer, slide, previousFocus, eligibleAt;
-  const seen = new Set();
 
-  function key() {
-    const u = new URL(location.href);
-    return 'tni-email-page-v4:' + (u.pathname.replace(/\\/+$/, '') || '/') +
-      ':' + (u.searchParams.get('page') || '');
-  }
+def returns_download():
+    # Use completed calendar years shared by the published TNI price series.
+    series = {}
+    for index, start in (("dow", 1921), ("sp500", 1928), ("nasdaq", 1972)):
+        data = json.loads(Path(f"src/data/charts/{index}AnnualReturns.json").read_text(encoding="utf-8"))
+        values = {}
+        for row in data["data"]:
+            year = row["year"]
+            if year >= data["current_year"]["year"] or "YTD" in row["label"]:
+                continue
+            if year in values or not math.isfinite(row["value"]):
+                raise ValueError(f"Invalid {index} return in {year}")
+            values[year] = row["value"]
+        if sorted(values) != list(range(start, max(values) + 1)):
+            raise ValueError(f"Missing {index} returns")
+        series[index] = values
+    last = min(max(values) for values in series.values())
+    (dist / "data").mkdir(exist_ok=True)
+    with (dist / "data/tni-annual-price-returns.csv").open("w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(["Year", "Dow Jones Industrial Average (%)", "S&P 500 (%)", "Nasdaq Composite (%)", "Return basis", "Source"])
+        for year in range(1921, last + 1):
+            returns = [values.get(year, "") for values in series.values()]
+            writer.writerow([year, *returns, "Calendar year price return excluding dividends", "TradingNInvestment.com"])
+    return last
 
-  function removeSlide() {
-    if (!slide) return;
-    const restoreFocus = slide.contains(document.activeElement);
-    slide.remove();
-    slide = null;
-    if (restoreFocus && previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
-    previousFocus = null;
-  }
 
-  function dismiss() {
-    const current = slide;
-    if (!current || current.hasAttribute('data-closing')) return;
-    current.setAttribute('data-closing', '');
-    const animations = current.getAnimations?.() ?? [];
-    Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
-      if (slide === current) removeSlide();
-    });
-  }
+last = returns_download()
+slide_html = (source / "TniKitSubscriptionPopup.html").read_text(encoding="utf-8")
+slide_html = slide_html.replace("{{years}}", str(last - 1920)).replace("{{last}}", str(last))
+if "{{" in slide_html or '10046716/subscriptions' not in slide_html:
+    raise SystemExit("Invalid email signup template.")
 
-  function openIfEligible() {
-    if (page !== key()) { sync(); return; }
-    if (document.hidden || slide || seen.has(page)) return;
-    try { if (sessionStorage.getItem(page)) return; } catch {}
-    // Keep the newsletter prompt out of the homepage account signup.
-    if (trialInView()) {
-      clearTimeout(timer);
-      timer = setTimeout(openIfEligible, 2000);
-      return;
-    }
-    const remaining = eligibleAt - performance.now();
-    if (remaining > 0) {
-      clearTimeout(timer);
-      timer = setTimeout(openIfEligible, Math.ceil(remaining));
-      return;
-    }
-
-    slide = template.content.firstElementChild.cloneNode(true);
-    slide.querySelector('.tni-kit-close').addEventListener('click', dismiss);
-    slide.addEventListener('focusin', event => {
-      if (event.relatedTarget instanceof HTMLElement && !slide.contains(event.relatedTarget)) {
-        previousFocus = event.relatedTarget;
-      }
-    });
-    document.body.appendChild(slide);
-    seen.add(page);
-    try { sessionStorage.setItem(page, '1'); } catch {}
-  }
-
-  function trialInView() {
-    const trial = document.getElementById('start-trial');
-    if (!trial) return false;
-    const rect = trial.getBoundingClientRect();
-    return rect.bottom > 0 && rect.top < window.innerHeight;
-  }
-
-  function sync() {
-    if (slide && trialInView() && !slide.contains(document.activeElement)) removeSlide();
-    const next = key();
-    if (next === page) return;
-    removeSlide();
-    clearTimeout(timer);
-    page = next;
-    eligibleAt = performance.now() + 20000;
-    timer = setTimeout(openIfEligible, 20000);
-  }
-
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) openIfEligible();
-  });
-  document.addEventListener('keydown', e => {
-    if (!e.defaultPrevented && e.key === 'Escape') dismiss();
-  });
-  window.addEventListener('popstate', sync);
-  setInterval(sync, 500);
-  sync();
-})();
-""")
 
 class OldAssets(HTMLParser):
     def __init__(self):

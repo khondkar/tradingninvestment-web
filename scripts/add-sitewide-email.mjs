@@ -2,7 +2,7 @@ import { readFile, writeFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 
 const popup = await readFile(
-  'src/components/subscription/TniKitSubscriptionPopup.tsx', 'utf8'
+  'src/components/subscription/TniKitSubscriptionPopup.html', 'utf8'
 )
 const action = popup.match(
   /action=["'](https:\/\/app\.kit\.com\/forms\/\d+\/subscriptions)["']/
@@ -18,7 +18,7 @@ const signup = `
   style="background:#102c39;color:white;padding:28px clamp(18px,5vw,72px);font:16px/1.5 system-ui">
   <div style="max-width:1100px;margin:auto">
     <strong style="font-size:22px">Get TNI research by email</strong>
-    <p>Quant signals, original research and market news. Unsubscribe anytime.</p>
+    <p>Get stock and ETF research plus a free CSV of annual market returns. Unsubscribe anytime.</p>
     <form action="${action}" method="post"
       style="display:flex;flex-wrap:wrap;gap:8px">
       <input type="email" name="email_address" autocomplete="email"
@@ -26,7 +26,7 @@ const signup = `
         style="box-sizing:border-box;max-width:100%;padding:12px;border:1px solid #abc;border-radius:6px;font:inherit">
       <button type="submit"
         style="padding:12px 20px;border:0;border-radius:6px;background:#9debd7;color:#102c39;font:inherit;font-weight:700;cursor:pointer">
-        Subscribe by email
+        Subscribe &amp; get the CSV
       </button>
     </form>
   </div>
