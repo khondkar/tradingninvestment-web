@@ -65,10 +65,11 @@
   .dow-adjust > .dow-adjust-panel { display:none; }
   .dow-adjust > .dow-adjust-panel:target { display:block; }
   .dow-adjust:has(> .dow-adjust-panel:target) > [id$="-price-return"] { display:none; }
-  .dow-holdings-first:not(:has(> section:target)) > [id$="-holdings"] { display:block; }
-  .dow-holdings-first:not(:has(> section:target)) > [id$="-price-return"] { display:none; }
+  .dow-holdings-first:not(.dow-nasdaq-tabs):not(:has(> section:target)) > [id$="-holdings"] { display:block; }
+  .dow-holdings-first:not(.dow-nasdaq-tabs):not(:has(> section:target)) > [id$="-price-return"] { display:none; }
   .dow-adjust:not(.dow-holdings-first):not(:has(> .dow-adjust-panel:target)) > nav a:first-child,
-  .dow-holdings-first:not(:has(> section:target)) > nav a:first-child,
+  .dow-nasdaq-tabs:not(:has(> .dow-adjust-panel:target)) > nav a[href$="-price-return"],
+  .dow-holdings-first:not(.dow-nasdaq-tabs):not(:has(> section:target)) > nav a:first-child,
   .dow-holdings-first:has(> [id$="-holdings"]:target) > nav a:first-child,
   .dow-holdings-first:has(> [id$="-risk"]:target) > nav a[href$="-risk"],
   .dow-holdings-first:has(> [id$="-video"]:target) > nav a[href$="-video"],
@@ -78,6 +79,18 @@
   .dow-adjust:has(> [id$="-inflation-adjusted-return"]:target) > nav a[href$="-inflation-adjusted-return"],
   .dow-adjust:has(> [id$="-drawdown"]:target) > nav a[href$="-drawdown"],
   .dow-adjust:has(> [id$="-recovery"]:target) > nav a[href$="-recovery"] { background:#173a56; color:#fff; border-color:#173a56; box-shadow:inset 0 -3px #76b1d6; }
+}
+.dow-nasdaq-tabs .nasdaq-basis { margin-bottom:10px; color:#284a67; font-size:.94rem; }
+.dow-nasdaq-tabs > nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.dow-nasdaq-tabs > nav a[href$="-compare"] { grid-column:auto; }
+.dow-nasdaq-tabs > nav a[href$="-compare"] span { font-size:.73rem; }
+@container dow-article (min-width:34rem) {
+  .dow-nasdaq-tabs > nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .dow-nasdaq-tabs > section { scroll-margin-top:450px; }
+}
+@container dow-article (min-width:64rem) {
+  .dow-nasdaq-tabs > nav { grid-template-columns:repeat(8,minmax(0,1fr)); }
+  .dow-nasdaq-tabs > section { scroll-margin-top:420px; }
 }
 .dow-adjust-panel { max-width:900px; }
 .dow-adjust-panel h2 { font-size:clamp(1.65rem,4vw,2.45rem); line-height:1.15; margin:24px 0 12px; letter-spacing:-.025em; }

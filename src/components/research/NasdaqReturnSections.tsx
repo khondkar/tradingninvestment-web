@@ -6,6 +6,12 @@ import { adjustedReturns } from '../../research/annual-returns/nasdaqMeasures'
 import { IndexNavigation, ReturnChart, ReturnStatistics, ReturnTable, sectionIds, pct, type Method } from './IndexReturnControls'
 import { IndexDrawdown, IndexRecovery, date } from './IndexRiskSections'
 import { NasdaqDistribution } from './NasdaqDistribution'
+import StockHoldings from './StockHoldings'
+import snapshot from '../../data/market/nasdaq/holdings.json'
+import type { PairRange } from '../../research/leveraged-etf/uproTqqqComparison'
+import { NasdaqComparison, NasdaqRiskStats } from './NasdaqIndexStudy'
+import SoxlDownloads from './SoxlDownloads'
+import { declineDownloads, MarketTools } from './MarketTools'
 import styles from './NasdaqDistribution.css?raw'
 
 const NasdaqRisk = lazy(() => import('./NasdaqRisk'))
@@ -18,6 +24,26 @@ const through = new Date(archive.throughMonth + '-01').toLocaleDateString('en-US
   year: 'numeric', month: 'long', timeZone: 'UTC',
 })
 const historyUrl = 'https://finance.yahoo.com/quote/%5EIXIC/history/'
+const page = 'nasdaq-historical-annual-returns'
+const downloads = declineDownloads('Nasdaq', page)
+const annual = [...prices.data.map(row=>({year:row.year, label:String(row.year), value:row.value})),
+  ...(prices.current_year ? [{year:prices.current_year.year,label:prices.current_year.label,value:prices.current_year.return_pct}] : [])]
+  .reverse().map(r=>({...r, adjusted:rows.find(a=>a.year===r.year), adjustedDate:archive.years.find(a=>a.date.startsWith(String(r.year)))?.date}))
+
+function AnnualDownloads() {
+  return <SoxlDownloads page={page} filename={'Nasdaq-annual-returns-'+risk.through}
+    report={()=>({
+      title:'Nasdaq Composite   /   Annual returns',
+      subtitle:'Prices through '+date(risk.through)+'   /   Dividend and inflation data through '+through,
+      table:[['Year','Price return','Total return','Inflation','Real price','Real total'], ...annual.map(r=>
+        [r.label,pct(r.value),pct(r.adjusted?.total),pct(r.adjusted?.inflation),pct(r.adjusted?.realPrice),pct(r.adjusted?.real)])],
+      widths:[.16,.17,.17,.16,.17,.17],
+      note:'A dash means unavailable. Real returns use CPI-U. Sources include Yahoo Finance and Nasdaq via FRED.',
+    })} data={()=>[
+      ['Year','Price return (%) through '+risk.through,'Adjusted period end','Matched price return (%)','Total return (%)','Inflation (%)','Real price return (%)','Real total return (%)'],
+      ...annual.map(r=>[r.label,r.value,r.adjustedDate ?? '',r.adjusted?.price ?? '',r.adjusted?.total ?? '',r.adjusted?.inflation ?? '',r.adjusted?.realPrice ?? '',r.adjusted?.real ?? '']),
+    ]} />
+}
 
 function AdjustedSection({method}: {method: Method}) {
   const real = method === 'real'
@@ -34,6 +60,7 @@ function AdjustedSection({method}: {method: Method}) {
     <ReturnStatistics method={method} rows={history} through={through} />
     <ReturnChart method={method} history={history} showYearOptions />
     <NasdaqDistribution method={method} rows={completed} />
+    <AnnualDownloads />
     <h3>{real ? 'Purchasing power by year' : 'Price and dividend-adjusted returns by year'}</h3>
     <p>{real ? 'Real price returns adjust the index level for inflation. Real total returns also include reinvested dividends. The distribution uses years with both dividend and inflation data.' :
       'The price and total return columns cover the same trading dates. The difference reflects the contribution of reinvested dividends.'}</p>
@@ -60,22 +87,34 @@ function Basis({view}: {view: 'drawdown' | 'recovery'}) {
   </>
 }
 
-const shared = {risk, prefix:'nasdaq', name:'Nasdaq Composite', shortName:'Nasdaq'} as const
+const shared = {risk, prefix:'nasdaq', name:'Nasdaq Composite', shortName:'Nasdaq', downloads} as const
 export default function NasdaqReturnSections({children}: {children?:ReactNode}) {
   const ytd = prices.current_year
-  return <div className="dow-adjust">
+  const [range,setRange] = useState<PairRange>('1Y')
+  return <>
+    <MarketTools />
+    <div className="dow-adjust dow-holdings-first dow-nasdaq-tabs">
     <style>{styles}</style>
-    <IndexNavigation prefix="nasdaq" name="Nasdaq Composite" />
-    <section id={ids.price} aria-label="Price return">
+    <IndexNavigation prefix="nasdaq" name="Nasdaq Composite" holdings risk compare="Dow · S&amp;P 500" />
       <aside className="dow-price-snapshot" aria-label="Nasdaq Composite closing price">
-        <strong>Nasdaq close · {risk.currentClose.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} · {pct(ytd.return_pct)} YTD</strong>
+        <strong>Nasdaq close · {risk.currentClose.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} · {ytd ? pct(ytd.return_pct)+' YTD' : pct(prices.data.at(-1)?.value)+' in '+prices.summary.end_year}</strong>
         <span>Market close on <time dateTime={risk.through}>{risk.through}</time> · <a href={historyUrl}>Yahoo Finance</a></span>
+        <nav className="nas-yearly-links" aria-label="Other index returns by year">
+          <a href="/sp-500-returns/">S&amp;P 500 yearly returns</a>
+          <a href="/stock-market-historical-returns/">Dow Jones yearly returns</a>
+        </nav>
       </aside>
+    <StockHoldings snapshot={snapshot} market="nasdaq" />
+    <section id={ids.price} aria-label="Price return">
+      <AnnualDownloads />
       {children}
     </section>
     <AdjustedSection method="total" />
     <AdjustedSection method="real" />
+    <NasdaqRiskStats range={range} setRange={setRange} />
     <IndexDrawdown {...shared} basis={<Basis view="drawdown" />} />
     <IndexRecovery {...shared} basis={<Basis view="recovery" />} />
-  </div>
+    <NasdaqComparison range={range} setRange={setRange} />
+    </div>
+  </>
 }

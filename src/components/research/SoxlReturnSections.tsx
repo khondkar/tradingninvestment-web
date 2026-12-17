@@ -6,6 +6,7 @@ import type { ReturnMethodRow } from '../charts/DividendCompoundingExplorer'
 import { IndexNavigation, pct } from './IndexReturnControls'
 import { IndexDrawdown, IndexRecovery, date } from './IndexRiskSections'
 import { AdjustedSection } from './StockReturnSections'
+import { declineDownloads, MarketTools } from './MarketTools'
 import SoxlHoldings from './SoxlHoldings'
 import SoxlRecoveryComparison from './SoxlRecoveryComparison'
 import SoxlFundComparison from './SoxlFundComparison'
@@ -20,25 +21,7 @@ type Props = {
   children?: ReactNode
 }
 
-function riskDownloads(points:[string, number, number][], base?:number) {
-  const first = points[0], last = points[points.length-1]
-  const title = base ? 'Recovery' : 'Drawdown'
-  const measure = base ? 'Share of selected peak' : 'Drawdown'
-  const value = (row:typeof first) => base ? row[1]/base*100 : row[2]
-  const low = points.reduce((a,b)=>value(b)<value(a) ? b : a)
-  const summary = [['Milestone','Date','Close',measure],
-    ...[first,low,last].map((row,i)=>[['Start','Low','End'][i],date(row[0]),'$'+row[1].toFixed(2),value(row).toFixed(2)+'%'])]
-  return <SoxlDownloads filename={'SOXL-'+title+'-'+first[0]+'-'+last[0]} report={()=>({
-    title:'SOXL   /   ' + title,
-    subtitle:date(first[0])+' – '+date(last[0])+'   /   '+measure,
-    chart:{dates:points.map(p=>p[0]),lines:[{label:'SOXL',color:base ? '#08715b' : '#ab372d',values:points.map(value)}]},
-    table:summary,
-    note:'Split-adjusted prices exclude distributions. Source · Yahoo Finance.',
-  })} data={()=>[
-    ['Date','SOXL close ($)',measure+' (%)'],
-    ...points.map(row=>[row[0],row[1],+value(row).toFixed(6)]),
-  ]} />
-}
+const riskDownloads = declineDownloads('SOXL')
 
 export default function SoxlReturnSections({config, study, methods, children}: Props) {
   const [videoOpen, setVideoOpen] = useState(true)
@@ -72,16 +55,7 @@ export default function SoxlReturnSections({config, study, methods, children}: P
   const crisis = risk.events.find(e => e.trough === '2022-10-14')
   const back = <a className="dow-adjust-back" href="#soxl-return-measures">Back to return measures ↑</a>
   return <>
-    <nav className="soxl-tools" aria-label="TNI market tools">
-      <a href="https://app.tradingninvestment.com/prediction-lab?ticker=SOXL">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l5-6 4 3 6-8m-5 0h5v5" /></svg>
-        Prediction Lab
-      </a>
-      <a href="https://app.tradingninvestment.com/live/news">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20h14a2 2 0 0 0 2-2V8h-4M5 20a2 2 0 0 1-2-2V4h14v14a2 2 0 0 0 2 2M7 8h6M7 12h6M7 16h3" /></svg>
-        News Agent
-      </a>
-    </nav>
+    <MarketTools ticker="SOXL" />
     <div className="dow-adjust dow-holdings-first">
     <IndexNavigation prefix="soxl" name="SOXL" holdings risk video="Watch · 8:12" compare="SMH · SOXL · USD" />
     <aside className="dow-price-snapshot" aria-label="SOXL closing price">

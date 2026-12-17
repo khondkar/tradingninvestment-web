@@ -18,13 +18,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install research dependencies
-        run: python -m pip install pandas numpy yfinance matplotlib pandas-market-calendars
+        run: python -m pip install pandas numpy yfinance matplotlib pandas-market-calendars pypdf
+
+      - name: Check Composite weights, new listings and Treasury rates
+        run: python -m unittest discover -s scripts/tests -p test_nasdaq_research.py
 
       - name: Find the latest completed Nasdaq session
         run: |
@@ -61,6 +67,14 @@ jobs:
             --name 'Nasdaq Composite' --symbol NASDAQ \
             --return-output public/images/social/nasdaq-monthly-return-context.png \
             --risk-output public/images/social/nasdaq-monthly-risk-context.png
+
+      - name: Refresh Nasdaq Composite constituents and daily comparison
+        run: |
+          for delay in 0 30 90; do
+            sleep "$delay"
+            if python scripts/update_nasdaq_research.py "$EXPECTED_CLOSE"; then exit 0; fi
+          done
+          exit 1
 
       - name: Check both pages against the completed close
         run: |
@@ -103,7 +117,7 @@ jobs:
       - name: Publish updated Nasdaq data
         run: |
           git add src/data/charts/nasdaq{Annual,Monthly}Returns.json \
-            src/data/market/nasdaq/daily.csv \
+            src/data/market/nasdaq/{daily.csv,study.csv,holdings.json} \
             public/images/social/nasdaq-monthly-{return,risk}-context.png
           if git diff --cached --quiet; then exit 0; fi
           git add src/data/market/nasdaq/metadata.json

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { drawReport, sourceCsv, type CsvRows, type ExportReport } from '../../research/leveraged-etf/soxlDownloads'
 
 type DownloadProps = {
+  page?: string
   filename: string
   report: () => ExportReport
   data?: () => CsvRows
@@ -19,7 +20,7 @@ function save(file:Blob, filename:string) {
   window.setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
 
-export default function SoxlDownloads({filename, report, data, tableCsv}: DownloadProps) {
+export default function SoxlDownloads({filename, report, data, tableCsv, page}: DownloadProps) {
   const [failed,setFailed]=useState(false)
   const png = () => {
     setFailed(false)
@@ -27,7 +28,7 @@ export default function SoxlDownloads({filename, report, data, tableCsv}: Downlo
       const canvas=document.createElement('canvas')
       const context=canvas.getContext('2d')
       if (!context) throw Error('Canvas unavailable')
-      drawReport(context,report())
+      drawReport(context,report(),page)
       canvas.toBlob(blob => {
         if (blob) save(blob,filename+'.png')
         else setFailed(true)
@@ -37,7 +38,7 @@ export default function SoxlDownloads({filename, report, data, tableCsv}: Downlo
     }
   }
   const csv = (rows:CsvRows, suffix='') =>
-    save(new Blob([sourceCsv(rows)],{type:'text/csv;charset=utf-8'}),filename+suffix+'.csv')
+    save(new Blob([sourceCsv(rows,page)],{type:'text/csv;charset=utf-8'}),filename+suffix+'.csv')
   const icon=<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg>
   return <div className="soxl-downloads" role="group" aria-label="Download TNI research">
     <button type="button" onClick={png}>{icon}Download PNG</button>

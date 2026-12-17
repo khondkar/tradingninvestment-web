@@ -33,7 +33,7 @@ export function IndexNavigation({prefix, name, holdings = false, risk, compare, 
     ...tabs.slice(3),
     ...(video ? [{key:'video' as const, title:'Video', detail:video}] : []),
     ...(compare ? [{key:'compare' as const, title:'Compare', detail:compare}] : [])]
-  const defaultId = holdings ? sections.holdings : sections.price
+  const defaultId = holdings && prefix !== 'nasdaq' ? sections.holdings : sections.price
   const [activeId, setActiveId] = useState(defaultId)
   useEffect(() => {
     const syncHash = () => {

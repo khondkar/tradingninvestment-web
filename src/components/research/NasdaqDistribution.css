@@ -57,6 +57,19 @@
 .nas-faq p { margin:10px 0 0 }
 #nasdaq-price-return > .research-share { box-sizing:border-box; max-width:100%; width:100%; min-width:0; flex-wrap:wrap }
 #nasdaq-return-measures { scroll-margin-top:130px }
+.nas-yearly-links { display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:4px }
+.nas-yearly-links a { color:#174e83; font-size:.92rem; font-weight:650; text-decoration:underline; text-underline-offset:3px }
 @container dow-article (min-width:42rem) {
-  #nasdaq-return-measures ~ section, .nas-dist { scroll-margin-top:216px }
+  .nas-dist { scroll-margin-top:216px }
+}
+.dow-nasdaq-tabs > :is(#nasdaq-holdings, #nasdaq-risk, #nasdaq-compare) p {
+  font-size:clamp(16px,1.55cqi,18px)!important; line-height:1.55!important; font-weight:400!important;
+  margin:10px 0!important; color:#203d56!important;
+}
+.dow-nasdaq-tabs > :is(#nasdaq-holdings, #nasdaq-risk, #nasdaq-compare) p.dow-adjust-note {
+  font-size:.92rem!important; line-height:1.5!important; color:#435d74!important;
+}
+.dow-nasdaq-tabs #nasdaq-risk .soxl-chart-box p.dow-adjust-note { margin:4px 14px 14px!important; }
+@container dow-article (max-width:27rem) {
+  .dow-nasdaq-tabs > section { scroll-margin-top:535px; }
 }

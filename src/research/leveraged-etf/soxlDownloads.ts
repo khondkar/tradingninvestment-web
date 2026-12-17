@@ -8,7 +8,7 @@ export type ExportReport = {
   chart?: {dates: string[], lines: Line[]}
 }
 
-export function sourceCsv(rows: CsvRows) {
+export function sourceCsv(rows: CsvRows, page = 'soxl-etf') {
   const escape = (value: string | number) => {
     if (typeof value === 'number') return String(value)
     // Keep untrusted security descriptions from being interpreted as spreadsheet formulas.
@@ -16,7 +16,7 @@ export function sourceCsv(rows: CsvRows) {
     return '"' + safe.replaceAll('"', '""') + '"'
   }
   return '\uFEFF' + rows.map((row,i) =>
-    [...row, i ? 'TNI Research | TradingNInvestment.com/soxl-etf/' : 'Source'].map(escape).join(',')
+    [...row, i ? 'TNI Research | TradingNInvestment.com/'+page+'/' : 'Source'].map(escape).join(',')
   ).join('\r\n') + '\r\n'
 }
 
@@ -27,7 +27,7 @@ const rowHeight = 60
 const percent = (n:number) => n.toLocaleString('en-US',{maximumFractionDigits:2}) + '%'
 
 // Draw directly from the selected data, independent of the browser's screen size.
-export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport) {
+export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport, page = 'soxl-etf') {
   const {table, chart, bars} = report
   const tableTop = 170 + (chart ? chartHeight : 0)
   const bottom = tableTop + rowHeight * table.length
@@ -116,6 +116,6 @@ export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport) 
   ctx.restore()
   box(margin,bottom,inner,2,'#c5d6e4')
   text(report.note,margin,bottom+39,23,400,muted)
-  text('TradingNInvestment.com/soxl-etf/',margin,bottom+91,26,700,'#114a79')
+  text('TradingNInvestment.com/'+page+'/',margin,bottom+91,26,700,'#114a79')
   text('TNI  /  RESEARCH',width-margin,bottom+91,22,700,green,'right')
 }
