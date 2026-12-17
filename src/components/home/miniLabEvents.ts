@@ -14,7 +14,7 @@ export function trialEvent(action: string, placement = 'hero') {
     gtag?: (...args: unknown[]) => void
     dataLayer?: Record<string, string>[]
   }
-  const params = { placement, design: 'inline_trial' }
+  const params = { placement, design: 'email_only_trial' }
   if (w.gtag) w.gtag('event', action, params)
   else (w.dataLayer ??= []).push({ event: action, ...params })
 }

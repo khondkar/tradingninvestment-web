@@ -40,17 +40,24 @@ export function StockOffer() {
       <div className="pitch">
         <div className="offer-kicker">
           <span>Prediction Lab</span>
-          <span>15 days free</span>
+          <span>No credit card required</span>
         </div>
         <h1 id="stock-title">
           Buy, hold or sell?
           <br />
-          <em>See the evidence.</em>
+          <em>Check your stocks.</em>
         </h1>
         <p>
-          Get a stock rating with the model score, relevant news and a risk
-          assessment in one place.
+          See the model score, news and risks behind each stock rating.
+          Check how past calls held up against actual prices.
         </p>
+      </div>
+      <div className="enroll" id="start-trial">
+        <TrialSignup />
+        <div className="subnav">
+          <a href="#try-an-etf">Try the free ETF demo ↓</a>
+          <a href="#trial">What’s included?</a>
+        </div>
       </div>
       <div className="showcase" id="stock-example">
         <div className="sctitle">
@@ -140,13 +147,6 @@ export function StockOffer() {
           See results for {scorecard.eligible.signals.toLocaleString('en-US')}{' '}
           eligible signals →
         </a>
-      </div>
-      <div className="enroll" id="start-trial">
-        <TrialSignup />
-        <div className="subnav">
-          <a href="#try-an-etf">Try the free ETF demo ↓</a>
-          <a href="#trial">What’s included?</a>
-        </div>
       </div>
     </section>
   )

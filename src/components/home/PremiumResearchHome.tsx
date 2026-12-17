@@ -78,6 +78,18 @@ function conversion(event: MouseEvent<HTMLDivElement>) {
     anchor.closest('section,header,.hero')?.id ||
     'homepage'
   trialEvent(action, where)
+  if (
+    action === 'trial_click' && !event.defaultPrevented &&
+    !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+  ) {
+    const signup = document.getElementById('start-trial')
+    const field = signup?.querySelector<HTMLElement>('#trial-email, .trial-confirm')
+    if (!signup || !field) return
+    event.preventDefault()
+    if (window.location.hash !== trialUrl) window.history.pushState(null, '', trialUrl)
+    signup.scrollIntoView({ block: 'start' })
+    field.focus({ preventScroll: true })
+  }
 }
 export default function PremiumResearchHome() {
   const [selected, setSelected] = useState(0)
@@ -177,7 +189,7 @@ export default function PremiumResearchHome() {
                 Sign in
               </a>
               <a className="btn sm" href={trialUrl} data-placement="navigation">
-                Free trial
+                Start free
               </a>
               <details
                 ref={menu}

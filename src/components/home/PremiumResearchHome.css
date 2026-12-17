@@ -1715,7 +1715,7 @@
     font-size: 10px;
   }
 }
-@media (max-width: 378px) {
+@media (max-width: 420px) {
   .tni-redesign .logo {
     font-size: 16px;
   }
@@ -1733,6 +1733,16 @@
     font-size: 12px;
     padding: 10px 8px;
   }
+}
+@media (max-width: 355px) {
+  .tni-redesign .logo svg {
+    display: none;
+  }
+  .tni-redesign .logo {
+    font-size: 15px;
+  }
+}
+@media (max-width: 378px) {
   .tni-redesign .lab-label,
   .tni-redesign .offer-kicker {
     gap: 4px;
@@ -1884,43 +1894,54 @@
   margin: 0;
   min-width: 0;
 }
-.tni-redesign .trial-fields {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: 12px;
-}
-.tni-redesign .trial-fields label {
+.tni-redesign .trial-email {
   display: grid;
   gap: 7px;
   color: #f3fafc;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.2;
   min-width: 0;
 }
-.tni-redesign .trial-fields input {
+.tni-redesign .trial-email span {
+  position: relative;
+}
+.tni-redesign .trial-email svg {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  width: 21px;
+  stroke: #486073;
+  fill: none;
+  stroke-width: 1.7;
+  pointer-events: none;
+}
+.tni-redesign .trial-email input {
   min-width: 0;
   width: 100%;
   border-radius: 9px;
-  padding: 0 14px;
-  height: 49px;
-  color: #fff;
+  padding: 0 14px 0 46px;
+  height: 52px;
+  color: #0c1c30;
   font: 500 16px/1.2 var(--body);
-  border: 1px solid #75909e;
-  background: #08172080;
+  border: 1px solid white;
+  background: white;
   letter-spacing: 0;
   box-shadow: none;
 }
-.tni-redesign .trial-fields input::placeholder {
-  color: #b9cad5;
+.tni-redesign .trial-email input::placeholder {
+  color: #506679;
   opacity: 1;
 }
-.tni-redesign .trial-fields input:focus {
+.tni-redesign .trial-email input:focus {
   outline: 2px solid #86efd6;
   outline-offset: 2px;
 }
-.tni-redesign .signup .btn {
+.tni-redesign .signup .btn,
+.tni-redesign .trial-confirm .btn {
   margin: 0;
+  text-wrap: balance;
   width: 100%;
   padding: 16px 12px;
   line-height: 1.3;
@@ -1952,7 +1973,7 @@
   padding: 4px 0 4px 10px;
 }
 .tni-redesign .signup a,
-.tni-redesign .trial-confirm a {
+.tni-redesign .trial-actions a {
   color: #8af8da;
   text-decoration: underline;
 }
@@ -1965,12 +1986,24 @@
   background: #7cf8d718;
   font-size: 15px;
   line-height: 1.42;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr);
 }
 .tni-redesign .trial-confirm p {
   color: #e3f4f6;
 }
 .tni-redesign .trial-confirm h2 {
   font-size: 26px;
+  line-height: 1.12;
+  color: #fff;
+}
+.tni-redesign .trial-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+  font-size: 14px;
 }
 .tni-redesign .trial-confirm button {
   color: #84f1d6;
@@ -2017,12 +2050,6 @@
   .tni-redesign .hero .offer {
     padding: 24px;
   }
-  .tni-redesign .trial-fields {
-    grid-template-columns: 1fr 1fr;
-  }
-  .tni-redesign .trial-fields input {
-    padding: 0 10px;
-  }
 }
 @media (max-width: 940px) {
   .tni-redesign .hero .offer h1 br {
@@ -2049,16 +2076,12 @@
   .tni-redesign .offer .offer-kicker span + span {
     font-size: 12px;
   }
-  .tni-redesign .trial-fields {
-    grid-template-columns: 1fr;
-    gap: 11px;
-  }
-  .tni-redesign .trial-fields label {
+  .tni-redesign .trial-email {
     gap: 5px;
-    font-size: 13px;
+    font-size: 14px;
   }
-  .tni-redesign .trial-fields input {
-    height: 45px;
+  .tni-redesign .trial-email input {
+    height: 48px;
   }
   .tni-redesign .offer .signup {
     gap: 12px;
@@ -2166,15 +2189,6 @@
   font-weight: 580;
   font-size: 14px;
   line-height: 1.45;
-}
-.tni-redesign .enroll .trial-fields label {
-  font-size: 15px;
-}
-.tni-redesign .enroll .trial-fields input {
-  font-weight: 600;
-}
-.tni-redesign .trial-fields input::placeholder {
-  color: #e4eff7;
 }
 .tni-redesign .enroll .signup {
   margin: 0;
@@ -2424,9 +2438,6 @@
   .tni-redesign .hero.unity .offer h1 em:before {
     content: none;
   }
-  .tni-redesign .trial-fields {
-    grid-template-columns: 1fr;
-  }
   .tni-redesign .hero.unity .offer h1 {
     font-size: 36px;
   }
@@ -2446,7 +2457,7 @@
   }
   .tni-redesign .hero.unity .lead-one {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'pitch' 'card' 'enroll';
+    grid-template-areas: 'pitch' 'enroll' 'card';
     grid-template-rows: auto;
     gap: 18px;
     padding: 22px;
@@ -2529,13 +2540,6 @@
   .tni-redesign .freepair > .card {
     padding: 20px;
   }
-  .tni-redesign .trial-fields {
-    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-    gap: 9px;
-  }
-  .tni-redesign .enroll .trial-fields label {
-    font-size: 14px;
-  }
 }
 @media (max-width: 530px) {
   .tni-redesign .hero.unity .lead-one {
@@ -2570,10 +2574,6 @@
   .tni-redesign .enroll .signup {
     gap: 11px;
   }
-  .tni-redesign .enroll .trial-fields input {
-    height: 44px;
-    padding: 0 8px;
-  }
   .tni-redesign .subnav {
     font-size: 13px;
     gap: 7px;
@@ -2603,9 +2603,6 @@
   }
   .tni-redesign .subnav {
     justify-content: center;
-  }
-  .tni-redesign .trial-fields {
-    grid-template-columns: 1fr;
   }
 }
 .tni-redesign .moreinfo {
@@ -2662,10 +2659,6 @@
 @media (max-width: 368px) {
   .tni-redesign .hero.unity .pitch > p {
     font-size: 15px;
-  }
-  .tni-redesign .trial-fields {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 7px;
   }
   .tni-redesign .hero.unity .offer .signup .btn {
     font-size: 15px;

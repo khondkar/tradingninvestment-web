@@ -59,6 +59,12 @@ shutil.copyfile(component.with_suffix('.css'), assets / 'dialog.css')
     if (page !== key()) { sync(); return; }
     if (document.hidden || slide || seen.has(page)) return;
     try { if (sessionStorage.getItem(page)) return; } catch {}
+    // Keep the newsletter prompt out of the homepage account signup.
+    if (trialInView()) {
+      clearTimeout(timer);
+      timer = setTimeout(openIfEligible, 2000);
+      return;
+    }
     const remaining = eligibleAt - performance.now();
     if (remaining > 0) {
       clearTimeout(timer);
@@ -78,7 +84,15 @@ shutil.copyfile(component.with_suffix('.css'), assets / 'dialog.css')
     try { sessionStorage.setItem(page, '1'); } catch {}
   }
 
+  function trialInView() {
+    const trial = document.getElementById('start-trial');
+    if (!trial) return false;
+    const rect = trial.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < window.innerHeight;
+  }
+
   function sync() {
+    if (slide && trialInView() && !slide.contains(document.activeElement)) removeSlide();
     const next = key();
     if (next === page) return;
     removeSlide();
