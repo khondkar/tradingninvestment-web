@@ -3,12 +3,46 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { directStocks, holdingReturns, latestWeights, stabilizeHistory } from '../refresh-soxl.mjs'
 import { buildReturns, closes } from '../refresh-stock-returns.mjs'
+import { averageFundVolumes } from '../../src/research/leveraged-etf/semiconductorFunds.ts'
+import { drawReport, sourceCsv } from '../../src/research/leveraged-etf/soxlDownloads.ts'
 
 const read = file => readFileSync(new URL('../../' + file, import.meta.url), 'utf8')
 const data = file => JSON.parse(read(file))
 const chart = name => data('src/data/charts/' + name + '.json')
 const snapshot = chart('soxlTopStocks')
 const page = data('src/performance/generated/leveraged-SOXL.json')
+
+test('SOXL downloads credit TNI and preserve spreadsheet columns, signs and selected dates', () => {
+  const rows = [['Stock','Return'], ['Company, "A"',-6.75], ['=untrusted','+1.27%']]
+  const csv = sourceCsv(rows)
+  assert.ok(csv.includes('"Company, ""A""",-6.75,"TNI Research | TradingNInvestment.com/soxl-etf/"'))
+  assert.ok(csv.includes('"\'=untrusted","+1.27%"'))
+  const labels = []
+  const ctx = {
+    canvas:{}, fillRect(){}, beginPath(){}, moveTo(){}, lineTo(){}, stroke(){}, save(){}, restore(){},
+    fillText(text) { labels.push([text, this.globalAlpha]) },
+  }
+  drawReport(ctx, {title:'SOXL', subtitle:'Drawdown', note:'TradingNInvestment', table:[['Ticker','Loss'],['SOXL','-5%']],
+    chart:{dates:['2026-12-15','2026-12-16'],lines:[{label:'SOXL',color:'#154873',values:[0,-5]}]}})
+  assert.ok(labels.some(([label,alpha])=>label==='TNI' && alpha>0 && alpha<0.2))
+  assert.ok(labels.some(([label])=>label==='2026-12-16'))
+  assert.equal(ctx.canvas.width,1600)
+})
+
+test('SOXL comparison averages the last 50 common trading sessions in shares', () => {
+  const csv = read('src/data/market/soxl/volume.csv')
+  const series = csv.trim().split(/\r?\n/).slice(1).map(line => line.split(','))
+  assert.equal(series.length, 50)
+  assert.deepEqual(series.map(row => row[0]), page.study.comparison.slice(-50).map(row => row.date))
+  for (const [i,key] of ['smh','soxl','usd'].entries()) {
+    const sum = series.reduce((n,row) => n + Number(row[i+1]), 0)
+    assert.equal(page.study.volume50[key], Math.round(sum/50))
+  }
+  assert.deepEqual(averageFundVolumes(csv, page.study.comparison), page.study.volume50)
+  assert.throws(() => averageFundVolumes(csv, page.study.comparison.slice(0,-1)), /Invalid/)
+  assert.throws(() => averageFundVolumes(csv.replace(/,\d+,/, ',0,'), page.study.comparison), /Invalid/)
+  assert.throws(() => averageFundVolumes(csv.trim().split('\n').slice(0,-1).join('\n'), page.study.comparison), /50 trading/)
+})
 
 test('SOXL rejects intraday or unconfirmed prices even when the feed includes today', () => {
   const date = '2026-12-16'

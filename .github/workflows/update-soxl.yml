@@ -46,7 +46,7 @@ jobs:
           exit 1
       - name: Publish only the verified SOXL files
         run: |
-          git add src/data/market/soxl/daily.csv public/data/soxl-annual-returns.csv \
+          git add src/data/market/soxl/{daily,volume}.csv public/data/soxl-annual-returns.csv \
             src/data/charts/soxl{TopStocks,AnnualReturns,ReturnMethods,ThreeWayRecovery}.json \
             src/data/charts/smhAnnualReturns.json src/performance/generated/leveraged-SOXL.json \
             public/images/research/soxl-three-way-{history,latest,recovery}.svg

@@ -28,6 +28,8 @@ import soxlAnnualReturns from "../../data/charts/soxlAnnualReturns.json"
 import soxlReturnMethods from "../../data/charts/soxlReturnMethods.json"
 import smhAnnualReturns from "../../data/charts/smhAnnualReturns.json"
 import soxlCloses from "../../data/market/soxl/daily.csv?raw"
+import soxlVolumes from "../../data/market/soxl/volume.csv?raw"
+import { averageFundVolumes, type FundVolumes } from "../leveraged-etf/semiconductorFunds"
 import { priceHistory } from "./priceHistory"
 import type { StockStudy } from "./stockDataRegistry"
 
@@ -45,7 +47,7 @@ import type {
 
 
 export type SemiconductorPoint = {date: string, smh: number, soxl: number, usd: number}
-export type SoxlStudy = StockStudy & { comparison: SemiconductorPoint[] }
+export type SoxlStudy = StockStudy & { comparison: SemiconductorPoint[], volume50: FundVolumes }
 
 export type LeveragedEtfResearchData = {
   study?: SoxlStudy
@@ -157,7 +159,7 @@ export const leveragedEtfResearchDataRegistry:
       benchmarkName:
         "SMH",
 
-      study: { risk: soxlRisk, real: soxlReturnMethods.real, comparison },
+      study: { risk: soxlRisk, real: soxlReturnMethods.real, comparison, volume50: averageFundVolumes(soxlVolumes, comparison) },
     },
   }
 

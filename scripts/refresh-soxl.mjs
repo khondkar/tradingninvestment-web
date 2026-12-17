@@ -88,12 +88,16 @@ export async function refreshSoxl(through, required = [], closeTime) {
     throw Error('Use a completed exchange session')
   const calendar = read('src/data/market/nasdaq/daily.csv').trim().split(/\r?\n/).slice(1).map(s => s.slice(0,10))
   const first = '2010-03-11'
-  const fund = await download({ticker: 'SOXL', name: 'Direxion Daily Semiconductor Bull 3X Shares', first}, through, [...calendar, ...required], {closeTime})
+  const options = {closeTime, volumeDays:50}
+  const fund = await download({ticker: 'SOXL', name: 'Direxion Daily Semiconductor Bull 3X Shares', first}, through, [...calendar, ...required], options)
   const sessions = fund.rows.map(row => row.date)
-  const smh = await download({ticker: 'SMH', name: 'SMH', first}, through, sessions, {closeTime})
-  const usd = await download({ticker: 'USD', name: 'ProShares Ultra Semiconductors', first}, through, sessions, {closeTime})
+  const smh = await download({ticker: 'SMH', name: 'SMH', first}, through, sessions, options)
+  const usd = await download({ticker: 'USD', name: 'ProShares Ultra Semiconductors', first}, through, sessions, options)
   if (smh.rows.length !== sessions.length || usd.rows.length !== sessions.length)
     throw Error('SMH, SOXL and USD sessions disagree')
+  const dates = sessions.slice(-options.volumeDays)
+  if (required.length >= dates.length && required.slice(-dates.length).some((date,i) => date !== dates[i]))
+    throw Error('ETF trading volume dates do not match the exchange calendar')
   stabilizeHistory(read(fund.path), [fund, smh, usd])
   const cpi = JSON.parse(read('src/data/market/stock-cpi.json'))
   const {annual, returns, csv} = buildReturns(fund, cpi)
@@ -101,6 +105,8 @@ export async function refreshSoxl(through, required = [], closeTime) {
   const meta = { asset_type:'leveraged_etf', issuer:'Direxion', leverage:'3', direction:'long',
     benchmark:'NYSE Semiconductor Index', benchmark_ticker:'ICESEMIT', inception_date:first }
   const files = new Map([
+    ['src/data/market/soxl/volume.csv', ['Date,SMH,SOXL,USD', ...dates.map((date,i) =>
+      [date, smh.volumes[i], fund.volumes[i], usd.volumes[i]].join(','))].join('\n') + '\n'],
     [fund.path, ['Date,Close,Adj Close,SMH Adj Close,USD Adj Close', ...fund.rows.map((row,i) =>
       [row.date, row.close, row.adjusted, smh.rows[i].adjusted, usd.rows[i].adjusted].join(','))].join('\n') + '\n'],
     [charts + 'soxlAnnualReturns.json', json({...annual, ...meta})],

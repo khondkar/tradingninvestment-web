@@ -14,6 +14,7 @@ type Props = {
   name: string
   shortName: string
   basis: ReactNode
+  downloads?: (points:Point[], base?:number) => ReactNode
 }
 const dayMs = 86400000
 const days = (start: string, end: string) => (Date.parse(end) - Date.parse(start)) / dayMs
@@ -53,7 +54,7 @@ function RiskChart({ data, base, title, control, shareOfPeak }: {
   </figure>
 }
 
-export function IndexDrawdown({risk, prefix, name, shortName, basis}: Props) {
+export function IndexDrawdown({risk, prefix, name, shortName, basis, downloads}: Props) {
   const since = risk.firstDate.slice(0,4)
   const points = risk.points as Point[]
   const ranked = [...risk.events].sort((a, b) => a.loss - b.loss)
@@ -70,6 +71,7 @@ export function IndexDrawdown({risk, prefix, name, shortName, basis}: Props) {
         {risk.windows.map(({ years }) => <option key={years} value={years}>{years} {years === 1 ? 'year' : 'years'}</option>)}
         <option value="all">Since {since}</option>
       </select></label>} />
+    {downloads?.(selected)}
     <div className="dow-adjust-stats">
       <StatCard label={period === 'all' ? 'Deepest drawdown since ' + since : `Deepest in ${period}-year view`} value={percent(deepest[2])} detail={date(deepest[0]) + ' close'} />
       <StatCard label="Current drawdown" value={percent(risk.currentDrawdown)} detail={'As of the ' + date(risk.through) + ' close'} />
@@ -84,7 +86,7 @@ export function IndexDrawdown({risk, prefix, name, shortName, basis}: Props) {
   </section>
 }
 
-export function IndexRecovery({risk, prefix, shortName, basis}: Props) {
+export function IndexRecovery({risk, prefix, shortName, basis, downloads}: Props) {
   const points = risk.points as Point[]
   const worst = risk.events.reduce((a,b) => a.loss < b.loss ? a : b)
   const [peak, setPeak] = useState(worst.peak)
@@ -99,6 +101,7 @@ export function IndexRecovery({risk, prefix, shortName, basis}: Props) {
       <label>Market peak <select value={peak} onChange={event => setPeak(event.target.value)}>
         {[...risk.events].reverse().map(row => <option key={row.peak} value={row.peak}>{date(row.peak)} · {percent(row.loss)}{row.recovery ? '' : ' · Ongoing'}</option>)}
       </select></label>} />
+    {downloads?.(data, e.peakClose)}
     <div className="dow-adjust-stats" aria-live="polite">
       <StatCard label="Peak to trough" value={duration(days(e.peak, e.trough))} detail={date(e.trough) + ' · ' + percent(e.loss)} />
       <StatCard label={e.recovery ? 'Trough to recovery' : 'Since the trough'} value={duration(days(e.trough, end))} detail={e.recovery ? 'Recovered ' + date(end) : 'Ongoing through ' + date(end)} />

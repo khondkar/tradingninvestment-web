@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import type { SemiconductorPoint } from '../../research/annual-returns/leveragedEtfDataRegistry'
+import { compactShares, expenseRatios, expenseReviewDate, type FundVolumes } from '../../research/leveraged-etf/semiconductorFunds'
 import { pairRanges, pairStats, selectPairRange, type PairRange } from '../../research/leveraged-etf/uproTqqqComparison'
 import { pct } from './IndexReturnControls'
 import { date } from './IndexRiskSections'
+import SoxlDownloads from './SoxlDownloads'
 import './SoxlFundComparison.css'
 
 const funds = [
@@ -41,8 +43,8 @@ function chartData(rows: SemiconductorPoint[], mode: Mode) {
   return {lines, ticks}
 }
 
-function ComparisonChart({rows, mode}: {rows:SemiconductorPoint[], mode:Mode}) {
-  const {lines, ticks} = useMemo(() => chartData(rows, mode), [rows, mode])
+function ComparisonChart({rows, mode, chart}: {rows:SemiconductorPoint[], mode:Mode, chart:ReturnType<typeof chartData>}) {
+  const {lines, ticks} = chart
   const last = rows.length-1
   const [cursor, setCursor] = useState(last)
   const selected = date(rows[cursor].date)
@@ -70,11 +72,26 @@ function ComparisonChart({rows, mode}: {rows:SemiconductorPoint[], mode:Mode}) {
   </figure>
 }
 
-export default function SoxlFundComparison({history}: {history:SemiconductorPoint[]}) {
+export default function SoxlFundComparison({history, volume50}: {history:SemiconductorPoint[], volume50:FundVolumes}) {
   const [range, setRange] = useState<PairRange>('1Y')
   const [mode, setMode] = useState<Mode>('Total return')
   const rows = useMemo(() => selectPairRange(history, range), [history, range])
   const results = funds.map(fund => ({...fund, ...pairStats(rows, fund.key)!}))
+  const chart = useMemo(() => chartData(rows, mode), [rows, mode])
+  const start=rows[0].date, end=rows[rows.length-1].date
+  const measures = [
+    ['Daily target', ...results.map(f=>f.target)],
+    ['Expense ratio', ...results.map(f=>expenseRatios[f.key])],
+    ['50-day avg. volume', ...results.map(f=>volume50[f.key].toLocaleString('en-US'))],
+    ['Total return', ...results.map(f=>pct(f.total))],
+    ...(['1Y','YTD'].includes(range) ? [] : [['Annualized return', ...results.map(f=>pct(f.cagr))]]),
+    ['$10,000 ending value', ...results.map(f=>dollars.format(f.ending))],
+    ['Worst drawdown', ...results.map(f=>pct(f.drawdown))],
+    ['Low date', ...results.map(f=>f.drawdown ? date(f.troughDate) : '—')],
+    ['Recovered by', ...results.map(f=>!f.drawdown ? '—' : f.recoveryDate ? date(f.recoveryDate) : 'Open')],
+    ['Latest drawdown', ...results.map(f=>pct(f.currentDrawdown))],
+  ]
+  const columns = ['Measure', ...funds.map(f=>f.label)]
   return <section id="soxl-compare" className="dow-adjust-panel soxl-compare" aria-labelledby="soxl-compare-title">
     <h2 id="soxl-compare-title">SMH vs. SOXL vs. USD</h2>
     <p>SMH holds semiconductor stocks without leverage. SOXL targets 3× and USD targets 2× the daily moves of different indexes. Daily resets can widen or narrow the gap over longer periods.</p>
@@ -85,26 +102,45 @@ export default function SoxlFundComparison({history}: {history:SemiconductorPoin
         <div role="group" aria-label="Comparison period">{pairRanges.map(item =>
           <button type="button" key={item} aria-pressed={range === item} onClick={() => setRange(item)}>{item === 'ALL' ? 'All' : item}</button>)}</div>
       </div>
-      <ComparisonChart key={range + mode} rows={rows} mode={mode} />
+      <ComparisonChart key={range + mode} rows={rows} mode={mode} chart={chart} />
     </div>
+    <SoxlDownloads filename={'SMH-SOXL-USD-' + (mode === 'Drawdown' ? 'drawdown' : 'total-return') + '-' + start + '-' + end}
+      report={()=>({
+        title:'SMH vs. SOXL vs. USD   /   ' + mode,
+        subtitle:date(start) + ' – ' + date(end) + '   /   Distributions reinvested',
+        chart:{lines:chart.lines,dates:rows.map(r=>r.date)},
+        table:[columns,...measures],
+        note:'Drawdowns use peaks in this period. Volume is shares per day over the last 50 sessions. Sources include Yahoo Finance and fund issuers.',
+      })}
+      data={()=>[
+        ['Date',...chart.lines.map(line=>line.label+' '+mode+' (%)')],
+        ...rows.map((r,i)=>[r.date,...chart.lines.map(line=>+line.values[i].toFixed(6))]),
+      ]}
+      tableCsv={()=>[
+        ['Period start','Period end',...columns],
+        ...measures.map(row=>[start,end,...row]),
+      ]} />
     <table>
       <caption>{date(rows[0].date)} – {date(rows[rows.length-1].date)} · Distributions reinvested</caption>
       <thead><tr><th scope="col">Measure</th>{results.map(f => <th scope="col" key={f.key} style={{color:f.color}}>{f.label}</th>)}</tr></thead>
       <tbody>
-        <tr><th scope="row">Daily target</th>{results.map(f => <td key={f.key}>{f.target}</td>)}</tr>
-        <tr><th scope="row">Total return</th>{results.map(f => <td key={f.key}>{pct(f.total)}</td>)}</tr>
-        {range !== 'YTD' && range !== '1Y' && <tr><th scope="row">Annualized return</th>{results.map(f => <td key={f.key}>{pct(f.cagr)}</td>)}</tr>}
-        <tr><th scope="row">$10,000 grew to</th>{results.map(f => <td key={f.key}>{dollars.format(f.ending)}</td>)}</tr>
-        <tr><th scope="row">Worst drawdown</th>{results.map(f => <td key={f.key}>{pct(f.drawdown)}</td>)}</tr>
-        <tr><th scope="row">Low date</th>{results.map(f => <td key={f.key}>{f.drawdown ? date(f.troughDate) : '—'}</td>)}</tr>
-        <tr><th scope="row">Recovered by</th>{results.map(f => <td key={f.key}>{!f.drawdown ? '—' : f.recoveryDate ? date(f.recoveryDate) : 'Open'}</td>)}</tr>
-        <tr><th scope="row">Latest drawdown</th>{results.map(f => <td key={f.key}>{pct(f.currentDrawdown)}</td>)}</tr>
+        {measures.map(([metric,...values])=><tr key={metric}>
+          <th scope="row">{metric}</th>
+          {values.map((value,i)=><td key={funds[i].key}>
+            {metric === '50-day avg. volume' ? <>
+              <span className="soxl-shares-full">{value}</span>
+              <span className="soxl-shares-short" title={value + ' shares per day'}>{compactShares(volume50[funds[i].key])}</span>
+            </> : value}
+          </td>)}
+        </tr>)}
       </tbody>
     </table>
+    <p className="dow-adjust-note">Average volume is shares traded per day over the 50 sessions from {date(history[history.length-50].date)} through {date(history[history.length-1].date)}. This window stays the same when you change the chart period.</p>
     <p className="dow-adjust-note">Drawdowns use the highest adjusted close reached so far in the selected period. An open drawdown means the fund had yet to regain that peak by the end date. The full comparison starts on {date(history[0].date)}, when VanEck’s SMH launched.</p>
     <details>
-      <summary>Fund benchmarks and data sources</summary>
-      {funds.map(f => <p key={f.key}><a href={f.url}>{f.name}</a> · {f.index} · <a href={'https://finance.yahoo.com/quote/' + f.label + '/history/'}>{f.label} adjusted closes</a></p>)}
+      <summary>Expense ratios, benchmarks and data sources</summary>
+      <p>We checked annual expenses with each issuer on {date(expenseReviewDate)}. SMH reports its total expense ratio. SOXL and USD show net expenses after waivers. SOXL’s gross expense ratio is 0.91%.</p>
+      {funds.map(f => <p key={f.key}><a href={f.url}>{f.name}</a> · {f.index} · <a href={'https://finance.yahoo.com/quote/' + f.label + '/history/'}>{f.label} prices and volume</a></p>)}
       <p>All three funds use the same trading dates and Yahoo Finance adjusted closing prices. A non-trading start date uses the preceding close. Price drawdowns in the Drawdown tab exclude distributions.</p>
     </details>
     <a className="dow-adjust-back" href="#soxl-return-measures">Back to return measures ↑</a>

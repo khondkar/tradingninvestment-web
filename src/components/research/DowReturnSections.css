@@ -22,35 +22,34 @@
   background:var(--method-tint); color:var(--method-ink); text-decoration:none;
 }
 .dow-adjust > nav a:nth-last-child(-n+2) { grid-column:span 3; }
-.dow-holdings-first > nav a:nth-last-child(-n+2) { grid-column:span 2; }
+.dow-holdings-first > nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.dow-holdings-first > nav a, .dow-holdings-first > nav a:nth-last-child(-n+2) { grid-column:auto; }
 .dow-holdings-first > nav a[href$="-holdings"] { --method-tint:#eee9fd; --method-ink:#47357a; }
-.dow-holdings-first > nav a[href$="-compare"] { --method-tint:#ffe8cc; --method-ink:#733b0a; grid-column:1/-1; min-height:48px; }
-.dow-holdings-first > nav a[href$="-compare"] span { font-size:.75rem; white-space:nowrap; }
+.dow-holdings-first > nav a[href$="-video"] { --method-tint:#e9eef7; --method-ink:#334565; }
+.dow-holdings-first > nav a[href$="-compare"] { --method-tint:#ffe8cc; --method-ink:#733b0a; }
+.dow-holdings-first > nav a[href$="-compare"] span { font-size:.75rem; }
 .dow-adjust > nav a strong { color:inherit; font-size:clamp(.875rem,3.8cqi,1.025rem); font-weight:750; line-height:1.16; }
 .dow-adjust > nav a span { color:inherit; font-size:clamp(.75rem,3.1cqi,.85rem); line-height:1.2; }
 .dow-adjust > nav a:hover { border-color:var(--method-ink); }
 .dow-adjust > nav a:focus-visible, .dow-adjust-chart select:focus-visible { outline:3px solid #133d8a; outline-offset:2px; }
 .dow-adjust > section { scroll-margin-top:240px; }
-.dow-holdings-first > section { scroll-margin-top:460px; text-align:left; }
+.dow-holdings-first > section { scroll-margin-top:525px; text-align:left; }
 .dow-holdings-first > .dow-price-snapshot { text-align:left; line-height:1.4; }
-.dow-holdings-first > nav { scroll-margin-top:135px; }
+.dow-holdings-first > nav { scroll-margin-top:185px; }
 @container dow-article (min-width:42rem) {
   .dow-adjust > nav { grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-bottom:24px; }
   .dow-adjust > nav a, .dow-adjust > nav a:nth-last-child(-n+2) { grid-column:auto; min-height:70px; padding:10px 5px; }
   .dow-adjust > section { scroll-margin-top:160px; }
-  .dow-holdings-first > nav { grid-template-columns:repeat(6,minmax(0,1fr)); }
-  .dow-holdings-first > section { scroll-margin-top:400px; }
-  .dow-holdings-first > nav a:nth-last-child(2) { grid-column:auto; }
+  .dow-holdings-first > nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .dow-holdings-first > section { scroll-margin-top:475px; }
 }
-@container dow-article (min-width:54rem) {
-  .dow-holdings-first > nav { grid-template-columns:repeat(6,minmax(0,1fr)) minmax(8.5rem,1.15fr); }
-  .dow-holdings-first > section { scroll-margin-top:335px; }
-  .dow-holdings-first > nav a[href$="-compare"] { grid-column:auto; }
+@container dow-article (min-width:60rem) {
+  .dow-holdings-first > nav { grid-template-columns:repeat(7,minmax(0,1fr)) minmax(8.5rem,1.15fr); }
+  .dow-holdings-first > section { scroll-margin-top:420px; }
 }
 @container dow-article (max-width:27rem) {
-  .dow-holdings-first > nav a, .dow-holdings-first > nav a:nth-last-child(-n+2) { grid-column:span 3; min-height:54px; padding:6px 3px; }
-  .dow-holdings-first > nav a[href$="-compare"] { grid-column:1/-1; }
-  .dow-holdings-first > section { scroll-margin-top:510px; }
+  .dow-holdings-first > nav a { min-height:54px; padding:6px 3px; }
+  .dow-holdings-first > section { scroll-margin-top:525px; }
   .dow-holdings-first > .dow-price-snapshot { padding:11px 10px; gap:4px; }
   .dow-holdings-first > .dow-price-snapshot strong { font-size:1rem; }
   .dow-holdings-first > .dow-price-snapshot span { font-size:.84rem; }
@@ -67,6 +66,7 @@
   .dow-adjust:not(.dow-holdings-first):not(:has(> .dow-adjust-panel:target)) > nav a:first-child,
   .dow-holdings-first:not(:has(> section:target)) > nav a:first-child,
   .dow-holdings-first:has(> [id$="-holdings"]:target) > nav a:first-child,
+  .dow-holdings-first:has(> [id$="-video"]:target) > nav a[href$="-video"],
   .dow-holdings-first:has(> [id$="-compare"]:target) > nav a[href$="-compare"],
   .dow-holdings-first:has(> [id$="-price-return"]:target) > nav a[href$="-price-return"],
   .dow-adjust:has(> [id$="-dividend-adjusted-return"]:target) > nav a[href$="-dividend-adjusted-return"],

@@ -24,7 +24,10 @@
 .soxl-compare tbody tr:nth-child(even) { background:#f6f9fc; }
 .soxl-compare details { margin:18px 0; }
 .soxl-compare summary { font-weight:650; cursor:pointer; }
+.soxl-shares-short { display:none; }
 @container dow-article (max-width:40rem) {
+  .soxl-shares-full { display:none; }
+  .soxl-shares-short { display:inline; }
   .soxl-choices { justify-content:center; padding:10px 5px; }
   .soxl-choices button { font-size:.8rem; padding:8px 7px; }
   .soxl-series { padding:12px 8px; }

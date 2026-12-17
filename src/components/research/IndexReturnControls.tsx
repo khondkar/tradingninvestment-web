@@ -26,9 +26,10 @@ const tabs = [
 
 const holdingsTab = { key: 'holdings', title: 'Holdings', detail: 'Top 10 stocks' } as const
 
-export function IndexNavigation({prefix, name, holdings = false, compare}: {prefix: string, name: string, holdings?: boolean, compare?: string}) {
-  const sections = {...sectionIds(prefix), holdings: prefix + '-holdings', compare: prefix + '-compare'}
+export function IndexNavigation({prefix, name, holdings = false, compare, video}: {prefix: string, name: string, holdings?: boolean, compare?: string, video?: string}) {
+  const sections = {...sectionIds(prefix), holdings: prefix + '-holdings', compare: prefix + '-compare', video: prefix + '-video'}
   const visibleTabs = [...(holdings ? [holdingsTab] : []), ...tabs,
+    ...(video ? [{key:'video' as const, title:'Video', detail:video}] : []),
     ...(compare ? [{key:'compare' as const, title:'Compare', detail:compare}] : [])]
   const defaultId = holdings ? sections.holdings : sections.price
   const [activeId, setActiveId] = useState(defaultId)
@@ -48,7 +49,7 @@ export function IndexNavigation({prefix, name, holdings = false, compare}: {pref
       if (prefix === 'soxl') {
         const legacyIds: Record<string, string> = {
           'soxl-annual-returns': sections.price, 'soxl-stock-holdings': sections.holdings,
-          'soxl-drawdown-recovery': sections.recovery, 'soxl-video-title': sections.recovery,
+          'soxl-drawdown-recovery': sections.recovery, 'soxl-video-title': sections.video,
         }
         if (Object.hasOwn(legacyIds, id)) {
           id = legacyIds[id]
@@ -67,7 +68,7 @@ export function IndexNavigation({prefix, name, holdings = false, compare}: {pref
     }
     window.addEventListener('hashchange', syncHash)
     return () => window.removeEventListener('hashchange', syncHash)
-  }, [prefix, holdings, compare])
+  }, [prefix, holdings, compare, video])
   return <>
     <style>{styles}</style>
     <nav id={prefix + "-return-measures"} aria-label={name + " return measures"}>

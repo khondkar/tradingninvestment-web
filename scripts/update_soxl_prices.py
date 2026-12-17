@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def completed_sessions(now):
     schedule = calendars.get_calendar("NASDAQ").schedule(
-        start_date=(now - pd.Timedelta(days=45)).date(), end_date=now.date())
+        start_date=(now - pd.Timedelta(days=90)).date(), end_date=now.date())
     closed = schedule.loc[schedule.market_close <= now]
     return list(closed.index.strftime("%Y-%m-%d")), int(closed.market_close.iloc[-1].timestamp())
 

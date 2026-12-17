@@ -51,7 +51,7 @@ export function closes(result, ticker, first, through, required, closeTime) {
   return rows
 }
 
-export async function download(stock, through, required, {checkArchive = true, closeTime} = {}) {
+export async function download(stock, through, required, {checkArchive = true, closeTime, volumeDays = 0} = {}) {
   const { first, ticker } = stock
   const path = ticker === '^GSPC' ? 'src/data/market/stock-sp500-tail.csv' : 'src/data/market/' + ticker.toLowerCase() + '/daily.csv'
   if (checkArchive && existsSync(resolve(root, path))) {
@@ -67,7 +67,15 @@ export async function download(stock, through, required, {checkArchive = true, c
       period2: seconds(through) + 86400, includeAdjustedClose: 'true' })
     try {
       const data = JSON.parse(await fetchText(url))
-      const rows = closes(data.chart.result?.[0], ticker, first, through, required, closeTime)
+      const result = data.chart.result?.[0]
+      const rows = closes(result, ticker, first, through, required, closeTime)
+      if (volumeDays) {
+        const volume = result.indicators.quote[0].volume
+        if (volume?.length !== rows.length || rows.length < volumeDays ||
+            !volume.slice(-volumeDays).every(v => Number.isSafeInteger(v) && v > 0))
+          throw Error(ticker + ' incomplete trading volume through ' + through)
+        return {...stock, path, rows, volumes: volume.slice(-volumeDays)}
+      }
       return { ...stock, path, rows }
     } catch (error) {
       if (host === 'query2') throw error

@@ -2,6 +2,7 @@ import { Fragment, useState } from 'react'
 import snapshot from '../../data/charts/soxlTopStocks.json'
 import { date } from './IndexRiskSections'
 import { pct } from './IndexReturnControls'
+import SoxlDownloads from './SoxlDownloads'
 import './SoxlHoldings.css'
 
 const {holdings, asOf, through, baseline} = snapshot
@@ -31,6 +32,18 @@ export default function SoxlHoldings() {
     <p>SOXL uses swaps to target three times the <strong>daily</strong> move of the NYSE Semiconductor Index.
       These weights cover only shares held directly, excluding swaps and cash.</p>
     <p className="dow-adjust-note">Select a column to compare the bars. Select a stock to see its prices and peak date.</p>
+    <SoxlDownloads filename={'SOXL-top-10-' + asOf + '-' + metric} report={() => ({
+      title:'SOXL’s top 10 stock holdings',
+      subtitle:'Weights on ' + date(asOf) + '   /   Prices through ' + date(through) + '   /   ' + totalWeight.toFixed(2) + '% of fund assets',
+      note:'Direct stocks only. Gain to peak starts at the ' + date(baseline) + ' close. Sources include Direxion and Yahoo Finance.',
+      table:[['Stock','Weight','Gain to peak','Loss from peak','YTD return','Peak date'], ...holdings.map((s,i) =>
+        [(i+1) + '.  ' + s.ticker + '   ' + (names[s.ticker] ?? s.name), s.weight.toFixed(2)+'%',pct(s.gain),pct(s.dd),pct(s.ytd),date(s.date)])],
+      widths:[.32,.105,.14,.155,.12,.16],
+      bars:{column:1+keys.indexOf(metric), values:holdings.map(s=>s[metric])},
+    })} data={() => [
+      ['Rank','Ticker','Company','Weight date','Fund weight (%)','Prior year-end','Prior close ($)','Peak date','Peak close ($)','Closing date','Close ($)','Gain to peak (%)','Loss from peak (%)','YTD return (%)'],
+      ...holdings.map((s,i)=>[i+1,s.ticker,names[s.ticker] ?? s.name,asOf,s.weight,baseline,s.base,s.date,s.peak,through,s.end,s.gain,s.dd,s.ytd]),
+    ]} />
     <div className="soxl-holdings-grid">
       <table aria-label="Top ten SOXL stocks by direct weight with price gains and losses">
         <thead><tr>
