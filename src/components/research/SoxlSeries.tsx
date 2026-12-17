@@ -3,9 +3,9 @@ import { date } from './IndexRiskSections'
 import { pct } from './IndexReturnControls'
 import { pairRanges, type PairRange } from '../../research/leveraged-etf/uproTqqqComparison'
 
-export type PeriodProps = {range:PairRange, setRange:(range:PairRange)=>void}
-export function PeriodPicker({range, setRange, label}:PeriodProps & {label:string}) {
-  return <div role="group" aria-label={label}>{pairRanges.map(item =>
+export type PeriodProps = {range:PairRange, setRange:(range:PairRange)=>void, ranges?:PairRange[]}
+export function PeriodPicker({range, setRange, label, ranges=pairRanges}:PeriodProps & {label:string}) {
+  return <div role="group" aria-label={label}>{ranges.map(item =>
     <button type="button" key={item} aria-pressed={range === item} onClick={() => setRange(item)}>{item === 'ALL' ? 'All' : item}</button>)}</div>
 }
 

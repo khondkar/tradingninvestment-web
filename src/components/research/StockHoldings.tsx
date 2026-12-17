@@ -10,7 +10,7 @@ type Holding = {
 }
 type Props = {
   snapshot:{holdings:Holding[], baseline:string, asOf:string, through:string}
-  market:'soxl'|'nasdaq'
+  market:'soxl'|'nasdaq'|'qqqm'
   names?:Record<string,string>
 }
 const measures = {weight: 'Fund weight', gain: 'Gain to peak', dd: 'Loss from peak', ytd: 'YTD return'}
@@ -22,8 +22,9 @@ export default function StockHoldings({snapshot, market, names = {}}:Props) {
   const {holdings, asOf, through, baseline} = snapshot
   const totalWeight = holdings.reduce((sum, stock) => sum + stock.weight, 0)
   const index = market === 'nasdaq'
+  const qqqm = market === 'qqqm'
   const weightLabel = index ? 'Index weight' : 'Fund weight'
-  const title = index ? 'Nasdaq Composite top 10 holdings' : 'SOXL’s top 10 stock holdings'
+  const title = index ? 'Nasdaq Composite top 10 holdings' : market.toUpperCase()+'’s top 10 stock holdings'
   const listing = holdings.filter(stock=>stock.ytd == null)
   const scope = index ? ' of the index' : ' of fund assets'
   const [selected, select] = useState<string | null>(null)
@@ -37,21 +38,21 @@ export default function StockHoldings({snapshot, market, names = {}}:Props) {
       </div>
       <div className="soxl-weight-total"><strong>{totalWeight.toFixed(2)}%</strong>{scope}</div>
     </div>
-    {index ? <p>Nasdaq ranks Alphabet’s two share classes separately. Weights follow Nasdaq’s fact sheet. Prices update after each trading session.</p> : <p>SOXL uses swaps to target three times the <strong>daily</strong> move of the NYSE Semiconductor Index.
+    {qqqm ? <p>The Invesco NASDAQ 100 ETF tracks the Nasdaq-100. The weights below show each stock’s share of fund assets. Stock returns measure the individual shares, not their contribution to QQQM.</p> : index ? <p>Nasdaq ranks Alphabet’s two share classes separately. Weights follow Nasdaq’s fact sheet. Prices update after each trading session.</p> : <p>SOXL uses swaps to target three times the <strong>daily</strong> move of the NYSE Semiconductor Index.
       These weights cover only shares held directly, excluding swaps and cash.</p>}
     {listing.map(stock=><p key={stock.ticker} className="dow-adjust-note">{stock.ticker} returned <strong>{pct(stock.since)}</strong> since its first close on {date(stock.start!)}. It has no prior year-end close for YTD.</p>)}
     <p className="dow-adjust-note">Select a column to change the bars or a stock to see its prices and peak date.</p>
-    <SoxlDownloads page={index ? 'nasdaq-historical-annual-returns' : undefined} filename={(index ? 'Nasdaq-top-10-' : 'SOXL-top-10-') + asOf + '-' + metric} report={() => ({
+    <SoxlDownloads page={index ? 'nasdaq-historical-annual-returns' : qqqm ? 'qqqm-stock' : 'soxl-etf'} filename={(index ? 'Nasdaq-top-10-' : market.toUpperCase()+'-top-10-') + asOf + '-' + metric} report={() => ({
       title,
       subtitle:'Weights on ' + date(asOf) + '   /   Prices through ' + date(through) + '   /   ' + totalWeight.toFixed(2) + '%' + scope,
-      note:index ? 'Nasdaq COMP weights and Yahoo Finance prices. A dash indicates a new listing without a prior year-end close.' : 'Direct stocks only. Gain to peak starts at the ' + date(baseline) + ' close. Sources include Direxion and Yahoo Finance.',
+      note:qqqm ? 'Source · ETFIQ and Yahoo Finance. A dash indicates no prior year-end close. Stock returns exclude dividends.' : index ? 'Nasdaq COMP weights and Yahoo Finance prices. A dash indicates a new listing without a prior year-end close.' : 'Direct stocks only. Gain to peak starts at the ' + date(baseline) + ' close. Sources include Direxion and Yahoo Finance.',
       table:[['Stock','Weight','Gain to peak','Loss from peak','YTD return','Peak date'], ...holdings.map((s,i) =>
         [(i+1) + '.  ' + s.ticker + '   ' + (names[s.ticker] ?? s.name), s.weight.toFixed(2)+'%',pct(s.gain),pct(s.dd),pct(s.ytd ?? undefined),date(s.date)])],
       widths:[.32,.105,.14,.155,.12,.16],
       bars:{column:1+keys.indexOf(metric), values:holdings.map(s=>s[metric] ?? 0)},
     })} data={() => [
-      ['Rank','Ticker','Company','Weight date',weightLabel+' (%)','Starting date','Starting close ($)','Peak date','Peak close ($)','Closing date','Close ($)','Gain to peak (%)','Loss from peak (%)','YTD return (%)',...(index ? ['Return since starting close (%)'] : [])],
-      ...holdings.map((s,i)=>[i+1,s.ticker,names[s.ticker] ?? s.name,asOf,s.weight,s.start ?? baseline,s.base,s.date,s.peak,through,s.end,s.gain,s.dd,s.ytd ?? '',...(index ? [s.since ?? ''] : [])]),
+      ['Rank','Ticker','Company','Weight date',weightLabel+' (%)','Starting date','Starting close ($)','Peak date','Peak close ($)','Closing date','Close ($)','Gain to peak (%)','Loss from peak (%)','YTD return (%)',...((index || qqqm) ? ['Return since starting close (%)'] : [])],
+      ...holdings.map((s,i)=>[i+1,s.ticker,names[s.ticker] ?? s.name,asOf,s.weight,s.start ?? baseline,s.base,s.date,s.peak,through,s.end,s.gain,s.dd,s.ytd ?? '',...((index || qqqm) ? [s.since ?? ''] : [])]),
     ]} />
     <div className="soxl-holdings-grid">
       <table aria-label={title+' by weight with price gains and losses'}>
@@ -94,10 +95,10 @@ export default function StockHoldings({snapshot, market, names = {}}:Props) {
         </tbody>
       </table>
     </div>
-    <p className="dow-adjust-note">Gain to peak runs from the {date(baseline)} close{index && ' or the first close for a new listing'} to the highest closing price in {through.slice(0,4)}.
+    <p className="dow-adjust-note">Gain to peak runs from the {date(baseline)} close{listing.length>0 && ' or the first close for a new listing'} to the highest closing price in {through.slice(0,4)}.
       Loss from peak measures the decline from that high to {date(through)}. YTD compares the two closing dates.
       The largest move sets the bar scale. Stock returns reflect splits and exclude dividends.</p>
-    {index ? <p className="dow-adjust-note">Sources · <a href="https://indexes.nasdaq.com/docs/FS_COMP.pdf">Nasdaq Composite fact sheet (PDF)</a> · Yahoo Finance closing prices</p> : <p className="dow-adjust-note">Sources · <a href="https://www.direxion.com/holdings/SOXL.csv">Direxion holdings (CSV)</a>
+    {qqqm ? <p className="dow-adjust-note">Sources · <a href="https://etfiq.com/funds/qqqm/holdings/">ETFIQ portfolio weights</a> · <a href="https://www.invesco.com/us/en/financial-products/etfs/invesco-nasdaq-100-etf.html">Invesco fund details</a> · Yahoo Finance closing prices</p> : index ? <p className="dow-adjust-note">Sources · <a href="https://indexes.nasdaq.com/docs/FS_COMP.pdf">Nasdaq Composite fact sheet (PDF)</a> · Yahoo Finance closing prices</p> : <p className="dow-adjust-note">Sources · <a href="https://www.direxion.com/holdings/SOXL.csv">Direxion holdings (CSV)</a>
       {' · '}<a href="https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs">Fund objective</a>
       {' · '}Yahoo Finance closing prices</p>}
     <a className="dow-adjust-back" href={'#'+market+'-return-measures'}>Back to return measures ↑</a>

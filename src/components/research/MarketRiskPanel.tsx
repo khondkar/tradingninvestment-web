@@ -26,7 +26,7 @@ type Props = PeriodProps & {
   treasuryThrough:string, source:ReactNode, comparison:ReactNode, children?:ReactNode,
   basis:'price'|'total', note:string
 }
-export default function MarketRiskPanel({points,range,setRange,ytd,asset,prefix,page,treasuryThrough,source,comparison,children,basis,note}:Props) {
+export default function MarketRiskPanel({points,range,setRange,ranges,ytd,asset,prefix,page,treasuryThrough,source,comparison,children,basis,note}:Props) {
   const [window, setWindow] = useState(63)
   const price = basis === 'price'
   const history = useMemo(()=>annualRisk(points, ytd),[points,ytd])
@@ -44,7 +44,7 @@ export default function MarketRiskPanel({points,range,setRange,ytd,asset,prefix,
     {children}
     <div className="soxl-choices">
       <strong>{date(start)} – {date(end)}</strong>
-      <PeriodPicker label="Risk period" range={range} setRange={setRange} />
+      <PeriodPicker label="Risk period" range={range} setRange={setRange} ranges={ranges} />
     </div>
     <p aria-live="polite">{asset} returned <strong>{pct(metrics.total)}</strong> {price ? 'excluding dividends' : 'with distributions reinvested'}. Its maximum drawdown over the same period was <strong>{pct(metrics.drawdown)}</strong>.</p>
     <dl className="soxl-risk-cards">{measures.map(({key,label,detail},i)=>

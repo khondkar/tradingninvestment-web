@@ -16,7 +16,7 @@ export function MarketTools({ticker}:{ticker?:string}) {
   )
 }
 
-export function declineDownloads(asset:'SOXL'|'Nasdaq', page?:string) {
+export function declineDownloads(asset:'SOXL'|'Nasdaq'|'QQQM', page?:string) {
   return function riskDownloads(points:[string, number, number][], base?:number) {
     const first = points[0], last = points[points.length-1]
     const title = base ? 'Recovery' : 'Drawdown'
@@ -24,7 +24,7 @@ export function declineDownloads(asset:'SOXL'|'Nasdaq', page?:string) {
     const value = (row:typeof first) => base ? row[1]/base*100 : row[2]
     const low = points.reduce((a,b)=>value(b)<value(a) ? b : a)
     const summary = [['Milestone','Date','Close',measure],
-      ...[first,low,last].map((row,i)=>[['Start','Low','End'][i],date(row[0]),(asset === 'SOXL' ? '$' : '')+row[1].toFixed(2),value(row).toFixed(2)+'%'])]
+      ...[first,low,last].map((row,i)=>[['Start','Low','End'][i],date(row[0]),(asset === 'Nasdaq' ? '' : '$')+row[1].toFixed(2),value(row).toFixed(2)+'%'])]
     return <SoxlDownloads page={page} filename={asset+'-'+title+'-'+first[0]+'-'+last[0]} report={()=>({
       title:asset+'   /   ' + title,
       subtitle:date(first[0])+' – '+date(last[0])+'   /   '+measure,
@@ -32,7 +32,7 @@ export function declineDownloads(asset:'SOXL'|'Nasdaq', page?:string) {
       table:summary,
       note:asset === 'Nasdaq' ? 'Nasdaq Composite price index. Earlier periods use the plotted extremes and turning points. Source · Yahoo Finance.' : 'Split-adjusted prices exclude distributions. Source · Yahoo Finance.',
     })} data={()=>[
-      ['Date',asset === 'SOXL' ? 'SOXL close ($)' : 'Nasdaq Composite close',measure+' (%)'],
+      ['Date',asset === 'Nasdaq' ? 'Nasdaq Composite close' : asset+' close ($)',measure+' (%)'],
       ...points.map(row=>[row[0],row[1],+value(row).toFixed(6)]),
     ]} />
   }

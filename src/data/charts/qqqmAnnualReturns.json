@@ -1,0 +1,69 @@
+{
+  "symbol": "Invesco NASDAQ 100 ETF",
+  "ticker": "QQQM",
+  "metric": "Annual Price Return %",
+  "return_type": "price_return",
+  "source": "Yahoo Finance / QQQM",
+  "development_source_only": true,
+  "methodology": {
+    "calculation": "Annual price return compares the final split-adjusted close of each year with the previous year-end close. It excludes dividends.",
+    "current_year": "The current year is shown separately as YTD and excluded from historical statistics."
+  },
+  "summary": {
+    "completed_years_analyzed": 5,
+    "start_year": 2021,
+    "end_year": 2025,
+    "positive_years": 4,
+    "negative_years": 1,
+    "positive_year_pct": 80,
+    "negative_year_pct": 20,
+    "average_annual_return_pct": 18.55,
+    "median_annual_return_pct": 24.87,
+    "best_year": {
+      "year": 2023,
+      "return_pct": 53.88
+    },
+    "worst_year": {
+      "year": 2022,
+      "return_pct": -33.03
+    }
+  },
+  "current_year": {
+    "year": 2026,
+    "label": "2026 YTD",
+    "return_pct": 3.9894,
+    "through_date": "2026-12-16"
+  },
+  "data": [
+    {
+      "year": 2021,
+      "value": 26.8715,
+      "label": "2021",
+      "status": "positive"
+    },
+    {
+      "year": 2022,
+      "value": -33.0297,
+      "label": "2022",
+      "status": "negative"
+    },
+    {
+      "year": 2023,
+      "value": 53.8756,
+      "label": "2023",
+      "status": "positive"
+    },
+    {
+      "year": 2024,
+      "value": 24.8665,
+      "label": "2024",
+      "status": "positive"
+    },
+    {
+      "year": 2025,
+      "value": 20.1806,
+      "label": "2025",
+      "status": "positive"
+    }
+  ]
+}

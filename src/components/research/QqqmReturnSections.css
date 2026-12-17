@@ -1,0 +1,46 @@
+.dow-adjust.qqqm-tabs > nav { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.dow-adjust.qqqm-tabs > nav a[href$="-compare"] { grid-column:auto }
+.qqqm-tabs > :is(#qqqm-holdings,#qqqm-risk,#qqqm-compare) p {
+  margin:10px 0!important; font-size:clamp(16px,1.55cqi,18px)!important;
+  line-height:1.55!important; font-weight:400!important; color:#203d56!important;
+}
+.qqqm-tabs > :is(#qqqm-holdings,#qqqm-risk,#qqqm-compare) p.dow-adjust-note {
+  font-size:.92rem!important; line-height:1.5!important; color:#435d74!important;
+}
+.qqqm-tabs .soxl-chart-box p { padding:0 14px }
+.qqqm-missing button { padding:0; border:0; background:none; color:#174e83; font:inherit; font-weight:700; text-decoration:underline; cursor:pointer }
+.qqqm-tabs .qqqm-grid { max-width:100%; overflow:auto; border:1px solid #d6e1eb; border-radius:9px }
+.qqqm-grid caption { padding:12px; color:#174e83 }
+#qqqm-compare .qqqm-grid table { min-width:735px; table-layout:auto; font-size:clamp(.82rem,1.55cqi,1rem) }
+#qqqm-compare .qqqm-grid :is(td,th) { padding:12px 10px; white-space:nowrap; overflow-wrap:normal }
+#qqqm-compare .qqqm-grid th:first-child { position:sticky; left:0; z-index:1; width:10rem; white-space:normal; background:#eff5fa; border-right:1px solid #cdddea }
+#qqqm-compare .qqqm-grid :is(th,td):nth-child(3) { background:#e5f5ed; color:#095b47; font-weight:700 }
+#qqqm-holdings .soxl-equity span { display:block; overflow-wrap:normal }
+.qqqm-swipe { display:none }
+@container dow-article (min-width:34rem) {
+  .dow-adjust.qqqm-tabs > nav { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .dow-adjust.qqqm-tabs > section { scroll-margin-top:450px }
+}
+@container dow-article (min-width:64rem) {
+  .dow-adjust.qqqm-tabs > nav { grid-template-columns:repeat(7,minmax(0,1fr)) minmax(9rem,1.25fr) }
+  .dow-adjust.qqqm-tabs > section { scroll-margin-top:420px }
+}
+@container dow-article (max-width:40rem) {
+  .qqqm-tabs .soxl-series figcaption { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  #qqqm-compare .qqqm-grid table { min-width:620px }
+  #qqqm-compare .qqqm-grid th:first-child { min-width:98px; width:98px }
+  .qqqm-swipe { display:block; color:#486079; margin:8px 0; font-size:.85rem }
+  #qqqm-holdings .soxl-holdings-grid :is(table,thead,tbody,.soxl-detail) { display:block; width:100% }
+  #qqqm-holdings .soxl-holdings-grid :is(thead tr,.soxl-row) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
+  #qqqm-holdings .soxl-holdings-grid thead th:first-child { display:none }
+  #qqqm-holdings .soxl-row th { grid-column:1/-1; border:0 }
+  #qqqm-holdings .soxl-equity { align-items:baseline; flex-wrap:nowrap; min-width:0 }
+  #qqqm-holdings .soxl-equity span { font-size:.8rem; line-height:1.28 }
+  #qqqm-holdings .soxl-equity strong { font-size:.9rem }
+  #qqqm-holdings .soxl-row button { padding:10px 10px 4px; gap:5px; grid-template-columns:1.3em 1fr auto }
+  #qqqm-holdings .soxl-rank { display:inline }
+  #qqqm-holdings .soxl-holdings-grid :is(thead th,.soxl-row td) { text-align:center; font-size:clamp(.74rem,3.9cqi,.9rem) }
+  #qqqm-holdings .soxl-row td { padding:7px 1px 9px }
+  #qqqm-holdings .soxl-holdings-grid .soxl-detail td { display:block }
+  .dow-adjust.qqqm-tabs > section { scroll-margin-top:545px }
+}

@@ -127,7 +127,7 @@ export default function GenericAnnualReturnsPage({
   finalSection,
 }: GenericAnnualReturnsPageProps) {
   const isSP500 = config.slug === 'sp-500-returns'
-  const useShortStockIntro = (config.categories.includes('stock') || config.symbol === 'SOXL') && Boolean(adjustedReturnsThrough)
+  const useShortStockIntro = (config.categories.includes('stock') || config.symbol === 'SOXL' || config.symbol === 'QQQM') && Boolean(adjustedReturnsThrough)
 
 
   // ==========================================================================
@@ -2213,7 +2213,7 @@ export default function GenericAnnualReturnsPage({
               Download {config.name} Annual Returns CSV
             </a>
 
-            {config.symbol === "SOXL" ? null : config.seo.socialImage ? (
+            {config.symbol === "SOXL" || config.symbol === "QQQM" ? null : config.seo.socialImage ? (
               <a
                 href={config.seo.socialImage}
                 download={config.symbol === 'IWM'

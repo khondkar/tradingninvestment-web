@@ -4,6 +4,7 @@ import {
 } from 'react'
 
 export type ReturnMethodRow = {
+  data_through?: string
   year: number
   price_return: number
   total_return: number

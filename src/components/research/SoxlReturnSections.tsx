@@ -12,7 +12,7 @@ import SoxlRecoveryComparison from './SoxlRecoveryComparison'
 import SoxlFundComparison from './SoxlFundComparison'
 import SoxlRisk from './SoxlRisk'
 import type { PairRange } from '../../research/leveraged-etf/uproTqqqComparison'
-import SoxlDownloads from './SoxlDownloads'
+import FundAnnualDownloads from './FundAnnualDownloads'
 
 type Props = {
   config: AnnualReturnsAssetConfig
@@ -35,21 +35,7 @@ export default function SoxlReturnSections({config, study, methods, children}: P
   const {risk} = study
   const windows = risk.windows.filter(w => w.firstDate > risk.firstDate)
   const shared = {prefix: 'soxl', name: 'SOXL', shortName: 'SOXL', risk: {...risk, windows}, downloads:riskDownloads}
-  const annual = methods.map(row => ({...row, adjusted:study.real.find(real => real.year === row.year)}))
-  const year = (row:typeof annual[number]) => String(row.year) + (row.is_ytd ? ' YTD' : '')
-  const annualDownloads = <SoxlDownloads filename={'SOXL-annual-returns-' + risk.through}
-    report={()=>({
-      title:'SOXL   /   Annual returns',
-      subtitle:'All years   /   Prices through ' + date(risk.through) + '   /   Inflation through ' + date(study.real.at(-1)!.date),
-      table:[['Year','Price return','Total return','Inflation','Real total return'], ...annual.slice().reverse().map(row=>
-        [year(row),pct(row.price_return),pct(row.total_return),pct(row.adjusted?.inflation),pct(row.adjusted?.real)])],
-      widths:[.17,.19,.2,.19,.25],
-      note:'Total returns reinvest distributions. Real returns use U.S. CPI-U. Sources include Yahoo Finance and FRED.',
-    })}
-    data={()=>[
-      ['Year','Close date','Price return (%)','Total return (%)','CPI matched date','Inflation (%)','Real total return (%)'],
-      ...annual.map(row=>[year(row),row.data_through ?? '',row.price_return ?? '',row.total_return ?? '',row.adjusted?.date ?? '',row.adjusted?.inflation ?? '',row.adjusted?.real ?? '']),
-    ]} />
+  const annualDownloads = <FundAnnualDownloads ticker="SOXL" page={config.slug} study={study} methods={methods} />
   const history = <a href="https://finance.yahoo.com/quote/SOXL/history/">SOXL daily closes</a>
   const basis = <p className="dow-adjust-note">Based on split-adjusted {history} from {date(risk.firstDate)} through {date(risk.through)}, excluding distributions.</p>
   const crisis = risk.events.find(e => e.trough === '2022-10-14')

@@ -212,6 +212,14 @@ Subject: Invesco QQQ Trust
 Symbol: QQQ
 Description: Explore QQQ historical annual returns, performance by year, positive and negative years, major gains and declines, and current-year performance.
 
+## QQQM ETF Holdings, Returns and Risk vs. QQQ, IQQQ, VUG & SCHG
+
+URL: https://tradingninvestment.com/qqqm-stock/
+Type: annual
+Subject: Invesco NASDAQ 100 ETF
+Symbol: QQQM
+Description: QQQM lost 33.03% in 2022 and gained 53.88% in 2023. When did it recover? Compare holdings, fees, trading volume and total returns with QQQ, IQQQ, VUG and SCHG.
+
 ## S&P 500 Monthly Returns: Historical Returns by Month
 
 URL: https://tradingninvestment.com/sp-500-monthly-returns/

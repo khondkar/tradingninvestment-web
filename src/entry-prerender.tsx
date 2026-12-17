@@ -12,7 +12,7 @@ import { dowAnnualReturnsConfig } from './research/annual-returns/dow'
 import { nasdaqAnnualReturnsConfig } from './research/annual-returns/nasdaq'
 import { publishedAnnualReturnsResearchRegistry } from './research/annual-returns/registry'
 import { getStockResearchData, type StockStudy } from './research/annual-returns/stockDataRegistry'
-import { getEtfResearchData } from './research/annual-returns/etfDataRegistry'
+import { getEtfResearchData, type QqqmData } from './research/annual-returns/etfDataRegistry'
 import { getLeveragedEtfResearchData, type SoxlStudy } from './research/annual-returns/leveragedEtfDataRegistry'
 import { sp500MonthlyReturnsConfig } from './research/monthly-returns/sp500'
 
@@ -40,6 +40,7 @@ export type AnnualPrerenderPage = {
   benchmarkAsOfDate?: string
   study?: StockStudy
   soxlStudy?: SoxlStudy
+  qqqm?: QqqmData
   returnMethodsData?: ReturnMethodRow[]
   drawdownData?: LeveragedEtfDrawdownDataset
 }
@@ -94,6 +95,7 @@ function resolveAnnualPrerenderPage(
     }
     const benchmark = getEtfResearchData("SPY")
     return {
+      qqqm:data.qqqm,
       config,
       dataset: data.annualReturns,
       benchmarkDataset:
@@ -152,6 +154,7 @@ export function renderAnnualPage(page: AnnualPrerenderPage) {
   ) {
     return renderToStaticMarkup(
       <EtfAnnualReturnsPage
+        qqqm={page.qqqm}
         benchmarkDataset={page.benchmarkDataset}
         config={page.config}
         dataset={page.dataset}

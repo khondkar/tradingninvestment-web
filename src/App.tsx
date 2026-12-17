@@ -1050,6 +1050,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
           />
 
           <EtfAnnualReturnsPage
+            qqqm={etfData.qqqm}
             benchmarkDataset={dynamicEtfEntry.config.symbol === 'SPY' ? getEtfResearchData('QQQ')?.annualReturns : ['QQQ', 'IWM'].includes(dynamicEtfEntry.config.symbol) ? getEtfResearchData('SPY')?.annualReturns : undefined}
             config={
               dynamicEtfEntry.config

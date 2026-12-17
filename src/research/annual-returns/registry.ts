@@ -23,6 +23,7 @@ import { amznAnnualReturnsConfig } from "./amzn"
 import { crmAnnualReturnsConfig } from "./crm"
 import { tqqqAnnualReturnsConfig } from "./tqqq"
 import { qqqAnnualReturnsConfig } from "./qqq"
+import { qqqmAnnualReturnsConfig } from "./qqqm"
 import { iwmAnnualReturnsConfig } from "./iwm"
 import { nvdlAnnualReturnsConfig } from "./nvdl"
 import { amdlAnnualReturnsConfig } from "./amdl"
@@ -161,6 +162,11 @@ export const annualReturnsResearchRegistry:
     {
       config: tqqqAnnualReturnsConfig,
       legacyPublished: true,
+      featured: false,
+    },
+    {
+      config: qqqmAnnualReturnsConfig,
+      publishAt: "2026-12-17T00:00:00-05:00",
       featured: false,
     },
     {
