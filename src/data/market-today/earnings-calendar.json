@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2026-12-16T18:21:57.495Z",
+  "generated_at_utc": "2026-12-17T03:18:19.909Z",
   "as_of": "2026-12-16",
   "history_start": "2026-11-11",
   "through": "2027-01-20",
@@ -1224,7 +1224,11 @@
           "close": 204.02,
           "change": -1.9606
         },
-        "day5": null
+        "day5": {
+          "date": "2026-12-16",
+          "close": 201.28,
+          "change": -3.2773
+        }
       }
     },
     {
@@ -1245,7 +1249,11 @@
           "close": 322.66,
           "change": 1.9882
         },
-        "day5": null
+        "day5": {
+          "date": "2026-12-16",
+          "close": 360.68,
+          "change": 14.0058
+        }
       }
     },
     {
@@ -1321,7 +1329,16 @@
       "eps_estimate": 3.46,
       "actual_eps": 3.52,
       "surprise": 1.7341,
-      "analysts": 4
+      "analysts": 4,
+      "prices": {
+        "base": 319.09,
+        "day1": {
+          "date": "2026-12-16",
+          "close": 325.6,
+          "change": 2.0402
+        },
+        "day5": null
+      }
     },
     {
       "ticker": "JBL",
