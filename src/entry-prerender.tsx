@@ -20,7 +20,8 @@ import type { AnnualReturnsPageData } from './research/annual-returns/pageShared
 import type { AnnualReturnsAssetConfig } from './research/annual-returns/types'
 import type { MonthlyReturnsDataset } from './research/monthly-returns/types'
 
-import DowReturnSections from './components/research/DowReturnSections'
+import DowReturnsPage from './pages/DowReturnsPage'
+export { dowFaq } from './components/research/DowHistoricalReturnsFAQ'
 import NasdaqReturnsPage from './pages/NasdaqReturnsPage'
 import GenericAnnualReturnsPage from './templates/GenericAnnualReturnsPage'
 import StockAnnualReturnsPage from './templates/StockAnnualReturnsPage'
@@ -129,6 +130,7 @@ function resolveAnnualPrerenderPage(
 }
 
 export function renderAnnualPage(page: AnnualPrerenderPage) {
+  if (page.config.symbol === "^DJI") return renderToStaticMarkup(<DowReturnsPage />)
   if (page.config.symbol === "^IXIC") return renderToStaticMarkup(<NasdaqReturnsPage />)
   if (
     page.returnMethodsData &&
@@ -177,7 +179,6 @@ export function renderAnnualPage(page: AnnualPrerenderPage) {
 
   return renderToStaticMarkup(
     <GenericAnnualReturnsPage
-      Body={page.config.symbol === "^DJI" ? DowReturnSections : undefined}
       config={page.config}
       dataset={page.dataset}
       benchmarkDataset={page.benchmarkDataset}

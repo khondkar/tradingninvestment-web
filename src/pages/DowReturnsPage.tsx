@@ -14,7 +14,7 @@ import type {
 
 import GenericAnnualReturnsPage from "../templates/GenericAnnualReturnsPage"
 import GenericHistoricalPriceChart from "../templates/GenericHistoricalPriceChart"
-import DowReturnSections from "../components/research/DowReturnSections"
+import DowReturnSections, { DowReturnsAnalysis } from "../components/research/DowReturnSections"
 import DowHistoricalReturnsFAQ from "../components/research/DowHistoricalReturnsFAQ"
 
 const dataset =
@@ -34,6 +34,7 @@ export default function DowReturnsPage() {
       Body={DowReturnSections}
       showStatisticsHeading={false}
       showPeriodReturns={false}
+      returnsArticle={<DowReturnsAnalysis />}
       benchmarkDataset={sp500AnnualReturns as AnnualReturnsPageData}
       benchmarkName="S&P 500"
       assetAsOfDate={dowAnnualReturns.current_year.through_date}
@@ -75,12 +76,7 @@ export default function DowReturnsPage() {
           />
         </section>
       }
-      afterMethodology={
-        <DowHistoricalReturnsFAQ
-          dataset={dataset}
-          prices={historicalPriceData}
-        />
-      }
+      afterMethodology={<DowHistoricalReturnsFAQ />}
     />
   )
 }

@@ -127,6 +127,7 @@ export default function GenericAnnualReturnsPage({
   finalSection,
 }: GenericAnnualReturnsPageProps) {
   const isSP500 = config.slug === 'sp-500-returns'
+  const isDow = config.symbol === '^DJI'
   const useShortStockIntro = (config.categories.includes('stock') || config.symbol === 'SOXL' || config.symbol === 'QQQM') && Boolean(adjustedReturnsThrough)
 
 
@@ -179,7 +180,7 @@ export default function GenericAnnualReturnsPage({
   // TNI ANNUAL RETURNS — RECENT ARTICLE WINDOW STATISTICS
   // ==========================================================================
 
-  const recentWindowArticleStatistics = isSP500 ? [] :
+  const recentWindowArticleStatistics = isSP500 || returnsArticle != null ? [] :
     [3, 5, 10, 20].map(
       (windowYears) =>
         calculateRecentWindowArticleStatistics(
@@ -949,6 +950,10 @@ export default function GenericAnnualReturnsPage({
       'all' ||
     rangePreset !== 'all'
 
+  const showFilteredStats = isDow
+    ? filtersAreActive && completedFilteredData.length !== dataset.summary.completed_years_analyzed
+    : !compact || completedFilteredData.length !== dataset.summary.completed_years_analyzed
+
   // ==========================================================================
   // TNI S&P 500 RETURNS — EVERGREEN PERIOD RETURN STATISTICS
   //
@@ -1277,7 +1282,7 @@ export default function GenericAnnualReturnsPage({
             {config.name} Historical Return Statistics
           </h2>}
 
-          {compact ? (
+          {compact || isDow ? (
             <h2 style={{ fontSize: 22, color: '#10233f', margin: '0 0 16px' }}>
               Annual price returns, {dataset.summary.start_year}–{dataset.summary.end_year}
             </h2>
@@ -1314,13 +1319,13 @@ export default function GenericAnnualReturnsPage({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: compact
+              gridTemplateColumns: compact || isDow
                 ? 'repeat(auto-fit, minmax(min(100%, max(210px, 30%)), 1fr))'
                 : 'repeat(auto-fit, minmax(180px, 1fr))',
               gap: '12px',
             }}
           >
-            {!compact && <StatCard
+            {!compact && !isDow && <StatCard
               label="Historical Coverage"
               value={`${dataset.summary.start_year} to Present`}
               detail="Latest verified market data"
@@ -1380,7 +1385,7 @@ export default function GenericAnnualReturnsPage({
               detail={`${dataset.summary.worst_year.year}`}
             />
 
-            {!compact && <StatCard
+            {!compact && !isDow && <StatCard
               label="Current Year Return"
               value={formatReturn(
                 dataset.current_year
@@ -2776,7 +2781,7 @@ export default function GenericAnnualReturnsPage({
             TNI ANNUAL RETURNS — DYNAMIC FILTERED STATISTICS
         ================================================================= */}
 
-        {(!compact || completedFilteredData.length !== dataset.summary.completed_years_analyzed) && <section
+        {showFilteredStats && <section
           style={{
             marginBottom: '42px',
           }}
@@ -2796,7 +2801,7 @@ export default function GenericAnnualReturnsPage({
                 '-0.02em',
             }}
           >
-            {compact ? 'Statistics for selected years' : `Interactive ${config.name} Return Statistics`}
+            {compact || isDow ? 'Statistics for selected years' : `Interactive ${config.name} Return Statistics`}
           </h2>
 
           <p
@@ -2814,7 +2819,7 @@ export default function GenericAnnualReturnsPage({
                 1.6,
             }}
           >
-            {isSP500 || compact ? 'These figures reflect the completed years in your selection.' : (
+            {isSP500 || compact || isDow ? 'These figures reflect the completed years in your selection.' : (
               <>Statistics below update with the selected filters. Average,
               median, best and worst annual returns use completed calendar years
               only, so the current YTD period does not distort historical annual

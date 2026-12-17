@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {parseStudy} from '../../src/research/annual-returns/nasdaqStudy.ts'
 import {dowStudy, parseDia} from '../../src/research/annual-returns/dowStudy.ts'
+import {dowSorts, rankDowHoldings} from '../../src/research/annual-returns/dowHoldings.ts'
+import {calculateCompletedPeriodReturn} from '../../src/research/annual-returns/calculations.ts'
 import {riskSeries,riskMetrics} from '../../src/research/leveraged-etf/fundRisk.ts'
 import {pairStats, pairRanges, selectPairRange} from '../../src/research/leveraged-etf/uproTqqqComparison.ts'
 import {sourceCsv} from '../../src/research/leveraged-etf/soxlDownloads.ts'
@@ -16,6 +18,37 @@ const {holdings,baseline,through,membersAsOf,recent}=snapshot
 const {rates,prices} = parseStudy(read('nasdaq/study.csv'),comp.through,comp.totalThrough)
 const matched = dowStudy(prices,recent,through)
 const dia = parseDia(read('dow/dia.csv'),through)
+
+test('Dow rankings preserve all 30 companies and the original index weights in both directions', () => {
+  const initial = structuredClone(holdings)
+  assert.equal(new Set(dowSorts.map(o => o.metric + ':' + o.ascending)).size, 8)
+  for (const {metric, ascending} of dowSorts) {
+    const ranked = rankDowHoldings(holdings, metric, ascending)
+    const values = holdings.map(h => h[metric]).sort((a,b) => ascending ? a-b : b-a)
+    assert.deepEqual(ranked.map(h => h[metric]), values)
+    assert.deepEqual(new Set(ranked), new Set(holdings))
+  }
+  assert.deepEqual(holdings, initial)
+  const tied = [{ytd:null},{ytd:0},{ytd:-1},{ytd:0}]
+  for (const ascending of [true, false]) {
+    const ranked = rankDowHoldings(tied, 'ytd', ascending)
+    assert.equal(ranked.at(-1), tied[0])
+    assert.ok(ranked.indexOf(tied[1]) < ranked.indexOf(tied[3]))
+  }
+})
+
+test('Dow comparisons contain complete calendar years and exclude YTD', () => {
+  for (const years of [3, 5, 10, 20]) {
+    const period = calculateCompletedPeriodReturn(annual, years)
+    const sample = annual.data.filter(r => r.year < annual.current_year.year).slice(-years)
+    assert.equal(period.startYear, sample[0].year)
+    assert.equal(period.endYear, annual.current_year.year - 1)
+    near(period.arithmeticMeanPct, sample.reduce((sum,r) => sum+r.value,0)/years)
+    const growth = sample.reduce((v,r) => v*(1+r.value/100),1)
+    near(period.cumulativeReturnPct, (growth-1)*100)
+    near(period.annualizedReturnPct, (growth**(1/years)-1)*100)
+  }
+})
 
 test('Dow weights use all 30 share prices without ETF cash or market caps',()=>{
   assert.equal(holdings.length,30)

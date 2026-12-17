@@ -24,6 +24,12 @@
   .soxl-downloads button { flex:1 1 auto; font-size:.78rem; padding:7px 8px; gap:4px; }
 }
 .dow-adjust .soxl-holdings { max-width:none; color:#102d46; }
+.dow-stock-sort { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin:18px 0 8px; font-size:1rem; font-weight:700; }
+.dow-stock-sort select { flex:0 1 23rem; min-width:0; max-width:100%; min-height:44px; padding:8px 12px; border:1px solid #9db3c7; border-radius:8px; color:#173957; background:#fff; font:inherit; font-weight:500; cursor:pointer; }
+@media (max-width:520px) {
+  .dow-stock-sort select { flex:1 1 100%; padding:8px; font-size:.91rem; }
+}
+.dow-stock-sort select:focus-visible { outline:3px solid #287ed3; outline-offset:2px; }
 .soxl-holdings-title { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:.91rem; color:#486079; }
 .soxl-holdings-title h2 { margin:0 0 6px; color:#102d46; font-size:clamp(1.45rem,3.3cqi,2rem); }
 .soxl-weight-total { display:grid; font-size:.83rem; border-left:3px solid #20745d; padding:3px 0 3px 14px; }

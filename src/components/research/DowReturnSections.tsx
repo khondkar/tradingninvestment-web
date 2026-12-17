@@ -1,4 +1,6 @@
-import { useState, type ReactNode } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
+import { calculateCompletedPeriodReturn } from '../../research/annual-returns/calculations'
+import { calculateAnnualReturnsArticleStatistics, summarizeCompletedAnnualReturns } from '../../research/annual-returns/articleCalculations'
 import { IndexNavigation, ReturnChart, ReturnStatistics, ReturnTable, sectionIds, pct, type Method } from './IndexReturnControls'
 import archive from '../../data/charts/dowReturnAdjustments.json'
 import { DowDrawdown, DowRecovery } from './DowRiskSections'
@@ -38,6 +40,73 @@ const rows = archive.years.map((point, index) => {
 const sections = sectionIds('dow')
 const lastFull = rows.find(row => row.year !== partialYear)!
 const latest = rows[0]
+
+const fullHistory = calculateAnnualReturnsArticleStatistics(prices)
+const periods = [3, 5, 10, 20].flatMap(years => {
+  const period = calculateCompletedPeriodReturn(prices, years)
+  if (!period) return []
+  const sample = fullHistory.completedYears.filter(row => row.year >= period.startYear && row.year <= period.endYear)
+  return [{ ...period, ...summarizeCompletedAnnualReturns(sample) }]
+})
+const totalYears = rows.filter(row => !row.partial && row.total != null)
+const gains = totalYears.filter(row => row.total! > 0)
+const erased = gains.filter(row => row.real != null && row.real < 0)
+
+export function DowReturnsAnalysis() {
+  const [expanded, setExpanded] = useState<number | null>(null)
+  const { bestYear, worstYear, negativeAverageReturnPct, nonNegativeAverageReturnPct } = fullHistory
+  const recovery = 100 * (1 / (1 + worstYear.value / 100) - 1)
+  return (
+    <section className="dow-study" aria-labelledby="dow-period-title">
+      <h2 id="dow-period-title">Dow returns over 3, 5, 10 and 20 years</h2>
+      <p>Each period ends in December {prices.summary.end_year}. The mean averages the annual price returns.
+        The compound annual growth rate (CAGR) shows the steady yearly rate that would produce the same cumulative gain or loss.</p>
+      <div className="dow-adjust-table">
+        <table aria-labelledby="dow-period-title">
+          <caption>Select a period to see its median, best and worst years.</caption>
+          <thead><tr>
+            <th scope="col">Period</th><th scope="col">Mean</th>
+            <th scope="col">CAGR</th><th scope="col">Cumulative</th>
+          </tr></thead>
+          <tbody>
+            {periods.map(period => {
+              const open = expanded === period.years
+              const id = 'dow-window-' + period.years
+              return <Fragment key={period.years}>
+                <tr>
+                  <th scope="row">
+                    <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setExpanded(open ? null : period.years)}>
+                      <span aria-hidden="true">{open ? '−' : '+'}</span> {period.years} years
+                      <small>{period.startYear}–{period.endYear}</small>
+                    </button>
+                  </th>
+                  <td>{pct(period.arithmeticMeanPct)}</td>
+                  <td><strong>{pct(period.annualizedReturnPct)}</strong></td>
+                  <td>{pct(period.cumulativeReturnPct)}</td>
+                </tr>
+                <tr hidden={!open} id={id}>
+                  <td colSpan={4}>
+                    Median <strong>{pct(period.medianReturnPct)}</strong> · Best {period.bestYear.year} ({pct(period.bestYear.value)}) · Worst {period.worstYear.year} ({pct(period.worstYear.value)}) · {period.negativeCount} down {period.negativeCount === 1 ? 'year' : 'years'}
+                  </td>
+                </tr>
+              </Fragment>
+            })}
+          </tbody>
+        </table>
+      </div>
+      <h3>What would it take to recover from the worst year?</h3>
+      <p>In {worstYear.year}, the Dow fell {Math.abs(worstYear.value).toFixed(2)}%.
+        Getting back to that year’s starting level required a <strong>{recovery.toFixed(2)}% gain</strong> from its year-end close.
+        Even the strongest calendar year in the series, {bestYear.year} ({pct(bestYear.value)}), would have covered only part of that loss.</p>
+      <p>Across {fullHistory.completedYearCount} completed years, the Dow averaged {pct(nonNegativeAverageReturnPct ?? undefined)} in years it finished flat or higher
+        and {pct(negativeAverageReturnPct ?? undefined)} in years it fell. The <a href="#dow-recovery">recovery chart</a> tracks how long it took to regain each previous high.</p>
+      <h3>How often did inflation erase a gain?</h3>
+      <p>From {totalYears.at(-1)?.year} through {lastFull.year}, the Dow earned a positive total return in {gains.length} calendar years.
+        In <strong>{erased.length} of those years</strong>, investors lost purchasing power even with dividends reinvested.
+        See the <a href="#dow-inflation-adjusted-return">real returns</a> for {erased.map(row => row.year).reverse().join(', ')}.</p>
+    </section>
+  )
+}
 
 const annual = prices.data.slice().reverse().map(row => ({
   ...row, adjusted:rows.find(entry => entry.year === row.year),
