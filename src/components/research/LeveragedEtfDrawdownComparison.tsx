@@ -411,7 +411,7 @@ export default function LeveragedEtfDrawdownComparison({
 
         <p>
           In this synchronized {dataset.asset}–{dataset.benchmark}
-          {' '}dataset, {dataset.asset}'s maximum {dataset.price_basis === "close" ? "closing-price" : "adjusted-close"}
+          {' '}dataset, {dataset.asset}'s maximum {dataset.price_basis === "close" ? "closing-price" : "adjusted-close"}{' '}
           drawdown was{' '}
           <strong>
             {formatPercent(

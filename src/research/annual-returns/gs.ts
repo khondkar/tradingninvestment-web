@@ -4,7 +4,7 @@ import { kamalResearchAuthor } from "../author"
 export const gsAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   symbol: "GS",
   slug: "gs-stock-returns",
-  name: "The Goldman Sachs Group, Inc.",
+  name: "Goldman Sachs",
   shortName: "Goldman Sachs",
   startYear: 2000,
   author: kamalResearchAuthor,
@@ -60,14 +60,11 @@ export const gsAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   },
 
   seo: {
-    title:
-      "Goldman Sachs (GS) Stock Performance vs S&P 500",
-
-    socialTitle:
-      "Goldman Sachs (GS) Stock Returns",
-
-    socialDescription:
-      "Explore Goldman Sachs GS historical returns, long-term performance, growth of $10,000, rolling 10-year performance, and comparison with the S&P 500.",
+    title: "Goldman Sachs (GS) Stock Returns by Year Since 2000",
+    h1: "Goldman Sachs Stock Returns and the Long Recovery After 2008",
+    description: "GS gained 100.07% in 2009. Why did it take until 2017 to regain its 2007 high? See Goldman Sachs returns by year, with dividends and after inflation.",
+    socialTitle: "Goldman Sachs (GS) Stock Returns Since 2000",
+    socialDescription: "GS fell 60.76% in 2008 and doubled in 2009. When did investors break even? Compare annual returns since 2000 and drawdowns against the S&P 500.",
 
     socialImage:
       "/images/social/gs-stock-intelligence-og.png",

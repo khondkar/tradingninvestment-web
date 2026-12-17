@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { declines } from './research/daily-drawdowns.mjs'
 
 // Build the optional comparison separately. Opening a stock page does not
-// download the S&P 500 series or either stock's full daily observations.
+// download the S&P 500 series or the stock's full daily observations.
 export function stockComparison(ticker, stock, benchmark, tail = 'Date,Close') {
   function prices(csv) {
     const [header, ...rows] = csv.trim().split(/\r?\n/)
@@ -34,7 +34,7 @@ export function stockComparison(ticker, stock, benchmark, tail = 'Date,Close') {
 }
 
 export function stockComparisonPlugin() {
-  const match = /^virtual:stock-comparison\/(aapl|nvda)$/
+  const match = /^virtual:stock-comparison\/(aapl|nvda|gs)$/
   return {
     name: 'stock-market-comparison',
     resolveId(id) { if (match.test(id)) return '\0' + id },

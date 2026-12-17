@@ -34,6 +34,7 @@ import nvdaAnnualReturns from "../../data/charts/nvdaAnnualReturns.json"
 import nvdaReturnMethods from "../../data/charts/nvdaReturnMethods.json"
 import aaplCloses from "../../data/market/aapl/daily.csv?raw"
 import nvdaCloses from "../../data/market/nvda/daily.csv?raw"
+import gsCloses from "../../data/market/gs/daily.csv?raw"
 import { priceHistory } from "./priceHistory"
 
 export type StockStudy = {
@@ -85,6 +86,7 @@ export const stockResearchDataRegistry:
     },
 
     GS: {
+      study: stockStudy(gsCloses, gsReturnMethods, gsAnnualReturns),
       annualReturns:
         gsAnnualReturns as AnnualReturnsPageData,
 

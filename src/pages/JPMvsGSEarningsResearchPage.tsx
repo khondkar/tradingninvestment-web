@@ -205,6 +205,8 @@ export default function JPMvsGSEarningsResearchPage() {
               A strong earnings report does not necessarily produce
               a positive stock-price reaction. Markets respond to
               information relative to what investors anticipated.
+              {' '}For a longer view, compare <a href="/gs-stock-returns/">Goldman Sachs stock returns and drawdowns</a>
+              {' '}with <a href="/jpm-stock-returns/">JPMorgan’s annual returns</a>.
             </p>
           </section>
 

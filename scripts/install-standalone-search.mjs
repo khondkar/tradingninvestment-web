@@ -10,7 +10,10 @@ const script = '<script type="module" src="/'+entry.file+'"></script>'
 function visit(dir) {
   for (const file of fs.readdirSync(dir,{withFileTypes:true})) {
     const target = path.join(dir,file.name)
-    if (file.isDirectory()) { visit(target); continue }
+    if (file.isDirectory()) {
+      if (file.name !== 'embed') visit(target)
+      continue
+    }
     if (file.name !== 'index.html') continue
     const html = fs.readFileSync(target,'utf8')
     // The homepage opens this same search component from its masthead.

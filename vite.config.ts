@@ -37,6 +37,8 @@ export default defineConfig({
       index: 'index.html',
       siteSearch: 'src/site-search-entry.tsx',
       returnsEmbed: 'average-stock-market-return/embed/chart.html',
+      gsAnnualEmbed: 'embed/gs-stock-returns/index.html',
+      gsGrowthEmbed: 'embed/gs-stock-returns/10000-growth/index.html',
     } },
   },
 })

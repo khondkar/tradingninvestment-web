@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react'
 import type { StockStudy } from '../research/annual-returns/stockDataRegistry'
-import { StockIntro, StockReturnSections } from '../components/research/StockReturnSections'
+import { GoldmanSachsReturnsStudy, StockIntro, StockReturnSections } from '../components/research/StockReturnSections'
 import AmdAnnualComparison, { AmdCompanyResearch, AmdFourWayChart } from "../components/research/AmdAnnualComparison"
 import BerkshireCashBuybacks from "../components/research/BerkshireCashBuybacks"
 import brkbMarketEvents from "../data/charts/brkbMarketEvents.json"
@@ -69,6 +69,7 @@ export default function StockAnnualReturnsPage({
     }
   }, [config, study, returnMethodsData])
 
+  const compact = config.symbol === 'GS' && Boolean(study && returnMethodsData)
   const effectiveDrawdownData =
     drawdownData ??
     (config.symbol === "BRK.B"
@@ -82,10 +83,14 @@ export default function StockAnnualReturnsPage({
   return (
     <GenericAnnualReturnsPage
       config={config}
+      compact={compact}
       dataset={dataset}
       Body={Body}
       showStatisticsHeading={!study}
       showPeriodReturns={!study}
+      returnsArticle={compact && study && returnMethodsData
+        ? <GoldmanSachsReturnsStudy study={study} methods={returnMethodsData} />
+        : undefined}
       assetAsOfDate={study?.risk.through}
       benchmarkAsOfDate={study && benchmarkDataset.current_year.through_date}
       adjustedReturnsThrough={study?.real.at(-1)?.date}
@@ -222,7 +227,7 @@ export default function StockAnnualReturnsPage({
           <LeveragedEtfDrawdownComparison dataset={effectiveDrawdownData} />
         ) : undefined
       }
-      afterArticle={
+      afterArticle={!compact &&
         <AnnualReturnsFAQ
           config={config}
           dataset={dataset}
@@ -237,6 +242,7 @@ export default function StockAnnualReturnsPage({
         returnMethodsData?.length ? (
           <>
             <StockTotalReturnComparison
+              compact={compact}
               assetTicker={config.symbol}
               assetData={returnMethodsData}
             />

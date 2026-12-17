@@ -14,6 +14,7 @@ const tail = read('src/data/market/stock-sp500-tail.csv')
 for (const [ticker, first, peak, trough, recovery] of [
   ['AAPL', '1980-12-12', '1991-04-02', '1997-12-23', '1999-09-03'],
   ['NVDA', '1999-01-22', '2002-01-03', '2002-10-09', '2006-11-13'],
+  ['GS', '1999-05-04', '2007-10-31', '2008-11-20', '2017-02-14'],
 ]) {
   const id = ticker.toLowerCase()
   const daily = read('src/data/market/' + id + '/daily.csv')
@@ -73,6 +74,28 @@ for (const [ticker, first, peak, trough, recovery] of [
     assert.equal(history.asset_summary.max_drawdown_pct, +Math.min(...risk.events.map(e => e.loss)).toFixed(4))
   })
 }
+
+test('GS crisis study distinguishes year-end returns, price recovery and reinvested dividends', () => {
+  const daily = read('src/data/market/gs/daily.csv').trim().split(/\r?\n/).slice(1).map(line => {
+    const [date, price, adjusted] = line.split(',')
+    return {date, price: +price, adjusted: +adjusted}
+  })
+  const prices = new Map(daily.map(row => [row.date, row]))
+  const peak = prices.get('2007-10-31')
+  const recovery = key => daily.find(row => row.date > peak.date && row[key] >= peak[key])
+  const price = recovery('price')
+  const total = recovery('adjusted')
+  assert.equal(total.date, '2016-12-01')
+  assert.equal(price.date, '2017-02-14')
+  assert.equal((Date.parse(price.date) - Date.parse(total.date)) / 86400000, 75)
+  assert.deepEqual([peak, prices.get('2008-11-20'), total, price].map(r => r.price.toFixed(2)),
+    ['247.92', '52.00', '226.63', '249.46'])
+  const [a,b,c] = ['2007','2008','2009'].map(y => prices.get(y + '-12-31').price)
+  assert.deepEqual([a,b,c].map(p => p.toFixed(2)), ['215.05','84.39','168.84'])
+  assert.equal(((a / b - 1) * 100).toFixed(2), '154.83')
+  assert.deepEqual([b/a,c/b,c/a,52/peak.price].map(r => ((r-1)*100).toFixed(2)),
+    ['-60.76','100.07','-21.49','-79.03'])
+})
 
 test('rejects missing sessions, duplicate dates, stale closes and bad adjusted prices', () => {
   const result = {meta: {symbol:'AAPL', currency:'USD', dataGranularity:'1d'},

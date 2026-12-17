@@ -11,10 +11,14 @@ function comparison(load: () => Promise<typeof import('virtual:stock-comparison/
       explanation={<p>The two lines measure losses from each series’ own previous closing high. A return to zero marks recovery.</p>} />}
   })
 }
-const Apple = comparison(() => import('virtual:stock-comparison/aapl'))
-const Nvidia = comparison(() => import('virtual:stock-comparison/nvda'))
+const comparisons: Record<string, ReturnType<typeof comparison>> = {
+  AAPL: comparison(() => import('virtual:stock-comparison/aapl')),
+  NVDA: comparison(() => import('virtual:stock-comparison/nvda')),
+  GS: comparison(() => import('virtual:stock-comparison/gs')),
+}
 
 export default function StockRiskComparison({ticker, view}: View & {ticker: string}) {
-  const Chart = ticker === 'AAPL' ? Apple : Nvidia
+  const Chart = comparisons[ticker]
+  if (!Chart) return <p>No comparison available for {ticker}.</p>
   return <Suspense fallback={<p>Loading {ticker} and S&amp;P 500 data…</p>}><Chart view={view} /></Suspense>
 }

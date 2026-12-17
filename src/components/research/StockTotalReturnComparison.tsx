@@ -24,9 +24,11 @@ const periods = [
 export default function StockTotalReturnComparison({
   assetTicker,
   assetData,
+  compact = false,
 }: {
   assetTicker: string
   assetData: AnnualRow[]
+  compact?: boolean
 }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [containerWidth, setContainerWidth] = useState(900)
@@ -340,7 +342,13 @@ export default function StockTotalReturnComparison({
         TNI S&P 500 historical total-return dataset.
       </p>
 
-      <section
+      {compact ? (
+        <p style={{ color: '#475569', lineHeight: 1.6, marginBottom: 0 }}>
+          From year-end {firstPoint.year} to year-end {lastPoint.year}, {assetTicker} returned{' '}
+          <strong>{formatPercent(assetReturn)}</strong> with dividends reinvested, compared with{' '}
+          <strong>{formatPercent(benchmarkReturn)}</strong> for the S&amp;P 500.
+        </p>
+      ) : <section
         aria-label={`${assetTicker} versus S&P 500 total return interpretation`}
         style={{
           marginTop: 24,
@@ -428,7 +436,7 @@ export default function StockTotalReturnComparison({
           investment outcomes from broad-market performance,
           although historical results do not predict future returns.
         </p>
-      </section>
+      </section>}
     </div>
   )
 }

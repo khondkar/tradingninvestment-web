@@ -79,6 +79,8 @@ export type GenericAnnualReturnsPageProps = {
   benchmarkAsOfDate?: string
   Body?: ComponentType<{ children?: ReactNode }>
   introContent?: ReactNode
+  returnsArticle?: ReactNode
+  compact?: boolean
   afterIntroduction?: ReactNode
   beforeGrowthExplorer?: ReactNode
   beforeReturnExplorer?: ReactNode
@@ -108,6 +110,8 @@ export default function GenericAnnualReturnsPage({
   benchmarkAsOfDate,
   Body = Fragment,
   introContent,
+  returnsArticle,
+  compact = false,
   afterIntroduction,
   beforeGrowthExplorer,
   beforeReturnExplorer,
@@ -123,7 +127,7 @@ export default function GenericAnnualReturnsPage({
   finalSection,
 }: GenericAnnualReturnsPageProps) {
   const isSP500 = config.slug === 'sp-500-returns'
-  const useShortStockIntro = config.symbol === 'AAPL' || config.symbol === 'NVDA'
+  const useShortStockIntro = config.categories.includes('stock') && Boolean(adjustedReturnsThrough)
 
 
   // ==========================================================================
@@ -1281,7 +1285,11 @@ export default function GenericAnnualReturnsPage({
             {config.name} Historical Return Statistics
           </h2>}
 
-          <p
+          {compact ? (
+            <h2 style={{ fontSize: 22, color: '#10233f', margin: '0 0 16px' }}>
+              Annual price returns, {dataset.summary.start_year}–{dataset.summary.end_year}
+            </h2>
+          ) : <p
             style={{
               maxWidth: '900px',
               margin: '0 0 16px',
@@ -1309,21 +1317,22 @@ export default function GenericAnnualReturnsPage({
                   : `(Market data through ${formatReturnDate(dataset.current_year.through_date)})`}
               </strong>
             )}
-          </p>
+          </p>}
 
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns:
-                'repeat(auto-fit, minmax(180px, 1fr))',
+              gridTemplateColumns: compact
+                ? 'repeat(auto-fit, minmax(min(100%, max(210px, 30%)), 1fr))'
+                : 'repeat(auto-fit, minmax(180px, 1fr))',
               gap: '12px',
             }}
           >
-            <StatCard
+            {!compact && <StatCard
               label="Historical Coverage"
               value={`${dataset.summary.start_year} to Present`}
               detail="Latest verified market data"
-            />
+            />}
 
             <StatCard
               label="Average Annual Return"
@@ -1344,7 +1353,7 @@ export default function GenericAnnualReturnsPage({
             />
 
             <StatCard
-              label="Positive / Non-Negative Years"
+              label={compact ? 'Non-negative Years' : 'Positive / Non-Negative Years'}
               value={`${dataset.summary.positive_years}`}
               detail={`${dataset.summary.positive_year_pct.toFixed(
                 2,
@@ -1379,7 +1388,7 @@ export default function GenericAnnualReturnsPage({
               detail={`${dataset.summary.worst_year.year}`}
             />
 
-            <StatCard
+            {!compact && <StatCard
               label="Current Year Return"
               value={formatReturn(
                 dataset.current_year
@@ -1402,7 +1411,7 @@ export default function GenericAnnualReturnsPage({
                     })}`
                   : `${dataset.current_year.label} · YTD`
               }
-            />
+            />}
           </div>
         </section>
 
@@ -1503,7 +1512,7 @@ export default function GenericAnnualReturnsPage({
 
         {beforeReturnExplorer && (
           <>
-            <section
+            {!compact && <section
               className="tni-return-explorer"
               aria-label={`Growth of $10,000 invested in ${config.name}`}
               style={{ marginBottom: '18px' }}
@@ -1529,7 +1538,7 @@ export default function GenericAnnualReturnsPage({
                   </span>
                 </div>
               </div>
-            </section>
+            </section>}
 
             {beforeReturnExplorer}
           </>
@@ -1539,7 +1548,7 @@ export default function GenericAnnualReturnsPage({
             TNI RETURN CENTER — RESEARCH VIEW NAVIGATION
         ================================================================= */}
 
-        <nav
+        {!compact && <nav
           aria-label={`${config.name} return research views`}
           style={{
             display: 'flex',
@@ -1617,7 +1626,7 @@ export default function GenericAnnualReturnsPage({
               </button>
             ),
           )}
-        </nav>
+        </nav>}
 
         {/* =================================================================
             TNI ANNUAL RETURNS — SECTION HEADER
@@ -1628,7 +1637,7 @@ export default function GenericAnnualReturnsPage({
             marginBottom: '18px',
           }}
         >
-          <div
+          {!compact && <div
             style={{
               color: '#1677ff',
               fontSize: '12px',
@@ -1642,7 +1651,7 @@ export default function GenericAnnualReturnsPage({
             }}
           >
             Annual Returns
-          </div>
+          </div>}
 
           <h2
             style={{
@@ -1659,7 +1668,7 @@ export default function GenericAnnualReturnsPage({
                 '-0.025em',
             }}
           >
-            {config.name} Annual Price Returns by Year
+            {compact ? 'GS gains and losses by year' : `${config.name} Annual Price Returns by Year`}
           </h2>
         </section>
 
@@ -2429,8 +2438,7 @@ export default function GenericAnnualReturnsPage({
                     '-0.02em',
                 }}
               >
-                {config.name} Annual Returns by Year:{' '}
-                {config.startYear} to Present
+                {compact ? 'Yearly results' : `${config.name} Annual Returns by Year: ${config.startYear} to Present`}
               </h2>
 
               <p
@@ -2766,7 +2774,7 @@ export default function GenericAnnualReturnsPage({
             }}
           >
             The current year is reported as year-to-date (YTD). Historical
-            figures shown on this page are {config.name} price returns.
+            figures in this table are {config.name} price returns.
           </div>
         </section>
 
@@ -2776,7 +2784,7 @@ export default function GenericAnnualReturnsPage({
             TNI ANNUAL RETURNS — DYNAMIC FILTERED STATISTICS
         ================================================================= */}
 
-        <section
+        {(!compact || completedFilteredData.length !== dataset.summary.completed_years_analyzed) && <section
           style={{
             marginBottom: '42px',
           }}
@@ -2796,7 +2804,7 @@ export default function GenericAnnualReturnsPage({
                 '-0.02em',
             }}
           >
-            Interactive {config.name} Return Statistics
+            {compact ? 'Statistics for selected years' : `Interactive ${config.name} Return Statistics`}
           </h2>
 
           <p
@@ -2814,7 +2822,7 @@ export default function GenericAnnualReturnsPage({
                 1.6,
             }}
           >
-            {isSP500 ? 'These figures reflect the completed years in your selection.' : (
+            {isSP500 || compact ? 'These figures reflect the completed years in your selection.' : (
               <>Statistics below update with the selected filters. Average,
               median, best and worst annual returns use completed calendar years
               only, so the current YTD period does not distort historical annual
@@ -2909,9 +2917,9 @@ export default function GenericAnnualReturnsPage({
               />
             )}
           </div>
-        </section>
+        </section>}
 
-        {isSP500 ? (
+        {returnsArticle ?? (isSP500 ? (
           <SP500HistoricalReturnsArticle periods={periodReturns} statistics={articleStatistics} />
         ) : (
           <>
@@ -3019,7 +3027,7 @@ export default function GenericAnnualReturnsPage({
               </p>
             </section>
           </>
-        )}
+        ))}
 
         {afterArticle}
 
@@ -3437,7 +3445,7 @@ export default function GenericAnnualReturnsPage({
             TNI INTELLIGENCE BRIDGE
         ================================================================= */}
 
-        <section className="tni-drawdown-intelligence">
+        {!compact && <section className="tni-drawdown-intelligence">
 
           <span className="tni-drawdown-section-label">
             TNI INTELLIGENCE
@@ -3466,7 +3474,7 @@ export default function GenericAnnualReturnsPage({
             <span aria-hidden="true"> →</span>
           </a>
 
-        </section>
+        </section>}
 
         {finalSection}
         </Body>

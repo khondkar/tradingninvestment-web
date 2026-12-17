@@ -1,4 +1,4 @@
-name: Update Apple and NVIDIA returns
+name: Update Apple, NVIDIA and Goldman Sachs returns
 
 on:
   workflow_dispatch:
@@ -55,13 +55,13 @@ jobs:
           node --test scripts/tests/stock-returns.test.mjs
       - name: Publish the verified stock files
         run: |
-          git add src/data/market/{aapl,nvda}/daily.csv src/data/market/stock-cpi.json src/data/market/stock-sp500-tail.csv \
-            src/data/charts/{aapl,nvda}{AnnualReturns,ReturnMethods}.json \
-            public/data/{aapl,nvda}-annual-returns.csv src/performance/generated/stock-{AAPL,NVDA}.json
+          git add src/data/market/{aapl,nvda,gs}/daily.csv src/data/market/stock-cpi.json src/data/market/stock-sp500-tail.csv \
+            src/data/charts/{aapl,nvda,gs}{AnnualReturns,ReturnMethods}.json \
+            public/data/{aapl,nvda,gs}-annual-returns.csv src/performance/generated/stock-{AAPL,NVDA,GS}.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "TNI Research Bot"
           git config user.email "actions@users.noreply.github.com"
-          git commit -m "Refresh AAPL and NVDA returns through $EXPECTED_CLOSE"
+          git commit -m "Refresh AAPL, NVDA and GS returns through $EXPECTED_CLOSE"
           for attempt in 1 2 3; do
             git pull --rebase --autostash origin main
             if git push origin HEAD:main; then exit 0; fi

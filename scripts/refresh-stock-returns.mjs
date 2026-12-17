@@ -1,4 +1,4 @@
-// Generate both stock pages from completed Nasdaq sessions. Never mix an
+// Generate stock pages from completed US market sessions. Never mix an
 // intraday quote, a dividend-adjusted price and a split-only price series.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -9,6 +9,7 @@ const charts = 'src/data/charts/'
 const stocks = [
   { ticker: 'AAPL', name: 'Apple Inc.', first: '1980-12-12' },
   { ticker: 'NVDA', name: 'NVIDIA', first: '1999-01-22' },
+  { ticker: 'GS', name: 'Goldman Sachs', first: '1999-05-04' },
 ]
 const read = path => readFileSync(resolve(root, path), 'utf8')
 const json = data => JSON.stringify(data, null, 2) + '\n'
@@ -196,7 +197,7 @@ export async function refresh(through, required = []) {
     console.log(stock.ticker, source.rows.length, 'closes through', through, 'CPI through', returns.real.at(-1).date)
   }
   files.set('src/data/market/stock-sp500-tail.csv', await benchmarkTail(through, sessions))
-  // Only write after both symbols passed the history and close checks.
+  // Only write after all symbols pass the history and close checks.
   for (const [path, body] of files) {
     const target = resolve(root, path)
     mkdirSync(dirname(target), { recursive: true })

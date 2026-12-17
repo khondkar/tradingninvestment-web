@@ -11,6 +11,14 @@ const Comparison = lazy(() => import('./StockRiskComparison'))
 const source = (ticker: string) => 'https://finance.yahoo.com/quote/' + ticker + '/history/'
 
 export function StockIntro({ config, study }: Props) {
+  if (config.symbol === 'GS') return <div className="tni-sp500-article-intro">
+    <p><strong>Goldman Sachs gained 100.07% in 2009. Why were investors still down?</strong>{' '}
+      After falling 60.76% in 2008, from $215.05 to $84.39, GS needed a 154.83% gain to break even.
+      It ended 2009 at $168.84, still <strong>21.49% below</strong> its 2007 year-end close.</p>
+    <p>From its October 2007 peak of $247.92, GS <a href="#gs-drawdown">fell 79.03% to $52.00</a>.
+      The stock <a href="#gs-recovery">regained that peak on February 14, 2017</a>.
+      Investors who <a href="#gs-dividend-adjusted-return">reinvested dividends</a> broke even 75 days earlier.</p>
+  </div>
   const prefix = config.symbol.toLowerCase()
   const worst = study.risk.events.reduce((a, b) => a.loss < b.loss ? a : b)
   return <div className="tni-sp500-article-intro">
@@ -23,6 +31,42 @@ export function StockIntro({ config, study }: Props) {
       {config.symbol === 'NVDA' && <> For comparison, see <a href="/aapl-stock-yearly-return/">Apple (AAPL) returns, drawdowns and recoveries</a>.</>}
     </p>
   </div>
+}
+
+export function GoldmanSachsReturnsStudy({ study, methods }: Pick<Measures, 'study' | 'methods'>) {
+  // End all three series on the same completed December, even before the next CPI release.
+  const realReturns = new Map(study.real.filter(r => !r.partial).map(r => [r.year, r.real]))
+  const years = methods.filter(m => !m.is_ytd && realReturns.has(m.year))
+  const lastYear = years.at(-1)!.year
+  const growth = (values: number[]) => values.reduce((acc, v) => acc * (1 + v / 100), 1)
+  const cumulativePrice = (n: number) => pct(100 * (growth(years.slice(-n).map(row => row.price_return)) - 1))
+  const periods = [1, 3, 5, 10, 20, years.length].map(n => {
+    const rows = years.slice(-n)
+    const compound = (values: number[]) => 100 * (growth(values) ** (1 / n) - 1)
+    return {
+      n, from: rows[0].year,
+      price: compound(rows.map(r => r.price_return)),
+      total: compound(rows.map(r => r.total_return)),
+      real: compound(rows.map(r => realReturns.get(r.year)!)),
+    }
+  })
+  const full = periods.at(-1)!
+  return <section aria-labelledby="gs-compound-title" style={{marginBottom: 40, lineHeight: 1.65}}>
+    <h2 id="gs-compound-title">How much did dividends add?</h2>
+    <p>From {full.from} through {lastYear}, reinvesting dividends added <strong>{(full.total - full.price).toFixed(2)} percentage points</strong> to GS’s annualized return.</p>
+    <div className="dow-adjust-table">
+      <table>
+        <caption>Annualized GS returns through December {lastYear}</caption>
+        <thead><tr><th scope="col">Period</th><th scope="col">Price</th><th scope="col">Total</th><th scope="col">Real total</th></tr></thead>
+        <tbody>{periods.map(row => <tr key={row.n}>
+          <th scope="row">{row.n === 1 ? '1 year' : row.n + ' years'}</th>
+          <td>{pct(row.price)}</td><td>{pct(row.total)}</td><td>{pct(row.real)}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p>Through December {lastYear}, the cumulative price return was {cumulativePrice(5)} over five years and {cumulativePrice(10)} over ten.
+      {' '}Compare <a href="/jpm-stock-returns/">JPMorgan stock returns</a>.</p>
+  </section>
 }
 
 function AdjustedSection({ config, methods, study, method }: Measures & {method: Method}) {
@@ -40,8 +84,19 @@ function AdjustedSection({ config, methods, study, method }: Measures & {method:
   const latestReal = study.real.find(row => row.year === full[0].year)
   return <section id={id} className="dow-adjust-panel" aria-labelledby={id + '-title'}>
     <h2 id={id + '-title'}>{config.shortName} {real ? 'returns after inflation (real return)' : 'returns with dividends reinvested (total return)'}</h2>
-    <p>In {last.year}, {config.symbol} returned {pct(last.price_return)} on price alone and <strong>{pct(last.total_return)}</strong> with dividends reinvested.
-      {real && latestReal && <> Consumer prices changed by {pct(latestReal.inflation)}, leaving a <strong>{pct(latestReal.real)} real total return</strong>.</>}</p>
+    {config.symbol === 'GS' ? real && latestReal && (
+      <p>In {last.year}, inflation was {pct(latestReal.inflation)}. After inflation, GS shareholders who reinvested dividends
+        earned <strong>{pct(latestReal.real)}</strong>.</p>
+    ) : (
+      <p>In {last.year}, {config.symbol} returned {pct(last.price_return)} on price alone and <strong>{pct(last.total_return)}</strong> with dividends reinvested.
+        {real && latestReal && <> Consumer prices changed by {pct(latestReal.inflation)}, leaving a <strong>{pct(latestReal.real)} real total return</strong>.</>}</p>
+    )}
+    {config.symbol === 'GS' && !real && <p>
+      <strong>When did reinvested dividends make up the loss?</strong> An investment at the October 31, 2007
+      close first regained its starting value on December 1, 2016, before taxes and fees. GS closed at $226.63
+      that day, still below $247.92. The <a href="#gs-recovery">price alone</a> first cleared that peak
+      on February 14, 2017, at $249.46.
+    </p>}
     <ReturnStatistics method={method} rows={history} through={through} />
     <ReturnChart method={method} history={history} showYearOptions />
     <h3>{real ? 'Purchasing power by year' : 'Price and total returns by year'}</h3>
@@ -78,7 +133,7 @@ export function StockReturnSections({config, methods, study, children}: Measures
     <section id={sectionIds(prefix).price} aria-label="Price return">
       <aside className="dow-price-snapshot" aria-label={config.symbol + ' closing price'}>
         <strong>{config.symbol} close · ${risk.currentClose.toFixed(2)} · {pct(methods.at(-1)!.price_return)} YTD</strong>
-        <span>Market close on <time dateTime={risk.through}>{date(risk.through)}</time> · <a href={source(config.symbol)}>Yahoo Finance</a></span>
+        <span>{config.symbol !== 'GS' && <>Market close on <time dateTime={risk.through}>{date(risk.through)}</time> · </>}<a href={source(config.symbol)}>Yahoo Finance</a></span>
       </aside>
       {children}
     </section>
