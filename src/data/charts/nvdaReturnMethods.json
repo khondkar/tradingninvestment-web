@@ -18,7 +18,7 @@
     {
       "year": 2001,
       "price_return": 308.3561,
-      "total_return": 308.3561,
+      "total_return": 308.3562,
       "is_ytd": false,
       "data_through": "2001-12-31",
       "price_source": "Yahoo Finance NVDA Close",
@@ -98,7 +98,7 @@
     {
       "year": 2009,
       "price_return": 131.4746,
-      "total_return": 131.4747,
+      "total_return": 131.4746,
       "is_ytd": false,
       "data_through": "2009-12-31",
       "price_source": "Yahoo Finance NVDA Close",
@@ -138,7 +138,7 @@
     {
       "year": 2013,
       "price_return": 30.6688,
-      "total_return": 33.5238,
+      "total_return": 33.5237,
       "is_ytd": false,
       "data_through": "2013-12-31",
       "price_source": "Yahoo Finance NVDA Close",
@@ -208,7 +208,7 @@
     {
       "year": 2020,
       "price_return": 121.9295,
-      "total_return": 122.2956,
+      "total_return": 122.2957,
       "is_ytd": false,
       "data_through": "2020-12-31",
       "price_source": "Yahoo Finance NVDA Close",
@@ -238,7 +238,7 @@
     {
       "year": 2023,
       "price_return": 238.8668,
-      "total_return": 239.0171,
+      "total_return": 239.0172,
       "is_ytd": false,
       "data_through": "2023-12-29",
       "price_source": "Yahoo Finance NVDA Close",
@@ -248,7 +248,7 @@
     {
       "year": 2024,
       "price_return": 171.1724,
-      "total_return": 171.2494,
+      "total_return": 171.2493,
       "is_ytd": false,
       "data_through": "2024-12-31",
       "price_source": "Yahoo Finance NVDA Close",
@@ -267,10 +267,10 @@
     },
     {
       "year": 2026,
-      "price_return": -33.8981,
-      "total_return": -33.6375,
+      "price_return": -26.1287,
+      "total_return": -25.8375,
       "is_ytd": true,
-      "data_through": "2026-12-16",
+      "data_through": "2026-12-17",
       "price_source": "Yahoo Finance NVDA Close",
       "total_return_source": "Yahoo Finance NVDA Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
@@ -282,7 +282,7 @@
       "partial": false,
       "date": "2000-12-29",
       "realPrice": 35.0405,
-      "real": 35.0405,
+      "real": 35.0404,
       "inflation": 3.3868
     },
     {
@@ -290,7 +290,7 @@
       "partial": false,
       "date": "2001-12-31",
       "realPrice": 302.1164,
-      "real": 302.1164,
+      "real": 302.1165,
       "inflation": 1.5517
     },
     {
@@ -338,7 +338,7 @@
       "partial": false,
       "date": "2007-12-31",
       "realPrice": 32.4751,
-      "real": 32.4751,
+      "real": 32.475,
       "inflation": 4.0813
     },
     {
@@ -370,7 +370,7 @@
       "partial": false,
       "date": "2011-12-30",
       "realPrice": -12.5895,
-      "real": -12.5894,
+      "real": -12.5895,
       "inflation": 2.9624
     },
     {
@@ -386,7 +386,7 @@
       "partial": false,
       "date": "2013-12-31",
       "realPrice": 28.7356,
-      "real": 31.5483,
+      "real": 31.5482,
       "inflation": 1.5017
     },
     {
@@ -410,7 +410,7 @@
       "partial": false,
       "date": "2016-12-30",
       "realPrice": 217.265,
-      "real": 220.3151,
+      "real": 220.315,
       "inflation": 2.0746
     },
     {
@@ -442,7 +442,7 @@
       "partial": false,
       "date": "2020-12-31",
       "realPrice": 118.9474,
-      "real": 119.3086,
+      "real": 119.3087,
       "inflation": 1.362
     },
     {
@@ -450,7 +450,7 @@
       "partial": false,
       "date": "2021-12-31",
       "realPrice": 110.4754,
-      "real": 110.6593,
+      "real": 110.6592,
       "inflation": 7.0364
     },
     {
@@ -466,7 +466,7 @@
       "partial": false,
       "date": "2023-12-29",
       "realPrice": 227.876,
-      "real": 228.0214,
+      "real": 228.0215,
       "inflation": 3.3521
     },
     {
