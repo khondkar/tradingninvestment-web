@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2026-12-17T17:14:32.369Z",
+  "generated_at_utc": "2026-12-18T02:25:51.033Z",
   "as_of": "2026-12-17",
   "history_start": "2026-11-11",
   "through": "2027-01-21",
@@ -1274,7 +1274,11 @@
           "close": 243.01,
           "change": 4.0416
         },
-        "day5": null
+        "day5": {
+          "date": "2026-12-17",
+          "close": 297.93,
+          "change": 27.5549
+        }
       }
     },
     {
@@ -1295,7 +1299,11 @@
           "close": 1048.88,
           "change": -1.6355
         },
-        "day5": null
+        "day5": {
+          "date": "2026-12-17",
+          "close": 1019.7,
+          "change": -4.372
+        }
       }
     },
     {
@@ -1350,7 +1358,16 @@
       "eps_estimate": 3.54,
       "actual_eps": 4.41,
       "surprise": 24.5763,
-      "analysts": 3
+      "analysts": 3,
+      "prices": {
+        "base": 287.42,
+        "day1": {
+          "date": "2026-12-17",
+          "close": 308,
+          "change": 7.1603
+        },
+        "day5": null
+      }
     },
     {
       "ticker": "LEN",
@@ -1362,7 +1379,16 @@
       "eps_estimate": 1.44,
       "actual_eps": 0.79,
       "surprise": -45.1389,
-      "analysts": 7
+      "analysts": 7,
+      "prices": {
+        "base": 69.93,
+        "day1": {
+          "date": "2026-12-17",
+          "close": 66.09,
+          "change": -5.4912
+        },
+        "day5": null
+      }
     },
     {
       "ticker": "ACN",
