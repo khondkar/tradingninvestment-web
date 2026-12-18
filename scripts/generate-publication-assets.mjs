@@ -28,6 +28,10 @@ try {
   const nasdaq = JSON.parse(fs.readFileSync(path.join(root, 'src/data/charts/nasdaqAnnualReturns.json'), 'utf8'))
   await renderCard('/nasdaq-historical-annual-returns/', nasdaqDistributionCard(nasdaq.data, nasdaq.summary.end_year))
 
+  const { qqqmRecoveryCard } = await vite.ssrLoadModule('/scripts/qqqm-recovery-card.ts')
+  const qqqm = fs.readFileSync(path.join(root, 'src/data/market/qqqm/daily.csv'), 'utf8')
+  await renderCard('/qqqm-stock/', qqqmRecoveryCard(qqqm))
+
   const {mapping,actions} = await generatePublicationAssets(root,researchItems,settings)
   const target = path.join(root,'src/research/generated/publication-images.json')
   fs.mkdirSync(path.dirname(target),{recursive:true})

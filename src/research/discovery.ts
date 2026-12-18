@@ -27,7 +27,8 @@ export type ResearchItem = {
 }
 
 export const researchItems: ResearchItem[] = ([
-  ...publishedAnnualReturnsResearchRegistry.map(({ config, previewImage, featured, publishAt }) => ({
+  ...publishedAnnualReturnsResearchRegistry.map(({ config, previewImage, featured, publishAt, additionalEtfSymbols }) => ({
+    additionalEtfSymbols,
     image: config.seo.socialImage || previewImage || config.annualReturnImage,
     publishedAt: publishAt,
     featured,
@@ -267,7 +268,7 @@ export function getRelatedItems(item: ResearchItem, limit = 3) {
       '/nasdaq-historical-annual-returns/',
     ],
     '/tqqq-returns/': [backtestPublication.path],
-    '/qqq-returns/': [backtestPublication.path],
+    '/qqq-returns/': ['/qqqm-stock/', backtestPublication.path],
     '/sp-500-monthly-returns/': [backtestPublication.path],
     '/ai-chip-stocks-vs-dot-com-crash/': [backtestPublication.path],
     '/nasdaq-historical-annual-returns/': [backtestPublication.path],

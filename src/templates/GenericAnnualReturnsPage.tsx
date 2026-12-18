@@ -2217,7 +2217,7 @@ export default function GenericAnnualReturnsPage({
               Download {config.name} Annual Returns CSV
             </a>
 
-            {config.symbol === "SOXL" || config.symbol === "QQQM" ? null : config.seo.socialImage ? (
+            {config.symbol === "SOXL" ? null : config.seo.socialImage ? (
               <a
                 href={config.seo.socialImage}
                 download={config.symbol === 'IWM'

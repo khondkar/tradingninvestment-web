@@ -13,5 +13,5 @@ export const qqqmAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   chart:{...qqqAnnualReturnsConfig.chart, id:'qqqm-annual-returns', title:'QQQM annual price returns',
     rangeSubtitleSuffix:'Annual price returns since the first full calendar year.'},
   seo:{title, description, h1:'Invesco NASDAQ 100 ETF (QQQM) Holdings, Returns and Risk',
-    socialTitle:title, socialDescription:description, socialImage:'/images/social/research/qqqm-stock-tni-og.png'},
+    socialTitle:title, socialDescription:description, socialImage:'/images/social/qqqm-recovery-2022-2023.png'},
 }

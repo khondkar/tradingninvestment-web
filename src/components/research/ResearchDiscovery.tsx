@@ -23,9 +23,11 @@ export function ResearchTrail({ path }: { path: string }) {
   const item = researchItems.find((candidate) => candidate.path === path)
   if (!item) return null
   const primary = getItemHubs(item)[0]
+  const collection = item.categories.includes('stock') ? ['stocks', 'Stocks']
+    : item.categories.includes('etf') ? ['etfs', 'ETFs'] : ['indexes', 'Indexes']
   return <nav className="research-article-trail" aria-label="Breadcrumb">
     <a href="/research/">Research</a><span>›</span>
-    <a href={item.categories.includes('stock') ? '/research/stocks/' : '/research/indexes/'}>{item.categories.includes('stock') ? 'Stocks' : 'Indexes'}</a><span>›</span>
+    <a href={`/research/${collection[0]}/`}>{collection[1]}</a><span>›</span>
     {primary && <><a href={primary.path}>{item.symbol === "GS" && primary.path === "/research/stocks/gs/" ? "GS" : primary.title}</a><span>›</span></>}
     <strong>{item.title}</strong>
   </nav>

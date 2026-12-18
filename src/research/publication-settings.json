@@ -65,6 +65,11 @@
   "/gs-stock-returns/": {
     "homepagePlacement": "regular"
   },
+  "/qqqm-stock/": {
+    "homepagePlacement": "regular",
+    "image": "/images/social/qqqm-recovery-2022-2023.png",
+    "socialImageAlt": "A $10,000 investment in QQQM at the end of 2021 fell to $6,697 at the end of 2022 and recovered to $10,305 at the end of 2023, a 3.05% price gain excluding dividends."
+  },
   "/qqq-returns/": {
     "homepagePlacement": "regular"
   },

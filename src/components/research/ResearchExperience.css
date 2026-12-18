@@ -10,7 +10,8 @@
 @media(max-width:760px){.tni-research-experience{padding-left:20px;padding-right:20px}.tni-r-landing .tni-r-hero{padding-top:48px}.tni-r-featured,.tni-r-studies,.tni-r-hubs,.tni-r-sectors{grid-template-columns:1fr}.tni-r-collections{grid-template-columns:1fr 1fr}.tni-r-collections>a{padding:22px 15px!important;border-bottom:1px solid var(--r-line)}.tni-r-collections>a:nth-child(even){border-right:0}.tni-r-collections>a:nth-last-child(-n+2){border-bottom:0}.tni-r-hero h1{font-size:38px;letter-spacing:-1.2px}.tni-r-hero h1.tni-r-journey{font-size:clamp(27px,6.8vw,45px);letter-spacing:-.7px}.tni-r-hero>p{font-size:14px}.tni-r-section-title h2{font-size:25px}.tni-r-section-title{gap:12px;align-items:flex-start}.tni-r-section-title>a,.tni-r-section-title>span{font-size:10px;text-align:right}.tni-r-company-list>a{gap:12px;padding:16px 0}.tni-r-company-list strong{font-size:19px;min-width:0;overflow-wrap:anywhere}.tni-r-company-count{font-size:10px}.tni-r-symbol{width:55px;font-size:10px}.tni-r-toolbar{font-size:11px}.tni-r-toolbar label{gap:5px}.tni-r-toolbar select{max-width:145px;padding:7px}.tni-r-closing{display:block}.tni-r-closing p{margin-top:23px}.tni-r-study-art{height:auto;min-height:190px;aspect-ratio:1.91}.tni-r-hero h1 small{display:block;margin:15px 0 0}.tni-r-search{gap:9px;padding-left:13px}.tni-r-search input{font-size:12px}.tni-r-alphabet button{min-width:36px;min-height:40px}}
 @media(prefers-reduced-motion:reduce){.tni-r-study{transition:none}.tni-r-study:hover{transform:none}}
 
-/* Keep the full timelines and dated values visible without cropping either chart. */
+/* Keep the full timelines and dated values visible without cropping the charts. */
+.tni-r-study[href="/qqqm-stock/"] .tni-r-study-art,
 .tni-r-study[href="/average-stock-market-return/"] .tni-r-study-art,
 .tni-r-study[href="/100-years-dow-jones-industrial-average-djia-events-history-chart/"] .tni-r-study-art {
   height: auto;
@@ -51,6 +52,9 @@
 }
 @media (min-width: 761px) {
   .tni-r-landing .tni-r-featured { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .tni-r-fund-feature .tni-r-study { display: grid; grid-template-columns: 52% minmax(0, 1fr); align-items: center }
+  .tni-r-fund-feature .tni-r-study-art { background: white }
+  .tni-r-fund-feature .tni-r-study-body { border-left: 1px solid var(--r-line) }
 }
 @media (max-width: 980px) {
   .tni-r-latest { grid-template-columns: minmax(0, 1fr) }

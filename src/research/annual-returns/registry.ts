@@ -42,6 +42,7 @@ type AnnualReturnsResearchRegistryBase = {
   config: AnnualReturnsAssetConfig
   featured: boolean
   previewImage?: string
+  additionalEtfSymbols?: string[]
 }
 
 type LegacyPublishedAnnualReturnsResearch = {
@@ -166,6 +167,7 @@ export const annualReturnsResearchRegistry:
     },
     {
       config: qqqmAnnualReturnsConfig,
+      additionalEtfSymbols: ['QQQ', 'IQQQ', 'VUG', 'SCHG'],
       publishAt: "2026-12-17T00:00:00-05:00",
       featured: false,
     },

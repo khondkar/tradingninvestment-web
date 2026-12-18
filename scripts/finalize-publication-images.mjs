@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
+import sharp from 'sharp'
 import { applyArticleImage } from './publication-html.mjs'
 import { localImage } from './publication-assets.mjs'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -38,7 +39,9 @@ try {
     }
     const target = path.join(root,'dist',item.path.slice(1),'index.html')
     if (!fs.existsSync(target)) throw new Error(`Missing published article: ${item.path}`)
-    const html = applyArticleImage(fs.readFileSync(target,'utf8'),`https://tradingninvestment.com${socialImage}`,getPublicationImageAlt(item.path, socialImage))
+    const metadata = await sharp(localImage(path.join(root, 'dist'), socialImage)).metadata()
+    const html = applyArticleImage(fs.readFileSync(target,'utf8'), `https://tradingninvestment.com${socialImage}`,
+      getPublicationImageAlt(item.path, socialImage), metadata)
     fs.writeFileSync(target,html)
     if (item.homepagePlacement === 'none' && home.includes(`href="${item.path}"`)) throw new Error(`Research-only article unexpectedly linked on homepage: ${item.path}`)
     if (expectedHomePaths.has(item.path) && !home.includes(`href="${item.path}"`)) throw new Error(`Required homepage article is absent: ${item.path}`)

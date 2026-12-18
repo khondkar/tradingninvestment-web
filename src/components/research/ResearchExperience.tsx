@@ -102,6 +102,9 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
   const isLanding = hub.view === 'landing'
   const isDirectory = hub.view === 'directory' || hub.view === 'funds'
   const isIndex = hub.view === 'index'
+  const fundFeature = isLanding || hub.path === '/research/etfs/'
+    ? items.find(item => item.path === '/qqqm-stock/')
+    : undefined
   const fundComparisons = hub.view === 'company' && hub.path.startsWith('/research/etfs/')
     ? items.filter(item => item.additionalEtfSymbols?.length)
     : []
@@ -149,6 +152,10 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
           </div>
         </section>}
         {isLanding && <LatestArticles items={items} featured={featured} />}
+        {fundFeature && <section className="tni-r-fund-feature">
+          <SectionTitle title="ETF research" label={isLanding ? 'Browse ETFs' : 'Fund comparison'} href={isLanding ? '/research/etfs/' : undefined} />
+          <StudyCard item={fundFeature} eager />
+        </section>}
         {(isLanding || isIndex) && featured.length > 0 && <section><SectionTitle title={isLanding ? 'A deeper perspective.' : 'Essential perspectives'} label={isLanding ? 'Featured articles' : 'Index-level research'} /><div className="tni-r-featured">{featured.map((item, index) => <StudyCard key={item.path} item={item} eager={index === 0} />)}</div></section>}
         {isLanding && <section><SectionTitle title="Follow your curiosity." label="Explore all research" href="/research/archive/" /><div className="tni-r-collections">{collectionPaths.map((path, index) => <a href={path} key={path}><span>0{index + 1}</span><h3>{collectionNames[index]}</h3><p>{collectionDescriptions[index]}</p><small>Explore collection ↗</small></a>)}</div><div className="tni-r-closing"><h2>Complex markets.<br />Clearer questions.</h2><p>Every path leads to the evidence.<br />Explore by index, company, or the question on your mind.</p></div></section>}
         {hub.view === 'indexes' && <section><SectionTitle title={hub.path === '/research/etfs/' ? 'Two ways to explore funds.' : 'A wider lens.'} /><div className="tni-r-hubs">{children.filter((child) => getHubItems(child).length > 0 && (hub.path !== '/research/etfs/' || ['/research/etfs/regular/', '/research/etfs/leveraged/'].includes(child.path))).map((child) => <HubCard key={child.path} hub={child} label={hub.path === '/research/etfs/' ? `${getResearchCompanies(getHubItems(child), 'etf').length} funds with research` : 'Index intelligence'} />)}</div></section>}

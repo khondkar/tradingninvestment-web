@@ -395,6 +395,13 @@ for (
 
   html = replaceRequired(
     html,
+    /<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/,
+    '<meta property="og:type" content="article" />',
+    `${config.slug} og:type`,
+  )
+
+  html = replaceRequired(
+    html,
     /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
     `<meta name="description" content="${escapeHtml(seoDescription)}" />`,
     `${config.slug} meta description`,

@@ -1,10 +1,23 @@
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-export function applyArticleImage(html, image, alt = '') {
+export function applyArticleImage(html, image, alt = '', metadata = {}) {
   if (!html.includes('</head>')) throw new Error('Missing document head')
   // Remove only image-related social metadata; retain all unrelated metadata.
   html = html.replace(/<meta\b[^>]*>/gi, (tag) => /\b(?:property|name)\s*=\s*["'](?:og:image(?::[^"']*)?|twitter:image(?::[^"']*)?|twitter:card)["']/i.test(tag) ? '' : tag)
-  html = html.replace('</head>', `<meta property="og:image" content="${escape(image)}" />\n<meta name="twitter:image" content="${escape(image)}" />\n<meta name="twitter:card" content="summary_large_image" />\n</head>`)
-  if (alt) html = html.replace('</head>', `<meta property="og:image:alt" content="${escape(alt)}" />\n<meta name="twitter:image:alt" content="${escape(alt)}" />\n</head>`)
+  // Put the verified image near the start of the head, ahead of inline styles.
+  const tags = [`<meta property="og:image" content="${escape(image)}" />`]
+  if (metadata.width && metadata.height) {
+    tags.push(`<meta property="og:image:width" content="${metadata.width}" />`,
+      `<meta property="og:image:height" content="${metadata.height}" />`)
+  }
+  if (metadata.format === 'png') tags.push('<meta property="og:image:type" content="image/png" />')
+  if (alt) tags.push(`<meta property="og:image:alt" content="${escape(alt)}" />`)
+  tags.push('<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:image" content="${escape(image)}" />`)
+  if (alt) tags.push(`<meta name="twitter:image:alt" content="${escape(alt)}" />`)
+  const insert = /<title\b[^>]*>[\s\S]*?<\/title>/i
+  const social = tags.join('\n') + '\n'
+  html = insert.test(html) ? html.replace(insert, title => title + '\n' + social)
+    : html.replace('</head>', () => social + '</head>')
   return html.replace(/(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi, (all,start,text,end) => {
     const data = JSON.parse(text)
     function visit(value) {
