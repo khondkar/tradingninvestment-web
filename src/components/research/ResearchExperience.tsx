@@ -14,9 +14,9 @@ const collectionPaths = ['/research/indexes/', '/research/stocks/', '/research/s
 const collectionNames = ['Indexes', 'Stocks', 'Stock Forecasts', 'ETFs', 'History & Risk', 'Technical Analysis']
 const collectionDescriptions = ['The broad market, in perspective.', 'One company. A deeper understanding.', '15-day stock outlooks from TNI Prediction Lab.', 'Look beneath the fund.', 'Past cycles. Enduring lessons.', 'Patterns, price action, and trading evidence.']
 
-function StudyCard({ item, eager = false, label }: { item: ResearchItem; eager?: boolean; label?: string }) {
+function StudyCard({ item, eager = false }: { item: ResearchItem; eager?: boolean }) {
   const [broken, setBroken] = useState(false)
-  const category = label || researchTopics.find((topic) => topic.id === getResearchTopics(item)[0])?.name || 'Research'
+  const category = researchTopics.find((topic) => topic.id === getResearchTopics(item)[0])?.name || 'Research'
   const image = item.symbol === 'IWM'
     ? '/images/social/research/iwm-returns-tni-og.png'
     : item.image?.startsWith('/') || item.image?.startsWith('https://') ? item.image : undefined
@@ -76,31 +76,43 @@ export function CompanyDirectory({ items, context, query, category = 'stock' }: 
   const [sort, setSort] = useState('name')
   const [page, setPage] = useState(1)
   useEffect(() => { setPage(1) }, [query])
-  const all = getResearchCompanies(items, category)
+  // Include QQQM in this directory only. Its study remains classified as a regular ETF.
+  const benchmark = context === '/research/etfs/leveraged/'
+    ? researchItems.find(item => item.path === '/qqqm-stock/')
+    : undefined
+  const all = getResearchCompanies(benchmark ? [...items, benchmark] : items, category)
   if (category === 'etf') {
     for (const fund of all) {
       const fundHub = getHub(fund.path)
       if (fundHub) fund.count = getHubItems(fundHub).length
     }
   }
-  // QQQM is a comparison for Nasdaq-100 investors, outside the leveraged fund count.
-  const benchmark = context === '/research/etfs/leveraged/'
-    ? researchItems.find(item => item.path === '/qqqm-stock/')
-    : undefined
   const search = query.trim().toLowerCase()
-  const showBenchmark = benchmark && (letter === 'All' || benchmark.name.toUpperCase().startsWith(letter) || benchmark.symbol.startsWith(letter))
-    && `${benchmark.name} ${benchmark.symbol} Nasdaq-100`.toLowerCase().includes(search)
-  const companies = all.filter((company) => (letter === 'All' || company.name.toUpperCase().startsWith(letter)) && `${company.name} ${company.symbol}`.toLowerCase().includes(search))
+  const companies = all.filter(company => {
+    const isBenchmark = company.symbol === benchmark?.symbol
+    const matchesLetter = letter === 'All' || company.name.toUpperCase().startsWith(letter)
+      || (isBenchmark && company.symbol.startsWith(letter))
+    const aliases = isBenchmark ? ' Nasdaq-100 1× Unleveraged' : ''
+    return matchesLetter && `${company.name} ${company.symbol}${aliases}`.toLowerCase().includes(search)
+  })
     .sort((a, b) => sort === 'count' ? b.count - a.count || a.name.localeCompare(b.name) : a.name.localeCompare(b.name))
   const pages = Math.max(1, Math.ceil(companies.length / 25)); const current = Math.min(page, pages)
   return <>
-    {showBenchmark && <aside className="tni-r-fund-feature" aria-label="Unleveraged comparison">
-      <StudyCard item={benchmark} label="Unleveraged Nasdaq-100 comparison" eager />
-    </aside>}
     <div className="tni-r-alphabet" aria-label="Filter companies by first letter">{['All', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((value) => <button key={value} aria-pressed={value === letter} onClick={() => { setLetter(value); setPage(1) }}>{value}</button>)}</div>
-    {(!showBenchmark || companies.length > 0) && <div className="tni-r-toolbar"><span role="status">{companies.length} {category === 'etf' ? (companies.length === 1 ? 'fund' : 'funds') : (companies.length === 1 ? 'company' : 'companies')} with research</span><label>Sort <select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1) }}><option value="name">{category === 'etf' ? 'Fund A-Z' : 'Company A-Z'}</option><option value="count">Most research</option></select></label></div>}
-    <div className="tni-r-company-list">{companies.slice((current - 1) * 25, current * 25).map((company) => <a href={`${company.path}?from=${encodeURIComponent(context)}`} key={company.symbol}><span className="tni-r-symbol">{company.symbol}</span><strong>{company.name}</strong><span className="tni-r-company-count">{company.count} {company.count === 1 ? 'study' : 'studies'}</span><span aria-hidden="true">↗</span></a>)}</div>
-    {!companies.length && !showBenchmark && <div className="tni-r-empty"><p>No matches for your search.</p><button onClick={() => setLetter('All')}>Show all letters</button></div>}
+    <div className="tni-r-toolbar"><span role="status">{companies.length} {category === 'etf' ? (companies.length === 1 ? 'fund' : 'funds') : (companies.length === 1 ? 'company' : 'companies')} with research</span><label>Sort <select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1) }}><option value="name">{category === 'etf' ? 'Fund A-Z' : 'Company A-Z'}</option><option value="count">Most research</option></select></label></div>
+    <div className="tni-r-company-list">
+      {companies.slice((current - 1) * 25, current * 25).map(company => {
+        const comparison = company.symbol === benchmark?.symbol ? benchmark : undefined
+        const href = comparison?.path ?? `${company.path}?from=${encodeURIComponent(context)}`
+        return <a href={href} key={company.symbol}>
+          <span className="tni-r-symbol">{company.symbol}</span>
+          <strong>{company.name}{comparison && <small className="tni-r-exposure">1× — Unleveraged</small>}</strong>
+          <span className="tni-r-company-count">{company.count} {company.count === 1 ? 'study' : 'studies'}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      })}
+    </div>
+    {!companies.length && <div className="tni-r-empty"><p>No matches for your search.</p><button onClick={() => setLetter('All')}>Show all letters</button></div>}
     {pages > 1 && <nav className="tni-r-pagination" aria-label="Company pages"><button disabled={current === 1} onClick={() => setPage(current - 1)}>Previous</button><span>Page {current} of {pages}</span><button disabled={current === pages} onClick={() => setPage(current + 1)}>Next</button></nav>}
   </>
 }

@@ -19,6 +19,13 @@
   aspect-ratio: 1200 / 630;
 }
 
+.tni-r-company-list .tni-r-exposure {
+  display: block;
+  margin-top: 5px;
+  color: #35614c;
+  font: 600 12px/1.4 Arial, sans-serif;
+}
+
 /* Three headline links below the Research landing page search. */
 .tni-r-latest {
   display: grid;
