@@ -1,0 +1,106 @@
+name: Retry delayed market prices
+
+on:
+  schedule:
+    # Tuesday-Saturday UTC covers Monday-Friday New York closes, including Friday night.
+    - cron: '37 3,9 * * 2-6'
+
+# No checkout or data credentials. Dispatch existing validated workflows on main.
+permissions:
+  actions: write
+
+concurrency:
+  group: delayed-market-recovery
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Retry only failed end-of-day data updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+
+          # Only retry the expected data steps, never tests or publication failures.
+          steps = {
+              "update-qqqm.yml": [
+                  "Refresh and verify prices through the latest completed session"
+              ],
+              "update-soxl.yml": [
+                  "Refresh and verify prices through the latest completed session"
+              ],
+              "update-stock-returns.yml": [
+                  "Refresh daily closes, returns and downloads"
+              ],
+              "update-nasdaq-monthly.yml": [
+                  "Refresh Nasdaq Composite constituents and daily comparison",
+                  "Refresh monthly returns, annual returns, and charts"
+              ],
+              "update-tqqq-prices.yml": [
+                  "Refresh through the latest completed Nasdaq session"
+              ],
+              "update-dow-prices.yml": [
+                  "Flag a missed holdings refresh without blocking the Dow close",
+                  "Refresh the latest completed session"
+              ]
+          }
+          repo = os.environ["GITHUB_REPOSITORY"]
+          ny = ZoneInfo("America/New_York")
+          now = datetime.now(ny)
+          day = now.date() if now.hour >= 17 else now.date() - timedelta(days=1)
+          if day.weekday() >= 5 or 9 <= now.hour < 17:
+              print("Outside the overnight recovery window.")
+              raise SystemExit(0)
+          start = datetime(day.year, day.month, day.day, 17, tzinfo=ny)
+
+          def api(path):
+              return json.loads(subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/actions/{path}"], text=True
+              ))
+
+          def stamp(value):
+              return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+          def recover(workflow, allowed):
+              runs = api(f"workflows/{workflow}/runs?branch=main&per_page=20")["workflow_runs"]
+              recent = [r for r in runs if r["event"] in ("schedule", "push", "workflow_dispatch")
+                        and r["head_branch"] == "main" and stamp(r["created_at"]) >= start]
+              if not any(r["event"] == "schedule" for r in recent):
+                  print(workflow, "no evening schedule")
+                  return
+              last = max(recent, key=lambda r: (r["created_at"], r["id"]))
+              if last["status"] != "completed" or last["conclusion"] != "failure":
+                  print(workflow, "latest run", last["status"], last["conclusion"])
+                  return
+              if now - stamp(last["updated_at"]) < timedelta(minutes=30):
+                  print(workflow, "waiting for the data provider")
+                  return
+              jobs = api(f"runs/{last['id']}/jobs?filter=latest")["jobs"]
+              failures = [s["name"] for job in jobs for s in job["steps"]
+                          if s["conclusion"] == "failure"]
+              if not failures or any(name not in allowed for name in failures):
+                  print(workflow, "unrelated failure, leaving for review")
+                  return
+              print(workflow, "retrying after", last["html_url"], "for", day, flush=True)
+              subprocess.run(["gh", "workflow", "run", workflow, "--ref", "main"], check=True)
+
+          failed = []
+          for workflow, allowed in steps.items():
+              try:
+                  recover(workflow, allowed)
+              except (subprocess.CalledProcessError, KeyError, ValueError) as exc:
+                  print(f"::error::{workflow} recovery check failed: {exc}")
+                  failed.append(workflow)
+          if failed:
+              raise SystemExit(1)
+          PY
