@@ -1,3 +1,5 @@
+import { qldAnnualReturnsConfig } from '../research/annual-returns/qld'
+import { uproAnnualReturnsConfig } from '../research/annual-returns/upro'
 import { tqqqAnnualReturnsConfig } from '../research/annual-returns/tqqq'
 import { soxlAnnualReturnsConfig } from '../research/annual-returns/soxl'
 import { nvdlAnnualReturnsConfig } from '../research/annual-returns/nvdl'
@@ -9,5 +11,5 @@ import type { AnnualReturnsAssetConfig } from '../research/annual-returns/types'
 export const scannerResearchProfiles: Record<string, AnnualReturnsAssetConfig> = {
   TQQQ: tqqqAnnualReturnsConfig, SOXL: soxlAnnualReturnsConfig,
   NVDL: nvdlAnnualReturnsConfig, TSLL: tsllAnnualReturnsConfig,
-  AMDL: amdlAnnualReturnsConfig,
+  AMDL: amdlAnnualReturnsConfig, QLD: qldAnnualReturnsConfig, UPRO: uproAnnualReturnsConfig,
 }

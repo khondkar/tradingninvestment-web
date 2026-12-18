@@ -53,10 +53,14 @@ const markup = renderToString(
 )
 
 if (
+  !markup.includes('href="#entry-test"') ||
+  !markup.includes('href="/qqq-qld-tqqq-monthly-vs-dip-vs-200-day-sma/"') ||
   !markup.includes('tni-les-guide-toggle') ||
   !markup.includes('How to use the leveraged ETF scanner') ||
   !markup.includes('Try it: compare TQQQ and SOXL') ||
   !markup.includes('tni-les-featured-history') ||
+  !markup.includes('href="/100-years-dow-jones-industrial-average-djia-events-history-chart/"') ||
+  !markup.includes('href="/average-stock-market-return/"') ||
   !markup.includes('100 Years of Dow Jones History') ||
   !markup.includes('Average Stock Market Return')
 ) {

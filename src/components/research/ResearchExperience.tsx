@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { getHub, getHubItems, getResearchBreadcrumbs, getResearchCompanies, getResearchTopics, researchHubs, researchItems, researchSectors, researchTopics, sortResearch, uniqueResearch, type ResearchHub, type ResearchItem } from '../../research/discovery'
 import { getHubSearch } from '../../research/search-metadata'
 import { getPublicationImageAlt } from '../../research/publication'
+import { EtfMarketLinks, EtfSpotlight } from './EtfSpotlight'
+import { objective, formatTarget } from '../../pages/leveragedTargets'
 import './ResearchExperience.css'
 
 const PAGE_SIZE = 12
@@ -90,29 +92,32 @@ export function CompanyDirectory({ items, context, query, category = 'stock' }: 
   const search = query.trim().toLowerCase()
   const companies = all.filter(company => {
     const isBenchmark = company.symbol === benchmark?.symbol
-    const matchesLetter = letter === 'All' || company.name.toUpperCase().startsWith(letter)
-      || (isBenchmark && company.symbol.startsWith(letter))
+    const fund = benchmark ? objective(company.symbol) : null
+    const matchesLetter = letter === 'All' || (benchmark
+      ? letter === (isBenchmark ? '1×' : fund?.target + '×')
+      : company.name.toUpperCase().startsWith(letter))
     const aliases = isBenchmark ? ' Nasdaq-100 1× Unleveraged' : ''
     return matchesLetter && `${company.name} ${company.symbol}${aliases}`.toLowerCase().includes(search)
   })
     .sort((a, b) => sort === 'count' ? b.count - a.count || a.name.localeCompare(b.name) : a.name.localeCompare(b.name))
   const pages = Math.max(1, Math.ceil(companies.length / 25)); const current = Math.min(page, pages)
   return <>
-    <div className="tni-r-alphabet" aria-label="Filter companies by first letter">{['All', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((value) => <button key={value} aria-pressed={value === letter} onClick={() => { setLetter(value); setPage(1) }}>{value}</button>)}</div>
+    <div className="tni-r-alphabet" aria-label={benchmark ? 'Filter funds by daily multiple' : 'Filter companies by first letter'}>{(benchmark ? ['All', '3×', '2×', '1×'] : ['All', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']).map((value) => <button key={value} aria-pressed={value === letter} onClick={() => { setLetter(value); setPage(1) }}>{value}</button>)}</div>
     <div className="tni-r-toolbar"><span role="status">{companies.length} {category === 'etf' ? (companies.length === 1 ? 'fund' : 'funds') : (companies.length === 1 ? 'company' : 'companies')} with research</span><label>Sort <select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1) }}><option value="name">{category === 'etf' ? 'Fund A-Z' : 'Company A-Z'}</option><option value="count">Most research</option></select></label></div>
     <div className="tni-r-company-list">
       {companies.slice((current - 1) * 25, current * 25).map(company => {
         const comparison = company.symbol === benchmark?.symbol ? benchmark : undefined
+        const fund = benchmark ? objective(company.symbol) : null
         const href = comparison?.path ?? `${company.path}?from=${encodeURIComponent(context)}`
         return <a href={href} key={company.symbol}>
           <span className="tni-r-symbol">{company.symbol}</span>
-          <strong>{company.name}{comparison && <small className="tni-r-exposure">1× — Unleveraged</small>}</strong>
+          <strong>{company.name}{fund && <small className="tni-r-exposure">{formatTarget(fund.target)} daily · {fund.exposure}</small>}{comparison && <small className="tni-r-exposure">1× — Unleveraged</small>}</strong>
           <span className="tni-r-company-count">{company.count} {company.count === 1 ? 'study' : 'studies'}</span>
           <span aria-hidden="true">↗</span>
         </a>
       })}
     </div>
-    {!companies.length && <div className="tni-r-empty"><p>No matches for your search.</p><button onClick={() => setLetter('All')}>Show all letters</button></div>}
+    {!companies.length && <div className="tni-r-empty"><p>No matches for your search.</p><button onClick={() => setLetter('All')}>{benchmark ? 'All multiples' : 'Show all letters'}</button></div>}
     {pages > 1 && <nav className="tni-r-pagination" aria-label="Company pages"><button disabled={current === 1} onClick={() => setPage(current - 1)}>Previous</button><span>Page {current} of {pages}</span><button disabled={current === pages} onClick={() => setPage(current + 1)}>Next</button></nav>}
   </>
 }
@@ -122,6 +127,7 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
   const [from, setFrom] = useState<ResearchHub | undefined>()
   const items = useMemo(() => uniqueResearch(getHubItems(hub)), [hub])
   const children = researchHubs.filter((child) => child.parent === hub.path)
+  const leveraged = hub.path === '/research/etfs/leveraged/'
   const isLanding = hub.view === 'landing'
   const isDirectory = hub.view === 'directory' || hub.view === 'funds'
   const isIndex = hub.view === 'index'
@@ -156,16 +162,35 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
   const featuredPool = isLanding ? items : indexItems
   const featured = uniqueResearch([...featuredPaths.map((path) => featuredPool.find((item) => item.path === path)).filter((item): item is ResearchItem => Boolean(item)), ...sortResearch(featuredPool)]).slice(0, 2)
   const title = hub.view === 'company' ? items.find((item) => item.symbol === hub.symbol)?.name || hub.title : hub.title
-  return <main className={`tni-research-experience ${isLanding ? 'tni-r-landing' : ''}`}>
+  return <main className={`tni-research-experience ${isLanding ? 'tni-r-landing' : leveraged ? 'tni-r-leveraged' : ''}`}>
     <div className="tni-r-inner">
       {!isLanding && <nav className="tni-r-breadcrumbs" aria-label="Breadcrumb">{breadcrumbs.map((crumb, index) => <span key={crumb.path}>{index > 0 && <i aria-hidden="true">/</i>}{index === breadcrumbs.length - 1 ? <span aria-current="page">{crumb.title.replace(/ Stock Intelligence$/, '')}</span> : <a href={crumb.path}>{crumb.title.replace(/ Stock Intelligence$/, '')}</a>}</span>)}</nav>}
-      <header className="tni-r-hero"><span className="tni-r-kicker">{isLanding ? 'Original research & market intelligence' : isIndex ? 'Index intelligence' : hub.view === 'company' ? (hub.path.startsWith('/research/etfs/') ? 'Fund intelligence' : 'Company intelligence') : hub.sector ? 'Sector intelligence' : 'Research collection'}</span>
+      {leveraged && <header className="tni-r-etf-intro">
+        <div>
+          <span className="tni-r-kicker">TradingNInvestment · Research</span>
+          <h1>{title}</h1>
+          <p>Compare drawdowns, recovery times and the effect of daily leverage. Test how much one entry date changed a ten-year result.</p>
+          <nav aria-label="ETF tools"><a href="/research/scanners/leveraged-etf/">Open ETF scanner →</a><a href="/research/scanners/leveraged-etf/#entry-test">Test a missed dip →</a></nav>
+        </div>
+        <EtfSpotlight />
+      </header>}
+      {leveraged && <EtfMarketLinks />}
+      <header className="tni-r-hero">{leveraged ? <h2>Find a fund</h2> : <><span className="tni-r-kicker">{isLanding ? 'Original research & market intelligence' : isIndex ? 'Index intelligence' : hub.view === 'company' ? (hub.path.startsWith('/research/etfs/') ? 'Fund intelligence' : 'Company intelligence') : hub.sector ? 'Sector intelligence' : 'Research collection'}</span>
         {isLanding ? <h1 className="tni-r-journey"><span>Data <b>→</b> Evidence <b>→</b></span><span>Research <b>→</b> <em>Decision</em></span></h1> : <h1>{title}{hub.view === 'company' && <small>{hub.symbol}</small>}</h1>}
-        <p>{isLanding ? 'Explore the market. Understand its history. Find your perspective.' : hub.description}</p>
-        <form className="tni-r-search" action={hub.path} method="get" onSubmit={(event) => { event.preventDefault(); const url = new URL(window.location.href); query.trim() ? url.searchParams.set('q', query.trim()) : url.searchParams.delete('q'); window.history.replaceState(null, '', url) }}><span aria-hidden="true">⌕</span><input aria-label={isDirectory ? (hub.view === 'funds' ? 'Search fund name or ticker' : 'Search company name or ticker') : 'Search published research'} name="q" type="search" placeholder={isDirectory ? (hub.view === 'funds' ? 'Search fund name or ticker' : 'Search company name or ticker') : 'Search a company, index, ticker or topic'} value={query} onChange={(event) => setQuery(event.target.value)} /><button type="submit" aria-label="Search">→</button></form>
+        <p>{isLanding ? 'Explore the market. Understand its history. Find your perspective.' : hub.description}</p></>}
+        <form className="tni-r-search" action={hub.path} method="get" onSubmit={(event) => { event.preventDefault(); const url = new URL(window.location.href); query.trim() ? url.searchParams.set('q', query.trim()) : url.searchParams.delete('q'); if (url.protocol !== 'file:') window.history.replaceState(null, '', url) }}><span aria-hidden="true">⌕</span><input aria-label={isDirectory ? (hub.view === 'funds' ? 'Search fund name or ticker' : 'Search company name or ticker') : 'Search published research'} name="q" type="search" placeholder={isDirectory ? (hub.view === 'funds' ? 'Search fund name or ticker' : 'Search company name or ticker') : 'Search a company, index, ticker or topic'} value={query} onChange={(event) => setQuery(event.target.value)} /><button type="submit" aria-label="Search">→</button></form>
         {isLanding && <div className="tni-r-suggestions">Start with <a href="/research/indexes/sp-500/">S&P 500</a>{getHub('/research/stocks/nvda/') && <a href="/research/stocks/nvda/">NVIDIA</a>}<a href="/research/market-risk/">Drawdowns</a></div>}
       </header>
-      {isDirectory ? <CompanyDirectory items={items} context={hub.path} query={query} category={hub.view === 'funds' ? 'etf' : 'stock'} /> : query.trim() ? <section aria-label="Search results"><SectionTitle title="Search results" /><StudyList items={filtered} /></section> : <>
+      {leveraged ? <>
+        <CompanyDirectory items={items} context={hub.path} query={query} category="etf" />
+        <section className="tni-r-etf-papers" aria-labelledby="etf-studies">
+          <h2 id="etf-studies">Studies &amp; backtests</h2>
+          {sortResearch(filtered).map(item => <a key={item.path} href={item.path}>
+            <span>{item.symbol || 'Study'}</span><strong>{item.title.split(' | ')[0]}</strong><span aria-hidden="true">↗</span>
+          </a>)}
+          {!filtered.length && <p>No matching studies. Try a different fund or topic.</p>}
+        </section>
+      </> : isDirectory ? <CompanyDirectory items={items} context={hub.path} query={query} category={hub.view === 'funds' ? 'etf' : 'stock'} /> : query.trim() ? <section aria-label="Search results"><SectionTitle title="Search results" /><StudyList items={filtered} /></section> : <>
         {(hub.path === '/research/trading/' || hub.path === '/research/trading/candlestick-patterns/') && items.length > 0 && <section>
           <SectionTitle title="Published research." label="Technical analysis" />
           <div className="tni-r-studies">

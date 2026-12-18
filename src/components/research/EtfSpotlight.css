@@ -1,0 +1,80 @@
+.tni-etf-study{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:24px;background:#102d32;color:#fff!important;text-decoration:none!important;padding:23px 26px;border-radius:14px;font:14px/1.4 'Segoe UI',Arial,sans-serif;min-width:0;text-align:left}
+.tni-etf-study:hover{background:#153b40}
+.tni-etf-study>div>span{display:block;color:#86dfc7;font-size:10px;font-weight:750;letter-spacing:1.45px}
+.tni-etf-study>div>strong{display:block;font:500 23px/1.14 Georgia,serif;margin:8px 0 5px;color:white;letter-spacing:-.5px}
+.tni-etf-study>div>small{display:block;color:#cadcde;font-size:12px}
+.tni-etf-study>div>b{display:block;color:#8de4c6;font-size:13px;margin-top:13px}
+.tni-etf-study>div>b span{margin-left:5px}
+.tni-etf-study .tni-etf-visual{border-left:1px solid #365055;padding-left:22px}
+.tni-etf-study .tni-etf-visual>span{color:#b2ccce;font-size:9px}
+.tni-etf-visual>div{display:grid;grid-template-columns:69px 1fr 18px;align-items:center;gap:7px;margin-top:10px;font-size:11.5px;color:#edf9fa}
+.tni-etf-visual>div>i{background:#315055;display:block;border-radius:2px}
+.tni-etf-visual i i{min-width:2px;display:block;height:9px;background:#70dbb8;border-radius:2px}
+.tni-etf-visual>div:nth-of-type(2) i i{background:#ffbe73}
+.tni-etf-visual>div:nth-of-type(3) i i{background:#abbeff}
+.tni-etf-visual b{font-size:14px;text-align:right}
+@media(max-width:580px){.tni-etf-study{grid-template-columns:1fr;gap:16px;padding:20px}.tni-etf-study .tni-etf-visual{padding-left:0;border:0}.tni-etf-study .tni-etf-visual>div{margin-top:4px}}
+.tni-etf-study>div>strong{text-wrap:balance}
+.tni-research-experience.tni-r-leveraged{--r-ink:#122d36;--r-muted:#516c74;--r-gold:#006856;--r-line:#d9e4e5;background:#f6f8f9;font-family:'Segoe UI',Arial,sans-serif}
+.tni-r-leveraged .tni-r-inner{max-width:1240px}
+.tni-r-etf-intro{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:36px;padding:33px 0;border-bottom:1px solid var(--r-line)}
+.tni-r-etf-intro h1{font:600 clamp(35px,3.6vw,46px)/1.12 Georgia,serif;letter-spacing:-.045em;margin:7px 0 10px;color:var(--r-ink)}
+.tni-r-etf-intro p{font-size:15px;max-width:545px;line-height:1.5;color:var(--r-muted);margin:0}
+.tni-r-etf-intro nav{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;margin-top:18px}
+.tni-r-etf-intro nav a{font-size:14px;color:var(--r-gold);font-weight:650}
+.tni-r-etf-intro nav a:first-child{color:white;background:var(--r-gold);padding:9px 16px;border-radius:8px}
+.tni-r-etf-intro nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.tni-r-leveraged .tni-r-hero{display:flex;align-items:center;gap:24px;padding:26px 0 0}
+.tni-r-leveraged h2{font:600 29px/1.18 Georgia,serif;letter-spacing:-.03em;margin:0}
+.tni-r-leveraged .tni-r-search{padding:5px 6px 5px 16px;flex:1;max-width:490px;margin:0;border:1px solid var(--r-line);border-radius:9px}
+.tni-r-leveraged .tni-r-search button{background:var(--r-ink)}
+.tni-r-leveraged .tni-r-alphabet{gap:6px;border:0;padding-bottom:0}
+.tni-r-leveraged .tni-r-alphabet button{padding:5px 15px;font-size:14px;font-weight:600;border:1px solid var(--r-line)}
+.tni-r-leveraged .tni-r-toolbar{margin:14px 0;font-size:13px}
+.tni-r-leveraged .tni-r-company-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tni-r-leveraged .tni-r-company-list>a{gap:14px;padding:16px;border:1px solid var(--r-line);border-radius:9px;background:white}
+.tni-r-leveraged .tni-r-company-list>a:hover,.tni-r-etf-papers a:hover{background:#ebf6f1}
+.tni-r-leveraged .tni-r-symbol{background:#e4f3ef;color:#096754;font-size:13px}
+.tni-r-leveraged .tni-r-company-list strong{font:600 15px/1.3 'Segoe UI',Arial,sans-serif}
+.tni-r-leveraged .tni-r-company-list .tni-r-exposure{display:block;color:var(--r-muted);font:400 12px/1.4 'Segoe UI',sans-serif;margin:4px 0 0}
+.tni-r-leveraged .tni-r-company-count{white-space:nowrap;margin-left:auto}
+.tni-r-leveraged .tni-r-etf-papers{padding-top:36px;margin-top:0}
+.tni-r-etf-papers h2{padding-bottom:14px}
+.tni-r-etf-papers a{display:flex;gap:16px;align-items:center;padding:15px 10px;font-size:15px;line-height:1.4;border-top:1px solid var(--r-line)}
+.tni-r-etf-papers a span{font-size:12px;font-weight:700;color:var(--r-gold);min-width:60px}
+.tni-r-etf-papers a span:last-child{margin-left:auto;text-align:right;min-width:16px}
+@media(max-width:1000px){
+ .tni-r-etf-intro{grid-template-columns:1fr;gap:20px;padding:20px 0}
+ .tni-r-leveraged .tni-r-company-list{grid-template-columns:1fr}
+ .tni-r-etf-intro p{max-width:720px}
+}
+@media(max-width:640px){
+ .tni-research-experience.tni-r-leveraged{padding:0 14px 40px}
+ .tni-r-leveraged .tni-r-hero{display:block;padding:17px 0 0}
+ .tni-r-leveraged .tni-r-search{margin:12px 0 0}
+ .tni-r-leveraged .tni-r-company-list>a{gap:10px;padding:13px 10px}
+ .tni-r-leveraged .tni-r-company-list strong{font-size:13px}
+ .tni-r-leveraged .tni-r-company-list>a>span:last-child{display:none}
+ .tni-r-leveraged .tni-r-toolbar{font-size:11px;gap:6px}
+ .tni-r-leveraged .tni-r-symbol{font-size:11px;width:48px}
+ .tni-r-etf-intro nav{gap:12px}
+ .tni-r-etf-intro nav a{font-size:13px}
+ .tni-r-etf-papers a{gap:9px;padding:14px 3px;font-size:14px}
+ .tni-r-etf-papers a span{min-width:40px;font-size:10px}
+}
+.tni-etf-history{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;font:600 14px/1.4 'Segoe UI',Arial,sans-serif;padding:12px 0}
+.tni-etf-history>span{font-size:11px;color:#506871;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.tni-etf-history>a{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0}
+.tni-r-leveraged .tni-etf-history>a,.etf-desk .tni-etf-history>a{color:#006753}
+.tni-etf-history>a:hover{text-decoration:underline;text-underline-offset:3px}
+.tni-etf-history>a>span{font-size:15px}
+.tni-r-leveraged .tni-etf-history{border-bottom:1px solid #dae3e4}
+.ed-inner .ed-lead{margin-bottom:5px}
+.ed-lead+.tni-etf-history{margin-bottom:5px}
+.es .tni-etf-history{border-top:1px solid var(--ed-line)}
+@media(max-width:760px){
+ .tni-etf-history{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13px;padding:9px 0}
+ .tni-etf-history>span{display:none}
+ .tni-etf-history>a{gap:5px;align-self:stretch}
+ .tni-etf-history>a+a{border-left:1px solid #cad8db;padding-left:14px}
+}

@@ -1,0 +1,79 @@
+.es{max-width:1140px;margin:0 auto;font-variant-numeric:tabular-nums}
+.es .es-back,.es-end,.es-result>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.es .es-back{font-weight:650;font-size:13px;flex-wrap:wrap}
+.es .es-back button{color:var(--ed-green);padding:5px 0}
+.es header{display:flex;align-items:center;gap:28px;justify-content:space-between;margin:24px 0}
+.es p{margin:7px 0 0;line-height:1.55;color:var(--ed-muted)}
+.es header p{font-size:15px;max-width:620px}
+.es h1,.es h2{color:var(--ed-ink);font:600 clamp(32px,3.7cqw,48px)/1.13 Georgia,serif;letter-spacing:-.045em;margin:8px 0 0}
+.es h2{font-size:clamp(22px,2.5cqw,28px);letter-spacing:-.03em;margin:0}
+.es-choice{display:flex;gap:12px;flex:none}
+.es-choice label{display:grid;gap:7px;color:var(--ed-muted);font-size:12px;font-weight:650}
+.es-choice select{border:1px solid #bccdce;border-radius:8px;padding:0 11px;height:44px;font-size:15px;min-width:136px;color:#112e36;background:white}
+.es-choice label+label select{min-width:181px}
+.es-grid,.es-detail{display:grid;grid-template-columns:34% minmax(0,1fr);gap:18px}
+.es-grid>div,.es-detail{border:1px solid var(--ed-line);background:#fff;border-radius:15px;padding:26px 30px}
+.es-grid .es-score{color:white;background:#103539;border-color:#103539;display:flex;flex-direction:column;justify-content:center}
+.es-score .ed-eyebrow{color:#a6e1cc}
+.es-score>div{display:flex;align-items:center;gap:17px;margin:14px 0 1px;font:600 clamp(58px,6.5cqw,80px)/1.03 'Segoe UI',sans-serif;letter-spacing:-.055em}
+.es-score>div span{font-weight:300;font-size:.58em;color:#93bcb9}
+.es-score strong+span+strong{color:#f9bf72}
+.es .es-score p{color:#d8ebe8;font-size:14px}
+.es .es-score p+p{padding-top:13px;margin-top:14px;border-top:1px solid #38605f}
+.es-score b{color:white}
+.es-legend,.es-legend span{display:flex;align-items:center;gap:6px}
+.es-legend{margin:12px 0 17px;gap:8px 18px;flex-wrap:wrap;color:var(--ed-muted);font-size:12px}
+.es-legend i{width:10px;height:10px;border-radius:2px}
+.es-w0{background:#128374}
+.es-w1{background:#ed9639}
+.es-w2{background:#5756b6}
+.es-line{margin:12px 0 0;font-weight:600;font-size:13px}
+.es-lanes{display:grid;grid-template-columns:repeat(82,minmax(0,1fr));gap:2px;margin-top:5px}
+.es-lanes{cursor:pointer}
+.es-lanes i{height:26px;border-radius:1.5px}
+.es-lanes i:hover{outline:2px solid #101f33}
+.es-result .ed-up{color:var(--ed-green)}
+.es-result .ed-loss{color:var(--ed-red)}
+.es-score b{white-space:nowrap}
+.es h1,.es h2,.es .es-score p{text-wrap:balance}
+.es-focus{outline:2px solid #101f33;outline-offset:1px}
+.es-end{font-size:11px;margin-top:5px;color:var(--ed-muted)}
+.es .es-matrix p{font-size:12px;margin-top:12px}
+.es-detail{margin:18px 0;align-items:center;gap:6%;grid-template-columns:32% minmax(0,1fr)}
+.es-detail h2{font-size:clamp(20px,2.1cqw,26px);margin:7px 0 14px}
+.es-detail input{cursor:pointer;margin:0;width:100%;accent-color:var(--ed-green)}
+.es-detail p{font-size:13px}
+.es-detail b{color:var(--ed-ink)}
+.es-result{font-weight:600;font-size:14px}
+.es-result strong{font-size:18px}
+.es-result+.es-result{margin-top:10px}
+.es-result small{display:block;text-align:right;font-size:12px;font-weight:500}
+.es-bar{background:#edf2f2;height:9px;border-radius:3px;margin:5px 0}
+.es-bar i{display:block;height:100%;border-radius:inherit}
+.es .es-back .ed-btn{padding:8px 14px;background:white;border:1px solid #c9d9db;border-radius:7px}
+.es details{margin-top:17px;border-top:1px solid var(--ed-line);padding:14px 0}
+.es summary{font-weight:650}
+@container etf (max-width:940px){
+ .es-grid>div,.es-detail{padding:20px}
+ .es header{display:block}
+ .es-choice{margin-top:18px}
+ .es header p{max-width:680px}
+ .es-lanes{gap:1px}
+ .es-lanes i{border-radius:0}
+}
+@container etf (max-width:740px){
+ .es-grid,.es-detail{grid-template-columns:minmax(0,1fr);gap:14px}
+ .es-detail>div+div{padding-top:13px;border-top:1px solid var(--ed-line)}
+ .es-detail{margin:14px 0}
+ .es .es-score p+p{margin-top:10px;padding-top:10px}
+ .es-score>div{margin-top:7px}
+ .es .es-back{font-size:12px}
+ .es header{margin:15px 0}
+ .es header p{font-size:14px}
+ .es-choice{display:grid;grid-template-columns:2fr 3fr;gap:8px}
+ .es-choice select,.es-choice label+label select{width:100%;min-width:0;font-size:14px;padding:0 5px}
+ .es-legend{gap:6px 12px;margin:10px 0}
+ .es .es-matrix{padding:17px}
+ .es-lanes i{height:23px}
+ .es .ed-eyebrow{font-size:10px}
+}

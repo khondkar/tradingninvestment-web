@@ -61,6 +61,7 @@ try {
 const { researchHubs, researchItems, getItemHubs, getRelatedItems } = graph
 const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const link = (url, label) => `<a href="${escape(url)}">${escape(label)}</a>`
+const etfStyles = fs.readFileSync(path.join(root, 'src/components/research/EtfSpotlight.css'), 'utf8')
 const researchStyles = fs.readFileSync(path.join(root, 'src/components/research/ResearchExperience.css'), 'utf8')
 
 for (const hub of researchHubs) {
@@ -68,7 +69,7 @@ for (const hub of researchHubs) {
   const markup = renderToString(React.createElement(App, { pathname: hub.path }))
   const { title, description } = getHubSearch(hub)
   let html = template
-    .replace('</head>', `<style id="tni-research-initial-styles">${researchStyles}</style></head>`)
+    .replace('</head>', `<style id="tni-research-initial-styles">${researchStyles}${hub.path === '/research/etfs/leveraged/' ? etfStyles : ''}</style></head>`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(title)}</title>`)
     .replace(/(<meta\s+name="description"\s+content=")[^"]*("\s*\/>)/, `$1${escape(description)}$2`)
     .replace(/(<meta\s+property="og:title"\s+content=")[^"]*("\s*\/>)/, `$1${escape(title)}$2`)

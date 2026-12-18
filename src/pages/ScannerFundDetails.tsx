@@ -7,13 +7,14 @@ const pct = (n: number | null | undefined) => typeof n === 'number' && Number.is
 const date = (s?: string | null) => s || 'Date not recorded'
 const row = (label: string, value: string | number) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
 
-export default function ScannerFundDetails({ ticker }: { ticker: string }) {
+export default function ScannerFundDetails({ ticker,profileOnly=false }: { ticker: string;profileOnly?:boolean }) {
   const config = scannerResearchProfiles[ticker]
   const fund = config?.leveragedEtf
   const [data, setData] = useState<LeveragedEtfResearchData | undefined>(() => getLeveragedEtfResearchData(ticker))
   const [error, setError] = useState(false)
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
+    if(profileOnly)return
     let active = true
     setError(false)
     loadResearchData('leveraged', ticker).then(() => {
@@ -23,7 +24,7 @@ export default function ScannerFundDetails({ ticker }: { ticker: string }) {
       if (!result) setError(true)
     }).catch(() => { if (active) setError(true) })
     return () => { active = false }
-  }, [ticker, attempt])
+  }, [ticker, attempt, profileOnly])
   if (!fund) return null
   const annual = data?.annualReturns
   const summary = annual?.summary
@@ -37,9 +38,9 @@ export default function ScannerFundDetails({ ticker }: { ticker: string }) {
     <p>{fund.dailyObjective}</p>
     {fund.structureSummary && <p>{fund.structureSummary}</p>}
     {fund.compositionNotes?.length ? <details className="tni-les-nested"><summary>Structure & leverage history</summary><ul>{fund.compositionNotes.map(n=><li key={n}>{n}</li>)}</ul></details> : null}
-    {!data && !error && <p role="status">Loading saved performance data…</p>}
+    {!profileOnly && !data && !error && <p role="status">Loading saved performance data…</p>}
     {error && <div role="alert"><p>Saved performance data could not load.</p><button type="button" onClick={()=>setAttempt(n=>n+1)}>Retry data</button></div>}
-    {data && <>
+    {!profileOnly && data && <>
       {latest && <><h4>{latest.year} YTD snapshot</h4><p>Returns through {date(latest.data_through)}.</p><dl>{row('Price return',pct(latest.price_return))}{row('Total return',pct(latest.total_return))}</dl></>}
       {summary && <><h4>Completed calendar years</h4><p>{summary.start_year}–{summary.end_year} · {summary.completed_years_analyzed} complete years · Price returns</p><dl>
         {row('Positive / negative years',`${summary.positive_years} / ${summary.negative_years}`)}
