@@ -1,0 +1,60 @@
+name: Update SQQQ holdings, closing prices and five-fund comparison
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Morning holdings refresh and after-close price refresh (UTC).
+    - cron: '37 13,23 * * 1-5'
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/update-sqqq.yml
+      - scripts/update_sqqq.py
+      - scripts/refresh-sqqq.mjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sqqq-return-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'pandas-market-calendars>=5,<6'
+      - run: npm ci
+      - name: Refresh and verify prices through the latest completed session
+        run: |
+          for delay in 0 30 90; do
+            sleep "$delay"
+            if npm run update:sqqq; then exit 0; fi
+          done
+          exit 1
+      - name: Publish only the verified SQQQ files
+        run: |
+          git add src/data/market/sqqq/{daily.csv,rates.csv,snapshot.json} public/data/sqqq-annual-returns.csv \
+            src/data/charts/sqqq{AnnualReturns,BenchmarkAnnualReturns,ReturnMethods}.json src/performance/generated/leveraged-SQQQ.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "TNI Research Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Refresh SQQQ holdings and returns through $EXPECTED_CLOSE"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1

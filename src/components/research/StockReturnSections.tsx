@@ -69,7 +69,7 @@ export function GoldmanSachsReturnsStudy({ study, methods }: Pick<Measures, 'stu
   </section>
 }
 
-export function AdjustedSection({ config, methods, study, method, downloads }: Measures & {method: Method, downloads?: ReactNode}) {
+export function AdjustedSection({ config, methods, study, method, downloads, children }: Measures & {method: Method, downloads?: ReactNode, children?: ReactNode}) {
   const prefix = config.symbol.toLowerCase()
   const id = sectionIds(prefix)[method]
   const real = method === 'real'
@@ -100,6 +100,7 @@ export function AdjustedSection({ config, methods, study, method, downloads }: M
     <ReturnStatistics method={method} rows={history} through={through} />
     <ReturnChart method={method} history={history} showYearOptions />
     {downloads}
+    {children}
     <h3>{real ? 'Purchasing power by year' : 'Price and total returns by year'}</h3>
     <ReturnTable method={method} history={recent} caption={'Recent years through ' + through} />
     {older.length > 0 && <details><summary>Show earlier years, {older.at(-1)!.year}–{older[0].year}</summary>

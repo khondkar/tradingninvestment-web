@@ -28,6 +28,9 @@ try {
   const nasdaq = JSON.parse(fs.readFileSync(path.join(root, 'src/data/charts/nasdaqAnnualReturns.json'), 'utf8'))
   await renderCard('/nasdaq-historical-annual-returns/', nasdaqDistributionCard(nasdaq.data, nasdaq.summary.end_year))
 
+  const { sqqqCard } = await vite.ssrLoadModule('/scripts/sqqq-card.ts')
+  await renderCard('/sqqq-etf/', sqqqCard(fs.readFileSync(path.join(root,'src/data/market/sqqq/daily.csv'),'utf8')))
+
   const { qqqmRecoveryCard } = await vite.ssrLoadModule('/scripts/qqqm-recovery-card.ts')
   const qqqm = fs.readFileSync(path.join(root, 'src/data/market/qqqm/daily.csv'), 'utf8')
   await renderCard('/qqqm-stock/', qqqmRecoveryCard(qqqm))

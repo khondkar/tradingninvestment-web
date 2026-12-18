@@ -21,6 +21,7 @@ import featuredArticles from './featuredArticles.json'
 const HomeSearch = lazy(() => import('./HomeSearch'))
 const videoTitle = 'TQQQ vs. QLD vs. QQQ. Who won 40 backtests?'
 const coreReading: string[][] = [
+  ['/sqqq-etf/', 'SQQQ vs. QQQ, TQQQ, PSQ and QID — when did the inverse fund lose?'],
   ['/qqqm-stock/', 'QQQM vs. QQQ, IQQQ, VUG and SCHG — holdings, returns and risk'],
   [
     '/new-iphone-release-apple-stock-price-history/',

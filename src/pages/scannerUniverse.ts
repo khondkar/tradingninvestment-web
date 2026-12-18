@@ -57,7 +57,7 @@ export type SortKey='ticker'|'target'|'exposure'|'price'|'volume'|'change'|'aum'
 export const dailyFunds=universe.filter(f=>f.target!=null)
 export const filters = {q:'', side:'All',factor:'',group:'',issuer:'',current:false,covered:false,minVol:'',minAssets:'',pool:'daily',sort:'research' as SortKey,desc:true}
 export type Screen=typeof filters
-export const pinned=['TQQQ','SOXL','QLD','UPRO','NVDL','TSLL','AMDL','SNXX']
+export const pinned=['TQQQ','SOXL','SQQQ','QLD','UPRO','NVDL','TSLL','AMDL','SNXX']
 export function matches(screen:Screen){
   const terms=screen.q.trim().split(/\s+/).filter(Boolean)
   const found=universe.filter(f=>{

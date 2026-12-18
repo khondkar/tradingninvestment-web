@@ -1,0 +1,29 @@
+.sq-study{margin:22px 0 16px;padding:clamp(12px,2.6vw,26px);background:#fff;border:1px solid #cbdbea;border-radius:14px;box-shadow:0 3px 10px #16396d08;color:#132f51;font-variant-numeric:tabular-nums}
+.sq-label{font-size:clamp(16px,1.8vw,20px);font-weight:750;line-height:1.35}
+.sq-horizons{display:grid;gap:5px;margin:14px -6px 16px}
+.sq-horizons button{display:grid;width:100%;grid-template-columns:5.4em 1fr 4.2em;align-items:center;text-align:left;border:1px solid transparent;border-radius:8px;background:transparent;color:#294662;padding:10px 8px;gap:12px;cursor:pointer;font:inherit;font-size:16px;font-weight:650}
+.sq-horizons button:hover{background:#f3f7fd}
+.sq-horizons button[aria-pressed=true]{background:#edf5ff;color:#104f91;border-color:#86afdf}
+.sq-track,.sq-portfolio span:nth-child(2){display:flex;height:13px;overflow:hidden;border-radius:3px;background:#eaf0f5}
+.sq-track i,.sq-portfolio i{display:block;background:#a4352a;border-radius:3px}
+.sq-horizons button[aria-pressed=true] i{background:#1b60ab}
+.sq-horizons button[aria-pressed=true] .sq-track{background:#dbe7f6}
+.sq-horizons strong,.sq-portfolio strong{text-align:right}
+.sq-summary{border-top:1px solid #dce5ee;padding-top:14px;font-size:16px;line-height:1.58}
+.sq-example{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 12px;font-size:16px;color:#173551}
+.sq-example label{display:grid;gap:5px;font-weight:650;max-width:100%}
+.sq-example select{font:inherit;font-weight:500;padding:9px;border:1px solid #91aac0;border-radius:7px;color:#143d68;background:white;max-width:100%;min-width:0}
+.sq-example b{color:#a4352a}
+.sq-method{margin:20px 0 36px}
+.sq-method summary{cursor:pointer;font-weight:700;color:#155698}
+.sq-portfolio>div{display:grid;align-items:center;grid-template-columns:minmax(0,1.2fr) 1fr 5em;gap:20px;border-bottom:1px solid #dfebf4;padding:12px 0;font-size:15px;line-height:1.4}
+.sq-portfolio span:first-child{font-size:14px;overflow-wrap:anywhere}
+.sq-portfolio span:nth-child(2){justify-content:flex-end}
+.sq-portfolio i{background:#37689c}
+.sq-portfolio strong{font-variant-numeric:tabular-nums}
+@media(max-width:580px){
+  .sq-horizons button{font-size:14px;grid-template-columns:4.8em 1fr 3.7em;gap:6px;padding:11px 5px}
+  .sq-portfolio>div{gap:7px;grid-template-columns:minmax(0,1fr) 20% 4.4em;font-size:14px}
+  .sq-portfolio span:first-child{font-size:12px}
+  .sq-example,.sq-example label{font-size:14px}
+}

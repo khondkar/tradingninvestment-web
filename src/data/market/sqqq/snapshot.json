@@ -1,0 +1,59 @@
+{
+  "through": "2026-12-18",
+  "cpiThrough": "2026-11-30",
+  "volume50": {
+    "SQQQ": 60064588,
+    "PSQ": 19032932,
+    "QID": 7398940,
+    "QQQ": 51177407,
+    "TQQQ": 94013833
+  },
+  "asOf": "2026-12-17",
+  "fee": 0.94,
+  "exposure": [
+    {
+      "label": "NASDAQ 100 INDEX SWAP GOLDMAN SACHS INTERNATIONAL",
+      "weight": -36.43
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP BANK OF AMERICA NA",
+      "weight": -33.87
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP UBS AG",
+      "weight": -33.81
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP BNP PARIBAS",
+      "weight": -31.98
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP SOCIETE GENERALE",
+      "weight": -30.31
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP MORGAN STANLEY & CO. INTERNATIONAL PLC",
+      "weight": -30.21
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP NOMURA CAPITAL",
+      "weight": -28.75
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP JPMORGAN CHASE BANK NA",
+      "weight": -21.61
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP CITIBANK NA",
+      "weight": -20.46
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP BARCLAYS CAPITAL",
+      "weight": -16.56
+    },
+    {
+      "label": "NASDAQ 100 E-MINI EQUITY INDEX 19/MAR/2027 NQH7 INDEX",
+      "weight": -16.02
+    }
+  ]
+}

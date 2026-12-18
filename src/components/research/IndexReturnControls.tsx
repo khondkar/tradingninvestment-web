@@ -25,7 +25,7 @@ const tabs = [
 ] as const
 
 export function IndexNavigation({prefix, name, holdings = false, risk, compare, video}: {prefix: string, name: string, holdings?: boolean, risk?: boolean, compare?: string, video?: string}) {
-  const holdingsTab = { key: 'holdings', title: 'Holdings', detail: prefix === 'dow' ? 'All 30 stocks' : 'Top 10 stocks' } as const
+  const holdingsTab = { key: 'holdings', title: prefix === 'sqqq' ? 'Exposure' : 'Holdings', detail: prefix === 'sqqq' ? 'Holdings & test' : prefix === 'dow' ? 'All 30 stocks' : 'Top 10 stocks' } as const
   const sections = {...sectionIds(prefix), holdings: prefix + '-holdings', risk: prefix + '-risk', compare: prefix + '-compare', video: prefix + '-video'}
   const visibleTabs = [...(holdings ? [holdingsTab] : []), ...tabs.slice(0,3),
     ...(risk ? [{key:'risk' as const, title:'Risk', detail:'Volatility & ratios'}] : []),
@@ -80,7 +80,7 @@ export function IndexNavigation({prefix, name, holdings = false, risk, compare, 
   </>
 }
 
-export const pct = (n?: number) => n == null ? '—' : new Intl.NumberFormat('en-US', {
+export const pct = (n?: number) => n == null ? '—' : n>-100 && n<-99.995 ? n.toFixed(5)+'%' : new Intl.NumberFormat('en-US', {
   style: 'percent', signDisplay: 'exceptZero', minimumFractionDigits: 2, maximumFractionDigits: 2,
 }).format(n / 100)
 const periodLabel = (row: Row) => row.partial ? row.year + ' YTD' : String(row.year)

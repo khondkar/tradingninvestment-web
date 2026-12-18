@@ -27,7 +27,7 @@ export function MarketTools({ticker, miniLabTicker, showMiniLab = Boolean(miniLa
   )
 }
 
-export function declineDownloads(asset:'SOXL'|'Nasdaq'|'QQQM'|'Dow', page?:string) {
+export function declineDownloads(asset:'SOXL'|'Nasdaq'|'QQQM'|'SQQQ'|'Dow', page?:string) {
   const index = asset === 'Nasdaq' || asset === 'Dow'
   const name = asset === 'Nasdaq' ? 'Nasdaq Composite' : asset === 'Dow' ? 'Dow Jones Industrial Average' : asset
   return function riskDownloads(points:[string, number, number][], base?:number) {
@@ -37,7 +37,7 @@ export function declineDownloads(asset:'SOXL'|'Nasdaq'|'QQQM'|'Dow', page?:strin
     const value = (row:typeof first) => base ? row[1]/base*100 : row[2]
     const low = points.reduce((a,b)=>value(b)<value(a) ? b : a)
     const summary = [['Milestone','Date','Close',measure],
-      ...[first,low,last].map((row,i)=>[['Start','Low','End'][i],date(row[0]),(index ? '' : '$')+row[1].toFixed(2),value(row).toFixed(2)+'%'])]
+      ...[first,low,last].map((row,i)=>[['Start','Low','End'][i],date(row[0]),(index ? '' : '$')+row[1].toFixed(2),value(row).toFixed(asset==='SQQQ'?5:2)+'%'])]
     return <SoxlDownloads page={page} filename={asset+'-'+title+'-'+first[0]+'-'+last[0]} report={()=>({
       title:asset+'   /   ' + title,
       subtitle:date(first[0])+' – '+date(last[0])+'   /   '+measure,

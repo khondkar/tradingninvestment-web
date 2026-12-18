@@ -17,19 +17,19 @@ const round = n => +n.toFixed(2)
 const change = (first, last) => round((last / first - 1) * 100)
 
 // Archive only published observations. Bond and equity market holidays differ.
-export function treasuryHistory(text, through, prior = '') {
+export function treasuryHistory(text, through, prior = '', start = '2010-03-01') {
   const [header, ...lines] = text.trim().split(/\r?\n/)
   if (header !== 'observation_date,DGS3MO') throw Error('Expected FRED DGS3MO')
   const observations = new Map()
   for (const line of lines) {
     const [date, rate, ...rest] = line.split(',')
-    if (date < '2010-03-01' || date > through || rate === '' || rate === '.') continue
+    if (date < start || date > through || rate === '' || rate === '.') continue
     if (rest.length || iso(date) !== date || observations.has(date) || !Number.isFinite(+rate) || +rate < -5 || +rate > 50)
       throw Error('Invalid DGS3MO observation on ' + date)
     observations.set(date, +rate)
   }
   const dates = [...observations.keys()]
-  if (!dates.length || dates[0] > '2010-03-11' || dates.some((d,i) => i && (d <= dates[i-1] || Date.parse(d)-Date.parse(dates[i-1]) > 7*86400000)))
+  if (!dates.length || Date.parse(dates[0]) - Date.parse(start) > 10 * 86400000 || dates.some((d,i) => i && (d <= dates[i-1] || Date.parse(d)-Date.parse(dates[i-1]) > 7*86400000)))
     throw Error('Incomplete DGS3MO history')
   if (prior.trim().split(/\r?\n/).slice(1).some(row => !observations.has(row.slice(0,10))))
     throw Error('Missing previously published yields')

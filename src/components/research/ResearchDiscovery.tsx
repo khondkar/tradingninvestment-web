@@ -28,6 +28,8 @@ export function ResearchTrail({ path }: { path: string }) {
   return <nav className="research-article-trail" aria-label="Breadcrumb">
     <a href="/research/">Research</a><span>›</span>
     <a href={`/research/${collection[0]}/`}>{collection[1]}</a><span>›</span>
+    {item.categories.includes('leveraged-etf') && primary?.path !== '/research/etfs/leveraged/' &&
+      <><a href="/research/etfs/leveraged/">Leveraged ETFs</a><span>›</span></>}
     {primary && <><a href={primary.path}>{item.symbol === "GS" && primary.path === "/research/stocks/gs/" ? "GS" : primary.title}</a><span>›</span></>}
     <strong>{item.title}</strong>
   </nav>

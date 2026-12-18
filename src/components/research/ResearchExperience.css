@@ -11,6 +11,13 @@
 @media(prefers-reduced-motion:reduce){.tni-r-study{transition:none}.tni-r-study:hover{transform:none}}
 
 /* Keep the full timelines and dated values visible without cropping the charts. */
+.tni-r-inverse-feature { margin-top:28px }
+.tni-r-fund-feature .tni-r-study + .tni-r-study { margin-top: 18px }
+@media (min-width:800px) {
+  .tni-r-inverse-feature .tni-r-study { display:grid; grid-template-columns: minmax(0,52%) minmax(0,1fr); align-items:center }
+  .tni-r-inverse-feature .tni-r-study-body { border-left: 1px solid var(--r-line) }
+}
+.tni-r-study[href="/sqqq-etf/"] .tni-r-study-art,
 .tni-r-study[href="/qqqm-stock/"] .tni-r-study-art,
 .tni-r-study[href="/average-stock-market-return/"] .tni-r-study-art,
 .tni-r-study[href="/100-years-dow-jones-industrial-average-djia-events-history-chart/"] .tni-r-study-art {

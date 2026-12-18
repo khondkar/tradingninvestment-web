@@ -91,13 +91,19 @@ test('leveraged ETF search shows QQQM as an unleveraged comparison only when rel
   const context = '/research/etfs/leveraged/'
   const items = getHubItems(getHub(context))
   const search = query => renderToStaticMarkup(React.createElement(CompanyDirectory, {items, context, category:'etf', query}))
-  for (const query of [' qqqm ', 'Invesco', 'Nasdaq-100', 'unleveraged']) {
+  for (const query of [' qqqm ', 'Invesco', 'unleveraged']) {
     const html = search(query)
     assert.ok(html.includes('href="/qqqm-stock/"'))
     assert.match(html, /1× — Unleveraged/)
     assert.match(html, /1 fund with research/)
     assert.doesNotMatch(html, /No matches|0 funds with research/)
   }
+  // Exposure searches include the leveraged funds that share QQQM's index.
+  const nasdaq = search('Nasdaq-100')
+  assert.ok(nasdaq.includes('href="/qqqm-stock/"'))
+  assert.match(nasdaq, /1× — Unleveraged/)
+  for(const ticker of ['SQQQ','TQQQ','QLD']) assert.ok(nasdaq.includes('>'+ticker+'</span>'),ticker)
+  assert.ok(!nasdaq.includes('>SOXL</span>'))
   const leveraged = search('TQQQ')
   assert.ok(leveraged.includes('href="/research/etfs/tqqq/'))
   assert.ok(!leveraged.includes('href="/qqqm-stock/"'))

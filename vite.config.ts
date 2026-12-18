@@ -41,6 +41,8 @@ export default defineConfig({
       gsGrowthEmbed: 'embed/gs-stock-returns/10000-growth/index.html',
       soxlAnnualEmbed: 'embed/soxl-etf/index.html',
       soxlGrowthEmbed: 'embed/soxl-etf/10000-growth/index.html',
+      sqqqAnnualEmbed: 'embed/sqqq-etf/index.html',
+      sqqqGrowthEmbed: 'embed/sqqq-etf/10000-growth/index.html',
       qqqmAnnualEmbed: 'embed/qqqm-stock/index.html',
       qqqmGrowthEmbed: 'embed/qqqm-stock/10000-growth/index.html',
     } },

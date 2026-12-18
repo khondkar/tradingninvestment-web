@@ -65,6 +65,11 @@
   "/gs-stock-returns/": {
     "homepagePlacement": "regular"
   },
+  "/sqqq-etf/": {
+    "homepagePlacement": "regular",
+    "image": "/images/social/sqqq-total-return-2022-2023.png",
+    "socialImageAlt": "SQQQ total return with distributions reinvested. A $10,000 investment at the end of 2021 rose to $18,240 at the end of 2022 and fell to $4,814 at the end of 2023, a 51.86% loss."
+  },
   "/qqqm-stock/": {
     "homepagePlacement": "regular",
     "image": "/images/social/qqqm-recovery-2022-2023.png",

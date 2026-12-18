@@ -1,4 +1,5 @@
 import { spyAnnualReturnsConfig } from "./spy"
+import { sqqqAnnualReturnsConfig } from './sqqq'
 import { qldAnnualReturnsConfig } from "./qld"
 import { uproAnnualReturnsConfig } from "./upro"
 // ============================================================================
@@ -196,6 +197,8 @@ export const annualReturnsResearchRegistry:
         "/images/social/research/amdl-return-drawdown-and-recovery-tni-og.png",
     },
     { config: spyAnnualReturnsConfig, publishAt: "2026-12-04T00:00:00-05:00", featured: false },
+    { config: sqqqAnnualReturnsConfig, publishAt: "2026-12-18T00:00:00-05:00", featured: false,
+      additionalEtfSymbols: ['QQQ','TQQQ'] },
     { config: qldAnnualReturnsConfig, publishAt: "2026-12-02T00:00:00-05:00", featured: false, previewImage: "/images/social/qld-drawdown-recovery.png" },
     { config: uproAnnualReturnsConfig, legacyPublished: true, featured: false, previewImage: "/images/social/upro-tqqq-spy-drawdown-og.png" },
     {

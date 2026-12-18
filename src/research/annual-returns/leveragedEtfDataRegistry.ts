@@ -1,3 +1,9 @@
+import sqqqAnnual from '../../data/charts/sqqqAnnualReturns.json'
+import sqqqMethods from '../../data/charts/sqqqReturnMethods.json'
+import sqqqBenchmark from '../../data/charts/sqqqBenchmarkAnnualReturns.json'
+import daily from '../../data/market/sqqq/daily.csv?raw'
+import rates from '../../data/market/sqqq/rates.csv?raw'
+import snapshot from '../../data/market/sqqq/snapshot.json'
 import qldAnnualReturns from "../../data/charts/qldAnnualReturns.json"
 import qldReturnMethods from "../../data/charts/qldReturnMethods.json"
 import qldBenchmarkAnnualReturns from "../../data/charts/qldBenchmarkAnnualReturns.json"
@@ -56,7 +62,9 @@ export type SoxlStudy = StockStudy & {
   volume50: FundVolumes
 }
 
+export type SqqqStudy = {daily:string, rates:string, snapshot:typeof snapshot, real:typeof sqqqMethods.real}
 export type LeveragedEtfResearchData = {
+  sqqq?: SqqqStudy
   study?: SoxlStudy
   annualReturns: AnnualReturnsPageData
   returnMethods?: ReturnMethodRow[]
@@ -89,6 +97,13 @@ if (soxlRisk.through !== soxlReturnMethods.data.at(-1)?.data_through ||
 
 export const leveragedEtfResearchDataRegistry:
   Record<string, LeveragedEtfResearchData> = {
+    SQQQ: {
+      annualReturns: sqqqAnnual as AnnualReturnsPageData,
+      returnMethods: sqqqMethods.data as ReturnMethodRow[],
+      benchmarkAnnualReturns: sqqqBenchmark as AnnualReturnsPageData,
+      benchmarkName: 'QQQ',
+      sqqq: {daily,rates,snapshot,real:sqqqMethods.real},
+    },
     TQQQ: {
       annualReturns:
         tqqqAnnualReturns as AnnualReturnsPageData,

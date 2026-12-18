@@ -13,7 +13,7 @@ import { nasdaqAnnualReturnsConfig } from './research/annual-returns/nasdaq'
 import { publishedAnnualReturnsResearchRegistry } from './research/annual-returns/registry'
 import { getStockResearchData, type StockStudy } from './research/annual-returns/stockDataRegistry'
 import { getEtfResearchData, type QqqmData } from './research/annual-returns/etfDataRegistry'
-import { getLeveragedEtfResearchData, type SoxlStudy } from './research/annual-returns/leveragedEtfDataRegistry'
+import { getLeveragedEtfResearchData, type SoxlStudy, type SqqqStudy } from './research/annual-returns/leveragedEtfDataRegistry'
 import { sp500MonthlyReturnsConfig } from './research/monthly-returns/sp500'
 
 import type { AnnualReturnsPageData } from './research/annual-returns/pageShared'
@@ -41,6 +41,7 @@ export type AnnualPrerenderPage = {
   benchmarkAsOfDate?: string
   study?: StockStudy
   soxlStudy?: SoxlStudy
+  sqqq?: SqqqStudy
   qqqm?: QqqmData
   returnMethodsData?: ReturnMethodRow[]
   drawdownData?: LeveragedEtfDrawdownDataset
@@ -81,6 +82,7 @@ function resolveAnnualPrerenderPage(
     return {
       config,
       soxlStudy: data.study,
+      sqqq:data.sqqq,
       dataset: data.annualReturns,
       benchmarkDataset: data.benchmarkAnnualReturns,
       benchmarkName: data.benchmarkName,
@@ -140,6 +142,7 @@ export function renderAnnualPage(page: AnnualPrerenderPage) {
       <LeveragedEtfAnnualReturnsPage
         config={page.config}
         study={page.soxlStudy}
+        sqqq={page.sqqq}
         dataset={page.dataset}
         benchmarkDataset={page.benchmarkDataset!}
         benchmarkName={page.benchmarkName ?? 'QQQ'}

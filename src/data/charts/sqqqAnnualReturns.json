@@ -1,0 +1,129 @@
+{
+  "symbol": "ProShares UltraPro Short QQQ",
+  "ticker": "SQQQ",
+  "metric": "Annual Price Return %",
+  "return_type": "price_return",
+  "source": "Yahoo Finance / SQQQ",
+  "development_source_only": true,
+  "methodology": {
+    "calculation": "Annual price return compares the final split-adjusted close of each year with the previous year-end close. It excludes dividends.",
+    "current_year": "The current year is shown separately as YTD and excluded from historical statistics."
+  },
+  "summary": {
+    "completed_years_analyzed": 15,
+    "start_year": 2011,
+    "end_year": 2025,
+    "positive_years": 1,
+    "negative_years": 14,
+    "positive_year_pct": 6.67,
+    "negative_year_pct": 93.33,
+    "average_annual_return_pct": -44.22,
+    "median_annual_return_pct": -53.7,
+    "best_year": {
+      "year": 2022,
+      "return_pct": 81.85
+    },
+    "worst_year": {
+      "year": 2020,
+      "return_pct": -86.44
+    }
+  },
+  "current_year": {
+    "year": 2026,
+    "label": "2026 YTD",
+    "return_pct": -42.3942,
+    "through_date": "2026-12-18"
+  },
+  "data": [
+    {
+      "year": 2011,
+      "value": -36.8505,
+      "label": "2011",
+      "status": "negative"
+    },
+    {
+      "year": 2012,
+      "value": -48.5145,
+      "label": "2012",
+      "status": "negative"
+    },
+    {
+      "year": 2013,
+      "value": -64.6116,
+      "label": "2013",
+      "status": "negative"
+    },
+    {
+      "year": 2014,
+      "value": -48.0139,
+      "label": "2014",
+      "status": "negative"
+    },
+    {
+      "year": 2015,
+      "value": -37.5,
+      "label": "2015",
+      "status": "negative"
+    },
+    {
+      "year": 2016,
+      "value": -30.134,
+      "label": "2016",
+      "status": "negative"
+    },
+    {
+      "year": 2017,
+      "value": -58.7299,
+      "label": "2017",
+      "status": "negative"
+    },
+    {
+      "year": 2018,
+      "value": -22.0828,
+      "label": "2018",
+      "status": "negative"
+    },
+    {
+      "year": 2019,
+      "value": -66.602,
+      "label": "2019",
+      "status": "negative"
+    },
+    {
+      "year": 2020,
+      "value": -86.4404,
+      "label": "2020",
+      "status": "negative"
+    },
+    {
+      "year": 2021,
+      "value": -60.8696,
+      "label": "2021",
+      "status": "negative"
+    },
+    {
+      "year": 2022,
+      "value": 81.8519,
+      "label": "2022",
+      "status": "positive"
+    },
+    {
+      "year": 2023,
+      "value": -75.0972,
+      "label": "2023",
+      "status": "negative"
+    },
+    {
+      "year": 2024,
+      "value": -53.6952,
+      "label": "2024",
+      "status": "negative"
+    },
+    {
+      "year": 2025,
+      "value": -56.0051,
+      "label": "2025",
+      "status": "negative"
+    }
+  ]
+}

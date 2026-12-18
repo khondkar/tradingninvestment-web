@@ -983,6 +983,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
 
           <LeveragedEtfAnnualReturnsPage
             study={leveragedEtfData.study}
+            sqqq={leveragedEtfData.sqqq}
             config={
               dynamicLeveragedEtfEntry.config
             }

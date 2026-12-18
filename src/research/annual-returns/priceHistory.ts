@@ -6,7 +6,7 @@ type Event = {
   peakClose: number, troughClose: number, recoveryClose: number | null
 }
 
-export function priceHistory(csv: string) {
+export function priceHistory(csv: string, { fullPrecision = false } = {}) {
   const [header, ...lines] = csv.trim().split(/\r?\n/)
   const ix = header.split(',').indexOf('Close')
   const monthly = new Map<string, Close>()
@@ -35,7 +35,10 @@ export function priceHistory(csv: string) {
       record(point)
       peak = low = point
     } else if (close < low!.close) low = point
-    daily.push([date, close, +(100 * (close / peak.close - 1)).toFixed(5)])
+    // For deeply split-adjusted inverse funds even a material move can vanish
+    // at five decimals. Pick the low before rounding any displayed percentages.
+    const drawdown = 100 * (close / peak.close - 1)
+    daily.push([date, close, fullPrecision ? drawdown : +drawdown.toFixed(5)])
   }
   if (!peak) throw Error('Empty daily series')
   record(null)

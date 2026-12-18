@@ -20,7 +20,7 @@ const dayMs = 86400000
 const days = (start: string, end: string) => (Date.parse(end) - Date.parse(start)) / dayMs
 const formatDay = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' })
 export const date = (iso: string) => formatDay.format(new Date(iso))
-const number = (value: number) => value.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })
+const number = (value: number) => Math.abs(value)>99.995 && Math.abs(value)<100 ? value.toFixed(5) : value.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })
 const closingPrice = (prefix: string, value: number) =>
   prefix === 'dow' || prefix === 'nasdaq' ? number(value) : '$' + value.toFixed(value < 1 ? 4 : 2)
 const percent = (value: number) => number(value) + '%'
@@ -77,7 +77,7 @@ export function IndexDrawdown({risk, prefix, name, shortName, basis, downloads}:
       <StatCard label="Current drawdown" value={percent(risk.currentDrawdown)} detail={'As of the ' + date(risk.through) + ' close'} />
       <StatCard label="Latest closing high" value={closingPrice(prefix, risk.peakClose)} detail={date(risk.peakDate)} />
     </div>
-    <h3>Five deepest declines since {since}</h3>
+    <h3>{ranked.length>=5?'Five deepest declines':'Declines of 10% or more and open declines'} since {since}</h3>
     <div className="dow-adjust-table"><table><caption>Ranked by the percentage lost between a closing peak and its lowest subsequent close.</caption>
       <thead><tr><th scope="col">Peak</th><th scope="col">Trough</th><th scope="col">Drawdown</th><th scope="col">Peak to trough</th></tr></thead>
       <tbody>{ranked.slice(0, 5).map(e => <tr key={e.peak}><th scope="row">{date(e.peak)}</th><td>{date(e.trough)}</td>

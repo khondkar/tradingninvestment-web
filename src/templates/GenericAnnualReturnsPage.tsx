@@ -128,7 +128,7 @@ export default function GenericAnnualReturnsPage({
 }: GenericAnnualReturnsPageProps) {
   const isSP500 = config.slug === 'sp-500-returns'
   const isDow = config.symbol === '^DJI'
-  const useShortStockIntro = (config.categories.includes('stock') || config.symbol === 'SOXL' || config.symbol === 'QQQM') && Boolean(adjustedReturnsThrough)
+  const useShortStockIntro = (config.categories.includes('stock') || config.symbol === 'SOXL' || config.symbol === 'SQQQ' || config.symbol === 'QQQM') && Boolean(adjustedReturnsThrough)
 
 
   // ==========================================================================

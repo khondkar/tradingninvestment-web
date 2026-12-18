@@ -79,7 +79,8 @@
 .ed-library h2,.ed-dialog h2{font-size:32px}
 .ed-library>div:first-child{margin-bottom:12px}
 .ed-library>div:first-child>a{font-weight:650}
-.ed-articles{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.ed-articles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+@container etf (max-width:1080px){.ed-articles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ed-articles a{padding:24px;color:var(--ed-ink);background:white;display:flex;flex-direction:column;gap:14px;border:1px solid var(--ed-line);border-radius:12px;font:400 23px/1.27 Georgia,serif;letter-spacing:-.5px}
 .ed-articles a:hover{border-color:var(--ed-green);text-decoration:none}
 .ed-articles a small,.ed-eyebrow{font:700 11px/1.4 'Segoe UI',sans-serif;letter-spacing:.1em;color:var(--ed-green)}
