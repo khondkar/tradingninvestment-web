@@ -86,6 +86,24 @@ for (const hub of researchHubs) {
   fs.writeFileSync(target, html)
 }
 
+// Keep previously shared /topics/ shortcuts pointing at the fund cards.
+for (const symbol of ['tsll', 'sqqq']) {
+  const fund = `/research/etfs/${symbol}/`
+  const topics = `${fund}topics/`
+  if (graph.getHub(topics) || !graph.getHub(fund)) continue
+  fs.mkdirSync(path.join(dist, topics.slice(1)), { recursive: true })
+  const title = `${symbol.toUpperCase()} fund research`
+  fs.writeFileSync(path.join(dist, topics.slice(1), 'index.html'), `<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title} | TradingNInvestment</title>
+  <link rel="canonical" href="${origin}${fund}">
+  <meta name="robots" content="noindex,follow">
+  <meta http-equiv="refresh" content="0; url=${fund}">
+</head><body><a href="${fund}">${title}</a></body></html>`)
+}
+
 // Render both backtests inside the site shell with their own social previews.
 const canonical = origin + backtest.path
 const image = origin + backtest.image

@@ -266,8 +266,7 @@ export function EtfDesk({previewPair}:{previewPair?:string[]}={}){
         <div className="ed-articles">
           <a href={paydayPublication.path}><small>01 / TQQQ</small>How did a single dip account for all 14 wins?<span>Read the study ↗</span></a>
           <a href={backtestPublication.path}><small>02 / QQQ · QLD · TQQQ</small>Monthly investing or a lump sum?<span>Compare time periods ↗</span></a>
-          <a href="/sqqq-etf/"><small>03 / SQQQ · −3×</small>When did SQQQ lose money as the Nasdaq-100 fell?<span>Explore SQQQ ↗</span></a>
-          <a href="/qqqm-stock/"><small>04 / QQQM · 1×</small>How did an unleveraged Nasdaq-100 fund recover?<span>Explore QQQM ↗</span></a>
+          <a href="/qqqm-stock/"><small>03 / QQQM · 1×</small>How did an unleveraged Nasdaq-100 fund recover?<span>Explore QQQM ↗</span></a>
         </div>
       </section>
       <section className="ed-guide" id="scanner-guide">

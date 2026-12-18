@@ -103,7 +103,7 @@ test('SQQQ research page, card and social image reflect the same historical bala
   assert.ok(html.includes('src="'+img+'"'))
 })
 
-test('Scanner, leveraged directory and related funds expose the SQQQ research route',async()=>{
+test('Leveraged ETF rows open their study cards without a topic selection step',async()=>{
   const {universe}=await vite.ssrLoadModule('/src/pages/scannerUniverse.ts')
   const fund=universe.find(f=>f.ticker==='SQQQ')
   assert.equal(fund.target,-3)
@@ -113,19 +113,53 @@ test('Scanner, leveraged directory and related funds expose the SQQQ research ro
   assert.ok(trail.includes('href="/research/etfs/leveraged/">Leveraged ETFs'))
   const {default:Scanner}=await vite.ssrLoadModule('/src/pages/LeveragedEtfScannerPage.tsx')
   const scanner=renderToStaticMarkup(React.createElement(Scanner))
-  assert.ok(scanner.includes('href="/sqqq-etf/"><small>03 / SQQQ · −3×'))
-  const {getHub}=await vite.ssrLoadModule('/src/research/discovery.ts')
-  const {default:Research}=await vite.ssrLoadModule('/src/components/research/ResearchExperience.tsx')
-  for(const path of ['/research/','/research/etfs/','/research/etfs/leveraged/','/research/etfs/sqqq/','/research/etfs/qqq/','/research/etfs/tqqq/']){
+  assert.ok(scanner.includes('href="/sqqq-etf/" aria-label="SQQQ research"'))
+  assert.doesNotMatch(scanner, /href="\/sqqq-etf\/"><small>/)
+  const {getHub,getHubItems}=await vite.ssrLoadModule('/src/research/discovery.ts')
+  const {default:Research,CompanyDirectory}=await vite.ssrLoadModule('/src/components/research/ResearchExperience.tsx')
+  const card='src="/images/social/sqqq-total-return-2022-2023.png"'
+  for(const path of ['/research/','/research/etfs/','/research/etfs/regular/']){
     const html=renderToStaticMarkup(React.createElement(Research,{hub:getHub(path)}))
-    assert.ok(html.includes('href="'+route+'"'),path)
-    if(path==='/research/etfs/leveraged/'){
-      assert.match(html,/<a href="\/sqqq-etf\/"><span class="tni-r-symbol">SQQQ<\/span>/)
-      assert.ok(html.includes('−3× daily inverse · Nasdaq-100'))
-      assert.ok(html.includes('−3× inverse'))
-      assert.ok(html.includes('href="/sqqq-etf/">SQQQ research'))
-    }
-    assert.ok(html.includes('src="/images/social/sqqq-total-return-2022-2023.png"'),path)
+    assert.ok(!html.includes(card),path)
+    if(path!=='/research/etfs/regular/')assert.ok(html.includes('href="/qqqm-stock/"'),path)
   }
-  assert.equal(getHub('/research/etfs/sqqq/').parent,'/research/etfs/leveraged/')
+  const context='/research/etfs/leveraged/'
+  const items=getHubItems(getHub(context))
+  const results=query=>renderToStaticMarkup(React.createElement(CompanyDirectory,{context,items,category:'etf',query}))
+  for(const query of ['','SQQQ','sqqq','inverse','-3x','Nasdaq-100']){
+    const html=results(query)
+    assert.ok(!html.includes(card),query)
+    assert.ok(html.includes('href="/research/etfs/sqqq/?from='+encodeURIComponent(context)+'"'),query)
+  }
+  const render=path=>renderToStaticMarkup(React.createElement(Research,{hub:getHub(path)}))
+  for(const path of [context,'/research/etfs/qqq/','/research/etfs/tqqq/']){
+    assert.ok(!render(path).includes(card),path)
+  }
+  const funds=items.map(item=>item.symbol.toLowerCase()).filter(Boolean)
+  for(const symbol of new Set(funds)){
+    const path='/research/etfs/'+symbol+'/'
+    const fund=getHub(path)
+    if (fund?.parent!==context) continue
+    const html=render(path)
+    assert.ok(!html.includes('Explore by question.'),path)
+    assert.ok(!html.includes('risk, and benchmark studies'),path)
+    for(const study of getHubItems(fund)){
+      assert.equal(html.split('class="tni-r-study" href="'+study.path+'"').length,2,path+study.path)
+    }
+  }
+  for(const symbol of ['tsll','sqqq']){
+    const fundPath='/research/etfs/'+symbol+'/'
+    const returns=fundPath+'topics/returns/'
+    assert.equal(getHub(fundPath).parent,context)
+    assert.ok(render(context).includes('href="'+fundPath+'?from='+encodeURIComponent(context)+'"'),symbol)
+    const fundHtml=render(fundPath)
+    assert.ok(fundHtml.includes('class="tni-r-study" href="/'+symbol+'-etf/"'),symbol)
+    assert.ok(!fundHtml.includes('href="'+returns+'"'),symbol)
+    assert.ok(!fundHtml.includes('tni-r-search'),symbol)
+    assert.ok(!fundHtml.includes('tni-r-toolbar'),symbol)
+    assert.equal(getHub(returns).parent,fundPath)
+    assert.ok(render(returns).includes('href="/'+symbol+'-etf/"'),symbol)
+  }
+  assert.equal(render('/research/etfs/sqqq/').split(card).length,2)
+  assert.equal(render('/research/etfs/sqqq/topics/returns/').split(card).length,2)
 })
