@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2026-12-18T02:25:51.033Z",
-  "as_of": "2026-12-17",
+  "generated_at_utc": "2026-12-18T16:49:26.625Z",
+  "as_of": "2026-12-18",
   "history_start": "2026-11-11",
-  "through": "2027-01-21",
+  "through": "2027-01-22",
   "earnings": [
     {
       "ticker": "JPM",
@@ -1398,8 +1398,8 @@
       "period": "Nov/2026",
       "timing": "pre-market",
       "eps_estimate": 3.9,
-      "actual_eps": null,
-      "surprise": null,
+      "actual_eps": 4.06,
+      "surprise": 4.1026,
       "analysts": 8
     },
     {
@@ -1410,8 +1410,8 @@
       "period": "Nov/2026",
       "timing": "pre-market",
       "eps_estimate": 1.36,
-      "actual_eps": null,
-      "surprise": null,
+      "actual_eps": 1.41,
+      "surprise": 3.6765,
       "analysts": 9
     },
     {
@@ -1422,8 +1422,8 @@
       "period": "Nov/2026",
       "timing": "pre-market",
       "eps_estimate": 5.03,
-      "actual_eps": null,
-      "surprise": null,
+      "actual_eps": 5.25,
+      "surprise": 4.3738,
       "analysts": 6
     },
     {
@@ -1434,8 +1434,8 @@
       "period": "Nov/2026",
       "timing": "pre-market",
       "eps_estimate": 0.95,
-      "actual_eps": null,
-      "surprise": null,
+      "actual_eps": 1.06,
+      "surprise": 11.5789,
       "analysts": 7
     },
     {
@@ -1445,9 +1445,9 @@
       "report_date": "2026-12-17",
       "period": "Nov/2026",
       "timing": "post-market",
-      "eps_estimate": 38.22,
-      "actual_eps": null,
-      "surprise": null,
+      "eps_estimate": 38.23,
+      "actual_eps": 39.65,
+      "surprise": 3.7144,
       "analysts": 8
     },
     {
@@ -1458,8 +1458,8 @@
       "period": "Nov/2026",
       "timing": "post-market",
       "eps_estimate": 0.36,
-      "actual_eps": null,
-      "surprise": null,
+      "actual_eps": 0.37,
+      "surprise": 2.7778,
       "analysts": 11
     },
     {
@@ -1684,7 +1684,7 @@
       "sector": "Financials",
       "report_date": "2027-01-19",
       "period": "Dec/2026",
-      "timing": "unspecified",
+      "timing": "pre-market",
       "eps_estimate": 1.2,
       "actual_eps": null,
       "surprise": null,
@@ -1739,18 +1739,6 @@
       "analysts": 7
     },
     {
-      "ticker": "JNJ",
-      "company": "Johnson & Johnson",
-      "sector": "Health Care",
-      "report_date": "2027-01-20",
-      "period": "Dec/2026",
-      "timing": "unspecified",
-      "eps_estimate": 2.53,
-      "actual_eps": null,
-      "surprise": null,
-      "analysts": 7
-    },
-    {
       "ticker": "KMI",
       "company": "Kinder Morgan",
       "sector": "Energy",
@@ -1769,7 +1757,7 @@
       "report_date": "2027-01-20",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 1.71,
+      "eps_estimate": 1.7,
       "actual_eps": null,
       "surprise": null,
       "analysts": 11
@@ -1817,7 +1805,7 @@
       "report_date": "2027-01-21",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 15.49,
+      "eps_estimate": 15.41,
       "actual_eps": null,
       "surprise": null,
       "analysts": 7
@@ -1893,6 +1881,18 @@
       "actual_eps": null,
       "surprise": null,
       "analysts": 11
+    },
+    {
+      "ticker": "SLB",
+      "company": "Schlumberger",
+      "sector": "Energy",
+      "report_date": "2027-01-22",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.73,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
     }
   ]
 }
