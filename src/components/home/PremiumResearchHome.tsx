@@ -68,7 +68,7 @@ function conversion(event: MouseEvent<HTMLDivElement>) {
   const href = anchor.getAttribute('href') || ''
   const action = href.startsWith(trialUrl)
     ? 'trial_click'
-    : href.startsWith(publicLab)
+    : href.startsWith(publicLab + '?ticker=')
       ? 'public_record_click'
       : href.includes('Signal%20CSV')
         ? 'csv_request_click'
@@ -92,6 +92,16 @@ function conversion(event: MouseEvent<HTMLDivElement>) {
     field.focus({ preventScroll: true })
   }
 }
+function AppLinks() {
+  return (
+    <>
+      <a href="https://app.tradingninvestment.com/">TNI App</a>
+      <a href={publicLab}>Prediction Lab</a>
+      <a href="https://app.tradingninvestment.com/live/news">News Agent</a>
+    </>
+  )
+}
+
 export default function PremiumResearchHome() {
   const [selected, setSelected] = useState(0)
   const market = markets[selected].ticker
@@ -154,11 +164,7 @@ export default function PremiumResearchHome() {
             <nav className="wide-nav" aria-label="Main navigation">
               <a href="/stock-market-today/">Stock Market Today</a>
               <a href="/research/">Research</a>
-              <a href="#prediction-lab-intro">Prediction Lab</a>
-              <a href="https://app.tradingninvestment.com/live/news">
-                News Agent
-              </a>
-              <a href="#tools">Market tools</a>
+              <AppLinks />
               <a href="#work">Work with TNI</a>
               <a href="/about/">About</a>
             </nav>
@@ -221,10 +227,8 @@ export default function PremiumResearchHome() {
                 >
                   <a href="/stock-market-today/">Stock Market Today</a>
                   <a href="/research/">Research</a>
-                  <a href="#prediction-lab-intro">Prediction Lab</a>
-                  <a href="#news">News Agent</a>
+                  <AppLinks />
                   <a href="#results">Signal results</a>
-                  <a href="#tools">Market tools</a>
                   <a href="#work">Work with TNI</a>
                   <a href="/about/">About</a>
                   <a href="https://app.tradingninvestment.com/sign-in">
