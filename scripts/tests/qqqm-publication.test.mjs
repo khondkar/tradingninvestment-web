@@ -51,14 +51,38 @@ test('Research and ETF pages link directly to the QQQM chart card before hydrati
   const { getHub, getRelatedItems, researchItems } = await vite.ssrLoadModule('/src/research/discovery.ts')
   const { default: ResearchExperience } = await vite.ssrLoadModule('/src/components/research/ResearchExperience.tsx')
   const { ResearchTrail } = await vite.ssrLoadModule('/src/components/research/ResearchDiscovery.tsx')
-  for (const path of ['/research/', '/research/etfs/', '/research/etfs/qqqm/', '/research/etfs/qqq/']) {
+  for (const path of ['/research/', '/research/etfs/', '/research/etfs/leveraged/', '/research/etfs/qqqm/', '/research/etfs/qqq/']) {
     const html = renderToStaticMarkup(React.createElement(ResearchExperience, {hub: getHub(path)}))
     const card = html.match(/<a class="tni-r-study" href="\/qqqm-stock\/">([\s\S]*?)<\/a>/)
     assert.ok(card && card[1].includes('src="' + image + '"'), path)
     assert.ok(card[1].includes('alt="' + alt + '"'), path)
+    if (path === '/research/etfs/leveraged/') {
+      assert.match(card[1], /Unleveraged Nasdaq-100 comparison/)
+      assert.ok(html.indexOf(card[0]) < html.indexOf('tni-r-company-list'))
+      assert.equal(html.split('href="/qqqm-stock/"').length, 2)
+      assert.equal(getHub(path).match(researchItems.find(item => item.path === route)), false)
+      assert.equal(getHub('/research/etfs/qqqm/').parent, '/research/etfs/regular/')
+    }
   }
   const trail = renderToStaticMarkup(React.createElement(ResearchTrail, {path:route}))
   assert.match(trail, /href="\/research\/etfs\/">ETFs/)
   const qqq = researchItems.find(item => item.path === '/qqq-returns/')
   assert.ok(getRelatedItems(qqq).some(item => item.path === route))
+})
+
+test('leveraged ETF search shows QQQM as an unleveraged comparison only when relevant', async () => {
+  const { getHub, getHubItems } = await vite.ssrLoadModule('/src/research/discovery.ts')
+  const { CompanyDirectory } = await vite.ssrLoadModule('/src/components/research/ResearchExperience.tsx')
+  const context = '/research/etfs/leveraged/'
+  const items = getHubItems(getHub(context))
+  const search = query => renderToStaticMarkup(React.createElement(CompanyDirectory, {items, context, category:'etf', query}))
+  for (const query of [' qqqm ', 'Invesco', 'Nasdaq-100']) {
+    const html = search(query)
+    assert.ok(html.includes('href="/qqqm-stock/"'))
+    assert.doesNotMatch(html, /No matches|0 funds with research/)
+  }
+  const leveraged = search('TQQQ')
+  assert.ok(leveraged.includes('href="/research/etfs/tqqq/'))
+  assert.ok(!leveraged.includes('href="/qqqm-stock/"'))
+  assert.match(search('nonexistent-fund'), /No matches/)
 })
