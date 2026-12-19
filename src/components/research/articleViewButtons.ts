@@ -8,6 +8,7 @@ const groups=[
   '.tni-filter-button-row', '.tni-dividend-explorer__periods', '.tni-iphone-tabs',
   '.tni-nasdaq-controls', '.upro-pair-buttons', '.soxl-recovery-controls',
   '.tni-brkb-events__controls', '.mr-segments', '.sq-horizons', '.jpm-tabs',
+  '#tqqq-risk .tr-toggle', '#tqqq-risk [role="group"][aria-label="Risk period"]',
   '#tqqq-holdings .tq-switch', '#tqqq-price-return .tq-switch', '.tni-compare-tabs', '.ed-fund-tabs', '.pc-switch', '.pc-options',
   '.panel > .tabs[aria-label="Metric"]', '.panel > .frequency', '#returnBasis',
   '#periods[aria-label="Explore a historical period"]', '#presets[aria-label="Calendar year range"]',

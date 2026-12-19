@@ -21,6 +21,7 @@ import { declineDownloads, MarketTools } from './MarketTools'
 import FundAnnualDownloads from './FundAnnualDownloads'
 import MarketRiskPanel from './MarketRiskPanel'
 import TqqqNasdaqComparison from './TqqqNasdaqComparison'
+import TqqqRisk, { TqqqVolatilityContext } from './TqqqRisk'
 import TqqqHoldings, { dollars } from './TqqqHoldings'
 import { InvestmentCalculator, TqqqLibrary, TqqqVideos } from './TqqqStudies'
 import measureStyles from './DowReturnSections.css?raw'
@@ -131,11 +132,15 @@ function TqqqNavigation({panels}:{panels:Record<string,ReactNode>}){
 
 export default function TqqqSections({config,methods,annual,benchmark}:Props){
   const [range,setRange]=useState<PairRange>('1Y')
-  const {risk,treasury,points}=useMemo(()=>{
+  const {risk,treasury,history}=useMemo(()=>{
     const {risk}=priceHistory(daily,{fullPrecision:true})
     risk.windows=risk.windows.filter(w=>w.firstDate>risk.firstDate)
     const treasury=parseTreasury(rates).filter(([day])=>day<=risk.through)
-    return {risk,treasury,points:riskSeries(dataset.data,'tqqq',treasury)}
+    const history={
+      qqq:riskSeries(dataset.data,'qqq',treasury), qld:riskSeries(dataset.data,'qld',treasury),
+      tqqq:riskSeries(dataset.data,'tqqq',treasury),
+    }
+    return {risk,treasury,history}
   },[])
   const basis=<>
     <p>These calculations use split-adjusted <a href={prices}>TQQQ closing prices</a> without distributions. <a href="#nasdaq-drawdown-recovery">See drawdowns with distributions reinvested.</a></p>
@@ -151,7 +156,10 @@ export default function TqqqSections({config,methods,annual,benchmark}:Props){
     'inflation-adjusted-return':<AdjustedSection config={config} study={study} methods={methods} method="real" downloads={exports}/>,
     calculator:<InvestmentCalculator/>,
     compare:<section id="tqqq-compare" aria-label="QQQ vs QLD vs TQQQ"><TqqqNasdaqComparison/></section>,
-    risk:<MarketRiskPanel points={points} range={range} ranges={pairRanges} setRange={setRange} ytd={methods.at(-1)!.is_ytd}
+    risk:<MarketRiskPanel heading="TQQQ risk" points={history.tqqq}
+      overview={<TqqqRisk history={history} range={range} setRange={setRange} ytd={methods.at(-1)!.is_ytd}/>}
+      rollingNote={days=><TqqqVolatilityContext days={days} points={history.tqqq}/>}
+      range={range} ranges={pairRanges} setRange={setRange} ytd={methods.at(-1)!.is_ytd}
       asset="TQQQ" prefix="tqqq" page={config.slug} basis="total" treasuryThrough={treasury.at(-1)![0]}
       source={<p>Daily adjusted closes from <a href={prices}>Yahoo Finance</a> include reinvested distributions.</p>}
       comparison={<a href="#tqqq-compare">Compare TQQQ with QLD and QQQ →</a>}

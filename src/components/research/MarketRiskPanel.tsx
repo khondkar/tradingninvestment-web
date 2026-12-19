@@ -25,8 +25,9 @@ type Props = PeriodProps & {
   points:RiskPoint[], ytd:boolean, asset:string, prefix:string, page?:string,
   treasuryThrough:string, source:ReactNode, comparison:ReactNode, children?:ReactNode,
   basis:'price'|'total', note:string
+  overview?:ReactNode, heading?:string, rollingNote?:(days:number)=>ReactNode
 }
-export default function MarketRiskPanel({points,range,setRange,ranges,ytd,asset,prefix,page,treasuryThrough,source,comparison,children,basis,note}:Props) {
+export default function MarketRiskPanel({points,range,setRange,ranges,ytd,asset,prefix,page,treasuryThrough,source,comparison,children,basis,note,overview,heading,rollingNote}:Props) {
   const [window, setWindow] = useState(63)
   const price = basis === 'price'
   const history = useMemo(()=>annualRisk(points, ytd),[points,ytd])
@@ -40,15 +41,15 @@ export default function MarketRiskPanel({points,range,setRange,ranges,ytd,asset,
   const period = range === 'ALL' ? 'All' : range
   const summary = [{label:period,start,end,metrics}, ...history.filter(r=>r.start !== start || r.end !== end)]
   return <section className="dow-adjust-panel soxl-risk" id={prefix+'-risk'} aria-labelledby={prefix+'-risk-title'}>
-    <h2 id={prefix+'-risk-title'}>{asset} volatility and risk-adjusted returns</h2>
+    <h2 id={prefix+'-risk-title'}>{heading??(asset+' volatility and risk-adjusted returns')}</h2>
     {children}
     <div className="soxl-choices">
       <strong>{date(start)} – {date(end)}</strong>
       <PeriodPicker label="Risk period" range={range} setRange={setRange} ranges={ranges} />
     </div>
-    <p aria-live="polite">{asset} returned <strong>{pct(metrics.total)}</strong> {price ? 'excluding dividends' : 'with distributions reinvested'}. Its maximum drawdown over the same period was <strong>{pct(metrics.drawdown)}</strong>.</p>
+    {overview??<><p aria-live="polite">{asset} returned <strong>{pct(metrics.total)}</strong> {price ? 'excluding dividends' : 'with distributions reinvested'}. Its maximum drawdown over the same period was <strong>{pct(metrics.drawdown)}</strong>.</p>
     <dl className="soxl-risk-cards">{measures.map(({key,label,detail},i)=>
-      <div key={key}><dt>{label}</dt><dd>{figures[i]}<small>{detail}</small></dd></div>)}</dl>
+      <div key={key}><dt>{label}</dt><dd>{figures[i]}<small>{detail}</small></dd></div>)}</dl></>}
     {metrics.downside == null && <p className="dow-adjust-note">There are too few daily returns or Treasury observations for the rate-based measures.</p>}
     {range === 'YTD' && ytd && <p className="dow-adjust-note">Calmar is available after the year closes.</p>}
     {metrics.total < 0 && metrics.sharpe != null && metrics.sharpe > 0 &&
@@ -59,6 +60,7 @@ export default function MarketRiskPanel({points,range,setRange,ranges,ytd,asset,
         <div role="group" aria-label="Rolling trading days">{[21,63,252].map(n=>
           <button key={n} type="button" aria-pressed={n === window} onClick={()=>setWindow(n)}>{n} days</button>)}</div>
       </div>
+      {rollingNote?.(window)}
       <SoxlSeries key={basis+range+window} rows={rolling} unsigned series={series} label={asset+' annualized volatility over the trailing '+window+' trading days'} />
       <p className="dow-adjust-note">Each point uses the previous {window} trading days through that close. Higher values mean larger swings in either direction.</p>
     </div>
