@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2026-12-19T02:16:19.602Z",
-  "as_of": "2026-12-18",
+  "generated_at_utc": "2026-12-19T15:56:30.545Z",
+  "as_of": "2026-12-19",
   "history_start": "2026-11-11",
-  "through": "2027-01-22",
+  "through": "2027-01-23",
   "earnings": [
     {
       "ticker": "JPM",
@@ -1400,7 +1400,16 @@
       "eps_estimate": 3.9,
       "actual_eps": 4.06,
       "surprise": 4.1026,
-      "analysts": 8
+      "analysts": 8,
+      "prices": {
+        "base": 213.98,
+        "day1": {
+          "date": "2026-12-18",
+          "close": 222.15,
+          "change": 3.8181
+        },
+        "day5": null
+      }
     },
     {
       "ticker": "CTAS",
@@ -1412,7 +1421,16 @@
       "eps_estimate": 1.36,
       "actual_eps": 1.41,
       "surprise": 3.6765,
-      "analysts": 9
+      "analysts": 9,
+      "prices": {
+        "base": 225.39,
+        "day1": {
+          "date": "2026-12-18",
+          "close": 224.49,
+          "change": -0.3993
+        },
+        "day5": null
+      }
     },
     {
       "ticker": "FDS",
@@ -1424,7 +1442,16 @@
       "eps_estimate": 5.03,
       "actual_eps": 5.25,
       "surprise": 4.3738,
-      "analysts": 6
+      "analysts": 6,
+      "prices": {
+        "base": 295.31,
+        "day1": {
+          "date": "2026-12-18",
+          "close": 303.49,
+          "change": 2.77
+        },
+        "day5": null
+      }
     },
     {
       "ticker": "GIS",
@@ -1436,7 +1463,16 @@
       "eps_estimate": 0.95,
       "actual_eps": 1.06,
       "surprise": 11.5789,
-      "analysts": 7
+      "analysts": 7,
+      "prices": {
+        "base": 30.8,
+        "day1": {
+          "date": "2026-12-18",
+          "close": 29.93,
+          "change": -2.8247
+        },
+        "day5": null
+      }
     },
     {
       "ticker": "MU",
@@ -1448,7 +1484,16 @@
       "eps_estimate": 38.23,
       "actual_eps": 39.65,
       "surprise": 3.7144,
-      "analysts": 8
+      "analysts": 8,
+      "prices": {
+        "base": 859.81,
+        "day1": {
+          "date": "2026-12-18",
+          "close": 806.37,
+          "change": -6.2153
+        },
+        "day5": null
+      }
     },
     {
       "ticker": "NKE",
@@ -1460,7 +1505,16 @@
       "eps_estimate": 0.36,
       "actual_eps": 0.37,
       "surprise": 2.7778,
-      "analysts": 11
+      "analysts": 11,
+      "prices": {
+        "base": 34.01,
+        "day1": {
+          "date": "2026-12-18",
+          "close": 31.75,
+          "change": -6.6451
+        },
+        "day5": null
+      }
     },
     {
       "ticker": "CCL",
@@ -1470,8 +1524,8 @@
       "period": "Nov/2026",
       "timing": "pre-market",
       "eps_estimate": 0.23,
-      "actual_eps": null,
-      "surprise": null,
+      "actual_eps": 0.34,
+      "surprise": 47.8261,
       "analysts": 7
     },
     {
@@ -1482,8 +1536,8 @@
       "period": "Nov/2026",
       "timing": "pre-market",
       "eps_estimate": 2.26,
-      "actual_eps": null,
-      "surprise": null,
+      "actual_eps": 2.08,
+      "surprise": -7.9646,
       "analysts": 10
     },
     {
