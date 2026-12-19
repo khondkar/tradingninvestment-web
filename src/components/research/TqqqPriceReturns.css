@@ -1,0 +1,69 @@
+.tp {text-align:left;color:#132e49}
+.tp-head {display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.tp .tp-head h2 {font-size:clamp(20px,3.2cqi,27px);letter-spacing:-.03em}
+.tp .tq-switch {flex-wrap:nowrap;padding:3px;gap:2px;max-width:100%}
+.tp .tq-switch button {min-width:44px;min-height:46px;padding:4px 11px;white-space:nowrap}
+.tp .tq-switch [aria-pressed=true] {background:#11486b;color:white;box-shadow:none}
+.tp-summary {color:#425e74;font-size:14px;line-height:1.5;margin:6px 0 13px}
+.tp-summary strong {font-weight:700;color:#163754}
+.tp .tp-chart {table-layout:fixed;width:100%;border-collapse:collapse;text-align:right;font-size:14px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tp-chart th,.tp-chart td {border:0;border-bottom:1px solid #e5edf3;color:inherit;padding:9px 10px;text-align:right;background:transparent;vertical-align:middle}
+.tp-chart th:first-child {text-align:left;width:108px}
+.tp-chart th:nth-last-child(-n+3) {width:100px}
+.tp-chart th:nth-child(2),.tp-chart td:nth-child(2) {position:relative;padding:0}
+.tp-chart thead th {color:#476179;background:#f1f6fa;font-size:12px;font-weight:650}
+.tp-chart thead th:first-child {border-radius:8px 0 0 0}
+.tp-chart thead th:last-child {border-radius:0 8px 0 0}
+.tp-chart tbody th {font-weight:650}
+.tp-chart td.tp-gap {color:#566f85;font-size:13px}
+.tp-chart .tp-current {background:#f3fafb}
+.tp-chart tbody tr:hover {background:#eaf4fa}
+.tp-chart small {display:inline-block;margin-left:6px;font-size:11px;vertical-align:1px;color:#45647c}
+.tp-chart small.tp-ytd {color:#00656c}
+.tp-chart td.tq-up {color:#007461}
+.tp-chart td.tq-down {color:#b33747}
+.tp-track {position:absolute;inset:0}
+.tp-axis {position:absolute;top:50%;transform:translate(-50%,-50%);font-weight:500;font-size:11px}
+.tp-track i {position:absolute;top:0;bottom:0;width:1px;background:#a3b9ca}
+.tp-track b {position:absolute;top:50%;transform:translateY(-50%);height:13px;background:#07957e;border-radius:0 3px 3px 0;min-width:1px}
+.tp-track b.tq-down {background:#d05a65;border-radius:3px 0 0 3px}
+.tp-track b:not(.tq-up,.tq-down) {display:none}
+.tp-caption {font-size:13px;color:#4f687d;line-height:1.55;margin:10px 0 16px}
+.tp-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f2f7fb;border-radius:10px;padding:13px 15px;gap:13px}
+.tp-metrics span {display:block;color:#48647d;font-size:12px;line-height:1.5}
+.tp-metrics b {font-size:19px;font-weight:650;line-height:1.5}
+.tp-context,.tp-story {margin:12px 0 18px;font-size:15px;line-height:1.55}
+.tp-story {border-left:3px solid #128476;padding:4px 14px}
+.tp-extra {margin-top:22px}
+.tp-more {border-top:1px solid #dce6ef}
+.tp-more summary {cursor:pointer;padding:15px 0;color:#164b71;font-size:15px;line-height:1.4;font-weight:650;touch-action:manipulation}
+.tp-more[open] {padding-bottom:14px}
+.tp-tools {display:flex;gap:10px 22px;flex-wrap:wrap;margin-block:12px}
+@container dow-article (max-width:730px) {
+  .tp-head {gap:8px}
+  .tp .tq-switch {width:100%}
+  .tp-chart th:first-child {width:86px}
+  .tp-chart th:nth-last-child(-n+3) {width:83px}
+  .tp-chart th,.tp-chart td {padding:9px 4px}
+  .tp .tp-gap {display:none}
+  .tp .tp-chart {font-size:13px}
+  .tp-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tp-summary {font-size:13px;margin:8px 0}
+}
+@container dow-article (max-width:480px) {
+  .tp .tq-switch button {min-width:36px;font-size:12px;padding:4px 2px}
+  .tp .tp-chart {font-size:12px}
+  .tp-chart th:first-child {width:60px}
+  .tp-chart th:nth-last-child(-n+3) {width:63px}
+  .tp-chart th,.tp-chart td {padding:9px 2px}
+  .tp-chart small.tp-rank {display:none}
+  .tp-chart small.tp-ytd {font-size:9px;margin-left:3px}
+  .tp-track b {height:11px}
+  .tp-summary {font-size:12px}
+}
+@container dow-article (max-width:325px) {
+  .tp .tq-switch {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tp .tq-switch button {min-width:0}
+  .tp .tp-chart {font-size:11px}
+  .tp-chart th:nth-last-child(-n+3) {width:56px}
+}

@@ -113,9 +113,8 @@ export default function StockTotalReturnComparison({
   // Use actual chart pixels as SVG units. A fixed 900px viewBox scaled to
   // a 340px phone was shrinking 12px labels to ~4.5px.
   const width = Math.min(900, Math.max(280, containerWidth - (containerWidth < 640 ? 24 : 40)))
-  const mobile =
-    (typeof window !== 'undefined' && window.innerWidth < 720) ||
-    width < 600
+  // Match the prerendered chart until ResizeObserver measures this container.
+  const mobile = containerWidth < 720
   const height = mobile ? 300 : 340
   const left = mobile ? 66 : 78
   const right = mobile ? 12 : 25
@@ -206,10 +205,11 @@ export default function StockTotalReturnComparison({
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: 6 }}>
+        <div role="group" aria-label="Comparison period" style={{ display: 'flex', gap: 6 }}>
           {periods.map(option => (
             <button
               key={option.label}
+              aria-pressed={period === option.value}
               type="button"
               onClick={() => {
                 setPeriod(option.value)

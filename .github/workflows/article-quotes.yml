@@ -1,0 +1,47 @@
+name: Refresh article price charts
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "45 22 * * 1-5"
+permissions:
+  contents: write
+concurrency:
+  group: article-quotes
+  cancel-in-progress: false
+jobs:
+  prices:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install 'pandas>=2.2,<3' 'pandas-market-calendars>=5,<6'
+      - name: Refresh completed sessions and retry missing symbols
+        run: |
+          for delay in 0 30 90; do
+            sleep "$delay"
+            if python scripts/refresh-article-prices.py; then exit 0; fi
+          done
+          exit 1
+      - run: node --test scripts/tests/article-prices.test.mjs
+      - name: Publish verified chart data
+        run: |
+          git add src/data/article-prices/*.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "TNI Research Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Refresh verified closes on annual research pages"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1

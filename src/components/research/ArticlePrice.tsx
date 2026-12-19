@@ -1,0 +1,110 @@
+import { useId, useMemo, useState, type PointerEvent, type ReactNode } from 'react'
+import { savedQuote, type QuoteSeries } from '../../research/annual-returns/quoteSeries'
+import { priceWindows, type WindowName } from '../../research/annual-returns/quoteWindows'
+import css from './ArticlePrice.css?raw'
+
+const dates=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+const day=(iso:string)=>dates.format(new Date(iso+'T00:00:00Z'))
+const num=(value:number)=>value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+const sign=(n:number)=>n>0?'+':n<0?'−':''
+const percent=(n:number)=>sign(n)+num(Math.abs(n))+'%'
+const hue=(n:number)=>n>0?'ap-gain':n<0?'ap-loss':''
+const label:Record<string,string>={'^IXIC':'Nasdaq Composite','^GSPC':'S&P 500','^DJI':'Dow Jones'}
+
+export default function ArticlePrice({symbol,series=savedQuote(symbol),children}:{
+  symbol:string,series?:QuoteSeries,children?:ReactNode
+}){
+  return series?<PricePanel series={series}>{children}</PricePanel>:null
+}
+
+function PricePanel({series,children}:{series:QuoteSeries,children?:ReactNode}){
+  const {rows,open,high,low,volume,through,symbol}=series
+  const [range,setRange]=useState<WindowName>('1M')
+  const [cursor,setCursor]=useState<number|null>(null)
+  const gradient=useId().replace(/[^a-z0-9]/gi,'')+'price'
+  const ranges=useMemo(()=>priceWindows(rows),[rows])
+  const selected=ranges.find(r=>r.label===range)??ranges[0]
+  const view=useMemo(()=>{
+    const points=rows.slice(selected.start)
+    const levels=points.map(row=>row[1])
+    const min=Math.min(...levels),max=Math.max(...levels)
+    const x=(i:number)=>4+i/(points.length-1)*792
+    const y=(n:number)=>min===max?80:151-(n-min)/(max-min)*142
+    const line=levels.map((n,i)=>x(i).toFixed(2)+','+y(n).toFixed(2)).join(' ')
+    return {points,min,max,x,y,line}
+  },[rows,selected])
+  const currency=symbol.startsWith('^')?'':'$'
+  const value=(n:number)=>currency+num(n)
+  const close=rows.at(-1)![1],previous=rows.at(-2)![1]
+  const change=(Math.round(close*100)-Math.round(previous*100))/100
+  const {points,x,y,line,min,max}=view
+  const at=Math.min(cursor??points.length-1,points.length-1)
+  const [date,price]=points[at]
+  const start=points[0][1],delta=100*(price/start-1)
+  const name=label[symbol]??symbol
+  function inspect(e:PointerEvent<SVGSVGElement>){
+    const rect=e.currentTarget.getBoundingClientRect()
+    setCursor(Math.max(0,Math.min(points.length-1,Math.round((e.clientX-rect.left)/rect.width*(points.length-1)))))
+  }
+  return <section className="ap" aria-label={name+' price history'} data-symbol={symbol}>
+    <style>{css}</style>
+    <div className="ap-top">
+      <div><span>{name} · Close</span><strong>{value(close)}</strong>
+        <b className={hue(change)}>{sign(change)}{value(Math.abs(change))} ({percent(100*change/previous)})</b>
+      </div>
+      <a href={'https://finance.yahoo.com/quote/'+encodeURIComponent(symbol.replace('.','-'))+'/history/'}>
+        <time dateTime={through}>{day(through)}</time> · Yahoo Finance ↗
+      </a>
+    </div>
+    <div className="ap-grid">
+      <div className="ap-chart">
+        <div className="ap-caption">
+          <span>{day(points[0][0])} – {day(date)}</span>
+          <b>{value(price)} <span className={hue(delta)}>{percent(delta)}</span></b>
+        </div>
+        <div className="ap-plot">
+          <svg viewBox="0 0 800 160" preserveAspectRatio="none" onPointerMove={inspect} onPointerDown={inspect}
+            onPointerLeave={e=>{if(e.pointerType==='mouse')setCursor(null)}} onPointerCancel={()=>setCursor(null)}
+            className={hue(selected.percent)} role="slider" tabIndex={0} aria-label={name+' daily closing price'}
+            aria-valuemin={1} aria-valuemax={points.length} aria-valuenow={at+1} aria-valuetext={day(date)+' '+value(price)}
+            onBlur={()=>setCursor(null)}
+            onKeyDown={e=>{
+              const keys:Record<string,number>={ArrowLeft:at-1,ArrowRight:at+1,ArrowUp:at+1,ArrowDown:at-1,Home:0,End:points.length-1}
+              if(e.key==='Escape')setCursor(null)
+              if(!Object.hasOwn(keys,e.key))return
+              e.preventDefault()
+              setCursor(Math.max(0,Math.min(points.length-1,keys[e.key])))
+            }}>
+            <defs><linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="currentColor" stopOpacity=".17"/>
+              <stop offset="100%" stopColor="currentColor" stopOpacity=".01"/>
+            </linearGradient></defs>
+            {[9,80,151].map(level=><path key={level} d={'M0 '+level+'H800'} stroke="#dfebf0" strokeWidth="1"/>)}
+            <path d={'M4 159 L'+line+' L796 159Z'} fill={'url(#'+gradient+')'}/>
+            <line x1="0" x2="800" y1={y(start)} y2={y(start)} stroke="#94a7b6" strokeDasharray="4 5"/>
+            <polyline points={line} stroke="currentColor" vectorEffect="non-scaling-stroke" strokeWidth="2.2" fill="none" strokeLinejoin="round"/>
+            <line x1={x(at)} x2={x(at)} y1="2" y2="158" stroke="currentColor" opacity={cursor===null?0:.65}/>
+          </svg>
+          <i className={hue(selected.percent)} style={{left:x(at)/8+'%',top:y(price)/1.6+'%'}}/>
+          <span>{num(max)}</span><span>{num(min)}</span>
+        </div>
+        <div className="ap-axis" aria-hidden="true">{[0,.5,1].map(pos=>
+          <span key={pos}>{day(points[Math.round(pos*(points.length-1))][0])}</span>)}</div>
+      </div>
+      <dl className="ap-stats">
+        <div><dt>Previous close</dt><dd>{value(previous)}</dd></div>
+        <div><dt>Open</dt><dd>{value(open)}</dd></div>
+        <div><dt>Day range</dt><dd>{value(low)} – {value(high)}</dd></div>
+        {!symbol.startsWith('^')&&<div><dt>Volume (Yahoo)</dt><dd>{volume.toLocaleString('en-US')}</dd></div>}
+        {children}
+      </dl>
+    </div>
+    <div className="ap-periods" role="group" aria-label="Cumulative price returns">
+      {ranges.map(item=><button type="button" key={item.label} aria-pressed={selected.label===item.label}
+        onClick={()=>{setRange(item.label);setCursor(null)}}>
+        <b>{item.label}</b><span className={hue(item.percent)}>{percent(item.percent)}</span>
+      </button>)}
+    </div>
+    <small>Closing prices · Cumulative price returns exclude distributions. Move across the chart or use the arrow keys to inspect a close.</small>
+  </section>
+}

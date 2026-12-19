@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
+import { useResearchTabs } from './useResearchTabs'
 import { summarizeCompletedAnnualReturns } from '../../research/annual-returns/articleCalculations'
 import { StatCard } from '../../research/annual-returns/pageShared'
 import styles from './DowReturnSections.css?raw'
@@ -24,7 +25,7 @@ const tabs = [
   { key: 'recovery', title: 'Recovery', detail: 'Time to regain peak' },
 ] as const
 
-export function IndexNavigation({prefix, name, holdings = false, risk, compare, video}: {prefix: string, name: string, holdings?: boolean, risk?: boolean, compare?: string, video?: string}) {
+export function IndexNavigation({prefix, name, holdings = false, risk, compare, video, onSection}: {onSection?:(id:string)=>void, prefix: string, name: string, holdings?: boolean, risk?: boolean, compare?: string, video?: string}) {
   const holdingsTab = { key: 'holdings', title: prefix === 'sqqq' ? 'Exposure' : 'Holdings', detail: prefix === 'sqqq' ? 'Holdings & test' : prefix === 'dow' ? 'All 30 stocks' : 'Top 10 stocks' } as const
   const sections = {...sectionIds(prefix), holdings: prefix + '-holdings', risk: prefix + '-risk', compare: prefix + '-compare', video: prefix + '-video'}
   const visibleTabs = [...(holdings ? [holdingsTab] : []), ...tabs.slice(0,3),
@@ -34,6 +35,18 @@ export function IndexNavigation({prefix, name, holdings = false, risk, compare, 
     ...(compare ? [{key:'compare' as const, title:'Compare', detail:compare}] : [])]
   const defaultId = holdings && prefix !== 'nasdaq' && prefix !== 'dow' ? sections.holdings : sections.price
   const [activeId, setActiveId] = useState(defaultId)
+  const quick=useResearchTabs(setActiveId,activeId)
+  // A pushState change does not set :target. Mark the actual panels explicitly
+  // after hydration and leave the CSS fragment fallback intact for static HTML.
+  useLayoutEffect(()=>{
+    const board=document.getElementById(prefix+'-return-measures')?.parentElement
+    if(!board)return
+    for(const {key} of visibleTabs){
+      const panel=document.getElementById(sections[key])
+      if(panel?.parentElement===board)panel.dataset.returnOpen=String(panel.id===activeId)
+    }
+    onSection?.(activeId)
+  },[activeId,prefix,onSection])
   useEffect(() => {
     const syncHash = () => {
       let id = window.location.hash.slice(1)
@@ -57,7 +70,12 @@ export function IndexNavigation({prefix, name, holdings = false, risk, compare, 
           window.location.replace('#' + id)
         }
       }
-      setActiveId(visibleTabs.some(tab => sections[tab.key] === id) ? id : defaultId)
+      const target=document.getElementById(id)
+      const match=visibleTabs.find(tab=>sections[tab.key]===id||(
+        target&&document.getElementById(sections[tab.key])?.contains(target)))
+      setActiveId(match?sections[match.key]:defaultId)
+      if(match&&target&&target.getClientRects().length===0)
+        requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))
     }
     syncHash()
     // A client-rendered section can mount after the browser resolved the
@@ -72,8 +90,8 @@ export function IndexNavigation({prefix, name, holdings = false, risk, compare, 
   }, [prefix, holdings, risk, compare, video])
   return <>
     <style>{styles}</style>
-    <nav id={prefix + "-return-measures"} aria-label={name + " return measures"}>
-      {visibleTabs.map(({ key, title, detail }) => <a key={key} href={'#' + sections[key]} aria-current={activeId === sections[key] ? 'location' : undefined}>
+    <nav id={prefix + "-return-measures"} aria-label={name + " return measures"} {...quick.nav}>
+      {visibleTabs.map(({ key, title, detail }) => <a key={key} {...quick.link(sections[key])}>
         <strong>{title}</strong><span>{detail}</span>
       </a>)}
     </nav>

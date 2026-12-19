@@ -276,11 +276,13 @@ export default function DividendCompoundingExplorer({
   assetName,
   studyLayout = false,
 }: Props) {
+  const history = data.filter(row => !row.is_ytd && Number.isFinite(row.price_return) && Number.isFinite(row.total_return)).length
+  const availablePeriods = PERIODS.filter(item => !item.years || item.years < history)
   const [
     selectedPeriod,
     setSelectedPeriod,
   ] =
-    useState<PeriodKey>('20')
+    useState<PeriodKey>(history > 20 ? '20' : 'full')
 
   const [
     showAllRows,
@@ -294,7 +296,7 @@ export default function DividendCompoundingExplorer({
     )
 
   const period =
-    PERIODS.find(
+    availablePeriods.find(
       (item) =>
         item.key === selectedPeriod,
     ) ?? PERIODS[0]
@@ -388,7 +390,7 @@ export default function DividendCompoundingExplorer({
   return (
     <div className="tni-dividend-explorer">
       <div className="tni-dividend-explorer__periods">
-        {PERIODS.map(
+        {availablePeriods.map(
           (item) => (
             <button
               key={item.key}

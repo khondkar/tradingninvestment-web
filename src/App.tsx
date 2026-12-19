@@ -18,6 +18,7 @@ import './components/home/HomeTop.css'
 import './SiteShell.css'
 
 import { loadResearchData } from './performance/researchData'
+import { loadQuoteSeries } from './research/annual-returns/quoteSeries'
 function currentPathname() { return typeof window === 'undefined' ? '/' : window.location.pathname }
 
 let LeveragedEtfScannerPage: typeof import('./pages/LeveragedEtfScannerPage')['default']
@@ -69,6 +70,12 @@ let SP500ReturnsEmbedPage: typeof import('./pages/SP500ReturnsEmbedPage')['defau
 let SnxxResearchPage: typeof import('./pages/SnxxResearchPage')['default']
 
 export async function prepareApp(pathname: string) {
+  const route=pathname.replace(/\/+$/, '')+'/'
+  const entry=publishedAnnualReturnsResearchRegistry.find(({config})=>config.canonicalPath===route)
+  await Promise.all([prepareRoute(pathname),entry&&loadQuoteSeries(entry.config.symbol)])
+}
+
+async function prepareRoute(pathname: string) {
   const path = pathname.replace(/\/+$/, '') || '/'
   if (getHub(path)) ResearchHubPage = (await import('./components/research/ResearchExperience')).default
   if (path.startsWith('/trading/brokerage/funded-accounts/')) {

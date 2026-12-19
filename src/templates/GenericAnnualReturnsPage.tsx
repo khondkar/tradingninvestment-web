@@ -1,3 +1,4 @@
+import ArticlePrice from '../components/research/ArticlePrice'
 import SP500HistoricalReturnsArticle from '../components/research/SP500HistoricalReturnsArticle'
 import Sp500IndexComparisons from "../components/research/Sp500IndexComparisons"
 import { ArticleAuthorBio } from "../components/research/AuthorBiography"
@@ -78,6 +79,7 @@ export type GenericAnnualReturnsPageProps = {
   adjustedReturnsThrough?: string
   benchmarkAsOfDate?: string
   Body?: ComponentType<{ children?: ReactNode }>
+  researchBody?: ReactNode
   introContent?: ReactNode
   returnsArticle?: ReactNode
   compact?: boolean
@@ -109,6 +111,7 @@ export default function GenericAnnualReturnsPage({
   adjustedReturnsThrough,
   benchmarkAsOfDate,
   Body = Fragment,
+  researchBody,
   introContent,
   returnsArticle,
   compact = false,
@@ -1054,6 +1057,7 @@ export default function GenericAnnualReturnsPage({
             }}>{returnMeasures}</span></>}
           </h1>
 
+          {config.symbol!=='TQQQ'&&<ArticlePrice symbol={config.symbol}/>}
           {dataset.current_year.through_date && (
             <div
               style={{
@@ -1065,7 +1069,7 @@ export default function GenericAnnualReturnsPage({
               }}
             >
               <span>
-                {useShortStockIntro ? 'Price and total returns through the close on ' : config.symbol === '^DJI' || config.symbol === '^IXIC' ? 'Price returns through the close on ' : 'Market data through '}
+                {useShortStockIntro ? 'Price and total returns through the close on ' : config.symbol === '^DJI' || config.symbol === '^IXIC' ? 'Price returns through the close on ' : 'Annual return data through '}
                 <time dateTime={dataset.current_year.through_date}>
                   {formatReturnDate(dataset.current_year.through_date)}
                 </time>
@@ -1183,7 +1187,7 @@ export default function GenericAnnualReturnsPage({
           </p>
         </section>
 
-        <Body>
+        {researchBody ?? <Body>
         {afterIntroduction}
 
         {/* =================================================================
@@ -1540,90 +1544,6 @@ export default function GenericAnnualReturnsPage({
             {beforeReturnExplorer}
           </>
         )}
-
-        {/* =================================================================
-            TNI RETURN CENTER — RESEARCH VIEW NAVIGATION
-        ================================================================= */}
-
-        {!compact && <nav
-          aria-label={`${config.name} return research views`}
-          style={{
-            display: 'flex',
-            gap: '6px',
-            overflowX: 'auto',
-            marginBottom: '34px',
-            paddingBottom: '8px',
-
-            borderBottom:
-              '1px solid #e6edf5',
-          }}
-        >
-          {[
-            'Annual Returns',
-            'Monthly Returns',
-            'Weekly Returns',
-            'Daily Returns',
-            'Seasonality',
-          ].map(
-            (
-              item,
-              index,
-            ) => (
-              <button
-                key={item}
-                type="button"
-                disabled={
-                  index !== 0
-                }
-                style={{
-                  flexShrink: 0,
-
-                  minHeight:
-                    '42px',
-
-                  padding:
-                    '0 16px',
-
-                  border:
-                    index === 0
-                      ? '1px solid #1677ff'
-                      : '1px solid transparent',
-
-                  borderRadius:
-                    '8px',
-
-                  background:
-                    index === 0
-                      ? '#eef6ff'
-                      : 'transparent',
-
-                  color:
-                    index === 0
-                      ? '#0b63ce'
-                      : '#8a98aa',
-
-                  fontSize:
-                    '13px',
-
-                  fontWeight:
-                    700,
-
-                  cursor:
-                    index === 0
-                      ? 'default'
-                      : 'not-allowed',
-
-                  opacity:
-                    index === 0
-                      ? 1
-                      : 0.7,
-                }}
-              >
-                {item}
-              </button>
-            ),
-          )}
-        </nav>}
 
         {/* =================================================================
             TNI ANNUAL RETURNS — SECTION HEADER
@@ -3474,7 +3394,7 @@ export default function GenericAnnualReturnsPage({
         </section>}
 
         {finalSection}
-        </Body>
+        </Body>}
       </div>
     </main>
   )

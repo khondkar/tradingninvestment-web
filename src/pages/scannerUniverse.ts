@@ -1,4 +1,5 @@
 import charts from './leveraged-etf-previews.json'
+import tqqq from '../data/market/tqqq/session.json'
 import directory from './leveraged-etf-candidates.json'
 import snapshot from './leveraged-etf-daily-metrics.json'
 import saved from './four-etf-metrics.json'
@@ -8,7 +9,7 @@ import { objective, formatTarget } from './leveragedTargets'
 export const previews:Record<string,{from:string;to:string;values:(number|null)[]}>=charts.preview
 export const archives:Record<string,{kind:string;source:string;notice:string}>=charts.archive
 const archivedNames:Record<string,string>={PASS:'Direxion Daily Consumer Discretionary Bear 3X Shares',AMDS:'GraniteShares 1x Short AMD Daily ETF'}
-export const session = Object.values(snapshot.funds).map(v => v.sessionDate || '').sort().at(-1) || ''
+export const session = [tqqq.through,...Object.values(snapshot.funds).map(v => v.sessionDate || '')].sort().at(-1)!
 export const dateLabel = (iso?:string|null,year=false) => iso ? new Date(iso.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-US',
   {timeZone:'UTC',month:'short',day:'numeric',year:year?'numeric':undefined}) : '—'
 export const snapshotTime = snapshot.updatedAt
@@ -22,7 +23,13 @@ const aliases:Record<string,string> = {
 }
 const normalize = (s:string)=>s.toLowerCase().replace(/×/g,'x').replace(/[^a-z0-9.]/g,'')
 type Quote = {price:number|null;volume:number|null;changePct:number|null;sessionDate:string|null;aum:number|null;expenseRatioPct:number|null;fundAsOf:string|null}
-const prices:Record<string,Quote>=snapshot.funds
+const prices:Record<string,Quote>={...snapshot.funds}
+// The article has its own session check. Keep quote, change and volume on the
+// same day when the bulk feed retains an older TQQQ close.
+if(tqqq.through>(prices.TQQQ?.sessionDate??'')){
+  prices.TQQQ={...prices.TQQQ,sessionDate:tqqq.through,price:tqqq.close,volume:tqqq.volume,
+    changePct:(tqqq.close/tqqq.previous-1)*100}
+}
 const extras:Record<string,{expenseRatioPct:number|null;asOf:string;aumBillion:number|null;lastVolumeMillion:number|null;lastVolumeDate:string|null;avgVolumeMillion:number|null;avgVolumePeriod:string|null;sources:string[]}>=saved
 
 export const universe = directory.map(entry=>{

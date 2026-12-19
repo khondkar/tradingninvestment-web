@@ -1,4 +1,6 @@
 import test from 'node:test'
+import { compareInvestment, dailyMove } from '../../src/research/leveraged-etf/tqqqHub.ts'
+import { stockCloses, parseTqqqPortfolio } from '../refresh-tqqq-holdings.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { comparisonPeriods, nasdaqFunds } from '../../src/research/leveraged-etf/tqqqQldQqqComparison.ts'
@@ -8,6 +10,70 @@ const chart = name => JSON.parse(read('src/data/charts/tqqq' + name + '.json'))
 const { data, through, daily_observations, next_session, latest_close } = chart('QldQqqComparison')
 const methods = chart('ReturnMethods').data.at(-1)
 const periods = chart('VsQqqPeriodReturns')
+
+test('TQQQ quote, holdings prices and calculator end on the published session',()=>{
+  const archive=read('src/data/market/tqqq/daily.csv').trim().split(/\r?\n/).slice(1).map(line=>line.split(','))
+  const fund=JSON.parse(read('src/data/market/tqqq/portfolio.json'))
+  const session=JSON.parse(read('src/data/market/tqqq/session.json'))
+  assert.equal(session.through,through)
+  assert.equal(new Date(session.closeTime*1000).toISOString().slice(0,10),through)
+  assert.ok(session.volume>0 && session.high>=Math.max(session.open,session.close) && session.low<=Math.min(session.open,session.close))
+  assert.deepEqual(archive.map(([day])=>day),data.map(r=>r.date))
+  assert.ok(archive.every(([,value])=>Number(value)>0))
+  const closes=archive.slice(-2).map(([,price])=>Number(price))
+  assert.ok(Math.abs(session.close-closes[1])<1e-6 && Math.abs(session.previous-closes[0])<1e-6)
+  assert.equal(dailyMove(closes).close,latest_close.tqqq)
+  assert.equal(fund.through,through)
+  assert.ok(fund.facts.date<=through&&fund.facts.nav>0&&fund.facts.volume>0)
+  assert.equal(fund.facts.market,Number(Number(archive.find(([date])=>date===fund.facts.date)[1]).toFixed(2)))
+  assert.deepEqual(fund.dates,data.slice(-21).map(r=>r.date))
+  assert.ok(fund.asOf<=through&&Date.parse(through)-Date.parse(fund.asOf)<=7*86400000)
+  assert.ok(fund.real.at(-1).date<=through)
+  assert.ok(fund.stocks.length>=90 && fund.derivatives.length>0)
+  assert.ok(Math.abs([...fund.stocks,...fund.derivatives].reduce((sum,row)=>sum+row.weight,0)-300)<5)
+  for(const {ticker} of fund.stocks.slice(0,10)){
+    if(ticker==='--')continue
+    assert.equal(fund.quotes[ticker].length,fund.dates.length)
+    assert.ok(fund.quotes[ticker].every(value=>Number.isFinite(value)&&value>0))
+  }
+  const start=data.findLast(row=>row.date.slice(0,4)<through.slice(0,4)).date
+  const calculated=compareInvestment(data,start,through,10000)
+  assert.ok(Math.abs(calculated.funds[0].change-methods.total_return)<0.000051)
+})
+
+test('market moves are in cents, including negative and flat days',()=>{
+  const gain=dailyMove([51.509998,53.880001])
+  assert.equal(gain.change,2.37)
+  assert.equal(gain.percent.toFixed(2),'4.60')
+  assert.equal(dailyMove([55,50]).change,-5)
+  assert.equal(dailyMove([55,55]).percent,0)
+  assert.throws(()=>dailyMove([55]))
+})
+
+test('stock close selection rejects unconfirmed, mismatched and incomplete histories',()=>{
+  const days=['2026-12-17','2026-12-18'], cutoff=Date.parse(days[1]+'T21:00Z')/1000
+  const sample={meta:{currency:'USD',dataGranularity:'1d',regularMarketTime:cutoff,symbol:'AAPL'},
+    timestamp:days.map(d=>Date.parse(d)/1000),indicators:{quote:[{close:[50,60]}],adjclose:[{adjclose:[49,60]}]}}
+  assert.deepEqual(stockCloses(sample,'AAPL',days,cutoff),[50,60])
+  assert.throws(()=>stockCloses(sample,'AAPL',days,cutoff+1))
+  assert.throws(()=>stockCloses(sample,'NVDA',days,cutoff))
+  assert.throws(()=>stockCloses({...sample,timestamp:sample.timestamp.slice(0,1)},'AAPL',days,cutoff))
+  assert.throws(()=>parseTqqqPortfolio('<html>No fund data</html>'))
+})
+
+test('investment calculator rolls dates inward and measures loss from the running peak',()=>{
+  const series=[10,20,8,12,21].map((price,i)=>({date:'2026-12-'+[11,14,15,16,17][i],tqqq:price,qld:10,qqq:10}))
+  const result=compareInvestment(series,'2026-12-12','2026-12-17',1000)
+  assert.equal(result.start,'2026-12-14')
+  assert.equal(result.funds[0].value,1050)
+  assert.equal(result.funds[0].loss,-60)
+  assert.equal(result.funds[0].lost,600)
+  assert.equal(result.funds[0].recovery,'2026-12-17')
+  assert.equal(result.funds[1].loss,0)
+  assert.equal(compareInvestment(series,'2026-12-11','2026-12-16',1000).funds[0].recovery,undefined)
+  assert.equal(compareInvestment(series,'2026-12-12','2026-12-13',1000),null)
+  assert.equal(compareInvestment(series,'2026-12-11','2026-12-17',-1),null)
+})
 
 test('the annual page, benchmark, tables, charts and downloads use one completed close', () => {
   const annual = chart('AnnualReturns')

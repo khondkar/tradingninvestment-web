@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { SoxlStudy } from '../../research/annual-returns/leveragedEtfDataRegistry'
 import { compactShares, expenseRatios } from '../../research/leveraged-etf/semiconductorFunds'
 import type { AnnualReturnsAssetConfig } from '../../research/annual-returns/types'
@@ -24,14 +24,8 @@ type Props = {
 const riskDownloads = declineDownloads('SOXL')
 
 export default function SoxlReturnSections({config, study, methods, children}: Props) {
-  const [videoOpen, setVideoOpen] = useState(true)
+  const [section, setSection] = useState('soxl-holdings')
   const [range, setRange] = useState<PairRange>('1Y')
-  useEffect(() => {
-    const update = () => setVideoOpen(window.location.hash === '#soxl-video')
-    update()
-    window.addEventListener('hashchange', update)
-    return () => window.removeEventListener('hashchange', update)
-  }, [])
   const {risk} = study
   const windows = risk.windows.filter(w => w.firstDate > risk.firstDate)
   const shared = {prefix: 'soxl', name: 'SOXL', shortName: 'SOXL', risk: {...risk, windows}, downloads:riskDownloads}
@@ -43,7 +37,7 @@ export default function SoxlReturnSections({config, study, methods, children}: P
   return <>
     <MarketTools ticker="SOXL" />
     <div className="dow-adjust dow-holdings-first">
-    <IndexNavigation prefix="soxl" name="SOXL" holdings risk video="Watch · 8:12" compare="SMH · SOXL · USD" />
+    <IndexNavigation onSection={setSection} prefix="soxl" name="SOXL" holdings risk video="Watch · 8:12" compare="SMH · SOXL · USD" />
     <aside className="dow-price-snapshot" aria-label="SOXL closing price">
       <strong>SOXL close · ${risk.currentClose.toFixed(2)} · {pct(methods.at(-1)!.price_return)} YTD</strong>
       <small className="soxl-facts">
@@ -71,7 +65,7 @@ export default function SoxlReturnSections({config, study, methods, children}: P
     </>} />
       <section className="dow-adjust-panel" id="soxl-video" aria-labelledby="soxl-video-title">
         <h2 id="soxl-video-title">Why the 2023 rebound left SOXL below its peak</h2>
-        {videoOpen && <iframe title="SOXL returns, drawdowns and recovery compared with SMH and the Nasdaq"
+        {section==='soxl-video' && <iframe title="SOXL returns, drawdowns and recovery compared with SMH and the Nasdaq"
           src="https://www.youtube-nocookie.com/embed/-L0TU7_usDY"
           loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
           allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen

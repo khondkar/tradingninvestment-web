@@ -15,6 +15,7 @@ import pandas_market_calendars as calendars
 
 ROOT = Path(__file__).resolve().parents[1]
 CHARTS = Path("src/data/charts")
+MARKET = Path("src/data/market/tqqq")
 EXPORTS = Path("public/data")
 NEW_YORK = ZoneInfo("America/New_York")
 FIRST = "2010-02-11"  # First common trading close, not the fund's registration date.
@@ -69,6 +70,10 @@ def prices(symbol, schedule, fetch):
     }, index=days, dtype=float)
     if not np.isfinite(frame.values).all() or (frame <= 0).any().any():
         raise ValueError(f"{symbol}: missing or invalid closing price")
+    if symbol == "TQQQ":
+        quote = data["indicators"]["quote"][0]
+        if "volume" in quote:
+            frame.attrs["quote"] = {field: quote[field][-1] for field in ("open", "high", "low", "volume")}
     return frame
 
 
@@ -142,12 +147,24 @@ def refresh(root, now, fetch=download):
                pair["range"]["last_date"], drawdowns["range"]["last_date"]}
     if max(cutoffs) > through:
         raise ValueError("Refusing to roll back a published close")
-    if cutoffs == {through} and "latest_close" in previous and "next_session" in previous:
+    session = {"through": through, "closeTime": int(schedule.market_close.iloc[-1].timestamp())}
+    saved = root / MARKET / "session.json"
+    last_session = json.loads(saved.read_text()) if saved.is_file() else {}
+    if (cutoffs == {through} and "latest_close" in previous and "next_session" in previous
+            and (root / MARKET / "daily.csv").is_file() and last_session.get("volume")
+            and session.items() <= last_session.items()):
         print(f"Already current through {through}")
         return False
 
     common = schedule.loc[FIRST:]
     frames = {symbol: prices(symbol, schedule if symbol == "QQQ" else common, fetch) for symbol in FUNDS}
+    session.update(frames["TQQQ"].attrs["quote"])
+    session.update(close=float(frames["TQQQ"].close.iloc[-1]), previous=float(frames["TQQQ"].close.iloc[-2]))
+    if (not all(isinstance(v, (int, float)) and np.isfinite(v) and v > 0
+                for k, v in session.items() if k != "through")
+            or not session["low"] <= min(session["open"], session["close"])
+            or not max(session["open"], session["close"]) <= session["high"]):
+        raise ValueError("Invalid TQQQ session range or volume")
     asset, changes = annual(frames["TQQQ"], asset)
     benchmark, _ = annual(frames["QQQ"], benchmark)
     methods.update(end_year=changes.index[-1].year, current_year_is_ytd=True, data=[
@@ -198,12 +215,18 @@ def refresh(root, now, fetch=download):
             text = json.dumps(payload, indent=None if compact else 2,
                               separators=(",", ":") if compact else None, allow_nan=False)
             (stage / CHARTS / f"{name}.json").write_text(text + "\n")
+        (stage / MARKET).mkdir(parents=True)
+        (stage / MARKET / "session.json").write_text(json.dumps(session) + "\n")
+        (stage / MARKET / "daily.csv").write_text("Date,Close\n" + "".join(
+            f"{d},{float(p):.9f}\n" for d, p in zip(dates, frames["TQQQ"].close, strict=True)))
         write_csv(stage / EXPORTS / "tqqq-annual-returns.csv", asset["data"])
         write_csv(stage / EXPORTS / "tqqq-qld-qqq-comparison.csv", comparison_csv(comparison["data"]))
         load_script("generate-tqqq-qld-qqq-card").generate(stage)
         for path in stage.rglob("*"):
             if path.is_file():
-                path.replace(root / path.relative_to(stage))
+                destination = root / path.relative_to(stage)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                path.replace(destination)
     print(f"Verified {len(adj)} matching QQQ, QLD and TQQQ sessions through {through}")
     return True
 

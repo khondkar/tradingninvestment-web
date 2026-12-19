@@ -1,0 +1,1166 @@
+{
+  "asOf": "2026-12-18",
+  "fee": 0.78,
+  "stocks": [
+    {
+      "ticker": "AAPL",
+      "name": "APPLE INC",
+      "weight": 4.24,
+      "marketValue": 1469927467,
+      "shares": 4351988
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA CORP",
+      "weight": 2.94,
+      "marketValue": 1019225270,
+      "shares": 7217287
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MICROSOFT CORP",
+      "weight": 2.9,
+      "marketValue": 1005554923,
+      "shares": 2223941
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMAZON.COM INC",
+      "weight": 2.47,
+      "marketValue": 856125098.1,
+      "shares": 3238237
+    },
+    {
+      "ticker": "AVGO",
+      "name": "BROADCOM INC",
+      "weight": 2.4,
+      "marketValue": 833865101.6,
+      "shares": 2136308
+    },
+    {
+      "ticker": "AMD",
+      "name": "ADVANCED MICRO DEVICES",
+      "weight": 2.12,
+      "marketValue": 734705353.6,
+      "shares": 1432621
+    },
+    {
+      "ticker": "MU",
+      "name": "MICRON TECHNOLOGY INC",
+      "weight": 2.11,
+      "marketValue": 733174182.4,
+      "shares": 909228
+    },
+    {
+      "ticker": "META",
+      "name": "META PLATFORMS INC-CLASS A",
+      "weight": 2.03,
+      "marketValue": 706067096.4,
+      "shares": 991027
+    },
+    {
+      "ticker": "SPCX",
+      "name": "SPACE EXPLORATION TECHN-CL A",
+      "weight": 2.02,
+      "marketValue": 700978894,
+      "shares": 4551811
+    },
+    {
+      "ticker": "TSLA",
+      "name": "TESLA INC",
+      "weight": 2.01,
+      "marketValue": 695780710.2,
+      "shares": 1768949
+    },
+    {
+      "ticker": "WMT",
+      "name": "WALMART INC",
+      "weight": 1.69,
+      "marketValue": 587954692.5,
+      "shares": 4828007
+    },
+    {
+      "ticker": "--",
+      "name": "ANTHROPIC PBC COMMON STOCK USD 0.00001",
+      "weight": 1.67,
+      "marketValue": 580671400.3,
+      "shares": 3744576
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "ALPHABET INC-CL A",
+      "weight": 1.44,
+      "marketValue": 498112922.1,
+      "shares": 1763294
+    },
+    {
+      "ticker": "GOOG",
+      "name": "ALPHABET INC-CL C",
+      "weight": 1.34,
+      "marketValue": 465489607.8,
+      "shares": 1670757
+    },
+    {
+      "ticker": "CSCO",
+      "name": "CISCO SYSTEMS INC",
+      "weight": 1.29,
+      "marketValue": 446944816.8,
+      "shares": 3412574
+    },
+    {
+      "ticker": "PLTR",
+      "name": "PALANTIR TECHNOLOGIES INC-A",
+      "weight": 1.18,
+      "marketValue": 407841652.5,
+      "shares": 1996679
+    },
+    {
+      "ticker": "COST",
+      "name": "COSTCO WHOLESALE CORP",
+      "weight": 1.15,
+      "marketValue": 399306123.4,
+      "shares": 383572
+    },
+    {
+      "ticker": "PANW",
+      "name": "PALO ALTO NETWORKS INC",
+      "weight": 1,
+      "marketValue": 346409267.2,
+      "shares": 710656
+    },
+    {
+      "ticker": "INTC",
+      "name": "INTEL CORP",
+      "weight": 0.78,
+      "marketValue": 270518337.6,
+      "shares": 4600652
+    },
+    {
+      "ticker": "TXN",
+      "name": "TEXAS INSTRUMENTS INC",
+      "weight": 0.68,
+      "marketValue": 237208304.2,
+      "shares": 790958
+    },
+    {
+      "ticker": "CRWD",
+      "name": "CROWDSTRIKE HOLDINGS INC - A",
+      "weight": 0.66,
+      "marketValue": 227605801.5,
+      "shares": 892082
+    },
+    {
+      "ticker": "AMAT",
+      "name": "APPLIED MATERIALS INC",
+      "weight": 0.65,
+      "marketValue": 225493611.4,
+      "shares": 686936
+    },
+    {
+      "ticker": "AMGN",
+      "name": "AMGEN INC",
+      "weight": 0.64,
+      "marketValue": 222653534.5,
+      "shares": 468212
+    },
+    {
+      "ticker": "NFLX",
+      "name": "NETFLIX INC",
+      "weight": 0.63,
+      "marketValue": 218703893.3,
+      "shares": 3554427
+    },
+    {
+      "ticker": "LRCX",
+      "name": "LAM RESEARCH CORP",
+      "weight": 0.61,
+      "marketValue": 213206790.4,
+      "shares": 1081280
+    },
+    {
+      "ticker": "LIN",
+      "name": "LINDE PLC",
+      "weight": 0.57,
+      "marketValue": 196366315.3,
+      "shares": 397382
+    },
+    {
+      "ticker": "SHOP",
+      "name": "SHOPIFY INC - CLASS A",
+      "weight": 0.5,
+      "marketValue": 173338957,
+      "shares": 1046038
+    },
+    {
+      "ticker": "KLAC",
+      "name": "KLA CORP",
+      "weight": 0.5,
+      "marketValue": 172356661.6,
+      "shares": 1127841
+    },
+    {
+      "ticker": "GILD",
+      "name": "GILEAD SCIENCES INC",
+      "weight": 0.48,
+      "marketValue": 168088139,
+      "shares": 1073634
+    },
+    {
+      "ticker": "PEP",
+      "name": "PEPSICO INC",
+      "weight": 0.48,
+      "marketValue": 166294750.9,
+      "shares": 1193189
+    },
+    {
+      "ticker": "QCOM",
+      "name": "QUALCOMM INC",
+      "weight": 0.45,
+      "marketValue": 156387181.5,
+      "shares": 926190
+    },
+    {
+      "ticker": "ADI",
+      "name": "ANALOG DEVICES INC",
+      "weight": 0.44,
+      "marketValue": 153396738.6,
+      "shares": 417804
+    },
+    {
+      "ticker": "TMUS",
+      "name": "T-MOBILE US INC",
+      "weight": 0.44,
+      "marketValue": 151252483.8,
+      "shares": 916904
+    },
+    {
+      "ticker": "MRVL",
+      "name": "MARVELL TECHNOLOGY INC",
+      "weight": 0.38,
+      "marketValue": 133149196.8,
+      "shares": 759984
+    },
+    {
+      "ticker": "APP",
+      "name": "APPLOVIN CORP-CLASS A",
+      "weight": 0.37,
+      "marketValue": 128222233.3,
+      "shares": 260768
+    },
+    {
+      "ticker": "ISRG",
+      "name": "INTUITIVE SURGICAL INC",
+      "weight": 0.36,
+      "marketValue": 125269544.5,
+      "shares": 300054
+    },
+    {
+      "ticker": "STX",
+      "name": "SEAGATE TECHNOLOGY HOLDINGS",
+      "weight": 0.35,
+      "marketValue": 121921267.6,
+      "shares": 198708
+    },
+    {
+      "ticker": "FTNT",
+      "name": "FORTINET INC",
+      "weight": 0.35,
+      "marketValue": 120718496.7,
+      "shares": 635963
+    },
+    {
+      "ticker": "WDC",
+      "name": "WESTERN DIGITAL CORP",
+      "weight": 0.34,
+      "marketValue": 118297146.3,
+      "shares": 324013
+    },
+    {
+      "ticker": "VRTX",
+      "name": "VERTEX PHARMACEUTICALS INC",
+      "weight": 0.33,
+      "marketValue": 115208771.5,
+      "shares": 219462
+    },
+    {
+      "ticker": "ASML",
+      "name": "ASML HOLDING NV-NY REG SHS",
+      "weight": 0.33,
+      "marketValue": 114160546,
+      "shares": 79586
+    },
+    {
+      "ticker": "ADP",
+      "name": "AUTOMATIC DATA PROCESSING",
+      "weight": 0.31,
+      "marketValue": 106276467.1,
+      "shares": 341703
+    },
+    {
+      "ticker": "SBUX",
+      "name": "STARBUCKS CORP",
+      "weight": 0.3,
+      "marketValue": 103502715.8,
+      "shares": 986868
+    },
+    {
+      "ticker": "BKNG",
+      "name": "BOOKING HOLDINGS INC",
+      "weight": 0.28,
+      "marketValue": 98634762.12,
+      "shares": 643746
+    },
+    {
+      "ticker": "SNDK",
+      "name": "SANDISK CORP",
+      "weight": 0.27,
+      "marketValue": 93605094.4,
+      "shares": 1013920
+    },
+    {
+      "ticker": "REGN",
+      "name": "REGENERON PHARMACEUTICALS",
+      "weight": 0.26,
+      "marketValue": 90601332.9,
+      "shares": 87971
+    },
+    {
+      "ticker": "MAR",
+      "name": "MARRIOTT INTERNATIONAL -CL A",
+      "weight": 0.26,
+      "marketValue": 89819998.15,
+      "shares": 222895
+    },
+    {
+      "ticker": "MRNA",
+      "name": "MODERNA INC",
+      "weight": 0.24,
+      "marketValue": 84323541.64,
+      "shares": 350239
+    },
+    {
+      "ticker": "CEG",
+      "name": "CONSTELLATION ENERGY",
+      "weight": 0.24,
+      "marketValue": 83292011.84,
+      "shares": 304352
+    },
+    {
+      "ticker": "CMCSA",
+      "name": "COMCAST CORP-CLASS A",
+      "weight": 0.24,
+      "marketValue": 81605420.16,
+      "shares": 3065568
+    },
+    {
+      "ticker": "SNPS",
+      "name": "SYNOPSYS INC",
+      "weight": 0.23,
+      "marketValue": 79768374.4,
+      "shares": 165880
+    },
+    {
+      "ticker": "CTAS",
+      "name": "CINTAS CORP",
+      "weight": 0.22,
+      "marketValue": 77158784.43,
+      "shares": 343707
+    },
+    {
+      "ticker": "CDNS",
+      "name": "CADENCE DESIGN SYS INC",
+      "weight": 0.22,
+      "marketValue": 77029023.66,
+      "shares": 237502
+    },
+    {
+      "ticker": "CSX",
+      "name": "CSX CORP",
+      "weight": 0.22,
+      "marketValue": 76798201.33,
+      "shares": 1595641
+    },
+    {
+      "ticker": "MNST",
+      "name": "MONSTER BEVERAGE CORP",
+      "weight": 0.22,
+      "marketValue": 75062717.4,
+      "shares": 1694418
+    },
+    {
+      "ticker": "ARM",
+      "name": "ARM HOLDINGS PLC-ADR",
+      "weight": 0.21,
+      "marketValue": 74560898.5,
+      "shares": 381874
+    },
+    {
+      "ticker": "MDLZ",
+      "name": "MONDELEZ INTERNATIONAL INC-A",
+      "weight": 0.2,
+      "marketValue": 69150068.77,
+      "shares": 1095707
+    },
+    {
+      "ticker": "ADBE",
+      "name": "ADOBE INC",
+      "weight": 0.2,
+      "marketValue": 69092975.19,
+      "shares": 336891
+    },
+    {
+      "ticker": "ABNB",
+      "name": "AIRBNB INC-CLASS A",
+      "weight": 0.2,
+      "marketValue": 67758740.55,
+      "shares": 367515
+    },
+    {
+      "ticker": "HLT",
+      "name": "HILTON WORLDWIDE HOLDINGS IN",
+      "weight": 0.19,
+      "marketValue": 67523283.41,
+      "shares": 192599
+    },
+    {
+      "ticker": "MPWR",
+      "name": "MONOLITHIC POWER SYSTEMS INC",
+      "weight": 0.19,
+      "marketValue": 64909663.71,
+      "shares": 42213
+    },
+    {
+      "ticker": "MELI",
+      "name": "MERCADOLIBRE INC",
+      "weight": 0.18,
+      "marketValue": 63921733.12,
+      "shares": 43883
+    },
+    {
+      "ticker": "INTU",
+      "name": "INTUIT INC",
+      "weight": 0.18,
+      "marketValue": 63345390.08,
+      "shares": 228058
+    },
+    {
+      "ticker": "HON",
+      "name": "HONEYWELL INTERNATIONAL INC",
+      "weight": 0.18,
+      "marketValue": 62495387.5,
+      "shares": 274705
+    },
+    {
+      "ticker": "GM",
+      "name": "GENERAL MOTORS CO",
+      "weight": 0.18,
+      "marketValue": 62137892.5,
+      "shares": 730175
+    },
+    {
+      "ticker": "DASH",
+      "name": "DOORDASH INC - A",
+      "weight": 0.18,
+      "marketValue": 61221813.75,
+      "shares": 356625
+    },
+    {
+      "ticker": "ORLY",
+      "name": "O'REILLY AUTOMOTIVE INC",
+      "weight": 0.17,
+      "marketValue": 59865349.96,
+      "shares": 694252
+    },
+    {
+      "ticker": "NXPI",
+      "name": "NXP SEMICONDUCTORS NV",
+      "weight": 0.17,
+      "marketValue": 59691045.43,
+      "shares": 218177
+    },
+    {
+      "ticker": "DDOG",
+      "name": "DATADOG INC - CLASS A",
+      "weight": 0.17,
+      "marketValue": 59305352.64,
+      "shares": 291972
+    },
+    {
+      "ticker": "AEP",
+      "name": "AMERICAN ELECTRIC POWER",
+      "weight": 0.17,
+      "marketValue": 58446284,
+      "shares": 471341
+    },
+    {
+      "ticker": "ROST",
+      "name": "ROSS STORES INC",
+      "weight": 0.16,
+      "marketValue": 55336256.43,
+      "shares": 277667
+    },
+    {
+      "ticker": "KMB",
+      "name": "KIMBERLY-CLARK CORP",
+      "weight": 0.16,
+      "marketValue": 54622884.68,
+      "shares": 531196
+    },
+    {
+      "ticker": "LITE",
+      "name": "LUMENTUM HOLDINGS INC",
+      "weight": 0.16,
+      "marketValue": 54265326.9,
+      "shares": 78510
+    },
+    {
+      "ticker": "FAST",
+      "name": "FASTENAL CO",
+      "weight": 0.15,
+      "marketValue": 51800200.32,
+      "shares": 993102
+    },
+    {
+      "ticker": "PDD",
+      "name": "PDD HOLDINGS INC",
+      "weight": 0.15,
+      "marketValue": 50594431.56,
+      "shares": 578156
+    },
+    {
+      "ticker": "IDXX",
+      "name": "IDEXX LABORATORIES INC",
+      "weight": 0.14,
+      "marketValue": 48469653.81,
+      "shares": 68197
+    },
+    {
+      "ticker": "PCAR",
+      "name": "PACCAR INC",
+      "weight": 0.14,
+      "marketValue": 47219428.62,
+      "shares": 455742
+    },
+    {
+      "ticker": "HONA",
+      "name": "HONEYWELL AEROSPACE INC",
+      "weight": 0.14,
+      "marketValue": 47027698.14,
+      "shares": 274422
+    },
+    {
+      "ticker": "XEL",
+      "name": "XCEL ENERGY INC",
+      "weight": 0.12,
+      "marketValue": 43314965.8,
+      "shares": 555605
+    },
+    {
+      "ticker": "CCEP",
+      "name": "COCA-COLA EUROPACIFIC PARTNE",
+      "weight": 0.12,
+      "marketValue": 42746692.16,
+      "shares": 368252
+    },
+    {
+      "ticker": "FANG",
+      "name": "DIAMONDBACK ENERGY INC",
+      "weight": 0.12,
+      "marketValue": 41043742.95,
+      "shares": 241647
+    },
+    {
+      "ticker": "KDP",
+      "name": "KEURIG DR PEPPER INC",
+      "weight": 0.12,
+      "marketValue": 40924057.16,
+      "shares": 1228213
+    },
+    {
+      "ticker": "BKR",
+      "name": "BAKER HUGHES CO",
+      "weight": 0.12,
+      "marketValue": 40573450.4,
+      "shares": 859607
+    },
+    {
+      "ticker": "ADSK",
+      "name": "AUTODESK INC",
+      "weight": 0.12,
+      "marketValue": 40106601.44,
+      "shares": 180044
+    },
+    {
+      "ticker": "PYPL",
+      "name": "PAYPAL HOLDINGS INC",
+      "weight": 0.11,
+      "marketValue": 39811915.92,
+      "shares": 719016
+    },
+    {
+      "ticker": "ROP",
+      "name": "ROPER TECHNOLOGIES INC",
+      "weight": 0.11,
+      "marketValue": 39038763.14,
+      "shares": 85726
+    },
+    {
+      "ticker": "EXC",
+      "name": "EXELON CORP",
+      "weight": 0.11,
+      "marketValue": 38904767.72,
+      "shares": 895804
+    },
+    {
+      "ticker": "FER",
+      "name": "FERROVIAL NV",
+      "weight": 0.11,
+      "marketValue": 38256391.16,
+      "shares": 631502
+    },
+    {
+      "ticker": "ALAB",
+      "name": "ASTERA LABS INC",
+      "weight": 0.1,
+      "marketValue": 36403640.42,
+      "shares": 151291
+    },
+    {
+      "ticker": "TTWO",
+      "name": "TAKE-TWO INTERACTIVE SOFTWRE",
+      "weight": 0.1,
+      "marketValue": 34032540.52,
+      "shares": 162052
+    },
+    {
+      "ticker": "PAYX",
+      "name": "PAYCHEX INC",
+      "weight": 0.1,
+      "marketValue": 33836414.16,
+      "shares": 308136
+    },
+    {
+      "ticker": "TRI",
+      "name": "THOMSON REUTERS CORP",
+      "weight": 0.1,
+      "marketValue": 33424299.48,
+      "shares": 333476
+    },
+    {
+      "ticker": "TER",
+      "name": "TERADYNE INC",
+      "weight": 0.1,
+      "marketValue": 33174412.68,
+      "shares": 135141
+    },
+    {
+      "ticker": "RKLB",
+      "name": "ROCKET LAB CORP",
+      "weight": 0.09,
+      "marketValue": 32786264.68,
+      "shares": 547076
+    },
+    {
+      "ticker": "MDLN",
+      "name": "MEDLINE INC-CL A",
+      "weight": 0.09,
+      "marketValue": 31791575.2,
+      "shares": 760564
+    },
+    {
+      "ticker": "AXON",
+      "name": "AXON ENTERPRISE INC",
+      "weight": 0.09,
+      "marketValue": 31071815.28,
+      "shares": 70488
+    },
+    {
+      "ticker": "GEHC",
+      "name": "GE HEALTHCARE TECHNOLOGY",
+      "weight": 0.09,
+      "marketValue": 30495550.4,
+      "shares": 391370
+    },
+    {
+      "ticker": "WDAY",
+      "name": "WORKDAY INC-CLASS A",
+      "weight": 0.08,
+      "marketValue": 27541543.26,
+      "shares": 167926
+    },
+    {
+      "ticker": "CPRT",
+      "name": "COPART INC",
+      "weight": 0.07,
+      "marketValue": 25908452.01,
+      "shares": 801871
+    },
+    {
+      "ticker": "NBIS",
+      "name": "NEBIUS GROUP NV",
+      "weight": 0.07,
+      "marketValue": 23857142.19,
+      "shares": 224707
+    },
+    {
+      "ticker": "MSTR",
+      "name": "STRATEGY INC",
+      "weight": 0.06,
+      "marketValue": 20619039.35,
+      "shares": 348589
+    }
+  ],
+  "derivatives": [
+    {
+      "name": "NASDAQ 100 INDEX SWAP BNP PARIBAS",
+      "weight": 27.83,
+      "notional": 9658390128
+    },
+    {
+      "name": "NASDAQ 100 INDEX SWAP BANK OF AMERICA NA",
+      "weight": 26.32,
+      "notional": 9134913119
+    },
+    {
+      "name": "NASDAQ 100 INDEX SWAP GOLDMAN SACHS INTERNATIONAL",
+      "weight": 25.56,
+      "notional": 8869807577
+    },
+    {
+      "name": "NASDAQ 100 INDEX SWAP BARCLAYS CAPITAL",
+      "weight": 24.49,
+      "notional": 8497930756
+    },
+    {
+      "name": "NASDAQ 100 INDEX SWAP NOMURA CAPITAL",
+      "weight": 23.75,
+      "notional": 8240115825
+    },
+    {
+      "name": "NASDAQ 100 INDEX SWAP UBS AG",
+      "weight": 23.31,
+      "notional": 8087680833
+    },
+    {
+      "name": "NASDAQ 100 INDEX SWAP CITIBANK NA",
+      "weight": 23.03,
+      "notional": 7992958542
+    },
+    {
+      "name": "NASDAQ 100 INDEX SWAP JPMORGAN CHASE BANK NA",
+      "weight": 21.78,
+      "notional": 7559111527
+    },
+    {
+      "name": "NASDAQ 100 INDEX SWAP SOCIETE GENERALE",
+      "weight": 20.02,
+      "notional": 6947590649
+    },
+    {
+      "name": "NASDAQ 100 INDEX SWAP MORGAN STANLEY & CO. INTERNATIONAL PLC",
+      "weight": 17.97,
+      "notional": 6234641232
+    },
+    {
+      "name": "NASDAQ 100 E-MINI EQUITY INDEX 19/MAR/2027 NQH7 INDEX",
+      "weight": 8.87,
+      "notional": 3077823645
+    }
+  ],
+  "facts": {
+    "date": "2026-12-18",
+    "nav": 53.84,
+    "market": 53.88,
+    "assets": 34095082514,
+    "spread": 0.02,
+    "gross": 0.94,
+    "frequency": "Quarterly",
+    "volume": 82063152
+  },
+  "through": "2026-12-18",
+  "dates": [
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18"
+  ],
+  "quotes": {
+    "AAPL": [
+      349.21,
+      342.56,
+      349.08,
+      354.07,
+      355.58,
+      358.54,
+      354,
+      351.19,
+      350.95,
+      346.85,
+      345.87,
+      349.46,
+      354.05,
+      352.27,
+      341.43,
+      338.65,
+      332.67,
+      327.68,
+      326.57,
+      328.73,
+      337.76
+    ],
+    "NVDA": [
+      145.98,
+      125.53,
+      165.05,
+      155.38,
+      149.3,
+      150.49,
+      152.55,
+      156.67,
+      151.72,
+      150.57,
+      138.81,
+      130.87,
+      129.86,
+      132.82,
+      125.57,
+      127.53,
+      123.62,
+      119.22,
+      123.28,
+      137.77,
+      141.22
+    ],
+    "MSFT": [
+      498.3,
+      484.52,
+      492.5,
+      496.13,
+      489.93,
+      492.85,
+      487.2,
+      475.46,
+      476.54,
+      467.11,
+      450,
+      458.57,
+      476.88,
+      457.89,
+      441.6,
+      439.91,
+      428.19,
+      422.28,
+      422.29,
+      439.2,
+      452.15
+    ],
+    "AMZN": [
+      257.37,
+      246.82,
+      255.39,
+      252.29,
+      244.43,
+      254.12,
+      258.74,
+      262.48,
+      262.47,
+      258.78,
+      254.52,
+      255.26,
+      259.43,
+      257.55,
+      249.89,
+      252.39,
+      253.28,
+      250.87,
+      250.29,
+      259.43,
+      264.38
+    ],
+    "AVGO": [
+      346.65,
+      304.41,
+      313.55,
+      301.08,
+      300.86,
+      312.34,
+      324.3,
+      341.86,
+      340.36,
+      344.08,
+      317.18,
+      310.22,
+      312.04,
+      316.37,
+      322.66,
+      350.8,
+      348.12,
+      349.95,
+      360.68,
+      389.05,
+      391.05
+    ],
+    "AMD": [
+      489.19,
+      424.39,
+      453.46,
+      413.27,
+      406.03,
+      424.54,
+      427.78,
+      463.7,
+      457.75,
+      490.43,
+      451.14,
+      428.69,
+      418.96,
+      437.85,
+      407.45,
+      420.28,
+      408.5,
+      415.79,
+      454.45,
+      507.18,
+      512.84
+    ],
+    "MU": [
+      690.44,
+      594.51,
+      707.7,
+      629.79,
+      601.25,
+      646.95,
+      690.46,
+      731.58,
+      719.51,
+      761.1,
+      727.08,
+      678.12,
+      665.15,
+      739.08,
+      709.77,
+      756.75,
+      739.65,
+      743.26,
+      801.79,
+      859.81,
+      806.37
+    ],
+    "META": [
+      596.22,
+      560.84,
+      597.6,
+      589.82,
+      609.89,
+      628.96,
+      633.47,
+      647.97,
+      646.3,
+      627.51,
+      625.7,
+      650.6,
+      660.62,
+      651.17,
+      649.34,
+      687.34,
+      659.14,
+      657.72,
+      677.91,
+      703.8,
+      712.46
+    ],
+    "SPCX": [
+      138.43,
+      127.79,
+      133.35,
+      125.81,
+      127.44,
+      133.59,
+      137.92,
+      137.5,
+      139.87,
+      138.74,
+      132.01,
+      128.2,
+      135.13,
+      137.98,
+      139.22,
+      144.76,
+      146.95,
+      149.25,
+      147.21,
+      152.41,
+      154
+    ],
+    "TSLA": [
+      374.41,
+      345.82,
+      385.46,
+      384.68,
+      380.14,
+      400,
+      413.73,
+      424.46,
+      424.59,
+      424.76,
+      410.65,
+      368.12,
+      364.7,
+      349.02,
+      347.87,
+      349.17,
+      362.57,
+      366.18,
+      363.56,
+      376.03,
+      393.33
+    ]
+  },
+  "real": [
+    {
+      "year": 2011,
+      "partial": false,
+      "date": "2011-12-30",
+      "realPrice": -10.6926,
+      "real": -10.6926,
+      "inflation": 2.9624
+    },
+    {
+      "year": 2012,
+      "partial": false,
+      "date": "2012-12-31",
+      "realPrice": 49.681,
+      "real": 49.681,
+      "inflation": 1.741
+    },
+    {
+      "year": 2013,
+      "partial": false,
+      "date": "2013-12-31",
+      "realPrice": 136.1865,
+      "real": 136.1866,
+      "inflation": 1.5017
+    },
+    {
+      "year": 2014,
+      "partial": false,
+      "date": "2014-12-31",
+      "realPrice": 55.859,
+      "real": 55.9113,
+      "inflation": 0.7565
+    },
+    {
+      "year": 2015,
+      "partial": false,
+      "date": "2015-12-31",
+      "realPrice": 16.3702,
+      "real": 16.3818,
+      "inflation": 0.7295
+    },
+    {
+      "year": 2016,
+      "partial": false,
+      "date": "2016-12-30",
+      "realPrice": 9.1168,
+      "real": 9.1168,
+      "inflation": 2.0746
+    },
+    {
+      "year": 2017,
+      "partial": false,
+      "date": "2017-12-29",
+      "realPrice": 113.5577,
+      "real": 113.5577,
+      "inflation": 2.1091
+    },
+    {
+      "year": 2018,
+      "partial": false,
+      "date": "2018-12-31",
+      "realPrice": -21.3976,
+      "real": -21.2914,
+      "inflation": 1.9102
+    },
+    {
+      "year": 2019,
+      "partial": false,
+      "date": "2019-12-31",
+      "realPrice": 128.446,
+      "real": 128.6097,
+      "inflation": 2.2851
+    },
+    {
+      "year": 2020,
+      "partial": false,
+      "date": "2020-12-31",
+      "realPrice": 107.2295,
+      "real": 107.2295,
+      "inflation": 1.362
+    },
+    {
+      "year": 2021,
+      "partial": false,
+      "date": "2021-12-31",
+      "realPrice": 70.9524,
+      "real": 70.9524,
+      "inflation": 7.0364
+    },
+    {
+      "year": 2022,
+      "partial": false,
+      "date": "2022-12-30",
+      "realPrice": -80.4592,
+      "real": -80.3578,
+      "inflation": 6.4544
+    },
+    {
+      "year": 2023,
+      "partial": false,
+      "date": "2023-12-29",
+      "realPrice": 183.5584,
+      "real": 188.3818,
+      "inflation": 3.3521
+    },
+    {
+      "year": 2024,
+      "partial": false,
+      "date": "2024-12-31",
+      "realPrice": 51.6939,
+      "real": 53.8251,
+      "inflation": 2.8881
+    },
+    {
+      "year": 2025,
+      "partial": false,
+      "date": "2025-12-31",
+      "realPrice": 29.7749,
+      "real": 30.8515,
+      "inflation": 2.6771
+    },
+    {
+      "year": 2026,
+      "partial": true,
+      "date": "2026-11-30",
+      "realPrice": -7.8654,
+      "real": -7.3217,
+      "inflation": 3.6988
+    }
+  ]
+}

@@ -2,13 +2,14 @@ import SoxlDownloads from './SoxlDownloads'
 import { date } from './IndexRiskSections'
 import type { markets } from '../home/homeLinks'
 
-export function MarketTools({ticker, miniLabTicker, showMiniLab = Boolean(miniLabTicker)}:{
+export function MarketTools({ticker, miniLabTicker, showMiniLab = Boolean(miniLabTicker), label = 'TNI market tools'}:{
   ticker?: string
   miniLabTicker?: (typeof markets)[number]['ticker']
   showMiniLab?: boolean
+  label?: string
 }) {
   return (
-    <nav className={showMiniLab ? 'soxl-tools with-mini-lab' : 'soxl-tools'} aria-label="TNI market tools">
+    <nav className={showMiniLab ? 'soxl-tools with-mini-lab' : 'soxl-tools'} aria-label={label}>
       {showMiniLab && (
         <a className="mini-lab-link" href={miniLabTicker ? '/?ticker=' + miniLabTicker + '#prediction-lab' : '/#prediction-lab'}>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3M7 14h10" /></svg>
@@ -27,7 +28,7 @@ export function MarketTools({ticker, miniLabTicker, showMiniLab = Boolean(miniLa
   )
 }
 
-export function declineDownloads(asset:'SOXL'|'Nasdaq'|'QQQM'|'SQQQ'|'Dow', page?:string) {
+export function declineDownloads(asset:'TQQQ'|'SOXL'|'Nasdaq'|'QQQM'|'SQQQ'|'Dow', page?:string) {
   const index = asset === 'Nasdaq' || asset === 'Dow'
   const name = asset === 'Nasdaq' ? 'Nasdaq Composite' : asset === 'Dow' ? 'Dow Jones Industrial Average' : asset
   return function riskDownloads(points:[string, number, number][], base?:number) {

@@ -1,3 +1,4 @@
+import './components/research/articleViewButtons'
 import { createRoot } from 'react-dom/client'
 import HomeSearch from './components/home/HomeSearch'
 

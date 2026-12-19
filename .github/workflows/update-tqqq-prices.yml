@@ -10,6 +10,7 @@ on:
     paths:
       - .github/workflows/update-tqqq-prices.yml
       - scripts/generate-tqqq-three-fund-comparison.py
+      - scripts/refresh-tqqq-holdings.mjs
 
 permissions:
   contents: write
@@ -44,10 +45,18 @@ jobs:
             if python scripts/generate-tqqq-three-fund-comparison.py; then exit 0; fi
           done
           exit 1
+      - name: Check ProShares exposure and top stock closes against the same session
+        run: |
+          for delay in 0 30 90; do
+            sleep "$delay"
+            if node scripts/refresh-tqqq-holdings.mjs; then exit 0; fi
+          done
+          exit 1
       - name: Verify displayed returns against the published data
         run: node --test scripts/tests/tqqq-prices.test.mjs
       - name: Publish only updated TQQQ research files
         run: |
+          git add src/data/market/tqqq/{session.json,daily.csv,portfolio.json}
           git add src/data/charts/tqqq{AnnualReturns,BenchmarkAnnualReturns,ReturnMethods,QldQqqComparison,VsQqqDrawdowns,VsQqqPeriodReturns}.json \
             public/data/tqqq-{annual-returns,qld-qqq-comparison}.csv \
             public/images/social/tqqq-qld-qqq-drawdown-recovery-{og.png,thumbnail.webp}

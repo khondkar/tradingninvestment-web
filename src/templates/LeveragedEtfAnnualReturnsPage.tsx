@@ -1,3 +1,4 @@
+import TqqqSections, { TqqqIntro } from '../components/research/TqqqSections'
 import { useMemo, type ReactNode } from "react"
 import SqqqPage from '../components/research/SqqqPage'
 import type { SqqqStudy, SoxlStudy } from "../research/annual-returns/leveragedEtfDataRegistry"
@@ -69,6 +70,17 @@ export default function LeveragedEtfAnnualReturnsPage({
       </SoxlReturnSections>
     }
   }, [config, study, returnMethodsData])
+  if (config.symbol === "TQQQ") {
+    if (!returnMethodsData) throw Error("Missing TQQQ return history")
+    return <GenericAnnualReturnsPage
+      config={config} dataset={dataset} benchmarkDataset={benchmarkDataset} benchmarkName={benchmarkName}
+      introContent={<TqqqIntro methods={returnMethodsData}/>}
+      researchBody={<>
+        <TqqqSections config={config} methods={returnMethodsData} annual={dataset} benchmark={benchmarkDataset}/>
+        <LeveragedEtfAnnualReturnsFAQ config={config} dataset={dataset} benchmarkName={benchmarkName}/>
+      </>}
+    />
+  }
   if(config.symbol==='SQQQ'){
     if(!sqqq || !returnMethodsData)throw Error('Missing SQQQ return history')
     return <SqqqPage config={config} study={sqqq} methods={returnMethodsData} dataset={dataset} />
@@ -97,20 +109,6 @@ export default function LeveragedEtfAnnualReturnsPage({
       ) : config.symbol === "SOXL" ? (
         <p>SOXL and SMH bottomed on the same day in 2022. With distributions reinvested, SMH regained its high in <strong>272 days</strong>.
           SOXL took <a href="#soxl-recovery">1,230 days</a>, despite a 224.72% price gain in 2023.</p>
-      ) : config.symbol === "TQQQ" ? (
-        <>
-        <p style={{ color: "#10233f", fontSize: 18, fontWeight: 600, lineHeight: 1.7 }}>
-          {config.seo.description}
-        </p>
-        <nav aria-label="TQQQ comparison sections" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "16px 28px", margin: "24px 0" }}>
-          <a href="#nasdaq-drawdown-recovery" style={{ color: "#0753b8", fontSize: 18, fontWeight: 800 }}>
-            Compare TQQQ, QLD and QQQ drawdowns &amp; recovery ↓
-          </a>
-          <a href="#nasdaq-period-returns" style={{ color: "#0753b8", fontSize: 18, fontWeight: 800 }}>
-            Compare yearly, monthly, weekly &amp; daily returns ↓
-          </a>
-        </nav>
-        </>
       ) : config.symbol === "UPRO" && drawdownData ? (
         <div style={{ color: "#10233f", fontSize: 18, fontWeight: 600, lineHeight: 1.75, marginTop: 18 }}>
           <p>How much can UPRO lose—and how long can it take to recover? In the UPRO–SPY dataset beginning {drawdownData.range.first_date}, UPRO’s deepest drawdown reached <strong>{Math.abs(drawdownData.asset_summary.max_drawdown_pct).toFixed(2)}%</strong>.
@@ -121,24 +119,7 @@ export default function LeveragedEtfAnnualReturnsPage({
           <p>How does UPRO compare with TQQQ and SPY? Explore returns across matching holding periods, compare losses from previous peaks, and see how long each fund took to recover. Use the interactive UPRO vs TQQQ chart and tables below to compare YTD, 1-, 3-, 5- and 10-year outcomes and growth of $10,000.</p>
         </div>
       ) : undefined}
-      afterIntroduction={config.symbol === "TQQQ" ? (
-        <>
-          <section aria-labelledby="tqqq-video-title">
-            <h2 id="tqqq-video-title">Watch the 10-year TQQQ vs. QQQ backtest</h2>
-            <iframe
-              title="How $10,000 in TQQQ and QQQ performed over 10 years"
-              src="https://www.youtube-nocookie.com/embed/VyQn9NH37tw"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-              style={{ display: "block", width: "100%", aspectRatio: "16 / 9", height: "auto", border: 0 }}
-            />
-            <p><a href="https://youtu.be/VyQn9NH37tw">Watch on YouTube</a></p>
-          </section>
-          <TqqqNasdaqComparison />
-        </>
-      ) : config.symbol === "AMDL" ? (
+      afterIntroduction={config.symbol === "AMDL" ? (
         <AmdlLeveragedComparison />
       ) : (config.symbol === "UPRO" || config.symbol === "QLD") && config.companyContext ? (
         <section aria-labelledby={`${config.symbol.toLowerCase()}-research-introduction`} style={{ color: "#10233f", fontWeight: 600, fontSize: 17, lineHeight: 1.75, margin: "28px 0" }}>
@@ -176,7 +157,7 @@ export default function LeveragedEtfAnnualReturnsPage({
               </div>
               <TqqqNasdaqComparison />
             </>
-          ) : drawdownData && config.symbol !== "TQQQ" && config.symbol !== "SOXL" && <LeveragedEtfDrawdownComparison dataset={drawdownData} />}
+          ) : drawdownData && config.symbol !== "SOXL" && <LeveragedEtfDrawdownComparison dataset={drawdownData} />}
           {config.symbol === "UPRO" && <UproTqqqComparison />}
         </>
       }

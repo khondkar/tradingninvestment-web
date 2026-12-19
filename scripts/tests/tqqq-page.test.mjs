@@ -1,0 +1,83 @@
+import {test,after} from 'node:test'
+import assert from 'node:assert/strict'
+import React from 'react'
+import {renderToStaticMarkup} from 'react-dom/server'
+import {createServer} from 'vite'
+import {readFileSync} from 'node:fs'
+
+const vite=await createServer({appType:'custom',logLevel:'error',server:{middlewareMode:true,hmr:false,watch:null},optimizeDeps:{noDiscovery:true}})
+after(()=>vite.close())
+const {default:Page}=await vite.ssrLoadModule('/src/templates/LeveragedEtfAnnualReturnsPage.tsx')
+const {tqqqAnnualReturnsConfig:config}=await vite.ssrLoadModule('/src/research/annual-returns/tqqq.ts')
+const json=path=>JSON.parse(readFileSync(new URL('../../src/'+path+'.json',import.meta.url),'utf8'))
+const chart=name=>json('data/charts/tqqq'+name)
+const {through,close,previous}=json('data/market/tqqq/session')
+const portfolio=json('data/market/tqqq/portfolio')
+const html=renderToStaticMarkup(React.createElement(Page,{
+  config,dataset:chart('AnnualReturns'),benchmarkDataset:chart('BenchmarkAnnualReturns'),benchmarkName:'QQQ',
+  returnMethodsData:chart('ReturnMethods').data,drawdownData:chart('VsQqqDrawdowns')
+}))
+
+test('the TQQQ hub keeps its canonical URL, all ten sections and historic chart anchors',()=>{
+  assert.equal(config.canonicalPath,'/tqqq-returns/')
+  assert.equal(html.match(/<h1\b/g).length,1)
+  assert.equal(html.match(/data-tqqq-panel="/g).length,10)
+  const nav = html.split('class="tq-nav"')[1].split('</nav>')[0]
+  assert.match(nav, /href="#tqqq-compare"[^>]*>[^<]*<b[^>]*>Compare<small>QQQ, QLD, TQQQ<\/small>/)
+  for(const id of ['tqqq-qld-qqq','nasdaq-drawdown-recovery','nasdaq-period-returns','nasdaq-growth','tqqq-video-title','tqqq-price-return','tqqq-returns-historical-statistics']){
+    assert.ok(html.includes('id="'+id+'"'),id)
+  }
+  for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+id+'"'),id)
+})
+test('market prices, top stocks and all three study links are in the first render',()=>{
+  for(const value of [close,previous,portfolio.facts.nav])assert.ok(html.includes('$'+value.toFixed(2)))
+  assert.ok(html.includes(through))
+  for(const {ticker} of portfolio.stocks.slice(0,10))assert.ok(html.includes(ticker))
+  for(const id of ['B5wNB9FXMyw','LRVcsUDcwmQ','VyQn9NH37tw'])assert.ok(html.includes('youtube.com/watch?v='+id))
+  assert.ok(!html.includes('<iframe class="tq-player"'))
+  assert.ok(html.includes('14 of 82 wins'))
+  assert.ok(html.includes('$57,567'))
+  assert.ok(html.includes('119 of 120 months'))
+})
+
+test('the featured video is playable on demand and separate from the related $12,000 study',()=>{
+  const block=html.split('id="tqqq-featured-video"')[1].split('aria-label="Related ETF research"')[0]
+  assert.match(block,/tqqq-feature-title">\$10,000 in TQQQ vs\. QQQ/)
+  assert.match(block,/href="https:\/\/www.youtube.com\/watch\?v=VyQn9NH37tw"[^>]*class="tq-poster"/)
+  assert.match(block,/href="\/qqq-vs-tqqq-dca-vs-buy-and-hold\/"[^>]*>[^]*?\$12,000 in QQQ vs\. TQQQ/)
+  assert.ok(!block.includes('<iframe'))
+})
+
+test('TQQQ overview has one short objective and only two app actions',()=>{
+  const actions=html.split('class="tq-actions"')[1].split('</nav>')[0]
+  assert.equal(actions.match(/<strong[^>]*>([^<]+)<\/strong>/)?.[1],'ProShares UltraPro QQQ seeks 3× the daily return')
+  assert.deepEqual([...actions.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),[
+    'https://app.tradingninvestment.com/prediction-lab?ticker=TQQQ',
+    'https://app.tradingninvestment.com/live/news',
+  ])
+  assert.ok(!html.includes('class="tq-links"'))
+})
+
+test('price returns open with a single chart, aligned QQQ figures and completed-year statistics',()=>{
+  const panel=html.split('id="tqqq-price-return"')[1].split('data-tqqq-panel="dividend-adjusted-return"')[0]
+  const prices=chart('AnnualReturns')
+  const benchmark=chart('BenchmarkAnnualReturns')
+  const rows=panel.split('<tbody>')[1].split('</tbody>')[0].split('<tr').slice(1)
+  const ytd=chart('ReturnMethods').data.at(-1).is_ytd
+  assert.equal(rows.length,prices.data.length+Number(ytd))
+  assert.equal(panel.match(/<table /g).length,1)
+  assert.ok(panel.indexOf('class="tp-chart"')<panel.indexOf('Download CSV'))
+  assert.ok(!panel.includes('Historical Return Statistics')&&!panel.includes('Publisher Embed Code'))
+  const rate=100*(prices.data.reduce((v,r)=>v*(1+r.value/100),1)**(1/prices.data.length)-1)
+  assert.ok(panel.includes(rate.toFixed(2)+'%'))
+  const format=n=>new Intl.NumberFormat('en-US',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:'exceptZero'}).format(n/100)
+  if(ytd){
+    assert.ok(rows[0].includes('YTD') && rows[0].includes(format(prices.current_year.return_pct)))
+    assert.ok(rows[0].includes(format(benchmark.current_year.return_pct)))
+  }
+  for(const {year,value} of prices.data){
+    const row=rows.find(text=>text.includes('scope="row">'+year))
+    assert.ok(row.includes(format(value)),String(year))
+    assert.ok(row.includes(format(benchmark.data.find(d=>d.year===year).value)),String(year))
+  }
+})

@@ -1,7 +1,7 @@
 import type { AnnualReturnsAssetConfig } from "./types"
 import { kamalResearchAuthor } from "../author"
 
-const articleTitle = "TQQQ Drawdowns, Recovery & Returns: Yearly, Monthly, Weekly & Daily | TQQQ vs. QLD vs. QQQ"
+const articleTitle = "TQQQ Returns by Year, YTD Performance & Holdings"
 
 export const tqqqAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   symbol: "TQQQ",
@@ -12,7 +12,7 @@ export const tqqqAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   author: kamalResearchAuthor,
 
   intelligenceEyebrow:
-    "TQQQ STOCK LEVERAGED ETF INTELLIGENCE",
+    "ProShares UltraPro QQQ · Nasdaq-100 · 3× daily",
 
   canonicalPath:
     "/tqqq-returns/",
@@ -81,7 +81,7 @@ export const tqqqAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   seo: {
     title: articleTitle,
     h1: articleTitle,
-    description: "TQQQ fell 81.66%—how long did recovery take? Compare TQQQ (3x), QLD (2x) and QQQ drawdowns, recovery times and yearly, monthly, weekly and daily returns.",
+    description: "Check the latest TQQQ close, daily price change and top holdings. Compare YTD and annual returns, drawdowns and recovery times with QQQ and QLD.",
     socialTitle: articleTitle,
     socialDescription: "TQQQ fell 81.66%—how long did recovery take? Compare TQQQ (3x), QLD (2x) and QQQ drawdowns, recovery times and yearly, monthly, weekly and daily returns.",
     socialImage:
