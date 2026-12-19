@@ -40,8 +40,21 @@ test('market prices, top stocks and all three study links are in the first rende
   assert.ok(html.includes('119 of 120 months'))
 })
 
+test('Videos follows Holdings, with the featured study and Dow history links before the dip test',()=>{
+  const nav=html.split('class="tq-nav"')[1].split('</nav>')[0]
+  const tabs=[...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
+  assert.deepEqual(tabs.slice(0,2),['#tqqq-holdings','#tqqq-video'])
+  assert.equal(new Set(tabs).size,10)
+  const feature=html.indexOf('id="tqqq-featured-video"')
+  const dip=html.indexOf('id="tqqq-dip-test"')
+  assert.ok(feature>html.indexOf('id="tqqq-holdings"')&&dip>feature)
+  const research=html.slice(feature,dip)
+  assert.ok(research.includes('href="/stock-market-historical-returns/">Dow Jones returns by year</a>'))
+  assert.ok(research.includes('href="/100-years-dow-jones-industrial-average-djia-events-history-chart/">Dow Jones 100-year history chart</a>'))
+})
+
 test('the featured video is playable on demand and separate from the related $12,000 study',()=>{
-  const block=html.split('id="tqqq-featured-video"')[1].split('aria-label="Related ETF research"')[0]
+  const block=html.split('id="tqqq-featured-video"')[1].split('aria-label="Related market research"')[0]
   assert.match(block,/tqqq-feature-title">\$10,000 in TQQQ vs\. QQQ/)
   assert.match(block,/href="https:\/\/www.youtube.com\/watch\?v=VyQn9NH37tw"[^>]*class="tq-poster"/)
   assert.match(block,/href="\/qqq-vs-tqqq-dca-vs-buy-and-hold\/"[^>]*>[^]*?\$12,000 in QQQ vs\. TQQQ/)

@@ -29,9 +29,10 @@ import './TqqqSections.css'
 const prices='https://finance.yahoo.com/quote/TQQQ/history/'
 const downloads=declineDownloads('TQQQ','tqqq-returns')
 const tabs=[
-  ['holdings','Holdings'],['price-return','Price return'],['dividend-adjusted-return','Total return'],
+  ['holdings','Holdings'],['video','Videos'],
+  ['price-return','Price return'],['dividend-adjusted-return','Total return'],
   ['inflation-adjusted-return','Real return'],['calculator','Calculator'],['compare','Compare'],
-  ['risk','Risk'],['drawdown','Drawdown'],['recovery','Recovery'],['video','Videos'],
+  ['risk','Risk'],['drawdown','Drawdown'],['recovery','Recovery'],
 ]
 type Props={methods:ReturnMethodRow[],config:AnnualReturnsAssetConfig,annual:AnnualReturnsPageData,benchmark:AnnualReturnsPageData}
 

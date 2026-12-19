@@ -15,7 +15,8 @@ html body .tni-annual-page .tq-content h2 {font-weight:750}
 .tq-actions .soxl-tools a:focus-visible {outline:3px solid #167ec2;outline-offset:2px}
 @media(max-width:780px){.tq-actions .soxl-tools {flex-basis:100%}}
 @media(max-width:390px){.tq-actions .soxl-tools a {font-size:13px;gap:5px}}
-.tq-library nav {display:flex;gap:6px 23px;flex-wrap:wrap}
+.tq-library nav {display:flex;gap:0 23px;flex-wrap:wrap}
+.tq-library nav a {display:inline-flex;align-items:center;min-height:44px;touch-action:manipulation}
 .tq-content a,.tq-library nav a {color:#075e8d;font-size:14px;font-weight:700;text-decoration:none}
 .tq-content a:hover,.tq-library a:hover {text-decoration:underline}
 .tq-board {display:grid;grid-template-columns:164px minmax(0,1fr);gap:26px;align-items:start;margin-top:16px;border-top:1px solid #d4dfeb;padding-top:18px;scroll-margin-top:var(--tq-top,112px)}
@@ -29,10 +30,10 @@ html body .tni-annual-page .tq-content h2 {font-weight:750}
 .tq-nav a:active,.tq-switch button:active {background:#cce4f8}
 .tq-nav span {pointer-events:none}
 .tq-nav span {color:#7e92a6;font-size:16px;line-height:1}
-.tq-nav a:last-child span {font-size:12px;background:#dfeaf3;color:#174366;padding:3px 6px;border-radius:4px}
+.tq-nav a[href="#tqqq-video"] span {font-size:12px;background:#dfeaf3;color:#174366;padding:3px 6px;border-radius:4px}
 .tq-nav a[aria-current] {color:white;background:#12486c}
 .tq-nav a[aria-current] span {color:#8be4d1}
-.tq-nav a:last-child[aria-current] span {background:#276287}
+.tq-nav a[href="#tqqq-video"][aria-current] span {background:#276287}
 .tq-nav a[href="#tqqq-compare"] {padding-block:5px}
 .tq-compare-label {font-weight:inherit;line-height:1.15}
 .tq-compare-label small {display:block;font-size:11px;line-height:1.15;margin-top:2px;font-weight:600;letter-spacing:0;overflow-wrap:normal;color:#45647d}
@@ -85,7 +86,7 @@ html body .tni-annual-page .tq-content h2 {font-weight:750}
 .tq-film button[aria-pressed=true] {color:#007772}
 .tq-film p {margin:6px 0;color:#47637b;font-size:15px}
 .tq-library {margin:32px 0;border-top:1px solid #d4dfeb;padding-top:26px}
-.tq-experiment {margin-bottom:30px;scroll-margin-top:96px}
+.tq-experiment {margin:30px 0;scroll-margin-top:96px}
 .tq-experiment .tq-switch {max-width:430px}
 .tq-experiment .tq-table td {width:52%}
 .tq-experiment .tq-table i {height:7px}

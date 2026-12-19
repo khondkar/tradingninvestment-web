@@ -109,7 +109,6 @@ function FeaturedVideo(){
 
 export function TqqqLibrary(){
   return <section className="tq-library" aria-labelledby="tqqq-studies">
-    <DipTest/>
     <h2 id="tqqq-studies">TQQQ strategy backtests</h2>
     <style>{featureStyles}</style>
     <div className="tq-watch-grid" id="tqqq-featured-video">
@@ -119,8 +118,16 @@ export function TqqqLibrary(){
       </a>)}</div>
     </div>
     <p>These backtests use different assumptions. Overlapping periods share price history and cannot count as independent trials.</p>
-    <nav aria-label="Related ETF research"><a href="#tqqq-video">Watch all three videos</a><a href="/qqq-returns/">QQQ returns</a>
-      <a href="/sqqq-etf/">SQQQ research</a><a href="/research/etfs/leveraged/">Leveraged ETFs</a><a href="/research/scanners/leveraged-etf/">ETF scanner</a></nav>
+    <nav aria-label="Related market research">
+      <a href="#tqqq-video">Watch all three videos</a>
+      <a href="/stock-market-historical-returns/">Dow Jones returns by year</a>
+      <a href="/100-years-dow-jones-industrial-average-djia-events-history-chart/">Dow Jones 100-year history chart</a>
+      <a href="/qqq-returns/">QQQ returns</a>
+      <a href="/sqqq-etf/">SQQQ research</a>
+      <a href="/research/etfs/leveraged/">Leveraged ETFs</a>
+      <a href="/research/scanners/leveraged-etf/">ETF scanner</a>
+    </nav>
+    <DipTest/>
   </section>
 }
 
