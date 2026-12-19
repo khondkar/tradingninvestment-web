@@ -1,137 +1,137 @@
 {
-  "through": "2026-12-17",
+  "through": "2026-12-18",
   "baseline": "2025-12-31",
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "cpiThrough": "2026-11-30",
   "volume50": {
-    "QQQM": 4904144,
-    "QQQ": 50903608,
-    "IQQQ": 66086,
-    "VUG": 8360278,
-    "SCHG": 11080672
+    "QQQM": 4924614,
+    "QQQ": 51205664,
+    "IQQQ": 66938,
+    "VUG": 8437098,
+    "SCHG": 11098818
   },
   "holdings": [
     {
       "ticker": "AAPL",
       "name": "Apple Inc",
-      "weight": 8.373,
+      "weight": 8.074,
       "base": 271.86,
       "date": "2026-11-27",
       "peak": 358.54,
-      "end": 328.73,
+      "end": 337.76,
       "gain": 31.88,
-      "dd": -8.31,
-      "ytd": 20.92
-    },
-    {
-      "ticker": "MSFT",
-      "name": "Microsoft Corp",
-      "weight": 5.509,
-      "base": 483.62,
-      "date": "2026-11-04",
-      "peak": 555.8,
-      "end": 439.2,
-      "gain": 14.92,
-      "dd": -20.98,
-      "ytd": -9.18
+      "dd": -5.8,
+      "ytd": 24.24
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA Corp",
-      "weight": 5.23,
+      "weight": 5.598,
       "base": 186.5,
       "date": "2026-10-06",
       "peak": 239.24,
-      "end": 137.77,
+      "end": 141.22,
       "gain": 28.28,
-      "dd": -42.41,
-      "ytd": -26.13
+      "dd": -40.97,
+      "ytd": -24.28
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft Corp",
+      "weight": 5.489,
+      "base": 483.62,
+      "date": "2026-11-04",
+      "peak": 555.8,
+      "end": 452.15,
+      "gain": 14.92,
+      "dd": -18.65,
+      "ytd": -6.51
     },
     {
       "ticker": "AMZN",
       "name": "Amazon.com Inc",
-      "weight": 4.743,
+      "weight": 4.71,
       "base": 230.82,
       "date": "2026-08-03",
       "peak": 284.02,
-      "end": 259.43,
+      "end": 264.38,
       "gain": 23.05,
-      "dd": -8.66,
-      "ytd": 12.39
+      "dd": -6.92,
+      "ytd": 14.54
     },
     {
       "ticker": "MU",
       "name": "Micron Technology Inc",
-      "weight": 4.392,
+      "weight": 4.512,
       "base": 285.41,
       "date": "2026-06-25",
       "peak": 1213.56,
-      "end": 859.81,
+      "end": 806.37,
       "gain": 325.2,
-      "dd": -29.15,
-      "ytd": 201.25
+      "dd": -33.55,
+      "ytd": 182.53
     },
     {
       "ticker": "AMD",
       "name": "Advanced Micro Devices Inc",
-      "weight": 3.598,
+      "weight": 3.847,
       "base": 214.16,
       "date": "2026-10-06",
       "peak": 649.42,
-      "end": 507.18,
+      "end": 512.84,
       "gain": 203.24,
-      "dd": -21.9,
-      "ytd": 136.82
+      "dd": -21.03,
+      "ytd": 139.47
     },
     {
       "ticker": "META",
       "name": "Meta Platforms Inc",
-      "weight": 3.544,
+      "weight": 3.525,
       "base": 660.09,
       "date": "2026-09-24",
       "peak": 777.59,
-      "end": 703.8,
+      "end": 712.46,
       "gain": 17.8,
-      "dd": -9.49,
-      "ytd": 6.62
+      "dd": -8.38,
+      "ytd": 7.93
     },
     {
       "ticker": "TSLA",
       "name": "Tesla Inc",
-      "weight": 3.355,
+      "weight": 3.325,
       "base": 449.72,
       "date": "2026-01-05",
       "peak": 451.67,
-      "end": 376.03,
+      "end": 393.33,
       "gain": 0.43,
-      "dd": -16.75,
-      "ytd": -16.39
-    },
-    {
-      "ticker": "SPCX",
-      "name": "Space Exploration Technologies Corp",
-      "weight": 3.063,
-      "base": 160.95,
-      "date": "2026-06-16",
-      "peak": 211.39,
-      "end": 152.41,
-      "gain": 31.34,
-      "dd": -27.9,
-      "ytd": null,
-      "start": "2026-06-12",
-      "since": -5.31
+      "dd": -12.92,
+      "ytd": -12.54
     },
     {
       "ticker": "AVGO",
       "name": "Broadcom Inc",
-      "weight": 3.015,
+      "weight": 3.115,
       "base": 346.1,
       "date": "2026-06-02",
       "peak": 481.57,
-      "end": 389.05,
+      "end": 391.05,
       "gain": 39.14,
-      "dd": -19.21,
-      "ytd": 12.41
+      "dd": -18.8,
+      "ytd": 12.99
+    },
+    {
+      "ticker": "SPCX",
+      "name": "Space Exploration Technologies Corp",
+      "weight": 3.038,
+      "base": 160.95,
+      "date": "2026-06-16",
+      "peak": 211.39,
+      "end": 154,
+      "gain": 31.34,
+      "dd": -27.15,
+      "ytd": null,
+      "start": "2026-06-12",
+      "since": -4.32
     }
   ]
 }
