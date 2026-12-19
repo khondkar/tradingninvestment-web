@@ -6,13 +6,16 @@ import React from 'react'
 import { renderToString } from 'react-dom/server'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const route = '/research/anthropic-ipo-debut-performance/'
+const stock = process.argv.includes('--stock')
+const stockPath = '/ant-stock/'
+const quote = JSON.parse(fs.readFileSync(path.join(root, 'src/data/article-prices/ANT.json'), 'utf8'))
+const route = stock ? stockPath : '/research/anthropic-ipo-debut-performance/'
 const origin = 'https://tradingninvestment.com'
-const title = 'Anthropic IPO: Who Gets the First-Day Gains? | TNI'
-const description = 'Three of 15 IPOs gained from their offer price but fell from their opening trade. Compare debut returns, entry prices and Anthropic’s financial risks.'
-const headline = 'Anthropic IPO: Who Gets the First-Day Gains?'
-const image = `${origin}/images/social/research/mega-ipo-yearly-medians.png`
-const imageAlt = 'Median first-day returns for 2022–2026 in two labeled panels: bought at IPO offer price and bought at market opening. Both returns end at the first-day close; three selected IPOs per year.'
+const title = stock ? 'ANT Stock: Anthropic Price, Returns, Drawdowns & Risk | TNI' : 'Anthropic IPO: Who Gets the First-Day Gains? | TNI'
+const description = stock ? 'Track Anthropic (ANT) stock and compare returns from the IPO offer, first trade and first close. Explore holdings, risk, drawdowns and a $10,000 calculator.' : 'Three of 15 IPOs gained from their offer price but fell from their opening trade. Compare debut returns, entry prices and Anthropic’s financial risks.'
+const headline = stock ? 'Anthropic (ANT) Stock Price, Returns & Risk' : 'Anthropic IPO: Who Gets the First-Day Gains?'
+const image = stock ? origin + '/images/social/research/ant-stock-tni-og.png' : `${origin}/images/social/research/mega-ipo-yearly-medians.png`
+const imageAlt = stock ? 'ANT stock at the IPO offer, first trade and first close, with daily closes through December 18, 2026.' : 'Median first-day returns for 2022–2026 in two labeled panels: bought at IPO offer price and bought at market opening. Both returns end at the first-day close; three selected IPOs per year.'
 const template = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8')
 const vite = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
 let markup
@@ -21,7 +24,11 @@ try {
   await prepareApp(route)
   markup = renderToString(React.createElement(App, { pathname: route }))
 } finally { await vite.close() }
-if (!markup.includes(headline) || !markup.includes('Corebridge Financial') || !markup.includes('INNIO')) throw new Error('IPO article SSR is incomplete')
+if (stock) {
+  for (const required of ['id="ant-holdings"', 'id="ant-risk"', 'id="ant-calculator"', quote.through, 'ANT stock questions']) {
+    if (!markup.includes(required)) throw Error('Incomplete ANT page: ' + required)
+  }
+} else if (!markup.includes(headline) || !markup.includes('Corebridge Financial') || !markup.includes('INNIO')) throw new Error('IPO article SSR is incomplete')
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 let html = template.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(title)}</title>`)
 for (const [attribute, name, content] of [
@@ -60,6 +67,16 @@ const schema = {
   video,
   citation: ['https://ipo.anthropic.com/us/', 'https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm', 'https://www.renaissancecapital.com/IPO-Center/Stats/Largest-US-IPOs'],
 }
+if (stock) {
+  schema.datePublished = '2026-12-19'
+  schema.dateModified = quote.through > schema.datePublished ? quote.through : schema.datePublished
+  schema.citation = [
+    'https://www.anthropic.com/news/anthropic-prices-initial-public-offering',
+    'https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm',
+    'https://stockanalysis.com/news/anthropic-opens-34-percent-above-ipo-price/',
+    'https://finance.yahoo.com/quote/ANT/history/',
+  ]
+}
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'dist/.vite/manifest.json'), 'utf8'))
 const assets = new Set()
 const seen = new Set()
@@ -71,7 +88,7 @@ function visit(key) {
   for (const css of chunk.css ?? []) assets.add(css)
   for (const dependency of chunk.imports ?? []) visit(dependency)
 }
-visit('src/pages/AnthropicIpoResearch.tsx')
+visit(stock ? 'src/pages/AntStockPage.tsx' : 'src/pages/AnthropicIpoResearch.tsx')
 const cssLinks = [...assets].filter(asset => !html.includes(`href="/${asset}"`)).map(asset => `<link rel="stylesheet" href="/${asset}" />`).join('\n')
 html = html.replace('</head>', `${cssLinks}\n<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>`)
 const destination = path.join(root, 'dist', route.slice(1), 'index.html')

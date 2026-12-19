@@ -36,6 +36,14 @@ Subject: Amazon.com, Inc.
 Symbol: AMZN
 Description: Explore Amazon AMZN historical returns, long-term performance, growth of $10,000, rolling performance, and comparison with the S&P 500.
 
+## Anthropic (ANT) Stock Price, Returns & Risk
+
+URL: https://tradingninvestment.com/ant-stock/
+Type: article
+Subject: Anthropic
+Symbol: ANT
+Description: Compare ANT returns from the $83 IPO offer, the $111.50 opening trade and the first close. Check daily prices, ownership, drawdowns and risk against QQQ and SPY.
+
 ## Apple (AAPL) Stock Returns
 
 URL: https://tradingninvestment.com/aapl-stock-yearly-return/

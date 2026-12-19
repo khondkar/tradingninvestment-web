@@ -11,7 +11,7 @@ import pandas_market_calendars as calendars
 
 ROOT = Path(__file__).resolve().parents[1] / "src/data/article-prices"
 # TQQQ uses the independent, matched three-fund close archive.
-SYMBOLS = ("^GSPC ^DJI ^IXIC AMD NVDA MSFT AAPL BRK.B GS GOOGL IBM NKE JPM MS "
+SYMBOLS = ("^GSPC ^DJI ^IXIC ANT AMD NVDA MSFT AAPL BRK.B GS GOOGL IBM NKE JPM MS "
            "JNJ AMZN CRM TSLA QQQM QQQ IWM NVDL AMDL SPY SQQQ QLD UPRO TSLL SOXL").split()
 
 
@@ -38,11 +38,22 @@ def extract(symbol, result, days, cutoff):
             or not values["low"] <= min(values["open"], closes[-1])
             or not values["high"] >= max(values["open"], closes[-1])):
         raise ValueError("Invalid closing price or trading range")
-    return {"symbol": symbol, "through": dates[-1], **values,
+    extra = {}
+    if symbol == "ANT":
+        if (meta.get("exchangeName") != "NMS" or meta.get("instrumentType") != "EQUITY"
+                or dates[0] != "2026-11-19" or abs(closes[0] - 97.17) > .005):
+            raise ValueError("Unexpected Anthropic listing or missing IPO session")
+        adjusted = result["indicators"]["adjclose"][0]["adjclose"]
+        if len(adjusted) != len(dates) or not all(math.isfinite(x) and x > 0 for x in adjusted):
+            raise ValueError("Invalid ANT adjusted close series")
+        extra["adjusted"] = [round(x, 6) for x in adjusted]
+    return {"symbol": symbol, "through": dates[-1], **values, **extra,
             "rows": [[day, round(px, 6)] for day, px in zip(dates, closes, strict=True)]}
 
 
 def fetch(symbol, days, cutoff):
+    if symbol == "ANT":
+        days = [d for d in days if d >= "2026-11-19"]
     start = int(datetime.fromisoformat(days[0]).replace(tzinfo=timezone.utc).timestamp())
     query = urlencode({"period1": start, "period2": cutoff + 3600, "interval": "1d"})
     for host in ("query1", "query2"):
@@ -60,6 +71,12 @@ def fetch(symbol, days, cutoff):
 
 def main():
     days, cutoff = completed(datetime.now(timezone.utc))
+    if days[0] > "2026-11-19":
+        # Preserve the IPO anchor when the rolling five-year window moves forward.
+        sessions = calendars.get_calendar("NYSE").schedule("2026-11-19", days[0])
+        ipo_days = sessions.index.strftime("%Y-%m-%d").tolist()[:-1] + days
+    else:
+        ipo_days = days
     ROOT.mkdir(parents=True, exist_ok=True)
     failed = []
     for symbol in SYMBOLS:
@@ -68,7 +85,7 @@ def main():
             old = json.loads(path.read_text()) if path.exists() else {}
             if old.get("through", "") >= days[-1]:
                 continue
-            payload = fetch(symbol, days, cutoff)
+            payload = fetch(symbol, ipo_days if symbol == "ANT" else days, cutoff)
             if old and len(payload["rows"]) + 6 < len(old["rows"]):
                 raise ValueError("Unexpected loss of history")
             temp = path.with_suffix(".tmp")

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import type { AnnualReturnsPageData } from '../../research/annual-returns/pageShared'
 import TqqqPriceReturns from './TqqqPriceReturns'
-import { useResearchTabs } from './useResearchTabs'
+import ResearchBoard from './ResearchBoard'
 import type { AnnualReturnsAssetConfig } from '../../research/annual-returns/types'
 import type { ReturnMethodRow } from '../charts/DividendCompoundingExplorer'
 import { priceHistory } from '../../research/annual-returns/priceHistory'
@@ -24,17 +24,11 @@ import TqqqNasdaqComparison from './TqqqNasdaqComparison'
 import TqqqRisk, { TqqqVolatilityContext } from './TqqqRisk'
 import TqqqHoldings, { dollars } from './TqqqHoldings'
 import { InvestmentCalculator, TqqqLibrary, TqqqVideos } from './TqqqStudies'
-import measureStyles from './DowReturnSections.css?raw'
+
 import './TqqqSections.css'
 
 const prices='https://finance.yahoo.com/quote/TQQQ/history/'
 const downloads=declineDownloads('TQQQ','tqqq-returns')
-const tabs=[
-  ['holdings','Holdings'],['video','Videos'],
-  ['price-return','Price return'],['dividend-adjusted-return','Total return'],
-  ['inflation-adjusted-return','Real return'],['calculator','Calculator'],['compare','Compare'],
-  ['risk','Risk'],['drawdown','Drawdown'],['recovery','Recovery'],
-]
 type Props={methods:ReturnMethodRow[],config:AnnualReturnsAssetConfig,annual:AnnualReturnsPageData,benchmark:AnnualReturnsPageData}
 
 export function TqqqIntro({methods}:Pick<Props,'methods'>){
@@ -63,71 +57,6 @@ export function TqqqIntro({methods}:Pick<Props,'methods'>){
       <MarketTools ticker="TQQQ" label="TQQQ app tools"/>
     </div>
   </div>
-}
-
-// Keeping selection here lets React reuse the chart trees across taps.
-function TqqqNavigation({panels}:{panels:Record<string,ReactNode>}){
-  const [active,setActive]=useState('holdings')
-  // Keep the original article's nested links (including the three-fund charts)
-  // addressable from other pages, search results, and browser history.
-  useEffect(()=>{
-    let frame=0
-    const board=document.getElementById('tqqq-return-measures')!
-    const header=document.querySelector<HTMLElement>('.site-header')
-    function align(){
-      const pinned=header&&['sticky','fixed'].includes(getComputedStyle(header).position)
-      const top=pinned?header!.offsetHeight:0
-      board.style.setProperty('--tq-top',top+'px')
-      board.style.setProperty('--tq-offset',top+12+'px')
-    }
-    const observer=new ResizeObserver(align)
-    if(header)observer.observe(header)
-    align()
-    function follow(){
-      cancelAnimationFrame(frame)
-      const hash=window.location.hash.slice(1)
-      if(!hash){setActive('holdings');return}
-      const target=document.getElementById(hash)
-      const key=target?.closest<HTMLElement>('[data-tqqq-panel]')?.dataset.tqqqPanel
-      if(!target||!key)return
-      setActive(key)
-      frame=requestAnimationFrame(()=>{
-        const anchor=hash==='tqqq-'+key?board:target
-        anchor.scrollIntoView({block:'start',behavior:'instant'})
-      })
-    }
-    follow()
-    window.addEventListener('hashchange',follow)
-    return ()=>{
-      observer.disconnect()
-      cancelAnimationFrame(frame)
-      window.removeEventListener('hashchange',follow)
-    }
-  },[])
-
-  const quick=useResearchTabs(key=>{
-    const board=document.getElementById('tqqq-return-measures')!
-    const rect=board.getBoundingClientRect()
-    const top=parseFloat(board.style.getPropertyValue('--tq-top'))||0
-    // An ordinary tap updates the view immediately without a browser anchor jump.
-    // Bring the panel back only if its opening content is outside the viewport.
-    if(rect.top<top-20||rect.top>window.innerHeight*.60)
-      board.scrollIntoView({block:'start',behavior:'instant'})
-    setActive(key.slice('tqqq-'.length))
-  },'tqqq-'+active)
-  return (
-    <div className="tq-board" id="tqqq-return-measures">
-      <nav className="tq-nav" aria-label="TQQQ research" {...quick.nav}>
-        {tabs.map(([key,label])=><a key={key} {...quick.link('tqqq-'+key)}>
-          {key==='compare'?<b className="tq-compare-label">{label}<small>QQQ, QLD, TQQQ</small></b>:label}
-          {key==='video'?<span>3</span>:<span aria-hidden="true">›</span>}</a>)}
-      </nav>
-      <div className="dow-adjust tq-panels">
-        {['risk','drawdown','recovery','dividend-adjusted-return','inflation-adjusted-return'].includes(active)&&<style>{measureStyles}</style>}
-        {tabs.map(([key])=><div key={key} data-tqqq-panel={key} hidden={active!==key}>{key==='video'?<TqqqVideos visible={active==='video'}/>:panels[key]}</div>)}
-      </div>
-    </div>
-  )
 }
 
 export default function TqqqSections({config,methods,annual,benchmark}:Props){
@@ -167,7 +96,7 @@ export default function TqqqSections({config,methods,annual,benchmark}:Props){
     drawdown:<IndexDrawdown {...shared}/>,recovery:<IndexRecovery {...shared}/>,
   }
   return <>
-    <TqqqNavigation panels={panels}/>
+    <ResearchBoard symbol="TQQQ" compare="QQQ, QLD, TQQQ" videos={visible=><TqqqVideos visible={visible}/>} videoCount={3} panels={panels}/>
     <TqqqLibrary/>
     <MarketTools ticker="TQQQ" miniLabTicker="QQQ"/>
   </>

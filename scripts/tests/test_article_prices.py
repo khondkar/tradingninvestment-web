@@ -30,6 +30,26 @@ class ArticlePrices(unittest.TestCase):
     def test_uses_close_not_adjusted(self):
         self.assertEqual(self.read()["rows"], [["2025-12-24", 10], ["2025-12-26", 12]])
 
+    def test_anthropic_requires_nasdaq_and_complete_adjusted_history(self):
+        days = ["2026-11-19", "2026-11-20"]
+        close = int(datetime(2026, 11, 20, 21, tzinfo=timezone.utc).timestamp())
+        self.result["timestamp"] = [close-86400, close]
+        self.result["meta"].update(symbol="ANT", exchangeName="NMS", instrumentType="EQUITY",
+                                   regularMarketTime=close)
+        self.data.update(open=[111.50, 89.86], high=[115.10, 92.56], low=[92.72, 83.05],
+                         close=[97.17, 88.91])
+        indicator = self.result["indicators"]["adjclose"][0]
+        indicator["adjclose"] = [97.17, 88.91]
+        self.assertEqual(quotes.extract("ANT", self.result, days, close)["adjusted"], [97.17, 88.91])
+        for invalid in [[97.17], [97.17, float('nan')], [0, 88.91]]:
+            indicator["adjclose"] = invalid
+            with self.assertRaises(ValueError):
+                quotes.extract("ANT", self.result, days, close)
+        indicator["adjclose"] = [97.17, 88.91]
+        self.result["meta"]["exchangeName"] = "NYQ"
+        with self.assertRaises(ValueError):
+            quotes.extract("ANT", self.result, days, close)
+
     def test_rejects_unconfirmed_and_bad_quotes(self):
         self.result["meta"]["regularMarketTime"] -= 1
         with self.assertRaises(ValueError):

@@ -1,0 +1,32 @@
+@import '../templates/AnnualReturnsResearch.css';
+@import '../components/research/TNIResearchIdentity.css';
+@import '../components/research/SoxlFundComparison.css';
+@import '../components/research/SoxlHoldings.css';
+@import '../components/research/TqqqSections.css';
+@import '../components/research/TqqqFeaturedVideo.css';
+
+.ant-stock {min-height:100vh;background:white;color:#10233f;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.ant-stock>div {width:min(1180px,calc(100% - 32px));margin:0 auto;padding:52px 0 80px}
+.ant-stock>div>section:first-child>p {color:#6b7b90}
+.ant-stock a[rel=author] {color:#10233f;font-weight:700;text-decoration:none}
+.ant-stock .tq-inputs select {max-width:100%;min-width:0;padding:10px;border:1px solid #b5c8da;background:white;font-size:16px;border-radius:7px;color:#123b5f}
+.ant-stock .tq-inputs label {min-width:0}
+.ant-field {display:grid;gap:6px;font-size:14px;font-weight:650;max-width:340px}
+.ant-stock .tq-table th {white-space:normal}
+.ant-stock .tq-content .tq-note {overflow-wrap:anywhere}
+.ant-stock .tq-content .soxl-series {margin:12px 0;max-width:100%}
+.ant-stock .tq-content .soxl-traces input {padding:0}
+.ant-stock .tq-content .soxl-plot {min-width:0}
+.ant-stock .tq-table td:last-child i {margin-left:auto}
+@container dow-article (max-width:520px){
+  .ant-stock .tq-content .tq-table {font-size:clamp(11px,3.8cqi,14px);white-space:normal}
+  .ant-stock .tq-content .tq-table :is(th,td) {padding:10px 3px}
+  .ant-stock .tq-content .tq-table thead th {font-size:11px}
+  .ant-stock .tq-inputs {grid-template-columns:minmax(0,1fr)}
+  .ant-stock .tq-switch button {padding:6px;font-size:12px}
+  .ant-stock .soxl-axis {font-size:10px;gap:6px}
+  .ant-stock .soxl-axis span:last-child {text-align:right}
+  .ant-stock .soxl-series figcaption {grid-template-columns:repeat(auto-fit,minmax(55px,1fr))}
+  .ant-stock .tq-content .soxl-series {padding:10px 0}
+  .ant-stock .tq-content .soxl-series figcaption span {overflow-wrap:anywhere}
+}

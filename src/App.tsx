@@ -11,19 +11,22 @@ import { publishedAnnualReturnsResearchRegistry } from './research/annual-return
 import { getStockResearchData } from './performance/researchData'
 import { getLeveragedEtfResearchData } from './performance/researchData'
 import { getEtfResearchData } from './performance/researchData'
-import { ResearchConnections, ResearchTrail } from './components/research/ResearchDiscovery'
+import './components/research/ResearchDiscovery.css'
+type ArticleLinks = typeof import('./components/research/ResearchDiscovery')
+let ResearchConnections: ArticleLinks['ResearchConnections']
+let ResearchTrail: ArticleLinks['ResearchTrail']
 import { getHub } from './research/discovery'
 import PremiumResearchHome from './components/home/PremiumResearchHome'
 import './components/home/HomeTop.css'
 import './SiteShell.css'
 
 import { loadResearchData } from './performance/researchData'
-import { loadQuoteSeries } from './research/annual-returns/quoteSeries'
 function currentPathname() { return typeof window === 'undefined' ? '/' : window.location.pathname }
 
 let LeveragedEtfScannerPage: typeof import('./pages/LeveragedEtfScannerPage')['default']
 let AmdNvidiaForecast: typeof import('./pages/AmdNvidiaForecast')['default']
 let SecCasesResearch: typeof import('./pages/SecCasesResearch')['default']
+let AntStockPage: typeof import('./pages/AntStockPage')['default']
 let AnthropicIpoResearch: typeof import('./pages/AnthropicIpoResearch')['default']
 let IBMEarningsResearchPage: typeof import('./pages/IBMEarningsResearchPage')['default']
 let JPMvsGSEarningsResearchPage: typeof import('./pages/JPMvsGSEarningsResearchPage')['default']
@@ -72,7 +75,16 @@ let SnxxResearchPage: typeof import('./pages/SnxxResearchPage')['default']
 export async function prepareApp(pathname: string) {
   const route=pathname.replace(/\/+$/, '')+'/'
   const entry=publishedAnnualReturnsResearchRegistry.find(({config})=>config.canonicalPath===route)
-  await Promise.all([prepareRoute(pathname),entry&&loadQuoteSeries(entry.config.symbol)])
+  // Related studies and article breadcrumbs are absent from the homepage.
+  await Promise.all([
+    prepareRoute(pathname),
+    entry && import('./research/annual-returns/quoteSeries').then(({ loadQuoteSeries }) =>
+      loadQuoteSeries(entry.config.symbol)),
+    route !== '/' && import('./components/research/ResearchDiscovery').then(links => {
+      ResearchConnections = links.ResearchConnections
+      ResearchTrail = links.ResearchTrail
+    }),
+  ])
 }
 
 async function prepareRoute(pathname: string) {
@@ -115,6 +127,7 @@ async function prepareRoute(pathname: string) {
   }
   if (path === '/research/scanners/leveraged-etf') { LeveragedEtfScannerPage = (await import('./pages/LeveragedEtfScannerPage')).default; return }
   if (path === '/10-sec-accounting-cases-enron-nvidia-stock-recovery') { SecCasesResearch = (await import('./pages/SecCasesResearch')).default; return }
+  if (path === '/ant-stock') { AntStockPage = (await import('./pages/AntStockPage')).default; return }
   if (path === '/research/anthropic-ipo-debut-performance') { AnthropicIpoResearch = (await import('./pages/AnthropicIpoResearch')).default; return }
   if (path === '/research/amd-nvidia-stock-forecast-november-2026') { AmdNvidiaForecast = (await import('./pages/AmdNvidiaForecast')).default; return }
   if (path === '/research/ibm-earnings-prediction-october-2026') { IBMEarningsResearchPage = (await import('./pages/IBMEarningsResearchPage')).default; return }
@@ -519,6 +532,10 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/10-sec-accounting-cases-enron-nvidia-stock-recovery') {
     return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><SecCasesResearch /><Footer setPage={setPage} /></div>
   }
+  if (normalizedPath === '/ant-stock') {
+    return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><AntStockPage /><Footer setPage={setPage} /></div>
+  }
+
   if (normalizedPath === '/research/anthropic-ipo-debut-performance') {
     return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><AnthropicIpoResearch /><Footer setPage={setPage} /></div>
   }

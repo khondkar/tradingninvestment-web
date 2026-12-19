@@ -11,18 +11,21 @@ const percent=(n:number)=>sign(n)+num(Math.abs(n))+'%'
 const hue=(n:number)=>n>0?'ap-gain':n<0?'ap-loss':''
 const label:Record<string,string>={'^IXIC':'Nasdaq Composite','^GSPC':'S&P 500','^DJI':'Dow Jones'}
 
-export default function ArticlePrice({symbol,series=savedQuote(symbol),children}:{
-  symbol:string,series?:QuoteSeries,children?:ReactNode
+export default function ArticlePrice({symbol,series=savedQuote(symbol),children,showAll=false}:{
+  symbol:string,series?:QuoteSeries,children?:ReactNode,showAll?:boolean
 }){
-  return series?<PricePanel series={series}>{children}</PricePanel>:null
+  return series?<PricePanel series={series} showAll={showAll}>{children}</PricePanel>:null
 }
 
-function PricePanel({series,children}:{series:QuoteSeries,children?:ReactNode}){
+function PricePanel({series,children,showAll}:{series:QuoteSeries,children?:ReactNode,showAll:boolean}){
   const {rows,open,high,low,volume,through,symbol}=series
-  const [range,setRange]=useState<WindowName>('1M')
+  const [range,setRange]=useState<WindowName|'All'>(showAll?'All':'1M')
   const [cursor,setCursor]=useState<number|null>(null)
   const gradient=useId().replace(/[^a-z0-9]/gi,'')+'price'
-  const ranges=useMemo(()=>priceWindows(rows),[rows])
+  const ranges=useMemo(()=>{
+    const periods=priceWindows(rows)
+    return showAll?[...periods,{label:'All' as const,start:0,percent:100*(rows.at(-1)![1]/rows[0][1]-1)}]:periods
+  },[rows,showAll])
   const selected=ranges.find(r=>r.label===range)??ranges[0]
   const view=useMemo(()=>{
     const points=rows.slice(selected.start)

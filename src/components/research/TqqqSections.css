@@ -30,11 +30,11 @@ html body .tni-annual-page .tq-content h2 {font-weight:750}
 .tq-nav a:active,.tq-switch button:active {background:#cce4f8}
 .tq-nav span {pointer-events:none}
 .tq-nav span {color:#7e92a6;font-size:16px;line-height:1}
-.tq-nav a[href="#tqqq-video"] span {font-size:12px;background:#dfeaf3;color:#174366;padding:3px 6px;border-radius:4px}
+.tq-nav a[href$="-video"] span {font-size:12px;background:#dfeaf3;color:#174366;padding:3px 6px;border-radius:4px}
 .tq-nav a[aria-current] {color:white;background:#12486c}
 .tq-nav a[aria-current] span {color:#8be4d1}
-.tq-nav a[href="#tqqq-video"][aria-current] span {background:#276287}
-.tq-nav a[href="#tqqq-compare"] {padding-block:5px}
+.tq-nav a[href$="-video"][aria-current] span {background:#276287}
+.tq-nav a[href$="-compare"] {padding-block:5px}
 .tq-compare-label {font-weight:inherit;line-height:1.15}
 .tq-compare-label small {display:block;font-size:11px;line-height:1.15;margin-top:2px;font-weight:600;letter-spacing:0;overflow-wrap:normal;color:#45647d}
 .tq-nav a[aria-current] .tq-compare-label small {color:#aeefe4}

@@ -163,6 +163,7 @@ export default function AnthropicIpoResearch() {
         <details className="ipo-sources"><summary>Open the source list for all 15 IPOs</summary><p>Ranking references: {study.rankingSources.map((url, i) => <span key={url}><a href={url}>{i < 3 ? `Renaissance Capital ${i === 0 ? 'rankings' : 2021 + i}` : '2026 listing review'}</a>{i < study.rankingSources.length - 1 ? ' · ' : ''}</span>)}</p><ol>{study.rows.map(row => <li key={row.ticker}><strong>{row.company} · {row.date}</strong> — <a href={row.termsSource}>Offering terms / size</a> · <a href={row.openSource}>Opening trade</a> · <a href={row.closeSource}>Closing report</a>{'note' in row && row.note ? <p>{row.note}</p> : null}</li>)}</ol></details>
         <p className="ipo-disclaimer">This research is for educational purposes only and does not constitute financial advice. Historical debut returns do not predict Anthropic’s performance. Offering terms and expected dates can change.</p>
       </section>
+      <p><a href="/ant-stock/">Follow Anthropic (ANT) stock, returns and risk since the IPO →</a></p>
       <ArticleAuthorBio />
     </div>
   </article></main>

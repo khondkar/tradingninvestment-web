@@ -123,6 +123,12 @@
   "/upro-etf/": {
     "image": "/images/social/upro-tqqq-spy-drawdown-og.png"
   },
+  "/ant-stock/": {
+    "homepagePlacement": "regular",
+    "image": "/images/social/research/ant-stock-tni-og.png",
+    "socialImage": "/images/social/research/ant-stock-tni-og.png",
+    "socialImageAlt": "Anthropic stock at its IPO offer, opening trade and first close, with the first 21 daily closes through December 18, 2026."
+  },
   "/research/anthropic-ipo-debut-performance/": {
     "homepagePlacement": "regular",
     "image": "/images/social/research/mega-ipo-yearly-medians.png",

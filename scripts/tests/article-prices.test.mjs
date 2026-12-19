@@ -4,10 +4,10 @@ import {readFileSync, readdirSync} from 'node:fs'
 import {priceWindows} from '../../src/research/annual-returns/quoteWindows.ts'
 
 const folder = new URL('../../src/data/article-prices/',import.meta.url)
-const symbols = ('^GSPC ^DJI ^IXIC AMD NVDA MSFT AAPL BRK.B GS GOOGL IBM NKE JPM MS '+
+const symbols = ('^GSPC ^DJI ^IXIC ANT AMD NVDA MSFT AAPL BRK.B GS GOOGL IBM NKE JPM MS '+
   'JNJ AMZN CRM TSLA QQQM QQQ IWM NVDL AMDL SPY SQQQ QLD UPRO TSLL SOXL').split(' ')
 
-test('all 29 additional series end on a shared close and have valid chart points',()=>{
+test('all 30 additional series end on a shared close and have valid chart points',()=>{
   const dates = new Set()
   assert.equal(readdirSync(folder).filter(f=>f.endsWith('.json')).length,symbols.length)
   for(const symbol of symbols){
@@ -27,7 +27,12 @@ test('all 29 additional series end on a shared close and have valid chart points
       prev=day
     }
     const ranges=priceWindows(q.rows)
-    assert.ok(ranges.some(r=>r.label==='1M'),symbol)
+    if(symbol==='ANT'){
+      assert.equal(q.rows[0][0],'2026-11-19')
+      assert.equal(q.adjusted.length,q.rows.length)
+      assert.ok(q.adjusted.every(px=>Number.isFinite(px)&&px>0))
+      assert.ok(ranges.some(r=>r.label==='1W'))
+    }else assert.ok(ranges.some(r=>r.label==='1M'),symbol)
     for(const {percent,start} of ranges){
       const first=q.rows[start][1]
       assert.ok(Math.abs(percent-100*(last-first)/first)<1e-8,symbol)

@@ -23,6 +23,13 @@ import type { ResearchItem } from './discovery'
 
 export const additionalPublications: ResearchItem[] = [
   {
+    slug: 'ant-stock', path: '/ant-stock/', publishedAt: '2026-12-19',
+    title: 'Anthropic (ANT) Stock Price, Returns & Risk',
+    description: 'Compare ANT returns from the $83 IPO offer, the $111.50 opening trade and the first close. Check daily prices, ownership, drawdowns and risk against QQQ and SPY.',
+    name: 'Anthropic', symbol: 'ANT', categories: ['stock', 'nasdaq', 'ipo', 'comparison', 'drawdowns'],
+    kind: 'article', topics: ['risk', 'comparisons'], image: '/images/social/research/ant-stock-tni-og.png',
+  },
+  {
     ...paydayPublication, name: 'QQQ, QLD and TQQQ', symbol: 'TQQQ', additionalEtfSymbols: ['QQQ', 'QLD'],
     kind: 'article', categories: ['etf', 'leveraged-etf', 'nasdaq', 'comparison'], topics: ['comparisons', 'risk'],
   },
