@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react'
 import type { AnnualReturnsPageData } from '../../research/annual-returns/pageShared'
 import TqqqPriceReturns from './TqqqPriceReturns'
 import ResearchBoard from './ResearchBoard'
@@ -26,6 +26,11 @@ import TqqqHoldings, { dollars } from './TqqqHoldings'
 import { InvestmentCalculator, TqqqLibrary, TqqqVideos } from './TqqqStudies'
 
 import './TqqqSections.css'
+
+const StrategyLab=lazy(()=>import('./TqqqStrategyLab').catch(error=>{
+  console.error('TQQQ strategy lab unavailable',error)
+  return {default:()=> <p role="alert">The strategy data could not load. Refresh to retry, or use the Calculator tab.</p>}
+}))
 
 const prices='https://finance.yahoo.com/quote/TQQQ/history/'
 const downloads=declineDownloads('TQQQ','tqqq-returns')
@@ -84,6 +89,7 @@ export default function TqqqSections({config,methods,annual,benchmark}:Props){
     'dividend-adjusted-return':<AdjustedSection config={config} study={study} methods={methods} method="total" downloads={exports}/>,
     'inflation-adjusted-return':<AdjustedSection config={config} study={study} methods={methods} method="real" downloads={exports}/>,
     calculator:<InvestmentCalculator/>,
+    'strategy-lab':<Suspense fallback={<span role="status">Loading TQQQ experiments…</span>}><StrategyLab/></Suspense>,
     compare:<section id="tqqq-compare" aria-label="QQQ vs QLD vs TQQQ"><TqqqNasdaqComparison/></section>,
     risk:<MarketRiskPanel heading="TQQQ risk" points={history.tqqq}
       overview={<TqqqRisk history={history} range={range} setRange={setRange} ytd={methods.at(-1)!.is_ytd}/>}

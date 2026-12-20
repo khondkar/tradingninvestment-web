@@ -18,16 +18,28 @@ const html=renderToStaticMarkup(React.createElement(Page,{
   returnMethodsData:chart('ReturnMethods').data,drawdownData:chart('VsQqqDrawdowns')
 }))
 
-test('the TQQQ hub keeps its canonical URL, all ten sections and historic chart anchors',()=>{
+test('the TQQQ hub keeps its canonical URL, adds the strategy lab and preserves historic chart anchors',()=>{
   assert.equal(config.canonicalPath,'/tqqq-returns/')
   assert.equal(html.match(/<h1\b/g).length,1)
-  assert.equal(html.match(/data-tqqq-panel="/g).length,10)
+  assert.equal(html.match(/data-tqqq-panel="/g).length,11)
+  assert.ok(html.includes('href="#tqqq-strategy-lab"'))
+  assert.ok(html.includes('id="tqqq-strategy-lab"'))
   const nav = html.split('class="tq-nav"')[1].split('</nav>')[0]
+  assert.match(nav, /href="#tqqq-strategy-lab"[^>]*>[^<]*<b[^>]*>Strategy lab<small>Backtest, Optimizer, Monte\u00a0Carlo<\/small>/)
   assert.match(nav, /href="#tqqq-compare"[^>]*>[^<]*<b[^>]*>Compare<small>QQQ, QLD, TQQQ<\/small>/)
   for(const id of ['tqqq-qld-qqq','nasdaq-drawdown-recovery','nasdaq-period-returns','nasdaq-growth','tqqq-video-title','tqqq-price-return','tqqq-returns-historical-statistics']){
     assert.ok(html.includes('id="'+id+'"'),id)
   }
   for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+id+'"'),id)
+})
+test('one Return tab lists the three methods and keeps direct links to each existing panel',()=>{
+  const nav=html.split('class="tq-nav"')[1].split('</nav>')[0]
+  assert.match(nav,/href="#tqqq-price-return"[^>]*><b[^>]*>Return<small>Price, Total, Real<\/small>/)
+  assert.doesNotMatch(nav,/href="#tqqq-(dividend|inflation)-adjusted-return"/)
+  const methods=html.split('class="tq-return-tabs"')[1].split('</div>')[0]
+  assert.deepEqual([...methods.matchAll(/href="#tqqq-([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m=>m.slice(1)),[
+    ['price-return','Price'],['dividend-adjusted-return','Total'],['inflation-adjusted-return','Real'],
+  ])
 })
 test('market prices, top stocks and all three study links are in the first render',()=>{
   for(const value of [close,previous,portfolio.facts.nav])assert.ok(html.includes('$'+value.toFixed(2)))
@@ -40,11 +52,13 @@ test('market prices, top stocks and all three study links are in the first rende
   assert.ok(html.includes('119 of 120 months'))
 })
 
-test('Videos follows Holdings, with the featured study and Dow history links before the dip test',()=>{
+test('Videos follows Strategy Lab, with the featured study and Dow history links before the dip test',()=>{
   const nav=html.split('class="tq-nav"')[1].split('</nav>')[0]
   const tabs=[...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
-  assert.deepEqual(tabs.slice(0,2),['#tqqq-holdings','#tqqq-video'])
-  assert.equal(new Set(tabs).size,10)
+  assert.deepEqual(tabs,[
+    '#tqqq-holdings','#tqqq-price-return','#tqqq-calculator','#tqqq-strategy-lab','#tqqq-video',
+    '#tqqq-compare','#tqqq-risk','#tqqq-drawdown','#tqqq-recovery',
+  ])
   const feature=html.indexOf('id="tqqq-featured-video"')
   const dip=html.indexOf('id="tqqq-dip-test"')
   assert.ok(feature>html.indexOf('id="tqqq-holdings"')&&dip>feature)

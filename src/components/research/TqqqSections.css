@@ -34,10 +34,15 @@ html body .tni-annual-page .tq-content h2 {font-weight:750}
 .tq-nav a[aria-current] {color:white;background:#12486c}
 .tq-nav a[aria-current] span {color:#8be4d1}
 .tq-nav a[href$="-video"][aria-current] span {background:#276287}
-.tq-nav a[href$="-compare"] {padding-block:5px}
-.tq-compare-label {font-weight:inherit;line-height:1.15}
-.tq-compare-label small {display:block;font-size:11px;line-height:1.15;margin-top:2px;font-weight:600;letter-spacing:0;overflow-wrap:normal;color:#45647d}
-.tq-nav a[aria-current] .tq-compare-label small {color:#aeefe4}
+.tq-nav a:has(.tq-tab-label) {padding-block:5px}
+.tq-tab-label {font-weight:inherit;line-height:1.15}
+.tq-tab-label small {display:block;font-size:11px;line-height:1.15;margin-top:2px;font-weight:600;letter-spacing:0;overflow-wrap:normal;color:#45647d}
+.tq-nav a[aria-current] .tq-tab-label small {color:#aeefe4}
+.tq-return-tabs:not([hidden]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin:0 0 14px;background:#edf3f7;border-radius:11px}
+.tq-return-tabs a {display:grid;place-items:center;min-height:46px;font-size:14px;font-weight:700;color:#174464;background:white;border-radius:7px;text-decoration:none;touch-action:manipulation;user-select:none}
+@media(hover:hover){.tq-return-tabs a:hover {background:#e0ebf5}}
+.tq-return-tabs a[aria-current] {background:#12486c;color:white}
+.tq-return-tabs a:focus-visible {outline:3px solid #087bba;outline-offset:1px}
 .tq-board .tq-panels {margin:0;padding:0;max-width:100%;min-width:0}
 .tq-facts {font-size:14px;margin-top:12px}
 .tq-facts summary {color:#184865;cursor:pointer;font-weight:650}
@@ -146,7 +151,7 @@ html body .tni-annual-page .tq-content h2 {font-weight:750}
   .tq-nav a {min-height:48px;font-size:13px;line-height:1.2;padding:4px 6px}
   .tq-nav a::before {inset:-1px}
   .tq-nav a span {display:none}
-  .tq-compare-label small {font-size:10px}
+  .tq-tab-label small {font-size:10px}
 }
 @media (max-width:560px){
   .tq-nav a {font-size:12px;padding:4px;letter-spacing:-.2px}

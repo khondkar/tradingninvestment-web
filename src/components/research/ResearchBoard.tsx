@@ -2,12 +2,16 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useResearchTabs } from './useResearchTabs'
 import measureStyles from './DowReturnSections.css?raw'
 
-const baseTabs=[
-  ['holdings','Holdings'],['video','Videos'],
-  ['price-return','Price return'],['dividend-adjusted-return','Total return'],
-  ['inflation-adjusted-return','Real return'],['calculator','Calculator'],['compare','Compare'],
-  ['risk','Risk'],['drawdown','Drawdown'],['recovery','Recovery'],
+const returnTabs=[
+  ['price-return','Price'],['dividend-adjusted-return','Total'],['inflation-adjusted-return','Real'],
 ]
+const isReturn=(key:string)=>returnTabs.some(([id])=>id===key)
+const holdingsTab=['holdings','Holdings']
+const videoTab=['video','Videos']
+const measures=[...returnTabs.map(([key,label])=>[key,label+' return']),['calculator','Calculator']]
+const analysisTabs=[['compare','Compare'],['risk','Risk'],['drawdown','Drawdown'],['recovery','Recovery']]
+const baseTabs=[holdingsTab,videoTab,...measures,...analysisTabs]
+const strategyTabs=[holdingsTab,...measures,['strategy-lab','Strategy lab'],videoTab,...analysisTabs]
 
 const antTabs=[
   ['holdings','Holdings'],['price-return','Price return'],['risk','Risk'],
@@ -20,9 +24,28 @@ const antTabs=[
 export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:{
   symbol:string, compare:string, videos:(visible:boolean)=>ReactNode, videoCount:number, panels:Record<string,ReactNode>
 }){
-  const tabs=symbol==='ANT'&&panels.options?antTabs:baseTabs
+  const tabs=symbol==='ANT'&&panels.options?antTabs:panels['strategy-lab']?strategyTabs:baseTabs
+  // Keep all three panels mounted for deep links and chart state.
+  const grouped=symbol==='TQQQ'
+  const navigation=grouped?tabs.flatMap(tab=>{
+    if(tab[0]==='price-return')return [['return','Return']]
+    return isReturn(tab[0])?[]:[tab]
+  }):tabs
+  const subtitles:Partial<Record<string,string>>={
+    compare,
+    return:returnTabs.map(([,label])=>label).join(', '),
+    'strategy-lab':'Backtest, Optimizer, Monte\u00a0Carlo',
+  }
   const prefix=symbol.toLowerCase()+'-'
-  const [active,setActive]=useState('holdings')
+  const [active,select]=useState('holdings')
+  const [returnKey,selectReturn]=useState('price-return')
+  // Defer loading until first use, then preserve edits across tab switches.
+  const [labOpened,openLab]=useState(false)
+  function setActive(key:string){
+    if(key==='strategy-lab')openLab(true)
+    if(isReturn(key))selectReturn(key)
+    select(key)
+  }
   // Keep the original article's nested links (including the three-fund charts)
   // addressable from other pages, search results, and browser history.
   useEffect(()=>{
@@ -74,13 +97,19 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
   return (
     <div className="tq-board" id={prefix+'return-measures'}>
       <nav className="tq-nav" aria-label={symbol+' research'} {...quick.nav}>
-        {tabs.map(([key,label])=><a key={key} {...quick.link(prefix+key)}>
-          {key==='compare'?<b className="tq-compare-label">{label}<small>{compare}</small></b>:label}
+        {navigation.map(([key,label])=><a key={key} {...quick.link(prefix+(key==='return'?returnKey:key))}>
+          {subtitles[key]?<b className="tq-tab-label">{label}<small>{subtitles[key]}</small></b>:label}
           {key==='video'?<span>{videoCount}</span>:<span aria-hidden="true">›</span>}</a>)}
       </nav>
       <div className="dow-adjust tq-panels">
         {['risk','options','drawdown','recovery','dividend-adjusted-return','inflation-adjusted-return'].includes(active)&&<style>{measureStyles}</style>}
-        {tabs.map(([key])=><div key={key} data-tqqq-panel={key} hidden={active!==key}>{key==='video'?videos(active==='video'):panels[key]}</div>)}
+        {grouped&&<div className="tq-return-tabs" role="navigation" aria-label={symbol+' return type'} hidden={!isReturn(active)} {...quick.nav}>
+          {returnTabs.map(([key,label])=><a key={key} {...quick.link(prefix+key)}>{label}</a>)}
+        </div>}
+        {tabs.map(([key])=><div key={key} data-tqqq-panel={key} hidden={active!==key}>
+          {key==='video'?videos(active==='video'):key==='strategy-lab'?
+            <section id={prefix+key} aria-label={symbol+' strategy lab'}>{labOpened&&panels[key]}</section>:panels[key]}
+        </div>)}
       </div>
     </div>
   )
