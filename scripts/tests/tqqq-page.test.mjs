@@ -7,7 +7,7 @@ import {readFileSync} from 'node:fs'
 
 const vite=await createServer({appType:'custom',logLevel:'error',server:{middlewareMode:true,hmr:false,watch:null},optimizeDeps:{noDiscovery:true}})
 after(()=>vite.close())
-const {default:Page}=await vite.ssrLoadModule('/src/templates/LeveragedEtfAnnualReturnsPage.tsx')
+const {default:Page}=await vite.ssrLoadModule('/src/templates/TqqqAnnualReturnsPage.tsx')
 const {tqqqAnnualReturnsConfig:config}=await vite.ssrLoadModule('/src/research/annual-returns/tqqq.ts')
 const json=path=>JSON.parse(readFileSync(new URL('../../src/'+path+'.json',import.meta.url),'utf8'))
 const chart=name=>json('data/charts/tqqq'+name)

@@ -26,6 +26,7 @@ import NasdaqReturnsPage from './pages/NasdaqReturnsPage'
 import GenericAnnualReturnsPage from './templates/GenericAnnualReturnsPage'
 import StockAnnualReturnsPage from './templates/StockAnnualReturnsPage'
 import LeveragedEtfAnnualReturnsPage from './templates/LeveragedEtfAnnualReturnsPage'
+import TqqqAnnualReturnsPage from './templates/TqqqAnnualReturnsPage'
 import EtfAnnualReturnsPage from './templates/EtfAnnualReturnsPage'
 import type { ReturnMethodRow } from './components/charts/DividendCompoundingExplorer'
 import type { LeveragedEtfDrawdownDataset } from './components/research/LeveragedEtfDrawdownComparison'
@@ -138,8 +139,9 @@ export function renderAnnualPage(page: AnnualPrerenderPage) {
     page.returnMethodsData &&
     page.config.categories.includes('leveraged-etf')
   ) {
+    const Page = page.config.symbol === 'TQQQ' ? TqqqAnnualReturnsPage : LeveragedEtfAnnualReturnsPage
     return renderToStaticMarkup(
-      <LeveragedEtfAnnualReturnsPage
+      <Page
         config={page.config}
         study={page.soxlStudy}
         sqqq={page.sqqq}

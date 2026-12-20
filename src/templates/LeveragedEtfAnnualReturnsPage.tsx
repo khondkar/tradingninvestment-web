@@ -1,4 +1,3 @@
-import TqqqSections, { TqqqIntro } from '../components/research/TqqqSections'
 import { useMemo, type ReactNode } from "react"
 import SqqqPage from '../components/research/SqqqPage'
 import type { SqqqStudy, SoxlStudy } from "../research/annual-returns/leveragedEtfDataRegistry"
@@ -39,7 +38,7 @@ import AmdlLeveragedComparison from "../components/research/AmdlLeveragedCompari
 // - Keep leveraged ETF pages separate from stock-specific assumptions.
 // ============================================================================
 
-type LeveragedEtfAnnualReturnsPageProps = {
+export type LeveragedEtfAnnualReturnsPageProps = {
   study?: SoxlStudy
   sqqq?: SqqqStudy
   config: AnnualReturnsAssetConfig
@@ -70,17 +69,6 @@ export default function LeveragedEtfAnnualReturnsPage({
       </SoxlReturnSections>
     }
   }, [config, study, returnMethodsData])
-  if (config.symbol === "TQQQ") {
-    if (!returnMethodsData) throw Error("Missing TQQQ return history")
-    return <GenericAnnualReturnsPage
-      config={config} dataset={dataset} benchmarkDataset={benchmarkDataset} benchmarkName={benchmarkName}
-      introContent={<TqqqIntro methods={returnMethodsData}/>}
-      researchBody={<>
-        <TqqqSections config={config} methods={returnMethodsData} annual={dataset} benchmark={benchmarkDataset}/>
-        <LeveragedEtfAnnualReturnsFAQ config={config} dataset={dataset} benchmarkName={benchmarkName}/>
-      </>}
-    />
-  }
   if(config.symbol==='SQQQ'){
     if(!sqqq || !returnMethodsData)throw Error('Missing SQQQ return history')
     return <SqqqPage config={config} study={sqqq} methods={returnMethodsData} dataset={dataset} />

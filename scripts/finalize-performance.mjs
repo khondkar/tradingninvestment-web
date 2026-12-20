@@ -31,7 +31,8 @@ const routes = new Map([
 ])
 for (const { config } of entries) {
   if (routes.has(config.canonicalPath)) continue
-  const type = config.categories.includes('leveraged-etf') ? 'LeveragedEtf'
+  const type = config.symbol === 'TQQQ' ? 'Tqqq'
+    : config.categories.includes('leveraged-etf') ? 'LeveragedEtf'
     : config.categories.includes('etf') ? 'Etf' : config.categories.includes('stock') ? 'Stock' : null
   if (type) routes.set(config.canonicalPath, `src/templates/${type}AnnualReturnsPage.tsx`)
 }

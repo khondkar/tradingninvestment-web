@@ -184,7 +184,10 @@ async function prepareRoute(pathname: string) {
   if (entry?.config.categories.includes('leveraged-etf')) {
     await Promise.all([
       loadResearchData('leveraged', entry.config.symbol),
-      import('./templates/LeveragedEtfAnnualReturnsPage').then(module => { LeveragedEtfAnnualReturnsPage = module.default }),
+      (entry.config.symbol === 'TQQQ'
+        ? import('./templates/TqqqAnnualReturnsPage')
+        : import('./templates/LeveragedEtfAnnualReturnsPage')
+      ).then(module => { LeveragedEtfAnnualReturnsPage = module.default }),
     ])
     return
   }
