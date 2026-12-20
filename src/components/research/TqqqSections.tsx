@@ -1,6 +1,7 @@
 import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react'
 import type { AnnualReturnsPageData } from '../../research/annual-returns/pageShared'
 import TqqqPriceReturns from './TqqqPriceReturns'
+import TqqqStrategyExamples from './TqqqStrategyExamples'
 import ResearchBoard from './ResearchBoard'
 import type { AnnualReturnsAssetConfig } from '../../research/annual-returns/types'
 import type { ReturnMethodRow } from '../charts/DividendCompoundingExplorer'
@@ -103,6 +104,7 @@ export default function TqqqSections({config,methods,annual,benchmark}:Props){
   }
   return <>
     <ResearchBoard symbol="TQQQ" compare="QQQ, QLD, TQQQ" videos={visible=><TqqqVideos visible={visible}/>} videoCount={3} panels={panels}/>
+    <TqqqStrategyExamples/>
     <TqqqLibrary/>
     <MarketTools ticker="TQQQ" miniLabTicker="QQQ"/>
   </>

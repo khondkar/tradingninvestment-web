@@ -91,6 +91,16 @@ html body .tni-annual-page .tq-content h2 {font-weight:750}
 .tq-film button[aria-pressed=true] {color:#007772}
 .tq-film p {margin:6px 0;color:#47637b;font-size:15px}
 .tq-library {margin:32px 0;border-top:1px solid #d4dfeb;padding-top:26px}
+.tq-examples {scroll-margin-top:125px}
+.tq-examples .tq-heading a {display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:700}
+.tq-example-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 36px;margin:12px 0 6px}
+.tq-example-grid>div {border-top:1px solid #dce6ef;padding-top:17px}
+.tq-examples .tq-example-grid h3 {color:#096d67;font-size:15px;line-height:1.35;font-weight:700;margin:0 0 6px}
+.tq-example-grid strong {display:block;font-size:clamp(18px,1.6vw,21px);line-height:1.3;color:#112e4a;letter-spacing:-.02em}
+.tq-examples footer {border-top:1px solid #dce6ef;padding-top:13px;font-size:13px;color:#4b637a}
+.tq-examples a {color:#075e8d;text-underline-offset:3px}
+@media(max-width:800px){.tq-example-grid {grid-template-columns:1fr}.tq-examples .tq-heading {gap:0}}
+@media(scripting:none){.tq-examples .tq-heading a {display:none}}
 .tq-experiment {margin:30px 0;scroll-margin-top:96px}
 .tq-experiment .tq-switch {max-width:430px}
 .tq-experiment .tq-table td {width:52%}

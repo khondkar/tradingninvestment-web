@@ -41,6 +41,21 @@ test('one Return tab lists the three methods and keeps direct links to each exis
     ['price-return','Price'],['dividend-adjusted-return','Total'],['inflation-adjusted-return','Real'],
   ])
 })
+test('Strategy Lab examples are readable in the article before any click or client JavaScript',async()=>{
+  const {buildStrategyExamples}=await vite.ssrLoadModule('/src/research/leveraged-etf/tqqqStrategyExamples.ts')
+  const results=buildStrategyExamples()
+  assert.deepEqual(json('performance/generated/tqqq-strategy-examples'),results)
+  assert.equal(results.through,through)
+  const section=html.split('id="tqqq-strategy-examples"')[1].split('</section>')[0]
+  assert.doesNotMatch(section, /\bhidden\b|<script|<details|<noscript|display:none/)
+  assert.ok(html.indexOf('id="tqqq-strategy-examples"')>html.lastIndexOf('data-tqqq-panel='))
+  assert.deepEqual([...section.matchAll(/<h3>([^<]+)<\/h3>/g)].map(m=>m[1]),
+    ['Pre-2010 simulation','Portfolio backtest','Monte Carlo simulation','Portfolio optimizer'])
+  for(const value of [results.crash.ending,results.crash.index,results.backtest.ending,results.backtest.paid,
+    results.monte.below+' of '+results.monte.count.toLocaleString('en-US'),results.monte.median,
+    results.optimizer.mix,results.optimizer.later,'href="#tqqq-strategy-lab"'])assert.ok(section.includes(value),value)
+  assert.doesNotMatch(html,/class="tl-tabs"|date,indexChange,overnightCost/)
+})
 test('market prices, top stocks and all three study links are in the first render',()=>{
   for(const value of [close,previous,portfolio.facts.nav])assert.ok(html.includes('$'+value.toFixed(2)))
   assert.ok(html.includes(through))

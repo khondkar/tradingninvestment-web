@@ -14,10 +14,13 @@ try {
   const leveraged = await vite.ssrLoadModule('/src/research/annual-returns/leveragedEtfDataRegistry.ts')
   const etf = await vite.ssrLoadModule('/src/research/annual-returns/etfDataRegistry.ts')
   const { annualReturnsResearchRegistry } = await vite.ssrLoadModule('/src/research/annual-returns/registry.ts')
+  const { buildStrategyExamples } = await vite.ssrLoadModule('/src/research/leveraged-etf/tqqqStrategyExamples.ts')
+  const examples = buildStrategyExamples()
   fs.mkdirSync(output, { recursive: true })
   // Remove only generated JSON, so removing an asset also removes its old chunk.
   for (const name of fs.readdirSync(output)) if (name.endsWith('.json')) fs.unlinkSync(path.join(output, name))
   const write = (name, data) => fs.writeFileSync(path.join(output, name + '.json'), JSON.stringify(data))
+  write('tqqq-strategy-examples', examples)
   const recent = (data) => ({ data: data.data.filter(p => Number.isFinite(p.value) && !/YTD/i.test(p.label ?? '')).slice(-18).map(({ year, value }) => ({ year, value })) })
   const previews = { stocks: {}, featured: {} }
   for (const [symbol, data] of Object.entries(stock.stockResearchDataRegistry)) {

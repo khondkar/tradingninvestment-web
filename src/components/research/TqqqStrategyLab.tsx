@@ -3,7 +3,7 @@ import data from '../../data/charts/tqqqQldQqqComparison.json'
 import rates from '../../data/market/sqqq/rates.csv?raw'
 import beforeLaunch from '../../data/market/tqqq/prelaunch.csv?raw'
 import {
-  actualDays, backtest, checkPlan, money, monthFactors, names, optimize, parseIndex, prelaunch, simulate,
+  actualDays, backtest, checkPlan, labDefaults, money, monthFactors, names, optimize, parseIndex, prelaunch, simulate,
   type Mix, type Plan,
 } from '../../research/leveraged-etf/tqqqStrategies'
 import StrategyChart from './StrategyChart'
@@ -13,8 +13,9 @@ import css from './TqqqStrategyLab.css?raw'
 const sessions=actualDays(data.data,rates,data.next_session)
 const months=monthFactors(sessions)
 const early=parseIndex(beforeLaunch)
+const {dotCom,plan:initialPlan,simulation,fit}=labDefaults
 const periods=[
-  {label:'Dot-com crash',from:'1999-12-31',to:'2002-12-31',title:'What if a daily 3× fund had existed in 2000?'},
+  {label:'Dot-com crash',from:dotCom.from,to:dotCom.to,title:'What if a daily 3× fund had existed in 2000?'},
   {label:'2008 crisis',from:'2007-12-31',to:'2008-12-31',title:'What would 3× exposure have cost in 2008?'},
   {label:'Full period',from:early[0].date,to:early.at(-1)!.date,title:'What if you held through both crashes?'},
 ]
@@ -23,7 +24,7 @@ const fmt=(v:number|null)=>v===null?'—':(100*v).toFixed(Math.abs(v)>.999 && Ma
 const mixLabel=(w:Mix)=>w.map((weight,i)=>weight?weight+'% '+names[i]:'').filter(Boolean).join(' · ')
 const byNumber=(s:string)=>s.trim()===''?NaN:Number(s)
 const choices=[{label:'Monthly',value:1},{label:'Quarterly',value:3},{label:'Yearly',value:12},{label:'Never',value:0}]
-const defaults={start:'10000',deposit:'500',funds:['40','0','60'],every:1}
+const defaults={start:String(initialPlan.start),deposit:String(initialPlan.deposit),funds:initialPlan.mix.slice(0,3).map(String),every:initialPlan.every}
 type Fields=typeof defaults
 const planFrom=(f:Fields):Plan=>{
   const [t,q,l]=f.funds.map(byNumber)
@@ -59,9 +60,9 @@ function FundSources(){
 
 function BeforeLaunch({active}:{active:boolean}){
   const [scenario,setScenario]=useState(0)
-  const [initial,setInitial]=useState('10000')
-  const [fee,setFee]=useState('0.95')
-  const [spread,setSpread]=useState('0.50')
+  const [initial,setInitial]=useState(defaults.start)
+  const [fee,setFee]=useState(dotCom.fee.toFixed(2))
+  const [spread,setSpread]=useState(dotCom.spread.toFixed(2))
   const period=periods[scenario],amount=byNumber(initial)
   const error=!(amount>=1&&amount<=1e8)?'Enter a starting amount from $1 to $100 million.':
     [fee,spread].some(v=>!(byNumber(v)>=0&&byNumber(v)<=5))?'Enter annual fees and spreads between 0% and 5%.':''
@@ -161,11 +162,11 @@ function Backtest({range,plan}:{range:Range,plan:Plan}) {
 }
 
 function MonteCarlo({plan,active}:{plan:Plan,active:boolean}){
-  const [years,setYears]=useState(5)
-  const [block,setBlock]=useState(6)
-  const [seed,setSeed]=useState(43210)
+  const [years,setYears]=useState(simulation.years)
+  const [block,setBlock]=useState(simulation.block)
+  const [seed,setSeed]=useState(simulation.seed)
   const error=checkPlan(plan)
-  const result=useMemo(()=>!active||error?null:simulate(months,plan,years,block,seed),[active,years,block,seed,plan,error])
+  const result=useMemo(()=>!active||error?null:simulate(months,plan,years,block,seed,simulation.count),[active,years,block,seed,plan,error])
   if(!active)return null
   return <>
     <div className="tl-fields">
@@ -177,12 +178,12 @@ function MonteCarlo({plan,active}:{plan:Plan,active:boolean}){
       </select></label>
       <button type="button" onClick={()=>setSeed(seed+1)}>Resample ↻</button>
     </div>
-    <div className="tl-sub">2,000 hypothetical paths · Fund history only, since 2010</div>
+    <div className="tl-sub">{simulation.count.toLocaleString('en-US')} hypothetical paths · Fund history only, since 2010</div>
     {result?<>
       <Summary items={[['10th percentile',money(result.final[1])],['Median ending',money(result.final[0])],['90th percentile',money(result.final[2])]]}/>
-      <Note><b>{result.below.toLocaleString('en-US')} of 2,000</b> paths ended below the {money(result.paid)} invested. These scenarios reuse historical returns. They exclude the dot-com and 2008 crashes.</Note>
+      <Note><b>{result.below.toLocaleString('en-US')} of {result.count.toLocaleString('en-US')}</b> paths ended below the {money(result.paid)} invested. These scenarios reuse historical returns. They exclude the dot-com and 2008 crashes.</Note>
       <StrategyChart fan file="monte-carlo" labels={['Median','10th','90th','Invested']} points={result.points}
-        notes={settings(plan)+' | 2000 paths | '+block+'-month blocks | seed '+seed+' | data through '+data.through}/>
+        notes={settings(plan)+' | '+result.count+' paths | '+block+'-month blocks | seed '+seed+' | data through '+data.through}/>
     </>:<Warning message={error}/>}
     <Sources>
       <p>We sample blocks of consecutive monthly returns with replacement from {months.length} complete months of shared history. Each block uses the same months for every holding. Cash flows and rebalancing occur at month end. The shaded band spans the 10th to 90th percentiles at each step.</p>
@@ -193,8 +194,8 @@ function MonteCarlo({plan,active}:{plan:Plan,active:boolean}){
 }
 
 function Optimizer({apply,active}:{apply:(mix:Mix,from:string)=>void,active:boolean}){
-  const [year,setYear]=useState(2020)
-  const [cap,setCap]=useState(50)
+  const [year,setYear]=useState(fit.year)
+  const [cap,setCap]=useState(fit.cap)
   const result=useMemo(()=>active?optimize(sessions,year+'-12-31',cap):null,[active,year,cap])
   if(!active)return null
   const held=result?.results[0]
@@ -231,7 +232,7 @@ function Optimizer({apply,active}:{apply:(mix:Mix,from:string)=>void,active:bool
 export default function TqqqStrategyLab(){
   const [view,setView]=useState(0)
   const [fields,setFields]=useState(defaults)
-  const [range,setRange]=useState<Range>({from:'2021-12-31',to:data.through})
+  const [range,setRange]=useState<Range>({from:labDefaults.from,to:data.through})
   const plan=useMemo(()=>planFrom(fields),[fields])
   function apply(mix:Mix,from:string){
     setFields({start:'10000',deposit:'0',funds:mix.slice(0,3).map(String),every:1})

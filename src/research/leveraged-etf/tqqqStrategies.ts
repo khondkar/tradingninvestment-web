@@ -3,6 +3,14 @@ import { parseTreasury, riskSeries } from './fundRisk.ts'
 export const names = ['TQQQ', 'QLD', 'QQQ', 'Cash'] as const
 export type Mix = [number,number,number,number] // percentage weights
 export type Plan = { start:number, deposit:number, mix:Mix, every:number }
+// Shared by the build-time examples and the interactive lab's initial view.
+export const labDefaults = {
+  plan:{start:10000,deposit:500,every:1,mix:[40,0,60,0]} satisfies Plan,
+  from:'2021-12-31',
+  dotCom:{from:'1999-12-31',to:'2002-12-31',fee:.95,spread:.5},
+  simulation:{years:5,block:6,seed:43210,count:2000},
+  fit:{year:2020,cap:50},
+}
 export type Mark = { label:string, values:number[] }
 export type Day = { date:string, gross:Mix, monthEnd:boolean }
 export type IndexStep = {date:string, change:number, funding:number}
