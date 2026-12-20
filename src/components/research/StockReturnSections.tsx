@@ -113,7 +113,7 @@ export function AdjustedSection({ config, methods, study, method, downloads, chi
   </section>
 }
 
-function Basis({config, study, view}: Props & {view: 'drawdown' | 'recovery'}) {
+export function Basis({config, study, view}: Props & {view: 'drawdown' | 'recovery'}) {
   const [open, setOpen] = useState(false)
   return <>
     <p className="dow-adjust-note">Calculated from every <a href={source(config.symbol)}>{config.symbol} daily close</a> from {date(study.risk.firstDate)} through {date(study.risk.through)}.

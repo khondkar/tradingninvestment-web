@@ -264,6 +264,9 @@ for (
   const authorUrl =
     siteOrigin + config.author.url
 
+  const { researchUpdated } = config.seo
+  const articleModified = researchUpdated ?? page.assetAsOfDate
+  const dataModified = researchUpdated ? dataset.current_year.through_date : page.assetAsOfDate
   const articleSchema = {
     "@context":
       "https://schema.org",
@@ -281,12 +284,8 @@ for (
       "@id":
         canonicalUrl,
     },
-    ...(page.assetAsOfDate
-      ? {
-          dateModified:
-            page.assetAsOfDate,
-        }
-      : {}),
+    ...(articleModified && {dateModified: articleModified}),
+    ...(researchUpdated && socialImage && {image: socialImage}),
     author: {
       "@type":
         "Person",
@@ -345,12 +344,9 @@ for (
     },
     temporalCoverage:
       `${dataset.summary.start_year}/..`,
-    ...(page.assetAsOfDate
-      ? {
-          dateModified:
-            page.assetAsOfDate,
-        }
-      : {}),
+    // Reuse the stock dataset identifier so the stock metadata pass does not add a second dataset.
+    ...(researchUpdated && { "@id": canonicalUrl + "#dataset" }),
+    ...(dataModified && {dateModified: dataModified}),
     creator: {
       "@type":
         "Person",
@@ -396,7 +392,8 @@ for (
   html = replaceRequired(
     html,
     /<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/,
-    '<meta property="og:type" content="article" />',
+    '<meta property="og:type" content="article" />' +
+      (researchUpdated ? '\n  <meta property="article:modified_time" content="' + escapeHtml(researchUpdated) + '" />' : ''),
     `${config.slug} og:type`,
   )
 

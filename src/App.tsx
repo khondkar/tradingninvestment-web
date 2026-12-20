@@ -55,7 +55,6 @@ let QqqTqqqDcaPage: typeof import('./pages/QqqTqqqDcaPage')['default']
 let NasdaqMonthlyReturnsPage: typeof import('./pages/NasdaqMonthlyReturnsPage')['default']
 let TniBull2027: typeof import('./pages/TniBull2027')['default']
 let SP500DrawdownsPage: typeof import('./pages/SP500DrawdownsPage')['default']
-let NVDAReturnsPage: typeof import('./pages/NVDAReturnsPage')['default']
 let MSFTReturnsPage: typeof import('./pages/MSFTReturnsPage')['default']
 let TradingPage: typeof import('./pages/TradingPage')['default']
 let StockMarketTodayPage: typeof import('./pages/StockMarketTodayPage')['default']
@@ -177,7 +176,10 @@ async function prepareRoute(pathname: string) {
       loadResearchData('stock', entry.config.symbol),
       embed
         ? import('./pages/StockGrowthEmbedPage').then(module => { StockGrowthEmbedPage = module.default })
-        : import('./templates/StockAnnualReturnsPage').then(module => { StockAnnualReturnsPage = module.default }),
+        : (entry.config.symbol === 'NVDA'
+          ? import('./pages/NVDAReturnsPage')
+          : import('./templates/StockAnnualReturnsPage')
+        ).then(module => { StockAnnualReturnsPage = module.default }),
     ])
     if (getStockResearchData(entry.config.symbol)) return
   }
@@ -202,7 +204,6 @@ async function prepareRoute(pathname: string) {
   }
   if (path === '/msft-stock-returns') { MSFTReturnsPage = (await import('./pages/MSFTReturnsPage')).default; return }
   if (path === '/nasdaq-historical-annual-returns') { NasdaqReturnsPage = (await import('./pages/NasdaqReturnsPage')).default; return }
-  if (path === '/nvda-returns') { NVDAReturnsPage = (await import('./pages/NVDAReturnsPage')).default; return }
   if (path === '/embed/sp-500-returns') { SP500ReturnsEmbedPage = (await import('./pages/SP500ReturnsEmbedPage')).default; return }
 }
 
@@ -1189,24 +1190,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
         <ResearchTrail path="/nasdaq-historical-annual-returns/" />
         <NasdaqReturnsPage />
         <ResearchConnections path="/nasdaq-historical-annual-returns/" />
-      </div>
-    )
-  }
-
-  // ========================================================================
-  // TNI NVDA RETURNS — PUBLIC RESEARCH ROUTE
-  // ========================================================================
-
-  if (normalizedPath === '/nvda-returns') {
-    return (
-      <div className="site">
-        <Header pathname={pathname}
-          page="research"
-          setPage={setPage}
-        />
-        <ResearchTrail path="/nvda-returns/" />
-        <NVDAReturnsPage />
-        <ResearchConnections path="/nvda-returns/" />
       </div>
     )
   }

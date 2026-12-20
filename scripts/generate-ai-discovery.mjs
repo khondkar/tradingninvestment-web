@@ -18,12 +18,15 @@ const vite = await createServer({
 })
 
 let researchItems
+let tqqq, nvda
 
 try {
   ;({ researchItems } =
     await vite.ssrLoadModule(
       '/src/research/discovery.ts',
     ))
+  ;({ tqqqAnnualReturnsConfig: tqqq } = await vite.ssrLoadModule('/src/research/annual-returns/tqqq.ts'))
+  ;({ nvdaAnnualReturnsConfig: nvda } = await vite.ssrLoadModule('/src/research/annual-returns/nvda.ts'))
   // Use the article's calculated figures without importing the complete
   // market history into the client-side research directory.
   const { pageUrl, reportMetadata } = await vite.ssrLoadModule('/src/research/market-returns/report.ts')
@@ -67,6 +70,36 @@ const llms = [
   '',
 ].join('\n')
 
+// The research date changes with editorial work. Use the last matched trading
+// session for examples, which can lag the individual stock's newest close.
+function generated(name) {
+  return JSON.parse(fs.readFileSync(path.join(root, 'src/performance/generated', name + '.json'), 'utf8'))
+}
+
+function strategyDetails(config, through, assets, history) {
+  const url = siteOrigin + config.canonicalPath + '#' + config.symbol.toLowerCase()
+  return [
+    'Research updated ' + config.seo.researchUpdated + '. Strategy examples use market data through ' + through + '.',
+    'Strategy Lab: ' + url + '-strategy-lab',
+    history,
+    'Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across ' + assets + ' and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.',
+    'Worked examples: ' + url + '-strategy-examples',
+  ]
+}
+
+const board = generated('nvda-board')
+const { study } = generated('stock-NVDA')
+const strategyPages = new Map([
+  [tqqq.canonicalPath, strategyDetails(tqqq, generated('tqqq-strategy-examples').through, 'TQQQ, QLD, QQQ',
+    'Before the fund launched on ' + tqqq.leveragedEtf.inceptionDate + ', results are hypothetical. The pre-2010 model resets 3× Nasdaq-100 exposure daily and accounts for fund expenses and borrowing at the federal funds rate plus a spread.')],
+  [nvda.canonicalPath, [
+    ...strategyDetails(nvda, board.examples.through, 'NVDA, SMH, QQQ',
+      'NVIDIA trading history begins on ' + study.risk.firstDate + '. The dot-com and 2008 crisis studies use actual adjusted stock closes. Matched NVDA, SMH and QQQ portfolio history begins on ' + board.peers[0].date + '.'),
+    'Price and total returns through ' + study.risk.through + '. Inflation-adjusted returns through ' + study.real.at(-1).date + '.',
+    'NVIDIA vs. Enron and the SEC investigations: ' + siteOrigin + nvda.canonicalPath + '#nvda-video',
+  ]],
+])
+
 const full = [
   '# TradingNInvestment Research Corpus',
   '',
@@ -85,6 +118,7 @@ const full = [
         ? [`Symbol: ${item.symbol}`]
         : []),
       `Description: ${item.description}`,
+      ...(strategyPages.get(item.path) ?? []),
       '',
     ],
   ),

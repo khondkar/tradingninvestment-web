@@ -28,22 +28,27 @@ export function checkPlan(plan:Plan) {
   if (!Number.isFinite(start) || start<1 || start>1e8) return 'Enter a starting amount from $1 to $100 million.'
   if (!Number.isFinite(deposit) || deposit<0 || deposit>1e6) return 'Enter a monthly deposit from $0 to $1 million.'
   if (mix.some(x=>!Number.isFinite(x)||x<0||x>100) || Math.abs(mix.reduce((a,b)=>a+b,0)-100)>1e-8)
-    return 'Use 0–100% per fund. Combined fund weights cannot exceed 100%.'
+    return 'Use 0–100% per asset. Combined weights cannot exceed 100%.'
   if (![0,1,3,12].includes(every)) return 'Choose a rebalancing interval.'
   return ''
 }
 
 export function actualDays(rows:Quote[],rateCsv:string,nextSession:string):Day[] {
-  const rates = parseTreasury(rateCsv)
-  const history = riskSeries(rows,'qqq',rates)
+  return portfolioDays(rows,['tqqq','qld','qqq'],rateCsv,nextSession)
+}
+
+export function portfolioDays<K extends string>(rows:({date:string}&Record<K,number>)[],keys:readonly [K,K,K],rateCsv:string,nextSession:string):Day[]{
+  const history = riskSeries(rows,keys[2],parseTreasury(rateCsv))
   if (!rows.length || !nextSession || nextSession<=rows.at(-1)!.date) throw Error('Missing next session')
-  return rows.map(({date,tqqq,qld,qqq},i)=>{
+  return rows.map((row,i)=>{
+    const {date}=row
+    const [a,b,c]=keys
     const prev = rows[i-1] ?? rows[i]
     const cash = history[i].cash
     if (i && cash===null) throw Error('Missing Treasury rate for '+date)
-    if (![tqqq,qld,qqq].every(p=>Number.isFinite(p)&&p>0)) throw Error('Invalid price on '+date)
+    if (!keys.every(key=>Number.isFinite(row[key])&&row[key]>0)) throw Error('Invalid price on '+date)
     return {date, monthEnd:month(date)!==month(rows[i+1]?.date??nextSession),
-      gross:[tqqq/prev.tqqq,qld/prev.qld,qqq/prev.qqq,1+(cash??0)]}
+      gross:[row[a]/prev[a],row[b]/prev[b],row[c]/prev[c],1+(cash??0)]}
   })
 }
 

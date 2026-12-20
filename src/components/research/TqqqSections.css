@@ -10,6 +10,8 @@ html body .tni-annual-page .tq-content h2 {font-weight:750}
 .tq-intro p {margin:16px 0 10px;max-width:100ch;line-height:1.6}
 .tq-actions {display:flex;align-items:center;justify-content:space-between;gap:9px 16px;flex-wrap:wrap;margin:14px 0 0;line-height:1.4;font-size:15px}
 .tq-actions strong {text-wrap:balance}
+.tq-lab-intro {margin:16px 0 8px;color:#354e68;font-size:15px;line-height:1.55;text-wrap:pretty}
+.tq-lab-intro a {color:#075e8d;font-weight:700;text-underline-offset:3px}
 .tq-actions .soxl-tools {margin:0;flex:0 1 336px}
 .tq-actions .soxl-tools a {font-size:14px;min-height:46px;touch-action:manipulation}
 .tq-actions .soxl-tools a:focus-visible {outline:3px solid #167ec2;outline-offset:2px}
@@ -125,7 +127,7 @@ html body .tni-annual-page .tq-content h2 {font-weight:750}
   .tq-panels .tni-nasdaq-sections {display:grid;gap:5px;margin:12px 0}
   .tq-panels .tni-nasdaq-sections a,.tq-panels .tni-nasdaq-controls button {font-size:14px;padding:5px 9px}
   .tq-panels .tni-nasdaq-slider input,.tq-panels #nasdaq-period-returns .tni-nasdaq-table {margin-inline:0}
-  #tqqq-calculator thead th {white-space:normal}
+  :is(#tqqq-calculator,#nvda-calculator) thead th {white-space:normal}
   .tq-table .tq-history {display:none}
   .tq-inputs {grid-template-columns:repeat(2,minmax(0,1fr))}
   .tq-inputs label:first-child {grid-column:1/-1}
@@ -135,7 +137,7 @@ html body .tni-annual-page .tq-content h2 {font-weight:750}
 }
 .tq-stacked-usd {display:none}
 @container dow-article (max-width:260px){
-  #tqqq-risk table {display:block;max-width:100%;overflow-x:auto}
+  :is(#tqqq-risk,#nvda-risk) table {display:block;max-width:100%;overflow-x:auto}
 }
 @container dow-article (max-width:395px){
   .tq-content h2 {font-size:20px}
@@ -144,13 +146,13 @@ html body .tni-annual-page .tq-content h2 {font-weight:750}
   .tq-tools .tq-switch button {padding:4px 2px}
 }
 @container dow-article (max-width:325px){
-  #tqqq-calculator .tq-switch {display:grid;grid-template-columns:repeat(3,1fr)}
-  #tqqq-calculator .tq-table :is(thead,tbody) {display:block}
-  #tqqq-calculator .tq-table tr {display:grid;grid-template-columns:1.3fr 1fr 1fr}
-  #tqqq-calculator .tq-table th:first-child {grid-column:1/-1}
-  #tqqq-calculator thead th:first-child {position:absolute;clip-path:inset(50%)}
-  #tqqq-calculator .tq-table :is(th,td) {padding:6px 2px;font-size:11px;white-space:normal;overflow-wrap:anywhere}
-  #tqqq-calculator .tq-table tbody th {font-size:13px;border:none;padding-bottom:0}
+  :is(#tqqq-calculator,#nvda-calculator) .tq-switch {display:grid;grid-template-columns:repeat(3,1fr)}
+  :is(#tqqq-calculator,#nvda-calculator) .tq-table :is(thead,tbody) {display:block}
+  :is(#tqqq-calculator,#nvda-calculator) .tq-table tr {display:grid;grid-template-columns:1.3fr 1fr 1fr}
+  :is(#tqqq-calculator,#nvda-calculator) .tq-table th:first-child {grid-column:1/-1}
+  :is(#tqqq-calculator,#nvda-calculator) thead th:first-child {position:absolute;clip-path:inset(50%)}
+  :is(#tqqq-calculator,#nvda-calculator) .tq-table :is(th,td) {padding:6px 2px;font-size:11px;white-space:normal;overflow-wrap:anywhere}
+  :is(#tqqq-calculator,#nvda-calculator) .tq-table tbody th {font-size:13px;border:none;padding-bottom:0}
   .tq-leaders .tq-day-usd {display:none}
   .tq-stacked-usd {display:block;font-weight:500}
   .tq-content .tq-leaders :is(th,td) {padding:9px 2px}

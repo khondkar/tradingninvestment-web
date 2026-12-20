@@ -26,7 +26,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
 }){
   const tabs=symbol==='ANT'&&panels.options?antTabs:panels['strategy-lab']?strategyTabs:baseTabs
   // Keep all three panels mounted for deep links and chart state.
-  const grouped=symbol==='TQQQ'
+  const grouped=Boolean(panels['strategy-lab'])
   const navigation=grouped?tabs.flatMap(tab=>{
     if(tab[0]==='price-return')return [['return','Return']]
     return isReturn(tab[0])?[]:[tab]

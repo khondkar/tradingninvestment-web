@@ -7,14 +7,14 @@ const short = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',not
 const colors=['#006d63','#5279b3','#b45415','#647488']
 const stamp=(s:string)=>/^\d{4}-/.test(s)?date(s):s
 
-function download(points:Mark[],labels:string[],file:string,notes:string){
+function download(points:Mark[],labels:string[],file:string,notes:string,symbol:string){
   const contents=sourceCsv([
     ['Date or step',...labels,'Setup'],
     ...points.map((p,i)=>[p.label,...p.values.map(v=>Number(v.toFixed(6))),i===0?notes:''])
-  ],'tqqq-returns')
+  ],symbol.toLowerCase()+'-returns')
   const link=document.createElement('a')
   link.href=URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}))
-  link.download='TNI-TQQQ-'+file+'.csv'
+  link.download='TNI-'+symbol+'-'+file+'.csv'
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
@@ -40,8 +40,8 @@ function geometry(points:Mark[],log:boolean) {
   return {paths,ticks,x,y,logScale}
 }
 
-type Props={points:Mark[],labels:string[],file:string,notes:string,fan?:boolean,log?:boolean}
-export default function StrategyChart({points,labels,file,notes,fan=false,log=false}:Props){
+type Props={symbol?:string,points:Mark[],labels:string[],file:string,notes:string,fan?:boolean,log?:boolean}
+export default function StrategyChart({symbol='TQQQ',points,labels,file,notes,fan=false,log=false}:Props){
   const [at,setAt]=useState<number|null>(null)
   const [logarithmic,setLog]=useState(log)
   const {paths,ticks,x,y,logScale}=useMemo(()=>geometry(points,logarithmic),[points,logarithmic])
@@ -80,7 +80,7 @@ export default function StrategyChart({points,labels,file,notes,fan=false,log=fa
     <div className="tl-plot-actions">
       <button type="button" aria-pressed={logScale} onClick={()=>setLog(!logarithmic)}>
         {logScale?'✓ Log scale':'Log scale'}</button>
-      <button type="button" onClick={()=>download(points,labels,file,notes)}>Download CSV ↓</button>
+      <button type="button" onClick={()=>download(points,labels,file,notes,symbol)}>Download CSV ↓</button>
     </div>
   </figure>
 }

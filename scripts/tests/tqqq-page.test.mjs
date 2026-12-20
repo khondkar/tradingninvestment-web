@@ -18,6 +18,22 @@ const html=renderToStaticMarkup(React.createElement(Page,{
   returnMethodsData:chart('ReturnMethods').data,drawdownData:chart('VsQqqDrawdowns')
 }))
 
+test('the initial TQQQ HTML separates research revisions from trading dates and describes Strategy Lab',()=>{
+  const {researchUpdated,description,socialDescription}=config.seo
+  assert.match(researchUpdated,/^\d{4}-\d{2}-\d{2}$/)
+  const first=html.split('class="tq-board"')[0]
+  assert.ok(first.includes('Research updated <time dateTime="'+researchUpdated+'"'))
+  assert.ok(first.includes('Market data through <time dateTime="'+chart('AnnualReturns').current_year.through_date+'"'))
+  for(const copy of [first,description,socialDescription]){
+    assert.match(copy,/backtest/i)
+    assert.match(copy,/pre-2010/i)
+    assert.match(copy,/Monte Carlo/)
+    assert.match(copy,/optimize/)
+  }
+  assert.ok(first.includes('href="#tqqq-strategy-examples"'))
+  assert.ok(first.includes('href="#tqqq-strategy-lab"'))
+})
+
 test('the TQQQ hub keeps its canonical URL, adds the strategy lab and preserves historic chart anchors',()=>{
   assert.equal(config.canonicalPath,'/tqqq-returns/')
   assert.equal(html.match(/<h1\b/g).length,1)

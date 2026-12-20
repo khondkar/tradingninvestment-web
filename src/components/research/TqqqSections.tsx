@@ -103,6 +103,10 @@ export default function TqqqSections({config,methods,annual,benchmark}:Props){
     drawdown:<IndexDrawdown {...shared}/>,recovery:<IndexRecovery {...shared}/>,
   }
   return <>
+    <p className="tq-lab-intro">
+      <a href="#tqqq-strategy-lab">TQQQ Strategy Lab</a> lets you backtest monthly purchases, rebalance TQQQ, QLD and QQQ, optimize weights and run Monte Carlo simulations.
+      {' '}A separate <a href="#tqqq-strategy-examples">pre-2010 simulation</a> shows how daily 3× exposure to the Nasdaq-100 might have performed in the dot-com crash and the 2008 crisis.
+    </p>
     <ResearchBoard symbol="TQQQ" compare="QQQ, QLD, TQQQ" videos={visible=><TqqqVideos visible={visible}/>} videoCount={3} panels={panels}/>
     <TqqqStrategyExamples/>
     <TqqqLibrary/>

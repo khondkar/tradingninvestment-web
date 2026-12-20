@@ -39,7 +39,7 @@ import CompanyContext from '../components/research/CompanyContext'
 // - Keep stock pages configuration-driven rather than page-specific.
 // ============================================================================
 
-type StockAnnualReturnsPageProps = {
+export type StockAnnualReturnsPageProps = {
   study?: StockStudy
   config: AnnualReturnsAssetConfig
   dataset: AnnualReturnsPageData

@@ -5,7 +5,6 @@ import { summarizeCompletedAnnualReturns } from '../../research/annual-returns/a
 import DividendCompoundingExplorer, { type ReturnMethodRow } from '../charts/DividendCompoundingExplorer'
 import { date } from './IndexRiskSections'
 import { pct } from './IndexReturnControls'
-import { tone } from './TqqqHoldings'
 import ResearchShareButtons from './ResearchShareButtons'
 import RollingTenYearComparison from './RollingTenYearComparison'
 import LazyLeveragedEtfPeriodComparison from './LazyLeveragedEtfPeriodComparison'
@@ -18,6 +17,7 @@ type Props = {
   methods: ReturnMethodRow[]
   downloads: ReactNode
 }
+const tone=(n:number)=>n>0?'tq-up':n<0?'tq-down':''
 const views = ['All years', '10Y', '5Y', '3Y', 'Gains', 'Losses'] as const
 type View = typeof views[number]
 const compound = (values:number[]) => values.reduce((balance, n) => balance * (1+n/100), 1)
@@ -33,6 +33,10 @@ function More({title,children}:{title:string,children:ReactNode}) {
 }
 
 export default function TqqqPriceReturns({config, annual, benchmark, methods, downloads}:Props) {
+  const {symbol,slug}=config
+  const nvda=symbol==='NVDA'
+  const prefix=symbol.toLowerCase()
+  const peerLabel=nvda?'S&P 500':'QQQ'
   const [view,setView] = useState<View>('All years')
   const complete = annual.data.slice().sort((a,b)=>a.year-b.year)
   const latest = annual.current_year
@@ -62,23 +66,23 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
   const rebound = complete.filter(r=>r.year===2022 || r.year===2023)
   const twoYears = compound(rebound.map(r=>r.value))
 
-  return <section id="tqqq-price-return" className="tq-content tp" aria-labelledby="benchmark-comparison-heading">
+  return <section id={prefix+'-price-return'} className="tq-content tp" aria-labelledby="benchmark-comparison-heading">
     <style>{styles}</style>
     <div className="tp-head">
-      <h2 id="benchmark-comparison-heading">TQQQ price returns by year</h2>
+      <h2 id="benchmark-comparison-heading">{symbol} price returns by year</h2>
       <div className="tq-switch" role="group" aria-label="Filter calendar years">
         {views.filter(valid).map(v=><button key={v} type="button" aria-pressed={view===v}
           onClick={()=>setView(v)}>{v}</button>)}
       </div>
     </div>
-    <div className="tp-summary" id="tqqq-returns-historical-statistics" aria-live="polite" aria-atomic="true">
+    <div className="tp-summary" id={slug+'-historical-statistics'} aria-live="polite" aria-atomic="true">
       {bySign ? <><strong>{years} {view==='Gains'?'up':'down'} years</strong> · {Number((100*years/complete.length).toFixed(1))}% of full years · {complete[0].year}–{complete.at(-1)!.year}</>
         : <><strong>{up} of {years} years up</strong> · {first}–{last} · <strong>{pct(100*(growth**(1/years)-1))}</strong> annualized</>}
     </div>
-    <table className="tp-chart" aria-label="Calendar-year price returns for TQQQ and QQQ, excluding dividends">
-      <thead><tr><th scope="col">Year</th><th scope="col" aria-label="TQQQ price changes">
+    <table className="tp-chart" aria-label={'Calendar-year price returns for '+symbol+' and '+peerLabel+', excluding dividends'}>
+      <thead><tr><th scope="col">Year</th><th scope="col" aria-label={symbol+' price changes'}>
         <span className="tp-axis" style={{left:zero+'%'}}>0%</span></th>
-        <th scope="col">TQQQ</th><th scope="col">QQQ</th><th scope="col" className="tp-gap">Gap (pts)</th>
+        <th scope="col">{symbol}</th><th scope="col">{peerLabel}</th><th scope="col" className="tp-gap">Gap (pts)</th>
       </tr></thead>
       <tbody>{rows.map(({year,value,ytd})=>{
         const peer = matches.get(year)
@@ -98,9 +102,9 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
     </table>
     <div className="tp-caption">Prices exclude dividends. {partial && !bySign && latest.through_date &&
       <>YTD through {date(latest.through_date)} is separate from full years. </>}
-      <span className="tp-gap">Gap is TQQQ minus QQQ in percentage points.</span>
+      <span className="tp-gap">Gap is {symbol} minus {peerLabel} in percentage points.</span>
     </div>
-    <div id="tqqq-returns-period-returns" className="tp-metrics">
+    <div id={slug+'-period-returns'} className="tp-metrics">
       <div><span>Average year</span><b>{pct(stats.averageReturnPct)}</b></div>
       <div><span>Median year</span><b>{pct(stats.medianReturnPct)}</b></div>
       <div><span>Highest · {stats.bestYear.year}</span><b>{pct(stats.bestYear.value)}</b></div>
@@ -109,32 +113,32 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
     <div id="tni-search-ai-context" className="tp-context">
       {!bySign && <>At the end of {last}, a $10,000 investment made at the end of {first-1} would have been worth <strong>{amount(10000*growth)}</strong> before dividends, taxes and trading costs. </>}
       {bySign && <>Statistics cover only the selected full years. </>}
-      <a href="#tqqq-dividend-adjusted-return">Include dividends →</a>
+      <a href={'#'+prefix+'-dividend-adjusted-return'}>Include dividends →</a>
     </div>
-    <div id="tqqq-research-context" className="tp-extra">
+    <div id={prefix+'-research-context'} className="tp-extra">
       {rebound.length===2 && <div className="tp-story">
-        <strong>Why the 2023 rally didn’t erase the 2022 loss</strong>
-        <div>After {pct(rebound[0].value)} in 2022, $10,000 fell to {amount(10000*(1+rebound[0].value/100))}. Even a {pct(rebound[1].value)} return in 2023 brought it back to just {amount(10000*twoYears)}. <a href="#tqqq-recovery">See recovery times →</a></div>
+        <strong>{twoYears<1?'Why the 2023 rally didn’t erase the 2022 loss':'What the 2023 rebound meant for a 2022 investor'}</strong>
+        <div>After {pct(rebound[0].value)} in 2022, $10,000 fell to {amount(10000*(1+rebound[0].value/100))}. A {pct(rebound[1].value)} return in 2023 brought it to {amount(10000*twoYears)}. <a href={'#'+prefix+'-recovery'}>See recovery times →</a></div>
       </div>}
-      <More title="Daily, weekly and monthly returns vs. QQQ">
+      {!nvda&&<More title="Daily, weekly and monthly returns vs. QQQ">
         <LazyLeveragedEtfPeriodComparison symbol="TQQQ" benchmark="QQQ"/>
-      </More>
-      <More title="Rolling 10-year returns vs. QQQ">
-        <RollingTenYearComparison assetName="TQQQ" assetDataset={annual} benchmarkName="QQQ" benchmarkDataset={benchmark}/>
+      </More>}
+      <More title={'Rolling 10-year returns vs. '+peerLabel}>
+        <RollingTenYearComparison assetName={symbol} assetDataset={annual} benchmarkName={peerLabel} benchmarkDataset={benchmark}/>
       </More>
       <More title="Growth of $10,000 with and without dividends">
-        <DividendCompoundingExplorer data={methods} assetName="TQQQ"/>
+        <DividendCompoundingExplorer data={methods} assetName={symbol}/>
       </More>
       <details className="tp-more">
         <summary>Calculation, data and chart downloads</summary>
-        <div className="tp-caption">Each year compares the last split-adjusted close with the preceding year-end close. The annualized rate compounds full calendar years. The average gives each year equal weight. Prices come from Yahoo Finance for <a href="https://finance.yahoo.com/quote/TQQQ/history/">TQQQ</a> and <a href="https://finance.yahoo.com/quote/QQQ/history/">QQQ</a>.</div>
+        <div className="tp-caption">Each year compares the last split-adjusted close with the preceding year-end close. The annualized rate compounds full calendar years. The average gives each year equal weight. Prices come from Yahoo Finance for <a href={'https://finance.yahoo.com/quote/'+symbol+'/history/'}>{symbol}</a> and <a href={nvda?'/sp-500-returns/':'https://finance.yahoo.com/quote/QQQ/history/'}>{peerLabel}</a>.</div>
         {downloads}
         <div className="tp-tools">
           <a href={config.csvPath} download>Full calendar years CSV</a>
           <a href="/research-license/">Usage and licensing</a>
         </div>
       </details>
-      <ResearchShareButtons title="TQQQ price returns by year" symbol="TQQQ" researchType="annual"/>
+      <ResearchShareButtons title={symbol+' price returns by year'} symbol={symbol} researchType="annual"/>
     </div>
   </section>
 }

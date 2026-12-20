@@ -122,5 +122,5 @@ html body .tni-annual-page .tl-notes p{color:var(--sub);font-size:14px!important
   .tl-metrics div{flex-wrap:wrap}
 }
 @media(max-height:810px){
-  .tq-board:has(#tqqq-strategy-lab) .tq-nav{max-height:calc(100dvh - var(--tq-top,112px) - 6px);overflow-y:auto;scrollbar-width:thin}
+  .tq-board:has([data-tqqq-panel="strategy-lab"]) .tq-nav{max-height:calc(100dvh - var(--tq-top,112px) - 6px);overflow-y:auto;scrollbar-width:thin}
 }

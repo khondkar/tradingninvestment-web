@@ -5,6 +5,9 @@ import { kamalResearchAuthor } from "../author"
 // TNI NVDA ANNUAL RETURNS — ASSET CONFIGURATION
 // ============================================================================
 
+const articleTitle = "NVIDIA (NVDA) Stock Price, Returns, Risk & Backtests"
+const articleDescription = "See NVIDIA stock returns by year since 2000, drawdowns and recoveries. Backtest NVDA, SMH and QQQ, optimize weights and run Monte Carlo simulations."
+
 export const nvdaAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   symbol: "NVDA",
   slug: "nvda-returns",
@@ -29,11 +32,12 @@ export const nvdaAnnualReturnsConfig: AnnualReturnsAssetConfig = {
     height: 540,
   },
   seo: {
-    title: "NVIDIA (NVDA) Stock Returns, Drawdowns & Recovery Since 2000",
-    h1: "NVIDIA (NVDA) Stock Returns by Year, Drawdowns and Recovery — Price, Total and Real Returns",
-    description: "Explore NVIDIA stock returns by year since 2000. Compare price, total and real returns. See the biggest drawdowns and find how long each recovery took.",
-    socialTitle: "NVIDIA (NVDA) Returns, Drawdowns and Recovery",
-    socialDescription: "How far did NVDA fall from its peak, and how long did recovery take? Compare annual returns since 2000, with dividends and after inflation.",
+    title: articleTitle,
+    h1: articleTitle,
+    researchUpdated: "2026-12-20",
+    description: articleDescription,
+    socialTitle: articleTitle,
+    socialDescription: articleDescription,
     socialImage: "/images/social/nvda-sp500-drawdown-og.png",
   },
 }

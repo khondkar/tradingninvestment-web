@@ -70,6 +70,8 @@ export type AnnualReturnsAssetConfig = {
 
   seo: {
     title: string
+    /** ISO date of a substantive editorial change, independent of price refreshes. */
+    researchUpdated?: string
     h1?: string
     description?: string
     socialTitle: string

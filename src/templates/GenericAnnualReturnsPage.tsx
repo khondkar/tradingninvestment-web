@@ -288,6 +288,21 @@ export default function GenericAnnualReturnsPage({
         ?.remove()
     }
 
+    const { researchUpdated } = config.seo
+    if (researchUpdated) {
+      setMetaContent('meta[property="article:modified_time"]', 'property', 'article:modified_time', researchUpdated)
+      // Reuse the generated scripts so hydration doesn't add a second, undated article.
+      for (const script of document.head.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]')) {
+        if (script.id) continue
+        try {
+          const schema = JSON.parse(script.textContent ?? '')
+          if (schema?.url !== canonicalUrl) continue
+          if (schema['@type'] === 'Article') script.id = articleSchemaId
+          if (schema['@type'] === 'Dataset') script.id = datasetSchemaId
+        } catch { /* Ignore unrelated metadata. */ }
+      }
+    }
+
     setMetaContent(
       "meta[property=\"og:title\"]",
       "property",
@@ -409,6 +424,7 @@ export default function GenericAnnualReturnsPage({
         'https://schema.org',
       '@type':
         'Article',
+      ...(researchUpdated && {dateModified: researchUpdated, image: socialImageUrl}),
       headline:
         pageHeadline,
       description:
@@ -489,6 +505,7 @@ export default function GenericAnnualReturnsPage({
         'https://schema.org',
       '@type':
         'Dataset',
+      ...(researchUpdated && {'@id': canonicalUrl + '#dataset', dateModified: dataset.current_year.through_date}),
       name:
         buildAnnualReturnsDatasetName(
           config,
@@ -1057,7 +1074,7 @@ export default function GenericAnnualReturnsPage({
             }}>{returnMeasures}</span></>}
           </h1>
 
-          {config.symbol!=='TQQQ'&&<ArticlePrice symbol={config.symbol}/>}
+          {config.symbol!=='TQQQ'&&config.symbol!=='NVDA'&&<ArticlePrice symbol={config.symbol}/>}
           {dataset.current_year.through_date && (
             <div
               style={{
@@ -1068,8 +1085,14 @@ export default function GenericAnnualReturnsPage({
                 letterSpacing: '0.01em',
               }}
             >
-              <span>
-                {useShortStockIntro ? 'Price and total returns through the close on ' : config.symbol === '^DJI' || config.symbol === '^IXIC' ? 'Price returns through the close on ' : 'Annual return data through '}
+              {config.seo.researchUpdated && (
+                <span style={{display:'inline-block',marginInline:'6px'}}>
+                  Research updated <time dateTime={config.seo.researchUpdated}>{formatReturnDate(config.seo.researchUpdated)}</time>
+                  {' '}
+                </span>
+              )}
+              <span style={config.seo.researchUpdated ? {display:'inline-block',marginInline:'6px'} : undefined}>
+                {config.seo.researchUpdated ? 'Market data through ' : useShortStockIntro ? 'Price and total returns through the close on ' : config.symbol === '^DJI' || config.symbol === '^IXIC' ? 'Price returns through the close on ' : 'Annual return data through '}
                 <time dateTime={dataset.current_year.through_date}>
                   {formatReturnDate(dataset.current_year.through_date)}
                 </time>
