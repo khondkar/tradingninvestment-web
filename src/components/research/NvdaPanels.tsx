@@ -2,7 +2,9 @@ import {useState} from 'react'
 import {date} from './IndexRiskSections'
 import {pct} from './IndexReturnControls'
 import {investment,stock} from '../../research/nvdaStudy'
-import {pairRanges,pairStats,selectPairRange,type PairRange} from '../../research/leveraged-etf/uproTqqqComparison'
+import {selectPairRange,type PairRange} from '../../research/leveraged-etf/uproTqqqComparison'
+import {ComparePicker,CompareStats} from './ComparePicker'
+import {useCompareTickers} from './useCompareTickers'
 import {money} from '../../research/leveraged-etf/tqqqStrategies'
 import {holdings} from '../../performance/generated/nvda-board.json'
 import {nvdaMarket} from './NvdaMarket'
@@ -12,6 +14,7 @@ import './NvdaPanels.css'
 
 const assets=['nvda','smh','qqq'] as const
 const colors=['#057e78','#305e9b','#b65d23']
+const defaultPeers=assets.map((key,i)=>({key,ticker:key.toUpperCase(),label:'',color:colors[i]}))
 const tone=(n:number)=>n<0?'tq-down':n>0?'tq-up':''
 function Options({labels,active,choose,label}:{labels:string[],active:string,choose:(name:string)=>void,label:string}){
   return <div className="tq-switch" role="group" aria-label={label}>
@@ -92,28 +95,32 @@ export function NvdaCalculator(){
 export function NvdaCompare(){
   const [range,choose]=useState<PairRange>('1Y')
   const [mode,setMode]=useState('Growth')
-  const [show,setShow]=useState('All')
-  const rows=selectPairRange(nvdaMarket.rows,range)
+  const [focus,setFocus]=useState({group:'',ticker:'All'})
+  const {rows,available,active,assets:lines,stats,picker,custom,selection}=useCompareTickers(nvdaMarket.rows,defaultPeers,range)
+  const show=focus.group===selection?focus.ticker:'All'
   const draw=mode==='Drawdown'
-  const series=assets.map((key,i)=>{
+  const series=lines.map(({key,ticker,color})=>{
     let peak=rows[0][key]
-    return {key,label:key.toUpperCase(),color:colors[i],values:rows.map(p=>{
+    return {key,label:ticker,color,values:rows.map(p=>{
       if(draw)peak=Math.max(peak,p[key])
       return (p[key]/peak-1)*100
     })}
   }).filter(s=>show==='All'||show===s.label)
-  const stats=assets.map(key=>pairStats(rows,key)!)
   return <section className="tq-content nv-compare soxl-compare" id="nvda-compare">
-    <div className="tq-heading"><h2>NVDA vs. SMH vs. QQQ</h2>
-      <Options label="Comparison period" labels={pairRanges} active={range} choose={r=>choose(r as PairRange)}/>
+    <div className="tq-heading"><h2>{custom?'NVDA performance comparison':'NVDA vs. SMH vs. QQQ'}</h2>
+      <Options label="Comparison period" labels={available} active={active} choose={r=>choose(r as PairRange)}/>
     </div>
+    <ComparePicker picker={picker}/>
     <p className="tq-muted">{date(rows[0].date)} – {date(rows.at(-1)!.date)} · Total returns with dividends reinvested</p>
     <div className="tq-tools">
       <Options label="Chart measure" labels={['Growth','Drawdown']} active={mode} choose={setMode}/>
-      <Options label="Chart assets" labels={['All','NVDA','SMH','QQQ']} active={show} choose={setShow}/>
+      <div className={custom?'cp-lines':''}>
+        <Options label="Chart assets" labels={['All',...lines.map(a=>a.ticker)]} active={show}
+          choose={ticker=>setFocus({group:selection,ticker})}/>
+      </div>
     </div>
-    <SoxlSeries key={range+mode+show} rows={rows} series={series} label={show+' · '+(draw?'Decline from rolling high':'Cumulative total return')}/>
-    <table className="tq-table nv-stats">
+    <SoxlSeries key={selection+active+mode+show} rows={rows} series={series} label={show+' · '+(draw?'Decline from rolling high':'Cumulative total return')}/>
+    {custom?<CompareStats stats={stats}/>:<table className="tq-table nv-stats">
       <thead><tr><th>Measure</th>{assets.map(k=><th key={k}>{k.toUpperCase()}</th>)}</tr></thead>
       <tbody>
         <tr><th scope="row">Total return</th>{stats.map((s,i)=><td key={i} className={tone(s.total)}>{pct(s.total)}</td>)}</tr>
@@ -121,7 +128,7 @@ export function NvdaCompare(){
         <tr><th scope="row">Max drawdown</th>{stats.map((s,i)=><td key={i}>{pct(s.drawdown)}</td>)}</tr>
         <tr><th scope="row">Days to recover from low</th>{stats.map((s,i)=><td key={i}>{s.lowToRecovery??'Still below'}</td>)}</tr>
       </tbody>
-    </table>
+    </table>}
     <p className="tq-muted">SMH tracks semiconductor companies. QQQ tracks the Nasdaq‑100. Both can hold NVDA. Drawdowns start at the first close in the selected period and recovery counts calendar days.</p>
     <a href="#nvda-risk">Compare losses on NVIDIA’s worst days →</a>
   </section>

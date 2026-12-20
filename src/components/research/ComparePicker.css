@@ -1,0 +1,48 @@
+.cp-picker{margin:14px 0;font-size:14px;font-weight:600;line-height:1.45;color:#48647c;container:picker/inline-size}
+.cp-actions,.cp-chips{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.cp-picker :is(select,button){min-height:44px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;border:1px solid #c3d5e3;border-radius:8px;background:white;color:#12486c;padding:6px 12px}
+.cp-actions select{background:#12486c;color:white;max-width:100%;font-size:16px;min-width:202px}
+.cp-picker option{color:#102e49;background:white}
+.cp-picker select:disabled{cursor:default;background:#49617a}
+.cp-picker .cp-reset{border:0;padding:4px;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.cp-chips{gap:6px;margin-top:8px}
+.cp-chips button{display:flex;align-items:center;gap:9px;background:#f7fafc}
+.cp-chips span{font-size:19px;line-height:1}
+.cp-chips button:hover{border-color:currentColor}
+.cp-picker :is(select,button):focus-visible{outline:3px solid #367cba;outline-offset:2px}
+.cp-picker [role]{margin:6px 0;font-weight:500}
+.cp-picker [role=alert]{color:#a03125}
+.cp-stats{container:results/inline-size;margin:18px 0;color:#102e49}
+.cp-stats table{border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+.cp-stats :is(th,td){text-align:right;padding:11px 6px;border-bottom:1px solid #dae5ee;font-weight:500;white-space:nowrap}
+.cp-stats th{font-weight:750}
+.cp-stats th:first-child{text-align:left}
+.cp-stats thead{background:#f2f6fb}
+@container picker (max-width:395px){
+ .cp-actions select{width:100%;min-width:0}
+ .cp-actions{justify-content:space-between;row-gap:2px}
+ .cp-chips button{padding-inline:9px;gap:6px}
+}
+@container results (max-width:590px){
+ .cp-stats :is(table,tbody){display:block}
+ .cp-stats thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+ .cp-stats tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:10px 0;border-bottom:1px solid #ccdce8}
+ .cp-stats tr :is(th,td){padding:0;text-align:left;border:0;font-size:14px;font-weight:700;white-space:normal;overflow-wrap:anywhere}
+ .cp-stats tr th{grid-column:1/-1;font-size:16px}
+ .cp-stats td:before{content:attr(data-label);display:block;font-size:12px;font-weight:500;color:#48647c}
+}
+.nv-compare .tq-tools .cp-lines .tq-switch{display:flex;flex-wrap:wrap;gap:3px}
+.nv-compare .tq-tools .cp-lines .tq-switch button{flex:1 0 60px;min-height:44px}
+.cp-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px 14px;font-size:14px;font-weight:650}
+.cp-legend span{display:flex;gap:8px;justify-content:space-between;border-left:3px solid;padding-left:6px}
+.cp-legend>strong{grid-column:1/-1}
+.tni-nasdaq-comparison .cp-chart svg{min-width:0}
+.tni-nasdaq-comparison .cp-chart text{font-size:13px}
+.cp-extended .tni-nasdaq-table{max-width:100%}
+.cp-extended .tni-nasdaq-table :is(th,td){font-size:14px;padding:10px;white-space:nowrap}
+.cp-extended .tni-nasdaq-table tr>:first-child{position:sticky;left:0;background:#f2f6fb;white-space:normal;min-width:96px}
+.cp-extended #nasdaq-period-returns table{table-layout:auto;min-width:max-content}
+.cp-extended #nasdaq-period-returns th:first-child{width:auto;white-space:nowrap}
+.cp-extended #nasdaq-period-returns tr>:last-child{display:table-cell}
+.cp-extended #nasdaq-period-returns .tni-nasdaq-partial{display:none}
+.cp-extended #nasdaq-period-returns :is(th,td){padding:10px}

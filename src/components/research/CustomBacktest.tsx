@@ -1,8 +1,9 @@
 import {useEffect,useMemo,useState} from 'react'
 import {
-  equalWeights,importSeries,inputIssue,matchCloses,maxPositions,runCustom,verifySeries,
+  equalWeights,importSeries,inputIssue,matchCloses,maxPositions,runCustom,
   type CustomPlan,type HistorySeries,type Library,type Position,
 } from '../../research/customPortfolio'
+import {loadHistory,loadLibrary} from '../../research/portfolioArchive'
 import {labDefaults,money} from '../../research/leveraged-etf/tqqqStrategies'
 import {choices,fmt} from './portfolioSettings'
 import {NumberInput,Sources,Summary,Warning} from './PortfolioControls'
@@ -16,11 +17,6 @@ function initial(symbol:string):CustomPlan {
 }
 const label=(t:string)=>t==='CASH'?'Cash · 3M Treasury':t==='USD'?'USD · Ultra Semiconductors':t
 const message=(error:unknown)=>error instanceof Error?error.message:'Could not run this portfolio.'
-async function load<T,>(key:string,signal:AbortSignal):Promise<T>{
-  const response=await fetch('/data/portfolio-lab/'+key+'.json',{signal})
-  if(!response.ok)throw Error('History unavailable')
-  return response.json()
-}
 type Props={symbol:string,active:boolean}
 
 export default function CustomBacktest({symbol,active}:Props){
@@ -44,15 +40,9 @@ export default function CustomBacktest({symbol,active}:Props){
     const controller=new AbortController()
     const {signal}=controller
     async function fill(){
-      const index=info??await load<Library>('index',signal)
-      if(!index.library||!index.ends?.length)throw Error('Missing calendar')
+      const index=info??await loadLibrary(signal)
       const missing=key.split('|').filter(t=>Object.hasOwn(index.library,t)&&!saved[t])
-      const updates=await Promise.all(missing.map(async t=>{
-        const s=verifySeries(await load<HistorySeries>(t,signal))
-        const {from,to,count}=index.library[t]
-        if(s.symbol!==t||s.levels[0][0]!==from||s.levels.at(-1)![0]!==to||s.levels.length!==count)throw Error('Mismatched series')
-        return s
-      }))
+      const updates=await Promise.all(missing.map(t=>loadHistory(index,t,signal)))
       if(signal.aborted)return
       setInfo(index)
       if(updates.length)setSaved(prev=>({...prev,...Object.fromEntries(updates.map(s=>[s.symbol,s]))}))
