@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2026-12-19T15:56:30.545Z",
+  "generated_at_utc": "2026-12-20T01:58:24.149Z",
   "as_of": "2026-12-19",
   "history_start": "2026-11-11",
   "through": "2027-01-23",
@@ -1524,8 +1524,8 @@
       "period": "Nov/2026",
       "timing": "pre-market",
       "eps_estimate": 0.23,
-      "actual_eps": 0.34,
-      "surprise": 47.8261,
+      "actual_eps": 0.24,
+      "surprise": 4.3478,
       "analysts": 7
     },
     {
@@ -1536,9 +1536,9 @@
       "period": "Nov/2026",
       "timing": "pre-market",
       "eps_estimate": 2.26,
-      "actual_eps": 2.08,
-      "surprise": -7.9646,
-      "analysts": 10
+      "actual_eps": 2.21,
+      "surprise": -2.2124,
+      "analysts": 11
     },
     {
       "ticker": "PAYX",
