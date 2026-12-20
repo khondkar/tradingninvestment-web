@@ -60,6 +60,20 @@ Subject: U.S. Stock Market
 Symbol: SP500
 Description: U.S. stocks averaged 10.88% but compounded at 9.24% a year. Compare price, total and real returns across 145 ten-year periods and see what dividends added.
 
+## Caterpillar (CAT) Stock Price, Returns, Risk & Backtests
+
+URL: https://tradingninvestment.com/cat-stock-price-returns-risk-backtests/
+Type: annual
+Subject: Caterpillar
+Symbol: CAT
+Description: See Caterpillar stock returns by year since 1981, drawdowns and recoveries. Backtest CAT, XLI and DIA, optimize weights and run Monte Carlo simulations.
+Research updated 2026-12-20. Strategy examples use market data through 2026-12-18.
+Strategy Lab: https://tradingninvestment.com/cat-stock-price-returns-risk-backtests/#cat-strategy-lab
+Caterpillar price history in this study starts on 1980-01-02. The financial crisis case study compares price recovery with reinvested dividends. Matched CAT, XLI and DIA histories start on 2010-02-11.
+Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across CAT, XLI, DIA and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
+Worked examples: https://tradingninvestment.com/cat-stock-price-returns-risk-backtests/#cat-strategy-examples
+Price and total returns through 2026-12-18. Inflation-adjusted returns through 2026-11-30.
+
 ## Does the Doji Candlestick Really Work? A 26-Year SPY Study
 
 URL: https://tradingninvestment.com/research/doji-candlestick-spy-26-year-study/

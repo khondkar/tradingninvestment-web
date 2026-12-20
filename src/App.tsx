@@ -176,7 +176,9 @@ async function prepareRoute(pathname: string) {
       loadResearchData('stock', entry.config.symbol),
       embed
         ? import('./pages/StockGrowthEmbedPage').then(module => { StockGrowthEmbedPage = module.default })
-        : (entry.config.symbol === 'NVDA'
+        : (entry.config.symbol === 'CAT'
+          ? import('./pages/CATReturnsPage')
+          : entry.config.symbol === 'NVDA'
           ? import('./pages/NVDAReturnsPage')
           : import('./templates/StockAnnualReturnsPage')
         ).then(module => { StockAnnualReturnsPage = module.default }),

@@ -25,6 +25,7 @@ export { dowFaq } from './components/research/DowHistoricalReturnsFAQ'
 import NasdaqReturnsPage from './pages/NasdaqReturnsPage'
 import GenericAnnualReturnsPage from './templates/GenericAnnualReturnsPage'
 import StockAnnualReturnsPage from './templates/StockAnnualReturnsPage'
+import CATReturnsPage from './pages/CATReturnsPage'
 import NVDAReturnsPage from './pages/NVDAReturnsPage'
 import LeveragedEtfAnnualReturnsPage from './templates/LeveragedEtfAnnualReturnsPage'
 import TqqqAnnualReturnsPage from './templates/TqqqAnnualReturnsPage'
@@ -172,7 +173,8 @@ export function renderAnnualPage(page: AnnualPrerenderPage) {
   }
 
   if (page.returnMethodsData || page.config.symbol === 'AMD') {
-    const Page = page.config.symbol === 'NVDA' ? NVDAReturnsPage : StockAnnualReturnsPage
+    const Page = page.config.symbol === 'CAT' ? CATReturnsPage
+      : page.config.symbol === 'NVDA' ? NVDAReturnsPage : StockAnnualReturnsPage
     return renderToStaticMarkup(
       <Page
         study={page.study}

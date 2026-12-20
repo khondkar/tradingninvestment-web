@@ -18,7 +18,7 @@ const vite = await createServer({
 })
 
 let researchItems
-let tqqq, nvda
+let tqqq, nvda, cat
 
 try {
   ;({ researchItems } =
@@ -27,6 +27,7 @@ try {
     ))
   ;({ tqqqAnnualReturnsConfig: tqqq } = await vite.ssrLoadModule('/src/research/annual-returns/tqqq.ts'))
   ;({ nvdaAnnualReturnsConfig: nvda } = await vite.ssrLoadModule('/src/research/annual-returns/nvda.ts'))
+  ;({ catAnnualReturnsConfig: cat } = await vite.ssrLoadModule('/src/research/annual-returns/cat.ts'))
   // Use the article's calculated figures without importing the complete
   // market history into the client-side research directory.
   const { pageUrl, reportMetadata } = await vite.ssrLoadModule('/src/research/market-returns/report.ts')
@@ -87,11 +88,18 @@ function strategyDetails(config, through, assets, history) {
   ]
 }
 
+const catBoard = generated('cat-board')
+const catStudy = generated('stock-CAT').study
 const board = generated('nvda-board')
 const { study } = generated('stock-NVDA')
 const strategyPages = new Map([
   [tqqq.canonicalPath, strategyDetails(tqqq, generated('tqqq-strategy-examples').through, 'TQQQ, QLD, QQQ',
     'Before the fund launched on ' + tqqq.leveragedEtf.inceptionDate + ', results are hypothetical. The pre-2010 model resets 3× Nasdaq-100 exposure daily and accounts for fund expenses and borrowing at the federal funds rate plus a spread.')],
+  [cat.canonicalPath, [
+    ...strategyDetails(cat, catBoard.examples.through, 'CAT, XLI, DIA',
+      'Caterpillar price history in this study starts on ' + catStudy.risk.firstDate + '. The financial crisis case study compares price recovery with reinvested dividends. Matched CAT, XLI and DIA histories start on ' + catBoard.peers[0].date + '.'),
+    'Price and total returns through ' + catStudy.risk.through + '. Inflation-adjusted returns through ' + catStudy.real.at(-1).date + '.',
+  ]],
   [nvda.canonicalPath, [
     ...strategyDetails(nvda, board.examples.through, 'NVDA, SMH, QQQ',
       'NVIDIA trading history begins on ' + study.risk.firstDate + '. The dot-com and 2008 crisis studies use actual adjusted stock closes. Matched NVDA, SMH and QQQ portfolio history begins on ' + board.peers[0].date + '.'),

@@ -8,6 +8,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const charts = 'src/data/charts/'
 const stocks = [
   { ticker: 'AAPL', name: 'Apple Inc.', first: '1980-12-12' },
+  { ticker: 'CAT', name: 'Caterpillar', first: '1980-01-02' },
   { ticker: 'NVDA', name: 'NVIDIA', first: '1999-01-22' },
   { ticker: 'GS', name: 'Goldman Sachs', first: '1999-05-04' },
 ]
@@ -206,6 +207,8 @@ export async function refresh(through, required = []) {
     files.set('public/data/' + id + '-annual-returns.csv', csv)
     console.log(stock.ticker, source.rows.length, 'closes through', through, 'CPI through', returns.real.at(-1).date)
   }
+  const sector = await download({ticker:'XLI',first:'1998-12-22'},through,sessions)
+  files.set(sector.path,['Date,Close,Adj Close',...sector.rows.map(r=>[r.date,r.close,r.adjusted].join(','))].join('\n')+'\n')
   files.set('src/data/market/stock-sp500-tail.csv', await benchmarkTail(through, sessions))
   // Only write after all symbols pass the history and close checks.
   for (const [path, body] of files) {

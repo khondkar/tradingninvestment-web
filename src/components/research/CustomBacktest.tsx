@@ -12,8 +12,9 @@ import StrategyChart from './StrategyChart'
 import styles from './CustomBacktest.css?raw'
 
 function initial(symbol:string):CustomPlan {
-  return {start:'10000',deposit:'500',every:1,benchmark:'QQQ',
-    positions:[{ticker:symbol,weight:'40'},{ticker:'QQQ',weight:'60'}]}
+  const benchmark=symbol==='CAT'?'DIA':'QQQ'
+  return {start:'10000',deposit:'500',every:1,benchmark,
+    positions:[{ticker:symbol,weight:'40'},{ticker:benchmark,weight:'60'}]}
 }
 const label=(t:string)=>t==='CASH'?'Cash · 3M Treasury':t==='USD'?'USD · Ultra Semiconductors':t
 const message=(error:unknown)=>error instanceof Error?error.message:'Could not run this portfolio.'

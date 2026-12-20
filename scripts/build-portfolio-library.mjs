@@ -31,7 +31,7 @@ function csv(file,fields) {
     save(ticker,data.slice(start).map(row=>[row[0],Number(row[i])]))
   }
 }
-for(const t of ['NVDA','AAPL','GS','SNDK','SNXX'])csv(t.toLowerCase()+'/daily',{[t]:'Adj Close'})
+for(const t of ['CAT','XLI','NVDA','AAPL','GS','SNDK','SNXX'])csv(t.toLowerCase()+'/daily',{[t]:'Adj Close'})
 csv('soxl/daily',{SOXL:'Adj Close',SMH:'SMH Adj Close',USD:'USD Adj Close'})
 csv('sqqq/daily',{SQQQ:'SQQQAdjusted',PSQ:'PSQAdjusted',QID:'QIDAdjusted'})
 csv('qqqm/daily',{QQQM:'QQQMAdjusted',VUG:'VUGAdjusted',SCHG:'SCHGAdjusted',IQQQ:'IQQQAdjusted'})

@@ -216,6 +216,10 @@ const pages: Record<string, SearchCopy> = {
     title: "Dow Jones Financials Stocks | TNI Research",
     description: "Explore TNI’s coverage of Dow Jones financial stocks. Find Goldman Sachs returns, comparisons with the S&P 500 and research on quarterly earnings.",
   },
+  '/research/indexes/dow/sectors/industrials/': {
+    title: "Dow Jones Industrial Sector Stocks | TNI Research",
+    description: "Explore industrial companies in the Dow Jones Industrial Average. See how Caterpillar recovered from the financial crisis and compare CAT returns with DIA.",
+  },
   '/research/indexes/dow/sectors/technology/': {
     title: "Dow Jones Information Technology Stocks | TNI Research",
     description: "Explore technology companies covered in the Dow Jones directory. Follow links to individual stock studies and compare gains and losses by year.",
@@ -287,6 +291,10 @@ const pages: Record<string, SearchCopy> = {
   '/research/indexes/sp-500/sectors/financials/': {
     title: "S&P 500 Financials Stocks | TNI Research",
     description: "Explore S&P 500 financial stocks covered by TNI. Find Berkshire Hathaway and Goldman Sachs research and compare historical returns with the index.",
+  },
+  '/research/indexes/sp-500/sectors/industrials/': {
+    title: "S&P 500 Industrial Sector Stocks | TNI Research",
+    description: "Compare Caterpillar with the S&P 500 industrial sector through XLI. Study annual returns, dividend reinvestment and losses during past market declines.",
   },
   '/research/indexes/sp-500/sectors/technology/': {
     title: "S&P 500 Information Technology Stocks | TNI Research",
@@ -489,6 +497,14 @@ const pages: Record<string, SearchCopy> = {
   '/research/stocks/nvda/': {
     title: "NVIDIA (NVDA) Stock Research | Returns and Performance",
     description: "Find NVIDIA stock research on annual returns, the largest losses and recovery times. See how NVDA performed against the S&P 500 after market declines.",
+  },
+  '/research/stocks/cat/': {
+    title: "Caterpillar (CAT) Stock Research | TradingNInvestment",
+    description: "Explore Caterpillar stock research, including historical returns, ETF holdings, dividend reinvestment and interactive portfolio backtests.",
+  },
+  '/research/stocks/cat/topics/returns/': {
+    title: "Caterpillar (CAT) Historical Returns | TNI Research",
+    description: "Review CAT returns by year since 1981 and see how dividends changed the wait to recover from the 2007 peak. Compare Caterpillar with XLI and DIA.",
   },
   '/research/stocks/nvda/topics/history/': {
     title: "NVIDIA and SEC Accounting Cases | Stock Recovery Research",

@@ -1074,7 +1074,7 @@ export default function GenericAnnualReturnsPage({
             }}>{returnMeasures}</span></>}
           </h1>
 
-          {config.symbol!=='TQQQ'&&config.symbol!=='NVDA'&&<ArticlePrice symbol={config.symbol}/>}
+          {config.symbol!=='TQQQ'&&config.symbol!=='NVDA'&&config.symbol!=='CAT'&&<ArticlePrice symbol={config.symbol}/>}
           {dataset.current_year.through_date && (
             <div
               style={{

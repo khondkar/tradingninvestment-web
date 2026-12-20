@@ -10,10 +10,10 @@ import styles from './TqqqRisk.css?raw'
 
 const money = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
 const usd = (value:number) => Math.abs(value)<1 ? value.toLocaleString('en-US',{style:'currency',currency:'USD'}) : money.format(value)
-const profileRows = [
+const riskMeasures = (benchmark:string) => [
   ['total','Total return',true],['drawdown','Max drawdown',true],['rebound','Gain to recover',true],
   ['volatility','Volatility',true],['downside','Downside deviation',true],['ulcer','Ulcer Index',true],
-  ['underwater','Days below peak',true],['beta','Beta vs. QQQ',false],
+  ['underwater','Days below peak',true],['beta','Beta vs. '+benchmark,false],
   ['sharpe','Sharpe',false],['sortino','Sortino',false],['omega','Omega',false],
   ['calmar','Calmar',false],['martin','Martin',false],
 ] as const
@@ -107,6 +107,8 @@ export function TqqqVolatilityContext({points,days,symbol='TQQQ'}:{points:RiskPo
 
 export default function TqqqRisk({history,range,setRange,ytd,tickers=fundTickers}:Props) {
   const primary=tickers[2].toUpperCase()
+  const benchmark=tickers[0].toUpperCase()
+  const profileRows=riskMeasures(benchmark)
   const {tailComparison,recoveryTrail}=useMemo(()=>createRiskComparison<string>(tickers,tickers[2]),[tickers])
   const [metric,setMetric]=useState<Measure>('mean')
   const [amount,setAmount]=useState('10000')
@@ -154,7 +156,7 @@ export default function TqqqRisk({history,range,setRange,ytd,tickers=fundTickers
         download={'TNI-risk-'+start+'-'+end+'-'+horizon+'d-'+tail+'pct.csv'}>Download CSV ↓</a>
     </div>
     <div className="tr-note">{date(start)} to {date(end)} · Daily closes with distributions reinvested</div>
-    <table aria-label={'QQQ, '+tickers[1].toUpperCase()+' and '+primary+' risk measures'}>
+    <table aria-label={benchmark+', '+tickers[1].toUpperCase()+' and '+primary+' risk measures'}>
       <thead><tr><th>Measure</th>{tickers.map(k=><th scope="col" key={k}>{k.toUpperCase()}</th>)}</tr></thead>
       <tbody>{profileRows.map(([key,label,unit])=><tr key={key}><th scope="row">{label}</th>
         {profiles.map((p,i)=><td key={tickers[i]}>{riskValue(p[key],unit)}</td>)}</tr>)}</tbody>
@@ -165,7 +167,7 @@ export default function TqqqRisk({history,range,setRange,ytd,tickers=fundTickers
       <p><b>Value at risk</b> is the loss at the selected cutoff. <b>Expected shortfall</b> averages the worst returns, weighting the last observation to cover exactly the chosen percentage. The chart shows returns with their signs. The CSV reports VaR and expected shortfall as losses. Small samples can depend on a single day.</p>
       <p>The recovery comparison selects {primary}’s lowest return over the chosen holding period. It uses the first such window in a tie. “Still below” means no closing recovery by {date(end)}.</p>
       <p><b>Gain to recover</b> is the rebound needed from the largest peak-to-trough loss. <b>Below peak</b> counts the share of subsequent closes below the running high. The <a href="https://www.tangotools.com/ui/ui.htm">Ulcer Index</a> is the root mean square of daily percentage drawdowns including the starting close.</p>
-      <p><b>Beta</b> is the slope of daily total returns against QQQ. <b>Omega</b> divides the sum of daily gains above the Treasury return by the sum of shortfalls. <b>Martin</b> divides the difference between annualized asset and compounded cash returns by the Ulcer Index. Martin and Calmar are omitted for a partial calendar year. A dash also indicates insufficient observations or a zero denominator.</p>
+      <p><b>Beta</b> is the slope of daily total returns against {benchmark}. <b>Omega</b> divides the sum of daily gains above the Treasury return by the sum of shortfalls. <b>Martin</b> divides the difference between annualized asset and compounded cash returns by the Ulcer Index. Martin and Calmar are omitted for a partial calendar year. A dash also indicates insufficient observations or a zero denominator.</p>
       <p>Adjusted closes come from Yahoo Finance for {tickers.map((k,i)=><span key={k}>{i?', ':''}<a href={'https://finance.yahoo.com/quote/'+k.toUpperCase()+'/history/'}>{k.toUpperCase()}</a></span>)}. Cash returns use <a href="https://fred.stlouisfed.org/series/DGS3MO">three-month U.S. Treasury yields</a>. See the formulas below the annual table for the other measures.</p>
     </details>
   </div>

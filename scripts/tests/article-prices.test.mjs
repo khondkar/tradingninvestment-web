@@ -4,10 +4,10 @@ import {readFileSync, readdirSync} from 'node:fs'
 import {priceWindows} from '../../src/research/annual-returns/quoteWindows.ts'
 
 const folder = new URL('../../src/data/article-prices/',import.meta.url)
-const symbols = ('^GSPC ^DJI ^IXIC ANT AMD NVDA MSFT AAPL BRK.B GS GOOGL IBM NKE JPM MS '+
+const symbols = ('^GSPC ^DJI ^IXIC ANT AMD CAT NVDA MSFT AAPL BRK.B GS GOOGL IBM NKE JPM MS '+
   'JNJ AMZN CRM TSLA QQQM QQQ IWM NVDL AMDL SPY SQQQ QLD UPRO TSLL SOXL').split(' ')
 
-test('all 30 additional series end on a shared close and have valid chart points',()=>{
+test('all article quote series end on a shared close and have valid chart points',()=>{
   const dates = new Set()
   assert.equal(readdirSync(folder).filter(f=>f.endsWith('.json')).length,symbols.length)
   for(const symbol of symbols){

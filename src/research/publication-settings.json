@@ -27,6 +27,11 @@
   "/sp-500-returns/": {
     "homepagePlacement": "featured"
   },
+  "/cat-stock-price-returns-risk-backtests/": {
+    "homepagePlacement": "regular",
+    "image": "/images/social/cat-total-return-og.png",
+    "socialImageAlt": "Caterpillar stock during the financial crisis. With dividends reinvested, $10,000 at the July 2007 peak recovered 68 calendar days before the share price did."
+  },
   "/nvda-returns/": {
     "homepagePlacement": "none",
     "image": "/images/social/nvda-sp500-drawdown-og.png"

@@ -35,6 +35,7 @@ import { dowAnnualReturnsConfig } from "./dow"
 import { msftAnnualReturnsConfig } from "./msft"
 import { nasdaqAnnualReturnsConfig } from "./nasdaq"
 import { amdAnnualReturnsConfig } from "./amd"
+import { catAnnualReturnsConfig } from "./cat"
 import { nvdaAnnualReturnsConfig } from "./nvda"
 import { sp500AnnualReturnsConfig } from "./sp500"
 import type { AnnualReturnsAssetConfig } from "./types"
@@ -91,6 +92,7 @@ export const annualReturnsResearchRegistry:
     {
       config: amdAnnualReturnsConfig, legacyPublished: true, featured: false,
     },
+    { config: catAnnualReturnsConfig, publishAt: "2026-12-20T00:00:00-05:00", featured: false },
     {
       config: nvdaAnnualReturnsConfig,
       legacyPublished: true,

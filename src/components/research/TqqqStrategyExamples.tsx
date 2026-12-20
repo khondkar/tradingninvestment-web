@@ -5,8 +5,9 @@ import { date } from './IndexRiskSections'
 // Keep these examples in the article, outside the tab panels. They remain
 // readable before hydration, with JavaScript disabled and after changing tabs.
 type Examples=Omit<typeof examples,'crash'>&{crash:{from:string,to:string,ending:string,drop:string,low:string}}
-export default function TqqqStrategyExamples({stock}:{stock?:Examples}){
-  const symbol=stock?'NVDA':'TQQQ'
+export default function TqqqStrategyExamples({stock,ticker='NVDA'}:{stock?:Examples,ticker?:'CAT'|'NVDA'}){
+  const symbol=stock?ticker:'TQQQ'
+  const peers=ticker==='CAT'?'CAT, XLI and DIA':'NVDA, SMH and QQQ'
   const prefix=symbol.toLowerCase()
   const {through,start,deposit,mix,backtest,monte,optimizer}=stock??examples
   const crash=examples.crash
@@ -25,8 +26,8 @@ export default function TqqqStrategyExamples({stock}:{stock?:Examples}){
       <div>
         {stock?<>
           <h3>Pre-2010 history</h3>
-          <strong>{start} in NVDA ended at {stock.crash.ending}</strong>
-          <p>From {date(stock.crash.from)} through {date(stock.crash.to)}, the ending value came close to the original investment. Along the way, NVIDIA fell {stock.crash.drop} from its high by {date(stock.crash.low)}.</p>
+          <strong>{start} in {symbol} ended at {stock.crash.ending}</strong>
+          <p>From {date(stock.crash.from)} through {date(stock.crash.to)}, {symbol} fell {stock.crash.drop} from its high by {date(stock.crash.low)}.</p>
         </>:<>
         <h3>Pre-2010 simulation</h3>
         <strong>{start} fell to {crash.ending} in the 3× model</strong>
@@ -44,12 +45,12 @@ export default function TqqqStrategyExamples({stock}:{stock?:Examples}){
         <h3>Monte Carlo simulation</h3>
         <strong>{monte.below.toLocaleString('en-US')} of {monte.count.toLocaleString('en-US')} paths ended below {monte.paid}</strong>
         <p>With {mix}, {start} to start and {deposit} per month, the median balance after {monte.years} years was {monte.median}.
-          We sampled matching {monte.block}-month blocks of {stock?'NVDA, SMH and QQQ':'fund'} returns since 2010. The sample excludes the dot-com and 2008 crashes.</p>
+          We sampled matching {monte.block}-month blocks of {stock?peers:'fund'} returns since 2010. The sample excludes the dot-com and 2008 crashes.</p>
       </div>
       <div>
         <h3>Portfolio optimizer</h3>
         <strong>Maximum drawdown was {optimizer.drop} through {optimizer.year} and {optimizer.later} afterward</strong>
-        <p>We tested {optimizer.count} mixes of {stock?'NVDA, SMH':'TQQQ, QLD'}, QQQ and cash with monthly rebalancing.
+        <p>We tested {optimizer.count} mixes of {stock?peers.replace(' and ', ', '):'TQQQ, QLD, QQQ'} and cash with monthly rebalancing.
           Through {optimizer.year}, {optimizer.mix} had the highest annualized return within a {optimizer.cap}% drawdown limit.
           We kept those weights for a separate test through {date(through)}.</p>
       </div>

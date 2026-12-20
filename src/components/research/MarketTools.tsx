@@ -28,7 +28,7 @@ export function MarketTools({ticker, miniLabTicker, showMiniLab = Boolean(miniLa
   )
 }
 
-export function declineDownloads(asset:'NVDA'|'TQQQ'|'SOXL'|'Nasdaq'|'QQQM'|'SQQQ'|'Dow', page?:string) {
+export function declineDownloads(asset:'CAT'|'NVDA'|'TQQQ'|'SOXL'|'Nasdaq'|'QQQM'|'SQQQ'|'Dow', page?:string) {
   const index = asset === 'Nasdaq' || asset === 'Dow'
   const name = asset === 'Nasdaq' ? 'Nasdaq Composite' : asset === 'Dow' ? 'Dow Jones Industrial Average' : asset
   return function riskDownloads(points:[string, number, number][], base?:number) {

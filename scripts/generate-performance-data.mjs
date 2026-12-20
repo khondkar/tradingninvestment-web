@@ -19,12 +19,15 @@ try {
   const examples = buildStrategyExamples()
   const { buildNvdaBoard } = await vite.ssrLoadModule('/src/research/buildNvdaBoard.ts')
   const nvdaBoard = buildNvdaBoard()
+  const { buildCatBoard } = await vite.ssrLoadModule('/src/research/buildCatBoard.ts')
+  const catBoard = buildCatBoard()
   fs.mkdirSync(output, { recursive: true })
   // Remove only generated JSON, so removing an asset also removes its old chunk.
   for (const name of fs.readdirSync(output)) if (name.endsWith('.json')) fs.unlinkSync(path.join(output, name))
   const write = (name, data) => fs.writeFileSync(path.join(output, name + '.json'), JSON.stringify(data))
   write('tqqq-strategy-examples', examples)
   write('nvda-board', nvdaBoard)
+  write('cat-board', catBoard)
   const recent = (data) => ({ data: data.data.filter(p => Number.isFinite(p.value) && !/YTD/i.test(p.label ?? '')).slice(-18).map(({ year, value }) => ({ year, value })) })
   const previews = { stocks: {}, featured: {} }
   for (const [symbol, data] of Object.entries(stock.stockResearchDataRegistry)) {

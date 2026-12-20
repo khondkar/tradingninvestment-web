@@ -11,7 +11,7 @@ import pandas_market_calendars as calendars
 
 ROOT = Path(__file__).resolve().parents[1] / "src/data/article-prices"
 # TQQQ uses the independent, matched three-fund close archive.
-SYMBOLS = ("^GSPC ^DJI ^IXIC ANT AMD NVDA MSFT AAPL BRK.B GS GOOGL IBM NKE JPM MS "
+SYMBOLS = ("^GSPC ^DJI ^IXIC ANT AMD CAT NVDA MSFT AAPL BRK.B GS GOOGL IBM NKE JPM MS "
            "JNJ AMZN CRM TSLA QQQM QQQ IWM NVDL AMDL SPY SQQQ QLD UPRO TSLL SOXL").split()
 
 

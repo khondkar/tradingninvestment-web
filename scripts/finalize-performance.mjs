@@ -30,6 +30,7 @@ const routes = new Map([
   ['/stock-market-correction-myth-and-reality/', 'src/pages/SP500DrawdownsPage.tsx'],
 ])
 for (const { config } of entries) {
+  if (config.symbol === 'CAT') routes.set(config.canonicalPath, 'src/pages/CATReturnsPage.tsx')
   if (config.symbol === 'NVDA') routes.set(config.canonicalPath, 'src/pages/NVDAReturnsPage.tsx')
   if (routes.has(config.canonicalPath)) continue
   const type = config.symbol === 'TQQQ' ? 'Tqqq'

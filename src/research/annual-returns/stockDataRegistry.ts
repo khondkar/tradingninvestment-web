@@ -30,6 +30,9 @@ import tslaReturnMethods from "../../data/charts/tslaReturnMethods.json"
 import msftAnnualReturns from "../../data/charts/msftAnnualReturns.json"
 import amdAnnualReturns from "../../data/charts/amdAnnualReturns.json"
 import amdDrawdowns from "../../data/charts/amdVsSp500Drawdowns.json"
+import catAnnualReturns from "../../data/charts/catAnnualReturns.json"
+import catReturnMethods from "../../data/charts/catReturnMethods.json"
+import catCloses from "../../data/market/cat/daily.csv?raw"
 import nvdaAnnualReturns from "../../data/charts/nvdaAnnualReturns.json"
 import nvdaReturnMethods from "../../data/charts/nvdaReturnMethods.json"
 import aaplCloses from "../../data/market/aapl/daily.csv?raw"
@@ -155,6 +158,11 @@ export const stockResearchDataRegistry:
     },
 
     AMD: { annualReturns: amdAnnualReturns as AnnualReturnsPageData, drawdownData: amdDrawdowns as LeveragedEtfDrawdownDataset },
+    CAT: {
+      annualReturns: catAnnualReturns as AnnualReturnsPageData,
+      study: stockStudy(catCloses, catReturnMethods, catAnnualReturns),
+      returnMethods: catReturnMethods.data,
+    },
     NVDA: {
       annualReturns:
         nvdaAnnualReturns as AnnualReturnsPageData,
