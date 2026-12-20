@@ -80,7 +80,7 @@ export default function NVDAReturnsPage({config,dataset,study,returnMethodsData:
     assetAsOfDate={risk.through} adjustedReturnsThrough={study.real.at(-1)?.date} introContent={intro}
     researchBody={<>
       <p className="tq-lab-intro">
-        <a href="#nvda-strategy-lab">NVDA Strategy Lab</a> lets you backtest monthly investments in NVIDIA, SMH and QQQ, optimize portfolio weights and run Monte Carlo simulations.
+        <a href="#nvda-strategy-lab">NVDA Strategy Lab</a> lets you <a href="#nvda-custom-backtest">backtest a custom portfolio</a> of up to 10 tickers. Use the NVIDIA, SMH and QQQ presets to optimize weights and run Monte Carlo simulations.
         {' '}The <a href="#nvda-strategy-examples">dot-com crash example</a> uses NVIDIA’s actual trading history.
       </p>
       <ResearchBoard symbol="NVDA" compare="QQQ, SMH, NVDA" panels={panels} videoCount={nvdaVideoCount} videos={visible=><NvdaVideos visible={visible}/>}/>

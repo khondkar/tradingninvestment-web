@@ -71,7 +71,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
       if(!target||!key)return
       setActive(key)
       frame=requestAnimationFrame(()=>{
-        const anchor=hash===prefix+key?board:target
+        const anchor=hash===prefix+key||hash===prefix+'custom-backtest'?board:target
         anchor.scrollIntoView({block:'start',behavior:'instant'})
       })
     }
@@ -108,7 +108,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
         </div>}
         {tabs.map(([key])=><div key={key} data-tqqq-panel={key} hidden={active!==key}>
           {key==='video'?videos(active==='video'):key==='strategy-lab'?
-            <section id={prefix+key} aria-label={symbol+' strategy lab'}>{labOpened&&panels[key]}</section>:panels[key]}
+            <section id={prefix+key} aria-label={symbol+' strategy lab'}><span id={prefix+'custom-backtest'}/>{labOpened&&panels[key]}</section>:panels[key]}
         </div>)}
       </div>
     </div>

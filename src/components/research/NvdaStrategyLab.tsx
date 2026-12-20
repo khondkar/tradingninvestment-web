@@ -1,5 +1,6 @@
 import {useMemo,useState} from 'react'
-import {createPortfolioLab, Note, NumberInput, Sources, Summary, Warning} from './PortfolioLab'
+import {createPortfolioLab} from './PortfolioLab'
+import {Note, NumberInput, Sources, Summary, Warning} from './PortfolioControls'
 import {earlyInvestment,periods,symbols} from '../../research/nvdaStudy'
 import {labDefaults,money} from '../../research/leveraged-etf/tqqqStrategies'
 import {nvdaMarket} from './NvdaMarket'

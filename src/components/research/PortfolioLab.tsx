@@ -1,5 +1,8 @@
-import {useMemo, useState, type ComponentType, type ReactNode} from 'react'
+import {useEffect, useMemo, useState, type ComponentType, type ReactNode} from 'react'
 import { backtest, checkPlan, labDefaults, money, monthFactors, optimize, simulate, type Day, type Mix, type Plan } from '../../research/leveraged-etf/tqqqStrategies'
+import {choices,fmt} from './portfolioSettings'
+import {Note,NumberInput,Sources,Summary,Warning} from './PortfolioControls'
+import CustomBacktest from './CustomBacktest'
 import StrategyChart from './StrategyChart'
 import { date } from './IndexRiskSections'
 import css from './TqqqStrategyLab.css?raw'
@@ -7,38 +10,13 @@ import css from './TqqqStrategyLab.css?raw'
 
 const {plan:initialPlan,simulation,fit}=labDefaults
 const tools=['Pre-2010','Backtest','Monte Carlo','Optimizer']
-const fmt=(v:number|null)=>v===null?'—':(100*v).toFixed(Math.abs(v)>.999 && Math.abs(v)<1?3:2)+'%'
 
 const byNumber=(s:string)=>s.trim()===''?NaN:Number(s)
-const choices=[{label:'Monthly',value:1},{label:'Quarterly',value:3},{label:'Yearly',value:12},{label:'Never',value:0}]
 const defaults={start:String(initialPlan.start),deposit:String(initialPlan.deposit),funds:initialPlan.mix.slice(0,3).map(String),every:initialPlan.every}
 type Fields=typeof defaults
 const planFrom=(f:Fields):Plan=>{
   const [t,q,l]=f.funds.map(byNumber)
   return {mix:[t,q,l,Math.round((100-t-q-l)*1e8)/1e8],start:byNumber(f.start),deposit:byNumber(f.deposit),every:f.every}
-}
-
-export function NumberInput({title,value,onChange,max,min=0,step=1}:{
-  title:string,value:string,onChange:(v:string)=>void,max:number,min?:number,step?:number
-}) {
-  return <label>{title}<input type="number" value={value} inputMode="decimal" min={min} max={max} step={step}
-    onChange={event=>onChange(event.target.value)}/></label>
-}
-export function Summary({items}:{items:[string,string][]}){
-  return <dl className="tl-metrics" aria-live="polite">{items.map(([title,value])=>
-    <div key={title}><dt>{title}</dt><dd>{value}</dd></div>)}</dl>
-}
-export function Note({children}:{children:ReactNode}){
-  return <div className="tl-callout">{children}</div>
-}
-export function Warning({message}:{message:string}){
-  return <div className="tl-warning" role="alert">{message}</div>
-}
-export function Sources({children}:{children:ReactNode}) {
-  return <details className="tl-notes"><summary>How this works &amp; sources</summary>
-    {children}
-    <p>Amounts are nominal USD. Fractional shares, no investor taxes, transaction costs or slippage. Historical and hypothetical results do not predict future performance.</p>
-  </details>
 }
 
 type Range={from:string,to:string}
@@ -194,12 +172,27 @@ export function createPortfolioLab({sessions,names,History,source}:Universe){
 
   return function PortfolioLab(){
     const [view,setView]=useState(0)
+    const [custom,setCustom]=useState(false)
+    const [opened,setOpened]=useState(false)
+    useEffect(()=>{
+      const follow=()=>{
+        if(window.location.hash==='#'+names[0].toLowerCase()+'-custom-backtest'){
+          setView(1)
+          setOpened(true)
+          setCustom(true)
+        }
+      }
+      follow()
+      window.addEventListener('hashchange',follow)
+      return ()=>window.removeEventListener('hashchange',follow)
+    },[])
     const [fields,setFields]=useState(defaults)
     const [range,setRange]=useState<Range>({from:labDefaults.from,to:data.through})
     const plan=useMemo(()=>planFrom(fields),[fields])
     function apply(mix:Mix,from:string){
       setFields({start:'10000',deposit:'0',funds:mix.slice(0,3).map(String),every:1})
       setRange({from,to:data.through})
+      setCustom(false)
       setView(1)
       document.getElementById(names[0].toLowerCase()+'-strategy-lab')?.scrollIntoView({block:'start',behavior:'instant'})
     }
@@ -210,7 +203,12 @@ export function createPortfolioLab({sessions,names,History,source}:Universe){
         {tools.map((label,i)=><button type="button" key={label} aria-pressed={i===view} onClick={()=>setView(i)}>{label}</button>)}
       </div>
       <History active={view===0}/>
-      {(view===1||view===2)&&<>
+      {view===1&&<div className="tl-periods tl-mode" role="group" aria-label="Backtest mode">
+        <button type="button" aria-pressed={!custom} onClick={()=>setCustom(false)}>{names[0]} presets</button>
+        <button type="button" aria-pressed={custom} onClick={()=>{setOpened(true);setCustom(true)}}>Custom tickers</button>
+      </div>}
+      {opened&&<CustomBacktest symbol={names[0]} active={view===1&&custom}/>}
+      {((view===1&&!custom)||view===2)&&<>
         <h3>{view===1?'How would your mix have performed?':'How far apart could outcomes be?'}</h3>
         <EditMix fields={fields} update={setFields}>
           {view===1&&<div className="tl-fields tl-range">
@@ -220,7 +218,7 @@ export function createPortfolioLab({sessions,names,History,source}:Universe){
           </div>}
         </EditMix>
       </>}
-      {view===1&&<Backtest plan={plan} range={range}/>}
+      {view===1&&!custom&&<Backtest plan={plan} range={range}/>}
       <MonteCarlo plan={plan} active={view===2}/>
       <Optimizer apply={apply} active={view===3}/>
     </div>

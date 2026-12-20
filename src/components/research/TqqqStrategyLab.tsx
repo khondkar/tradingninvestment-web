@@ -7,7 +7,8 @@ import {
 } from '../../research/leveraged-etf/tqqqStrategies'
 import StrategyChart from './StrategyChart'
 import { date } from './IndexRiskSections'
-import {createPortfolioLab, Note, NumberInput, Sources, Summary, Warning} from './PortfolioLab'
+import {createPortfolioLab} from './PortfolioLab'
+import {Note, NumberInput, Sources, Summary, Warning} from './PortfolioControls'
 
 const sessions=actualDays(data.data,rates,data.next_session)
 const early=parseIndex(beforeLaunch)

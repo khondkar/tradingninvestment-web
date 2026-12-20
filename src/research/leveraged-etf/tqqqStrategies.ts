@@ -23,7 +23,10 @@ const whole = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',max
 const cents = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
 export const money=(n:number)=>n>0 && n<.01?'<$0.01':(n<100?cents:whole).format(n)
 
-export function checkPlan(plan:Plan) {
+type Allocation = Omit<Plan,'mix'> & {mix:number[]}
+type Session = Omit<Day,'gross'> & {gross:number[]}
+
+export function checkPlan(plan:Allocation) {
   const {mix,start,deposit,every}=plan
   if (!Number.isFinite(start) || start<1 || start>1e8) return 'Enter a starting amount from $1 to $100 million.'
   if (!Number.isFinite(deposit) || deposit<0 || deposit>1e6) return 'Enter a monthly deposit from $0 to $1 million.'
@@ -83,20 +86,20 @@ export function prelaunch(rows:IndexStep[],start:number,fee:number,spread:number
   return {points, value, index, worst, bottom}
 }
 
-const sum=(a:Mix)=>a[0]+a[1]+a[2]+a[3]
-const allocate=(amount:number,w:Mix):Mix=>[amount*w[0]/100,amount*w[1]/100,amount*w[2]/100,amount*w[3]/100]
-function advance(holdings:Mix,returns:Mix) {
-  for (let k=0;k<4;k++) holdings[k]*=returns[k]
-  return sum(holdings)
+const allocate=(amount:number,w:number[])=>w.map(weight=>amount*weight/100)
+function advance(holdings:number[],returns:number[]) {
+  let total=0
+  for (let k=0;k<holdings.length;k++) total+=(holdings[k]*=returns[k])
+  return total
 }
-function fund(holdings:Mix,plan:Plan,n:number,total:number) {
+function fund(holdings:number[],plan:Allocation,n:number,total:number) {
   const reset=plan.every>0 && n%plan.every===0
-  for (let k=0;k<4;k++) holdings[k]=(reset?0:holdings[k])+plan.mix[k]*(reset?total:plan.deposit)/100
+  for (let k=0;k<holdings.length;k++) holdings[k]=(reset?0:holdings[k])+plan.mix[k]*(reset?total:plan.deposit)/100
 }
 
 // Calculate close-to-close unit returns before bringing new money in.
 // This keeps deposits out of drawdown and time-weighted annualized returns.
-export function replay(rows:Day[],plan:Plan,trace=true) {
+export function replay(rows:Session[],plan:Allocation,trace=true) {
   const error=checkPlan(plan)
   if (error || rows.length<2) throw Error(error||'Select at least two closing dates.')
   const {start,deposit,mix}=plan
@@ -105,7 +108,9 @@ export function replay(rows:Day[],plan:Plan,trace=true) {
   const values=trace?[start]:[]
   for(let i=1;i<rows.length;i++) {
     const row=rows[i]
+    if(row.gross.length!==mix.length) throw Error('Missing returns on '+row.date)
     const next=advance(held,row.gross)
+    if(!(next>0&&Number.isFinite(next))) throw Error('Invalid portfolio value on '+row.date)
     unit*=next/balance
     peak=Math.max(peak,unit)
     if (unit/peak-1<worst) { worst=unit/peak-1; low=row.date }
