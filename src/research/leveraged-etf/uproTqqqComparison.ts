@@ -1,9 +1,10 @@
 export type PairPoint = { date: string; upro: number; tqqq: number }
-export type PairRange = 'YTD' | '1Y' | '3Y' | '5Y' | '10Y' | 'ALL'
+export type PairRange = '5D' | '10D' | 'YTD' | '1Y' | '3Y' | '5Y' | '10Y' | 'ALL'
 export const pairRanges: PairRange[] = ['YTD', '1Y', '3Y', '5Y', '10Y', 'ALL']
 const day = (date: string) => Date.parse(date + 'T00:00:00Z')
 export function selectPairRange<T extends { date: string }>(data: T[], range: PairRange) {
   if (range === 'ALL') return data
+  if (range === '5D' || range === '10D') return data.slice(-parseInt(range)-1)
   const end = new Date(day(data[data.length - 1].date))
   const year = end.getUTCFullYear()
   const target = range === 'YTD' ? Date.UTC(year - 1, 11, 31)

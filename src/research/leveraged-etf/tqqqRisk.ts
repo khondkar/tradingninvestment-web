@@ -34,40 +34,46 @@ function sameWindow(rows:RiskPoint[], start:number,end:number) {
   }
 }
 
-export function tailComparison(history:HoldingsHistory,horizon:number,percent:number) {
-  if(!Number.isInteger(horizon)||horizon<1) throw Error('Expected a positive number of sessions')
-  const {tqqq}=history
-  for (const key of tickers) {
-    if (history[key].length!==tqqq.length||history[key].some((p,i)=>p.date!==tqqq[i].date))
-      throw Error('Expected matching trading dates')
+// Select the worst interval using the subject, then replay those dates for all peers.
+export function createRiskComparison<T extends string>(tickers:readonly T[],primary:T){
+  if (!tickers.includes(primary)) throw Error('Missing primary risk series')
+  function tailComparison(history:Record<T,RiskPoint[]>,horizon:number,percent:number) {
+    if(!Number.isInteger(horizon)||horizon<1) throw Error('Expected a positive number of sessions')
+    const anchor=history[primary]
+    for (const key of tickers) {
+      if (history[key].length!==anchor.length||history[key].some((p,i)=>p.date!==anchor[i].date))
+        throw Error('Expected matching trading dates')
+    }
+    if(anchor.length<=horizon) return null
+    const sorted=tickers.map(key=>windowReturns(history[key],horizon))
+    const {end}=sorted[tickers.indexOf(primary)][0]
+    const start=end-horizon
+    const funds=tickers.map((key,i)=>({
+      key,tail:lowerTail(sorted[i],percent),
+      worst:sorted[i][0].change, worstDate:history[key][sorted[i][0].end].date,
+      matched:sameWindow(history[key],start,end),
+    }))
+    return {n:sorted[0].length, funds, from:anchor[start].date, to:anchor[end].date}
   }
-  if(tqqq.length<=horizon) return null
-  const sorted=tickers.map(key=>windowReturns(history[key],horizon))
-  const {end}=sorted[tickers.indexOf('tqqq')][0]
-  const start=end-horizon
-  const funds=tickers.map((key,i)=>({
-    key,tail:lowerTail(sorted[i],percent),
-    worst:sorted[i][0].change, worstDate:history[key][sorted[i][0].end].date,
-    matched:sameWindow(history[key],start,end),
-  }))
-  return {n:sorted[0].length, funds, from:tqqq[start].date, to:tqqq[end].date}
-}
 
 
-export function recoveryTrail(history:HoldingsHistory, event:NonNullable<ReturnType<typeof tailComparison>>) {
-  const start=history.tqqq.findIndex(p=>p.date===event.from)
-  const through=event.funds.reduce((latest,f)=>{
-    const recovered=f.matched.recovered??history.tqqq.at(-1)!.date
-    return recovered>latest?recovered:latest
-  },event.to)
-  const last=history.tqqq.findIndex(p=>p.date===through)
-  const rows=history.tqqq.slice(start,last+1)
-  const lines=tickers.map(key=>{
-    const base=history[key][start].close
-    return {key,values:history[key].slice(start,last+1).map(p=>(p.close/base-1)*100)}
-  })
-  return {rows,lines,through}
+  function recoveryTrail(history:Record<T,RiskPoint[]>, event:NonNullable<ReturnType<typeof tailComparison>>) {
+    const start=history[primary].findIndex(p=>p.date===event.from)
+    const through=event.funds.reduce((latest,f)=>{
+      const recovered=f.matched.recovered??history[primary].at(-1)!.date
+      return recovered>latest?recovered:latest
+    },event.to)
+    const last=history[primary].findIndex(p=>p.date===through)
+    const rows=history[primary].slice(start,last+1)
+    const lines=tickers.map(key=>{
+      const base=history[key][start].close
+      return {key,values:history[key].slice(start,last+1).map(p=>(p.close/base-1)*100)}
+    })
+    return {rows,lines,through}
+  }
+  return {tailComparison,recoveryTrail}
 }
+export const {tailComparison,recoveryTrail}=createRiskComparison(tickers,'tqqq')
 
 // Index and fund figures use the same adjusted closes and the same cash series.
 // All percent fields here use percentage points, matching riskMetrics.

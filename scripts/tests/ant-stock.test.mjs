@@ -10,6 +10,14 @@ const first=history.slice(0,21)
 const closes=first.map(r=>r.close)
 const near=(actual,expected,limit=.005)=>assert.ok(Math.abs(actual-expected)<limit,actual+' vs '+expected)
 
+test('technology comparisons use XLK and the NYSE FANG+ index on every ANT date',()=>{
+  assert.deepEqual(Object.keys(ant.peers).sort(),['XLK','^NYFANG'])
+  for(const symbol of ['XLK','^NYFANG']){
+    assert.equal(ant.peers[symbol].length,history.length)
+    assert.ok(ant.peers[symbol].every(v=>Number.isFinite(v)&&v>0))
+  }
+})
+
 test('the first 21 sessions and public trade differ from IPO allocation',()=>{
   assert.equal(first[0].date,'2026-11-19')
   assert.equal(first.at(-1).date,'2026-12-18')

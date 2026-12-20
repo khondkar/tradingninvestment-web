@@ -2,17 +2,21 @@ import {useState, type ReactNode} from 'react'
 import ArticlePrice from '../components/research/ArticlePrice'
 import {ArticleAuthorBio} from '../components/research/AuthorBiography'
 import {MarketTools} from '../components/research/MarketTools'
+import AntRisk from '../components/research/AntRisk'
+import AntOptions from '../components/research/AntOptions'
 import ResearchBoard from '../components/research/ResearchBoard'
 import SoxlSeries from '../components/research/SoxlSeries'
 import {date} from '../components/research/IndexRiskSections'
 import {pct} from '../components/research/IndexReturnControls'
 import TNIResearchIdentity from '../components/research/TNIResearchIdentity'
 import type {QuoteSeries} from '../research/annual-returns/quoteSeries'
-import {align,change,declines,monthly,offer,openingTrade,prices,purchase,realGain,risk} from '../research/antStock'
+import {align,change,declines,monthly,offer,openingTrade,prices,purchase,realGain} from '../research/antStock'
 import ant from '../data/article-prices/ANT.json'
 import qqq from '../data/article-prices/QQQ.json'
 import spy from '../data/article-prices/SPY.json'
 import cpi from '../data/market/stock-cpi.json'
+import {antMarket} from '../research/antMarket'
+import rates from '../data/market/sqqq/rates.csv?raw'
 import './AntStockPage.css'
 
 const filings='https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm'
@@ -22,6 +26,7 @@ const study='/research/anthropic-ipo-debut-performance/'
 const video='https://www.youtube.com/watch?v=52f_PlXMaOk'
 const embed='https://www.youtube-nocookie.com/embed/52f_PlXMaOk?rel=0'
 const title='Anthropic IPO: Who Really Gets the First-Day Gains?'
+const market=antMarket(rates)
 const history=prices(ant.rows,ant.adjusted)
 const latest=history.at(-1)!, debut=history[0]
 const quote:QuoteSeries={...ant,rows:history.map(p=>[p.date,p.close])}
@@ -34,13 +39,18 @@ const total=change(debut.adjusted,latest.adjusted)
 const money=(x:number)=>x.toLocaleString('en-US',{style:'currency',currency:'USD'})
 const days=(start:string,end:string)=>Math.round((Date.parse(end)-Date.parse(start))/86400000)
 const level=(n:number)=>n<0?'tq-down':n>0?'tq-up':''
-const palette=['#1164a3','#08796a','#ac5709']
+const palette=['#1164a3','#08796a','#ac5709','#7743ad','#b3365d']
 const comparison=[align(history,qqq.rows),align(history,spy.rows)]
 const matched=history.flatMap((p,i)=>{
   const q=comparison[0][i],s=comparison[1][i]
-  return q&&s?[{date:p.date,ANT:p.close,QQQ:q,SPY:s}]:[]
+  return q&&s?[{date:p.date,ANT:p.close,QQQ:q,SPY:s,XLK:ant.peers.XLK[i],'FANG+':ant.peers['^NYFANG'][i]}]:[]
 })
-const names=['ANT','QQQ','SPY'] as const
+const names=['ANT','QQQ','SPY','XLK','FANG+'] as const
+const peerLinks=[
+  ['QQQ','Nasdaq-100','/qqq-returns/'],['SPY','S&P 500','/sp-500-returns/'],
+  ['XLK','Technology Select Sector SPDR ETF','https://finance.yahoo.com/quote/XLK/history/'],
+  ['FANG+','NYSE FANG+ Index','https://www.ice.com/equity-derivatives/fangplus'],
+]
 const line=(values:number[],label:string,index=0)=>({key:label,label,values,color:palette[index]})
 const path=(xs:number[])=>xs.map(x=>change(xs[0],x))
 const stamp=(p:number)=>date(history[p].date)
@@ -159,39 +169,29 @@ function Calculator(){
   </section>
 }
 
-function Comparison({riskView=false}:{riskView?:boolean}){
+function Comparison(){
   const [range,setRange]=useState(0)
+  const [hidden,setHidden]=useState<string[]>([])
   const rows=range?matched.slice(-range*5-1):matched
   const n=rows.length-1
   const series=names.map((name,i)=>line(rows.map(r=>r[name]),name,i))
   const paths=series.map(s=>({...s,values:path(s.values)}))
-  const metrics=series.map(s=>risk(s.values,series[1].values))
-  const p=(x:number|null)=>x===null?'—':x.toFixed(2)+'%'
-  const ratio=(x:number|null)=>x===null?'—':x.toFixed(2)
-  const r=metrics[0]
-  return <section className="tq-content" id={riskView?'ant-risk':'ant-compare'}>
-    <h2>{riskView?'How risky has ANT been?':'ANT vs. QQQ vs. SPY'}</h2>
+  const visible=paths.filter(s=>!hidden.includes(s.key))
+  return <section className="tq-content" id="ant-compare">
+    <h2>Compare ANT stock returns</h2>
     <div className="tq-heading"><p className="tq-muted">{date(rows[0].date)} – {date(rows[n].date)} · {n} daily returns</p>
       <Switch labels={['All','5 days','10 days']} index={range} choose={setRange}/></div>
-    {riskView?<><div className="tq-note">ANT fell on <b>{r.down} of {n}</b> days. Its worst day was <Value n={r.worst}/>. Daily volatility was <strong>{p(r.dailyVol)}</strong> versus {p(metrics[1].dailyVol)} for QQQ.</div>
-      <Sheet caption="Risk from matched daily price returns" columns={['Measure',...names]} rows={[
-        ['Daily volatility',...metrics.map(m=>p(m.dailyVol))],
-        ['Best day',...metrics.map(m=>pct(m.best))],['Worst day',...metrics.map(m=>pct(m.worst))],
-        ['Average down day',...metrics.map(m=>p(m.meanLoss))],
-        ['Worst 10% average',...metrics.map(m=>p(m.tail))],
-        ['Max drawdown',...metrics.map(m=>pct(m.drawdown))],
-        ['Beta vs. QQQ',...metrics.map(m=>ratio(m.beta))],
-        ['Correlation to QQQ',...metrics.map(m=>ratio(m.correlation))],
-      ]}/>
-      <h3>Daily swings</h3>
-      <SoxlSeries key={range} rows={rows.slice(1)} label="Daily price returns" series={series.map(s=>({...s,values:s.values.slice(1).map((v,i)=>change(s.values[i],v))}))}/>
-      <p className="tq-muted">Volatility is the sample standard deviation of daily returns. The worst 10% average uses the {r.count} lowest {r.count===1?'return':'returns'}, rounding the count up. Beta measures sensitivity to QQQ. Correlation measures how closely daily moves line up.</p>
-      <p>Short samples can change sharply with a single session. These figures cover the selected dates only.</p></>:<>
-      <p>From the same starting close, ANT returned <Value n={paths[0].values[n]}/>, QQQ <Value n={paths[1].values[n]}/> and SPY <Value n={paths[2].values[n]}/>.</p>
-      <SoxlSeries key={range} rows={rows} label="Cumulative price returns for ANT, QQQ and SPY" series={paths}/>
-      <Sheet columns={['Ticker','Return','$10,000 became']} caption="Price change over the selected period" rows={paths.map(s=>[s.label,<Value n={s.values[n]}/>,money(10000*(1+s.values[n]/100))])}/>
-      <p className="tq-muted">The starting point is a shared market close. Distributions are excluded. QQQ tracks the Nasdaq-100 and SPY tracks the S&amp;P 500.</p>
-      <a href="#ant-risk">Compare volatility and losses →</a></>}
+      <p>ANT returned <Value n={paths[0].values[n]}/> over the selected period. Tap a ticker to add or remove it.</p>
+      <div className="ant-peers" role="group" aria-label="Compare with ANT">
+        {peerLinks.map(([symbol,name],i)=><button key={symbol} type="button" title={name} aria-pressed={!hidden.includes(symbol)}
+          onClick={()=>setHidden(prev=>prev.includes(symbol)?prev.filter(k=>k!==symbol):[...prev,symbol])}>
+          <i style={{backgroundColor:palette[i+1]}}/>{symbol}</button>)}
+      </div>
+      <SoxlSeries key={range} rows={rows} label={'Cumulative price return for '+visible.map(s=>s.label).join(', ')} series={visible}/>
+      <Sheet columns={['Ticker','Return','$10,000 became']} caption="Price change over the selected period" rows={visible.map(s=>[s.label,<Value n={s.values[n]}/>,money(10000*(1+s.values[n]/100))])}/>
+      <p className="tq-muted">FANG+ tracks the NYSE FANG+ Index of technology and related companies. All price returns start at the same market close and exclude distributions.</p>
+      <div className="ant-sources">{peerLinks.map(([symbol,name,url])=><a key={symbol} href={url}>{symbol} · {name} ↗</a>)}</div>
+      <a href="#ant-risk">Compare volatility and losses →</a>
   </section>
 }
 
@@ -255,6 +255,9 @@ function Library(){
       </div>
     </div>
     <nav aria-label="Related market research">
+      <a href="/aapl-stock-yearly-return/">Apple (AAPL) stock returns</a>
+      <a href="/sp-500-returns/">S&amp;P 500 yearly returns</a>
+      <a href="/nasdaq-historical-annual-returns/">Nasdaq annual returns</a>
       <a href="/stock-market-historical-returns/">Dow Jones returns by year</a>
       <a href="/100-years-dow-jones-industrial-average-djia-events-history-chart/">Dow Jones 100-year history chart</a>
       <a href="/qqq-returns/">QQQ returns</a><a href="/tqqq-returns/">TQQQ research</a>
@@ -276,12 +279,12 @@ export default function AntStockPage(){
   const panels={
     holdings:<Holdings/>,'price-return':<Returns/>,'dividend-adjusted-return':<Returns adjusted/>,
     'inflation-adjusted-return':<RealReturn/>,calculator:<Calculator/>,compare:<Comparison/>,
-    risk:<Comparison riskView/>,drawdown:<Decline/>,recovery:<Decline recovery/>,
+    risk:<AntRisk market={market}/>,options:<div id="ant-options"><AntOptions market={market}/></div>,drawdown:<Decline/>,recovery:<Decline recovery/>,
   }
   return <main className="tni-annual-page ant-stock">
     <div>
       <Overview/>
-      <ResearchBoard symbol="ANT" compare="QQQ, SPY, ANT" videoCount={1} panels={panels}
+      <ResearchBoard symbol="ANT" compare="QQQ, SPY, XLK, FANG+" videoCount={1} panels={panels}
         videos={visible=><section className="tq-content" id="ant-video">
           <h2>ANT research video</h2>
           {visible&&<Film playing/>}

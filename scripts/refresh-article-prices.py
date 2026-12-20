@@ -51,8 +51,27 @@ def extract(symbol, result, days, cutoff):
             "rows": [[day, round(px, 6)] for day, px in zip(dates, closes, strict=True)]}
 
 
-def fetch(symbol, days, cutoff):
-    if symbol == "ANT":
+ANT_PEERS = {"XLK": "ETF", "^NYFANG": "INDEX"}
+RISK_PEERS = ("QQQ", "SPY")
+
+
+def peer_closes(symbol, result, days, cutoff, adjusted=False):
+    meta = result["meta"]
+    if (meta["symbol"] != symbol or meta["currency"] != "USD"
+            or meta["instrumentType"] != ("ETF" if adjusted else ANT_PEERS[symbol]) or meta["dataGranularity"] != "1d"
+            or meta["regularMarketTime"] < cutoff):
+        raise ValueError(f"Unconfirmed comparison symbol or close: {symbol}")
+    dates = [datetime.fromtimestamp(t, timezone.utc).date().isoformat() for t in result["timestamp"]]
+    closes = (result["indicators"]["adjclose"][0]["adjclose"] if adjusted
+              else result["indicators"]["quote"][0]["close"])
+    if dates != days or len(closes) != len(days) or not all(
+            isinstance(v, (float, int)) and math.isfinite(v) and v > 0 for v in closes):
+        raise ValueError(f"Missing or invalid comparison session: {symbol}")
+    return [round(v, 6) for v in closes]
+
+
+def fetch(symbol, days, cutoff, *, adjusted=False):
+    if symbol == "ANT" or symbol in ANT_PEERS:
         days = [d for d in days if d >= "2026-11-19"]
     start = int(datetime.fromisoformat(days[0]).replace(tzinfo=timezone.utc).timestamp())
     query = urlencode({"period1": start, "period2": cutoff + 3600, "interval": "1d"})
@@ -61,6 +80,8 @@ def fetch(symbol, days, cutoff):
             url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{quote(symbol.replace('.', '-'))}?{query}"
             with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=25) as response:
                 result = json.load(response)["chart"]["result"][0]
+            if symbol in ANT_PEERS or adjusted:
+                return peer_closes(symbol, result, days, cutoff, adjusted)
             return extract(symbol, result, days, cutoff)
         except Exception as exc:
             if host == "query2":
@@ -83,9 +104,18 @@ def main():
         path = ROOT / (symbol.replace("^", "") + ".json")
         try:
             old = json.loads(path.read_text()) if path.exists() else {}
-            if old.get("through", "") >= days[-1]:
+            if old.get("through", "") >= days[-1] and (symbol != "ANT" or (
+                    set(old.get("peers", {})) == ANT_PEERS.keys()
+                    and set(old.get("adjustedPeers", {})) == set(RISK_PEERS))):
                 continue
             payload = fetch(symbol, ipo_days if symbol == "ANT" else days, cutoff)
+            if symbol == "ANT":
+                # Match every benchmark to ANT before replacing the prior snapshot.
+                dates = [row[0] for row in payload["rows"]]
+                payload["peers"] = {ticker: fetch(ticker, dates, cutoff) for ticker in ANT_PEERS}
+                payload["adjustedPeers"] = {
+                    ticker: fetch(ticker, dates, cutoff, adjusted=True) for ticker in RISK_PEERS
+                }
             if old and len(payload["rows"]) + 6 < len(old["rows"]):
                 raise ValueError("Unexpected loss of history")
             temp = path.with_suffix(".tmp")

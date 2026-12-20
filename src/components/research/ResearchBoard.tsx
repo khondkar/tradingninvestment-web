@@ -2,17 +2,25 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useResearchTabs } from './useResearchTabs'
 import measureStyles from './DowReturnSections.css?raw'
 
-const tabs=[
+const baseTabs=[
   ['holdings','Holdings'],['video','Videos'],
   ['price-return','Price return'],['dividend-adjusted-return','Total return'],
   ['inflation-adjusted-return','Real return'],['calculator','Calculator'],['compare','Compare'],
   ['risk','Risk'],['drawdown','Drawdown'],['recovery','Recovery'],
 ]
 
+const antTabs=[
+  ['holdings','Holdings'],['price-return','Price return'],['risk','Risk'],
+  ['options','Options'],['compare','Compare'],['video','Videos'],
+  ['dividend-adjusted-return','Total return'],['inflation-adjusted-return','Real return'],
+  ['calculator','Calculator'],['drawdown','Drawdown'],['recovery','Recovery'],
+]
+
 // Keeping selection here lets React reuse the chart trees across taps.
 export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:{
   symbol:string, compare:string, videos:(visible:boolean)=>ReactNode, videoCount:number, panels:Record<string,ReactNode>
 }){
+  const tabs=symbol==='ANT'&&panels.options?antTabs:baseTabs
   const prefix=symbol.toLowerCase()+'-'
   const [active,setActive]=useState('holdings')
   // Keep the original article's nested links (including the three-fund charts)
@@ -32,7 +40,8 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
     align()
     function follow(){
       cancelAnimationFrame(frame)
-      const hash=window.location.hash.slice(1)
+      const requested=window.location.hash.slice(1)
+      const hash=requested==='ant-history-metrics'?'ant-risk':requested
       if(!hash){setActive('holdings');return}
       const target=document.getElementById(hash)
       const key=target?.closest<HTMLElement>('[data-tqqq-panel]')?.dataset.tqqqPanel
@@ -70,7 +79,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
           {key==='video'?<span>{videoCount}</span>:<span aria-hidden="true">›</span>}</a>)}
       </nav>
       <div className="dow-adjust tq-panels">
-        {['risk','drawdown','recovery','dividend-adjusted-return','inflation-adjusted-return'].includes(active)&&<style>{measureStyles}</style>}
+        {['risk','options','drawdown','recovery','dividend-adjusted-return','inflation-adjusted-return'].includes(active)&&<style>{measureStyles}</style>}
         {tabs.map(([key])=><div key={key} data-tqqq-panel={key} hidden={active!==key}>{key==='video'?videos(active==='video'):panels[key]}</div>)}
       </div>
     </div>

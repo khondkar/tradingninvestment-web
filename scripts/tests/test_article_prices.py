@@ -50,6 +50,26 @@ class ArticlePrices(unittest.TestCase):
         with self.assertRaises(ValueError):
             quotes.extract("ANT", self.result, days, close)
 
+    def test_ant_benchmarks_use_exact_dates_and_separate_price_from_adjusted_closes(self):
+        self.result["meta"].update(symbol="XLK", instrumentType="ETF")
+        self.assertEqual(quotes.peer_closes("XLK", self.result, self.days, self.close), [10, 12])
+        self.result["meta"].update(symbol="^NYFANG", instrumentType="INDEX")
+        self.assertEqual(quotes.peer_closes("^NYFANG", self.result, self.days, self.close), [10, 12])
+        self.result["meta"].update(symbol="QQQ", instrumentType="ETF")
+
+        def adjusted():
+            return quotes.peer_closes("QQQ", self.result, self.days, self.close, adjusted=True)
+
+        self.assertEqual(adjusted(), [8, 10])
+        for invalid in [[8], [8, 0], [8, None], [float("inf"), 10]]:
+            self.result["indicators"]["adjclose"][0]["adjclose"] = invalid
+            with self.assertRaises(ValueError):
+                adjusted()
+        self.result["indicators"]["adjclose"][0]["adjclose"] = [8, 10]
+        self.result["timestamp"][0] = self.close
+        with self.assertRaises(ValueError):
+            adjusted()
+
     def test_rejects_unconfirmed_and_bad_quotes(self):
         self.result["meta"]["regularMarketTime"] -= 1
         with self.assertRaises(ValueError):

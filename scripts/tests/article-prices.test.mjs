@@ -29,6 +29,14 @@ test('all 30 additional series end on a shared close and have valid chart points
     const ranges=priceWindows(q.rows)
     if(symbol==='ANT'){
       assert.equal(q.rows[0][0],'2026-11-19')
+      for(const ticker of ['XLK','^NYFANG']){
+        assert.equal(q.peers[ticker].length,q.rows.length)
+        assert.ok(q.peers[ticker].every(px=>Number.isFinite(px)&&px>0))
+      }
+      for(const ticker of ['QQQ','SPY']){
+        assert.equal(q.adjustedPeers[ticker].length,q.rows.length)
+        assert.ok(q.adjustedPeers[ticker].every(px=>Number.isFinite(px)&&px>0))
+      }
       assert.equal(q.adjusted.length,q.rows.length)
       assert.ok(q.adjusted.every(px=>Number.isFinite(px)&&px>0))
       assert.ok(ranges.some(r=>r.label==='1W'))

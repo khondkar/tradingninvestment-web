@@ -11,6 +11,22 @@
 .ant-stock a[rel=author] {color:#10233f;font-weight:700;text-decoration:none}
 .ant-stock .tq-inputs select {max-width:100%;min-width:0;padding:10px;border:1px solid #b5c8da;background:white;font-size:16px;border-radius:7px;color:#123b5f}
 .ant-stock .tq-inputs label {min-width:0}
+.ant-peers,.ant-sources {display:flex;flex-wrap:wrap;gap:6px}
+.ant-sources {margin-bottom:12px;gap:3px 16px}
+.ant-sources a {padding:6px 0;font-size:13px}
+.ant-peers button {border-radius:8px;min-height:44px;display:flex;align-items:center;gap:6px;justify-content:center;flex:1 1 68px;color:#596c7c;font-weight:650;background:white;border:1px solid #dce4ec;font-size:13px}
+.ant-peers i {width:9px;height:9px;border-radius:50%}
+.ant-peers [aria-pressed=false] i {background:transparent!important;outline:1px solid #b4c4cf}
+.ant-peers [aria-pressed=true] {color:#153b5d;border-color:#9cbdce;background:#ecf5f9}
+.ant-peers button:focus-visible {outline:2px solid #1262a2}
+.ant-stock #ant-compare .soxl-series figcaption {display:flex;flex-wrap:wrap;gap:10px}
+.ant-stock #ant-compare .soxl-series figcaption strong {flex-basis:100%}
+.ant-stock #ant-compare .soxl-series figcaption span {font-size:13px}
+@container dow-article (max-width:420px){
+  .ant-stock #ant-compare .soxl-series figcaption span {font-size:12px;min-width:64px}
+  .ant-stock #ant-compare .soxl-series figcaption span b {display:block}
+  .ant-peers button {flex-basis:60px;font-size:12px}
+}
 .ant-field {display:grid;gap:6px;font-size:14px;font-weight:650;max-width:340px}
 .ant-stock .tq-table th {white-space:normal}
 .ant-stock .tq-content .tq-note {overflow-wrap:anywhere}
@@ -29,4 +45,47 @@
   .ant-stock .soxl-series figcaption {grid-template-columns:repeat(auto-fit,minmax(55px,1fr))}
   .ant-stock .tq-content .soxl-series {padding:10px 0}
   .ant-stock .tq-content .soxl-series figcaption span {overflow-wrap:anywhere}
+}
+
+#ant-risk .soxl-choices button:disabled{opacity:.55;cursor:default}
+#ant-risk .ar-windows{display:flex;flex-wrap:wrap;gap:3px;justify-content:start}
+#ant-risk .ar-windows button{padding:7px 10px}
+#ant-risk .ar-year{max-width:100%;overflow-x:auto}
+#ant-risk>.soxl-choices>div{display:flex;flex-wrap:wrap;gap:2px}
+#ant-risk .tr-controls select{max-width:100%}
+#ant-risk .tr-note{font-size:14px;line-height:1.5}
+#ant-risk .tr-pane .tr-controls {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.84fr)}
+#ant-risk :is(.tr-trail,.soxl-chart-box) .soxl-series input{padding:0}
+#ant-risk .tr-pane .tr-bar strong{font-variant-numeric:tabular-nums}
+#ant-risk .tr-pane .tr-bar b{white-space:nowrap}
+#ant-risk .tr-pane .tr-bar .tr-track{min-width:0}
+#ant-risk .tr-controls label input{min-width:0}
+#ant-risk .tr-heading a{min-height:36px;display:inline-flex;align-items:center}
+#ant-risk .tr-pane .tr-replay th:first-child{width:auto}
+#ant-risk .tr-method p{font-size:14px;line-height:1.5}
+#ant-risk .tr-bars .tr-note{margin-top:8px;font-size:13px}
+#ant-risk .soxl-choices button{font-size:14px;min-height:44px}
+@container dow-article (max-width:540px) {
+ #ant-risk .ar-year table :is(thead,tbody){display:block}
+ #ant-risk .ar-year tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));}
+ #ant-risk .ar-year tr :is(td,th){font-size:11px;text-align:center;padding:8px 2px;width:auto;overflow-wrap:anywhere}
+ #ant-risk .ar-year tr th:first-child {grid-column:1/-1;text-align:left;font-size:13px}
+ #ant-risk .ar-year thead tr th:first-child {display:none}
+ #ant-risk .ar-year {border:1px solid #dbe7ee;border-radius:8px;padding:5px}
+ #ant-risk .tr-pane .tr-controls{grid-template-columns:1fr 1fr}
+ #ant-risk .tr-pane .tr-controls label:first-child{grid-column:1/-1;grid-template-columns:auto 1fr; align-items:center; gap:10px}
+ #ant-risk .tr-controls input,#ant-risk .tr-controls select{font-size:16px;padding-inline:4px}
+ #ant-risk .tr-pane .tr-note{font-size:13px}
+ #ant-risk .tr-heading button {white-space:normal}
+ #ant-risk .tr-pane .tr-replay th:first-child{width:17%}
+ #ant-risk .tr-trail .soxl-axis{font-size:11px}
+ #ant-risk .ar-windows button{font-size:12px;padding-inline:6px}
+}
+@container dow-article (max-width:360px){
+ #ant-risk .ar-year table :is(thead, tbody, tr, th, td){display:block}
+ #ant-risk .ar-year table{display:grid;grid-template-columns:1.35fr 1fr}
+ #ant-risk .ar-year thead tr th:first-child{display:block}
+ #ant-risk .ar-year tr :is(th,td){min-height:35px;text-align:left;font-size:12px}
+ #ant-risk .ar-year tbody tr :is(th,td){text-align:right}
+ #ant-risk .ar-year tr th:first-child {font-size:11px;white-space:normal}
 }
