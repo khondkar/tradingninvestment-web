@@ -8,8 +8,7 @@ import { prepareTrial } from './trialFrame.js'
   const market = template.content.querySelector('[data-market]').dataset.market
   const report = '/data/tni-recovery-report.html?asset=' + encodeURIComponent(market)
   const compact = window.matchMedia('(max-width: 900px)')
-  const shownKey = 'tni-newsletter-view'
-  const pauseKey = 'tni-newsletter-pause-until'
+  const subscriberKey = 'tni-newsletter-subscribed-until'
   const day = 86400000
   const inFlight = new WeakSet()
   const started = new WeakSet()
@@ -27,27 +26,29 @@ import { prepareTrial } from './trialFrame.js'
     else (window.dataLayer ??= []).push({ event, ...params })
   }
 
-  function paused() {
-    if (seen) return true
+  function subscribed() {
     try {
-      return !!sessionStorage.getItem(shownKey) || Number(localStorage.getItem(pauseKey)) > Date.now()
+      const until = localStorage.getItem(subscriberKey)
+      if (until) return Number(until) > Date.now()
+      // Earlier releases used the same setting for a 7-day dismissal and
+      // a year after Kit acceptance. Only the longer pause identifies a signup.
+      const prior = Number(localStorage.getItem('tni-newsletter-pause-until'))
+      if (prior <= Date.now() + 7 * day || !Number.isFinite(prior)) return false
+      try { localStorage.setItem(subscriberKey, String(prior)) } catch { /* Read-only storage. */ }
+      return true
     } catch { return false }
   }
 
-  function pause(days) {
+  function rememberSignup() {
     seen = true
     try {
-      const until = Math.max(Number(localStorage.getItem(pauseKey)) || 0, Date.now() + days * day)
-      localStorage.setItem(pauseKey, String(until))
+      localStorage.setItem(subscriberKey, String(Date.now() + 365 * day))
     } catch { /* Storage can be disabled. */ }
   }
 
   function removeSlide(dismissed = false) {
     if (!slide) return
-    if (dismissed) {
-      pause(7)
-      track('dismiss')
-    }
+    if (dismissed) track('dismiss')
     const restore = slide.contains(document.activeElement)
     offers.get(slide.querySelector('form'))?.destroy()
     slide.remove()
@@ -63,7 +64,7 @@ import { prepareTrial } from './trialFrame.js'
 
   function check() {
     clearTimeout(timer)
-    const competing = inView('start-trial') || inView('tni-sitewide-email') ||
+    const competing = inView('tni-sitewide-email') ||
       document.querySelector('dialog[open], [aria-modal="true"], #study-video[data-in-view]') ||
       document.fullscreenElement
     if (slide) {
@@ -72,9 +73,9 @@ import { prepareTrial } from './trialFrame.js'
       }
       return
     }
-    if (paused() || document.hidden) return
-    // Leave the first screen alone. Time spent in a background tab does not count.
-    if (window.scrollY < 320 || visibleAt === null) return
+    // Each loaded page gets one invitation, even on short pages. Changing
+    // chart tabs, scrolling or returning to this document doesn't restart it.
+    if (seen || document.hidden || visibleAt === null || subscribed()) return
     const wait = 20000 - elapsed - (performance.now() - visibleAt)
     if (wait > 0 || competing || document.activeElement?.matches('input,textarea,select,[contenteditable="true"]')) {
       timer = setTimeout(check, wait > 0 ? wait : 1500)
@@ -83,7 +84,8 @@ import { prepareTrial } from './trialFrame.js'
     slide = template.content.firstElementChild.cloneNode(true)
     const teaser = slide.querySelector('.tni-kit-teaser')
     const details = slide.querySelector('#tni-kit-details')
-    const folded = compact.matches || !!document.querySelector('.tq-board:hover')
+    const folded = compact.matches || window.scrollY < 320 || inView('start-trial') ||
+      !!document.querySelector('.tq-board:hover')
     teaser.hidden = !folded
     details.hidden = folded
     if (folded) {
@@ -108,7 +110,6 @@ import { prepareTrial } from './trialFrame.js'
     })
     document.body.appendChild(slide)
     seen = true
-    try { sessionStorage.setItem(shownKey, '1') } catch { /* Session only. */ }
     track(folded ? 'teaser_view' : 'view')
   }
 
@@ -253,7 +254,7 @@ import { prepareTrial } from './trialFrame.js'
         return
       }
       if (result.status !== 'success') throw new Error('No confirmation')
-      pause(365)
+      rememberSignup()
       track('accepted', where)
       form.hidden = true
       form.reset()
