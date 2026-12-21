@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
 const home = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
+const research = fs.readFileSync(path.join(dist, 'research/index.html'), 'utf8')
 const about = fs.readFileSync(path.join(dist, 'about/index.html'), 'utf8')
 const origin = 'https://tradingninvestment.com/'
 const orgId = origin + '#organization'
@@ -61,6 +62,26 @@ assert.ok(titles[0][1].startsWith('TNI'))
 for (const [key, value] of [['property','og:title'], ['name','twitter:title']]) {
   const tags = meta(home, key, value)
   assert.equal(tags.length, 1); assert.equal(tags[0].content, titles[0][1])
+}
+for (const [html, route, filename] of [
+  [home, '', 'tni-home-market-history.png'],
+  [research, 'research/', 'tni-research-overview.png'],
+]) {
+  const expected = origin + 'images/social/' + filename
+  const field = name => {
+    const tags = meta(html, name.startsWith('og:') ? 'property' : 'name', name)
+    assert.equal(tags.length, 1, `Expected one ${name} on /${route}`)
+    return tags[0].content
+  }
+  assert.equal(field('og:url'), origin + route)
+  assert.equal(field('og:image'), expected)
+  assert.equal(field('twitter:image'), expected)
+  assert.equal(field('twitter:card'), 'summary_large_image')
+  assert.equal(field('og:image:width'), '1200')
+  assert.equal(field('og:image:height'), '630')
+  assert.equal(field('og:image:type'), 'image/png')
+  assert.ok(field('og:image:alt')?.trim())
+  assert.equal(field('twitter:image:alt'), field('og:image:alt'))
 }
 assert.ok(home.includes('id="featured-research"'), 'Homepage research content must remain prerendered')
 assert.ok(about.includes('TradingNInvestment (TNI) turns financial data'), 'About must explain the acronym visibly')

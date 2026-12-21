@@ -3,9 +3,32 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import sharp from 'sharp'
-import { applyArticleImage } from './publication-html.mjs'
+import { applyArticleImage, applySocialImage } from './publication-html.mjs'
 import { localImage } from './publication-assets.mjs'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+// Set these after prerendering. The homepage HTML is also the template for other routes.
+const landingCards = [
+  {
+    route: '/',
+    image: '/images/social/tni-home-market-history.png',
+    alt: 'TradingNInvestment. S&P 500 history from 1997 to 2025, highlighting the market lows in 2002, 2009 and 2020.',
+  },
+  {
+    route: '/research/',
+    image: '/images/social/tni-research-overview.png',
+    alt: 'TradingNInvestment research. A historical NVDA score from Prediction Lab, News Agent impact ratings and a 10-year ETF backtest starting with $12,000.',
+  },
+]
+for (const { route, image, alt } of landingCards) {
+  const file = path.join(root, 'dist', route, 'index.html')
+  const metadata = await sharp(localImage(path.join(root, 'dist'), image)).metadata()
+  if (metadata.format !== 'png' || metadata.width !== 1200 || metadata.height !== 630) {
+    throw new Error(`Expected a 1200 × 630 PNG for ${route}: ${image}`)
+  }
+  const html = fs.readFileSync(file, 'utf8')
+  fs.writeFileSync(file, applySocialImage(html, 'https://tradingninvestment.com' + image, alt, metadata))
+}
+
 const vite = await createServer({root,server:{middlewareMode:true},appType:'custom',logLevel:'error'})
 try {
   const {researchItems} = await vite.ssrLoadModule('/src/research/discovery.ts')
