@@ -1,7 +1,7 @@
 import { publishedAnnualReturnsResearchRegistry } from '../research/annual-returns/registry'
 import { monthlyReturnsRegistry } from '../research/monthly-returns/registry'
 import { drawdownsResearchRegistry } from '../research/drawdowns/registry'
-import { marketCapPublication } from '../research/market-cap-towers/publication'
+import { marketCapCard, marketCapPublication } from '../research/market-cap-towers/publication'
 
 const publishedResearchRegistry = [
   ...publishedAnnualReturnsResearchRegistry.map((entry) => ({
@@ -53,12 +53,12 @@ export default function ArticlesPage() {
       <section className="article-library">
         <article className="library-card tni-real-article-card">
           <a className="tni-real-article-image-link" href={marketCapPublication.path} aria-label={marketCapPublication.title}>
-            <img className="tni-real-article-image" src={marketCapPublication.image} alt="The ten U.S. market-cap leaders in December 2026" />
+            <img className="tni-real-article-image" src={marketCapPublication.image} alt={marketCapPublication.imageAlt} width="1200" height="630" />
           </a>
           <div className="library-content">
-            <span className="content-tag">Market History</span>
-            <h2><a href={marketCapPublication.path}>{marketCapPublication.title}</a></h2>
-            <p>{marketCapPublication.description}</p>
+            <span className="content-tag">{marketCapCard.label}</span>
+            <h2><a href={marketCapPublication.path}>{marketCapCard.title}</a></h2>
+            <p>{marketCapCard.description}</p>
           </div>
         </article>
         {publishedResearchRegistry.map((entry) => {

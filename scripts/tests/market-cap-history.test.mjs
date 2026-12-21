@@ -8,6 +8,7 @@ import { csvParse } from 'd3'
 import { toCsv } from '../../src/research/market-cap-towers/csvExport.ts'
 import { subscribeForCsv, subscribed } from '../../src/research/market-cap-towers/csvSignup.ts'
 import { measure, seriesFor, validateSeries } from '../generate-market-cap-history.mjs'
+import { marketCapCover } from '../market-cap-covers.ts'
 import { baseline, snapshots } from '../../src/research/market-cap-towers/snapshots.ts'
 
 const { records, cutoff } = JSON.parse(readFileSync(new URL('../../src/research/market-cap-towers/history.json',import.meta.url)))
@@ -148,11 +149,55 @@ test('CSV access requires Kit acceptance, without storing addresses or accepting
   assert.deepEqual([...request.body],[['email_address','reader@example.test'],['host',host]])
 })
 
+test('research and sharing images plot the same 18 companies with the correct publication metadata',async()=>{
+  const vite=await createServer({appType:'custom',logLevel:'error',server:{middlewareMode:true,hmr:false,ws:false,watch:null},optimizeDeps:{noDiscovery:true}})
+  try {
+    const history=await vite.ssrLoadModule('/src/research/market-cap-towers/history.ts')
+    const {marketCapPublication:article}=await vite.ssrLoadModule('/src/research/market-cap-towers/publication.ts')
+    const {getPublicationImage, getPublicationImageAlt}=await vite.ssrLoadModule('/src/research/publication.ts')
+    assert.equal(getPublicationImage(article.path,article.slug),article.image)
+    assert.equal(article.image,article.socialImage)
+    assert.equal(getPublicationImageAlt(article.path,article.image),article.socialImageAlt)
+    const png=readFileSync(new URL('../../public'+article.image,import.meta.url))
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630])
+    const svg=marketCapCover(history)
+    assert.match(svg,/6 of 8 lost money/)
+    assert.match(svg,/10 of 10 gained/)
+    const lines=[...svg.matchAll(/<path [^>]*d="(M[^"]+)"/g)].filter(m=>m[1].split('L').length===61)
+    assert.equal(lines.length,18)
+    assert.match(svg,/Buying America’s giants/)
+    assert.doesNotMatch(svg,/Microsoft|MSFT|#204ad0|51\.62<|279\.44</i)
+    assert.doesNotMatch(article.socialImageAlt,/Microsoft|MSFT/i)
+  } finally { await vite.close() }
+})
+
 test('rendered article exposes every ranking, controls and limitations without JavaScript',async()=>{
   const vite=await createServer({appType:'custom',logLevel:'error',server:{middlewareMode:true,hmr:false,ws:false,watch:null},optimizeDeps:{noDiscovery:true}})
   try {
     const {default:Page}=await vite.ssrLoadModule('/src/pages/MarketCapTowers.tsx')
     const html=renderToStaticMarkup(createElement(Page))
+    const {marketCapPublication}=await vite.ssrLoadModule('/src/research/market-cap-towers/publication.ts')
+    const title=html.match(/<h1>(.*?)<\/h1>/)?.[1].replace(/<[^>]+>/g,'').replace(/\s+/g,' ')
+    assert.equal(title,marketCapPublication.title)
+    const explorer=html.match(/<section class="mh-lab"[\s\S]*?<nav class="tower-tools"/)?.[0]
+    assert.ok(explorer?.includes('Cisco Systems'))
+    assert.equal((explorer.match(/role="slider"/g)??[]).length,2)
+    assert.match(explorer,/Apr 25, 1997 · -38\.1%/)
+    assert.match(explorer,/Oct 8, 2002 · -89\.3%/)
+    const comparison=html.match(/<figure id="buying-americas-giants"[\s\S]*?<\/figure>/)?.[0]
+    assert.ok(comparison && html.includes('href="#buying-americas-giants"'))
+    assert.match(comparison,/6 of 8 lost money/)
+    assert.match(comparison,/10 of 10 gained/)
+    assert.equal((comparison.match(/<button type="button" class="giants-row"/g)??[]).length,18)
+    assert.equal((comparison.match(/aria-pressed="true"/g)??[]).length,2)
+    assert.match(comparison,/\$100 → \$51.62/)
+    assert.match(comparison,/\$100 → \$279.44/)
+    assert.match(comparison,/Lucent and AOL lack verified five-year histories/)
+    const paths=[...comparison.matchAll(/<path d="M([^"]+)"/g)].map(m=>m[1]).filter(d=>d.includes('L'))
+    assert.equal(paths.length,20)
+    assert.ok(paths.every(d=>d.split('L').length===61))
+    const image=readFileSync(new URL('../../public/research-media/market-cap-towers/TNI-Buying-Americas-Giants.png',import.meta.url))
+    assert.deepEqual([image.readUInt32BE(16),image.readUInt32BE(20)],[2800,3260])
     assert.equal((html.match(/<tbody>/g)??[]).length,110)
     assert.equal((html.match(/id="returns-\d{4}"/g)??[]).length,11)
     assert.match(html,/6,895 days/)

@@ -198,7 +198,7 @@ const nasdaqHead = `<title>${escape(nasdaqArticle.title)}</title><link rel="cano
 <meta name="twitter:title" content="${escape(nasdaqArticle.title)}"><meta name="twitter:description" content="${escape(nasdaqArticle.description)}">
 <script type="application/ld+json">${JSON.stringify(nasdaqSchema)}</script>`
 const marketCapUrl = origin + marketCap.path
-const marketCapImage = origin + marketCap.image
+const marketCapImage = origin + marketCap.socialImage
 const marketData = {
   '@context': 'https://schema.org', '@type': 'Dataset', '@id': marketCapUrl + '#dataset',
   name: marketCap.title + ' — Five-year returns, drawdowns and recovery',
@@ -225,7 +225,9 @@ const marketCapHead = `<title>${escape(marketCap.title)}</title><link rel="canon
 <meta property="og:type" content="article"><meta property="og:url" content="${marketCapUrl}">
 <meta property="og:title" content="${escape(marketCap.title)}"><meta property="og:description" content="${escape(marketCap.description)}">
 <meta property="article:published_time" content="${marketCap.publishedAt}"><meta property="article:modified_time" content="${marketCap.modifiedAt}"><meta property="og:image" content="${marketCapImage}">
+<meta property="og:image:alt" content="${escape(marketCap.socialImageAlt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${marketCapImage}">
+<meta name="twitter:image:alt" content="${escape(marketCap.socialImageAlt)}">
 <meta name="twitter:title" content="${escape(marketCap.title)}"><meta name="twitter:description" content="${escape(marketCap.description)}">
 <script type="application/ld+json">${JSON.stringify(marketCapSchema)}</script>
 <script type="application/ld+json">${JSON.stringify(marketData)}</script>`

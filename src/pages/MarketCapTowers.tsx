@@ -1,5 +1,6 @@
 import { StockWindows, ReturnGuide } from '../research/market-cap-towers/StockWindows'
 import { HistoryExplorer } from '../research/market-cap-towers/HistoryExplorer'
+import { BuyingGiants } from '../research/market-cap-towers/BuyingGiants'
 import { CsvDownloads, CsvButton } from '../research/market-cap-towers/CsvDownloads'
 import { Turnover } from '../research/market-cap-towers/Turnover'
 import { useEffect } from 'react'
@@ -36,35 +37,48 @@ function TowerFigure({ snapshot }: { snapshot: Snapshot }) {
 }
 
 export default function MarketCapTowers() {
+  const [subject, timeFrame] = article.title.split(', ')
   useEffect(() => {
     document.title = article.title
+    if (window.location.hash === '#buying-americas-giants') {
+      document.getElementById('buying-americas-giants')?.scrollIntoView({block:'start'})
+    }
     document.querySelectorAll<HTMLMetaElement>('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')
       .forEach(tag => { tag.content = article.description })
     document.querySelectorAll<HTMLMetaElement>('meta[property="og:title"], meta[name="twitter:title"]')
       .forEach(tag => { tag.content = article.title })
   }, [])
   return <main className="tower-story"><style>{styles}</style><article className="tower-shell"><CsvDownloads>
-    <header className="tower-head">
-      <a className="tower-category" href="/research/market-history/topics/history/">Market History</a>
-      <h1>{article.title.replace('Market Cap', 'Market\u00a0Cap')}</h1>
-      <p className="tower-deck">Compare returns, maximum drawdowns and recovery times in the five years before and after each ranking.</p>
-      <div className="mh-publication">
-        <p className="tower-byline">By <a href={author.url} rel="author">{author.name}</a> <span>·</span> <time dateTime={article.publishedAt}>December 8, 2026</time> · Updated <time dateTime={article.modifiedAt}>December 21, 2026</time></p>
-        <CsvButton className="mh-download">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
-          </svg>
-          Download all data (CSV)
-        </CsvButton>
-      </div>
-    </header>
-    <HistoryExplorer />
-    <nav className="tower-tools" aria-label="Article sections">
-      <a href="#year-1929">Rankings by decade</a>
-      <a href="#turnover">Compare rankings</a>
-      <a href="#film">Watch video</a>
-      <a href="#history-findings">Key findings</a>
-    </nav>
+    <div className="tower-opening">
+      <header className="tower-head">
+        <div className="tower-mast">
+          <a className="tower-category" href="/research/market-history/topics/history/">Market History</a>
+          <CsvButton className="tower-export">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+            </svg>
+            Download all data (CSV)
+          </CsvButton>
+        </div>
+        <h1>{subject.replace('Market Cap', 'Market\u00a0Cap')}, <span>{timeFrame}</span></h1>
+        <p className="tower-deck">Compare returns, drawdowns and recovery times in the five years before and after each ranking.</p>
+        <div className="mh-publication">
+          <p className="tower-byline">By <a href={author.url} rel="author">{author.name}</a>
+            <span className="tower-published"> · <time dateTime={article.publishedAt}>December 8, 2026</time></span>
+            <span className="tower-updated">Updated <time dateTime={article.modifiedAt}>Dec 21, 2026</time></span>
+          </p>
+          <a href="#buying-americas-giants">See $100 in 1999 vs. 2019 ↓</a>
+        </div>
+      </header>
+      <HistoryExplorer />
+      <nav className="tower-tools" aria-label="Article sections">
+        <a href="#year-1929">Rankings by decade</a>
+        <a href="#turnover">Compare rankings</a>
+        <a href="#film">Watch video</a>
+        <a href="#history-findings">Key findings</a>
+      </nav>
+    </div>
+    <BuyingGiants />
     <ReturnGuide />
     <figure className="tower-video" id="film">
       <iframe src={marketCapEmbedUrl} title="Watch the most valuable U.S. companies by decade, 1920–2026"

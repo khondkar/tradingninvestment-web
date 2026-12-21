@@ -30,9 +30,10 @@ function HistoryChart({ period, metric, domain }: {
   const active = points[idx]
   const path = points.map(p => p.x.toFixed(2) + ',' + p.y.toFixed(2)).join(' ')
   const label = dateLabel(active.date) + ' · ' + percent(active.value)
+  const ticks = [max, (max + min) / 2, min]
   return <div className="mh-graph">
     <div className="mh-scale" aria-hidden="true">
-      <span>{percent(max)}</span><span>{percent(min)}</span>
+      {ticks.map(tick => <span key={tick}>{tick.toLocaleString('en-US')}%</span>)}
     </div>
     <div className="mh-track" role="slider" aria-label={recovery ? 'Return relative to the prior peak' : metric === 'drawdown' ? 'Decline from running peak' : 'Cumulative return'}
       tabIndex={0} aria-valuemin={0} aria-valuemax={last} aria-valuenow={idx} aria-valuetext={label}
@@ -50,18 +51,19 @@ function HistoryChart({ period, metric, domain }: {
         setCursor(Math.max(0, Math.min(last,target)))
       }}>
       <svg viewBox="0 0 408 118" preserveAspectRatio="none" aria-hidden="true">
-        {[0, height/2,height].map(line => <path key={line} d={'M0 '+line+' H408'} stroke="#dfe8ec" strokeDasharray="4 4"/>)}
-        <path d={'M0 '+y(0)+' H408'} stroke={recovery ? '#0c766b' : '#91a5b2'}/>
+        {ticks.map(tick => <path key={tick} d={'M0 '+y(tick)+' H408'} stroke="#d4dcd9" vectorEffect="non-scaling-stroke"/>)}
+        <path d={'M0 '+y(0)+' H408'} stroke={recovery ? '#00725d' : '#4d6270'} strokeDasharray={recovery ? undefined : '4 4'} vectorEffect="non-scaling-stroke"/>
         {boundary && <rect x={boundary.x} width={width-boundary.x} height={height} fill="#d59021" opacity=".10"/>}
-        <polygon points={'0,'+y(0)+' '+path+' 408,'+y(0)} fill="currentColor" opacity=".10"/>
-        <polyline points={path} fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
+        <polyline points={path} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
         <path d={'M'+active.x+' 0 V118'} stroke="currentColor" opacity=".55" strokeDasharray="3 3"/>
       </svg>
       {boundary && <span className="mh-boundary" style={{left:boundary.x / width * 100 + '%'}}/>}
       <i style={{left: active.x / width * 100 + '%', top: active.y / height * 100 + '%'}}/>
     </div>
-    <div className="mh-axis"><span>{points[0].date.slice(0,4)}</span>
-      <strong>{label}</strong><span>{points[last].date.slice(0,4)}</span></div>
+    <div className="mh-axis" aria-hidden="true">
+      <span>{dateLabel(points[0].date)}</span><span>{dateLabel(points[last].date)}</span>
+    </div>
+    <div className="mh-readout"><span>{dateLabel(active.date)}</span><strong>{percent(active.value)}</strong></div>
   </div>
 }
 
@@ -74,11 +76,11 @@ function PeriodCard({ period:w, side, metric, domain }: {
   const later = w.recovered && w.recovered > w.end
   return <section className={'mh-period mh-' + side.toLowerCase()} aria-label={'Five years ' + side.toLowerCase()}>
     <div className="mh-range"><strong>5 years {side.toLowerCase()}</strong>
-      <span>{dateLabel(w.start)} – {dateLabel(w.end)}</span></div>
+      <span>{w.start.slice(0,4)} → {w.end.slice(0,4)}</span></div>
     <dl className="mh-numbers">
       <div><dt>Return</dt><dd className={w.gain < 0 ? 'mh-loss' : 'mh-positive'}>{percent(w.gain)}</dd></div>
       <div><dt>Max drawdown</dt><dd className="mh-loss">{percent(w.drawdown)}</dd></div>
-      <div><dt>Recovery</dt><dd>{daysLabel(w.recoveryDays)}</dd></div>
+      <div><dt>Recovery</dt><dd>{w.recoveryDays === null ? 'Pending' : daysLabel(w.recoveryDays)}</dd></div>
     </dl>
     <HistoryChart key={metric} period={w} metric={metric} domain={domain}/>
     <dl className="mh-dates">
@@ -147,15 +149,19 @@ export function HistoryExplorer() {
         </select>
       </label>
       <div className="mh-toggle" role="group" aria-label="Chart metric">
-        <button type="button" aria-pressed={metric==='drawdown'} onClick={()=>setMetric('drawdown')}>Drawdown</button>
-        <button type="button" aria-pressed={metric==='gain'} onClick={()=>setMetric('gain')}>Return</button>
-        <button type="button" aria-pressed={metric==='recovery'} onClick={()=>setMetric('recovery')}>Recovery</button>
+        <span aria-hidden="true">Chart metric</span>
+        <div>
+          <button type="button" aria-pressed={metric==='drawdown'} onClick={()=>setMetric('drawdown')}>Drawdown</button>
+          <button type="button" aria-pressed={metric==='gain'} onClick={()=>setMetric('gain')}>Return</button>
+          <button type="button" aria-pressed={metric==='recovery'} onClick={()=>setMetric('recovery')}>Recovery</button>
+        </div>
       </div>
     </div>
     <div className="mh-summary" aria-live="polite">
-      {active.rank ? <span><b>{active.name}</b> · {active.cap} at the {active.year} ranking · {covered.length}/10 stocks covered</span>
+      {active.rank ? <><span><b>{active.name}</b> · {active.cap} in {active.year}</span>
+        <span className="mh-coverage">{covered.length}/10 stocks covered</span></>
         : <span><b>Dow Jones price index</b> · Excludes dividends. {covered.length===0 && 'No verified company histories for this ranking.'}</span>}
-      <a href={'#returns-'+active.year}>View all 10 companies ↓</a>
+      <a href={'#returns-'+active.year}>All 10 companies ↓</a>
     </div>
     {metric==='recovery' && <p className="mh-explain">Each line starts at the low. The green line marks the previous peak (0%). Gold shading shows time after year five.</p>}
     <div className="mh-pair" key={active.year+'-'+active.rank}>
