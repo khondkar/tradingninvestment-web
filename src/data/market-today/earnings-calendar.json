@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2026-12-21T02:14:25.080Z",
-  "as_of": "2026-12-20",
+  "generated_at_utc": "2026-12-21T20:17:26.262Z",
+  "as_of": "2026-12-21",
   "history_start": "2026-11-11",
-  "through": "2027-01-24",
+  "through": "2027-01-25",
   "earnings": [
     {
       "ticker": "JPM",
@@ -1673,18 +1673,6 @@
       "analysts": 8
     },
     {
-      "ticker": "RF",
-      "company": "Regions Financial Corporation",
-      "sector": "Financials",
-      "report_date": "2027-01-15",
-      "period": "Dec/2026",
-      "timing": "unspecified",
-      "eps_estimate": 0.7,
-      "actual_eps": null,
-      "surprise": null,
-      "analysts": 10
-    },
-    {
       "ticker": "STT",
       "company": "State Street Corporation",
       "sector": "Financials",
@@ -1739,7 +1727,7 @@
       "report_date": "2027-01-19",
       "period": "Dec/2026",
       "timing": "pre-market",
-      "eps_estimate": 1.2,
+      "eps_estimate": 1.21,
       "actual_eps": null,
       "surprise": null,
       "analysts": 9
@@ -1937,6 +1925,30 @@
       "analysts": 11
     },
     {
+      "ticker": "PG",
+      "company": "Procter & Gamble",
+      "sector": "Consumer Staples",
+      "report_date": "2027-01-22",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 1.81,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 10
+    },
+    {
+      "ticker": "RF",
+      "company": "Regions Financial Corporation",
+      "sector": "Financials",
+      "report_date": "2027-01-22",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 0.7,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 10
+    },
+    {
       "ticker": "SLB",
       "company": "Schlumberger",
       "sector": "Energy",
@@ -1947,6 +1959,54 @@
       "actual_eps": null,
       "surprise": null,
       "analysts": 9
+    },
+    {
+      "ticker": "ARE",
+      "company": "Alexandria Real Estate Equities",
+      "sector": "Real Estate",
+      "report_date": "2027-01-25",
+      "period": "Dec/2026",
+      "timing": "post-market",
+      "eps_estimate": 1.4,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 5
+    },
+    {
+      "ticker": "BKR",
+      "company": "Baker Hughes",
+      "sector": "Energy",
+      "report_date": "2027-01-25",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.67,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "BRO",
+      "company": "Brown & Brown",
+      "sector": "Financials",
+      "report_date": "2027-01-25",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.9,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "WRB",
+      "company": "W. R. Berkley Corporation",
+      "sector": "Financials",
+      "report_date": "2027-01-25",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.18,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 5
     }
   ]
 }
