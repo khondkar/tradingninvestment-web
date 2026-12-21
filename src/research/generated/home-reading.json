@@ -1,0 +1,34 @@
+[
+  {
+    "path": "/stock-market-historical-returns/",
+    "title": "Stock Market Historical Returns: Dow Jones Returns by Year, Drawdowns and Recovery (1921–Present)"
+  },
+  {
+    "path": "/nasdaq-historical-annual-returns/",
+    "title": "Nasdaq Returns by Year, Distribution & Drawdowns Since 1972"
+  },
+  {
+    "path": "/amd-stock-returns-drawdowns-and-recovery/",
+    "title": "AMD Returns, Drawdowns & Recovery vs. S&P 500"
+  },
+  {
+    "path": "/cat-stock-price-returns-risk-backtests/",
+    "title": "Caterpillar (CAT) Stock Price, Returns, Risk & Backtests"
+  },
+  {
+    "path": "/msft-stock-returns/",
+    "title": "Microsoft (MSFT) Stock Returns"
+  },
+  {
+    "path": "/aapl-stock-yearly-return/",
+    "title": "Apple (AAPL) Returns, Drawdowns and Recovery"
+  },
+  {
+    "path": "/look-berkshire-hathaway-stock-brk-b-berkshire-hathaway-performance-vs-sp-500/",
+    "title": "Is Berkshire Really Safer Than the S&P 500?"
+  },
+  {
+    "path": "/gs-stock-returns/",
+    "title": "Goldman Sachs (GS) Stock Returns Since 2000"
+  }
+]

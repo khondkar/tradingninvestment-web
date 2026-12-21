@@ -41,6 +41,16 @@ try {
   const {mapping,actions} = await generatePublicationAssets(root,researchItems,settings)
   const target = path.join(root,'src/research/generated/publication-images.json')
   fs.mkdirSync(path.dirname(target),{recursive:true})
+  // The homepage needs only these links. Keep the full catalog in search and article chunks.
+  const featuredPaths = new Set(JSON.parse(fs.readFileSync(
+    path.join(root, 'src/components/home/featuredArticles.json'), 'utf8'
+  )).map(item => item.path))
+  const reading = researchItems
+    .filter(item => (item.homepagePlacement === 'featured' || item.homepagePlacement === 'regular') &&
+      !featuredPaths.has(item.path))
+    .slice(0, 8)
+    .map(({path, title}) => ({path, title}))
+  fs.writeFileSync(path.join(path.dirname(target), 'home-reading.json'), JSON.stringify(reading, null, 2) + '\n')
   const content = JSON.stringify(mapping,null,2)+'\n'
   if (!fs.existsSync(target) || fs.readFileSync(target,'utf8') !== content) fs.writeFileSync(target,content)
   for(const action of actions) console.log(`OG: ${action.action} | ${action.path} | ${action.image}`)

@@ -15,7 +15,7 @@ import './components/research/ResearchDiscovery.css'
 type ArticleLinks = typeof import('./components/research/ResearchDiscovery')
 let ResearchConnections: ArticleLinks['ResearchConnections']
 let ResearchTrail: ArticleLinks['ResearchTrail']
-import { getHub } from './research/discovery'
+let getHub: ArticleLinks['getHub'] | undefined
 import PremiumResearchHome from './components/home/PremiumResearchHome'
 import './components/home/HomeTop.css'
 import './SiteShell.css'
@@ -79,16 +79,17 @@ export async function prepareApp(pathname: string) {
     prepareRoute(pathname),
     entry && import('./research/annual-returns/quoteSeries').then(({ loadQuoteSeries }) =>
       loadQuoteSeries(entry.config.symbol)),
-    route !== '/' && import('./components/research/ResearchDiscovery').then(links => {
+    route !== '/' && import('./components/research/ResearchDiscovery').then(async links => {
       ResearchConnections = links.ResearchConnections
       ResearchTrail = links.ResearchTrail
+      getHub = links.getHub
+      if (getHub(route)) ResearchHubPage = (await import('./components/research/ResearchExperience')).default
     }),
   ])
 }
 
 async function prepareRoute(pathname: string) {
   const path = pathname.replace(/\/+$/, '') || '/'
-  if (getHub(path)) ResearchHubPage = (await import('./components/research/ResearchExperience')).default
   if (path.startsWith('/trading/brokerage/funded-accounts/')) {
     fundedRoutes = (await import('./components/trading/funded-routes.json')).default
   }
@@ -660,7 +661,7 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
     )
   }
 
-  const researchHub = getHub(normalizedPath)
+  const researchHub = getHub?.(normalizedPath)
   if (normalizedPath === '/about') {
     return <div className="site">
       <Header pathname={pathname} page="about" setPage={setPage} />

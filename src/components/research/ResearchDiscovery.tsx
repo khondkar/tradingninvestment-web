@@ -1,5 +1,6 @@
 import "./ResearchDiscovery.css"
 import { getItemHubs, getRelatedItems, researchItems } from '../../research/discovery'
+export { getHub } from '../../research/discovery'
 
 export function ResearchConnections({ path }: { path: string }) {
   const item = researchItems.find((candidate) => candidate.path === path)

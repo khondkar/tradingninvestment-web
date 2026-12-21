@@ -6,7 +6,7 @@ import {
   useState,
   type MouseEvent,
 } from 'react'
-import { researchItems } from '../../research/discovery'
+import homeReading from '../../research/generated/home-reading.json'
 import MiniPredictionLab from './MiniPredictionLab'
 import {
   HistoricalSignalRecord,
@@ -17,7 +17,6 @@ import ResearchDiscussion from './ResearchDiscussion'
 import { FeaturedStudy, StockOffer } from './HomeOffer'
 import { markets, studyUrl, publicLab, trialUrl } from './homeLinks'
 import { track, trialEvent } from './miniLabEvents'
-import featuredArticles from './featuredArticles.json'
 const HomeSearch = lazy(() => import('./HomeSearch'))
 const videoTitle = 'TQQQ vs. QLD vs. QQQ. Who won 40 backtests?'
 const coreReading: string[][] = [
@@ -50,16 +49,8 @@ const coreReading: string[][] = [
   ['/gs-stock-returns/', 'Goldman Sachs (GS) stock returns'],
   ['/googl-stock-returns/', 'Alphabet (GOOGL) stock returns'],
 ]
-const featuredPaths = new Set(featuredArticles.map((item) => item.path))
 const reading = [...coreReading]
-for (const item of researchItems
-  .filter(
-    (item) =>
-      (item.homepagePlacement === 'featured' ||
-        item.homepagePlacement === 'regular') &&
-      !featuredPaths.has(item.path),
-  )
-  .slice(0, 8)) {
+for (const item of homeReading) {
   if (!reading.some(([path]) => path === item.path))
     reading.push([item.path, item.title])
 }
