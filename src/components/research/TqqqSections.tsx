@@ -28,23 +28,31 @@ import { InvestmentCalculator, TqqqLibrary, TqqqVideos } from './TqqqStudies'
 
 import './TqqqSections.css'
 
+const TradingLab=lazy(()=>Promise.all([
+  import('./TradingLab'),import('../../data/market/tqqq/ranges.csv?raw'),
+]).then(([{default:Lab},{default:ranges}])=>({
+  default:()=> <Lab symbol="TQQQ" rows={rows} source={prices} rangeCsv={ranges}/>,
+})).catch(error=>{
+  console.error('TQQQ trading lab unavailable',error)
+  return {default:()=> <p role="alert">The trading charts could not load. Refresh to retry.</p>}
+}))
+
 const StrategyLab=lazy(()=>import('./TqqqStrategyLab').catch(error=>{
   console.error('TQQQ strategy lab unavailable',error)
   return {default:()=> <p role="alert">The strategy data could not load. Refresh to retry, or use the Calculator tab.</p>}
 }))
 
 const prices='https://finance.yahoo.com/quote/TQQQ/history/'
+const rows:QuoteSeries['rows']=daily.trim().split(/\r?\n/).slice(1).map(line=>{
+  const [day,price]=line.split(',')
+  return [day,Number(price)]
+})
 const downloads=declineDownloads('TQQQ','tqqq-returns')
 type Props={methods:ReturnMethodRow[],config:AnnualReturnsAssetConfig,annual:AnnualReturnsPageData,benchmark:AnnualReturnsPageData}
 
 export function TqqqIntro({methods}:Pick<Props,'methods'>){
   const latest=methods.at(-1)!
-  const series=useMemo<QuoteSeries>(()=>({
-    ...session,symbol:'TQQQ',rows:daily.trim().split(/\r?\n/).slice(1).map(line=>{
-      const [day,price]=line.split(',')
-      return [day,Number(price)]
-    }),
-  }),[])
+  const series=useMemo<QuoteSeries>(()=>({...session,symbol:'TQQQ',rows}),[])
   const period=latest.is_ytd?'YTD':latest.year
   const high=Math.max(...dataset.data.map(r=>r.tqqq))
   const drawdown=(dataset.data.at(-1)!.tqqq/high-1)*100
@@ -91,6 +99,7 @@ export default function TqqqSections({config,methods,annual,benchmark}:Props){
     'inflation-adjusted-return':<AdjustedSection config={config} study={study} methods={methods} method="real" downloads={exports}/>,
     calculator:<InvestmentCalculator/>,
     'strategy-lab':<Suspense fallback={<span role="status">Loading TQQQ experiments…</span>}><StrategyLab/></Suspense>,
+    'trading-lab':<Suspense fallback={<span role="status">Loading trading charts…</span>}><TradingLab/></Suspense>,
     compare:<section id="tqqq-compare" aria-label="QQQ vs QLD vs TQQQ"><TqqqNasdaqComparison/></section>,
     risk:<MarketRiskPanel heading="TQQQ risk" points={history.tqqq}
       overview={<TqqqRisk history={history} range={range} setRange={setRange} ytd={methods.at(-1)!.is_ytd}/>}
@@ -103,10 +112,10 @@ export default function TqqqSections({config,methods,annual,benchmark}:Props){
     drawdown:<IndexDrawdown {...shared}/>,recovery:<IndexRecovery {...shared}/>,
   }
   return <>
-    <p className="tq-lab-intro">
-      <a href="#tqqq-strategy-lab">TQQQ Strategy Lab</a> lets you <a href="#tqqq-custom-backtest">backtest a custom portfolio</a> of up to 10 tickers. Use the TQQQ, QLD and QQQ presets to optimize weights and run Monte Carlo simulations.
-      {' '}A separate <a href="#tqqq-strategy-examples">pre-2010 simulation</a> shows how daily 3× exposure to the Nasdaq-100 might have performed in the dot-com crash and the 2008 crisis.
-    </p>
+    <div className="tq-lab-intro" style={{maxWidth:'80ch',marginInline:'auto',textWrap:'balance'}}>
+      In <a href="#tqqq-strategy-lab">Strategy Lab</a>, <a href="#tqqq-custom-backtest">backtest</a> and optimize portfolios. Try Monte Carlo or a <a href="#tqqq-strategy-examples">pre-2010 simulation</a>.{' '}
+      <a href="#tqqq-trading-lab">Trading Lab</a> tests crossovers and breakouts.
+    </div>
     <ResearchBoard symbol="TQQQ" compare="QQQ, QLD, TQQQ" videos={visible=><TqqqVideos visible={visible}/>} videoCount={3} panels={panels}/>
     <TqqqStrategyExamples/>
     <TqqqLibrary/>

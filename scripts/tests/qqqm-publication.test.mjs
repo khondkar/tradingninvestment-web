@@ -28,7 +28,7 @@ test('QQQM preview uses daily prices and the three year-end balances in the arti
   }
   assert.match(svg, /−33\.03%/)
   assert.match(svg, /\+53\.88%/)
-  assert.throws(() => qqqmRecoveryCard(csv.replace(/^2022-12-30,.*\n/m, '')), /year-end/)
+  assert.throws(() => qqqmRecoveryCard(csv.replace(/^2022-12-30,.*\r?\n/m, '')), /year-end/)
 })
 
 test('QQQM card, Open Graph, large X card and article schema use the same image', () => {
@@ -47,11 +47,26 @@ test('QQQM card, Open Graph, large X card and article schema use the same image'
   assert.ok(final.includes('"image":"' + url + '"'))
 })
 
-test('Research and ETF pages link directly to the QQQM chart card before hydration', async () => {
+test('the Research landing page features the TQQQ chart and Trading Lab before hydration', async () => {
+  const { getHub } = await vite.ssrLoadModule('/src/research/discovery.ts')
+  const { default: ResearchExperience } = await vite.ssrLoadModule('/src/components/research/ResearchExperience.tsx')
+  const html = renderToStaticMarkup(React.createElement(ResearchExperience, {hub: getHub('/research/')}))
+  const feature = html.split('<section class="tni-r-fund-feature">')[1].split('</section>')[0]
+  assert.ok(feature.includes('<h2>Featured article</h2>'))
+  assert.ok(feature.includes('href="/tqqq-returns/"'))
+  assert.ok(feature.includes('Trading Lab'))
+  const chart = getPublicationImage('/tqqq-returns/', 'tqqq-returns')
+  assert.ok(feature.includes('src="' + chart + '"'))
+  assert.ok(feature.includes('alt="' + getPublicationImageAlt('/tqqq-returns/', chart) + '"'))
+  assert.equal(html.split('href="/tqqq-returns/"').length, 2)
+  assert.ok(!html.includes('href="/qqqm-stock/"'))
+})
+
+test('ETF pages still link directly to the QQQM chart card before hydration', async () => {
   const { getHub, getRelatedItems, researchItems } = await vite.ssrLoadModule('/src/research/discovery.ts')
   const { default: ResearchExperience } = await vite.ssrLoadModule('/src/components/research/ResearchExperience.tsx')
   const { ResearchTrail } = await vite.ssrLoadModule('/src/components/research/ResearchDiscovery.tsx')
-  for (const path of ['/research/', '/research/etfs/', '/research/etfs/qqqm/', '/research/etfs/qqq/']) {
+  for (const path of ['/research/etfs/', '/research/etfs/qqqm/', '/research/etfs/qqq/']) {
     const html = renderToStaticMarkup(React.createElement(ResearchExperience, {hub: getHub(path)}))
     const card = html.match(/<a class="tni-r-study" href="\/qqqm-stock\/">([\s\S]*?)<\/a>/)
     assert.ok(card && card[1].includes('src="' + image + '"'), path)

@@ -121,7 +121,8 @@ test('Leveraged ETF rows open their study cards without a topic selection step',
   for(const path of ['/research/','/research/etfs/','/research/etfs/regular/']){
     const html=renderToStaticMarkup(React.createElement(Research,{hub:getHub(path)}))
     assert.ok(!html.includes(card),path)
-    if(path!=='/research/etfs/regular/')assert.ok(html.includes('href="/qqqm-stock/"'),path)
+    if(path==='/research/')assert.ok(html.includes('href="/tqqq-returns/"'),path)
+    if(path==='/research/etfs/')assert.ok(html.includes('href="/qqqm-stock/"'),path)
   }
   const context='/research/etfs/leveraged/'
   const items=getHubItems(getHub(context))

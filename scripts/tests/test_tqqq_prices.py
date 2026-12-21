@@ -46,6 +46,17 @@ class TestTqqqPrices(unittest.TestCase):
             with self.assertRaises(ValueError):
                 tqqq.prices("TQQQ", sessions, invalid)
 
+    def test_trading_ranges_require_complete_consistent_prices(self):
+        days = pd.to_datetime(["2026-11-25", "2026-11-27"])
+        quote = dict(open=[43, 46], high=[44, 50], low=[41, 45], close=[42, 49])
+        rows = tqqq.trading_ranges(days, quote).splitlines()
+        self.assertEqual(rows[0], "Date,Open,High,Low,Close")
+        self.assertEqual(rows[2], "2026-11-27,46.000000000,50.000000000,45.000000000,49.000000000")
+        for invalid in (dict(low=[41]), dict(open=[None, 46]), dict(high=[42, 50]),
+                        dict(low=[43, 45]), dict(high=[float("inf"), 50])):
+            with self.assertRaises(ValueError):
+                tqqq.trading_ranges(days, {**quote, **invalid})
+
     def test_year_rollover_and_price_vs_total_return(self):
         values = pd.DataFrame({"close": [100., 80., 88.], "adjusted": [90., 81., 90.]},
                               index=pd.to_datetime(["2024-12-31", "2025-12-31", "2026-01-02"]))

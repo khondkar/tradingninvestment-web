@@ -37,7 +37,9 @@ test('the initial TQQQ HTML separates research revisions from trading dates and 
 test('the TQQQ hub keeps its canonical URL, adds the strategy lab and preserves historic chart anchors',()=>{
   assert.equal(config.canonicalPath,'/tqqq-returns/')
   assert.equal(html.match(/<h1\b/g).length,1)
-  assert.equal(html.match(/data-tqqq-panel="/g).length,11)
+  assert.equal(html.match(/data-tqqq-panel="/g).length,12)
+  assert.ok(html.includes('id="tqqq-trading-lab"'))
+  assert.ok(html.includes('href="#tqqq-trading-lab"'))
   assert.ok(html.includes('href="#tqqq-strategy-lab"'))
   assert.ok(html.includes('id="tqqq-strategy-lab"'))
   const nav = html.split('class="tq-nav"')[1].split('</nav>')[0]
@@ -56,6 +58,16 @@ test('one Return tab lists the three methods and keeps direct links to each exis
   assert.deepEqual([...methods.matchAll(/href="#tqqq-([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m=>m.slice(1)),[
     ['price-return','Price'],['dividend-adjusted-return','Total'],['inflation-adjusted-return','Real'],
   ])
+})
+test('Risk groups Metrics and Calculator and preserves both existing anchors',()=>{
+  const nav=html.split('class="tq-nav"')[1].split('</nav>')[0]
+  assert.match(nav,/href="#tqqq-risk"[^>]*><b[^>]*>Risk<small>Metrics, Calculator<\/small>/)
+  assert.doesNotMatch(nav,/href="#tqqq-calculator"/)
+  const tools=html.split('aria-label="TQQQ risk tools"')[1].split('</div>')[0]
+  assert.deepEqual([...tools.matchAll(/href="#tqqq-([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m=>m.slice(1)),[
+    ['risk','Metrics'],['calculator','Calculator'],
+  ])
+  for(const key of ['risk','calculator'])assert.equal(html.split('id="tqqq-'+key+'"').length,2)
 })
 test('Strategy Lab examples are readable in the article before any click or client JavaScript',async()=>{
   const {buildStrategyExamples}=await vite.ssrLoadModule('/src/research/leveraged-etf/tqqqStrategyExamples.ts')
@@ -83,11 +95,11 @@ test('market prices, top stocks and all three study links are in the first rende
   assert.ok(html.includes('119 of 120 months'))
 })
 
-test('Videos follows Strategy Lab, with the featured study and Dow history links before the dip test',()=>{
+test('Trading Lab follows Strategy Lab, with Videos and the Dow links before the dip test',()=>{
   const nav=html.split('class="tq-nav"')[1].split('</nav>')[0]
   const tabs=[...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
   assert.deepEqual(tabs,[
-    '#tqqq-holdings','#tqqq-price-return','#tqqq-calculator','#tqqq-strategy-lab','#tqqq-video',
+    '#tqqq-holdings','#tqqq-price-return','#tqqq-strategy-lab','#tqqq-trading-lab','#tqqq-video',
     '#tqqq-compare','#tqqq-risk','#tqqq-drawdown','#tqqq-recovery',
   ])
   const feature=html.indexOf('id="tqqq-featured-video"')

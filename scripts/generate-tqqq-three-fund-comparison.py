@@ -74,7 +74,25 @@ def prices(symbol, schedule, fetch):
         quote = data["indicators"]["quote"][0]
         if "volume" in quote:
             frame.attrs["quote"] = {field: quote[field][-1] for field in ("open", "high", "low", "volume")}
+            frame.attrs["ranges"] = trading_ranges(days, quote)
     return frame
+
+
+def trading_ranges(days, quote):
+    """Keep the intraday ranges out of the initial article bundle."""
+    fields = ("open", "high", "low", "close")
+    if any(len(quote.get(key, [])) != len(days) for key in fields):
+        raise ValueError("Incomplete TQQQ trading ranges")
+    rows = ["Date,Open,High,Low,Close\n"]
+    for i, day in enumerate(days):
+        values = [quote[key][i] for key in fields]
+        if not all(isinstance(p, (int, float)) and np.isfinite(p) and p > 0 for p in values):
+            raise ValueError(f"Invalid TQQQ range on {day}")
+        opening, high, low, close = values
+        if low > min(opening, close) or high < max(opening, close):
+            raise ValueError(f"Inconsistent TQQQ range on {day}")
+        rows.append(day.strftime("%Y-%m-%d") + "," + ",".join(f"{p:.9f}" for p in values) + "\n")
+    return "".join(rows)
 
 
 def annual(frame, previous):
@@ -152,6 +170,7 @@ def refresh(root, now, fetch=download):
     last_session = json.loads(saved.read_text()) if saved.is_file() else {}
     if (cutoffs == {through} and "latest_close" in previous and "next_session" in previous
             and (root / MARKET / "daily.csv").is_file() and last_session.get("volume")
+            and (root / MARKET / "ranges.csv").is_file()
             and session.items() <= last_session.items()):
         print(f"Already current through {through}")
         return False
@@ -217,6 +236,7 @@ def refresh(root, now, fetch=download):
             (stage / CHARTS / f"{name}.json").write_text(text + "\n")
         (stage / MARKET).mkdir(parents=True)
         (stage / MARKET / "session.json").write_text(json.dumps(session) + "\n")
+        (stage / MARKET / "ranges.csv").write_text(frames["TQQQ"].attrs["ranges"], newline="\n")
         (stage / MARKET / "daily.csv").write_text("Date,Close\n" + "".join(
             f"{d},{float(p):.9f}\n" for d, p in zip(dates, frames["TQQQ"].close, strict=True)))
         write_csv(stage / EXPORTS / "tqqq-annual-returns.csv", asset["data"])

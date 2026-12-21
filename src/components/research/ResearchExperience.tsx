@@ -134,9 +134,8 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
   const isLanding = hub.view === 'landing'
   const isDirectory = hub.view === 'directory' || hub.view === 'funds'
   const isIndex = hub.view === 'index'
-  const fundFeature = isLanding || hub.path === '/research/etfs/'
-    ? items.find(item => item.path === '/qqqm-stock/')
-    : undefined
+  const fundPath = isLanding ? '/tqqq-returns/' : hub.path === '/research/etfs/' ? '/qqqm-stock/' : undefined
+  const fundFeature = fundPath && items.find(item => item.path === fundPath)
   const fundComparisons = hub.view === 'company' && hub.path.startsWith('/research/etfs/')
     ? items.filter(item => item.additionalEtfSymbols?.length)
     : []
@@ -206,8 +205,11 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
         </section>}
         {isLanding && <LatestArticles items={items} featured={featured} />}
         {fundFeature && <section className="tni-r-fund-feature">
-          <SectionTitle title="ETF research" label={isLanding ? 'Browse ETFs' : 'Fund comparison'} href={isLanding ? '/research/etfs/' : undefined} />
-          <StudyCard item={fundFeature} eager />
+          <SectionTitle title={isLanding ? 'Featured article' : 'ETF research'} label={isLanding ? 'Browse ETFs' : 'Fund comparison'} href={isLanding ? '/research/etfs/' : undefined} />
+          <StudyCard item={isLanding ? {
+            ...fundFeature,
+            description: 'Compare TQQQ with QLD and QQQ. In Trading Lab, test how stop losses and profit targets changed historical results after moving average crossovers and cup-with-handle breakouts.',
+          } : fundFeature} eager />
         </section>}
         {(isLanding || isIndex) && featured.length > 0 && <section><SectionTitle title={isLanding ? 'A deeper perspective.' : 'Essential perspectives'} label={isLanding ? 'Featured articles' : 'Index-level research'} /><div className="tni-r-featured">{featured.map((item, index) => <StudyCard key={item.path} item={item} eager={index === 0} />)}</div></section>}
         {isLanding && <section><SectionTitle title="Follow your curiosity." label="Explore all research" href="/research/archive/" /><div className="tni-r-collections">{collectionPaths.map((path, index) => <a href={path} key={path}><span>0{index + 1}</span><h3>{collectionNames[index]}</h3><p>{collectionDescriptions[index]}</p><small>Explore collection ↗</small></a>)}</div><div className="tni-r-closing"><h2>Complex markets.<br />Clearer questions.</h2><p>Every path leads to the evidence.<br />Explore by index, company, or the question on your mind.</p></div></section>}

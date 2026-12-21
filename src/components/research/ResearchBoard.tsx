@@ -1,11 +1,13 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useResearchTabs } from './useResearchTabs'
 import measureStyles from './DowReturnSections.css?raw'
 
 const returnTabs=[
   ['price-return','Price'],['dividend-adjusted-return','Total'],['inflation-adjusted-return','Real'],
 ]
+const riskTabs=[['risk','Metrics'],['calculator','Calculator']]
 const isReturn=(key:string)=>returnTabs.some(([id])=>id===key)
+const isRiskTool=(key:string)=>riskTabs.some(([id])=>id===key)
 const holdingsTab=['holdings','Holdings']
 const videoTab=['video','Videos']
 const measures=[...returnTabs.map(([key,label])=>[key,label+' return']),['calculator','Calculator']]
@@ -25,27 +27,39 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
   symbol:string, compare:string, videos:(visible:boolean)=>ReactNode, videoCount:number, panels:Record<string,ReactNode>
 }){
   const tabs=symbol==='ANT'&&panels.options?antTabs:panels['strategy-lab']?strategyTabs:baseTabs
-  // Keep all three panels mounted for deep links and chart state.
+  const available=panels['trading-lab']?tabs.flatMap(tab=>
+    tab[0]==='strategy-lab'?[tab,['trading-lab','Trading lab']]:[tab]
+  ):tabs
+  // Group the navigation only. The individual panels keep their original anchors and state.
   const grouped=Boolean(panels['strategy-lab'])
-  const navigation=grouped?tabs.flatMap(tab=>{
+  const groupRisk=grouped&&symbol==='TQQQ'
+  const navigation=grouped?available.flatMap(tab=>{
     if(tab[0]==='price-return')return [['return','Return']]
+    if(groupRisk&&tab[0]==='calculator')return []
     return isReturn(tab[0])?[]:[tab]
   }):tabs
   const subtitles:Partial<Record<string,string>>={
     compare,
     return:returnTabs.map(([,label])=>label).join(', '),
+    risk:groupRisk?riskTabs.map(([,label])=>label).join(', '):undefined,
     'strategy-lab':'Backtest, Optimizer, Monte\u00a0Carlo',
+    'trading-lab':'Crossovers, Cup with handle',
   }
   const prefix=symbol.toLowerCase()+'-'
   const [active,select]=useState('holdings')
   const [returnKey,selectReturn]=useState('price-return')
+  const [riskKey,selectRisk]=useState('risk')
+  const destinations:Partial<Record<string,string>>={return:returnKey,risk:groupRisk?riskKey:'risk'}
   // Defer loading until first use, then preserve edits across tab switches.
   const [labOpened,openLab]=useState(false)
-  function setActive(key:string){
+  const [tradingOpened,openTrading]=useState(false)
+  const setActive=useCallback((key:string)=>{
     if(key==='strategy-lab')openLab(true)
+    if(key==='trading-lab')openTrading(true)
     if(isReturn(key))selectReturn(key)
+    if(groupRisk&&isRiskTool(key))selectRisk(key)
     select(key)
-  }
+  },[groupRisk])
   // Keep the original article's nested links (including the three-fund charts)
   // addressable from other pages, search results, and browser history.
   useEffect(()=>{
@@ -82,7 +96,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
       cancelAnimationFrame(frame)
       window.removeEventListener('hashchange',follow)
     }
-  },[prefix])
+  },[prefix,setActive])
 
   const quick=useResearchTabs(key=>{
     const board=document.getElementById(prefix+'return-measures')!
@@ -94,21 +108,27 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
       board.scrollIntoView({block:'start',behavior:'instant'})
     setActive(key.slice(prefix.length))
   },prefix+active)
+  function subTabs(name:string,items:string[][],visible:boolean){
+    return <div className="tq-return-tabs" role="navigation" aria-label={symbol+' '+name}
+      hidden={!visible} style={{gridTemplateColumns:'repeat('+items.length+',minmax(0,1fr))'}} {...quick.nav}>
+      {items.map(([key,label])=><a key={key} {...quick.link(prefix+key)}>{label}</a>)}
+    </div>
+  }
   return (
     <div className="tq-board" id={prefix+'return-measures'}>
       <nav className="tq-nav" aria-label={symbol+' research'} {...quick.nav}>
-        {navigation.map(([key,label])=><a key={key} {...quick.link(prefix+(key==='return'?returnKey:key))}>
+        {navigation.map(([key,label])=><a key={key} {...quick.link(prefix+(destinations[key]??key))}>
           {subtitles[key]?<b className="tq-tab-label">{label}<small>{subtitles[key]}</small></b>:label}
           {key==='video'?<span>{videoCount}</span>:<span aria-hidden="true">›</span>}</a>)}
       </nav>
       <div className="dow-adjust tq-panels">
         {['risk','options','drawdown','recovery','dividend-adjusted-return','inflation-adjusted-return'].includes(active)&&<style>{measureStyles}</style>}
-        {grouped&&<div className="tq-return-tabs" role="navigation" aria-label={symbol+' return type'} hidden={!isReturn(active)} {...quick.nav}>
-          {returnTabs.map(([key,label])=><a key={key} {...quick.link(prefix+key)}>{label}</a>)}
-        </div>}
-        {tabs.map(([key])=><div key={key} data-tqqq-panel={key} hidden={active!==key}>
+        {grouped&&subTabs('return type',returnTabs,isReturn(active))}
+        {groupRisk&&subTabs('risk tools',riskTabs,isRiskTool(active))}
+        {available.map(([key])=><div key={key} data-tqqq-panel={key} hidden={active!==key}>
           {key==='video'?videos(active==='video'):key==='strategy-lab'?
-            <section id={prefix+key} aria-label={symbol+' strategy lab'}><span id={prefix+'custom-backtest'}/>{labOpened&&panels[key]}</section>:panels[key]}
+            <section id={prefix+key} aria-label={symbol+' strategy lab'}><span id={prefix+'custom-backtest'}/>{labOpened&&panels[key]}</section>:
+            key==='trading-lab'?<section id={prefix+key} aria-label={symbol+' trading lab'}>{tradingOpened&&panels[key]}</section>:panels[key]}
         </div>)}
       </div>
     </div>
