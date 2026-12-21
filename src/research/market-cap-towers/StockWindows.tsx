@@ -1,133 +1,102 @@
-import { baseline, snapshots, type Snapshot } from './snapshots'
+import { CsvButton } from './CsvDownloads'
 import { previousRank } from './Turnover'
+import { dateLabel, daysLabel, historyLink, market, percent, ranking, years, type Period } from './history'
 
-// Derived cumulative percentages, rounded only after compounding the published
-// calendar returns. Key by historical name and year to avoid ticker reuse.
-const pairs: [number, string, string, number, number][] = [
-  [1969, "IBM", 'IBM', 167, -37.4],
-  [1969, "Standard Oil of New Jersey", 'XOM', -31.5, 35.6],
-  [1969, "General Electric", 'GE', -16.9, -0.7],
-  [1979, "IBM", 'IBM', 85.6, 141],
-  [1979, "Exxon", 'XOM', 133.5, 160.6],
-  [1979, "General Electric", 'GE', 87.8, 180.6],
-  [1979, "Standard Oil of California", 'CVX', 188.7, 16.8],
-  [1989, "Exxon", 'XOM', 191.3, 53.8],
-  [1989, "General Electric", 'GE', 166.2, 83.5],
-  [1989, "IBM", 'IBM', -8.8, -4.8],
-  [1989, "Philip Morris", 'MO', 403.3, 67.9],
-  [1989, "Merck", 'MRK', 454.2, 67.9],
-  [1989, "Bristol-Myers Squibb", 'BMY', 169, 27.6],
-  [1999, "Microsoft", 'MSFT', 1428, -48.4],
-  [1999, "General Electric", 'GE', 565.9, -21.5],
-  [1999, "Cisco Systems", 'CSCO', 2644.9, -63.9],
-  [1999, "Walmart", 'WMT', 572.6, -21.1],
-  [1999, "ExxonMobil", 'XOM', 209.4, 43.4],
-  [1999, "Intel", 'INTC', 940.9, -42.2],
-  [1999, "IBM", 'IBM', 512.6, -5.6],
-  [1999, "Citigroup", 'C', 730.6, 36.8],
-  [2009, "ExxonMobil", 'XOM', 46.7, 54.4],
-  [2009, "Microsoft", 'MSFT', 23.7, 73.8],
-  [2009, "Walmart", 'WMT', 10.1, 81.7],
-  [2009, "Apple", 'AAPL', 554.4, 287.2],
-  [2009, "Johnson & Johnson", 'JNJ', 15.6, 91.3],
-  [2009, "Procter & Gamble", 'PG', 23.6, 75.8],
-  [2009, "IBM", 'IBM', 43, 34.8],
-  [2009, "JPMorgan Chase", 'JPM', 24.4, 67.6],
-  [2009, "AT&T", 'T', 51.2, 72.8],
-  [2009, "General Electric", 'GE', -50, 96.5],
-  [2019, "Apple", 'AAPL', 189.5, 251.9],
-  [2019, "Microsoft", 'MSFT', 278.2, 179.5],
-  [2019, "Alphabet", 'GOOGL', 152.4, 183.7],
-  [2019, "Amazon", 'AMZN', 495.4, 137.4],
-  [2019, "Facebook", 'META', 163.1, 186.4],
-  [2019, "Berkshire Hathaway", 'BRK-B', 50.8, 100.1],
-  [2019, "JPMorgan Chase", 'JPM', 154.1, 98.7],
-  [2019, "Johnson & Johnson", 'JNJ', 60, 13.9],
-  [2019, "Visa", 'V', 196.8, 74.3],
-  [2019, "Walmart", 'WMT', 56.8, 145.8],
-]
-
-function ReturnValue({ value, scale, period }: { value?: number, scale: number, period: string }) {
-  const width = Math.abs(value ?? 0) / scale * 50
-  return <span className="win-value">
-    <span className="win-period">{period}</span>
-    {value === undefined ? <span aria-label="Unverified">—</span> : <>
-      <span>{value > 0 ? '+' : ''}{value.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>
-      <span aria-hidden="true" className="win-axis">
-        <i style={{ width: width + '%', left: (value < 0 ? 50 - width : 50) + '%',
-          background: value < 0 ? '#a84029' : 'var(--green)' }}/>
-      </span>
-    </>}
-  </span>
+function HistoryDate({date}: {date:string}) {
+  return <time dateTime={date}>{dateLabel(date)}</time>
 }
 
-export function StockWindows({ snapshot: { year, companies } }: { snapshot: Snapshot }) {
+function DeclineDates({period, side}: {period:Period, side:string}) {
+  return <li><strong>{side}</strong> · Peak <HistoryDate date={period.peak}/> · Low <HistoryDate date={period.trough}/> · {period.recovered
+    ? <>Recovered <HistoryDate date={period.recovered}/> ({daysLabel(period.underwaterDays)} below peak)</>
+    : 'Still below peak at the end of follow-up'}</li>
+}
+
+function Comparison({ period:w }: {period: Period}) {
+  return <>
+    <td className={w.gain<0 ? 'mh-loss' : 'mh-positive'}>{percent(w.gain)}</td>
+    <td className="mh-loss">{percent(w.drawdown)}</td>
+    <td>{daysLabel(w.recoveryDays)}
+      <small>{w.recovered ? <><HistoryDate date={w.recovered}/>{w.recovered > w.end && ' *'}</> : 'Pending'}</small>
+    </td>
+  </>
+}
+
+export function StockWindows({year}: {year:number}) {
+  const list = ranking(year)
+  const count = list.filter(r=>r.before).length
   const interim = year === 2026
-  const available = pairs.filter(([date]) => date === year)
-  const scale = Math.max(1, ...available.flatMap(([, , , a, b]) => [Math.abs(a), Math.abs(b)]))
-  const date = interim ? 'December 4, 2026' : 'December ' + year
-  return <div className="win-panel" id={'returns-' + year}>
-    <table className="win-grid">
-      <caption>{date} · Top 10 U.S. companies by market cap</caption>
+  return <div className="mh-list" id={'returns-'+year}>
+    <h3>{year} ranking · {count ? 'Five-year history' : 'Top 10 by market cap'}</h3>
+    {count ? <p>Recovery starts at the lowest close. * Recovered after the five-year period. Select a company to see its chart.</p>
+      : <p>Complete daily stock histories are unavailable for this ranking. The <a href={'#history-'+year+'-0'}>Dow chart</a> shows the broader market.</p>}
+    <table className={'mh-table' + (count ? ' mh-full' : '')}>
+      <caption>Top 10 U.S. companies on <HistoryDate date={list[0].rankDate}/>{count>0 && ' · ' + count + ' of 10 with daily history'}</caption>
       <thead><tr>
-        <th scope="col">Company ranking</th>
-        <th scope="col">Market cap</th>
-        <th scope="col">5-year returns
-          {!interim && <span className="win-split win-labels">
-            <span>Before <span>{year - 5}–{year}</span></span>
-            <span>After <span>{year}–{year + 5}</span></span>
-          </span>}
-        </th>
+        <th scope="col">Rank &amp; company</th>
+        {count ? <><th scope="col">5 years</th><th scope="col">Return</th><th scope="col">Max drop</th><th scope="col">Recovery</th></>
+          : <th scope="col">Market cap</th>}
       </tr></thead>
-      <tbody>{companies.map(([name, value], i) => {
-        const row = available.find(([, company]) => company === name)
-        const symbol = row?.[2]
-        const prior = previousRank(year, name)
-        return <tr key={name}>
-          <th scope="row">
-            <span className="win-company">{i + 1}. {name}</span>
-            {symbol && <> <a href={'https://totalrealreturns.com/n/' + (symbol === 'WMT' ? 'WMT,MSFT' : symbol)}
-              aria-label={'Return source for ' + name + ' (' + symbol + ')'}>{symbol}</a></>}
-            {prior !== undefined && <small className="win-prior">{prior ? '#' + prior : 'Outside top 10'} in {year - 10}</small>}
+      {list.map(row=>{
+        const {name, rank, before, after} = row
+        const prior = previousRank(year,name)
+        return <tbody key={name}><tr>
+          <th scope="rowgroup" rowSpan={before ? 2 : 1}>
+            {before ? <a href={historyLink(row)}>{rank}. {name} ↗</a> : rank+'. '+name}
+            <small>{count>0 && row.cap}{count>0 && prior!==undefined && ' · '}
+              {prior!==undefined && <>{prior ? '#'+prior : 'Outside top 10'} in {year-10}</>}
+            </small>
           </th>
-          <td>{value}</td>
-          <td>{interim ? <span className="win-pending">Pending</span> : <span className="win-split">
-            <ReturnValue period="Before" value={row?.[3]} scale={scale}/>
-            <ReturnValue period="After" value={row?.[4]} scale={scale}/>
-          </span>}</td>
+          {!count ? <td>{row.cap}</td> : before ?
+            <><th scope="row">Before</th><Comparison period={before}/></> :
+            <td colSpan={4} className="mh-missing">{interim ? 'Less than 5 years of public history' : 'Daily history unverified'}</td>}
         </tr>
-      })}</tbody>
+        {before && <tr><th scope="row">After</th>{after ? <Comparison period={after}/> :
+          <td colSpan={3} className="mh-missing">Pending · December 2031</td>}</tr>}
+        </tbody>
+      })}
     </table>
-    {interim ? <p>This is an interim ranking. The five-year follow-up ends in December 2031.</p> :
-      <p>{available.length} of 10 return pairs available. {available.length < 10 && 'A dash means unverified. '}
-        {available.length > 0 && 'Returns include reinvested dividends. Select a ticker for its source. '}
-        <a href="#return-method" onClick={() => document.getElementById('return-method')?.setAttribute('open', '')}>Return method</a>
-        {year !== 1929 && <> · <a href="#turnover">Compare rankings</a></>}
-      </p>}
+    <details className="mh-dates-list">
+      <summary>Peak, low and recovery dates for {count ? 'the ' + year + ' ranking' : 'the Dow in the ' + year + ' study'}</summary>
+      <p>Each period starts with a new peak. The dates trace its worst decline and how long it took to regain that peak.</p>
+      {[...list, market(year)].map(row => row.before && <div key={row.rank}>
+        <a href={historyLink(row)}>{row.name}{!row.rank && ' (price index)'} ↗</a>
+        <ul>
+          <DeclineDates period={row.before} side={'5 years before ' + year}/>
+          {row.after && <DeclineDates period={row.after} side={'5 years after ' + year}/>}
+        </ul>
+      </div>)}
+    </details>
+    <div className="mh-table-actions">
+      <CsvButton file={year}>Download {year} CSV ↓</CsvButton>
+      <a href="#five-year-returns">Back to the charts ↑</a>
+    </div>
   </div>
 }
 
-const snapshotsForGuide = [baseline, ...snapshots].filter(row => row.year <= 2019)
-  .map(({ year }) => [year, pairs.filter(([date]) => date === year).length])
-
 export function ReturnGuide() {
-  return <section className="win-guide" id="five-year-returns">
-    <span className="tower-year">Shareholder returns · 1929–2019</span>
-    <h2>How did the top ten perform before and after each ranking?</h2>
-    <p>All ten companies on the 2019 list gained over the next five years. Their results ranged from <strong>+13.9% for Johnson &amp; Johnson</strong> to <strong>+251.9% for Apple</strong>. Amazon led the five years before the ranking at +495.4%. It gained another 137.4% in the five years after.</p>
-    <p>The 1999 list tells a different story. Cisco gained 2,644.9% in the five years ending that December, then lost 63.9% through December 2004. Six of the eight companies with complete pairs lost money in the second period.</p>
-    <nav aria-label="Five-year returns by ranking year">
-      {snapshotsForGuide.map(([year, count]) => <a key={year} href={'#returns-' + year}>{year} <small>{count}/10</small></a>)}
+  const paired = years.flatMap(ranking).filter(r => r.after)
+  const late = paired.filter(r => r.after?.recovered && r.after.recovered > r.after.end)
+  return <section className="win-guide" id="history-findings">
+    <span className="tower-year">What the rankings reveal</span>
+    <h2>Did a big gain mean a smooth ride?</h2>
+    <p>In <strong>{late.length} of {paired.length} historical cases</strong>, the stock regained the peak preceding its worst post-ranking drop only after the five-year window ended. The same company can appear in several rankings.</p>
+    <p>Six of the eight companies we could track from 1999 lost money over the next five years. Only ExxonMobil and Citigroup had recovered from their worst declines by the end of 2004. <a href="#history-1999-3">Cisco Systems</a> fell 89.3% from its March 2000 peak. With dividends reinvested, it regained that peak in August 2021.</p>
+    <p>All ten 2019 leaders gained through 2024. <a href="#history-2019-5">Facebook, now Meta</a>, gained 186.4% over those five years, even after falling 76.7% from its high. It took 442 days from the low to regain that peak. <a href="#history-2019-1">Apple</a> gained 251.9% with a 31.4% drawdown and a 74-day recovery.</p>
+    <nav aria-label="Company tables by decade">
+      {years.map(year => <a key={year} href={'#returns-'+year}>{year} <small>{ranking(year).filter(r=>r.before).length}/10</small></a>)}
     </nav>
-    <p>The counts show how many companies have both five-year returns. We verified <strong>41 of 100 entries</strong>, including all ten in 2009 and 2019. We could not verify complete pairs for 1929 through 1959.</p>
-    <a download href="/research-media/market-cap-towers/TNI-five-year-returns.csv">Download all 100 rows with dates and sources (CSV)</a>
+    <p>The counts show how many stocks have daily histories. We have both periods for <strong>41 of 100 historical entries</strong> and the earlier five years for eight companies in the interim 2026 ranking. For 1929 through 1959, only the Dow price index has complete coverage here.</p>
+    <CsvButton>Download the rankings, returns, drawdowns and recovery dates (CSV)</CsvButton>
     <details id="return-method">
-      <summary>Return calculation, data sources and limitations</summary>
-      <p>For each December ranking, we measure five years ending at that close and five beginning there. For 1929 the windows run from December 1924 to December 1929 and December 1929 to December 1934. For 2019 we compound calendar years 2015–2019 and 2020–2024 separately.</p>
-      <p>We multiply the five annual growth factors (1 + annual return as a decimal), subtract one and express the result as a percentage. We use nominal total returns with dividends reinvested, before fees and taxes. Values are cumulative. Annual inputs are rounded by the provider. In each table, bars use one scale for both periods. Losses extend left and gains extend right. Market capitalization does not measure shareholder return.</p>
-      <p>Annual figures come from <a href="https://totalrealreturns.com/">Total Real Returns</a>. Each linked ticker opens its series. Use the WMT column for Walmart. We cross-checked available overlapping years against TNI’s adjusted-close data for Apple, Microsoft, Alphabet, Amazon, Johnson &amp; Johnson and JPMorgan Chase.</p>
-      <p>We follow the provider’s continuous series through renames, mergers and distributions. XOM covers Jersey Standard and Exxon, CVX covers Standard Oil of California, MO covers Philip Morris and META covers Facebook. We use Alphabet Class A and Berkshire Class B. BMY and C include predecessor histories. The 2009 AT&amp;T row uses the <a href="https://investors.att.com/stockholder-services/cost-basis-guide/events">SBC series</a>, which cannot stand in for the earlier AT&amp;T.</p>
-      <p>Missing pairs include delisted stocks, ambiguous successors and histories too short for either window. Excluding these can bias comparisons. The ranking selects companies after the first five years, so the earlier gains are descriptive. The comparison cannot establish whether entering the top ten changed later returns.</p>
+      <summary>How we calculate returns, drawdowns and recovery</summary>
+      <p>For each year-end ranking, we take the final trading close of December and the closes five calendar years earlier and later. Both windows include the ranking close. The interim ranking uses December 4, 2026, and the last session on or before December 4, 2021. Its five-year follow-up is pending.</p>
+      <p>Stock results use <a href="https://help.yahoo.com/kb/SLN28256.html">Yahoo Finance adjusted closes</a> in U.S. dollars, including adjustments for splits and distributions. The total return is the ending adjusted close divided by the starting one, minus one. It is cumulative, before taxes and trading costs. The separate <a href="/100-years-dow-jones-industrial-average-djia-events-history-chart/">Dow Jones Industrial Average</a> series measures price changes only and never replaces a missing stock.</p>
+      <p>For each session we divide the close by the highest close so far in that window and subtract one. The most negative value is the maximum drawdown. We use the last matching high before that low and the first subsequent close at or above the high. A new window resets the high. Calculations use daily observations, even though charts condense the path to month ends and event dates.</p>
+      <p>Recovery runs from the trough back to the previous peak. Total time below peak runs from peak to recovery. Both use calendar days. We follow the same peak beyond year five through December 4, 2026, marking any later recovery separately. Later prices never change the five-year return or drawdown. Reinvested dividends can shorten the wait compared with a price-only chart.</p>
+      <p>The <CsvButton file="legacy">earlier annual-return file</CsvButton> compounded rounded calendar returns from <a href="https://totalrealreturns.com/">Total Real Returns</a>. This edition uses one daily series for every stock metric. Provider adjustments can produce material differences in older periods, especially the 1969 ranking and Bristol-Myers Squibb in 1989.</p>
+      <p>We follow the provider’s historical series through renames and corporate actions. XOM covers Jersey Standard and Exxon, CVX covers Standard Oil of California, MO covers Philip Morris, and META covers Facebook. We use Alphabet Class A and Berkshire Class B. BMY and C include predecessors. The 2009 AT&amp;T series follows <a href="https://investors.att.com/stockholder-services/cost-basis-guide/events">SBC</a> and is unsuitable for earlier AT&amp;T rankings.</p>
+      <p>Delisted companies, ambiguous successors and incomplete histories are excluded from performance calculations. These gaps can bias comparisons. The rankings are snapshots, so earlier gains describe companies selected at the end of that period. They do not tell us whether joining the top ten caused later performance.</p>
     </details>
   </section>
 }

@@ -1,3 +1,4 @@
+import { CsvButton } from './CsvDownloads'
 import { baseline, snapshots } from './snapshots'
 
 // One-step matches only. Do not trace acquisitions or spin-offs across multiple decades.
@@ -32,7 +33,7 @@ export function Turnover() {
       <p>Eight of the ten companies on the 1939 list appeared again in 1949. Only three of the 1989 leaders made the 1999 list. General Electric and IBM kept their places in the group. We counted ExxonMobil as Exxon’s successor.</p>
       <p>Across all nine comparisons, <strong>51 of 90 entries (56.7%)</strong> appeared on both lists. The other <strong>39 (43.3%)</strong> were absent a decade later. A company can lose its place even as its market value grows.</p>
       <p>In 2009, for example, ExxonMobil led at $322.7 billion. By 2019, even the smallest company on the list, Walmart, was worth $337 billion.</p>
-      <a href="/research-media/market-cap-towers/TNI-top-ten-turnover-1929-2019.csv" download>Download all 90 company comparisons (CSV)</a>
+      <CsvButton file="turnover">Download all 90 company comparisons (CSV)</CsvButton>
     </div>
     <div>
       <h3>Companies in both rankings, out of ten</h3>

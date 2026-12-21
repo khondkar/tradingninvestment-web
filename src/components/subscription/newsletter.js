@@ -294,6 +294,12 @@ import { prepareTrial } from './trialFrame.js'
     }
   }
 
+  // A reader has opened the article's dedicated Kit signup dialog.
+  document.addEventListener('tni:csv-signup', () => {
+    seen = true
+    clearTimeout(timer)
+    removeSlide()
+  })
   document.addEventListener('input', event => {
     const form = event.target.form
     const where = placement(form)

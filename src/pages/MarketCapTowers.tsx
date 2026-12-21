@@ -1,4 +1,6 @@
 import { StockWindows, ReturnGuide } from '../research/market-cap-towers/StockWindows'
+import { HistoryExplorer } from '../research/market-cap-towers/HistoryExplorer'
+import { CsvDownloads, CsvButton } from '../research/market-cap-towers/CsvDownloads'
 import { Turnover } from '../research/market-cap-towers/Turnover'
 import { useEffect } from 'react'
 import { kamalResearchAuthor as author } from '../research/author'
@@ -29,7 +31,7 @@ function TowerFigure({ snapshot }: { snapshot: Snapshot }) {
         </div>
       </figcaption>
     </figure>
-    <StockWindows snapshot={snapshot}/>
+    <StockWindows year={year}/>
   </div>
 }
 
@@ -41,23 +43,29 @@ export default function MarketCapTowers() {
     document.querySelectorAll<HTMLMetaElement>('meta[property="og:title"], meta[name="twitter:title"]')
       .forEach(tag => { tag.content = article.title })
   }, [])
-  return <main className="tower-story"><style>{styles}</style><article className="tower-shell">
+  return <main className="tower-story"><style>{styles}</style><article className="tower-shell"><CsvDownloads>
     <header className="tower-head">
       <a className="tower-category" href="/research/market-history/topics/history/">Market History</a>
-      <h1>{article.title.split(/(Each Decade|Market Cap|5-Year Returns|\(\d{4}–\d{4}\))/g).map((part, i) =>
-        i % 2 ? <span key={i}>{part}</span> : part
-      )}</h1>
-      <p className="tower-deck">Five of the ten leaders in 2009 made the list again in 2019. All ten companies in the 2009 ranking delivered positive returns through 2014. Explore who held a place at the top and what shareholders earned.</p>
-      <p className="tower-byline">By <a href={author.url} rel="author">{author.name}</a> <span>·</span> <time dateTime={article.publishedAt}>December 8, 2026</time> · Updated <time dateTime={article.modifiedAt}>December 15, 2026</time></p>
-      <nav className="tower-tools" aria-label="TNI market tools">
-        <a href="#turnover">Compare rankings</a>
-        <a href="#film">Watch video</a>
-        <a href="#five-year-returns">Five-year returns</a>
-        <a href="#year-1929">See the rankings</a>
-        <a href="https://app.tradingninvestment.com/prediction-lab">TNI Prediction Lab</a>
-        <a href="https://app.tradingninvestment.com/live/news">TNI News Agent</a>
-      </nav>
+      <h1>{article.title.replace('Market Cap', 'Market\u00a0Cap')}</h1>
+      <p className="tower-deck">Compare returns, maximum drawdowns and recovery times in the five years before and after each ranking.</p>
+      <div className="mh-publication">
+        <p className="tower-byline">By <a href={author.url} rel="author">{author.name}</a> <span>·</span> <time dateTime={article.publishedAt}>December 8, 2026</time> · Updated <time dateTime={article.modifiedAt}>December 21, 2026</time></p>
+        <CsvButton className="mh-download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+          </svg>
+          Download all data (CSV)
+        </CsvButton>
+      </div>
     </header>
+    <HistoryExplorer />
+    <nav className="tower-tools" aria-label="Article sections">
+      <a href="#year-1929">Rankings by decade</a>
+      <a href="#turnover">Compare rankings</a>
+      <a href="#film">Watch video</a>
+      <a href="#history-findings">Key findings</a>
+    </nav>
+    <ReturnGuide />
     <figure className="tower-video" id="film">
       <iframe src={marketCapEmbedUrl} title="Watch the most valuable U.S. companies by decade, 1920–2026"
         width="960" height="540" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
@@ -67,14 +75,15 @@ export default function MarketCapTowers() {
         <a href={marketCapVideoUrl} target="_blank" rel="noopener">Watch on YouTube ↗</a>
       </figcaption>
     </figure>
-    <ReturnGuide />
     <Turnover />
     <nav className="tower-reading" aria-label="Related research">
-      <strong>Related research</strong>
+      <strong>Related research and tools</strong>
       <ul>
         <li><a href="/stock-market-historical-returns/">Dow Jones historical returns by year</a></li>
         <li><a href="/100-years-dow-jones-industrial-average-djia-events-history-chart/">100 years of Dow Jones history</a></li>
         <li><a href="/average-stock-market-return/">Average stock market return</a></li>
+        <li><a href="https://app.tradingninvestment.com/prediction-lab">TNI Prediction Lab</a></li>
+        <li><a href="https://app.tradingninvestment.com/live/news">TNI News Agent</a></li>
       </ul>
     </nav>
     <div className="tower-baseline" id="year-1929">
@@ -107,5 +116,5 @@ export default function MarketCapTowers() {
         </footer>
       </div>
     </div>
-  </article></main>
+  </CsvDownloads></article></main>
 }

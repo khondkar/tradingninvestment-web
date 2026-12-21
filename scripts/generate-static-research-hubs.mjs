@@ -18,6 +18,7 @@ let payday
 let paydaySocial
 let paydayVideo
 let marketCap
+let marketHistory
 let nasdaqOpen
 let january
 let januaryVideo
@@ -39,6 +40,7 @@ try {
   App = appModule.default
   await appModule.prepareApp('/research/archive/')
   marketCap = (await vite.ssrLoadModule('/src/research/market-cap-towers/publication.ts')).marketCapPublication
+  marketHistory = await vite.ssrLoadModule('/src/research/market-cap-towers/history.ts')
   await appModule.prepareApp(marketCap.path)
   nasdaqOpen = await vite.ssrLoadModule('/src/research/nasdaq-dec7/publication.ts')
   await appModule.prepareApp(nasdaqOpen.nasdaqOpenPublication.path)
@@ -197,8 +199,22 @@ const nasdaqHead = `<title>${escape(nasdaqArticle.title)}</title><link rel="cano
 <script type="application/ld+json">${JSON.stringify(nasdaqSchema)}</script>`
 const marketCapUrl = origin + marketCap.path
 const marketCapImage = origin + marketCap.image
+const marketData = {
+  '@context': 'https://schema.org', '@type': 'Dataset', '@id': marketCapUrl + '#dataset',
+  name: marketCap.title + ' — Five-year returns, drawdowns and recovery',
+  description: 'Ten leading U.S. companies at each of 11 market cap rankings from 1929 to 2026. Includes market values, five-year returns before and after each ranking, maximum drawdowns and recovery dates where available. The Dow price index is reported separately.',
+  url: marketCapUrl, dateModified: marketCap.modifiedAt, inLanguage: 'en-US',
+  creator: { '@type': 'Person', name: author.name, url: origin + author.url },
+  publisher: { '@type': 'Organization', name: 'TradingNInvestment', url: origin },
+  temporalCoverage: marketHistory.market(marketHistory.years[0]).before.start + '/' + marketHistory.cutoff,
+  spatialCoverage: 'United States',
+  variableMeasured: ['Market capitalization (USD)', 'Five-year return (%)', 'Maximum drawdown (%)',
+    'Peak date', 'Trough date', 'Recovery date', 'Days from trough to recovery', 'Days below peak'],
+  conditionsOfAccess: 'The article and charts are public. CSV downloads require a free TNI newsletter signup.',
+}
 const marketCapSchema = {
   '@context': 'https://schema.org', '@type': 'BlogPosting',
+  mainEntity: { '@id': marketData['@id'] },
   headline: marketCap.title, description: marketCap.description, mainEntityOfPage: marketCapUrl,
   datePublished: marketCap.publishedAt, dateModified: marketCap.modifiedAt, image: marketCapImage, inLanguage: 'en-US',
   author: { '@type': 'Person', name: author.name, url: origin + author.url },
@@ -211,7 +227,8 @@ const marketCapHead = `<title>${escape(marketCap.title)}</title><link rel="canon
 <meta property="article:published_time" content="${marketCap.publishedAt}"><meta property="article:modified_time" content="${marketCap.modifiedAt}"><meta property="og:image" content="${marketCapImage}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${marketCapImage}">
 <meta name="twitter:title" content="${escape(marketCap.title)}"><meta name="twitter:description" content="${escape(marketCap.description)}">
-<script type="application/ld+json">${JSON.stringify(marketCapSchema)}</script>`
+<script type="application/ld+json">${JSON.stringify(marketCapSchema)}</script>
+<script type="application/ld+json">${JSON.stringify(marketData)}</script>`
 for (const [route, head, marker] of [
   [marketCap.path, marketCapHead, 'The 1929 starting line'],
   [nasdaqArticle.path, nasdaqHead, 'Three Nasdaq levels to watch into the close'],
@@ -222,6 +239,13 @@ for (const [route, head, marker] of [
 ]) {
   const markup = renderToString(React.createElement(App, { pathname: route }))
   if (!markup.includes(marker)) throw new Error('Missing research article markup for ' + route)
+  if (route === marketCap.path) {
+    if ((markup.match(/<tbody>/g) ?? []).length !== marketHistory.years.length * 10 ||
+        (markup.match(/class="mh-dates-list"/g) ?? []).length !== marketHistory.years.length ||
+        /href="[^"]*\.csv"/.test(markup)) {
+      throw new Error('Check market-cap ranking tables, recovery dates and CSV signup controls')
+    }
+  }
   const page = template.replace(/<title>[\s\S]*?<\/title>/gi, '')
     .replace(/<meta\b[^>]*\b(?:name|property)=["'](?:description|og:[^"']+|twitter:[^"']+)["'][^>]*>/gi, '')
     .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
