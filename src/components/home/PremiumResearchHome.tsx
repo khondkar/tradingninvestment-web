@@ -781,9 +781,9 @@ export default function PremiumResearchHome() {
         <section id="subscribe">
           <div className="card newsletter" id="tni-sitewide-email">
             <div>
-              <h2 className="s">Get TNI research by email</h2>
+              <h2 className="s">Get the recovery report</h2>
               <p className="sub">
-                Stock and ETF research plus a free CSV of annual market returns.
+                Compare 10 stocks, ETFs and indexes. Get TNI research by email. Unsubscribe anytime.
               </p>
             </div>
             <form
@@ -802,7 +802,7 @@ export default function PremiumResearchHome() {
                 required
               />
               <button className="btn" type="submit">
-                Subscribe &amp; get the CSV
+                Subscribe free →
               </button>
             </form>
           </div>

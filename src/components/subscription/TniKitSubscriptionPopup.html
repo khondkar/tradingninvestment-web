@@ -1,21 +1,25 @@
-<aside class="tni-kit-slide" aria-labelledby="tni-kit-heading">
+<aside class="tni-kit-slide" data-market="{{key}}" aria-labelledby="tni-kit-heading">
   <button type="button" class="tni-kit-close" aria-label="Close email signup">
     <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
   </button>
-  <div class="tni-kit-brand">
-    <svg width="22" height="22" fill="none" viewBox="0 0 28 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l8-9 5 5 9-11M18 6h7v7"/></svg>
-    TNI Research
-  </div>
-  <h2 id="tni-kit-heading">{{years}} years of market returns</h2>
-  <p class="tni-kit-pitch">Subscribe to our free stock and ETF research and get annual price returns in one CSV.</p>
+  <button class="tni-kit-teaser" type="button" aria-expanded="false" aria-controls="tni-kit-details">
+    <span>{{asset}} fell {{decline}}. How long to recover?</span>
+    <b>Free recovery report →</b>
+  </button>
+  <div id="tni-kit-details">
+  <div class="tni-kit-brand">TNI Research <span>·</span> {{asset}}</div>
+  <h2 id="tni-kit-heading">How long to get back to $10,000?</h2>
   <div class="tni-kit-coverage">
-    <span>Dow<b>1921–{{last}}</b></span>
-    <span>S&amp;P 500<b>1928–{{last}}</b></span>
-    <span>Nasdaq<b>1972–{{last}}</b></span>
+    <div><strong>$10,000</strong><span>{{peak}} peak</span></div>
+    <div class="tni-kit-loss">↘ {{decline}}</div>
+    <div><strong>{{amount}}</strong><span>{{low}} low</span></div>
   </div>
+  <p class="tni-kit-pitch">Test your own amount against {{count}} historical declines. Compare recovery times across {{markets}} stocks, ETFs and indexes.</p>
+  <p class="tni-kit-basis">Historical prices · Dividends excluded</p>
   <form action="https://app.kit.com/forms/10046716/subscriptions" method="post" target="_blank" rel="noopener" data-uid="8f25beaeb4">
     <input type="email" name="email_address" aria-label="Email address" autocomplete="email" placeholder="Your email address" maxlength="254" required>
-    <button type="submit">Subscribe &amp; get the CSV <span aria-hidden="true">→</span></button>
+    <button type="submit">Get the free recovery report <span aria-hidden="true">→</span></button>
   </form>
-  <small>Free newsletter. Unsubscribe anytime.</small>
+  <small>Get new TNI backtests by email. Unsubscribe anytime.</small>
+  </div>
 </aside>

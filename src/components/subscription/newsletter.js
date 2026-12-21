@@ -5,7 +5,9 @@ import { prepareTrial } from './trialFrame.js'
   const template = document.getElementById('tni-email-dialog-template')
   if (!template) return
   const kitAction = 'https://app.kit.com/forms/10046716/subscriptions'
-  const download = '/data/tni-annual-price-returns.csv'
+  const market = template.content.querySelector('[data-market]').dataset.market
+  const report = '/data/tni-recovery-report.html?asset=' + encodeURIComponent(market)
+  const compact = window.matchMedia('(max-width: 900px)')
   const shownKey = 'tni-newsletter-view'
   const pauseKey = 'tni-newsletter-pause-until'
   const day = 86400000
@@ -15,9 +17,11 @@ import { prepareTrial } from './trialFrame.js'
   const offers = new WeakMap()
   let slide, priorFocus, timer
   let seen = false
+  let visibleAt = document.hidden ? null : performance.now()
+  let elapsed = 0
 
   function track(step, placement = 'popup', reason) {
-    const params = { placement, offer: 'annual_returns', ...(reason ? { reason } : {}) }
+    const params = { placement, offer: 'recovery_report', market, ...(reason ? { reason } : {}) }
     const event = 'newsletter_' + step
     if (typeof window.gtag === 'function') window.gtag('event', event, params)
     else (window.dataLayer ??= []).push({ event, ...params })
@@ -69,13 +73,33 @@ import { prepareTrial } from './trialFrame.js'
       return
     }
     if (paused() || document.hidden) return
-    const delay = window.scrollY >= 160 ? 8000 : 18000
-    const wait = delay - performance.now()
+    // Leave the first screen alone. Time spent in a background tab does not count.
+    if (window.scrollY < 320 || visibleAt === null) return
+    const wait = 20000 - elapsed - (performance.now() - visibleAt)
     if (wait > 0 || competing || document.activeElement?.matches('input,textarea,select,[contenteditable="true"]')) {
       timer = setTimeout(check, wait > 0 ? wait : 1500)
       return
     }
     slide = template.content.firstElementChild.cloneNode(true)
+    const teaser = slide.querySelector('.tni-kit-teaser')
+    const details = slide.querySelector('#tni-kit-details')
+    const folded = compact.matches || !!document.querySelector('.tq-board:hover')
+    teaser.hidden = !folded
+    details.hidden = folded
+    if (folded) {
+      slide.setAttribute('aria-label', 'Free recovery report')
+      slide.removeAttribute('aria-labelledby')
+    }
+    teaser.addEventListener('click', () => {
+      teaser.setAttribute('aria-expanded', 'true')
+      teaser.hidden = true
+      details.hidden = false
+      slide.removeAttribute('aria-label')
+      slide.setAttribute('aria-labelledby', 'tni-kit-heading')
+      slide.querySelector('input').focus({ preventScroll: true })
+      track('expand')
+      track('view')
+    })
     slide.querySelector('.tni-kit-close').addEventListener('click', () => removeSlide(true))
     slide.addEventListener('focusin', event => {
       if (event.relatedTarget instanceof HTMLElement && !slide.contains(event.relatedTarget)) {
@@ -85,7 +109,7 @@ import { prepareTrial } from './trialFrame.js'
     document.body.appendChild(slide)
     seen = true
     try { sessionStorage.setItem(shownKey, '1') } catch { /* Session only. */ }
-    track('view')
+    track(folded ? 'teaser_view' : 'view')
   }
 
   function placement(form) {
@@ -156,18 +180,35 @@ import { prepareTrial } from './trialFrame.js'
     return entry
   }
 
+  function showReport(box, where) {
+    const link = nextStep(box, 'Open my recovery report →', report)
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.addEventListener('click', () => track('report_open', where))
+    const files = document.createElement('div')
+    files.className = 'tni-files'
+    for (const [text, path, kind] of [
+      ['Drawdowns CSV', '/data/tni-drawdowns.csv', 'drawdowns'],
+      ['Annual returns CSV', '/data/tni-annual-price-returns.csv', 'annual_returns'],
+    ]) {
+      const file = document.createElement('a')
+      file.textContent = text
+      file.href = path
+      file.download = ''
+      file.addEventListener('click', () => track('download_click', where, kind))
+      files.appendChild(file)
+    }
+    box.appendChild(files)
+  }
+
   async function subscribe(form, where) {
     const box = responseBox(form)
     const submit = form.querySelector('button[type="submit"]')
     const email = form.elements.namedItem('email_address')
     const original = submit.textContent
     const data = new FormData(form)
-    // A slow newsletter provider must never delay the optional password offer.
-    prepareOffer(form, where).show(email.value.trim())
-    if (where === 'popup') {
-      slide.querySelector('.tni-kit-coverage').hidden = true
-      slide.querySelector('.tni-kit-pitch').hidden = true
-    }
+    const address = email.value.trim()
+    data.set('email_address', address)
     data.set('host', location.origin + location.pathname)
     inFlight.add(form)
     submit.disabled = true
@@ -207,6 +248,8 @@ import { prepareTrial } from './trialFrame.js'
         const verify = nextStep(box, 'Continue with Kit ↗', url)
         verify.rel = 'noopener noreferrer'
         verify.target = '_blank'
+        verify.addEventListener('click', () => track('verification_click', where))
+        showReport(box, where)
         return
       }
       if (result.status !== 'success') throw new Error('No confirmation')
@@ -215,19 +258,31 @@ import { prepareTrial } from './trialFrame.js'
       form.hidden = true
       form.reset()
       if (where === 'popup' && slide?.contains(form)) {
-        slide.querySelector('h2').textContent = 'Your returns table is ready'
-        slide.querySelector('.tni-kit-pitch').hidden = true
+        slide.querySelector('h2').textContent = 'Your recovery report is ready'
+        for (const el of slide.querySelectorAll('.tni-kit-coverage,.tni-kit-pitch,.tni-kit-basis,small')) el.hidden = true
+      } else if (where === 'footer') {
+        removeSlide()
       }
-      box.textContent = ''
-      const link = nextStep(box, 'Download the CSV ↓', download)
-      link.download = 'TNI-annual-price-returns.csv'
-      link.addEventListener('click', () => track('download_click', where))
+      box.textContent = 'Check your inbox for any confirmation email from TNI.'
+      showReport(box, where)
+      // Newsletter readers choose whether to share their email with Prediction Lab.
+      const trial = document.createElement('button')
+      trial.className = 'tni-optional-trial'
+      trial.type = 'button'
+      trial.textContent = 'Optional · Try Prediction Lab →'
+      trial.addEventListener('click', () => {
+        trial.remove()
+        track('trial_click', where)
+        prepareOffer(form, where).show(address)
+      }, { once: true })
+      box.appendChild(trial)
+      box.focus({ preventScroll: true })
     } catch {
       // No automatic second POST if Kit received the first one but the response was lost.
       fallback.add(form)
       track('error', where, 'unconfirmed')
       box.textContent = 'We couldn’t confirm your signup. Check your inbox or try again directly with Kit.'
-      nextStep(box, 'Download the returns table', download).download = 'TNI-annual-price-returns.csv'
+      showReport(box, where)
     } finally {
       clearTimeout(timeout)
       inFlight.delete(form)
@@ -238,19 +293,9 @@ import { prepareTrial } from './trialFrame.js'
     }
   }
 
-  document.addEventListener('focusin', event => {
-    const form = event.target.form
-    const where = placement(form)
-    if (where && !fallback.has(form)) prepareOffer(form, where)
-  })
   document.addEventListener('input', event => {
     const form = event.target.form
     const where = placement(form)
-    if (where && form.parentElement.querySelector('.tni-lab-offer:not([hidden])')) {
-      // A rejected newsletter address may be edited and submitted again.
-      offers.get(form)?.destroy()
-      offers.delete(form)
-    }
     if (where && !started.has(form)) {
       started.add(form)
       track('start', where)
@@ -270,7 +315,21 @@ import { prepareTrial } from './trialFrame.js'
   document.addEventListener('keydown', event => {
     if (!event.defaultPrevented && event.key === 'Escape') removeSlide(true)
   })
-  document.addEventListener('visibilitychange', check)
+  document.addEventListener('visibilitychange', () => {
+    if (visibleAt !== null) elapsed += performance.now() - visibleAt
+    visibleAt = document.hidden ? null : performance.now()
+    check()
+  })
+  const footer = document.getElementById('tni-sitewide-email')
+  if (footer && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .4)) {
+        track('view', 'footer')
+        observer.disconnect()
+      }
+    }, { threshold: .4 })
+    observer.observe(footer)
+  }
   window.addEventListener('pageshow', check)
   window.addEventListener('scroll', check, { passive: true })
   check()
