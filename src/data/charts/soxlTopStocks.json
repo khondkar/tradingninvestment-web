@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-22",
   "through": "2026-12-21",
   "baseline": "2025-12-31",
   "holdings": [
     {
       "ticker": "AVGO",
       "name": "BROADCOM INC",
-      "weight": 4.3938035525,
+      "weight": 4.5719502745,
       "base": 346.1,
       "date": "2026-06-02",
       "peak": 481.57,
@@ -18,7 +18,7 @@
     {
       "ticker": "AMD",
       "name": "ADVANCED MICRO DEVICES",
-      "weight": 4.3681386487,
+      "weight": 4.3774277456,
       "base": 214.16,
       "date": "2026-10-06",
       "peak": 649.42,
@@ -30,7 +30,7 @@
     {
       "ticker": "MU",
       "name": "MICRON TECHNOLOGY INC",
-      "weight": 4.2565379624,
+      "weight": 4.2980467868,
       "base": 285.41,
       "date": "2026-06-25",
       "peak": 1213.56,
@@ -42,7 +42,7 @@
     {
       "ticker": "INTC",
       "name": "INTEL CORP",
-      "weight": 3.6191829399,
+      "weight": 3.7086628435,
       "base": 36.9,
       "date": "2026-06-22",
       "peak": 140.94,
@@ -54,7 +54,7 @@
     {
       "ticker": "NVDA",
       "name": "NVIDIA CORP",
-      "weight": 3.3733093746,
+      "weight": 3.4387014563,
       "base": 186.5,
       "date": "2026-10-06",
       "peak": 239.24,
@@ -66,7 +66,7 @@
     {
       "ticker": "MRVL",
       "name": "MARVELL TECHNOLOGY INC",
-      "weight": 2.2022695814,
+      "weight": 2.237642888,
       "base": 84.98,
       "date": "2026-06-04",
       "peak": 316.43,
@@ -78,7 +78,7 @@
     {
       "ticker": "MPWR",
       "name": "MONOLITHIC POWER SYSTEMS INC",
-      "weight": 2.1285139895,
+      "weight": 2.1591532881,
       "base": 906.36,
       "date": "2026-06-03",
       "peak": 1689.89,
@@ -90,7 +90,7 @@
     {
       "ticker": "NXPI",
       "name": "NXP SEMICONDUCTORS NV",
-      "weight": 1.9336653363,
+      "weight": 1.959179271,
       "base": 217.06,
       "date": "2026-05-26",
       "peak": 332.67,
@@ -102,7 +102,7 @@
     {
       "ticker": "TXN",
       "name": "TEXAS INSTRUMENTS INC",
-      "weight": 1.9207226496,
+      "weight": 1.9492269969,
       "base": 173.49,
       "date": "2026-06-22",
       "peak": 332.28,
@@ -112,16 +112,16 @@
       "ytd": 72.36
     },
     {
-      "ticker": "KLAC",
-      "name": "KLA CORP",
-      "weight": 1.9073992113,
-      "base": 121.51,
-      "date": "2026-06-30",
-      "peak": 301.71,
-      "end": 147.04,
-      "gain": 148.3,
-      "dd": -51.26,
-      "ytd": 21.01
+      "ticker": "ADI",
+      "name": "ANALOG DEVICES INC",
+      "weight": 1.9464967137,
+      "base": 271.2,
+      "date": "2026-06-22",
+      "peak": 445.48,
+      "end": 368.22,
+      "gain": 64.26,
+      "dd": -17.34,
+      "ytd": 35.77
     }
   ]
 }
