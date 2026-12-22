@@ -1,3 +1,4 @@
+import ResearchUsage from '../components/research/ResearchUsage'
 import ArticlePrice from '../components/research/ArticlePrice'
 import SP500HistoricalReturnsArticle from '../components/research/SP500HistoricalReturnsArticle'
 import Sp500IndexComparisons from "../components/research/Sp500IndexComparisons"
@@ -81,6 +82,7 @@ export type GenericAnnualReturnsPageProps = {
   benchmarkAsOfDate?: string
   Body?: ComponentType<{ children?: ReactNode }>
   researchBody?: ReactNode
+  opening?: ReactNode
   introContent?: ReactNode
   returnsArticle?: ReactNode
   compact?: boolean
@@ -113,6 +115,7 @@ export default function GenericAnnualReturnsPage({
   benchmarkAsOfDate,
   Body = Fragment,
   researchBody,
+  opening,
   introContent,
   returnsArticle,
   compact = false,
@@ -1009,6 +1012,15 @@ export default function GenericAnnualReturnsPage({
   // TNI S&P 500 RETURN CENTER — PAGE
   // ==========================================================================
 
+  const Sharing = isSP500 ? Sp500Sharing : Fragment
+  const shareButtons = (
+    <ResearchShareButtons
+      title={config.symbol === "BRK.B" ? "Is Berkshire Really Safer Than the S&P 500?" : `${config.name} Historical Annual Returns`}
+      symbol={config.symbol}
+      researchType="annual"
+    />
+  )
+
   return (
     <main className="tni-annual-page"
       style={{
@@ -1027,7 +1039,7 @@ export default function GenericAnnualReturnsPage({
           margin: '0 auto',
 
           padding:
-            '52px 0 80px',
+            opening ? '12px 0 80px' : '52px 0 80px',
         }}
       >
         {/* =================================================================
@@ -1039,6 +1051,7 @@ export default function GenericAnnualReturnsPage({
             marginBottom: '30px',
           }}
         >
+          {opening ?? <>
           <div
             style={{
               marginBottom: '22px',
@@ -1110,18 +1123,7 @@ export default function GenericAnnualReturnsPage({
             </div>
           )}
 
-          {config.slug === 'sp-500-returns' && (
-            <nav className="tni-index-jumps" aria-label="In this article">
-              <a href="#sp500-annual-returns">Returns</a>
-              <a href="#index-cumulative-comparison">Comparison charts</a>
-              <a href="#sp500-dow-drawdown">Drawdowns</a>
-            </nav>
-          )}
-
-          {(config.slug === 'sp-500-returns' ? <div className="tni-sp500-article-intro">
-            <p>The S&amp;P 500 finished 2020 up <strong>16.26%</strong>. At its March low, it had lost more than a third of its value from the February peak. How long did investors in the S&amp;P 500 and the Dow have to wait to break even?</p>
-            <p>Choose a start and end year to compare the S&amp;P 500, Dow Jones and Nasdaq Composite. The <a href="#sp500-dow-drawdown">drawdown chart</a> shows the losses and recoveries behind the annual figures.</p>
-          </div> : introContent) ?? (config.slug===
+          {introContent ?? (config.slug===
             'stock-market-historical-returns'? (<><p
               style={{
                 maxWidth: '820px',
@@ -1184,6 +1186,7 @@ export default function GenericAnnualReturnsPage({
                 positive and negative market years, and long-term market
                 performance using the interactive research explorer.
               </p>))}
+          </>}
 
           {/* =============================================================
               TNI S&P 500 RESEARCH — VISIBLE AUTHORSHIP & ENTITY SIGNAL
@@ -1217,76 +1220,7 @@ export default function GenericAnnualReturnsPage({
         {researchBody ?? <Body>
         {afterIntroduction}
 
-        {/* =================================================================
-            TNI S&P 500 RESEARCH CENTER — RETURN HORIZON NAVIGATION
-
-            Annual and monthly research are separate crawlable pages.
-            Keep this S&P 500-specific until equivalent monthly research
-            exists for additional assets.
-        ================================================================= */}
-
-        {config.symbol === '^GSPC' && (
-          <nav
-            aria-label="S&P 500 return research"
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '10px',
-              margin: '0 0 28px',
-            }}
-          >
-            <span
-              aria-current="page"
-              style={{
-                padding: '9px 14px',
-                border: '1px solid #172033',
-                borderRadius: '999px',
-                background: '#172033',
-                color: '#ffffff',
-                fontSize: '13px',
-                fontWeight: 700,
-              }}
-            >
-              Annual Returns
-            </span>
-
-            <a
-              href="/sp-500-monthly-returns/"
-              style={{
-                padding: '9px 14px',
-                border: '1px solid #e4e7ec',
-                borderRadius: '999px',
-                color: '#475467',
-                fontSize: '13px',
-                fontWeight: 700,
-                textDecoration: 'none',
-              }}
-            >
-              Monthly Returns
-            </a>
-
-            <a
-              href="/stock-market-correction-myth-and-reality/"
-              style={{
-                padding: '9px 14px',
-                border: '1px solid #e4e7ec',
-                borderRadius: '999px',
-                color: '#475467',
-                fontSize: '13px',
-                fontWeight: 700,
-                textDecoration: 'none',
-              }}
-            >
-              Drawdowns &amp; Corrections
-            </a>
-          </nav>
-        )}
-
-        <ResearchShareButtons
-          title={config.symbol === "BRK.B" ? "Is Berkshire Really Safer Than the S&P 500?" : `${config.name} Historical Annual Returns`}
-          symbol={config.symbol}
-          researchType="annual"
-        />
+        {!isSP500 && shareButtons}
 
         {/* =================================================================
             TNI S&P 500 RETURNS — EVERGREEN CRAWLABLE HISTORICAL STATISTICS
@@ -1310,10 +1244,12 @@ export default function GenericAnnualReturnsPage({
               letterSpacing: '-0.02em',
             }}
           >
-            {config.name} Historical Return Statistics
+            {isSP500
+              ? <>Annual price returns, {dataset.summary.start_year}–{dataset.summary.end_year}</>
+              : <>{config.name} Historical Return Statistics</>}
           </h2>}
 
-          {compact || isDow ? (
+          {isSP500 ? null : compact || isDow ? (
             <h2 style={{ fontSize: 22, color: '#10233f', margin: '0 0 16px' }}>
               Annual price returns, {dataset.summary.start_year}–{dataset.summary.end_year}
             </h2>
@@ -1328,7 +1264,7 @@ export default function GenericAnnualReturnsPage({
           >
             {useShortStockIntro ? (
               <>{config.shortName}’s annual price returns since {dataset.summary.start_year}.</>
-            ) : isSP500 ? <>Annual price returns since {dataset.summary.start_year}. YTD tracks the current year.</> : <>
+            ) : <>
               Historical {config.name} annual price-return
               statistics from {dataset.summary.start_year} to present, with the
               current year reported separately as year-to-date.
@@ -1350,13 +1286,13 @@ export default function GenericAnnualReturnsPage({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: compact || isDow
+              gridTemplateColumns: compact || isDow || isSP500
                 ? 'repeat(auto-fit, minmax(min(100%, max(210px, 30%)), 1fr))'
                 : 'repeat(auto-fit, minmax(180px, 1fr))',
               gap: '12px',
             }}
           >
-            {!compact && !isDow && <StatCard
+            {!compact && !isDow && !isSP500 && <StatCard
               label="Historical Coverage"
               value={`${dataset.summary.start_year} to Present`}
               detail="Latest verified market data"
@@ -1416,7 +1352,7 @@ export default function GenericAnnualReturnsPage({
               detail={`${dataset.summary.worst_year.year}`}
             />
 
-            {!compact && !isDow && <StatCard
+            {!compact && !isDow && !isSP500 && <StatCard
               label="Current Year Return"
               value={formatReturn(
                 dataset.current_year
@@ -1576,12 +1512,12 @@ export default function GenericAnnualReturnsPage({
             TNI ANNUAL RETURNS — SECTION HEADER
         ================================================================= */}
 
-        <section
+        <section id={isSP500 ? 'sp500-annual-chart' : undefined}
           style={{
             marginBottom: '18px',
           }}
         >
-          {!compact && <div
+          {!compact && !isSP500 && <div
             style={{
               color: '#1677ff',
               fontSize: '12px',
@@ -2050,7 +1986,9 @@ export default function GenericAnnualReturnsPage({
             TNI S&P 500 RETURNS — SHARE / EMBED / LICENSING
         ================================================================= */}
 
-        {config.csvPath && (<section
+        {config.csvPath && (<Sharing>
+          {isSP500 && shareButtons}
+        <section
           style={{
             marginBottom: '34px',
             padding: '22px',
@@ -2103,7 +2041,9 @@ export default function GenericAnnualReturnsPage({
             >
               Share the interactive chart, embed it in an article or website,
               download the annual-return data as CSV, or use the static
-              research visualization subject to the usage terms below.
+              research visualization subject to the {isSP500
+                ? <a href="#sp500-usage">usage terms</a>
+                : 'usage terms below'}.
             </p>
           </div>
 
@@ -2251,92 +2191,9 @@ export default function GenericAnnualReturnsPage({
             </div>
           </div>
 
-          {/* ===============================================================
-              TNI USAGE & LICENSING — PERMISSION LANGUAGE
-          =============================================================== */}
-
-          <div
-            style={{
-              paddingTop: '18px',
-              borderTop: '1px solid #dfe8f3',
-            }}
-          >
-            <h3
-              style={{
-                margin: '0 0 10px',
-                color: '#10233f',
-                fontSize: '17px',
-              }}
-            >
-              Usage &amp; Licensing
-            </h3>
-
-            <p
-              style={{
-                margin: '0 0 10px',
-                color: '#66768a',
-                fontSize: "15px",
-                lineHeight: 1.7,
-              }}
-            >
-              This TradingNInvestment research visualization and associated
-              analysis are provided for personal, educational, and
-              non-commercial research use with appropriate
-              TradingNInvestment attribution.
-            </p>
-
-            <p
-              style={{
-                margin: '0 0 10px',
-                color: '#45566b',
-                fontSize: "15px",
-                fontWeight: 750,
-                lineHeight: 1.7,
-              }}
-            >
-              Commercial reproduction, redistribution, resale, publication
-              in commercial products or services, or removal of
-              TradingNInvestment attribution requires prior permission.
-            </p>
-
-            <p
-              style={{
-                margin: '0 0 10px',
-                color: '#66768a',
-                fontSize: "15px",
-                lineHeight: 1.7,
-              }}
-            >
-              For commercial licensing, publishing permissions, data
-              partnerships, or other usage requests,{' '}
-              <a
-                href="/contact"
-                style={{
-                  color: '#1677ff',
-                  fontWeight: 800,
-                  textDecoration: 'none',
-                }}
-              >
-                Contact TradingNInvestment →
-              </a>
-            </p>
-
-            <p
-              style={{
-                margin: 0,
-                color: '#8794a5',
-                fontSize: "13px",
-                lineHeight: 1.65,
-              }}
-            >
-              Underlying market data may be subject to separate third-party
-              data-provider terms. TradingNInvestment permission applies to
-              TradingNInvestment's original visualization, presentation,
-              analysis, and associated research materials and does not grant
-              rights to third-party data.
-            </p>
-          </div>
-        </section>)}
+          {!isSP500 && <ResearchUsage />}
+        </section>
+        </Sharing>)}
 
         {/* =================================================================
             TNI ANNUAL RETURNS — COMPLETE / FILTERED HISTORICAL TABLE
@@ -3425,4 +3282,11 @@ export default function GenericAnnualReturnsPage({
       </div>
     </main>
   )
+}
+
+function Sp500Sharing({ children }: { children: ReactNode }) {
+  return <details className="sp-publish">
+    <summary>Share, download or embed the chart</summary>
+    {children}
+  </details>
 }

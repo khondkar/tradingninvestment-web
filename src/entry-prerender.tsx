@@ -24,6 +24,7 @@ import DowReturnsPage from './pages/DowReturnsPage'
 export { dowFaq } from './components/research/DowHistoricalReturnsFAQ'
 export { annualDataLinks } from './research/annual-returns/annualDataLinks'
 import NasdaqReturnsPage from './pages/NasdaqReturnsPage'
+import SP500ReturnsPage from './pages/SP500ReturnsPage'
 import GenericAnnualReturnsPage from './templates/GenericAnnualReturnsPage'
 import StockAnnualReturnsPage from './templates/StockAnnualReturnsPage'
 import DISReturnsPage from './pages/DISReturnsPage'
@@ -147,6 +148,7 @@ function resolveAnnualPrerenderPage(
 
 export function renderAnnualPage(page: AnnualPrerenderPage) {
   if (page.config.symbol === "^DJI") return renderToStaticMarkup(<DowReturnsPage />)
+  if (page.config.symbol === "^GSPC") return renderToStaticMarkup(<SP500ReturnsPage />)
   if (page.config.symbol === "^IXIC") return renderToStaticMarkup(<NasdaqReturnsPage />)
   if (
     page.returnMethodsData &&

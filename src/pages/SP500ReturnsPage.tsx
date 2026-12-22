@@ -7,6 +7,9 @@
 // - Delegate page rendering to GenericAnnualReturnsPage.
 // ============================================================================
 
+import { ResearchConnections } from "../components/research/ResearchDiscovery"
+import ResearchUsage from "../components/research/ResearchUsage"
+import Sp500ReturnsOpening from "../components/research/Sp500ReturnsOpening"
 import sp500AnnualReturns from "../data/charts/sp500AnnualReturns.json"
 
 import { sp500AnnualReturnsConfig } from "../research/annual-returns/sp500"
@@ -30,13 +33,16 @@ const dataset =
 
 export default function SP500ReturnsPage() {
   return (
-    <GenericAnnualReturnsPage
-      config={
-        sp500AnnualReturnsConfig
-      }
-      dataset={
-        dataset
-      }
-    />
+    <>
+      <GenericAnnualReturnsPage
+        config={sp500AnnualReturnsConfig}
+        dataset={dataset}
+        opening={<Sp500ReturnsOpening dataset={dataset} />}
+      />
+      <ResearchConnections path={sp500AnnualReturnsConfig.canonicalPath} />
+      <footer id="sp500-usage" aria-label="Usage and licensing">
+        <ResearchUsage standalone />
+      </footer>
+    </>
   )
 }

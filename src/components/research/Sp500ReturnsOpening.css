@@ -1,0 +1,192 @@
+.sp-opening {
+  --ink: #122f42;
+  --line: #dde6e9;
+  color: var(--ink);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.sp-opening header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin: 4px 0 20px;
+}
+.sp-opening h1 {
+  margin: 0;
+  font: 700 clamp(28px, 3.65vw, 46px)/1.13 Georgia, 'Times New Roman', serif;
+  color: #10273a;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.sp-opening time, .sp-history small {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #526979;
+}
+.sp-overview {
+  display: grid;
+  grid-template-columns: minmax(365px, 4fr) minmax(0, 6fr);
+  align-items: start;
+  gap: clamp(20px, 3vw, 40px);
+  border-top: 2px solid var(--ink);
+}
+.sp-year-list {
+  overflow: auto;
+  max-height: max(330px, 56vh);
+  border-bottom: 1px solid var(--line);
+}
+.sp-year-list table {
+  border-spacing: 0;
+  border-collapse: separate;
+  table-layout: fixed;
+  width: 100%;
+  line-height: 1.25;
+}
+.sp-year-list :is(th, td) {
+  padding: 13px 12px;
+  text-align: right;
+  border: 0;
+  background: white;
+  color: inherit;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.sp-year-list th:first-child { text-align: left; width: 26% }
+.sp-year-list th { font-weight: 600 }
+.sp-year-list thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-size: 12px;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #526979;
+  border-bottom: 1px solid var(--line);
+}
+.sp-year-list tbody tr + tr > * { border-top: 1px solid var(--line) }
+.sp-year-list td { position: relative; font-weight: 650 }
+.sp-year-list td.gain { color: #006e59 }
+.sp-year-list td.loss { color: #b33842 }
+.sp-year-list .sp-ytd > * {
+  background: #eaf7f2;
+  padding-block: 15px;
+  font-size: 20px;
+  font-weight: 750;
+}
+.sp-year-list .sp-ytd td { font-size: 24px; letter-spacing: -.02em }
+.sp-year-list .sp-ytd span:not(.sp-bar) {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 10px;
+  letter-spacing: .06em;
+  color: #12644f;
+  border: 1px solid #a2d5c4;
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+.sp-bar { position: absolute; inset: 0 116px 0 0 }
+.sp-bar::before { content: ''; position: absolute; inset: 0 auto 0 50%; width: 1px; background: #cbd8dc }
+.sp-bar i { position: absolute; top: calc(50% - 5px); height: 10px; background: #22977e; border-radius: 0 3px 3px 0 }
+.loss .sp-bar i { background: #d86667; border-radius: 3px 0 0 3px }
+.sp-history small { display: block; margin: 12px 0 0 }
+.sp-opening nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px }
+.sp-opening nav :is(a, button, summary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  color: #174b71;
+  background: #f2f6fa;
+  text-decoration: none;
+  cursor: pointer;
+  gap: 6px;
+}
+.sp-opening nav a { gap: 0 }
+.sp-opening nav :is(a, summary):hover { background: #e6eef5 }
+.sp-opening nav button { background: #123956; color: white }
+.sp-opening nav button:hover { background: #185777 }
+.sp-opening button[aria-expanded=true] svg { transform: rotate(180deg) }
+.sp-opening details { position: relative }
+.sp-opening summary::-webkit-details-marker { display: none }
+.sp-opening summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  transform: translateY(-2px) rotate(45deg);
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+}
+.sp-opening details[open] summary::after { transform: translateY(2px) rotate(225deg) }
+.sp-opening details div {
+  display: grid;
+  position: absolute;
+  z-index: 10;
+  right: 0;
+  top: calc(100% + 4px);
+  width: 216px;
+  padding: 4px;
+  background: white;
+  border: 1px solid #d7e3eb;
+  border-radius: 9px;
+  box-shadow: 0 8px 18px #10294318;
+}
+.sp-opening nav details a { background: white; justify-content: flex-start }
+.sp-publish { margin: 0 0 30px; border-block: 1px solid #d7e3eb }
+.sp-publish summary { cursor: pointer; padding: 14px 0; font-weight: 650; color: #174b71 }
+#sp500-annual-chart { scroll-margin-top: 90px }
+
+.sp-opening .ap {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+.sp-opening .ap .ap-top { background: white; color: var(--ink); padding: 12px 0; border-bottom: 1px solid var(--line) }
+.sp-opening .ap-top .ap-gain { color: #00765e }
+.sp-opening .ap-top .ap-loss { color: #b62e44 }
+.sp-opening .ap .ap-top a { color: #53697a; font-size: 12px }
+.sp-opening .ap-chart { padding-inline: 0 }
+.sp-opening .ap-plot { height: 154px }
+.sp-opening .ap-periods, .sp-opening .ap-stats { padding-inline: 0 }
+.sp-opening .ap-periods button { border-radius: 6px; background: #f4f7f9 }
+.sp-opening .ap-periods button[aria-pressed=true] { background: #e8f6f0; border-color: #15816f; box-shadow: none }
+.sp-opening .ap > small { margin-inline: 0 }
+@media (max-width: 1140px) {
+  .sp-opening nav :is(a, button, summary) { font-size: 13px; padding: 0 10px }
+  .sp-opening .sp-wide { display: none }
+}
+@media (max-width: 840px) {
+  .sp-overview { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .sp-opening .ap { border-top: 1px solid var(--line) }
+  .sp-opening header { margin-bottom: 12px }
+  .sp-opening h1 { font-size: clamp(21px, 6.1vw, 32px) }
+  .sp-year-list :is(th, td) { padding: 9px 8px; font-size: 15px }
+  .sp-year-list .sp-ytd > * { font-size: 17px; padding-block: 11px }
+  .sp-year-list .sp-ytd td { font-size: 21px }
+  .sp-bar { right: 98px }
+  .sp-opening nav { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 6px; margin-bottom: 14px }
+  .sp-opening nav :is(a, button, summary) { width: 100%; padding: 0 4px; gap: 4px }
+  .sp-opening nav details a { padding-left: 12px }
+}
+@media (max-width: 385px) {
+  .sp-year-list th:first-child { width: 30% }
+  .sp-opening .sp-ytd > th { font-size: 15px }
+  .sp-opening .sp-ytd td { font-size: 19px }
+  .sp-bar { right: 88px }
+}
+#sp500-usage {
+  width: min(1180px, calc(100% - 32px));
+  margin: 32px auto 56px;
+  text-align: left;
+  scroll-margin-top: 90px;
+}

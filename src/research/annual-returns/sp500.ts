@@ -34,10 +34,10 @@ export const sp500AnnualReturnsConfig: AnnualReturnsAssetConfig = {
 
   seo: {
     h1: "S&P 500 Returns & Drawdowns vs. the Dow and Nasdaq",
-    description: "Which index gained more, and how deep were the losses? Compare S&P 500, Dow and Nasdaq returns, then see how far the S&P and Dow fell and when they recovered.",
+    description: "See S&P 500 price returns by year since 1928 and the latest YTD return. Compare the index with the Dow and Nasdaq, then explore drawdowns and recoveries.",
     title: "S&P 500 Returns & Drawdowns vs. the Dow and Nasdaq",
     socialTitle: "S&P 500 Returns & Drawdowns vs. the Dow and Nasdaq",
-    socialDescription: "Which index gained more, and how deep were the losses? Compare S&P 500, Dow and Nasdaq returns, then see how far the S&P and Dow fell and when they recovered.",
+    socialDescription: "See S&P 500 price returns by year since 1928 and the latest YTD return. Compare the index with the Dow and Nasdaq, then explore drawdowns and recoveries.",
     socialImage: "/images/sp500-returns-linkedin.png",
   },
 } as const

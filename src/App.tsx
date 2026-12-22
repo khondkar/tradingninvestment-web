@@ -773,7 +773,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
         />
         <ResearchTrail path="/sp-500-returns/" />
         <SP500ReturnsPage />
-        <ResearchConnections path="/sp-500-returns/" />
       </div>
     )
   }
