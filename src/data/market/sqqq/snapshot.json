@@ -2,58 +2,58 @@
   "through": "2026-12-21",
   "cpiThrough": "2026-11-30",
   "volume50": {
-    "SQQQ": 60216064,
+    "SQQQ": 60225724,
     "PSQ": 18901872,
-    "QID": 7352571,
-    "QQQ": 51659386,
-    "TQQQ": 94817422
+    "QID": 7353285,
+    "QQQ": 51662224,
+    "TQQQ": 94838220
   },
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-21",
   "fee": 0.94,
   "exposure": [
     {
       "label": "NASDAQ 100 INDEX SWAP GOLDMAN SACHS INTERNATIONAL",
-      "weight": -40.59
+      "weight": -39.95
     },
     {
       "label": "NASDAQ 100 INDEX SWAP UBS AG",
-      "weight": -37.67
+      "weight": -37.08
     },
     {
       "label": "NASDAQ 100 INDEX SWAP MORGAN STANLEY & CO. INTERNATIONAL PLC",
-      "weight": -33.66
+      "weight": -33.12
     },
     {
       "label": "NASDAQ 100 INDEX SWAP NOMURA CAPITAL",
-      "weight": -32.03
-    },
-    {
-      "label": "NASDAQ 100 INDEX SWAP BNP PARIBAS",
-      "weight": -29.7
-    },
-    {
-      "label": "NASDAQ 100 INDEX SWAP JPMORGAN CHASE BANK NA",
-      "weight": -24.07
-    },
-    {
-      "label": "NASDAQ 100 INDEX SWAP BANK OF AMERICA NA",
-      "weight": -22.9
+      "weight": -31.53
     },
     {
       "label": "NASDAQ 100 INDEX SWAP CITIBANK NA",
-      "weight": -22.79
+      "weight": -29.72
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP BNP PARIBAS",
+      "weight": -26.69
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP JPMORGAN CHASE BANK NA",
+      "weight": -23.69
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP BANK OF AMERICA NA",
+      "weight": -22.54
     },
     {
       "label": "NASDAQ 100 INDEX SWAP SOCIETE GENERALE",
-      "weight": -22.65
+      "weight": -22.29
     },
     {
       "label": "NASDAQ 100 INDEX SWAP BARCLAYS CAPITAL",
-      "weight": -18.46
+      "weight": -18.16
     },
     {
       "label": "NASDAQ 100 E-MINI EQUITY INDEX 19/MAR/2027 NQH7 INDEX",
-      "weight": -15.49
+      "weight": -15.24
     }
   ]
 }

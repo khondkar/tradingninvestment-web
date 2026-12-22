@@ -8,7 +8,7 @@
     {
       "year": 2011,
       "price_return": -36.8505,
-      "total_return": -36.8506,
+      "total_return": -36.8505,
       "is_ytd": false,
       "data_through": "2011-12-30",
       "price_source": "Yahoo Finance SQQQ Close",
@@ -58,7 +58,7 @@
     {
       "year": 2016,
       "price_return": -30.134,
-      "total_return": -30.1341,
+      "total_return": -30.134,
       "is_ytd": false,
       "data_through": "2016-12-30",
       "price_source": "Yahoo Finance SQQQ Close",
@@ -78,7 +78,7 @@
     {
       "year": 2018,
       "price_return": -22.0828,
-      "total_return": -20.8356,
+      "total_return": -20.8355,
       "is_ytd": false,
       "data_through": "2018-12-31",
       "price_source": "Yahoo Finance SQQQ Close",
@@ -204,7 +204,7 @@
       "partial": false,
       "date": "2015-12-31",
       "realPrice": -37.9526,
-      "real": -37.9526,
+      "real": -37.9527,
       "inflation": 0.7295
     },
     {
@@ -212,7 +212,7 @@
       "partial": false,
       "date": "2016-12-30",
       "realPrice": -31.554,
-      "real": -31.5541,
+      "real": -31.554,
       "inflation": 2.0746
     },
     {
