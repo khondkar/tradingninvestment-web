@@ -54,7 +54,8 @@
   },
   "/nvda-returns/": {
     "homepagePlacement": "none",
-    "image": "/images/social/nvda-sp500-drawdown-og.png"
+    "image": "/images/social/nvda-study-og.png",
+    "socialImageAlt": "NVDA price recovery from three peaks. 2002 peak, down 89.72%, 1,775 days to recover. 2007 peak, down 85.08%, 3,131 days to recover. 2021 peak, down 66.36%, 542 days to recover."
   },
   "/nasdaq-historical-annual-returns/": {
     "homepagePlacement": "featured",

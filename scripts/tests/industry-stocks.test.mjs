@@ -124,15 +124,15 @@ test('the UNH calculator lists ten dated ETF weights, separate from the Dow inde
   assert.match(profile.weightsAsOf,/^\d{4}-\d{2}-\d{2}$/)
   assert.ok(table.includes('Dow Jones'))
 })
-test('UNH opens the published article directly from stock, index and health care lists',async()=>{
+test('UNH opens the study card from stock, index and health care lists',async()=>{
   const {getHub,getHubItems}=await load('research/discovery.ts')
   const {CompanyDirectory}=await load('components/research/ResearchExperience.tsx')
   for(const path of ['/research/stocks/',...['dow','sp-500'].flatMap(index=>['companies/','sectors/health-care/'].map(sub=>'/research/indexes/'+index+'/'+sub))]){
     const items=getHubItems(getHub(path))
     for(const query of ['','UNH']){
       const list=renderToStaticMarkup(React.createElement(CompanyDirectory,{items,context:path,query}))
-      assert.ok(list.includes('href="'+config.canonicalPath+'"'),path)
-      assert.ok(!list.includes('/research/stocks/unh/'),path)
+      assert.ok(list.includes('href="/research/stocks/unh/?from='+encodeURIComponent(path)+'"'),path)
+      assert.ok(!list.includes('href="'+config.canonicalPath+'"'),path)
     }
   }
   assert.equal(getHub('/research/stocks/unh/').view,'studies')
@@ -166,7 +166,7 @@ test('CVX recovery dates and amounts in the social card match the first recovere
   const graphic=industryCard(cvx)
   for(const text of ['1,159','2,744','1,585','$3,903'])assert.ok(graphic.includes(text),text)
 })
-test('CVX uses the UNH article layout, with one shared study image and direct research links',async()=>{
+test('CVX uses the UNH article layout, with one shared study image and links to its research card',async()=>{
   const {default:Chevron}=await load('pages/CVXReturnsPage.tsx')
   const {getHub,getHubItems}=await load('research/discovery.ts')
   const {CompanyDirectory}=await load('components/research/ResearchExperience.tsx')
@@ -200,7 +200,7 @@ test('CVX uses the UNH article layout, with one shared study image and direct re
   for(const route of ['/research/stocks/',...['dow','sp-500'].flatMap(index=>['companies/','sectors/energy/'].map(sub=>'/research/indexes/'+index+'/'+sub))]){
     const items=getHubItems(getHub(route))
     const list=renderToStaticMarkup(React.createElement(CompanyDirectory,{items,context:route,query:'CVX'}))
-    assert.ok(list.includes('href="'+path+'"'),route)
-    assert.ok(!list.includes('/research/stocks/cvx/'),route)
+    assert.ok(list.includes('href="/research/stocks/cvx/?from='+encodeURIComponent(route)+'"'),route)
+    assert.ok(!list.includes('href="'+path+'"'),route)
   }
 })

@@ -28,6 +28,8 @@ try {
   const nasdaq = JSON.parse(fs.readFileSync(path.join(root, 'src/data/charts/nasdaqAnnualReturns.json'), 'utf8'))
   await renderCard('/nasdaq-historical-annual-returns/', nasdaqDistributionCard(nasdaq.data, nasdaq.summary.end_year))
 
+  const { nvdaCard } = await vite.ssrLoadModule('/scripts/nvda-card.ts')
+  await renderCard('/nvda-returns/', nvdaCard())
   const { industryCard } = await vite.ssrLoadModule('/scripts/industry-card.ts')
   for (const key of ['cvx','unh']){
     const {default:research}=await vite.ssrLoadModule('/src/research/'+key+'Study.ts')

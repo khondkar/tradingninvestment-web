@@ -26,13 +26,12 @@ test('NVDA exposes its research date, two data cutoffs and strategy links in the
   assert.ok(first.includes('Research updated <time dateTime="'+researchUpdated+'"'))
   assert.ok(first.includes('Market data through <time dateTime="'+nv.study.risk.through+'"'))
   assert.ok(first.includes('Real returns through <time dateTime="'+nv.study.real.at(-1).date+'"'))
-  assert.match(title,/NVDA.*Backtests/)
-  for(const copy of [first,description,socialDescription]){
-    assert.match(copy,/backtest/i)
-    assert.match(copy,/SMH and QQQ/)
-    assert.match(copy,/Monte Carlo/)
-    assert.match(copy,/optimize/)
-  }
+  assert.match(title,/NVIDIA.*NVDA.*3,131.*2007/)
+  assert.equal(config.seo.h1,title)
+  assert.match(description,/NVDA.*2000.*risk.*recovery.*six ETFs/)
+  assert.match(socialDescription,/89.72%.*2002.*2007/)
+  for(const name of [/backtest/i,/SMH and QQQ/,/Monte Carlo/,/optimize/])assert.match(first,name)
+  assert.ok(first.includes('href="#nvda-trading-lab"'))
   assert.ok(first.includes('href="#nvda-strategy-lab"'))
   assert.ok(first.includes('href="#nvda-strategy-examples"'))
   assert.ok(first.includes('actual trading history'))
@@ -42,9 +41,11 @@ test('NVDA uses the shared board with one Return tab and working deep links',()=
   assert.equal(config.canonicalPath,'/nvda-returns/')
   const nav=html.split('class="tq-nav"')[1].split('</nav>')[0]
   assert.deepEqual([...nav.matchAll(/href="#nvda-([^"]+)"/g)].map(m=>m[1]),
-    ['holdings','price-return','calculator','strategy-lab','video','compare','risk','drawdown','recovery'])
+    ['holdings','price-return','strategy-lab','trading-lab','video','compare','risk','drawdown','recovery'])
   assert.match(nav,/Price, Total, Real/)
-  assert.equal(html.match(/data-tqqq-panel="/g).length,11)
+  assert.equal(html.match(/data-tqqq-panel="/g).length,12)
+  assert.match(nav,/Metrics, Calculator/)
+  assert.match(nav,/SMH, SOXX, XLK, QQQ, SPY, DIA/)
   for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+id+'"'),id)
   assert.equal(html.match(/class="tq-film"/g).length,4)
   const firstVideo=html.split('id="nvda-video"')[1].split('</article>')[0]
@@ -84,4 +85,91 @@ test('Pre-2010 history and calculator use actual split-adjusted NVDA data',()=>{
   assert.equal(historical.low,board.examples.crash.low)
   assert.equal((-100*historical.worst).toFixed(2)+'%',board.examples.crash.drop)
   assert.equal(investment([{price:5,date:'2001-01-01'},{price:3,date:'2001-02-01'}],'price',100).ending,60)
+})
+
+test('NVDA story, share graphic and card agree with the first recovered closes',async()=>{
+  const {declines,extraDays,graphicAlt}=await load('research/nvdaDrawdowns.ts')
+  const {nvdaCard}=await load('../scripts/nvda-card.ts')
+  const graphic=nvdaCard()
+  const publication=JSON.parse(readFileSync('src/research/publication-settings.json','utf8'))[config.canonicalPath]
+  assert.equal(publication.image,config.seo.socialImage)
+  assert.equal(publication.socialImageAlt,graphicAlt)
+  assert.ok(html.includes('src="'+publication.image+'"'))
+  assert.equal(extraDays,1356)
+  assert.deepEqual(declines.map(d=>[d.first.date,d.low.date,d.last.date,d.elapsed,d.drop]),[
+    ['2002-01-03','2002-10-09','2006-11-13',1775,'89.72'],
+    ['2007-10-17','2008-11-20','2016-05-13',3131,'85.08'],
+    ['2021-11-29','2022-10-14','2023-05-25',542,'66.36'],
+  ])
+  for(const {first,last,low,elapsed,down,up,path,drop} of declines){
+    assert.equal(elapsed,down+up)
+    assert.equal(Math.round(first.value),10000)
+    assert.equal(low.value,Math.min(...path.map(p=>p.value)))
+    assert.equal(last.date,path.slice(1).find(p=>p.value>=10000).date)
+    assert.ok(graphic.includes(elapsed.toLocaleString('en-US')+' days'))
+    assert.ok(graphic.includes(drop+'%'))
+    assert.ok(html.includes(elapsed.toLocaleString('en-US')+' days'))
+  }
+  assert.ok(html.includes('id="nvda-study-date"'))
+})
+test('ETF holdings, both CSV files, trading ranges and all comparisons share validated inputs',async()=>{
+  const {comparison,benchmarks}=await load('research/nvdaPeers.ts')
+  const {tradingRanges,crossovers,cupBreakouts}=await load('research/annual-returns/tradingLab.ts')
+  const csv=f=>readFileSync(f,'utf8').replaceAll('\r','')
+  const funds=board.holdings.filter(h=>!['Dow Jones','Nasdaq Composite'].includes(h.name))
+  assert.equal(new Set(funds.map(h=>h.name)).size,10)
+  for(const holding of funds){
+    assert.ok(holding.weight>0 && holding.weight<=100)
+    assert.ok(html.includes('href="'+holding.path+'"'))
+  }
+  assert.equal(comparison.first_date,'2010-03-11')
+  assert.equal(comparison.through,nv.study.risk.through)
+  assert.equal(comparison.data.length,market.rows.length)
+  assert.deepEqual(benchmarks.map(f=>f.ticker),config.publicData.comparison.symbols)
+  const rows=csv('src/data/market/nvda/peers.csv')
+  assert.equal(csv('public/data/nvda-comparison.csv'),rows)
+  for(const file of [config.csvPath,config.publicData.comparison.path])assert.ok(html.includes('href="'+file+'"'))
+  const ranges=tradingRanges(stock.map(r=>[r.date,r.price]),csv('src/data/market/nvda/ranges.csv'))
+  assert.equal(ranges.length,stock.length)
+  assert.ok(ranges.at(-1).atr>0)
+  assert.ok(crossovers(stock.map(p=>p.price),20,50,true).signals.length)
+  assert.ok(cupBreakouts(stock.map(p=>p.price)).signals.length)
+  for(const [i,p] of comparison.data.entries()){
+    assert.equal(p.date,market.rows[i].date)
+    for(const key of ['smh','qqq','nvda'])assert.equal(p[key],market.rows[i][key])
+  }
+  assert.ok(html.includes('Both labs exclude commissions'))
+  assert.ok(html.includes('TNI Mini Lab'))
+})
+test('new NVDA updater rejects stale or unconfirmed stock data without writing',async()=>{
+  const {refreshStockBoard}=await import('../refresh-stock-board.mjs')
+  const {nvdaProfile}=await import('../refresh-nvda-board.mjs')
+  const {comparison,benchmarks}=await load('research/nvdaPeers.ts')
+  assert.deepEqual(nvdaProfile.peers,benchmarks.slice(1).map(f=>f.ticker))
+  const cutoff=Date.parse(comparison.through+'T21:00:00Z')/1000
+  const meta={symbol:'NVDA',instrumentType:'EQUITY',currency:'USD',dataGranularity:'1d',regularMarketTime:cutoff-1}
+  await assert.rejects(refreshStockBoard(nvdaProfile,comparison.through,comparison.next_session,cutoff,[comparison.through],async()=>({meta})),/has not confirmed/)
+  await assert.rejects(refreshStockBoard(nvdaProfile,'2020-12-21','2020-12-22',Date.parse('2020-12-21T21:00:00Z')/1000,['2020-12-21']),/stale/)
+})
+
+test('CVX, UNH and NVDA ticker links open cards before articles from Stocks, Dow and S&P 500',async()=>{
+  const {getHub,getHubItems}=await load('research/discovery.ts')
+  const {default:ResearchExperience}=await load('components/research/ResearchExperience.tsx')
+  const render=path=>renderToStaticMarkup(React.createElement(ResearchExperience,{hub:getHub(path)}))
+  const pages=['/research/stocks/','/research/indexes/dow/companies/','/research/indexes/sp-500/companies/']
+  for (const [ticker,article] of [['cvx','/cvx-stock-price-returns-risk-backtests/'],['unh','/unh-stock-price-returns-risk-backtests/'],['nvda',config.canonicalPath]]) {
+    const company='/research/stocks/'+ticker+'/'
+    for(const directory of pages) {
+      const directoryHtml=render(directory)
+      assert.ok(directoryHtml.includes('href="'+company+'?from='+encodeURIComponent(directory)+'"'),directory+company)
+      assert.ok(!directoryHtml.includes('href="'+article+'"'),directory+article)
+    }
+    assert.equal(getHub(company).view,'studies')
+    assert.ok(render(company).includes('class="tni-r-study" href="'+article+'"'),ticker+' card')
+  }
+  const sec='/10-sec-accounting-cases-enron-nvidia-stock-recovery/'
+  assert.ok(render('/research/stocks/nvda/').includes('href="'+sec+'"'))
+  for (const [topic,path] of [['returns',config.canonicalPath],['history',sec]]) {
+    assert.ok(getHubItems(getHub('/research/stocks/nvda/topics/'+topic+'/')).some(study=>study.path===path))
+  }
 })

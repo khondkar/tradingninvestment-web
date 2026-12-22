@@ -181,8 +181,11 @@ const strategyPages = new Map([
   ]],
   [nvda.canonicalPath, [
     ...strategyDetails(nvda, board.examples.through, 'NVDA, SMH, QQQ',
-      'NVIDIA trading history begins on ' + study.risk.firstDate + '. The dot-com and 2008 crisis studies use actual adjusted stock closes. Matched NVDA, SMH and QQQ portfolio history begins on ' + board.peers[0].date + '.'),
+      'NVIDIA trading history begins on ' + study.risk.firstDate + '. The dot-com and 2008 crisis studies use actual adjusted stock closes. Matched NVDA, SMH and QQQ portfolio history begins on ' + board.firstDate + '.'),
     'Price and total returns through ' + study.risk.through + '. Inflation-adjusted returns through ' + study.real.at(-1).date + '.',
+    'NVDA took 1,775 calendar days to recover from its 2002 high, 3,131 days from its 2007 high and 542 days from its 2021 high. These price returns exclude dividends. ' + siteOrigin + nvda.canonicalPath + '#nvda-study',
+    'NVDA Trading Lab tests moving average crossovers and cup-with-handle breakouts with optional stops and targets. ' + siteOrigin + nvda.canonicalPath + '#nvda-trading-lab',
+    'Compare NVDA with SMH, SOXX, XLK, QQQ, SPY and DIA using dividend-adjusted closes. CSV ' + siteOrigin + '/data/nvda-comparison.csv',
     'NVIDIA vs. Enron and the SEC investigations: ' + siteOrigin + nvda.canonicalPath + '#nvda-video',
   ]],
 ])

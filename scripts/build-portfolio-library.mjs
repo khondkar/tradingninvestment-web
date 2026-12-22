@@ -35,6 +35,8 @@ fs.copyFileSync(new URL('market/wmt/peers.csv',root),new URL('../wmt-comparison.
 csv('wmt/peers',{XRT:'XRT',IWD:'IWD',IWN:'IWN',XLP:'XLP'})
 fs.copyFileSync(new URL('market/ba/peers.csv',root),new URL('../ba-comparison.csv',dir))
 csv('ba/peers',{ITA:'ITA',XAR:'XAR',PPA:'PPA'})
+fs.copyFileSync(new URL('market/nvda/peers.csv',root),new URL('../nvda-comparison.csv',dir))
+csv('nvda/peers',{SOXX:'SOXX',XLK:'XLK'})
 fs.copyFileSync(new URL('market/cvx/peers.csv',root),new URL('../cvx-comparison.csv',dir))
 csv('cvx/peers',{"XLE":"XLE","VDE":"VDE","XOP":"XOP","XES":"XES"})
 fs.copyFileSync(new URL('market/unh/peers.csv',root),new URL('../unh-comparison.csv',dir))

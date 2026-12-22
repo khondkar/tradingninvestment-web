@@ -10,14 +10,15 @@ import SoxlSeries from './SoxlSeries'
 import {marketCapEmbedUrl,marketCapVideoUrl} from '../../research/market-cap-towers/publication'
 import './NvdaPanels.css'
 
-export function createStockPanels<K extends string,S extends string,B extends string>({
-  assets,stock,market,holdings,funds,company,holdingNote,comparisonNote,videos,
+export function createStockPanels<K extends string,S extends string,B extends string,P extends string=never>({
+  assets,stock,market,holdings,funds,company,holdingNote,comparisonNote,videos,calculatorPeers,
 }:{
   assets:readonly [K,S,B],company:string,
   stock:({date:string,price:number}&Record<K,number>)[],
   market:{rows:({date:string}&Record<K|S|B,number>)[],through:string},
   holdings:readonly {name:string,weight:number|null,date:string,path:string}[],funds:string[],
   holdingNote:string,comparisonNote:string,
+  calculatorPeers?:{rows:({date:string}&Record<P,number>)[],keys:P[]},
   videos:{title:string,detail:string,article:string,id:string,link?:string}[],
 }){
   const [asset,sector,benchmark]=assets
@@ -57,11 +58,12 @@ export function createStockPanels<K extends string,S extends string,B extends st
         </tr>)}</tbody>
       </table>
       <p className="tq-muted">Each row uses its own snapshot date. Index rows assume a portfolio that matches the index. {holdingNote}</p>
-      <a href={'#'+asset+'-compare'}>Compare {company} with {sector.toUpperCase()} and {benchmark.toUpperCase()} →</a>
+      <a href={'#'+asset+'-compare'}>Compare {company} with {calculatorPeers?'six ETFs':sector.toUpperCase()+' and '+benchmark.toUpperCase()} →</a>
     </section>
   }
 
   const latest=stock.at(-1)!.date
+  const peerKeys=calculatorPeers?.keys??[sector,benchmark]
   function Calculator(){
     const [amount,edit]=useState('10000')
     const [start,from]=useState(()=>selectPairRange(stock,'5Y')[0].date)
@@ -75,6 +77,11 @@ export function createStockPanels<K extends string,S extends string,B extends st
     const first=rows[0]?.date??'', last=rows.at(-1)?.date??''
     const matched=market.rows.filter(r=>r.date>=first&&r.date<=last)
     const aligned=matched.length>=2&&matched[0].date===first&&matched.at(-1)?.date===last
+    const comparison=calculatorPeers?.rows.filter(r=>r.date>=first&&r.date<=last)
+    const peers=aligned&&total?(calculatorPeers && comparison
+      ? calculatorPeers.keys.map(key=>investment(comparison,key,n))
+      : [investment(matched,sector,n),investment(matched,benchmark,n)]):[]
+    const labels=[asset,...peerKeys]
     return <section className="tq-content" id={asset+'-calculator'}>
       <div className="tq-heading"><h2>{ticker} investment calculator</h2>
         <Options labels={['Total return','Price return']} active={basis} label="Investment return method" choose={setBasis}/>
@@ -90,12 +97,12 @@ export function createStockPanels<K extends string,S extends string,B extends st
       {result?<><div className="tq-note" aria-live="polite"><strong>{money(n)} became {money(result.ending)} · {pct(100*result.change)}</strong>
         <br/>{date(first)} – {date(last)} · {total?'Dividends reinvested':'Price only'}</div>
         <div className="tq-scroll"><table className="tq-table"><thead><tr><th>Asset</th><th>Ending value</th><th>Return</th><th>Max drop</th></tr></thead>
-          <tbody>{[result,...(aligned&&total?[investment(matched,sector,n),investment(matched,benchmark,n)]:[])].map((r,i)=><tr key={assets[i]}>
-            <th scope="row">{assets[i].toUpperCase()}</th><td>{money(r.ending)}</td><td className={tone(r.change)}>{pct(100*r.change)}</td><td>{pct(100*r.worst)}</td>
+          <tbody>{[result,...peers].map((r,i)=><tr key={labels[i]}>
+            <th scope="row">{labels[i].toUpperCase()}</th><td>{money(r.ending)}</td><td className={tone(r.change)}>{pct(100*r.change)}</td><td>{pct(100*r.worst)}</td>
           </tr>)}</tbody>
         </table></div>
         <p>{ticker}’s deepest loss from an earlier peak was <strong>{pct(100*result.worst)}</strong> on {date(result.low)}.</p>
-        <p className="tq-muted">Uses the first and last trading closes inside the dates, with fractional shares and no taxes or costs. {(!aligned||!total)&&<>{sector.toUpperCase()} and {benchmark.toUpperCase()} comparisons require total returns and matching dates from {date(market.rows[0].date)} through {date(market.through)}.</>}</p>
+        <p className="tq-muted">Uses the first and last trading closes inside the dates, with fractional shares and no taxes or costs. {(!aligned||!total)&&<>{calculatorPeers?'ETF':sector.toUpperCase()+' and '+benchmark.toUpperCase()} comparisons require total returns and matching dates from {date(market.rows[0].date)} through {date(market.through)}.</>}</p>
         <a href={'#'+asset+'-strategy-lab'}>Test monthly investments in Strategy Lab →</a>
       </>:<p role="alert">Choose two different trading closes in order and an amount from $1 to $100 million.</p>}
     </section>

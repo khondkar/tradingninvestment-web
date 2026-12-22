@@ -35,16 +35,20 @@ jobs:
           import pandas_market_calendars as calendars
           now = pd.Timestamp.now(tz="UTC")
           days = calendars.get_calendar("NASDAQ").schedule(
-              start_date=(now - pd.Timedelta(days=45)).date(), end_date=now.date())
-          dates = days.loc[days.market_close <= now].index.strftime("%Y-%m-%d")
+              start_date=(now - pd.Timedelta(days=45)).date(), end_date=(now + pd.Timedelta(days=14)).date())
+          completed = days.loc[days.market_close <= now]
+          dates = completed.index.strftime("%Y-%m-%d")
           with open(os.environ["GITHUB_ENV"], "a") as env:
+              print(f"NEXT_CLOSE={days.loc[days.market_close > now].index[0].date()}", file=env)
+              print(f"CUTOFF={int(completed.market_close.iloc[-1].timestamp())}", file=env)
               print(f"EXPECTED_CLOSE={dates[-1]}", file=env)
               print("RECENT_SESSIONS=" + " ".join(dates), file=env)
           PY
       - name: Refresh daily closes, returns and downloads
         run: |
           for attempt in 1 2 3; do
-            if node scripts/refresh-stock-returns.mjs "$EXPECTED_CLOSE" $RECENT_SESSIONS; then exit 0; fi
+            if node scripts/refresh-stock-returns.mjs "$EXPECTED_CLOSE" $RECENT_SESSIONS &&
+              node scripts/refresh-nvda-board.mjs "$EXPECTED_CLOSE" "$NEXT_CLOSE" "$CUTOFF" $RECENT_SESSIONS; then exit 0; fi
             sleep 20
           done
           exit 1
@@ -52,12 +56,13 @@ jobs:
       - name: Regenerate the data loaded by the interactive pages
         run: |
           node scripts/generate-performance-data.mjs
-          node --test scripts/tests/stock-returns.test.mjs
+          node --test scripts/tests/stock-returns.test.mjs scripts/tests/nvda-page.test.mjs
       - name: Publish the verified stock files
         run: |
           git add src/data/market/{aapl,nvda,gs,cat,xli}/daily.csv src/data/market/stock-cpi.json src/data/market/stock-sp500-tail.csv \
             src/data/charts/{aapl,nvda,gs,cat}{AnnualReturns,ReturnMethods}.json \
             public/data/{aapl,nvda,gs,cat}-annual-returns.csv src/performance/generated/stock-{AAPL,NVDA,GS,CAT}.json src/performance/generated/cat-board.json
+          git add src/data/market/nvda/{session.json,ranges.csv,peers.csv} src/performance/generated/nvda-board.json public/data/nvda-comparison.csv
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "TNI Research Bot"
           git config user.email "actions@users.noreply.github.com"

@@ -366,21 +366,14 @@ export function sortResearch(items: ResearchItem[], sort: 'newest' | 'title' = '
       date(b.publishedAt) - date(a.publishedAt) || a.title.localeCompare(b.title)
   })
 }
-// Open the UNH or CVX article in one click while it is the company's only study.
-function directStockStudy(symbol: string) {
-  if (symbol !== 'UNH' && symbol !== 'CVX') return
-  const studies = researchItems.filter(item => item.symbol === symbol && has(item, 'stock'))
-  return studies.length === 1 ? studies[0].path : undefined
-}
 export function getResearchCompanies(items: ResearchItem[], category: 'stock' | 'etf' = 'stock') {
-  const companies = new Map<string, { symbol: string; name: string; path: string; count: number; sector?: string; directStudy?: string }>()
+  const companies = new Map<string, { symbol: string; name: string; path: string; count: number; sector?: string }>()
   for (const item of uniqueResearch(items).filter((item) => has(item, category))) {
     // An index study may discuss ETFs without being a fund itself.
     if (category === 'etf' && has(item, 'index')) continue
     const existing = companies.get(item.symbol)
     if (existing) existing.count += 1
     else companies.set(item.symbol, { symbol: item.symbol, name: item.name,
-        directStudy: category === 'stock' ? directStockStudy(item.symbol) : undefined,
       path: `/research/${category === 'stock' ? 'stocks' : 'etfs'}/${item.symbol.toLowerCase()}/`, count: 1, sector: getResearchSector(item) })
   }
   return [...companies.values()].sort((a, b) => a.name.localeCompare(b.name))
@@ -412,8 +405,10 @@ for (const hub of [...researchHubs]) {
   else if (hub.path.startsWith('/research/stocks/')) {
     hub.view = 'company'; hub.symbol = stockItems.find((item) => hub.path === `/research/stocks/${item.symbol.toLowerCase()}/`)?.symbol
     hub.sector = hub.symbol ? companySectors[hub.symbol.toUpperCase()] : undefined
-    if (hub.symbol && directStockStudy(hub.symbol)) hub.view = 'studies'
-    else topicHubs(hub, getHubItems(hub))
+    // Open the stock's research cards without an intermediate topic menu.
+    if (hub.symbol && ['UNH', 'CVX', 'NVDA'].includes(hub.symbol)) hub.view = 'studies'
+    // Keep both existing NVIDIA topic URLs available when showing its study cards directly.
+    if (hub.view === 'company' || hub.symbol === 'NVDA') topicHubs(hub, getHubItems(hub))
   } else if (hub.path.startsWith('/research/indexes/')) {
     hub.view = 'index'
     const scope = hub.match

@@ -119,7 +119,7 @@ export function CompanyDirectory({ items, context, query, category = 'stock' }: 
       {companies.slice((current - 1) * 25, current * 25).map(company => {
         const comparison = company.symbol === benchmark?.symbol ? benchmark : undefined
         const fund = benchmark ? objective(company.symbol) : null
-        const href = company.directStudy ?? comparison?.path ?? `${company.path}?from=${encodeURIComponent(context)}`
+        const href = comparison?.path ?? `${company.path}?from=${encodeURIComponent(context)}`
         return <a href={href} key={company.symbol}>
           <span className="tni-r-symbol">{company.symbol}</span>
           <strong>{company.name}{fund && <small className="tni-r-exposure">{formatTarget(fund.target)} daily{fund.target<0?' inverse':''} · {fund.exposure}</small>}{comparison && <small className="tni-r-exposure">1× — Unleveraged</small>}</strong>

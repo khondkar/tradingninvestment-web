@@ -9,7 +9,7 @@ const charts = 'src/data/charts/'
 const stocks = [
   { ticker: 'AAPL', name: 'Apple Inc.', first: '1980-12-12' },
   { ticker: 'CAT', name: 'Caterpillar', first: '1980-01-02' },
-  { ticker: 'NVDA', name: 'NVIDIA', first: '1999-01-22' },
+  // NVDA runs in refresh-nvda-board.mjs with the six funds in the same workflow.
   { ticker: 'GS', name: 'Goldman Sachs', first: '1999-05-04' },
 ]
 const read = path => readFileSync(resolve(root, path), 'utf8')
