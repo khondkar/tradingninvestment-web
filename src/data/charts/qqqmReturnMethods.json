@@ -38,7 +38,7 @@
     {
       "year": 2024,
       "price_return": 24.8665,
-      "total_return": 25.6832,
+      "total_return": 25.6831,
       "is_ytd": false,
       "data_through": "2024-12-31",
       "price_source": "Yahoo Finance QQQM Close",
@@ -72,7 +72,7 @@
       "partial": false,
       "date": "2021-12-31",
       "realPrice": 18.5311,
-      "real": 19.07,
+      "real": 19.0701,
       "inflation": 7.0364
     },
     {

@@ -1,20 +1,20 @@
 {
   "through": "2026-12-21",
   "baseline": "2025-12-31",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-18",
   "cpiThrough": "2026-11-30",
   "volume50": {
     "QQQM": 5004864,
-    "QQQ": 51659386,
+    "QQQ": 51662224,
     "IQQQ": 68566,
-    "VUG": 8615610,
-    "SCHG": 11161178
+    "VUG": 8615836,
+    "SCHG": 11161642
   },
   "holdings": [
     {
       "ticker": "AAPL",
       "name": "Apple Inc",
-      "weight": 8.074,
+      "weight": 8.171,
       "base": 271.86,
       "date": "2026-11-27",
       "peak": 358.54,
@@ -26,7 +26,7 @@
     {
       "ticker": "NVDA",
       "name": "NVIDIA Corp",
-      "weight": 5.598,
+      "weight": 5.651,
       "base": 186.5,
       "date": "2026-10-06",
       "peak": 239.24,
@@ -38,7 +38,7 @@
     {
       "ticker": "MSFT",
       "name": "Microsoft Corp",
-      "weight": 5.489,
+      "weight": 5.565,
       "base": 483.62,
       "date": "2026-11-04",
       "peak": 555.8,
@@ -50,7 +50,7 @@
     {
       "ticker": "AMZN",
       "name": "Amazon.com Inc",
-      "weight": 4.71,
+      "weight": 4.727,
       "base": 230.82,
       "date": "2026-08-03",
       "peak": 284.02,
@@ -62,7 +62,7 @@
     {
       "ticker": "MU",
       "name": "Micron Technology Inc",
-      "weight": 4.512,
+      "weight": 4.167,
       "base": 285.41,
       "date": "2026-06-25",
       "peak": 1213.56,
@@ -74,7 +74,7 @@
     {
       "ticker": "AMD",
       "name": "Advanced Micro Devices Inc",
-      "weight": 3.847,
+      "weight": 3.831,
       "base": 214.16,
       "date": "2026-10-06",
       "peak": 649.42,
@@ -86,7 +86,7 @@
     {
       "ticker": "META",
       "name": "Meta Platforms Inc",
-      "weight": 3.525,
+      "weight": 3.514,
       "base": 660.09,
       "date": "2026-09-24",
       "peak": 777.59,
@@ -98,7 +98,7 @@
     {
       "ticker": "TSLA",
       "name": "Tesla Inc",
-      "weight": 3.325,
+      "weight": 3.425,
       "base": 449.72,
       "date": "2026-01-05",
       "peak": 451.67,
@@ -110,7 +110,7 @@
     {
       "ticker": "AVGO",
       "name": "Broadcom Inc",
-      "weight": 3.115,
+      "weight": 3.084,
       "base": 346.1,
       "date": "2026-06-02",
       "peak": 481.57,
@@ -122,7 +122,7 @@
     {
       "ticker": "SPCX",
       "name": "Space Exploration Technologies Corp",
-      "weight": 3.038,
+      "weight": 3.023,
       "base": 160.95,
       "date": "2026-06-16",
       "peak": 211.39,
