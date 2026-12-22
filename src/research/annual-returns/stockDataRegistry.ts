@@ -30,6 +30,9 @@ import tslaReturnMethods from "../../data/charts/tslaReturnMethods.json"
 import msftAnnualReturns from "../../data/charts/msftAnnualReturns.json"
 import amdAnnualReturns from "../../data/charts/amdAnnualReturns.json"
 import amdDrawdowns from "../../data/charts/amdVsSp500Drawdowns.json"
+import baAnnualReturns from "../../data/charts/baAnnualReturns.json"
+import baReturnMethods from "../../data/charts/baReturnMethods.json"
+import baCloses from "../../data/market/ba/daily.csv?raw"
 import wmtAnnualReturns from "../../data/charts/wmtAnnualReturns.json"
 import wmtReturnMethods from "../../data/charts/wmtReturnMethods.json"
 import wmtCloses from "../../data/market/wmt/daily.csv?raw"
@@ -161,6 +164,11 @@ export const stockResearchDataRegistry:
     },
 
     AMD: { annualReturns: amdAnnualReturns as AnnualReturnsPageData, drawdownData: amdDrawdowns as LeveragedEtfDrawdownDataset },
+    BA: {
+      annualReturns: baAnnualReturns as AnnualReturnsPageData,
+      study: stockStudy(baCloses, baReturnMethods, baAnnualReturns),
+      returnMethods: baReturnMethods.data,
+    },
     WMT: {
       annualReturns: wmtAnnualReturns as AnnualReturnsPageData,
       study: stockStudy(wmtCloses, wmtReturnMethods, wmtAnnualReturns),

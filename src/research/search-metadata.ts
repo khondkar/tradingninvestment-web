@@ -506,6 +506,14 @@ const pages: Record<string, SearchCopy> = {
     title: "S&P 500 Consumer Staples Stocks | TNI Research",
     description: "See how Walmart compares with SPY and the consumer staples ETF XLP in the S&P 500 research directory.",
   },
+  '/research/stocks/ba/': {
+    title: "Boeing (BA) Stock Research | TradingNInvestment",
+    description: "Explore Boeing stock performance, the 2020 rebound, backtests and comparisons with the Dow, S&P 500 and aerospace ETFs.",
+  },
+  '/research/stocks/ba/topics/returns/': {
+    title: "Boeing (BA) Historical Returns | TNI Research",
+    description: "Compare Boeing price, total and inflation-adjusted returns since 1981. See how far BA fell and how long past recoveries took.",
+  },
   '/research/stocks/wmt/': {
     title: "Walmart (WMT) Stock Research | TradingNInvestment",
     description: "Find Walmart stock research, including the 2008 retail comparison, trading simulations and analysis of six ETF benchmarks.",

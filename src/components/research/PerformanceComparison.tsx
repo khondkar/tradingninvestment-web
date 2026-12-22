@@ -123,8 +123,7 @@ export default function PerformanceComparison<K extends string>({dataset,default
         onClick={()=>{picker.remove();setFocus(key)}}>{key==='All'?'All':key}</button>)}
     </div>}
     <ComparePicker picker={picker}/>
-    {!custom&&<p>{introduction}
-      The data covers <strong>{dataset.first_date} through {dataset.through}</strong> on {dataset.daily_observations.toLocaleString()} matching trading dates.</p>}
+    {!custom&&<p>{introduction}{' '}The data covers <strong>{dataset.first_date} through {dataset.through}</strong> on {dataset.daily_observations.toLocaleString('en-US')} matching trading dates.</p>}
     <nav className="tni-nasdaq-sections" aria-label={defaults.map(f=>f.ticker).join(', ')+' comparison sections'}>
       <a href={'#'+prefix+'-drawdown-recovery'}>Drawdown &amp; recovery</a>
       <a href={'#'+prefix+'-growth'}>Growth &amp; total returns</a>

@@ -26,6 +26,7 @@ export { annualDataLinks } from './research/annual-returns/annualDataLinks'
 import NasdaqReturnsPage from './pages/NasdaqReturnsPage'
 import GenericAnnualReturnsPage from './templates/GenericAnnualReturnsPage'
 import StockAnnualReturnsPage from './templates/StockAnnualReturnsPage'
+import BAReturnsPage from './pages/BAReturnsPage'
 import WMTReturnsPage from './pages/WMTReturnsPage'
 import CATReturnsPage from './pages/CATReturnsPage'
 import NVDAReturnsPage from './pages/NVDAReturnsPage'
@@ -175,7 +176,8 @@ export function renderAnnualPage(page: AnnualPrerenderPage) {
   }
 
   if (page.returnMethodsData || page.config.symbol === 'AMD') {
-    const Page = page.config.symbol === 'WMT' ? WMTReturnsPage
+    const Page = page.config.symbol === 'BA' ? BAReturnsPage
+      : page.config.symbol === 'WMT' ? WMTReturnsPage
       : page.config.symbol === 'CAT' ? CATReturnsPage
       : page.config.symbol === 'NVDA' ? NVDAReturnsPage : StockAnnualReturnsPage
     return renderToStaticMarkup(

@@ -33,7 +33,9 @@ function csv(file,fields) {
 }
 fs.copyFileSync(new URL('market/wmt/peers.csv',root),new URL('../wmt-comparison.csv',dir))
 csv('wmt/peers',{XRT:'XRT',IWD:'IWD',IWN:'IWN',XLP:'XLP'})
-for(const t of ['WMT','CAT','XLI','NVDA','AAPL','GS','SNDK','SNXX'])csv(t.toLowerCase()+'/daily',{[t]:'Adj Close'})
+fs.copyFileSync(new URL('market/ba/peers.csv',root),new URL('../ba-comparison.csv',dir))
+csv('ba/peers',{ITA:'ITA',XAR:'XAR',PPA:'PPA'})
+for(const t of ['BA','WMT','CAT','XLI','NVDA','AAPL','GS','SNDK','SNXX'])csv(t.toLowerCase()+'/daily',{[t]:'Adj Close'})
 csv('soxl/daily',{SOXL:'Adj Close',SMH:'SMH Adj Close',USD:'USD Adj Close'})
 csv('sqqq/daily',{SQQQ:'SQQQAdjusted',PSQ:'PSQAdjusted',QID:'QIDAdjusted'})
 csv('qqqm/daily',{QQQM:'QQQMAdjusted',VUG:'VUGAdjusted',SCHG:'SCHGAdjusted',IQQQ:'IQQQAdjusted'})

@@ -12,6 +12,10 @@
     "title": "AMD Returns, Drawdowns & Recovery vs. S&P 500"
   },
   {
+    "path": "/ba-stock-price-returns-risk-backtests/",
+    "title": "Boeing Stock More Than Doubled. Why Was $10,000 Still Worth $4,662?"
+  },
+  {
     "path": "/wmt-stock-price-returns-risk-backtests/",
     "title": "Walmart Returned 20% in 2008. Could Retail Catch Up?"
   },
@@ -26,9 +30,5 @@
   {
     "path": "/aapl-stock-yearly-return/",
     "title": "Apple (AAPL) Returns, Drawdowns and Recovery"
-  },
-  {
-    "path": "/look-berkshire-hathaway-stock-brk-b-berkshire-hathaway-performance-vs-sp-500/",
-    "title": "Is Berkshire Really Safer Than the S&P 500?"
   }
 ]

@@ -57,8 +57,8 @@ function TailBars({result,amount,tail,horizon,metric,setMetric}:{
   </div>
 }
 
-function Replay({result,horizon,rows,onReplay,fullStress,recoveryTrail}:{
-  result:Comparison,horizon:number,rows:History,recoveryTrail:Tools["recoveryTrail"],onReplay:()=>void,fullStress:boolean
+function Replay({result,horizon,rows,firstYear,onReplay,fullStress,recoveryTrail}:{
+  result:Comparison,horizon:number,rows:History,firstYear:string,recoveryTrail:Tools["recoveryTrail"],onReplay:()=>void,fullStress:boolean
 }) {
   const primary=result.funds[2].key.toUpperCase()
   const through=rows[result.funds[2].key].at(-1)!.date
@@ -71,7 +71,7 @@ function Replay({result,horizon,rows,onReplay,fullStress,recoveryTrail}:{
     <div className="tr-heading">
       <h3>What happened on {primary}’s worst {horizon===1?'day':horizon+'-day stretch'}?</h3>
       <button type="button" className="tr-preset" onClick={onReplay}>
-        {fullStress?'Back to 1-year view':'See the worst 21-day stretch since 2010'}
+        {fullStress?'Back to 1-year view':'See the worst 21-day stretch since '+firstYear}
       </button>
     </div>
     <div className="tr-note">{date(result.from)} to {date(result.to)} · Same dates for all three assets</div>
@@ -148,7 +148,7 @@ export default function TqqqRisk({history,range,setRange,ytd,tickers=fundTickers
     </div>
     {value===null&&<div role="alert">Enter $0.01 to $1 billion.</div>}
     {result?<><TailBars result={result} amount={value} tail={tail} horizon={horizon} metric={metric} setMetric={setMetric}/>
-      <Replay recoveryTrail={recoveryTrail} result={result} horizon={horizon} rows={rows} fullStress={fullStress} onReplay={replay}/></>:
+      <Replay firstYear={history[tickers[2]][0].date.slice(0,4)} recoveryTrail={recoveryTrail} result={result} horizon={horizon} rows={rows} fullStress={fullStress} onReplay={replay}/></>:
       <p>There are too few closes. Choose a shorter holding period or a longer history.</p>}
     <div className="tr-heading">
       <h3>Risk and return</h3>

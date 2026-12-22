@@ -5,9 +5,9 @@ import { date } from './IndexRiskSections'
 // Keep these examples in the article, outside the tab panels. They remain
 // readable before hydration, with JavaScript disabled and after changing tabs.
 type Examples=Omit<typeof examples,'crash'>&{crash:{from:string,to:string,ending:string,drop:string,low:string}}
-export default function TqqqStrategyExamples({stock,ticker='NVDA'}:{stock?:Examples,ticker?:'WMT'|'CAT'|'NVDA'}){
+export default function TqqqStrategyExamples({stock,ticker='NVDA'}:{stock?:Examples,ticker?:'BA'|'WMT'|'CAT'|'NVDA'}){
   const symbol=stock?ticker:'TQQQ'
-  const peers=ticker==='WMT'?'WMT, DIA and SPY':ticker==='CAT'?'CAT, XLI and DIA':'NVDA, SMH and QQQ'
+  const peers=ticker==='WMT'||ticker==='BA'?ticker+', DIA and SPY':ticker==='CAT'?'CAT, XLI and DIA':'NVDA, SMH and QQQ'
   const prefix=symbol.toLowerCase()
   const {through,start,deposit,mix,backtest,monte,optimizer}=stock??examples
   const crash=examples.crash
@@ -45,7 +45,7 @@ export default function TqqqStrategyExamples({stock,ticker='NVDA'}:{stock?:Examp
         <h3>Monte Carlo simulation</h3>
         <strong>{monte.below.toLocaleString('en-US')} of {monte.count.toLocaleString('en-US')} paths ended below {monte.paid}</strong>
         <p>With {mix}, {start} to start and {deposit} per month, the median balance after {monte.years} years was {monte.median}.
-          We sampled matching {monte.block}-month blocks of {stock?peers:'fund'} returns since 2010. The sample excludes the dot-com and 2008 crashes.</p>
+          We sampled matching {monte.block}-month blocks of {stock?peers:'fund'} returns since {stock&&ticker==='BA'?2011:2010}. The sample excludes the dot-com and 2008 crashes.</p>
       </div>
       <div>
         <h3>Portfolio optimizer</h3>

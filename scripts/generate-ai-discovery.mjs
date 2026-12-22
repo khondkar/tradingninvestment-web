@@ -18,7 +18,7 @@ const vite = await createServer({
 })
 
 let researchItems
-let tqqq, nvda, cat, wmt, retailRace
+let tqqq, nvda, cat, wmt, retailRace, ba, rebound
 
 try {
   ;({ researchItems } =
@@ -27,6 +27,8 @@ try {
     ))
   ;({ tqqqAnnualReturnsConfig: tqqq } = await vite.ssrLoadModule('/src/research/annual-returns/tqqq.ts'))
   ;({ nvdaAnnualReturnsConfig: nvda } = await vite.ssrLoadModule('/src/research/annual-returns/nvda.ts'))
+  ;({ baAnnualReturnsConfig: ba } = await vite.ssrLoadModule('/src/research/annual-returns/ba.ts'))
+  ;({ rebound } = await vite.ssrLoadModule('/src/research/baStudy.ts'))
   ;({ wmtAnnualReturnsConfig: wmt } = await vite.ssrLoadModule('/src/research/annual-returns/wmt.ts'))
   ;({ retailRace } = await vite.ssrLoadModule('/src/research/wmtStudy.ts'))
   ;({ catAnnualReturnsConfig: cat } = await vite.ssrLoadModule('/src/research/annual-returns/cat.ts'))
@@ -92,6 +94,10 @@ function strategyDetails(config, through, assets, history) {
 
 const catBoard = generated('cat-board')
 const catStudy = generated('stock-CAT').study
+const boeing = generated('stock-BA')
+const baLatest = boeing.returnMethods.at(-1)
+const baReal = boeing.study.real.at(-1)
+const baUrl = siteOrigin + ba.canonicalPath
 const walmart = generated('stock-WMT')
 const wmtLatest = walmart.returnMethods.at(-1)
 const wmtReal = walmart.study.real.at(-1)
@@ -101,6 +107,25 @@ const { study } = generated('stock-NVDA')
 const strategyPages = new Map([
   [tqqq.canonicalPath, strategyDetails(tqqq, generated('tqqq-strategy-examples').through, 'TQQQ, QLD, QQQ',
     'Before the fund launched on ' + tqqq.leveragedEtf.inceptionDate + ', results are hypothetical. The pre-2010 model resets 3× Nasdaq-100 exposure daily and accounts for fund expenses and borrowing at the federal funds rate plus a spread.')],
+  [ba.canonicalPath, [
+    ...strategyDetails(ba, generated('ba-examples').through, 'BA, DIA, SPY',
+      'The BA article uses split-adjusted closes from 1980 and annual returns from 1981. ETF comparisons use dividend-adjusted closes. The rebound study tracks closing prices before dividends, trading costs and taxes.'),
+    'Author: ' + ba.author.name + ' (' + siteOrigin + ba.author.url + ')',
+    'BA closed at $' + boeing.study.risk.currentClose.toFixed(2) + ' on ' + boeing.study.risk.through + '. ' +
+      baLatest.year + (baLatest.is_ytd?' YTD':'') + ' price return ' + baLatest.price_return.toFixed(2) +
+      '%, total return ' + baLatest.total_return.toFixed(2) + '%. Inflation-adjusted total return for ' +
+      baReal.year + ' through ' + baReal.date + ' was ' + baReal.real.toFixed(2) + '%. ' + baUrl + '#ba-data',
+    'BA dropped from $' + rebound.peak.price.toFixed(2) + ' on ' + rebound.peak.date + ' to $' + rebound.low.price.toFixed(2) +
+      ' on ' + rebound.low.date + '. After ' + rebound.sessions + ' sessions BA had rebounded ' + rebound.gain.toFixed(2) +
+      '% to $' + rebound.twice.price.toFixed(2) + ' on ' + rebound.twice.date + '. A $10,000 investment at the 2019 high was worth $' +
+      Math.round(rebound.balance(rebound.twice.price)) + ' before dividends. ' + baUrl + '#ba-rebound',
+    'Annual returns CSV (percentages, with separate CPI close dates): ' + siteOrigin + ba.csvPath,
+    'Daily adjusted closes CSV (USD, not returns) from ' + ba.publicData.comparison.firstDate + ' to ' +
+      boeing.study.risk.through + ': ' + siteOrigin + ba.publicData.comparison.path,
+    'Data license: ' + siteOrigin + '/research-license/',
+    'Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. ' + siteOrigin + ba.canonicalPath + '#ba-trading-lab',
+    'Compare BA with SPY, DIA, XLI, ITA, XAR and PPA on matched dates. ' + siteOrigin + ba.canonicalPath + '#ba-compare',
+  ]],
   [wmt.canonicalPath, [
     ...strategyDetails(wmt, generated('wmt-examples').through, 'WMT, DIA, SPY',
       'The WMT article uses split-adjusted closes from 1980 and annual returns from 1981. The historical comparison reinvests dividends, excluding taxes and trading costs.'),
