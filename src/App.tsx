@@ -181,6 +181,7 @@ async function prepareRoute(pathname: string) {
           : entry.config.symbol === 'KO' ? import('./pages/KOReturnsPage')
           : entry.config.symbol === 'V' ? import('./pages/VReturnsPage')
           : entry.config.symbol === 'AVGO' ? import('./pages/AVGOReturnsPage')
+          : entry.config.symbol === 'MU' ? import('./pages/MUReturnsPage')
           : entry.config.symbol === 'CSCO' ? import('./pages/CSCOReturnsPage')
           : entry.config.symbol === 'HD' ? import('./pages/HDReturnsPage')
           : entry.config.symbol === 'CVX' ? import('./pages/CVXReturnsPage')

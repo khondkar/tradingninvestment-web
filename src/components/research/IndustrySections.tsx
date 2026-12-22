@@ -11,14 +11,14 @@ export function industrySections(r:IndustryStudy){
   const {profile,key,symbol,market,stock,comparison,benchmarks}=r
   const image='/images/social/'+key+'-study-og.png'
   const funds=Object.entries(profile.weights).filter((p):p is [string,number]=>typeof p[1]==='number')
-  const index=symbol==='AVGO'?nasdaq:dow
+  const index=symbol==='AVGO'||symbol==='MU'?nasdaq:dow
   const indexRow=index.holdings.find(row=>row.ticker===symbol)
-  if(!indexRow)throw Error('Missing index holding for '+symbol)
+  if(!indexRow&&symbol!=='MU')throw Error('Missing index holding for '+symbol)
   const holdings=[
     ...funds.map(([name,weight])=>({name,weight,date:profile.weightsAsOf,
       path:'https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/holdings-daily-us-en-'+name.toLowerCase()+'.xlsx'})),
-    {name:symbol==='AVGO'?'Nasdaq Composite':'Dow Jones',weight:indexRow.weight,date:index.asOf,
-      path:symbol==='AVGO'?'/nasdaq-historical-annual-returns/#nasdaq-holdings':'/stock-market-historical-returns/#dow-holdings'},
+    ...(indexRow?[{name:index===nasdaq?'Nasdaq Composite':'Dow Jones',weight:indexRow.weight,date:index.asOf,
+      path:index===nasdaq?'/nasdaq-historical-annual-returns/#nasdaq-holdings':'/stock-market-historical-returns/#dow-holdings'}]:[]),
   ]
   const {Holdings}=createStockPanels({
     assets:[key,profile.peers[1].toLowerCase(),'spy'],company:profile.name,market,stock,holdings,funds:funds.map(([name])=>name),
@@ -62,7 +62,7 @@ export function industrySections(r:IndustryStudy){
 export function IndustryStory({research:r}:{research:IndustryStudy}){
   const {symbol,profile,story,key}=r
   const {first,pivot,last,path}=story
-  const compareFunds=symbol!=='KO'&&symbol!=='CVX'&&symbol!=='CSCO'
+  const compareFunds=symbol!=='KO'&&symbol!=='CVX'&&symbol!=='CSCO'&&symbol!=='MU'
   const [index,pick]=useState(symbol==='CVX'||symbol==='UNH'?path.findIndex(p=>p===pivot):path.length-1)
   const selected=path[index]
   const columns=symbol==='CSCO'?['Price only','Total','Real']:compareFunds?[symbol,profile.peers[2],'SPY']:['Price only','Reinvested']
@@ -71,6 +71,7 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
     [cash(row.priceValue),cash(row.totalValue)]
   const recoveries='recoveries' in story?story.recoveries??[]:[]
   const labels={
+    MU:['2000 peak','2008 low','Total recovery','Price recovery','Next session','2022 low','Back above'],
     CSCO:['2000 peak','2002 low','Total recovery','Price recovery','Real recovery','Nov 2026'],
     AVGO:['Merger close','2020 peak','2020 low','Recovery','Five years','Ten years'],
     V:['First close','One year','Five years','Ten years'],
@@ -98,6 +99,7 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
       <figcaption className="tq-muted">{symbol==='CSCO'?'Price only excludes dividends. Total reinvests dividends. Real shows the reinvested balance in March 2000 dollars.':compareFunds?'All balances reinvest dividends.':'Price only excludes dividends. Reinvested uses the dividend-adjusted close.'} Fractional shares, no new deposits, taxes or trading costs. {symbol==='AVGO'?'The 2020 dates mark the largest AVGO drawdown in this period and the first close back at its previous high.':symbol==='V'?'All three investments start at the market close. The IPO offer price was available only to investors who received an allocation.':symbol==='HD'?'The peak and low refer to the S&P 500 and were chosen in hindsight. Each recovery marks the first close back at $10,000 or more after the index low.':'We selected the highs and lows in hindsight.'}</figcaption>
     </figure>
     <p>{story.insight}</p>
+    {symbol==='MU'&&<p className="tq-muted">Micron <a href="https://investors.micron.com/news/press-release/2021/Micron-Initiates-a-Quarterly-Cash-Dividend-08-02-2021/default.aspx">introduced its quarterly dividend in 2021</a>. With dividends reinvested, the balance first regained $10,000 on {day(story.total.date)}, when the shares alone were worth {cash(story.total.priceValue)}. We count closing prices, so intraday moves do not qualify.</p>}
     {symbol==='CSCO'&&<p className="tq-muted">Each recovery is the first close back at or above $10,000 after the 2002 low. For purchasing power we apply the <a href="https://fred.stlouisfed.org/series/CPIAUCNS">monthly U.S. CPI-U</a> to every close in its month. This uses data released later, so the date is a retrospective estimate. A dash marks the <a href="https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm">missing October 2025 CPI</a>. We end the study in November 2026.</p>}
     {symbol==='AVGO'&&<p className="tq-muted">The AVGO series starts with <a href="https://www.sec.gov/Archives/edgar/data/1441634/000119312509253349/d10k.htm">Avago Technologies in August 2009</a>. At the <a href="https://www.sec.gov/Archives/edgar/data/1649338/000164933816000151/avgo-10302016x10k.htm">2016 merger</a>, Avago investors received one Broadcom share for each Avago share. The former Broadcom Corporation traded separately as BRCM. The six-fund comparison begins with <a href="https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/overview/">SMH’s inception</a>.</p>}
     <div style={{borderBlock:'1px solid #cad8dc',paddingBlock:'1rem'}}>
@@ -110,7 +112,7 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
           style={{background:selected===p?'#0d486a':'white',color:selected===p?'white':'#0d486a',border:'1px solid #0d486a',borderRadius:8,padding:'8px 12px',minHeight:44,cursor:'pointer'}} onClick={()=>pick(path.findIndex(row=>row===p))}>{labels[i]}</button>)}
       </div>
       <output htmlFor={anchor+'-date'} style={{display:'block',marginTop:16}}>
-        <strong>{day(selected.date)} · {symbol} {symbol==='KO'||symbol==='CSCO'?<>{change(selected.priceValue)} price return · {change(selected.totalValue)} total return</>:<>{change(compareFunds?selected.totalValue:selected.priceValue)} {compareFunds?'total return':'price return'}</>}</strong>
+        <strong>{day(selected.date)} · {symbol} {symbol==='KO'||symbol==='CSCO'||symbol==='MU'?<>{change(selected.priceValue)} price return · {change(selected.totalValue)} total return</>:<>{change(compareFunds?selected.totalValue:selected.priceValue)} {compareFunds?'total return':'price return'}</>}</strong>
         <span style={{display:'flex',gap:'10px 24px',flexWrap:'wrap',marginTop:6}}>
           {values(selected).map((v,i)=><span key={columns[i]}>{columns[i]} <b>{v}</b></span>)}
         </span>

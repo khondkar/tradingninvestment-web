@@ -40,8 +40,11 @@ import vAnnualReturns from "../../data/charts/vAnnualReturns.json"
 import vReturnMethods from "../../data/charts/vReturnMethods.json"
 import vCloses from "../../data/market/v/daily.csv?raw"
 import avgoAnnualReturns from "../../data/charts/avgoAnnualReturns.json"
+import muAnnualReturns from "../../data/charts/muAnnualReturns.json"
 import avgoReturnMethods from "../../data/charts/avgoReturnMethods.json"
+import muReturnMethods from "../../data/charts/muReturnMethods.json"
 import avgoCloses from "../../data/market/avgo/daily.csv?raw"
+import muCloses from "../../data/market/mu/daily.csv?raw"
 import cscoAnnualReturns from "../../data/charts/cscoAnnualReturns.json"
 import cscoReturnMethods from "../../data/charts/cscoReturnMethods.json"
 import cscoCloses from "../../data/market/csco/daily.csv?raw"
@@ -207,6 +210,11 @@ export const stockResearchDataRegistry:
       annualReturns: avgoAnnualReturns as AnnualReturnsPageData,
       study: stockStudy(avgoCloses, avgoReturnMethods, avgoAnnualReturns),
       returnMethods: avgoReturnMethods.data,
+    },
+    MU: {
+      annualReturns: muAnnualReturns as AnnualReturnsPageData,
+      study: stockStudy(muCloses, muReturnMethods, muAnnualReturns),
+      returnMethods: muReturnMethods.data,
     },
     CSCO: {
       annualReturns: cscoAnnualReturns as AnnualReturnsPageData,

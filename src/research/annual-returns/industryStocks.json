@@ -430,5 +430,59 @@
       ]
     ],
     "weightsAsOf": "2026-12-21"
+  },
+  {
+    "ticker": "MU",
+    "name": "Micron Technology",
+    "stockStart": "1984-06-01",
+    "commonStart": "2011-12-20",
+    "peers": [
+      "SPY",
+      "QQQ",
+      "SMH",
+      "SOXX",
+      "XLK",
+      "XSD"
+    ],
+    "fundLabels": [
+      "VanEck semiconductors",
+      "iShares semiconductors",
+      "S&P 500 technology",
+      "S&P semiconductors"
+    ],
+    "sector": "technology",
+    "weights": {
+      "XLK": 4.633804,
+      "SPYG": 2.922506,
+      "XSD": 2.612028,
+      "EFIV": 2.444752,
+      "SPYX": 1.463416,
+      "SPY": 1.429664,
+      "SPYM": 1.427653,
+      "SPTM": 1.321527,
+      "SPGM": 0.820834,
+      "QUS": 0.636511
+    },
+    "issuer": "https://investors.micron.com/",
+    "overview": "makes DRAM and NAND memory, including high-bandwidth memory for AI accelerators and storage for data centers.",
+    "angle": "Compare Micron with semiconductor ETFs SMH, SOXX and XSD, or with the broader technology sector through XLK.",
+    "title": "Micron Technology (MU) Stock Price, Returns, Risk & Backtests",
+    "question": "How long did Micron stay above its 2000 peak?",
+    "summary": "MU took 21½ years to close above its 2000 peak, then fell back below it the next session. Explore Micron stock returns, risk, drawdowns and backtests.",
+    "hook": "Micron’s one-day recovery after 21½ years",
+    "alt": "Micron shares worth $10,000 in July 2000 fell to $175 in November 2008. They closed above $10,000 on January 14, 2022, then fell below it until March 7, 2024. Dividends excluded.",
+    "films": [
+      [
+        "lY8kI0EgBVQ",
+        "What AI demand means for Micron",
+        "CEO Sanjay Mehrotra discusses memory demand and Micron’s earnings outlook with CNBC in September 2025."
+      ],
+      [
+        "qlLBM1NP3U4",
+        "How Micron makes NAND memory",
+        "Follow the manufacturing process from design to packaging at Micron’s Singapore facility."
+      ]
+    ],
+    "weightsAsOf": "2026-12-21"
   }
 ]

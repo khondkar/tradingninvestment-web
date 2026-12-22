@@ -12,7 +12,34 @@ export function industryCard({symbol,story}:IndustryStudy){
   const {first,pivot,last}=story
   const heading=(s:string)=>text(54,128,58,s,ink,'start',700,'Georgia, serif')
   let chart='',footer='',note=''
-  if(symbol==='CSCO'){
+  if(symbol==='MU'){
+    const {path,price,next}=story
+    chart=heading('Micron’s one-day recovery')
+    chart+=text(55,174,27,'After 21½ years, MU closed above its 2000 peak for just one session.',muted,'start',500)
+    const x=(date:string)=>130+606*(Date.parse(date)-Date.parse(first.date))/(Date.parse(last.date)-Date.parse(first.date))
+    const y=(value:number)=>468-0.023*value
+    for(const n of [0,2500,5000,7500,10000]){
+      chart+=text(115,y(n)+7,20,cash(n),muted,'end',n===10000?700:500)
+      chart+=line(130,y(n),736,y(n),n===10000?'#637985':'#dad9ce',n===10000?'7 5':'none')
+    }
+    const trace=path.map((p,i)=>(i?'L':'M')+x(p.date).toFixed(2)+' '+y(p.priceValue).toFixed(2)).join('')
+    chart+='<path d="'+trace+'L736 468H130Z" fill="'+green+'" fill-opacity=".10"/>'
+    chart+='<path d="'+trace+'" fill="none" stroke="'+green+'" stroke-width="2.5" stroke-linejoin="round"/>'
+    for(const p of [first,pivot,price,last]){
+      chart+='<circle cx="'+x(p.date)+'" cy="'+y(p.priceValue)+'" r="6.5" fill="'+(p===pivot?red:green)+'" stroke="'+paper+'" stroke-width="2"/>'
+    }
+    for(const year of [2000,2004,2008,2012,2016,2020,2024])
+      chart+=text(x(year+'-06-01'),503,20,String(year),muted,'middle',500)
+    chart+=line(776,212,776,497,'#cecfc0','none')
+    for(const [i,p] of [price,next,last].entries()){
+      const top=239+i*103
+      chart+=text(810,top,23,day(p.date),muted,'start',500)
+      chart+=text(810,top+44,40,cash(p.priceValue),p===next?red:green)
+      if(i<2)chart+=line(810,top+65,1146,top+65,'#d3d5c9','none')
+    }
+    footer='$10,000 fell to '+cash(pivot.priceValue)+' before the first recovery.'
+    note='Bought '+day(first.date)+'  ·  Excludes dividends, taxes and costs'
+  }else if(symbol==='CSCO'){
     const {first,pivot,total,price,real,last,path}=story
     chart=heading('Cisco’s three break-even dates')
     chart+=text(55,174,27,'When did $10,000 invested at the '+day(first.date)+' peak recover?',muted,'start',500)

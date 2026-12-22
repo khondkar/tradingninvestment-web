@@ -32,6 +32,7 @@ export function createStockPanels<K extends string,S extends string,B extends st
     </div>
   }
 
+  const hasIndexes=holdings.some(row=>!funds.includes(row.name))
   function Holdings(){
     const [entry,change]=useState('10000')
     const [mode,setMode]=useState('All')
@@ -42,7 +43,7 @@ export function createStockPanels<K extends string,S extends string,B extends st
     return <section id={asset+'-holdings'} className="tq-content nv-holdings">
       <div className="tq-heading">
         <h2>How much {company} do you own?</h2>
-        <Options labels={['All','ETFs','Indexes']} active={mode} choose={setMode} label={'Filter '+ticker+' holdings'}/>
+        {hasIndexes&&<Options labels={['All','ETFs','Indexes']} active={mode} choose={setMode} label={'Filter '+ticker+' holdings'}/>}
       </div>
       <div className="nv-controls">
         <label>Investment ($)<input type="number" min="1" max="100000000" step="any" value={entry} onChange={e=>change(e.target.value)} aria-invalid={!valid}/></label>
@@ -57,7 +58,7 @@ export function createStockPanels<K extends string,S extends string,B extends st
           <td><strong>{valid&&row.weight!=null?(amount*row.weight/100).toLocaleString('en-US',{style:'currency',currency:'USD'}):'—'}</strong></td>
         </tr>)}</tbody>
       </table>
-      <p className="tq-muted">Each row uses its own snapshot date. Index rows assume a portfolio that matches the index. {holdingNote}</p>
+      <p className="tq-muted">Each row uses its own snapshot date. {hasIndexes&&'Index rows assume a portfolio that matches the index. '}{holdingNote}</p>
       <a href={'#'+asset+'-compare'}>Compare {company} with {calculatorPeers?'six ETFs':sector.toUpperCase()+' and '+benchmark.toUpperCase()} →</a>
     </section>
   }

@@ -125,12 +125,24 @@ test('the UNH calculator lists ten dated ETF weights, separate from the Dow inde
   assert.ok(table.includes('Dow Jones'))
 })
 test('UNH opens the study card from stock, index and health care lists',async()=>{
-  const {getHub,getHubItems}=await load('research/discovery.ts')
+  const {getHub,getHubItems,getResearchCompanies}=await load('research/discovery.ts')
   const {CompanyDirectory}=await load('components/research/ResearchExperience.tsx')
   for(const path of ['/research/stocks/',...['dow','sp-500'].flatMap(index=>['companies/','sectors/health-care/'].map(sub=>'/research/indexes/'+index+'/'+sub))]){
     const items=getHubItems(getHub(path))
+    // Server rendering starts on page one. Check the unfiltered page containing
+    // UNH as the directory grows, then search the entire list by ticker.
+    const companies=getResearchCompanies(items)
+    const position=companies.findIndex(row=>row.symbol==='UNH')
+    assert.ok(position>=0,path)
+    const offset=Math.floor(position/25)*25
+    const pageSymbols=new Set(companies.slice(offset,offset+25).map(row=>row.symbol))
+    if(offset){
+      const initial=renderToStaticMarkup(React.createElement(CompanyDirectory,{items,context:path,query:''}))
+      assert.ok(initial.includes('aria-label="Company pages"')&&initial.includes('>Next</button>'),path)
+    }
     for(const query of ['','UNH']){
-      const list=renderToStaticMarkup(React.createElement(CompanyDirectory,{items,context:path,query}))
+      const rows=query||!offset?items:items.filter(row=>pageSymbols.has(row.symbol))
+      const list=renderToStaticMarkup(React.createElement(CompanyDirectory,{items:rows,context:path,query}))
       assert.ok(list.includes('href="/research/stocks/unh/?from='+encodeURIComponent(path)+'"'),path)
       assert.ok(!list.includes('href="'+config.canonicalPath+'"'),path)
     }
@@ -605,5 +617,75 @@ test('CSCO shows the three recoveries in HTML and on its card in all seven direc
     const items=getHubItems(getHub(route))
     const list=renderToStaticMarkup(React.createElement(CompanyDirectory,{items,context:route,query:'CSCO'}))
     assert.ok(list.includes('href="/research/stocks/csco/?from='+encodeURIComponent(route)+'"'),route)
+  }
+})
+
+test('MU measures the one-session recovery from observed split-adjusted closes',async()=>{
+  const {default:r}=await load('research/muStudy.ts')
+  const {first,pivot,total,price,next,secondLow,last,path,milestones}=r.story
+  assert.deepEqual(milestones.map(p=>p.date),['2000-07-14','2008-11-20','2022-01-04','2022-01-14','2022-01-18','2022-09-26','2024-03-07'])
+  assert.equal(first.price,96.5625)
+  assert.equal(Math.round(pivot.priceValue),175)
+  assert.equal(path[path.indexOf(price)+1],next)
+  assert.deepEqual(path.slice(1).filter(p=>p.price>=first.price),[price,last])
+  assert.equal(path.slice(1).find(p=>p.totalValue>=10000),total)
+  assert.ok(total.priceValue<10000&&secondLow.priceValue<5100)
+  const observed=r.stock.filter(p=>p.date>=first.date&&p.date<=last.date)
+  assert.equal(path.length,observed.length)
+  for(const [i,p] of observed.entries()){
+    assert.equal(path[i].date,p.date)
+    assert.ok(Math.abs(path[i].priceValue-10000*p.price/observed[0].price)<1e-6)
+    assert.ok(Math.abs(path[i].totalValue-10000*p.mu/observed[0].mu)<1e-6)
+  }
+  assert.deepEqual(r.symbols,['MU','QQQ','SPY'])
+  assert.deepEqual(r.riskOrder,['spy','qqq','mu'])
+  assert.deepEqual(r.benchmarks.map(f=>f.ticker),['MU','SPY','QQQ','SMH','SOXX','XLK','XSD'])
+  assert.equal(r.comparison.first_date,'2011-12-20')
+  assert.equal(read('public/data/mu-comparison.csv'),read('src/data/market/mu/peers.csv'))
+  assert.equal(json('src/performance/generated/mu-examples.json').through,r.comparison.through)
+  assert.ok(tradingRanges(r.stock.map(p=>[p.date,p.price]),read('src/data/market/mu/ranges.csv')).at(-1).atr>0)
+  const report=compareAssets(r.comparison.data,r.benchmarks.map(f=>f.key),r.comparison.first_date,r.comparison.through,10000)
+  for(const [i,symbol] of r.symbols.entries()){
+    const result=replay(r.market.sessions,{mix:[0,1,2,3].map(j=>i===j?100:0),start:10000,deposit:0,every:1},false)
+    assert.ok(Math.abs(report.funds.find(f=>f.symbol===symbol).value-result.balance)<.001)
+  }
+})
+
+test('MU has a standard headline, recovery chart, labs and a research card in all five directories',async()=>{
+  const {default:r}=await load('research/muStudy.ts')
+  const {default:Micron}=await load('pages/MUReturnsPage.tsx')
+  const {getHub,getHubItems,researchItems}=await load('research/discovery.ts')
+  const {CompanyDirectory}=await load('components/research/ResearchExperience.tsx')
+  const entry=industryConfig('MU')
+  const data=json('src/performance/generated/stock-MU.json')
+  const markup=renderToStaticMarkup(React.createElement(Micron,{config:entry,dataset:data.annualReturns,returnMethodsData:data.returnMethods,study:data.study}))
+  assert.equal(entry.canonicalPath,'/mu-stock-price-returns-risk-backtests/')
+  const title='Micron Technology (MU) Stock Price, Returns, Risk & Backtests'
+  assert.equal(entry.seo.title,title)
+  assert.equal(researchItems.find(item=>item.path===entry.canonicalPath)?.title,title)
+  assert.ok(markup.includes('>'+title.replace('&','&amp;')+'</h1>'))
+  assert.ok(markup.includes('>'+r.profile.question+'</h2>'))
+  assert.ok(markup.includes('QQQ and SPY')&&markup.includes('Micron-Initiates-a-Quarterly-Cash-Dividend'))
+  assert.ok(!markup.includes('Filter MU holdings'))
+  assert.ok(!markup.includes('DIA and SPY'))
+  assert.ok(!getHubItems(getHub('/research/indexes/dow/companies/')).some(item=>item.symbol==='MU'))
+  const cover=json('src/research/publication-settings.json')[entry.canonicalPath]
+  assert.equal(cover.image,entry.seo.socialImage)
+  assert.equal(cover.socialImageAlt,r.profile.alt)
+  assert.ok(markup.includes('src="'+cover.image+'"'))
+  const svg=industryCard(r)
+  for(const label of ['$175','$10,083','$9,618','$10,250']){
+    assert.ok(svg.includes(label)&&markup.includes(label),label)
+  }
+  for(const [,id] of markup.matchAll(/href="#([^"]+)"/g))assert.ok(markup.includes('id="'+id+'"'),id)
+  for(const label of ['SPY, QQQ, SMH, SOXX, XLK, XSD','MU Strategy Lab examples','TNI Mini Lab','MU annual returns since 1985','id="mu-study-date"','id="mu-trading-lab"','id="mu-recovery"'])assert.ok(markup.includes(label),label)
+  for(const label of ['2000 peak','2008 low','Total recovery','Price recovery','Next session','2022 low','Back above'])assert.ok(markup.includes('>'+label+'</button>'))
+  assert.equal(markup.match(/prediction-lab\?ticker=MU/g)?.length,2)
+  assert.equal((markup.match(/holdings-daily-us-en-/g)||[]).length,10)
+  assert.equal(getHub('/research/stocks/mu/').view,'studies')
+  for(const route of ['/research/stocks/',...['nasdaq','sp-500'].flatMap(index=>['companies/','sectors/technology/'].map(sub=>'/research/indexes/'+index+'/'+sub))]){
+    const items=getHubItems(getHub(route))
+    const list=renderToStaticMarkup(React.createElement(CompanyDirectory,{items,context:route,query:'MU'}))
+    assert.ok(list.includes('href="/research/stocks/mu/?from='+encodeURIComponent(route)+'"'),route)
   }
 })

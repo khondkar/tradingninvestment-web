@@ -510,6 +510,10 @@ const pages: Record<string, SearchCopy> = {
     title: 'Cisco (CSCO) Stock Research | TradingNInvestment',
     description: 'Follow $10,000 from Cisco’s dot-com high to the first recovery in price, total return and purchasing power. Compare CSCO with six ETFs and test trading strategies.',
   },
+  '/research/stocks/mu/': {
+    title: 'Micron Technology (MU) Stock Research | TradingNInvestment',
+    description: 'Trace Micron’s one-day recovery from its 2000 peak, compare MU with six ETFs and backtest a portfolio with QQQ and SPY.',
+  },
   '/research/stocks/avgo/': {
     title: 'Broadcom (AVGO) Stock Research | TradingNInvestment',
     description: 'Compare Broadcom with SMH after the 2016 merger, see how AVGO recovered from its 2020 drawdown and backtest a portfolio with QQQ and SPY.',
