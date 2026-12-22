@@ -18,7 +18,7 @@
     {
       "year": 2001,
       "price_return": -13.2671,
-      "total_return": -12.8123,
+      "total_return": -12.8122,
       "is_ytd": false,
       "data_through": "2001-12-31",
       "price_source": "Yahoo Finance GS Close",
@@ -28,7 +28,7 @@
     {
       "year": 2002,
       "price_return": -26.5768,
-      "total_return": -25.9877,
+      "total_return": -25.9878,
       "is_ytd": false,
       "data_through": "2002-12-31",
       "price_source": "Yahoo Finance GS Close",
@@ -78,7 +78,7 @@
     {
       "year": 2007,
       "price_return": 7.8756,
-      "total_return": 8.592,
+      "total_return": 8.5921,
       "is_ytd": false,
       "data_through": "2007-12-31",
       "price_source": "Yahoo Finance GS Close",
@@ -208,7 +208,7 @@
     {
       "year": 2020,
       "price_return": 14.6914,
-      "total_return": 17.4538,
+      "total_return": 17.4537,
       "is_ytd": false,
       "data_through": "2020-12-31",
       "price_source": "Yahoo Finance GS Close",
@@ -238,7 +238,7 @@
     {
       "year": 2023,
       "price_return": 12.3449,
-      "total_return": 15.9056,
+      "total_return": 15.9055,
       "is_ytd": false,
       "data_through": "2023-12-29",
       "price_source": "Yahoo Finance GS Close",
@@ -267,10 +267,10 @@
     },
     {
       "year": 2026,
-      "price_return": -6.38,
-      "total_return": -4.4468,
+      "price_return": -6.6325,
+      "total_return": -4.7046,
       "is_ytd": true,
-      "data_through": "2026-12-18",
+      "data_through": "2026-12-21",
       "price_source": "Yahoo Finance GS Close",
       "total_return_source": "Yahoo Finance GS Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
@@ -290,7 +290,7 @@
       "partial": false,
       "date": "2001-12-31",
       "realPrice": -14.5924,
-      "real": -14.1445,
+      "real": -14.1444,
       "inflation": 1.5517
     },
     {
@@ -298,7 +298,7 @@
       "partial": false,
       "date": "2002-12-31",
       "realPrice": -28.2815,
-      "real": -27.706,
+      "real": -27.7061,
       "inflation": 2.3769
     },
     {
@@ -378,7 +378,7 @@
       "partial": false,
       "date": "2012-12-31",
       "realPrice": 38.6455,
-      "real": 40.9382,
+      "real": 40.9383,
       "inflation": 1.741
     },
     {

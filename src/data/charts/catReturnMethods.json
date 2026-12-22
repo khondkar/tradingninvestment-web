@@ -8,7 +8,7 @@
     {
       "year": 1981,
       "price_return": -4.3103,
-      "total_return": -4.3104,
+      "total_return": -4.3103,
       "is_ytd": false,
       "data_through": "1981-12-31",
       "price_source": "Yahoo Finance CAT Close",
@@ -48,7 +48,7 @@
     {
       "year": 1985,
       "price_return": 35.4839,
-      "total_return": 37.5295,
+      "total_return": 37.5294,
       "is_ytd": false,
       "data_through": "1985-12-31",
       "price_source": "Yahoo Finance CAT Close",
@@ -68,7 +68,7 @@
     {
       "year": 1987,
       "price_return": 54.5171,
-      "total_return": 56.0945,
+      "total_return": 56.0948,
       "is_ytd": false,
       "data_through": "1987-12-31",
       "price_source": "Yahoo Finance CAT Close",
@@ -78,7 +78,7 @@
     {
       "year": 1988,
       "price_return": 2.621,
-      "total_return": 3.8915,
+      "total_return": 3.8914,
       "is_ytd": false,
       "data_through": "1988-12-30",
       "price_source": "Yahoo Finance CAT Close",
@@ -108,7 +108,7 @@
     {
       "year": 1991,
       "price_return": -6.6489,
-      "total_return": -4.2087,
+      "total_return": -4.2088,
       "is_ytd": false,
       "data_through": "1991-12-31",
       "price_source": "Yahoo Finance CAT Close",
@@ -118,7 +118,7 @@
     {
       "year": 1992,
       "price_return": 22.2222,
-      "total_return": 23.741,
+      "total_return": 23.7411,
       "is_ytd": false,
       "data_through": "1992-12-31",
       "price_source": "Yahoo Finance CAT Close",
@@ -128,7 +128,7 @@
     {
       "year": 1993,
       "price_return": 65.9674,
-      "total_return": 67.4501,
+      "total_return": 67.45,
       "is_ytd": false,
       "data_through": "1993-12-31",
       "price_source": "Yahoo Finance CAT Close",
@@ -158,7 +158,7 @@
     {
       "year": 1996,
       "price_return": 28.0851,
-      "total_return": 31.0808,
+      "total_return": 31.0809,
       "is_ytd": false,
       "data_through": "1996-12-31",
       "price_source": "Yahoo Finance CAT Close",
@@ -208,7 +208,7 @@
     {
       "year": 2001,
       "price_return": 10.4359,
-      "total_return": 13.6481,
+      "total_return": 13.6482,
       "is_ytd": false,
       "data_through": "2001-12-31",
       "price_source": "Yahoo Finance CAT Close",
@@ -228,7 +228,7 @@
     {
       "year": 2003,
       "price_return": 81.5835,
-      "total_return": 86.1446,
+      "total_return": 86.1445,
       "is_ytd": false,
       "data_through": "2003-12-31",
       "price_source": "Yahoo Finance CAT Close",
@@ -248,7 +248,7 @@
     {
       "year": 2005,
       "price_return": 18.4904,
-      "total_return": 20.6746,
+      "total_return": 20.6747,
       "is_ytd": false,
       "data_through": "2005-12-30",
       "price_source": "Yahoo Finance CAT Close",
@@ -288,7 +288,7 @@
     {
       "year": 2009,
       "price_return": 27.58,
-      "total_return": 33.2174,
+      "total_return": 33.2175,
       "is_ytd": false,
       "data_through": "2009-12-31",
       "price_source": "Yahoo Finance CAT Close",
@@ -358,7 +358,7 @@
     {
       "year": 2016,
       "price_return": 36.4626,
-      "total_return": 42.1059,
+      "total_return": 42.106,
       "is_ytd": false,
       "data_through": "2016-12-30",
       "price_source": "Yahoo Finance CAT Close",
@@ -398,7 +398,7 @@
     {
       "year": 2020,
       "price_return": 23.253,
-      "total_return": 26.966,
+      "total_return": 26.9659,
       "is_ytd": false,
       "data_through": "2020-12-31",
       "price_source": "Yahoo Finance CAT Close",
@@ -438,7 +438,7 @@
     {
       "year": 2024,
       "price_return": 22.6908,
-      "total_return": 24.6587,
+      "total_return": 24.6586,
       "is_ytd": false,
       "data_through": "2024-12-31",
       "price_source": "Yahoo Finance CAT Close",
@@ -457,10 +457,10 @@
     },
     {
       "year": 2026,
-      "price_return": -0.3072,
-      "total_return": 0.5405,
+      "price_return": 1.496,
+      "total_return": 2.3591,
       "is_ytd": true,
-      "data_through": "2026-12-18",
+      "data_through": "2026-12-21",
       "price_source": "Yahoo Finance CAT Close",
       "total_return_source": "Yahoo Finance CAT Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
@@ -472,7 +472,7 @@
       "partial": false,
       "date": "1981-12-31",
       "realPrice": -12.1488,
-      "real": -12.1488,
+      "real": -12.1487,
       "inflation": 8.9224
     },
     {
@@ -504,7 +504,7 @@
       "partial": false,
       "date": "1985-12-31",
       "realPrice": 30.5256,
-      "real": 32.4964,
+      "real": 32.4963,
       "inflation": 3.7987
     },
     {
@@ -520,7 +520,7 @@
       "partial": false,
       "date": "1987-12-31",
       "realPrice": 47.9562,
-      "real": 49.4666,
+      "real": 49.4668,
       "inflation": 4.4344
     },
     {
@@ -528,7 +528,7 @@
       "partial": false,
       "date": "1988-12-30",
       "realPrice": -1.7223,
-      "real": -0.5055,
+      "real": -0.5056,
       "inflation": 4.4194
     },
     {
@@ -560,7 +560,7 @@
       "partial": false,
       "date": "1992-12-31",
       "realPrice": 18.7769,
-      "real": 20.2529,
+      "real": 20.253,
       "inflation": 2.9007
     },
     {
@@ -568,7 +568,7 @@
       "partial": false,
       "date": "1993-12-31",
       "realPrice": 61.5279,
-      "real": 62.971,
+      "real": 62.9709,
       "inflation": 2.7484
     },
     {
@@ -600,7 +600,7 @@
       "partial": false,
       "date": "1997-12-31",
       "realPrice": 26.7459,
-      "real": 29.1136,
+      "real": 29.1135,
       "inflation": 1.7024
     },
     {
@@ -608,7 +608,7 @@
       "partial": false,
       "date": "1998-12-31",
       "realPrice": -6.6592,
-      "real": -4.5923,
+      "real": -4.5922,
       "inflation": 1.6119
     },
     {
@@ -624,7 +624,7 @@
       "partial": false,
       "date": "2000-12-29",
       "realPrice": -2.7621,
-      "real": 0.7176,
+      "real": 0.7175,
       "inflation": 3.3868
     },
     {
@@ -664,7 +664,7 @@
       "partial": false,
       "date": "2005-12-30",
       "realPrice": 14.5769,
-      "real": 16.6889,
+      "real": 16.689,
       "inflation": 3.4157
     },
     {
@@ -728,7 +728,7 @@
       "partial": false,
       "date": "2013-12-31",
       "realPrice": -0.1602,
-      "real": 1.8902,
+      "real": 1.8903,
       "inflation": 1.5017
     },
     {
@@ -760,7 +760,7 @@
       "partial": false,
       "date": "2017-12-29",
       "realPrice": 66.4063,
-      "real": 71.4183,
+      "real": 71.4182,
       "inflation": 2.1091
     },
     {
@@ -808,7 +808,7 @@
       "partial": false,
       "date": "2023-12-29",
       "realPrice": 19.419,
-      "real": 21.8637,
+      "real": 21.8638,
       "inflation": 3.3521
     },
     {
