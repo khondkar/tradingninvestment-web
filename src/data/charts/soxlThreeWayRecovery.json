@@ -1,7 +1,7 @@
 {
   "start": "2010-03-11",
-  "end": "2026-12-17",
-  "sessions": 4220,
+  "end": "2026-12-21",
+  "sessions": 4222,
   "assets": [
     {
       "name": "SOXL",
@@ -13,8 +13,8 @@
       "fromLow": 1230,
       "fromPeak": 1521,
       "latestPeak": "2026-06-22",
-      "current": -85.0,
-      "elapsed": 178
+      "current": -85.28,
+      "elapsed": 182
     },
     {
       "name": "SMH",
@@ -26,8 +26,8 @@
       "fromLow": 272,
       "fromPeak": 563,
       "latestPeak": "2026-06-22",
-      "current": -29.99,
-      "elapsed": 178
+      "current": -30.16,
+      "elapsed": 182
     },
     {
       "name": "Nasdaq Composite",
@@ -39,8 +39,8 @@
       "fromLow": 428,
       "fromPeak": 832,
       "latestPeak": "2026-10-06",
-      "current": -11.52,
-      "elapsed": 72
+      "current": -9.36,
+      "elapsed": 76
     }
   ]
 }
