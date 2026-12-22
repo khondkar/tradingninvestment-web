@@ -30,6 +30,9 @@ import tslaReturnMethods from "../../data/charts/tslaReturnMethods.json"
 import msftAnnualReturns from "../../data/charts/msftAnnualReturns.json"
 import amdAnnualReturns from "../../data/charts/amdAnnualReturns.json"
 import amdDrawdowns from "../../data/charts/amdVsSp500Drawdowns.json"
+import wmtAnnualReturns from "../../data/charts/wmtAnnualReturns.json"
+import wmtReturnMethods from "../../data/charts/wmtReturnMethods.json"
+import wmtCloses from "../../data/market/wmt/daily.csv?raw"
 import catAnnualReturns from "../../data/charts/catAnnualReturns.json"
 import catReturnMethods from "../../data/charts/catReturnMethods.json"
 import catCloses from "../../data/market/cat/daily.csv?raw"
@@ -158,6 +161,11 @@ export const stockResearchDataRegistry:
     },
 
     AMD: { annualReturns: amdAnnualReturns as AnnualReturnsPageData, drawdownData: amdDrawdowns as LeveragedEtfDrawdownDataset },
+    WMT: {
+      annualReturns: wmtAnnualReturns as AnnualReturnsPageData,
+      study: stockStudy(wmtCloses, wmtReturnMethods, wmtAnnualReturns),
+      returnMethods: wmtReturnMethods.data,
+    },
     CAT: {
       annualReturns: catAnnualReturns as AnnualReturnsPageData,
       study: stockStudy(catCloses, catReturnMethods, catAnnualReturns),

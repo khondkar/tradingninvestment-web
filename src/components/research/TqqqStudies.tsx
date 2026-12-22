@@ -2,13 +2,10 @@ import { useState } from 'react'
 import featureStyles from './TqqqFeaturedVideo.css?raw'
 import entryStudy from '../../research/tqqq-payday/entry-study.json'
 import dataset from '../../data/charts/tqqqQldQqqComparison.json'
-import { compareInvestment } from '../../research/leveraged-etf/tqqqHub'
-import { selectPairRange } from '../../research/leveraged-etf/uproTqqqComparison'
+import PurchaseCalculator from './PurchaseCalculator'
 import { backtestPublication, backtestVideo } from '../../research/qqq-qld-tqqq/publication'
 import { paydayPublication, paydayVideo } from '../../research/tqqq-payday/publication'
-import { pct } from './IndexReturnControls'
 import { date } from './IndexRiskSections'
-import { dollars, tone } from './TqqqHoldings'
 
 const featuredVideo = {
   title:'$10,000 in TQQQ vs. QQQ',
@@ -132,35 +129,5 @@ export function TqqqLibrary(){
 }
 
 export function InvestmentCalculator(){
-  const {data,through,first_date:first}=dataset
-  const [amount,setAmount]=useState('10000')
-  const [start,setStart]=useState(()=>selectPairRange(data,'5Y')[0].date)
-  const [end,setEnd]=useState(through)
-  const result=compareInvestment(data,start,end,Number(amount))
-  const tqqq=result?.funds[0]
-  return <section className="tq-content" id="tqqq-calculator">
-    <h2>TQQQ investment calculator</h2>
-    <p className="tq-muted">What would a single purchase have been worth, and how much could it have lost along the way?</p>
-    <div className="tq-inputs">
-      <label>Amount in USD<input value={amount} min="0.01" step="0.01" type="number" onChange={e=>setAmount(e.target.value)}/></label>
-      <label>Buy date<input value={start} min={first} max={through} type="date" onChange={e=>setStart(e.target.value)}/></label>
-      <label>End date<input value={end} min={first} max={through} type="date" onChange={e=>setEnd(e.target.value)}/></label>
-    </div>
-    <div className="tq-switch">{(['YTD','1Y','3Y','5Y','10Y','ALL'] as const).map(range=>{
-      const from=selectPairRange(data,range)[0].date
-      return <button type="button" key={range} aria-pressed={start===from&&end===through} onClick={()=>{setStart(from);setEnd(through)}}>{range==='ALL'?'All':range}</button>
-    })}</div>
-    {result&&tqqq?<div aria-live="polite">
-      <div className="tq-scroll"><table className="tq-table">
-        <caption>From {date(result.start)} through {date(result.end)} · Distributions reinvested</caption>
-        <thead><tr><th>Fund</th><th>Ending value</th><th>Total return</th><th>Max drawdown</th></tr></thead>
-        <tbody>{result.funds.map(f=><tr key={f.symbol}><th scope="row">{f.symbol}</th><td>{dollars(f.value)}
-          <i style={{width:(100*f.value/Math.max(...result.funds.map(v=>v.value)))+'%'}}/></td>
-          <td className={tone(f.change)}>{pct(f.change)}</td><td className={tone(f.loss)}>{pct(f.loss)}</td></tr>)}</tbody>
-      </table></div>
-      <p className="tq-note">{tqqq.loss<0?<>At its deepest drawdown in this period, the TQQQ position lost <strong>{dollars(tqqq.lost)} ({pct(tqqq.loss)})</strong> from {date(tqqq.peak)} to {date(tqqq.low)}. {tqqq.recovery?'It regained that peak on '+date(tqqq.recovery)+'.':'It was still below that peak at the end of the period.'}</>:'TQQQ had no closing decline over this period.'}</p>
-    </div>:<p role="alert">Enter a positive amount and a range with at least two trading days between {date(first)} and {date(through)}.</p>}
-    <p className="tq-muted">This calculation uses the first and last available closes inside your date range. It assumes fractional shares, reinvested distributions and no trading costs or taxes. Drawdown measures the largest percentage fall from a closing high within the period.</p>
-    <a href="#nasdaq-growth">Explore the three growth curves →</a>
-  </section>
+  return <PurchaseCalculator data={dataset.data} keys={['tqqq','qld','qqq']} link="#nasdaq-growth" action="Explore the three growth curves →"/>
 }

@@ -27,6 +27,11 @@
   "/sp-500-returns/": {
     "homepagePlacement": "featured"
   },
+  "/wmt-stock-price-returns-risk-backtests/": {
+    "homepagePlacement": "regular",
+    "image": "/images/social/wmt-total-return-og.png",
+    "socialImageAlt": "Walmart returned 20% in 2008 and lost 2.6% in 2009. The XRT retail ETF lost 38% in 2008 and gained 77.4% in 2009. Both returns include dividends."
+  },
   "/cat-stock-price-returns-risk-backtests/": {
     "homepagePlacement": "regular",
     "image": "/images/social/cat-total-return-og.png",

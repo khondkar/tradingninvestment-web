@@ -22,9 +22,11 @@ import type { MonthlyReturnsDataset } from './research/monthly-returns/types'
 
 import DowReturnsPage from './pages/DowReturnsPage'
 export { dowFaq } from './components/research/DowHistoricalReturnsFAQ'
+export { annualDataLinks } from './research/annual-returns/annualDataLinks'
 import NasdaqReturnsPage from './pages/NasdaqReturnsPage'
 import GenericAnnualReturnsPage from './templates/GenericAnnualReturnsPage'
 import StockAnnualReturnsPage from './templates/StockAnnualReturnsPage'
+import WMTReturnsPage from './pages/WMTReturnsPage'
 import CATReturnsPage from './pages/CATReturnsPage'
 import NVDAReturnsPage from './pages/NVDAReturnsPage'
 import LeveragedEtfAnnualReturnsPage from './templates/LeveragedEtfAnnualReturnsPage'
@@ -173,7 +175,8 @@ export function renderAnnualPage(page: AnnualPrerenderPage) {
   }
 
   if (page.returnMethodsData || page.config.symbol === 'AMD') {
-    const Page = page.config.symbol === 'CAT' ? CATReturnsPage
+    const Page = page.config.symbol === 'WMT' ? WMTReturnsPage
+      : page.config.symbol === 'CAT' ? CATReturnsPage
       : page.config.symbol === 'NVDA' ? NVDAReturnsPage : StockAnnualReturnsPage
     return renderToStaticMarkup(
       <Page

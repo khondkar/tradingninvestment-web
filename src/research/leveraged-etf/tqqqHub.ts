@@ -9,10 +9,14 @@ export function dailyMove(closes:number[]) {
 }
 
 export function compareInvestment(history:Observation[],start:string,end:string,amount:number) {
+  return compareAssets(history,['tqqq','qld','qqq'],start,end,amount)
+}
+
+export function compareAssets<K extends string>(history:({date:string}&Record<K,number>)[],keys:readonly K[],start:string,end:string,amount:number) {
   if(!Number.isFinite(amount)||amount<=0||!start||!end||start<history[0].date||end>history.at(-1)!.date||start>=end) return null
   const rows=history.filter(r=>r.date>=start && r.date<=end)
   if(rows.length<2) return null
-  const funds=(['tqqq','qld','qqq'] as const).map(key=>{
+  const funds=keys.map(key=>{
     let peak=rows[0], worstPeak=peak, low=peak, loss=0
     for(const row of rows) {
       if(row[key]>=peak[key]) peak=row

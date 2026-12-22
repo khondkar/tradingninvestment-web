@@ -12,6 +12,10 @@
     "title": "AMD Returns, Drawdowns & Recovery vs. S&P 500"
   },
   {
+    "path": "/wmt-stock-price-returns-risk-backtests/",
+    "title": "Walmart Returned 20% in 2008. Could Retail Catch Up?"
+  },
+  {
     "path": "/cat-stock-price-returns-risk-backtests/",
     "title": "Caterpillar (CAT) Stock Price, Returns, Risk & Backtests"
   },
@@ -26,9 +30,5 @@
   {
     "path": "/look-berkshire-hathaway-stock-brk-b-berkshire-hathaway-performance-vs-sp-500/",
     "title": "Is Berkshire Really Safer Than the S&P 500?"
-  },
-  {
-    "path": "/gs-stock-returns/",
-    "title": "Goldman Sachs (GS) Stock Returns Since 2000"
   }
 ]

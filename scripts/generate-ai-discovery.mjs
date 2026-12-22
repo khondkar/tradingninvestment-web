@@ -18,7 +18,7 @@ const vite = await createServer({
 })
 
 let researchItems
-let tqqq, nvda, cat
+let tqqq, nvda, cat, wmt, retailRace
 
 try {
   ;({ researchItems } =
@@ -27,6 +27,8 @@ try {
     ))
   ;({ tqqqAnnualReturnsConfig: tqqq } = await vite.ssrLoadModule('/src/research/annual-returns/tqqq.ts'))
   ;({ nvdaAnnualReturnsConfig: nvda } = await vite.ssrLoadModule('/src/research/annual-returns/nvda.ts'))
+  ;({ wmtAnnualReturnsConfig: wmt } = await vite.ssrLoadModule('/src/research/annual-returns/wmt.ts'))
+  ;({ retailRace } = await vite.ssrLoadModule('/src/research/wmtStudy.ts'))
   ;({ catAnnualReturnsConfig: cat } = await vite.ssrLoadModule('/src/research/annual-returns/cat.ts'))
   // Use the article's calculated figures without importing the complete
   // market history into the client-side research directory.
@@ -90,11 +92,32 @@ function strategyDetails(config, through, assets, history) {
 
 const catBoard = generated('cat-board')
 const catStudy = generated('stock-CAT').study
+const walmart = generated('stock-WMT')
+const wmtLatest = walmart.returnMethods.at(-1)
+const wmtReal = walmart.study.real.at(-1)
+const wmtUrl = siteOrigin + wmt.canonicalPath
 const board = generated('nvda-board')
 const { study } = generated('stock-NVDA')
 const strategyPages = new Map([
   [tqqq.canonicalPath, strategyDetails(tqqq, generated('tqqq-strategy-examples').through, 'TQQQ, QLD, QQQ',
     'Before the fund launched on ' + tqqq.leveragedEtf.inceptionDate + ', results are hypothetical. The pre-2010 model resets 3× Nasdaq-100 exposure daily and accounts for fund expenses and borrowing at the federal funds rate plus a spread.')],
+  [wmt.canonicalPath, [
+    ...strategyDetails(wmt, generated('wmt-examples').through, 'WMT, DIA, SPY',
+      'The WMT article uses split-adjusted closes from 1980 and annual returns from 1981. The historical comparison reinvests dividends, excluding taxes and trading costs.'),
+    'Author: ' + wmt.author.name + ' (' + siteOrigin + wmt.author.url + ')',
+    'WMT closed at $' + walmart.study.risk.currentClose.toFixed(2) + ' on ' + walmart.study.risk.through + '. ' +
+      wmtLatest.year + (wmtLatest.is_ytd?' YTD':'') + ' price return ' + wmtLatest.price_return.toFixed(2) +
+      '%, total return ' + wmtLatest.total_return.toFixed(2) + '%. Inflation-adjusted total return for ' +
+      wmtReal.year + ' through ' + wmtReal.date + ' was ' + wmtReal.real.toFixed(2) + '%. ' + wmtUrl + '#wmt-data',
+    'Walmart and XRT each started with $10,000 on 2007-12-31. At 2009-12-31 WMT was worth $' +
+      Math.round(retailRace.wmt.balance) + ' and XRT $' + Math.round(retailRace.xrt.balance) + '. ' + wmtUrl + '#wmt-2008',
+    'Annual returns CSV (percentages, with separate CPI close dates): ' + siteOrigin + wmt.csvPath,
+    'Daily adjusted closes CSV (USD, not returns) from ' + wmt.publicData.comparison.firstDate + ' to ' +
+      walmart.study.risk.through + ': ' + siteOrigin + wmt.publicData.comparison.path,
+    'Data license: ' + siteOrigin + '/research-license/',
+    'Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. ' + siteOrigin + wmt.canonicalPath + '#wmt-trading-lab',
+    'Compare WMT with SPY, DIA, XRT, IWD, IWN and XLP on matched dates. ' + siteOrigin + wmt.canonicalPath + '#wmt-compare',
+  ]],
   [cat.canonicalPath, [
     ...strategyDetails(cat, catBoard.examples.through, 'CAT, XLI, DIA',
       'Caterpillar price history in this study starts on ' + catStudy.risk.firstDate + '. The financial crisis case study compares price recovery with reinvested dividends. Matched CAT, XLI and DIA histories start on ' + catBoard.peers[0].date + '.'),

@@ -20,18 +20,49 @@ export function applySocialImage(html, image, alt = '', metadata = {}) {
     : html.replace('</head>', () => social + '</head>')
 }
 
-export function applyArticleImage(html, image, alt = '', metadata = {}) {
+// The publication pass sees the final server-rendered H1 and byline. Only use
+// this fallback for published articles whose own template supplies no schema.
+function articleFromPage(html, image, item) {
+  const origin = 'https://tradingninvestment.com'
+  const url = origin + item.path
+  const plain = text => text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+    .replace(/&(amp|quot|lt|gt|#0*39|apos|nbsp);/g, (_,key) =>
+      ({amp:'&',quot:'"',lt:'<',gt:'>',nbsp:' '})[key] ?? "'")
+  const body = html.split('</head>')[1] ?? ''
+  const title = body.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)
+  const byline = body.match(/<a\b(?=[^>]*\brel="author")(?=[^>]*\bhref="(\/about\/[^"]*)")[^>]*>([^<]+)<\/a>/i)
+  if (!title || !byline || !plain(title[1]) || !plain(byline[2]) ||
+      !html.match(/<link\b[^>]*rel="canonical"[^>]*>/i)?.[0].includes('href="'+url+'"')) {
+    throw new Error('Confirm the rendered headline, author and canonical URL for ' + item.path)
+  }
+  const article = {
+    '@context':'https://schema.org', '@type':'Article', '@id':url+'#article',
+    url, mainEntityOfPage:{'@type':'WebPage','@id':url},
+    headline:plain(title[1]), description:item.description, image,
+    author:{'@type':'Person',name:plain(byline[2]),url:origin+byline[1]},
+    publisher:{'@type':'Organization',name:'TradingNInvestment',url:origin+'/'},
+  }
+  const encoded = JSON.stringify(article).replace(/</g,'\\u003c')
+  return html.replace('</head>', () => '<script type="application/ld+json">'+encoded+'</script>\n</head>')
+}
+
+export function applyArticleImage(html, image, alt = '', metadata = {}, item) {
   html = applySocialImage(html, image, alt, metadata)
-  return html.replace(/(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi, (all,start,text,end) => {
+  let hasArticle = false
+  html = html.replace(/(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi, (all,start,text,end) => {
     const data = JSON.parse(text)
     function visit(value) {
       if (Array.isArray(value)) { value.forEach(visit); return }
       if (!value || typeof value !== 'object') return
       const types = Array.isArray(value['@type']) ? value['@type'] : [value['@type']]
-      if (types.some((type) => ['Article','BlogPosting','NewsArticle','ScholarlyArticle'].includes(type))) value.image = image
+      if (types.some((type) => ['Article','BlogPosting','NewsArticle','ScholarlyArticle','TechArticle','Report'].includes(type))) {
+        hasArticle = true
+        value.image = image
+      }
       if (value['@graph']) visit(value['@graph'])
     }
     visit(data)
     return start + JSON.stringify(data).replace(/</g,'\\u003c') + end
   })
+  return item && !hasArticle ? articleFromPage(html, image, item) : html
 }

@@ -64,7 +64,7 @@ try {
     if (!fs.existsSync(target)) throw new Error(`Missing published article: ${item.path}`)
     const metadata = await sharp(localImage(path.join(root, 'dist'), socialImage)).metadata()
     const html = applyArticleImage(fs.readFileSync(target,'utf8'), `https://tradingninvestment.com${socialImage}`,
-      getPublicationImageAlt(item.path, socialImage), metadata)
+      getPublicationImageAlt(item.path, socialImage), metadata, item)
     fs.writeFileSync(target,html)
     if (item.homepagePlacement === 'none' && home.includes(`href="${item.path}"`)) throw new Error(`Research-only article unexpectedly linked on homepage: ${item.path}`)
     if (expectedHomePaths.has(item.path) && !home.includes(`href="${item.path}"`)) throw new Error(`Required homepage article is absent: ${item.path}`)

@@ -29,6 +29,11 @@ export type AnnualReturnsAssetConfig = {
   canonicalPath: string
   embedPath: string
   csvPath: string
+  /** Only opt in for published, ungated files linked in the article HTML. */
+  publicData?: {
+    annualMeasures: string[]
+    comparison?: {path:string, firstDate:string, symbols:string[], section:string}
+  }
 
   returnType: string
   sourceLabel: string

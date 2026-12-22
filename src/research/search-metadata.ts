@@ -498,6 +498,22 @@ const pages: Record<string, SearchCopy> = {
     title: "NVIDIA (NVDA) Stock Research | Returns and Performance",
     description: "Find NVIDIA stock research on annual returns, the largest losses and recovery times. See how NVDA performed against the S&P 500 after market declines.",
   },
+  '/research/indexes/dow/sectors/consumer-staples/': {
+    title: "Dow Jones Consumer Staples Stocks | TNI Research",
+    description: "Explore consumer staples in the Dow Jones Industrial Average and compare Walmart returns with the Dow ETF, DIA.",
+  },
+  '/research/indexes/sp-500/sectors/consumer-staples/': {
+    title: "S&P 500 Consumer Staples Stocks | TNI Research",
+    description: "See how Walmart compares with SPY and the consumer staples ETF XLP in the S&P 500 research directory.",
+  },
+  '/research/stocks/wmt/': {
+    title: "Walmart (WMT) Stock Research | TradingNInvestment",
+    description: "Find Walmart stock research, including the 2008 retail comparison, trading simulations and analysis of six ETF benchmarks.",
+  },
+  '/research/stocks/wmt/topics/returns/': {
+    title: "Walmart (WMT) Historical Returns | TNI Research",
+    description: "Compare Walmart price, total and inflation-adjusted returns since 1981 and measure the time to recover from each decline.",
+  },
   '/research/stocks/cat/': {
     title: "Caterpillar (CAT) Stock Research | TradingNInvestment",
     description: "Explore Caterpillar stock research, including historical returns, ETF holdings, dividend reinvestment and interactive portfolio backtests.",

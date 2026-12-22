@@ -32,7 +32,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
   ):tabs
   // Group the navigation only. The individual panels keep their original anchors and state.
   const grouped=Boolean(panels['strategy-lab'])
-  const groupRisk=grouped&&symbol==='TQQQ'
+  const groupRisk=grouped&&Boolean(panels['trading-lab'])
   const navigation=grouped?available.flatMap(tab=>{
     if(tab[0]==='price-return')return [['return','Return']]
     if(groupRisk&&tab[0]==='calculator')return []
@@ -127,8 +127,10 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
         {groupRisk&&subTabs('risk tools',riskTabs,isRiskTool(active))}
         {available.map(([key])=><div key={key} data-tqqq-panel={key} hidden={active!==key}>
           {key==='video'?videos(active==='video'):key==='strategy-lab'?
-            <section id={prefix+key} aria-label={symbol+' strategy lab'}><span id={prefix+'custom-backtest'}/>{labOpened&&panels[key]}</section>:
-            key==='trading-lab'?<section id={prefix+key} aria-label={symbol+' trading lab'}>{tradingOpened&&panels[key]}</section>:panels[key]}
+            <section id={prefix+key} aria-label={symbol+' strategy lab'}><span id={prefix+'custom-backtest'}/>{labOpened?panels[key]:
+              <p>Strategy Lab uses JavaScript for custom portfolios, optimization and Monte Carlo simulations. <a href={'#'+prefix+'strategy-examples'}>See the historical examples</a>.</p>}</section>:
+            key==='trading-lab'?<section id={prefix+key} aria-label={symbol+' trading lab'}>{tradingOpened?panels[key]:
+              <p>Trading Lab tests moving average crossovers and cup-with-handle breakouts on {symbol} daily prices. Enable JavaScript to change stops, targets and holding periods.</p>}</section>:panels[key]}
         </div>)}
       </div>
     </div>

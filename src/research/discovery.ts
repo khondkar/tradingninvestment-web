@@ -327,6 +327,7 @@ export const researchSectors = [
 // Editorial grouping of the currently covered companies. New records can set
 // ResearchItem.sector explicitly; unknown companies remain in the A-Z directory.
 const companySectors: Record<string, string> = {
+  WMT: 'consumer-staples',
   CAT: 'industrials',
   AAPL: 'technology', MSFT: 'technology', NVDA: 'technology', CRM: 'technology',
   AMZN: 'consumer-discretionary', TSLA: 'consumer-discretionary', NKE: 'consumer-discretionary',

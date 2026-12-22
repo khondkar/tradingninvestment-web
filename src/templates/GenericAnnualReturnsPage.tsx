@@ -38,6 +38,7 @@ import {
   buildAvailablePeriodReturnsLabel,
 } from '../research/annual-returns/labels'
 import ResearchShareButtons from '../components/research/ResearchShareButtons'
+import {annualDataLinks} from '../research/annual-returns/annualDataLinks'
 import AnnualReturnsBenchmarkComparison from '../components/research/AnnualReturnsBenchmarkComparison'
 import RollingTenYearComparison from '../components/research/RollingTenYearComparison'
 import GenericAnnualReturnsChart from './GenericAnnualReturnsChart'
@@ -419,7 +420,9 @@ export default function GenericAnnualReturnsPage({
     // Kamal Khondkar -> Quant Researcher -> TradingNInvestment research.
     // ========================================================================
 
+    const linked = annualDataLinks(config,dataset.current_year.through_date)
     const articleSchema = {
+      ...linked.article,
       '@context':
         'https://schema.org',
       '@type':
@@ -497,7 +500,7 @@ export default function GenericAnnualReturnsPage({
     //
     // The underlying market data is sourced separately. TNI is credited for
     // the research organization, calculations, analysis and presentation.
-    // No DataDownload block is declared until a public CSV is verified live.
+    // Only configured CSVs checked by the static build receive download links.
     // ========================================================================
 
     const datasetSchema = {
@@ -561,6 +564,7 @@ export default function GenericAnnualReturnsPage({
       ],
       isAccessibleForFree:
         true,
+      ...linked.dataset,
     }
 
     let datasetSchemaElement =
@@ -1074,7 +1078,7 @@ export default function GenericAnnualReturnsPage({
             }}>{returnMeasures}</span></>}
           </h1>
 
-          {config.symbol!=='TQQQ'&&config.symbol!=='NVDA'&&config.symbol!=='CAT'&&<ArticlePrice symbol={config.symbol}/>}
+          {config.symbol!=='TQQQ'&&config.symbol!=='NVDA'&&config.symbol!=='CAT'&&config.symbol!=='WMT'&&<ArticlePrice symbol={config.symbol}/>}
           {dataset.current_year.through_date && (
             <div
               style={{

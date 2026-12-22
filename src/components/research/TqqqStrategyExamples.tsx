@@ -5,9 +5,9 @@ import { date } from './IndexRiskSections'
 // Keep these examples in the article, outside the tab panels. They remain
 // readable before hydration, with JavaScript disabled and after changing tabs.
 type Examples=Omit<typeof examples,'crash'>&{crash:{from:string,to:string,ending:string,drop:string,low:string}}
-export default function TqqqStrategyExamples({stock,ticker='NVDA'}:{stock?:Examples,ticker?:'CAT'|'NVDA'}){
+export default function TqqqStrategyExamples({stock,ticker='NVDA'}:{stock?:Examples,ticker?:'WMT'|'CAT'|'NVDA'}){
   const symbol=stock?ticker:'TQQQ'
-  const peers=ticker==='CAT'?'CAT, XLI and DIA':'NVDA, SMH and QQQ'
+  const peers=ticker==='WMT'?'WMT, DIA and SPY':ticker==='CAT'?'CAT, XLI and DIA':'NVDA, SMH and QQQ'
   const prefix=symbol.toLowerCase()
   const {through,start,deposit,mix,backtest,monte,optimizer}=stock??examples
   const crash=examples.crash

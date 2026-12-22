@@ -28,6 +28,8 @@ try {
   write('tqqq-strategy-examples', examples)
   write('nvda-board', nvdaBoard)
   write('cat-board', catBoard)
+  const { buildWmtExamples } = await vite.ssrLoadModule('/src/research/wmtExamples.ts')
+  write('wmt-examples', buildWmtExamples())
   const recent = (data) => ({ data: data.data.filter(p => Number.isFinite(p.value) && !/YTD/i.test(p.label ?? '')).slice(-18).map(({ year, value }) => ({ year, value })) })
   const previews = { stocks: {}, featured: {} }
   for (const [symbol, data] of Object.entries(stock.stockResearchDataRegistry)) {

@@ -28,6 +28,9 @@ try {
   const nasdaq = JSON.parse(fs.readFileSync(path.join(root, 'src/data/charts/nasdaqAnnualReturns.json'), 'utf8'))
   await renderCard('/nasdaq-historical-annual-returns/', nasdaqDistributionCard(nasdaq.data, nasdaq.summary.end_year))
 
+  const { wmtCard } = await vite.ssrLoadModule('/scripts/wmt-card.ts')
+  await renderCard('/wmt-stock-price-returns-risk-backtests/', wmtCard())
+
   const { catCard } = await vite.ssrLoadModule('/scripts/cat-card.ts')
   await renderCard('/cat-stock-price-returns-risk-backtests/', catCard())
 

@@ -13,6 +13,7 @@ html body .tni-annual-page .tq-content h2 {font-weight:750}
 .tq-lab-intro {margin:16px 0 8px;color:#354e68;font-size:15px;line-height:1.55;text-wrap:pretty}
 .tq-lab-intro a {color:#075e8d;font-weight:700;text-underline-offset:3px}
 .tq-actions .soxl-tools {margin:0;flex:0 1 336px}
+.tq-actions .soxl-tools.with-mini-lab {flex:1 1 500px}
 .tq-actions .soxl-tools a {font-size:14px;min-height:46px;touch-action:manipulation}
 .tq-actions .soxl-tools a:focus-visible {outline:3px solid #167ec2;outline-offset:2px}
 @media(max-width:780px){.tq-actions .soxl-tools {flex-basis:100%}}

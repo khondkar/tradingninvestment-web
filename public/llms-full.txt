@@ -20,14 +20,6 @@ Subject: Alphabet Inc.
 Symbol: GOOGL
 Description: Explore Alphabet GOOGL historical returns, long-term performance, growth of $10,000, rolling performance, and comparison with the S&P 500.
 
-## AMDL Returns, Drawdowns & Recovery
-
-URL: https://tradingninvestment.com/amdl-return-drawdown-and-recovery/
-Type: annual
-Subject: GraniteShares 2x Long AMD Daily ETF
-Symbol: AMDL
-Description: Compare AMD vs AMDL and AMD vs NVDL, QLD and TQQQ by daily leverage objective and 2025 return. AMDL daily drawdown and recovery analysis requires a complete daily price series.
-
 ## Amazon (AMZN) Stock Returns
 
 URL: https://tradingninvestment.com/amzn-stock-returns/
@@ -35,6 +27,22 @@ Type: annual
 Subject: Amazon.com, Inc.
 Symbol: AMZN
 Description: Explore Amazon AMZN historical returns, long-term performance, growth of $10,000, rolling performance, and comparison with the S&P 500.
+
+## AMD Returns, Drawdowns & Recovery vs. S&P 500
+
+URL: https://tradingninvestment.com/amd-stock-returns-drawdowns-and-recovery/
+Type: annual
+Subject: Advanced Micro Devices
+Symbol: AMD
+Description: How deep were AMD’s biggest losses, and how long did recovery take? Explore AMD vs. S&P 500 drawdowns and annual returns from 2000–2026.
+
+## AMDL Returns, Drawdowns & Recovery
+
+URL: https://tradingninvestment.com/amdl-return-drawdown-and-recovery/
+Type: annual
+Subject: GraniteShares 2x Long AMD Daily ETF
+Symbol: AMDL
+Description: Independent TNI research comparing AMDL, NVDL, QLD and TQQQ, with annual returns, daily leverage objectives and recovery-risk context.
 
 ## Anthropic (ANT) Stock Price, Returns & Risk
 
@@ -44,13 +52,37 @@ Subject: Anthropic
 Symbol: ANT
 Description: Compare ANT returns from the $83 IPO offer, the $111.50 opening trade and the first close. Check daily prices, ownership, drawdowns and risk against QQQ and SPY.
 
-## Apple (AAPL) Stock Returns
+## Anthropic IPO: Who Gets the First-Day Gains?
+
+URL: https://tradingninvestment.com/research/anthropic-ipo-debut-performance/
+Type: article
+Subject: Anthropic IPO
+Symbol: ANT
+Description: Three of 15 IPOs gained from their offer price but fell from their opening trade. Compare debut returns, entry prices and Anthropic’s financial risks.
+
+## Apple (AAPL) Returns, Drawdowns and Recovery
 
 URL: https://tradingninvestment.com/aapl-stock-yearly-return/
 Type: annual
 Subject: Apple Inc.
 Symbol: AAPL
-Description: Explore Apple (AAPL) stock returns by year, historical performance, 5-year and 10-year returns, positive and negative years, major gains and declines, current-year performance, and comparison with the S&P 500.
+Description: How far did AAPL fall from its peak, and how long did recovery take? Compare annual returns since 1981, with dividends and after inflation.
+
+## Are AI chip stocks following the dot-com crash?
+
+URL: https://tradingninvestment.com/ai-chip-stocks-vs-dot-com-crash/
+Type: article
+Subject: PHLX Semiconductor Index
+Symbol: SOX
+Description: Compare the 2026 AI chip selloff with the dot-com crash using SOX, Nasdaq-100, Nvidia, historical chip stocks, drawdown charts and downloadable data.
+
+## Are AMD and Nvidia a Buy, or Could Both Fall Again? TNI’s 15-Day Stock Forecast
+
+URL: https://tradingninvestment.com/research/amd-nvidia-stock-forecast-november-2026/
+Type: article
+Subject: AMD and Nvidia
+Symbol: AMD
+Description: TNI’s 15-day stock forecast rates AMD and Nvidia HOLD. See why Nvidia’s Quant Agent signaled BUY and what the price trends show for both stocks.
 
 ## Average Stock Market Return Since 1872 — What 10.88% Hides
 
@@ -72,7 +104,7 @@ Strategy Lab: https://tradingninvestment.com/cat-stock-price-returns-risk-backte
 Caterpillar price history in this study starts on 1980-01-02. The financial crisis case study compares price recovery with reinvested dividends. Matched CAT, XLI and DIA histories start on 2010-02-11.
 Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across CAT, XLI, DIA and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
 Worked examples: https://tradingninvestment.com/cat-stock-price-returns-risk-backtests/#cat-strategy-examples
-Price and total returns through 2026-12-18. Inflation-adjusted returns through 2026-11-30.
+Price and total returns through 2026-12-21. Inflation-adjusted returns through 2026-11-30.
 
 ## Does the Doji Candlestick Really Work? A 26-Year SPY Study
 
@@ -89,6 +121,14 @@ Type: annual
 Subject: Goldman Sachs
 Symbol: GS
 Description: GS fell 60.76% in 2008 and doubled in 2009. When did investors break even? Compare annual returns since 2000 and drawdowns against the S&P 500.
+
+## Has the Nasdaq started its next leg down?
+
+URL: https://tradingninvestment.com/nasdaq-dead-cat-bounce-december-7-2026/
+Type: article
+Subject: Nasdaq Composite
+Symbol: IXIC
+Description: The Nasdaq opened below Friday’s low after a 9.65% rebound. See the three downside levels, the bear-market threshold and the close that would favor buyers.
 
 ## IBM Earnings Prediction: First 30 Minutes, Hourly Returns and Full-Day Outlook
 
@@ -121,6 +161,14 @@ Type: annual
 Subject: Berkshire Hathaway Inc.
 Symbol: BRK.B
 Description: Explore BRK.B vs S&P 500 across 11 market declines. Compare drawdowns, recovery times and returns, plus Berkshire’s cash reserves and share buybacks.
+
+## Is NVDA Following the Path of Enron? (10 Landmark SEC Cases)
+
+URL: https://tradingninvestment.com/10-sec-accounting-cases-enron-nvidia-stock-recovery/
+Type: article
+Subject: Nvidia
+Symbol: NVDA
+Description: Nvidia lost $2.91 trillion in market value. Is NVDA following Enron’s path? Compare their stock declines, SEC investigations and 10 landmark cases.
 
 ## IWM Historical Returns by Year
 
@@ -160,7 +208,7 @@ URL: https://tradingninvestment.com/magic-doji-or-myth-and-how-to-use-doji-for-s
 Type: article
 Subject: Doji Candlestick
 Symbol: DOJI
-Description: Original TNI research on Doji formation, market indecision, bullish and bearish patterns, and trading setups.
+Description: See how a Doji candlestick forms, compare bullish and bearish chart examples, and explore what happened after 676 Doji patterns in 26 years of SPY data.
 
 ## Microsoft (MSFT) Stock Returns
 
@@ -186,13 +234,21 @@ Subject: Nasdaq Composite
 Symbol: IXIC
 Description: Original research comparing the Nasdaq AI selloff with the dot-com crash, major technology-stock drawdowns and historical forward returns after severe market declines.
 
-## Nasdaq Historical Returns by Year (1972–2026)
+## Nasdaq Composite Monthly Returns: Historical Returns by Month
+
+URL: https://tradingninvestment.com/nasdaq-monthly-returns/
+Type: monthly
+Subject: Nasdaq Composite
+Symbol: ^IXIC
+Description: Explore Nasdaq Composite monthly returns from 1972 to the present, including historical returns by month, positive and negative month frequency, average returns, seasonal patterns, and current month performance.
+
+## Nasdaq Returns by Year, Distribution & Drawdowns Since 1972
 
 URL: https://tradingninvestment.com/nasdaq-historical-annual-returns/
 Type: annual
 Subject: Nasdaq Composite
 Symbol: ^IXIC
-Description: Nasdaq Composite historical annual returns by year, including average return, positive and negative years, long-term performance, and 2026 YTD return.
+Description: Nasdaq annual price returns ranged from −40.54% to +85.59% since 1972. Which range was most common? Compare price, total and real returns, drawdowns and recovery.
 
 ## Nasdaq Selloff 2026: AI Stocks, Semiconductor Risk and SOXL
 
@@ -230,8 +286,16 @@ Strategy Lab: https://tradingninvestment.com/nvda-returns/#nvda-strategy-lab
 NVIDIA trading history begins on 1999-01-22. The dot-com and 2008 crisis studies use actual adjusted stock closes. Matched NVDA, SMH and QQQ portfolio history begins on 2010-03-11.
 Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across NVDA, SMH, QQQ and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
 Worked examples: https://tradingninvestment.com/nvda-returns/#nvda-strategy-examples
-Price and total returns through 2026-12-18. Inflation-adjusted returns through 2026-11-30.
+Price and total returns through 2026-12-21. Inflation-adjusted returns through 2026-11-30.
 NVIDIA vs. Enron and the SEC investigations: https://tradingninvestment.com/nvda-returns/#nvda-video
+
+## QLD fell 83%. How long did it take to recover?
+
+URL: https://tradingninvestment.com/qld-return-drawdown-recovery/
+Type: annual
+Subject: ProShares Ultra QQQ
+Symbol: QLD
+Description: Trace the fall from $10,000 to $1,687, the climb back to even and the difference daily leverage made.
 
 ## QQQ Historical Returns by Year
 
@@ -241,6 +305,30 @@ Subject: Invesco QQQ Trust
 Symbol: QQQ
 Description: Explore QQQ historical annual returns, performance by year, positive and negative years, major gains and declines, and current-year performance.
 
+## QQQ vs. QLD vs. TQQQ: How Did the 10-Year Winner Finish Last Over 5 Years?
+
+URL: https://tradingninvestment.com/qqq-qld-tqqq-dca-vs-buy-and-hold/
+Type: article
+Subject: QQQ, QLD and TQQQ
+Symbol: TQQQ
+Description: TQQQ buy and hold ranked first over 10 years and last over 5. See when monthly DCA won and by how much in 40 surprising backtest results for QQQ, QLD and TQQQ.
+
+## QQQ vs. QLD vs. TQQQ: Returns, Drawdowns and Recovery
+
+URL: https://tradingninvestment.com/qqq-qld-tqqq-comparison/
+Type: article
+Subject: QQQ, QLD and TQQQ
+Symbol: TQQQ
+Description: Compare daily, weekly and monthly returns, growth of $10,000, maximum drawdowns and recovery times for three Nasdaq-100 ETFs.
+
+## QQQ vs. TQQQ: How $12,000 Became $285,705—and When Buying Monthly Won
+
+URL: https://tradingninvestment.com/qqq-vs-tqqq-dca-vs-buy-and-hold/
+Type: article
+Subject: Invesco QQQ and ProShares UltraPro QQQ
+Symbol: TQQQ
+Description: Compare QQQ and TQQQ buy-and-hold with monthly dollar-cost averaging (DCA) over 1, 3, 5 and 10 years.
+
 ## QQQM ETF Holdings, Returns and Risk vs. QQQ, IQQQ, VUG & SCHG
 
 URL: https://tradingninvestment.com/qqqm-stock/
@@ -249,21 +337,21 @@ Subject: Invesco NASDAQ 100 ETF
 Symbol: QQQM
 Description: QQQM lost 33.03% in 2022 and gained 53.88% in 2023. When did it recover? Compare holdings, fees, trading volume and total returns with QQQ, IQQQ, VUG and SCHG.
 
-## S&P 500 Monthly Returns: Historical Returns by Month
+## S&P 500 Monthly Returns | Chart and Table Since 1928
 
 URL: https://tradingninvestment.com/sp-500-monthly-returns/
 Type: monthly
 Subject: S&P 500
 Symbol: ^GSPC
-Description: Explore S&P 500 monthly returns from 1928 to the present, including average returns by month, positive and negative frequency, seasonal patterns, historical monthly performance, and current month-to-date performance.
+Description: See S&P 500 monthly returns since 1928 in a chart and year-by-year table. Compare this month’s price return with its historical average and median.
 
-## S&P 500 Returns by Year (1928–2026)
+## S&P 500 Returns & Drawdowns vs. the Dow and Nasdaq
 
 URL: https://tradingninvestment.com/sp-500-returns/
 Type: annual
 Subject: S&P 500
 Symbol: ^GSPC
-Description: Nearly a century of S&P 500 market history, including annual returns, average return, positive and negative years, and 2026 YTD performance.
+Description: Which index gained more, and how deep were the losses? Compare S&P 500, Dow and Nasdaq returns, then see how far the S&P and Dow fell and when they recovered.
 
 ## Salesforce (CRM) Stock Returns
 
@@ -289,6 +377,30 @@ Subject: Direxion Daily Semiconductor Bull 3X Shares
 Symbol: SOXL
 Description: Research SOXL ETF performance, holdings, historical returns, growth of $10,000, drawdowns, and SOXL vs SMH using independent TNI analysis.
 
+## SPY or QQQ in 2027? What If You Bought January’s Winner and Held It?
+
+URL: https://tradingninvestment.com/stock-market-prediction-january-2027/
+Type: article
+Subject: S&P 500
+Symbol: SPY
+Description: January’s winner became December’s runner-up. We tracked $100 in SPY and QQQ across ten comparable years. Would you trust January’s lead in 2027?
+
+## SPY Returns by Year, Historical Drawdowns and Recovery Times
+
+URL: https://tradingninvestment.com/spy-return-drawdown-recovery/
+Type: annual
+Subject: SPDR S&P 500 ETF Trust
+Symbol: SPY
+Description: SPY fell 34% in 2020 and regained its peak in 173 days. Its smaller 25% drop in 2022 took 709 days to recover. Explore SPY returns since 1994.
+
+## SQQQ rose 82% in 2022. What was left a year later?
+
+URL: https://tradingninvestment.com/sqqq-etf/
+Type: annual
+Subject: ProShares UltraPro Short QQQ
+Symbol: SQQQ
+Description: SQQQ returned +82.40% in 2022 and −73.61% in 2023 with distributions reinvested. Trace $10,000 through both years and compare five Nasdaq-100 funds.
+
 ## Stock Market Corrections: 100 Years of S&P 500 Drawdown History
 
 URL: https://tradingninvestment.com/stock-market-correction-myth-and-reality/
@@ -303,15 +415,15 @@ URL: https://tradingninvestment.com/stock-market-crash-of-1929/
 Type: article
 Subject: Dow Jones Industrial Average
 Symbol: DJIA
-Description: The Roaring Twenties, the Dow Jones peak, the 1929 crash timeline, and the prolonged decline that followed.
+Description: Trace the 1929 stock market crash from the September peak through Black Tuesday. See when the Dow hit bottom in 1932 and regained its high in 1954.
 
-## Stock Market Historical Returns: Dow Jones Returns by Year (1921–2026)
+## Stock Market Historical Returns: Dow Jones Returns by Year, Drawdowns and Recovery (1921–Present)
 
 URL: https://tradingninvestment.com/stock-market-historical-returns/
 Type: annual
 Subject: Dow Jones Industrial Average
 Symbol: ^DJI
-Description: Dow Jones historical returns by year from 1921 to present, including 1-year, 3-year, 5-year, 10-year and 20-year performance, average returns, positive and negative years, and 2026 YTD performance.
+Description: Total return with dividends averaged 11.15% for the Dow (1929–2025). Which peak took 25 years to regain? Compare 7.11% on price alone and 7.85% after inflation.
 
 ## Tesla (TSLA) Stock Returns
 
@@ -320,6 +432,21 @@ Type: annual
 Subject: Tesla, Inc.
 Symbol: TSLA
 Description: Explore Tesla TSLA historical returns, long-term performance, growth of $10,000, rolling performance, and comparison with the S&P 500.
+
+## The Nasdaq Fell 13.48%. How Does Today’s AI Sell-Off Compare With the Dot-Com Crash?
+
+URL: https://tradingninvestment.com/nasdaq-ai-selloff-vs-dot-com-crash/
+Type: article
+Subject: Nasdaq Composite
+Symbol: IXIC
+Description: The Nasdaq fell 13.48% from its October high. Compare 10 AI and semiconductor stocks with 10 dot-com leaders and track both Nasdaq cycles on one chart.
+
+## Top 10 U.S. Companies by Market Cap, Decade by Decade (1929–2026)
+
+URL: https://tradingninvestment.com/top-10-us-companies-by-market-cap-by-decade/
+Type: article
+Subject: U.S. market leaders
+Description: Explore U.S. market cap rankings from 1929 to 2026. Compare five-year stock returns, maximum drawdowns and recovery dates before and after each ranking.
 
 ## TQQQ Returns by Year, YTD, Holdings & Backtests
 
@@ -333,6 +460,14 @@ Strategy Lab: https://tradingninvestment.com/tqqq-returns/#tqqq-strategy-lab
 Before the fund launched on 2010-02-09, results are hypothetical. The pre-2010 model resets 3× Nasdaq-100 exposure daily and accounts for fund expenses and borrowing at the federal funds rate plus a spread.
 Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across TQQQ, QLD, QQQ and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
 Worked examples: https://tradingninvestment.com/tqqq-returns/#tqqq-strategy-examples
+
+## TQQQ’s $57,567 Gap | Monthly vs 20% Dip vs 200-Day SMA
+
+URL: https://tradingninvestment.com/qqq-qld-tqqq-monthly-vs-dip-vs-200-day-sma/
+Type: article
+Subject: QQQ, QLD and TQQQ
+Symbol: TQQQ
+Description: With $500 a month, the TQQQ dip buyer finished $57,567 ahead in one decade. Why did monthly investing win 67 of 82 rolling 10-year tests?
 
 ## Trading Setups for Bearish and Bullish Gravestone Doji
 
@@ -358,9 +493,31 @@ Subject: ProShares UltraPro S&P500
 Symbol: UPRO
 Description: Compare UPRO, TQQQ and SPY over matching dates: historical returns, maximum drawdowns and time from the low to recovery.
 
-## Top 10 U.S. Companies by Market Cap, Decade by Decade (1929–2026)
+## Walmart Returned 20% in 2008. Could Retail Catch Up?
 
-URL: https://tradingninvestment.com/top-10-us-companies-by-market-cap-by-decade/
+URL: https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/
+Type: annual
+Subject: Walmart
+Symbol: WMT
+Description: The XRT retail ETF lost 38% in 2008, then gained 77% in 2009 as Walmart lost 2.6%. Which $10,000 investment ended 2009 ahead?
+Research updated 2026-12-22. Strategy examples use market data through 2026-12-21.
+Strategy Lab: https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-strategy-lab
+The WMT article uses split-adjusted closes from 1980 and annual returns from 1981. The historical comparison reinvests dividends, excluding taxes and trading costs.
+Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across WMT, DIA, SPY and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
+Worked examples: https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-strategy-examples
+Author: Kamal Khondkar (https://tradingninvestment.com/about/#kamal-khondkar)
+WMT closed at $121.66 on 2026-12-21. 2026 YTD price return 9.20%, total return 10.11%. Inflation-adjusted total return for 2026 through 2026-11-30 was 13.27%. https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-data
+Walmart and XRT each started with $10,000 on 2007-12-31. At 2009-12-31 WMT was worth $11690 and XRT $10998. https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-2008
+Annual returns CSV (percentages, with separate CPI close dates): https://tradingninvestment.com/data/wmt-annual-returns.csv
+Daily adjusted closes CSV (USD, not returns) from 2006-06-22 to 2026-12-21: https://tradingninvestment.com/data/wmt-comparison.csv
+Data license: https://tradingninvestment.com/research-license/
+Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-trading-lab
+Compare WMT with SPY, DIA, XRT, IWD, IWN and XLP on matched dates. https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-compare
+
+## Why 2027 Could Be a Strong Bull Market for the S&P 500
+
+URL: https://tradingninvestment.com/sp-500-2027-bull-case/
 Type: article
-Subject: U.S. market leaders
-Description: Explore U.S. market cap rankings from 1929 to 2026. Compare five-year stock returns, maximum drawdowns and recovery dates before and after each ranking.
+Subject: S&P 500
+Symbol: SPX
+Description: 19 out of 19 third years of U.S. presidential terms delivered positive S&P 500 total returns, averaging 20.8%. Explore the charts and data behind our 2027 outlook.

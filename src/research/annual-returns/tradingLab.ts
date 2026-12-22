@@ -72,7 +72,7 @@ export type Target = {type:'percent'|'atr'|'price', value:number, ranges:Range[]
 export function tradingRanges(rows:[string,number][],csv:string):Range[] {
   const [header,...lines]=csv.trim().split(/\r?\n/)
   if(header!=='Date,Open,High,Low,Close'||lines.length!==rows.length)
-    throw new Error('Incomplete TQQQ trading ranges')
+    throw new Error('Incomplete daily trading ranges')
   let smooth=0
   return lines.map((line,i)=>{
     const [date,...values]=line.split(',')

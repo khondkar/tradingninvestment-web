@@ -185,6 +185,7 @@ if (!fs.existsSync(templatePath)) {
 
 const {
   annualPrerenderPages,
+  annualDataLinks,
   dowFaq,
   renderAnnualPage,
   monthlyPrerenderPages,
@@ -267,7 +268,23 @@ for (
   const { researchUpdated } = config.seo
   const articleModified = researchUpdated ?? page.assetAsOfDate
   const dataModified = researchUpdated ? dataset.current_year.through_date : page.assetAsOfDate
+  const linked = annualDataLinks(config, dataset.current_year.through_date)
+  if (config.publicData) {
+    // Validate an explicit public link before advertising a download to search engines.
+    const peer = config.publicData.comparison
+    for (const href of [config.csvPath, ...(peer ? [peer.path] : [])]) {
+      if (!/^\/data\/[\w.-]+\.csv$/.test(href) || !bodyHtml.includes('href="' + href + '"'))
+        throw new Error(config.slug + ' missing public CSV link ' + href)
+      const rows = fs.readFileSync(path.join(distDir, href), 'utf8').trim().split(/\r?\n/)
+      if (rows.length < 2 || !rows.at(-1).split(',').includes(dataset.current_year.through_date))
+        throw new Error(config.slug + ' CSV coverage differs from the article ' + href)
+      if (peer && href === peer.path && (rows[0] !== ['Date', ...peer.symbols].join(',') ||
+          !rows[1].startsWith(peer.firstDate + ',') || !bodyHtml.includes('id="' + peer.section + '"')))
+        throw new Error(config.slug + ' comparison symbols, section or start date differ from the CSV')
+    }
+  }
   const articleSchema = {
+    ...linked.article,
     "@context":
       "https://schema.org",
     "@type":
@@ -377,6 +394,7 @@ for (
     ],
     isAccessibleForFree:
       true,
+    ...linked.dataset,
   }
 
   let html =
@@ -518,6 +536,9 @@ for (
         }
       : null
 
+  const noScriptPanels = config.publicData && bodyHtml.includes('data-tqqq-panel=') ?
+    '<noscript><style>.tq-panels [data-tqqq-panel][hidden]{display:block!important;margin-block:2rem}.tq-panels .tq-return-tabs[hidden]{display:flex!important}.tq-board .tq-nav{position:static}.tq-board button,.tq-board input,.tq-board select{display:none}</style></noscript>' : ''
+
   const schemaHtml =
     [
       articleSchema,
@@ -538,7 +559,7 @@ for (
   html = replaceRequired(
     html,
     /<\/head>/,
-    `  ${schemaHtml}\n</head>`,
+    `  ${schemaHtml}\n${noScriptPanels}</head>`,
     `${config.slug} structured data insertion point`,
   )
 
