@@ -55,6 +55,7 @@ function ComparisonChart<K extends string>({ rows, assets, mode }: ChartProps<K>
   },[points,assets,mode,width,height,left])
 
   return <>
+    <div className="tni-comparison-figure">
     <div className={assets.length>3?'cp-legend':'tni-nasdaq-legend'}>
       {assets.map((fund, index) => <span key={fund.key} style={{ color: fund.color }}>
         {fund.ticker} <strong>{mode === 'growth' ? money(points[active].values[index]) : percent(points[active].values[index])}</strong>
@@ -88,6 +89,7 @@ function ComparisonChart<K extends string>({ rows, assets, mode }: ChartProps<K>
           fill="none" stroke={fund.color} strokeWidth={narrow?1.5:2} strokeLinejoin="round" />)}
         <line x1={x(active)} x2={x(active)} y1={top} y2={height - bottom} stroke="#10233f" strokeDasharray="5 4" />
       </svg>
+    </div>
     </div>
     <label className="tni-nasdaq-slider">Explore date — {points[active].date}
       <input type="range" min={0} max={rows.length - 1} value={active} onChange={event => setSelected(Number(event.target.value))} />

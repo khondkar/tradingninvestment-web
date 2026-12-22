@@ -1,5 +1,59 @@
 [
   {
+    "ticker": "CVX",
+    "name": "Chevron",
+    "stockStart": "1980-01-02",
+    "commonStart": "2006-06-22",
+    "peers": [
+      "SPY",
+      "DIA",
+      "XLE",
+      "VDE",
+      "XOP",
+      "XES"
+    ],
+    "fundLabels": [
+      "U.S. energy",
+      "Broad energy",
+      "Oil & gas producers",
+      "Oilfield services"
+    ],
+    "sector": "energy",
+    "weights": {
+      "XLE": 17.785169,
+      "XOP": 2.73503,
+      "DIA": 2.437373,
+      "SPYD": 1.484882,
+      "SDY": 1.408334,
+      "SPYV": 1.238328,
+      "QUS": 0.875206,
+      "SPY": 0.634193,
+      "SPYM": 0.632877,
+      "SPTM": 0.584406
+    },
+    "issuer": "https://www.chevron.com/investors/stock-and-dividend",
+    "overview": "produces oil and natural gas and refines crude oil into fuels.",
+    "angle": "Compare two broad energy funds (XLE, VDE), producers (XOP) and equipment and services companies (XES).",
+    "title": "Chevron Stock (CVX) and the Hidden Power of Reinvested Dividends",
+    "question": "How did Chevron investors break even four years sooner?",
+    "summary": "A $10,000 investment at Chevron’s 2014 high recovered 1,585 days sooner with dividends reinvested. Compare price and total returns, risk and backtests.",
+    "hook": "Chevron reached break-even twice, 1,585 days apart.",
+    "alt": "A $10,000 investment at Chevron’s July 24, 2014 high recovered in 1,159 days with dividends reinvested. The share price alone took 2,744 days.",
+    "films": [
+      [
+        "hMLYdq2a__c",
+        "How Chevron supplies energy",
+        "Chevron CEO Mike Wirth discusses energy supply and investment at CNBC’s 2022 Evolve summit."
+      ],
+      [
+        "HCZOIEG3CkA",
+        "Energy prices and inflation",
+        "Mike Wirth discusses how energy prices affect households and businesses."
+      ]
+    ],
+    "weightsAsOf": "2026-12-21"
+  },
+  {
     "ticker": "UNH",
     "name": "UnitedHealth Group",
     "stockStart": "1984-10-17",

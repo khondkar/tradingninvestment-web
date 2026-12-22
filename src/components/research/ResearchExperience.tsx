@@ -24,7 +24,7 @@ function StudyCard({ item, eager = false }: { item: ResearchItem; eager?: boolea
   const image = item.symbol === 'IWM'
     ? '/images/social/research/iwm-returns-tni-og.png'
     : item.image?.startsWith('/') || item.image?.startsWith('https://') ? item.image : undefined
-  return <a className="tni-r-study" href={item.path}>
+  const study = <a className="tni-r-study" href={item.path}>
     {image && !broken ? <div className="tni-r-study-art"><img src={image} alt={getPublicationImageAlt(item.path, image, item.title)} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setBroken(true)} /></div>
       : <div className="tni-r-study-art tni-r-editorial-art"><span>TRADINGNINVESTMENT / ORIGINAL RESEARCH</span><strong>{item.name}</strong><small>{category}</small></div>}
     <div className="tni-r-study-body">
@@ -34,6 +34,8 @@ function StudyCard({ item, eager = false }: { item: ResearchItem; eager?: boolea
       <span className="tni-r-card-footer">{card?.action ?? 'Explore study'} <span aria-hidden="true">↗</span></span>
     </div>
   </a>
+  return image?.endsWith("-study-og.png") && !broken
+    ? <div className="tni-r-share-study">{study}</div> : study
 }
 function LatestArticles({ items, featured }: { items: ResearchItem[]; featured: ResearchItem[] }) {
   const excluded = new Set(featured.map(item => item.path))

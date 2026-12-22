@@ -506,6 +506,18 @@ const pages: Record<string, SearchCopy> = {
     title: "S&P 500 Consumer Staples Stocks | TNI Research",
     description: "See how Walmart compares with SPY and the consumer staples ETF XLP in the S&P 500 research directory.",
   },
+  '/research/stocks/cvx/': {
+    title: 'Chevron (CVX) Stock Research | TradingNInvestment',
+    description: 'Explore Chevron stock research, including annual returns, trading simulations and comparisons with six ETFs.',
+  },
+  '/research/indexes/dow/sectors/energy/': {
+    title: 'Dow Jones Energy Stocks | TNI Research',
+    description: 'Compare Chevron with the Dow Jones and energy ETFs. See when dividends helped shareholders recover from the 2014 closing high.',
+  },
+  '/research/indexes/sp-500/sectors/energy/': {
+    title: 'S&P 500 Energy Stocks | TNI Research',
+    description: 'Compare Chevron with the S&P 500 and energy ETFs. See when dividends helped shareholders recover from the 2014 closing high.',
+  },
   '/research/stocks/unh/': {
     title: "UnitedHealth Group (UNH) Stock Research | TradingNInvestment",
     description: "Explore UnitedHealth Group stock research, including annual returns, trading simulations and comparisons with six ETFs.",

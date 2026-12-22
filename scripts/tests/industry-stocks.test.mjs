@@ -95,15 +95,19 @@ test('seven matching histories, backtest presets and trading signals are usable'
   assert.ok(cupBreakouts(stock.map(p=>p.price)).signals.length)
 })
 test('the refresh rejects stale, wrong and unconfirmed input before writing',async()=>{
-  const {through,next}=research.session
-  const cutoff=Date.parse(through+'T00:00:00Z')/1000
-  const original=read('src/data/market/unh/daily.csv')
-  const meta={symbol:'UNH',instrumentType:'EQUITY',currency:'USD',dataGranularity:'1d',regularMarketTime:cutoff}
-  const attempt=overrides=>refreshIndustryStocks(through,next,cutoff,[through],async()=>({meta:{...meta,...overrides}}))
-  await assert.rejects(attempt({symbol:'UN'}),/Incorrect daily series/)
-  await assert.rejects(attempt({regularMarketTime:cutoff-1}),/has not confirmed/)
+  const {refreshStockBoard}=await import('../refresh-stock-board.mjs')
+  for(const spec of json('src/research/annual-returns/industryStocks.json')){
+    const folder='src/data/market/'+spec.ticker.toLowerCase()+'/'
+    const {through,next}=json(folder+'session.json')
+    const cutoff=Date.parse(through+'T00:00:00Z')/1000
+    const original=read(folder+'daily.csv')
+    const meta={symbol:spec.ticker,instrumentType:'EQUITY',currency:'USD',dataGranularity:'1d',regularMarketTime:cutoff}
+    const attempt=overrides=>refreshStockBoard(spec,through,next,cutoff,[through],async()=>({meta:{...meta,...overrides}}))
+    await assert.rejects(attempt({symbol:'UN'}),/Incorrect daily series/)
+    await assert.rejects(attempt({regularMarketTime:cutoff-1}),/has not confirmed/)
+    assert.equal(read(folder+'daily.csv'),original)
+  }
   await assert.rejects(refreshIndustryStocks('2020-12-21','2020-12-22',Date.parse('2020-12-21T21:00:00Z')/1000,['2020-12-21']),/stale/)
-  assert.equal(read('src/data/market/unh/daily.csv'),original)
 })
 
 test('the UNH calculator lists ten dated ETF weights, separate from the Dow index',()=>{
@@ -147,5 +151,56 @@ test('related research links to stock, ETF and index articles in one step',async
   assert.equal(urls[0],'/jnj-stock-returns/')
   for(const path of ['tqqq-returns','qqqm-stock','stock-market-historical-returns','100-years-dow-jones-industrial-average-djia-events-history-chart','sp-500-returns','sp-500-monthly-returns']){
     assert.ok(urls.includes('/'+path+'/'),path)
+  }
+})
+
+test('CVX recovery dates and amounts in the social card match the first recovered closing balances',async()=>{
+  const {default:cvx}=await load('research/cvxStudy.ts')
+  const {first,pivot,last,path,delay}=cvx.story
+  assert.deepEqual([first.date,pivot.date,last.date],['2014-07-24','2017-09-25','2022-01-27'])
+  assert.equal(first.price,Math.max(...cvx.stock.filter(r=>r.date.startsWith('2014-')).map(r=>r.price)))
+  assert.equal(path.slice(1).find(r=>r.totalValue>=10000).date,pivot.date)
+  assert.equal(path.slice(1).find(r=>r.priceValue>=10000).date,last.date)
+  assert.equal(delay,1585)
+  assert.equal(Math.round(last.totalValue-last.priceValue),3903)
+  const graphic=industryCard(cvx)
+  for(const text of ['1,159','2,744','1,585','$3,903'])assert.ok(graphic.includes(text),text)
+})
+test('CVX uses the UNH article layout, with one shared study image and direct research links',async()=>{
+  const {default:Chevron}=await load('pages/CVXReturnsPage.tsx')
+  const {getHub,getHubItems}=await load('research/discovery.ts')
+  const {CompanyDirectory}=await load('components/research/ResearchExperience.tsx')
+  const entry=industryConfig('CVX')
+  const data=json('src/performance/generated/stock-CVX.json')
+  const markup=renderToStaticMarkup(React.createElement(Chevron,{config:entry,dataset:data.annualReturns,returnMethodsData:data.returnMethods,study:data.study}))
+  const path=entry.canonicalPath
+  assert.equal(path,'/cvx-stock-price-returns-risk-backtests/')
+  assert.equal(entry.seo.title,'Chevron Stock (CVX) and the Hidden Power of Reinvested Dividends')
+  assert.ok(markup.includes('>'+entry.seo.title+'</h1>'))
+  assert.equal(entry.seo.socialTitle,'How did Chevron investors break even four years sooner?')
+  const image='/images/social/cvx-study-og.png'
+  assert.equal(entry.seo.socialImage,image)
+  assert.equal(json('src/research/publication-settings.json')[path].image,image)
+  assert.ok(markup.includes('src="'+image+'"'))
+  const nav=content=>[...content.split('class="tq-nav"')[1].split('</nav>')[0].matchAll(/href="#\w+-([^"]+)"/g)].map(m=>m[1])
+  assert.deepEqual(nav(markup),nav(html))
+  for(const [,id] of markup.matchAll(/href="#([^"]+)"/g))assert.ok(markup.includes('id="'+id+'"'),id)
+  for(const label of ['SPY, DIA, XLE, VDE, XOP, XES','CVX Strategy Lab examples','TNI Mini Lab','Both labs exclude commissions','/sp-500-monthly-returns/','/stock-market-historical-returns/','/sp-500-returns/','/nasdaq-historical-annual-returns/'])assert.ok(markup.includes(label),label)
+  assert.equal(markup.match(/prediction-lab\?ticker=CVX/g)?.length,2)
+  assert.ok(entry.categories.includes('djia')&&entry.categories.includes('sp500'))
+  const related=markup.split('class="industry-links"')[1].split('</div>')[0]
+  const links=[...related.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
+  assert.equal(new Set(links).size,18)
+  const {researchItems}=await load('research/discovery.ts')
+  for(const link of links)assert.ok(link!==path && researchItems.some(r=>r.path===link),link)
+  assert.equal((markup.match(/holdings-daily-us-en-/g)||[]).length,10)
+  for (const id of ['study-date','price-return','risk','compare','strategy-lab','trading-lab','holdings']) {
+    assert.ok(markup.includes('id="cvx-'+id+'"'),id)
+  }
+  for(const route of ['/research/stocks/',...['dow','sp-500'].flatMap(index=>['companies/','sectors/energy/'].map(sub=>'/research/indexes/'+index+'/'+sub))]){
+    const items=getHubItems(getHub(route))
+    const list=renderToStaticMarkup(React.createElement(CompanyDirectory,{items,context:route,query:'CVX'}))
+    assert.ok(list.includes('href="'+path+'"'),route)
+    assert.ok(!list.includes('/research/stocks/cvx/'),route)
   }
 })

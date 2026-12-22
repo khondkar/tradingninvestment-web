@@ -5,15 +5,23 @@ export const cash=(n:number)=>'$'+Math.round(n).toLocaleString('en-US')
 export const day=(d:string)=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
 export const change=(v:number)=>((v/10000-1)*100).toFixed(2)+'%'
 
-// Compare all three investments on the same days, using UNH closing-price extremes.
+// Select dates from the observed closes. Every series in a comparison
+// uses one common start, including when reinvestment changes the recovery date.
 export function industryCase(ticker:IndustryTicker,history:Observation[]){
   function extreme(year:number,high:boolean){
     return history.filter(p=>p.date.startsWith(year+'-')).reduce((a,b)=>
       (high?b.price>a.price:b.price<a.price)?b:a)
   }
-  const start=extreme(2024,true)
-  const middle=extreme(2025,false)
-  const finish=history.filter(p=>p.date.startsWith('2025-')).at(-1)!
+  const start=ticker==='CVX'?extreme(2014,true):extreme(2024,true)
+  const firstAfter=(base:Observation,test:(p:Observation)=>boolean)=>{
+    const row=history.find(p=>p.date>base.date&&test(p))
+    if(!row)throw Error('Incomplete case study for '+ticker)
+    return row
+  }
+  const middle=ticker==='CVX'?firstAfter(start,p=>p.adjusted>=start.adjusted):
+    extreme(2025,false)
+  const finish=ticker==='CVX'?firstAfter(start,p=>p.price>=start.price):
+    history.filter(p=>p.date.startsWith('2025-')).at(-1)!
   if(!(start.date<middle.date&&middle.date<finish.date))throw Error('Invalid study window for '+ticker)
   const path=history.filter(p=>p.date>=start.date&&p.date<=finish.date).map(p=>({
     ...p,priceValue:10000*p.price/start.price,totalValue:10000*p.adjusted/start.adjusted,
@@ -21,8 +29,12 @@ export function industryCase(ticker:IndustryTicker,history:Observation[]){
   }))
   const first=path[0],pivot=path.find(p=>p.date===middle.date)!,last=path.at(-1)!
   const delay=(Date.parse(last.date)-Date.parse(pivot.date))/86400000
-  const summary='Between UnitedHealth’s '+day(first.date)+' closing high and its '+day(pivot.date)+' low, $10,000 shrank to '+cash(pivot.totalValue)+' in UNH and '+cash(pivot.sectorValue)+' in the health care ETF XLV. The same amount in SPY grew to '+cash(pivot.marketValue)+'. All three investments reinvest dividends.'
-  const insight='At the August low, the gap between XLV and UNH was '+cash(pivot.sectorValue-pivot.totalValue)+'. By year-end, XLV was back above $10,000 while UNH was still at '+cash(last.totalValue)+'. The dates follow UNH. Neither ETF necessarily reached a high or a low on those days.'
+  const summary=ticker==='CVX'
+    ? 'At Chevron’s '+day(first.date)+' closing high, $10,000 bought shares at $'+first.price.toFixed(2)+'. With dividends reinvested, that stake first crossed $10,000 again on '+day(pivot.date)+'. The share price took another '+delay.toLocaleString('en-US')+' calendar days to recover, on '+day(last.date)+'.'
+    : 'Between UnitedHealth’s '+day(first.date)+' closing high and its '+day(pivot.date)+' low, $10,000 shrank to '+cash(pivot.totalValue)+' in UNH and '+cash(pivot.sectorValue)+' in the health care ETF XLV. The same amount in SPY grew to '+cash(pivot.marketValue)+'. All three investments reinvest dividends.'
+  const insight=ticker==='CVX'
+    ? 'On the first break-even date, the original shares alone were worth '+cash(pivot.priceValue)+'. The additional shares bought with dividends closed the gap. By the time the stock price recovered, the reinvested balance was '+cash(last.totalValue)+'.'
+    : 'At the August low, the gap between XLV and UNH was '+cash(pivot.sectorValue-pivot.totalValue)+'. By year-end, XLV was back above $10,000 while UNH was still at '+cash(last.totalValue)+'. The dates follow UNH. Neither ETF necessarily reached a high or a low on those days.'
   return {first,pivot,last,path,delay,summary,insight}
 }
 export type IndustryCase=ReturnType<typeof industryCase>

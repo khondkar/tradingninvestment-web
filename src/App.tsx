@@ -5,7 +5,7 @@ import ScannerLinks from './components/market/ScannerLinks'
 let fundedRoutes: { path: string }[] = []
 import TradingLinks from './components/trading/TradingLinks'
 import tradingRoutes from './components/trading/routes.json'
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 const ArticlesPage = lazy(() => import('./pages/ArticlesPage'))
 import { publishedAnnualReturnsResearchRegistry } from './research/annual-returns/registry'
 import { getStockResearchData } from './performance/researchData'
@@ -177,7 +177,8 @@ async function prepareRoute(pathname: string) {
       loadResearchData('stock', entry.config.symbol),
       embed
         ? import('./pages/StockGrowthEmbedPage').then(module => { StockGrowthEmbedPage = module.default })
-        : (entry.config.symbol === 'UNH' ? import('./pages/UNHReturnsPage')
+        : (entry.config.symbol === 'CVX' ? import('./pages/CVXReturnsPage')
+          : entry.config.symbol === 'UNH' ? import('./pages/UNHReturnsPage')
           : entry.config.symbol === 'BA'
           ? import('./pages/BAReturnsPage')
           : entry.config.symbol === 'WMT'
@@ -522,6 +523,14 @@ function Footer({
    ========================================================================== */
 
 function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
+  useEffect(() => {
+    let disposed = false
+    let close: (() => void) | undefined
+    void import('./chart-sharing/mount').then(({ installChartSharing }) => {
+      if (!disposed) close = installChartSharing()
+    }).catch(error => console.warn('Chart sharing unavailable', error))
+    return () => { disposed = true; close?.() }
+  }, [])
   const requestedPage =
     new URLSearchParams(
       (typeof window === 'undefined' ? '' : window.location.search)

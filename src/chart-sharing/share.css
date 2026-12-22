@@ -1,0 +1,69 @@
+.tni-chart-tools, .tni-chart-preview>div {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:8px;
+  grid-column:1/-1;
+  margin:10px 0 14px;
+  font:500 13px/1.4 system-ui,sans-serif;
+  color:#30576b;
+}
+.tni-r-share-study>.tni-chart-tools {justify-content:center}
+.tni-chart-tools>span:empty{display:none}
+.tni-chart-tools[aria-busy] button {opacity:.65;cursor:progress}
+div.tni-chart-tools>button, dialog.tni-chart-preview button {
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:auto;
+  min-width:0;
+  min-height:42px;
+  border:1px solid #cadbdc;
+  background:#fff;
+  border-radius:9px;
+  padding:8px 13px;
+  margin:0;
+  font:650 13px/1.2 system-ui,sans-serif;
+  letter-spacing:normal;
+  color:#12415a;
+  cursor:pointer;
+  box-shadow:none;
+  text-transform:none;
+}
+div.tni-chart-tools>button:last-child, dialog.tni-chart-preview div>button:first-child {
+  background:#eaf7f2;color:#00634f;border-color:#b5ded2;
+}
+div.tni-chart-tools>button:hover, dialog.tni-chart-preview button:hover {background:#d5f2ea;border-color:#168875;color:#004937}
+.tni-chart-tools button:focus-visible, .tni-chart-preview button:focus-visible {outline:3px solid #198179;outline-offset:2px}
+div.tni-chart-tools>button svg, dialog.tni-chart-preview button svg {
+  display:block;position:static;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+dialog.tni-chart-preview {
+  box-sizing:border-box;
+  width:min(680px,94vw);
+  max-height:92dvh;
+  margin:auto;
+  color:#123144;
+  background:white;
+  padding:clamp(14px,3vw,24px);
+  border:0;
+  border-radius:18px;
+  box-shadow:0 16px 70px #081f3940;
+  overscroll-behavior:contain;
+}
+dialog.tni-chart-preview::backdrop {background:#071e30a6}
+dialog.tni-chart-preview>button {float:right;min-width:42px;font-size:24px;line-height:1}
+.tni-chart-preview h2 {margin:0 0 14px;font:700 25px/42px Georgia,serif}
+.tni-chart-preview img {display:block;max-width:100%;max-height:51dvh;margin:auto;border:1px solid #d8e3e6;box-sizing:border-box}
+.tni-chart-preview>div {justify-content:flex-start;margin:18px 0 12px}
+.tni-chart-preview input {box-sizing:border-box;width:100%;font:14px/1.5 system-ui,sans-serif;color:#24496a;border:1px solid #c9dadd;border-radius:7px;background:#f7fafb;padding:9px}
+.tni-chart-preview p {font:500 14px/1.5 system-ui,sans-serif;color:#075844;margin:10px 0 0}
+.tni-chart-preview p:empty {margin:0}
+@media(max-width:580px) {
+  .tni-chart-tools {justify-content:center}
+  div.tni-chart-tools>button,dialog.tni-chart-preview button {min-height:44px;padding:8px 10px}
+}
+@media print {div.tni-chart-tools,dialog.tni-chart-preview{display:none}}

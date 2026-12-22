@@ -12,6 +12,10 @@
     "title": "AMD Returns, Drawdowns & Recovery vs. S&P 500"
   },
   {
+    "path": "/cvx-stock-price-returns-risk-backtests/",
+    "title": "How did Chevron investors break even four years sooner?"
+  },
+  {
     "path": "/unh-stock-price-returns-risk-backtests/",
     "title": "How did $10,000 become $3,861 in UNH and $8,899 in health care?"
   },
@@ -26,9 +30,5 @@
   {
     "path": "/cat-stock-price-returns-risk-backtests/",
     "title": "Caterpillar (CAT) Stock Price, Returns, Risk & Backtests"
-  },
-  {
-    "path": "/msft-stock-returns/",
-    "title": "Microsoft (MSFT) Stock Returns"
   }
 ]

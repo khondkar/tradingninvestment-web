@@ -59,25 +59,26 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
   const {first,pivot,last,path}=story
   const [index,pick]=useState(path.indexOf(pivot))
   const selected=path[index]
-  const columns=['UNH','XLV','SPY']
-  const values=(row:typeof first)=>[cash(row.totalValue),cash(row.sectorValue),cash(row.marketValue)]
-  const labels=['2024 high','2025 low','Year-end']
+  const columns=symbol==='UNH'?['UNH','XLV','SPY']:['Price only','Reinvested']
+  const values=(row:typeof first)=>symbol==='UNH'?[cash(row.totalValue),cash(row.sectorValue),cash(row.marketValue)]:
+    [cash(row.priceValue),cash(row.totalValue)]
+  const labels=symbol==='UNH'?['2024 high','2025 low','Year-end']:['2014 high','Reinvested','Price recovery']
   const points=[first,pivot,last]
   const anchor=key+'-study'
   return <section className="tq-library" id={anchor}>
     <h2>{profile.question}</h2>
     <p>{story.summary}</p>
     <figure style={{margin:'1rem 0'}}>
-      <img src={'/images/social/'+key+'-study-og.png'} width="1200" height="630" loading="lazy" alt={profile.alt} style={{width:'100%',height:'auto'}}/>
+      <img data-tni-chart={profile.question} src={'/images/social/'+key+'-study-og.png'} width="1200" height="630" loading="lazy" alt={profile.alt} style={{width:'100%',height:'auto'}}/>
       <table style={{width:'100%',textAlign:'right',fontVariantNumeric:'tabular-nums',borderSpacing:'0 10px',fontSize:'clamp(13px,3.6vw,17px)'}}>
-        <caption style={{textAlign:'left',fontWeight:700}}>One $10,000 purchase on {day(first.date)} per investment</caption>
+        <caption style={{textAlign:'left',fontWeight:700}}>One $10,000 purchase on {day(first.date)}{symbol==='UNH'?' per investment':''}</caption>
         <thead><tr><th scope="col" style={{textAlign:'left'}}>Date</th>{columns.map(col=><th scope="col" key={col}>{col}</th>)}</tr></thead>
         <tbody>{points.map(row=><tr key={row.date}>
           <th scope="row" style={{textAlign:'left'}}><time dateTime={row.date}>{day(row.date)}</time></th>
           {values(row).map((v,i)=><td key={columns[i]}>{v}</td>)}
         </tr>)}</tbody>
       </table>
-      <figcaption className="tq-muted">All balances reinvest dividends. Fractional shares, no new deposits, taxes or trading costs. We selected the highs and lows in hindsight.</figcaption>
+      <figcaption className="tq-muted">{symbol==='UNH'?'All balances reinvest dividends.':'Price only excludes dividends. Reinvested uses the dividend-adjusted close.'} Fractional shares, no new deposits, taxes or trading costs. We selected the highs and lows in hindsight.</figcaption>
     </figure>
     <p>{story.insight}</p>
     <div style={{borderBlock:'1px solid #cad8dc',paddingBlock:'1rem'}}>
@@ -90,7 +91,7 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
           style={{background:selected===p?'#0d486a':'white',color:selected===p?'white':'#0d486a',border:'1px solid #0d486a',borderRadius:8,padding:'8px 12px',minHeight:44,cursor:'pointer'}} onClick={()=>pick(path.indexOf(p))}>{labels[i]}</button>)}
       </div>
       <output htmlFor={anchor+'-date'} style={{display:'block',marginTop:16}}>
-        <strong>{day(selected.date)} · {symbol} {change(selected.totalValue)} total return</strong>
+        <strong>{day(selected.date)} · {symbol} {change(symbol==='UNH'?selected.totalValue:selected.priceValue)} {symbol==='UNH'?'total return':'price return'}</strong>
         <span style={{display:'flex',gap:'10px 24px',flexWrap:'wrap',marginTop:6}}>
           {values(selected).map((v,i)=><span key={columns[i]}>{columns[i]} <b>{v}</b></span>)}
         </span>

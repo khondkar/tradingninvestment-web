@@ -30,7 +30,7 @@ const routes = new Map([
   ['/stock-market-correction-myth-and-reality/', 'src/pages/SP500DrawdownsPage.tsx'],
 ])
 for (const { config } of entries) {
-  if (['UNH'].includes(config.symbol)) routes.set(config.canonicalPath, 'src/pages/'+config.symbol+'ReturnsPage.tsx')
+  if (['CVX','UNH'].includes(config.symbol)) routes.set(config.canonicalPath, 'src/pages/'+config.symbol+'ReturnsPage.tsx')
   if (config.symbol === 'BA') routes.set(config.canonicalPath, 'src/pages/BAReturnsPage.tsx')
   if (config.symbol === 'WMT') routes.set(config.canonicalPath, 'src/pages/WMTReturnsPage.tsx')
   if (config.symbol === 'CAT') routes.set(config.canonicalPath, 'src/pages/CATReturnsPage.tsx')

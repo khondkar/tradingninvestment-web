@@ -73,7 +73,8 @@ function SignalChart({rows,ranges,candles,signal,sessions,averages,fast,slow}:{
     point(Math.min(end,Math.max(start,start+Math.round((px-pad)/step))))
   }
   const markers=cup?[[cup.left,'Rim'],[cup.bottom,'Low'],[cup.handle,'Handle']] as const:[]
-  return <div className="tni-trade-chart" ref={ref}>
+  return <div className="tni-trade-chart" ref={ref}
+    data-tni-chart={(cup?'Cup with handle breakout candidate':fast+' / '+slow+' moving average crossover')+' · '+day(rows[signal.at][0])}>
     <div className="tni-trade-key">
       <b>{day(rows[active][0])}</b>
       {bars&&prices&&<span className="tni-ohl">O <b>{cash(prices.open)}</b> H <b>{cash(prices.high)}</b> L <b>{cash(prices.low)}</b></span>}
@@ -296,7 +297,8 @@ export default function TradingLab({symbol,rows,source,rangeCsv}:{symbol:string,
   const stake=valid?capital.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0}):'Edit position'
   const stopLabel=withStop?(mode==='atr'?multiple+'× ATR':distance+'%')+' stop':'No stop'
   const targetLabel=withTarget?invalidTarget?'Edit target':(targetMode==='price'?cash(targetValue):targetMode==='atr'?targetMultiple+'× ATR':targetPercent+'%')+' target':'No target'
-  return <div className="tni-trade-lab" ref={root}>
+  return <div className="tni-trade-lab" ref={root}
+    data-strategy={cup?'Cup with handle':fast+' / '+slow+' SMA '+name}>
     <div className="tni-trade-header">
       <div className="tni-trade-title">
         <div className="tni-trade-symbol"><Icon name="candles"/></div>

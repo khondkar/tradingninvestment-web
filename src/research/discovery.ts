@@ -328,7 +328,7 @@ export const researchSectors = [
 // ResearchItem.sector explicitly; unknown companies remain in the A-Z directory.
 const companySectors: Record<string, string> = {
   WMT: 'consumer-staples',
-  UNH: 'health-care',
+  CVX: 'energy', UNH: 'health-care',
   BA: 'industrials',
   CAT: 'industrials',
   AAPL: 'technology', MSFT: 'technology', NVDA: 'technology', CRM: 'technology',
@@ -366,9 +366,9 @@ export function sortResearch(items: ResearchItem[], sort: 'newest' | 'title' = '
       date(b.publishedAt) - date(a.publishedAt) || a.title.localeCompare(b.title)
   })
 }
-// Open the UNH article in one click while it is the company's only study.
+// Open the UNH or CVX article in one click while it is the company's only study.
 function directStockStudy(symbol: string) {
-  if (symbol !== 'UNH') return
+  if (symbol !== 'UNH' && symbol !== 'CVX') return
   const studies = researchItems.filter(item => item.symbol === symbol && has(item, 'stock'))
   return studies.length === 1 ? studies[0].path : undefined
 }

@@ -14,7 +14,7 @@
 .tni-r-study[href="/sqqq-etf/"] .tni-r-study-art,
 .tni-r-study[href="/tqqq-returns/"] .tni-r-study-art,
 .tni-r-study[href="/qqqm-stock/"] .tni-r-study-art,
-.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]) .tni-r-study-art,
+.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/cvx-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]) .tni-r-study-art,
 .tni-r-study[href="/average-stock-market-return/"] .tni-r-study-art,
 .tni-r-study[href="/100-years-dow-jones-industrial-average-djia-events-history-chart/"] .tni-r-study-art {
   height: auto;
@@ -22,7 +22,7 @@
   aspect-ratio: 1200 / 630;
 }
 
-.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]) {
+.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/cvx-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]) {
   container-type: inline-size;
   --r-ink: #10283c;
   --r-muted: #4d6270;
@@ -32,15 +32,15 @@
   background: #faf9f3;
   font-family: "Segoe UI", Arial, sans-serif;
 }
-.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]):hover { border-color: var(--r-gold) }
-.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]) .tni-r-study-body {
+.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/cvx-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]):hover { border-color: var(--r-gold) }
+.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/cvx-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]) .tni-r-study-body {
   margin: 0 6%;
   padding: 18px 0;
   border-top: 1px solid #d4dcd9;
 }
-.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]) h3 { font-size: clamp(20px, 7cqi, 27px); font-weight: 700; line-height: 1.13; text-wrap: balance }
-.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]) p { font-size: 15px; line-height: 1.45 }
-.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]) .tni-r-card-footer {
+.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/cvx-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]) h3 { font-size: clamp(20px, 7cqi, 27px); font-weight: 700; line-height: 1.13; text-wrap: balance }
+.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/cvx-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]) p { font-size: 15px; line-height: 1.45 }
+.tni-r-study:is([href="/top-10-us-companies-by-market-cap-by-decade/"],[href="/wmt-stock-price-returns-risk-backtests/"],[href="/ba-stock-price-returns-risk-backtests/"],[href="/cvx-stock-price-returns-risk-backtests/"],[href="/unh-stock-price-returns-risk-backtests/"]) .tni-r-card-footer {
   padding-top: 12px;
   border-top: 1px solid #d4dcd9;
   font-weight: 700;
@@ -100,3 +100,6 @@
   .tni-r-latest a { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; padding-block: 12px }
   .tni-r-latest time { grid-column: 1 / -1 }
 }
+
+.tni-r-share-study{display:flex;flex-direction:column;min-width:0}
+.tni-r-share-study>a.tni-r-study{flex:1}

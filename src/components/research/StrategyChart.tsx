@@ -47,7 +47,7 @@ export default function StrategyChart({symbol='TQQQ',points,labels,file,notes,fa
   const {paths,ticks,x,y,logScale}=useMemo(()=>geometry(points,logarithmic),[points,logarithmic])
   const last=points.length-1, i=Math.min(at??last,last), point=points[i]
   const valueText=labels.map((name,k)=>name+' '+money(point.values[k]))
-  return <figure className="tl-figure">
+  return <figure className="tl-figure" data-tni-chart={(fan?'Monte Carlo portfolio paths':'Portfolio backtest')+(logScale?' · Log scale':'')}>
     <figcaption>
       <b>{stamp(point.label)}</b>
       <div>{labels.map((name,k)=><span key={name}>

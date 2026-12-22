@@ -2,7 +2,7 @@ import type { AnnualReturnsAssetConfig } from './types'
 import { kamalResearchAuthor } from '../author'
 import profiles from './industryStocks.json'
 
-export type IndustryTicker='UNH'
+export type IndustryTicker='CVX'|'UNH'
 export function stockProfile(symbol:IndustryTicker){
   const profile=profiles.find(p=>p.ticker===symbol)
   if(!profile)throw Error('Missing research profile for '+symbol)
@@ -29,7 +29,8 @@ export function industryConfig(symbol:IndustryTicker):AnnualReturnsAssetConfig{
       positiveLabel:'Positive year',negativeLabel:'Negative year',height:540,
     },
     seo:{
-      title:item.title,h1:name+' ('+symbol+') Stock Price, Returns, Risk & Backtests',
+      title:item.title,
+      h1:symbol==='CVX'?item.title:name+' ('+symbol+') Stock Price, Returns, Risk & Backtests',
       researchUpdated:'2026-12-22',description:item.summary,
       socialTitle:item.question,socialDescription:item.summary,socialImage:'/images/social/'+key+'-study-og.png',
     },

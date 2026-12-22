@@ -29,7 +29,7 @@ try {
   await renderCard('/nasdaq-historical-annual-returns/', nasdaqDistributionCard(nasdaq.data, nasdaq.summary.end_year))
 
   const { industryCard } = await vite.ssrLoadModule('/scripts/industry-card.ts')
-  for (const key of ['unh']){
+  for (const key of ['cvx','unh']){
     const {default:research}=await vite.ssrLoadModule('/src/research/'+key+'Study.ts')
     await renderCard('/'+key+'-stock-price-returns-risk-backtests/',industryCard(research))
   }
