@@ -204,6 +204,7 @@ const marketData = {
   name: marketCap.title + ' — Five-year returns, drawdowns and recovery',
   description: 'Ten leading U.S. companies at each of 11 market cap rankings from 1929 to 2026. Includes market values, five-year returns before and after each ranking, maximum drawdowns and recovery dates where available. The Dow price index is reported separately.',
   url: marketCapUrl, dateModified: marketCap.modifiedAt, inLanguage: 'en-US',
+  license: origin + '/research-license/',
   creator: { '@type': 'Person', name: author.name, url: origin + author.url },
   publisher: { '@type': 'Organization', name: 'TradingNInvestment', url: origin },
   temporalCoverage: marketHistory.market(marketHistory.years[0]).before.start + '/' + marketHistory.cutoff,
