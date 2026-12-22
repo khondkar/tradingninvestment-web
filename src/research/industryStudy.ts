@@ -11,7 +11,12 @@ export function buildIndustryStudy(symbol:IndustryTicker,daily:string,peerCsv:st
   const symbols=[symbol,'DIA','SPY'] as const
   const riskOrder=['spy','dia',key] as const
   const stock=stockHistory(daily,key)
-  const periods=[
+  const periods=symbol==='V'?[
+    {label:'Financial crisis',from:profile.stockStart,to:'2009-03-09'},
+    {label:'First year',from:profile.stockStart,to:'2009-03-19'},
+    {label:'2009 rebound',from:'2009-03-09',to:'2009-12-31'},
+    {label:'Full period',from:profile.stockStart,to:'2009-12-31'},
+  ]:[
     {label:'Financial crisis',from:'2007-10-09',to:'2009-03-09'},
     {label:'1987 crash',from:'1986-12-31',to:'1987-12-31'},
     {label:'Dot-com crash',from:'1999-12-31',to:'2002-12-31'},

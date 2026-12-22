@@ -1,0 +1,141 @@
+{
+  "symbol": "Visa",
+  "ticker": "V",
+  "metric": "Annual Price Return %",
+  "return_type": "price_return",
+  "source": "Yahoo Finance / V",
+  "development_source_only": true,
+  "methodology": {
+    "calculation": "Annual price return compares the final split-adjusted close of each year with the previous year-end close. It excludes dividends.",
+    "current_year": "The current year is shown separately as YTD and excluded from historical statistics."
+  },
+  "summary": {
+    "completed_years_analyzed": 17,
+    "start_year": 2009,
+    "end_year": 2025,
+    "positive_years": 14,
+    "negative_years": 3,
+    "positive_year_pct": 82.35,
+    "negative_year_pct": 17.65,
+    "average_annual_return_pct": 23.39,
+    "median_annual_return_pct": 18.31,
+    "best_year": {
+      "year": 2009,
+      "return_pct": 66.75
+    },
+    "worst_year": {
+      "year": 2010,
+      "return_pct": -19.53
+    }
+  },
+  "current_year": {
+    "year": 2026,
+    "label": "2026 YTD",
+    "return_pct": 23.3783,
+    "through_date": "2026-12-21"
+  },
+  "data": [
+    {
+      "year": 2009,
+      "value": 66.7493,
+      "label": "2009",
+      "status": "positive"
+    },
+    {
+      "year": 2010,
+      "value": -19.5289,
+      "label": "2010",
+      "status": "negative"
+    },
+    {
+      "year": 2011,
+      "value": 44.2597,
+      "label": "2011",
+      "status": "positive"
+    },
+    {
+      "year": 2012,
+      "value": 49.2958,
+      "label": "2012",
+      "status": "positive"
+    },
+    {
+      "year": 2013,
+      "value": 46.9059,
+      "label": "2013",
+      "status": "positive"
+    },
+    {
+      "year": 2014,
+      "value": 17.7474,
+      "label": "2014",
+      "status": "positive"
+    },
+    {
+      "year": 2015,
+      "value": 18.3066,
+      "label": "2015",
+      "status": "positive"
+    },
+    {
+      "year": 2016,
+      "value": 0.6061,
+      "label": "2016",
+      "status": "positive"
+    },
+    {
+      "year": 2017,
+      "value": 46.142,
+      "label": "2017",
+      "status": "positive"
+    },
+    {
+      "year": 2018,
+      "value": 15.7165,
+      "label": "2018",
+      "status": "positive"
+    },
+    {
+      "year": 2019,
+      "value": 42.4132,
+      "label": "2019",
+      "status": "positive"
+    },
+    {
+      "year": 2020,
+      "value": 16.4077,
+      "label": "2020",
+      "status": "positive"
+    },
+    {
+      "year": 2021,
+      "value": -0.9235,
+      "label": "2021",
+      "status": "negative"
+    },
+    {
+      "year": 2022,
+      "value": -4.1299,
+      "label": "2022",
+      "status": "negative"
+    },
+    {
+      "year": 2023,
+      "value": 25.3129,
+      "label": "2023",
+      "status": "positive"
+    },
+    {
+      "year": 2024,
+      "value": 21.3904,
+      "label": "2024",
+      "status": "positive"
+    },
+    {
+      "year": 2025,
+      "value": 10.9701,
+      "label": "2025",
+      "status": "positive"
+    }
+  ]
+}

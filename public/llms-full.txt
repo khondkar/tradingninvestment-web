@@ -609,6 +609,28 @@ Subject: ProShares UltraPro S&P500
 Symbol: UPRO
 Description: Compare UPRO, TQQQ and SPY over matching dates: historical returns, maximum drawdowns and time from the low to recovery.
 
+## Visa (V) Stock Price, Returns, Risk & Backtests
+
+URL: https://tradingninvestment.com/v-stock-price-returns-risk-backtests/
+Type: annual
+Subject: Visa
+Symbol: V
+Description: A $10,000 investment in Visa fell to $9,376 after one year and grew to $93,658 after ten. Compare V stock with six ETFs, explore drawdowns and backtest strategies.
+Research updated 2026-12-22. Strategy examples use market data through 2026-12-21.
+Strategy Lab: https://tradingninvestment.com/v-stock-price-returns-risk-backtests/#v-strategy-lab
+Split-adjusted closes since 2008-03-19. Annual returns since 2009. Backtests exclude commissions, spreads and taxes.
+Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across V, DIA, SPY and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
+Worked examples: https://tradingninvestment.com/v-stock-price-returns-risk-backtests/#v-strategy-examples
+Author: Kamal Khondkar (https://tradingninvestment.com/about/#kamal-khondkar)
+V closed at $432.70 on 2026-12-21. 2026 YTD price return 23.38%, total return 24.35%. Inflation-adjusted total return for 2026 through 2026-11-30 was 18.82%. https://tradingninvestment.com/v-stock-price-returns-risk-backtests/#v-data
+Visa started trading on Mar 19, 2008. We used its first closing price ($14.125 after the stock split). A year later, $10,000 had fallen to $9,376 in Visa, $6,203 in the S&P 500 ETF (SPY) and $3,646 in the financial sector ETF (XLF). By the fifth anniversary, Visa had grown to $28,581 while XLF was still below the original $10,000. At the ten-year mark, Visa was worth $93,658, compared with $25,685 in SPY and $17,397 in XLF. Each investment reinvested its dividends. https://tradingninvestment.com/v-stock-price-returns-risk-backtests/#v-study
+V weights in 10 ETFs as of 2026-12-21 (State Street): XLF 9.66%, DIA 5.16%, QUS 2.24%, EFIV 2.02%, SPYG 1.52%, SPYX 1.20%, SPY 1.18%, SPYM 1.18%, SPTM 1.09%, SPYV 0.85%. https://tradingninvestment.com/v-stock-price-returns-risk-backtests/#v-holdings
+Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. https://tradingninvestment.com/v-stock-price-returns-risk-backtests/#v-trading-lab
+Compare V, SPY, DIA, XLF, VFH, IYG, KBE from 2008-03-19 through 2026-12-21. https://tradingninvestment.com/v-stock-price-returns-risk-backtests/#v-compare
+Annual returns CSV (percentages with separate CPI dates): https://tradingninvestment.com/data/v-annual-returns.csv
+Daily adjusted closes CSV (USD): https://tradingninvestment.com/data/v-comparison.csv
+Data license: https://tradingninvestment.com/research-license/
+
 ## Walmart Returned 20% in 2008. Could Retail Catch Up?
 
 URL: https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/

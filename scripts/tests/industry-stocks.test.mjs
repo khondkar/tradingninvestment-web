@@ -395,3 +395,69 @@ test('HD has a standard headline, housing crash chart, labs and a research card 
     assert.ok(list.includes('href="/research/stocks/hd/?from='+encodeURIComponent(route)+'"'),route)
   }
 })
+
+test('Visa starts at the first close and compares three reinvested balances on the same anniversaries',async()=>{
+  const {default:r}=await load('research/vStudy.ts')
+  const {first,pivot,fifth,last,path}=r.story
+  const source=r.comparison.data.filter(row=>row.date<=last.date)
+  assert.equal(r.stock[0].date,first.date)
+  assert.equal(first.price,14.125)
+  assert.equal(path.length,source.length)
+  assert.deepEqual([first,pivot,fifth,last].map(p=>p.date),['2008-03-19','2009-03-19','2013-03-19','2018-03-19'])
+  for(const [j,row] of source.entries()){
+    assert.equal(path[j].date,row.date)
+    for(const [asset,field] of [['v','totalValue'],['xlf','sectorValue'],['spy','marketValue']]){
+      assert.ok(Math.abs(10000*row[asset]/source[0][asset]-path[j][field])<1e-6)
+    }
+  }
+  assert.deepEqual([pivot,fifth,last].map(row=>[row.totalValue,row.marketValue,row.sectorValue].map(Math.round)),[
+    [9376,6203,3646],[28581,13286,8208],[93658,25685,17397],
+  ])
+  assert.deepEqual(r.benchmarks.map(f=>f.ticker),['V','SPY','DIA','XLF','VFH','IYG','KBE'])
+  assert.equal(r.comparison.first_date,first.date)
+  assert.equal(r.stock.at(-1).date,r.comparison.through)
+  assert.equal(read('public/data/v-comparison.csv'),read('src/data/market/v/peers.csv'))
+  assert.equal(json('src/performance/generated/v-examples.json').through,r.comparison.through)
+  for(const period of r.periods){
+    assert.ok(period.from>=first.date&&period.to<'2010-01-01'&&period.to>period.from)
+    const a=source.find(p=>p.date===period.from),b=source.find(p=>p.date===period.to)
+    assert.ok(Math.abs(r.earlyInvestment(period,10000).ending-10000*b.v/a.v)<1e-6)
+  }
+  const ranges=tradingRanges(r.stock.map(p=>[p.date,p.price]),read('src/data/market/v/ranges.csv'))
+  assert.ok(ranges.at(-1).atr>0)
+})
+
+test('V has a standard headline, first-decade chart, labs and a research card in all five directories',async()=>{
+  const {default:r}=await load('research/vStudy.ts')
+  const {default:Visa}=await load('pages/VReturnsPage.tsx')
+  const {getHub,getHubItems,researchItems}=await load('research/discovery.ts')
+  const {CompanyDirectory}=await load('components/research/ResearchExperience.tsx')
+  const entry=industryConfig('V')
+  const data=json('src/performance/generated/stock-V.json')
+  const markup=renderToStaticMarkup(React.createElement(Visa,{config:entry,dataset:data.annualReturns,returnMethodsData:data.returnMethods,study:data.study}))
+  assert.equal(entry.canonicalPath,'/v-stock-price-returns-risk-backtests/')
+  const title='Visa (V) Stock Price, Returns, Risk & Backtests'
+  assert.equal(entry.seo.title,title)
+  assert.equal(researchItems.find(item=>item.path===entry.canonicalPath)?.title,title)
+  assert.ok(markup.includes('>'+title.replace('&','&amp;')+'</h1>'))
+  assert.ok(markup.includes('>'+r.profile.question+'</h2>'))
+  const cover=json('src/research/publication-settings.json')[entry.canonicalPath]
+  assert.equal(cover.image,entry.seo.socialImage)
+  assert.equal(cover.socialImageAlt,r.profile.alt)
+  assert.ok(markup.includes('src="'+cover.image+'"'))
+  const svg=industryCard(r)
+  for(const label of ['$9,376','$17,397','$25,685','$93,658']){
+    assert.ok(svg.includes(label)&&markup.includes(label),label)
+  }
+  for(const [,id] of markup.matchAll(/href="#([^"]+)"/g))assert.ok(markup.includes('id="'+id+'"'),id)
+  for(const label of ['SPY, DIA, XLF, VFH, IYG, KBE','V Strategy Lab examples','TNI Mini Lab','V annual returns since 2009','id="v-study-date"','id="v-trading-lab"','id="v-recovery"'])assert.ok(markup.includes(label),label)
+  for(const label of ['First close','One year','Five years','Ten years'])assert.ok(markup.includes('>'+label+'</button>'))
+  assert.equal(markup.match(/prediction-lab\?ticker=V/g)?.length,2)
+  assert.equal((markup.match(/holdings-daily-us-en-/g)||[]).length,10)
+  assert.equal(getHub('/research/stocks/v/').view,'studies')
+  for(const route of ['/research/stocks/',...['dow','sp-500'].flatMap(index=>['companies/','sectors/financials/'].map(sub=>'/research/indexes/'+index+'/'+sub))]){
+    const items=getHubItems(getHub(route))
+    const list=renderToStaticMarkup(React.createElement(CompanyDirectory,{items,context:route,query:'V'}))
+    assert.ok(list.includes('href="/research/stocks/v/?from='+encodeURIComponent(route)+'"'),route)
+  }
+})

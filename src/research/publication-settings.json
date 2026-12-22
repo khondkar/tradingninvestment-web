@@ -1,4 +1,9 @@
 {
+  "/v-stock-price-returns-risk-backtests/": {
+    "homepagePlacement": "regular",
+    "image": "/images/social/v-study-og.png",
+    "socialImageAlt": "A $10,000 investment at Visa’s first close on March 19, 2008 grew to $93,658 by March 19, 2018, versus $25,685 in SPY and $17,397 in XLF, with dividends reinvested."
+  },
   "/qqq-qld-tqqq-monthly-vs-dip-vs-200-day-sma/": {
     "homepagePlacement": "regular"
   },

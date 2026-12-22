@@ -268,5 +268,59 @@
       ]
     ],
     "weightsAsOf": "2026-12-21"
+  },
+  {
+    "ticker": "V",
+    "name": "Visa",
+    "stockStart": "2008-03-19",
+    "commonStart": "2008-03-19",
+    "peers": [
+      "SPY",
+      "DIA",
+      "XLF",
+      "VFH",
+      "IYG",
+      "KBE"
+    ],
+    "fundLabels": [
+      "S&P 500 financials",
+      "Broad U.S. financials",
+      "Financial services",
+      "U.S. banks"
+    ],
+    "sector": "financials",
+    "weights": {
+      "XLF": 9.655901,
+      "DIA": 5.16252,
+      "QUS": 2.238386,
+      "EFIV": 2.015091,
+      "SPYG": 1.517885,
+      "SPYX": 1.20179,
+      "SPY": 1.178595,
+      "SPYM": 1.176316,
+      "SPTM": 1.091354,
+      "SPYV": 0.851453
+    },
+    "issuer": "https://investor.visa.com/investor-resources/faq/",
+    "overview": "operates a payments network that connects merchants, consumers and financial institutions.",
+    "angle": "Compare Visa with large financial companies (XLF), the broader financial sector (VFH), financial services firms (IYG) and banks (KBE).",
+    "title": "Visa (V) Stock Price, Returns, Risk & Backtests",
+    "question": "What happened to $10,000 invested on Visa’s first trading day?",
+    "summary": "A $10,000 investment in Visa fell to $9,376 after one year and grew to $93,658 after ten. Compare V stock with six ETFs, explore drawdowns and backtest strategies.",
+    "hook": "Visa’s first decade in the stock market",
+    "alt": "A $10,000 investment at Visa’s first close on March 19, 2008 grew to $93,658 by March 19, 2018, versus $25,685 in SPY and $17,397 in XLF, with dividends reinvested.",
+    "films": [
+      [
+        "rgYisDcuz_Q",
+        "What Visa sees in consumer spending",
+        "Visa CEO Ryan McInerney discusses U.S. consumer spending with CNBC’s David Faber."
+      ],
+      [
+        "Qo4BuT2y70E",
+        "How shoppers split spending between stores and online",
+        "Visa economist Michael Brown discusses holiday retail spending, online shopping and gasoline prices on CNBC."
+      ]
+    ],
+    "weightsAsOf": "2026-12-21"
   }
 ]

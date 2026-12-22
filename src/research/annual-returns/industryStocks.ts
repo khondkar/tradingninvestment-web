@@ -2,7 +2,7 @@ import type { AnnualReturnsAssetConfig } from './types'
 import { kamalResearchAuthor } from '../author'
 import profiles from './industryStocks.json'
 
-export type IndustryTicker='HD'|'KO'|'DIS'|'CVX'|'UNH'
+export type IndustryTicker='V'|'HD'|'KO'|'DIS'|'CVX'|'UNH'
 export function stockProfile(symbol:IndustryTicker){
   const profile=profiles.find(p=>p.ticker===symbol)
   if(!profile)throw Error('Missing research profile for '+symbol)

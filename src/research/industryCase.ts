@@ -25,6 +25,7 @@ export function industryCase(ticker:Exclude<IndustryTicker,'KO'>,history:Observa
     return p
   }
   function windowForStudy(){
+    if(ticker==='V')return [history[0],fixed('2009-03-19'),fixed('2018-03-19')]
     if(ticker==='HD')return [fixed('2007-10-09'),fixed('2009-03-09'),fixed('2012-10-09')]
     if(ticker==='DIS'){
       const peak=extreme(2021,true)
@@ -44,6 +45,13 @@ export function industryCase(ticker:Exclude<IndustryTicker,'KO'>,history:Observa
   }))
   const first=path[0],pivot=path.find(p=>p.date===middle.date)!,last=path.at(-1)!
   const delay=(Date.parse(last.date)-Date.parse(pivot.date))/86400000
+  if(ticker==='V'){
+    const fifth=path.find(p=>p.date==='2013-03-19')
+    if(!fifth||first.date!=='2008-03-19')throw Error('Missing Visa anniversary closes')
+    const summary='Visa started trading on '+day(first.date)+'. We used its first closing price ($'+first.price.toFixed(3)+' after the stock split). A year later, $10,000 had fallen to '+cash(pivot.totalValue)+' in Visa, '+cash(pivot.marketValue)+' in the S&P 500 ETF (SPY) and '+cash(pivot.sectorValue)+' in the financial sector ETF (XLF).'
+    const insight='By the fifth anniversary, Visa had grown to '+cash(fifth.totalValue)+' while XLF was still below the original $10,000. At the ten-year mark, Visa was worth '+cash(last.totalValue)+', compared with '+cash(last.marketValue)+' in SPY and '+cash(last.sectorValue)+' in XLF. Each investment reinvested its dividends.'
+    return {first,pivot,fifth,last,path,delay,summary,insight}
+  }
   if(ticker==='HD'){
     const recoveries=([['HD','totalValue'],['XHB','sectorValue'],['SPY','marketValue']] as const).map(([asset,key])=>{
       const point=path.find(row=>row.date>pivot.date&&row[key]>=10000)
