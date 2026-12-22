@@ -1,0 +1,249 @@
+{
+  "symbol": "Cisco",
+  "ticker": "CSCO",
+  "metric": "Annual Price Return %",
+  "return_type": "price_return",
+  "source": "Yahoo Finance / CSCO",
+  "development_source_only": true,
+  "methodology": {
+    "calculation": "Annual price return compares the final split-adjusted close of each year with the previous year-end close. It excludes dividends.",
+    "current_year": "The current year is shown separately as YTD and excluded from historical statistics."
+  },
+  "summary": {
+    "completed_years_analyzed": 35,
+    "start_year": 1991,
+    "end_year": 2025,
+    "positive_years": 23,
+    "negative_years": 12,
+    "positive_year_pct": 65.71,
+    "negative_year_pct": 34.29,
+    "average_annual_return_pct": 30.13,
+    "median_annual_return_pct": 13.13,
+    "best_year": {
+      "year": 1991,
+      "return_pct": 195.26
+    },
+    "worst_year": {
+      "year": 2001,
+      "return_pct": -52.65
+    }
+  },
+  "current_year": {
+    "year": 2026,
+    "label": "2026 YTD",
+    "return_pct": 70.7127,
+    "through_date": "2026-12-21"
+  },
+  "data": [
+    {
+      "year": 1991,
+      "value": 195.2643,
+      "label": "1991",
+      "status": "positive"
+    },
+    {
+      "year": 1992,
+      "value": 137.3587,
+      "label": "1992",
+      "status": "positive"
+    },
+    {
+      "year": 1993,
+      "value": 64.3879,
+      "label": "1993",
+      "status": "positive"
+    },
+    {
+      "year": 1994,
+      "value": 8.7041,
+      "label": "1994",
+      "status": "positive"
+    },
+    {
+      "year": 1995,
+      "value": 112.4555,
+      "label": "1995",
+      "status": "positive"
+    },
+    {
+      "year": 1996,
+      "value": 70.5193,
+      "label": "1996",
+      "status": "positive"
+    },
+    {
+      "year": 1997,
+      "value": 31.4342,
+      "label": "1997",
+      "status": "positive"
+    },
+    {
+      "year": 1998,
+      "value": 149.7197,
+      "label": "1998",
+      "status": "positive"
+    },
+    {
+      "year": 1999,
+      "value": 130.8418,
+      "label": "1999",
+      "status": "positive"
+    },
+    {
+      "year": 2000,
+      "value": -28.5881,
+      "label": "2000",
+      "status": "negative"
+    },
+    {
+      "year": 2001,
+      "value": -52.6536,
+      "label": "2001",
+      "status": "negative"
+    },
+    {
+      "year": 2002,
+      "value": -27.6643,
+      "label": "2002",
+      "status": "negative"
+    },
+    {
+      "year": 2003,
+      "value": 84.9618,
+      "label": "2003",
+      "status": "positive"
+    },
+    {
+      "year": 2004,
+      "value": -20.2641,
+      "label": "2004",
+      "status": "negative"
+    },
+    {
+      "year": 2005,
+      "value": -11.3872,
+      "label": "2005",
+      "status": "negative"
+    },
+    {
+      "year": 2006,
+      "value": 59.6378,
+      "label": "2006",
+      "status": "positive"
+    },
+    {
+      "year": 2007,
+      "value": -0.9513,
+      "label": "2007",
+      "status": "negative"
+    },
+    {
+      "year": 2008,
+      "value": -39.7857,
+      "label": "2008",
+      "status": "negative"
+    },
+    {
+      "year": 2009,
+      "value": 46.8712,
+      "label": "2009",
+      "status": "positive"
+    },
+    {
+      "year": 2010,
+      "value": -15.4971,
+      "label": "2010",
+      "status": "negative"
+    },
+    {
+      "year": 2011,
+      "value": -10.6278,
+      "label": "2011",
+      "status": "negative"
+    },
+    {
+      "year": 2012,
+      "value": 8.6836,
+      "label": "2012",
+      "status": "positive"
+    },
+    {
+      "year": 2013,
+      "value": 14.1476,
+      "label": "2013",
+      "status": "positive"
+    },
+    {
+      "year": 2014,
+      "value": 24.0303,
+      "label": "2014",
+      "status": "positive"
+    },
+    {
+      "year": 2015,
+      "value": -2.3724,
+      "label": "2015",
+      "status": "negative"
+    },
+    {
+      "year": 2016,
+      "value": 11.2666,
+      "label": "2016",
+      "status": "positive"
+    },
+    {
+      "year": 2017,
+      "value": 26.7373,
+      "label": "2017",
+      "status": "positive"
+    },
+    {
+      "year": 2018,
+      "value": 13.1332,
+      "label": "2018",
+      "status": "positive"
+    },
+    {
+      "year": 2019,
+      "value": 10.6854,
+      "label": "2019",
+      "status": "positive"
+    },
+    {
+      "year": 2020,
+      "value": -6.6931,
+      "label": "2020",
+      "status": "negative"
+    },
+    {
+      "year": 2021,
+      "value": 41.6089,
+      "label": "2021",
+      "status": "positive"
+    },
+    {
+      "year": 2022,
+      "value": -24.8225,
+      "label": "2022",
+      "status": "negative"
+    },
+    {
+      "year": 2023,
+      "value": 6.0453,
+      "label": "2023",
+      "status": "positive"
+    },
+    {
+      "year": 2024,
+      "value": 17.1813,
+      "label": "2024",
+      "status": "positive"
+    },
+    {
+      "year": 2025,
+      "value": 30.1182,
+      "label": "2025",
+      "status": "positive"
+    }
+  ]
+}

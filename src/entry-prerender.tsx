@@ -30,6 +30,7 @@ import DISReturnsPage from './pages/DISReturnsPage'
 import KOReturnsPage from './pages/KOReturnsPage'
 import VReturnsPage from './pages/VReturnsPage'
 import AVGOReturnsPage from './pages/AVGOReturnsPage'
+import CSCOReturnsPage from './pages/CSCOReturnsPage'
 import HDReturnsPage from './pages/HDReturnsPage'
 import CVXReturnsPage from './pages/CVXReturnsPage'
 import UNHReturnsPage from './pages/UNHReturnsPage'
@@ -187,6 +188,7 @@ export function renderAnnualPage(page: AnnualPrerenderPage) {
       : page.config.symbol === 'KO' ? KOReturnsPage
       : page.config.symbol === 'V' ? VReturnsPage
       : page.config.symbol === 'AVGO' ? AVGOReturnsPage
+      : page.config.symbol === 'CSCO' ? CSCOReturnsPage
       : page.config.symbol === 'HD' ? HDReturnsPage
       : page.config.symbol === 'CVX' ? CVXReturnsPage
       : page.config.symbol === 'UNH' ? UNHReturnsPage

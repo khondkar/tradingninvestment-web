@@ -12,7 +12,37 @@ export function industryCard({symbol,story}:IndustryStudy){
   const {first,pivot,last}=story
   const heading=(s:string)=>text(54,128,58,s,ink,'start',700,'Georgia, serif')
   let chart='',footer='',note=''
-  if(symbol==='KO'){
+  if(symbol==='CSCO'){
+    const {first,pivot,total,price,real,last,path}=story
+    chart=heading('Cisco’s three break-even dates')
+    chart+=text(55,174,27,'When did $10,000 invested at the '+day(first.date)+' peak recover?',muted,'start',500)
+    const x=(d:string)=>328+526*(Date.parse(d)-Date.parse(first.date))/(Date.parse(last.date)-Date.parse(first.date))
+    const lines=[
+      ['With dividends','Reinvested','totalValue',total,green],
+      ['Price only','No dividends','priceValue',price,blue],
+      ['After inflation','Reinvested · CPI-U','realValue',real,'#964a24'],
+    ] as const
+    for(const [i,[label,detail,key,hit,color]] of lines.entries()){
+      const y=222+100*i
+      chart+=text(54,y+25,28,label,ink)+text(55,y+54,21,detail,muted,'start',500)
+      chart+=line(328,y,855,y,'#a2aaa6','5 5')
+      let trace='',pen='M'
+      for(const point of path){
+        if(point.date>hit.date)break
+        const value=point[key]
+        if(value===null){pen='M';continue}
+        trace+=pen+x(point.date).toFixed(1)+' '+(y+72*(1-value/10000)).toFixed(1)
+        pen='L'
+      }
+      chart+='<path d="'+trace+'" fill="none" stroke="'+color+'" stroke-width="2.7" stroke-linejoin="round"/>'
+      chart+='<circle cx="'+x(hit.date)+'" cy="'+(y+72*(1-hit[key]!/10000))+'" r="7" stroke="'+paper+'" stroke-width="2" fill="'+color+'"/>'
+      chart+=text(1145,y+23,31,day(hit.date),color,'end')
+      const years=(Date.parse(hit.date)-Date.parse(first.date))/(365.2425*86400000)
+      chart+=text(1145,y+54,23,years.toFixed(1)+' years',muted,'end',500)
+    }
+    footer='At the 2002 low, $10,000 had fallen to '+cash(pivot.priceValue)+'.'
+    note='First close back at $10,000  ·  Monthly CPI-U  ·  Before taxes and costs'
+  }else if(symbol==='KO'){
     const {path}=story
     const x=(date:string)=>126+723*(Date.parse(date)-Date.parse(first.date))/(Date.parse(last.date)-Date.parse(first.date))
     const y=(v:number)=>478-0.016*(v-2000)

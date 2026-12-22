@@ -62,14 +62,16 @@ export function industrySections(r:IndustryStudy){
 export function IndustryStory({research:r}:{research:IndustryStudy}){
   const {symbol,profile,story,key}=r
   const {first,pivot,last,path}=story
-  const compareFunds=symbol!=='KO'&&symbol!=='CVX'
+  const compareFunds=symbol!=='KO'&&symbol!=='CVX'&&symbol!=='CSCO'
   const [index,pick]=useState(symbol==='CVX'||symbol==='UNH'?path.findIndex(p=>p===pivot):path.length-1)
   const selected=path[index]
-  const columns=compareFunds?[symbol,profile.peers[2],'SPY']:['Price only','Reinvested']
-  const values=(row:typeof first)=>compareFunds&&'sectorValue' in row?[cash(row.totalValue),cash(row.sectorValue),cash(row.marketValue)]:
+  const columns=symbol==='CSCO'?['Price only','Total','Real']:compareFunds?[symbol,profile.peers[2],'SPY']:['Price only','Reinvested']
+  const values=(row:typeof first)=>'realValue' in row?[cash(row.priceValue),cash(row.totalValue),row.realValue==null?'—':cash(row.realValue)]:
+    compareFunds&&'sectorValue' in row?[cash(row.totalValue),cash(row.sectorValue),cash(row.marketValue)]:
     [cash(row.priceValue),cash(row.totalValue)]
   const recoveries='recoveries' in story?story.recoveries??[]:[]
   const labels={
+    CSCO:['2000 peak','2002 low','Total recovery','Price recovery','Real recovery','Nov 2026'],
     AVGO:['Merger close','2020 peak','2020 low','Recovery','Five years','Ten years'],
     V:['First close','One year','Five years','Ten years'],
     HD:['2007 peak','2009 low',...recoveries.map(({asset})=>asset+' recovery'),'Five years'],
@@ -93,9 +95,10 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
           {values(row).map((v,i)=><td key={columns[i]}>{v}</td>)}
         </tr>)}</tbody>
       </table>
-      <figcaption className="tq-muted">{compareFunds?'All balances reinvest dividends.':'Price only excludes dividends. Reinvested uses the dividend-adjusted close.'} Fractional shares, no new deposits, taxes or trading costs. {symbol==='AVGO'?'The 2020 dates mark the largest AVGO drawdown in this period and the first close back at its previous high.':symbol==='V'?'All three investments start at the market close. The IPO offer price was available only to investors who received an allocation.':symbol==='HD'?'The peak and low refer to the S&P 500 and were chosen in hindsight. Each recovery marks the first close back at $10,000 or more after the index low.':'We selected the highs and lows in hindsight.'}</figcaption>
+      <figcaption className="tq-muted">{symbol==='CSCO'?'Price only excludes dividends. Total reinvests dividends. Real shows the reinvested balance in March 2000 dollars.':compareFunds?'All balances reinvest dividends.':'Price only excludes dividends. Reinvested uses the dividend-adjusted close.'} Fractional shares, no new deposits, taxes or trading costs. {symbol==='AVGO'?'The 2020 dates mark the largest AVGO drawdown in this period and the first close back at its previous high.':symbol==='V'?'All three investments start at the market close. The IPO offer price was available only to investors who received an allocation.':symbol==='HD'?'The peak and low refer to the S&P 500 and were chosen in hindsight. Each recovery marks the first close back at $10,000 or more after the index low.':'We selected the highs and lows in hindsight.'}</figcaption>
     </figure>
     <p>{story.insight}</p>
+    {symbol==='CSCO'&&<p className="tq-muted">Each recovery is the first close back at or above $10,000 after the 2002 low. For purchasing power we apply the <a href="https://fred.stlouisfed.org/series/CPIAUCNS">monthly U.S. CPI-U</a> to every close in its month. This uses data released later, so the date is a retrospective estimate. A dash marks the <a href="https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm">missing October 2025 CPI</a>. We end the study in November 2026.</p>}
     {symbol==='AVGO'&&<p className="tq-muted">The AVGO series starts with <a href="https://www.sec.gov/Archives/edgar/data/1441634/000119312509253349/d10k.htm">Avago Technologies in August 2009</a>. At the <a href="https://www.sec.gov/Archives/edgar/data/1649338/000164933816000151/avgo-10302016x10k.htm">2016 merger</a>, Avago investors received one Broadcom share for each Avago share. The former Broadcom Corporation traded separately as BRCM. The six-fund comparison begins with <a href="https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/overview/">SMH’s inception</a>.</p>}
     <div style={{borderBlock:'1px solid #cad8dc',paddingBlock:'1rem'}}>
       <label htmlFor={anchor+'-date'}><strong>Move the end date</strong></label>
@@ -107,7 +110,7 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
           style={{background:selected===p?'#0d486a':'white',color:selected===p?'white':'#0d486a',border:'1px solid #0d486a',borderRadius:8,padding:'8px 12px',minHeight:44,cursor:'pointer'}} onClick={()=>pick(path.findIndex(row=>row===p))}>{labels[i]}</button>)}
       </div>
       <output htmlFor={anchor+'-date'} style={{display:'block',marginTop:16}}>
-        <strong>{day(selected.date)} · {symbol} {symbol==='KO'?<>{change(selected.priceValue)} price return · {change(selected.totalValue)} total return</>:<>{change(compareFunds?selected.totalValue:selected.priceValue)} {compareFunds?'total return':'price return'}</>}</strong>
+        <strong>{day(selected.date)} · {symbol} {symbol==='KO'||symbol==='CSCO'?<>{change(selected.priceValue)} price return · {change(selected.totalValue)} total return</>:<>{change(compareFunds?selected.totalValue:selected.priceValue)} {compareFunds?'total return':'price return'}</>}</strong>
         <span style={{display:'flex',gap:'10px 24px',flexWrap:'wrap',marginTop:6}}>
           {values(selected).map((v,i)=><span key={columns[i]}>{columns[i]} <b>{v}</b></span>)}
         </span>

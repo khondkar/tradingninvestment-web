@@ -1,4 +1,9 @@
 {
+  "/csco-stock-price-returns-risk-backtests/": {
+    "homepagePlacement": "regular",
+    "image": "/images/social/csco-study-og.png",
+    "socialImageAlt": "At Cisco’s March 2000 peak, $10,000 fell to $1,074. Reinvesting dividends restored $10,000 in August 2021. Price recovered in December 2025 and purchasing power in May 2026 using monthly CPI."
+  },
   "/avgo-stock-price-returns-risk-backtests/": {
     "homepagePlacement": "regular",
     "image": "/images/social/avgo-study-og.png",

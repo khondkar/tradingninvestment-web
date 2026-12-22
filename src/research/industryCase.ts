@@ -7,7 +7,7 @@ export const change=(v:number)=>((v/10000-1)*100).toFixed(2)+'%'
 
 // Select dates from the observed closes. Every series in a comparison
 // uses one common start, including when reinvestment changes the recovery date.
-export function industryCase(ticker:Exclude<IndustryTicker,'KO'>,history:Observation[]){
+export function industryCase(ticker:Exclude<IndustryTicker,'KO'|'CSCO'>,history:Observation[]){
   function extreme(year:number,high:boolean){
     return history.filter(p=>p.date.startsWith(year+'-')).reduce((a,b)=>
       (high?b.price>a.price:b.price<a.price)?b:a)

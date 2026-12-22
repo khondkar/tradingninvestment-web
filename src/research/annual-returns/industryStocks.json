@@ -376,5 +376,59 @@
       ]
     ],
     "weightsAsOf": "2026-12-21"
+  },
+  {
+    "ticker": "CSCO",
+    "name": "Cisco",
+    "stockStart": "1990-02-16",
+    "commonStart": "2004-01-30",
+    "peers": [
+      "SPY",
+      "DIA",
+      "QQQ",
+      "XLK",
+      "VGT",
+      "IYW"
+    ],
+    "fundLabels": [
+      "Nasdaq-100",
+      "S&P 500 technology",
+      "Vanguard technology",
+      "iShares U.S. technology"
+    ],
+    "sector": "technology",
+    "weights": {
+      "XLK": 3.31764,
+      "SPYV": 1.596727,
+      "DIA": 1.568919,
+      "QUS": 1.543321,
+      "EFIV": 1.398641,
+      "DGT": 0.837648,
+      "SPYX": 0.836532,
+      "SPY": 0.817719,
+      "SPYM": 0.816076,
+      "SPTM": 0.754755
+    },
+    "issuer": "https://investor.cisco.com/stock-info/dividend-history/default.aspx",
+    "overview": "sells networking equipment, security software and collaboration tools.",
+    "angle": "Compare Cisco with the Nasdaq-100 (QQQ) and technology funds XLK, VGT and IYW.",
+    "title": "Cisco (CSCO) Stock Price, Returns, Risk & Backtests",
+    "question": "When did Cisco investors break even after the dot-com peak?",
+    "summary": "Cisco recovered its 2000 peak in 2021 with dividends reinvested and in 2025 on price alone. Check purchasing power, compare six ETFs and backtest CSCO.",
+    "hook": "When did Cisco’s $10,000 recover?",
+    "alt": "At Cisco’s March 2000 peak, $10,000 fell to $1,074. Reinvesting dividends restored $10,000 in August 2021. Price recovered in December 2025 and purchasing power in May 2026 using monthly CPI.",
+    "films": [
+      [
+        "iSzmKhhZbrQ",
+        "Cisco’s AI networking business",
+        "Cisco CEO Chuck Robbins discusses Silicon One, AI infrastructure and quarterly earnings on CNBC in May 2026."
+      ],
+      [
+        "KDYKGE6f8Pw",
+        "Why Cisco bought Splunk",
+        "Chuck Robbins and Splunk CEO Gary Steele discuss the acquisition and how cybersecurity software fits into Cisco’s business."
+      ]
+    ],
+    "weightsAsOf": "2026-12-21"
   }
 ]

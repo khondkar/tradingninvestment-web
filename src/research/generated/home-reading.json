@@ -20,15 +20,15 @@
     "title": "Broadcom (AVGO) Stock Price, Returns, Risk & Backtests"
   },
   {
+    "path": "/csco-stock-price-returns-risk-backtests/",
+    "title": "Cisco (CSCO) Stock Price, Returns, Risk & Backtests"
+  },
+  {
     "path": "/hd-stock-price-returns-risk-backtests/",
     "title": "Home Depot (HD) Stock Price, Returns, Risk & Backtests"
   },
   {
     "path": "/ko-stock-price-returns-risk-backtests/",
     "title": "Coca-Cola (KO) Stock Price, Returns, Risk & Backtests"
-  },
-  {
-    "path": "/dis-stock-price-returns-risk-backtests/",
-    "title": "Disney (DIS) Stock Price, Returns, Risk & Backtests"
   }
 ]

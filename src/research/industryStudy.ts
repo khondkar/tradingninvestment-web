@@ -1,4 +1,5 @@
 import {stockHistory,matchStockPeers,stockScenario} from './stockBoard'
+import {ciscoCase} from './ciscoCase'
 import {industryCase,cocaColaCase} from './industryCase'
 import {stockProfile,type IndustryTicker} from './annual-returns/industryStocks'
 import type {QuoteSeries} from './annual-returns/quoteSeries'
@@ -48,6 +49,7 @@ export function buildIndustryStudy(symbol:IndustryTicker,daily:string,peerCsv:st
   const market=matchStockPeers(stock,[key,peerKey,'spy'] as const,
     data.filter(p=>p.date>='2010-02-11').map(p=>Object.assign({date:p.date},{[peerKey]:p[peerKey],spy:p.spy})),session.next)
   const common={key,symbols,profile,session,stock,periods,earlyInvestment,benchmarks,comparison,market,riskOrder}
+  if(symbol==='CSCO')return {...common,symbol,story:ciscoCase(stock.map(p=>({date:p.date,price:p.price,adjusted:p[key]})))} as const
   if(symbol==='KO')return {...common,symbol,story:cocaColaCase(stock.map(p=>({date:p.date,price:p.price,adjusted:p[key]})))} as const
   const story=industryCase(symbol,data.map((p,i)=>({date:p.date,price:matched[i].price,adjusted:p[key],
     spy:p.spy,sector:p[benchmarks[3].key]})))

@@ -540,3 +540,70 @@ test('AVGO has a standard headline, merger chart, labs and a research card in al
     assert.ok(list.includes('href="/research/stocks/avgo/?from='+encodeURIComponent(route)+'"'),route)
   }
 })
+
+test('Cisco computes separate recoveries from the peak close, adjusted closes and observed CPI',async()=>{
+  const {default:r}=await load('research/cscoStudy.ts')
+  const {first,pivot,total,price,real,last,path,milestones}=r.story
+  assert.deepEqual(milestones.map(p=>p.date),['2000-03-27','2002-10-08','2021-08-24','2025-12-10','2026-05-13','2026-11-30'])
+  const cpi=json('src/data/market/csco/study-cpi.json')
+  assert.equal(first.price,Math.max(...r.stock.filter(p=>p.date.startsWith('2000-')).map(p=>p.price)))
+  assert.equal(pivot.price,Math.min(...path.map(p=>p.price)))
+  assert.equal(cpi['2000-03'],171.2)
+  const rows=r.stock.filter(p=>p.date>=first.date&&p.date<=last.date)
+  assert.equal(rows.length,path.length)
+  for(const [i,row] of rows.entries()){
+    const month=row.date.slice(0,7)
+    assert.equal(path[i].date,row.date)
+    const amount=10000*row.csco/rows[0].csco
+    assert.ok(Math.abs(amount-path[i].totalValue)<1e-6)
+    assert.ok(Math.abs(10000*row.price/rows[0].price-path[i].priceValue)<1e-6)
+    if(month==='2025-10')assert.equal(path[i].realValue,null)
+    else assert.ok(Math.abs(171.2*amount/cpi[month]-path[i].realValue)<1e-6)
+  }
+  for(const [key,hit] of [['priceValue',price],['totalValue',total],['realValue',real]]){
+    assert.equal(path.find(p=>p.date>first.date&&p[key]!=null&&p[key]>=10000).date,hit.date)
+  }
+  assert.deepEqual([pivot.priceValue,total.priceValue,price.realValue,last.realValue].map(Math.round),[1074,7409,8140,9777])
+  assert.deepEqual(r.symbols,['CSCO','DIA','SPY'])
+  assert.equal(r.stock[0].date,'1990-02-16')
+  assert.equal(r.comparison.first_date,'2004-01-30')
+  assert.equal(read('public/data/csco-comparison.csv'),read('src/data/market/csco/peers.csv'))
+  assert.equal(json('src/performance/generated/csco-examples.json').through,r.comparison.through)
+  assert.ok(tradingRanges(r.stock.map(p=>[p.date,p.price]),read('src/data/market/csco/ranges.csv')).at(-1).atr>0)
+})
+
+test('CSCO shows the three recoveries in HTML and on its card in all seven directories',async()=>{
+  const {default:r}=await load('research/cscoStudy.ts')
+  const {default:Cisco}=await load('pages/CSCOReturnsPage.tsx')
+  const {getHub,getHubItems,researchItems}=await load('research/discovery.ts')
+  const {CompanyDirectory}=await load('components/research/ResearchExperience.tsx')
+  const entry=industryConfig('CSCO')
+  const data=json('src/performance/generated/stock-CSCO.json')
+  const markup=renderToStaticMarkup(React.createElement(Cisco,{config:entry,dataset:data.annualReturns,returnMethodsData:data.returnMethods,study:data.study}))
+  assert.equal(entry.canonicalPath,'/csco-stock-price-returns-risk-backtests/')
+  const title='Cisco (CSCO) Stock Price, Returns, Risk & Backtests'
+  assert.equal(entry.seo.title,title)
+  assert.equal(researchItems.find(item=>item.path===entry.canonicalPath)?.title,title)
+  assert.ok(markup.includes('>'+title.replace('&','&amp;')+'</h1>'))
+  assert.ok(markup.includes('>'+r.profile.question+'</h2>'))
+  assert.ok(markup.includes('DIA and SPY')&&markup.includes('missing October 2025 CPI'))
+  const cover=json('src/research/publication-settings.json')[entry.canonicalPath]
+  assert.equal(cover.image,entry.seo.socialImage)
+  assert.equal(cover.socialImageAlt,r.profile.alt)
+  assert.ok(markup.includes('src="'+cover.image+'"'))
+  const svg=industryCard(r)
+  for(const label of ['$1,074','Aug 24, 2021','Dec 10, 2025','May 13, 2026']){
+    assert.ok(svg.includes(label)&&markup.includes(label),label)
+  }
+  for(const [,id] of markup.matchAll(/href="#([^"]+)"/g))assert.ok(markup.includes('id="'+id+'"'),id)
+  for(const label of ['SPY, DIA, QQQ, XLK, VGT, IYW','CSCO Strategy Lab examples','TNI Mini Lab','CSCO annual returns since 1991','id="csco-study-date"','id="csco-trading-lab"','id="csco-recovery"'])assert.ok(markup.includes(label),label)
+  for(const label of ['2000 peak','2002 low','Total recovery','Price recovery','Real recovery','Nov 2026'])assert.ok(markup.includes('>'+label+'</button>'))
+  assert.equal(markup.match(/prediction-lab\?ticker=CSCO/g)?.length,2)
+  assert.equal((markup.match(/holdings-daily-us-en-/g)||[]).length,10)
+  assert.equal(getHub('/research/stocks/csco/').view,'studies')
+  for(const route of ['/research/stocks/',...['dow','nasdaq','sp-500'].flatMap(index=>['companies/','sectors/technology/'].map(sub=>'/research/indexes/'+index+'/'+sub))]){
+    const items=getHubItems(getHub(route))
+    const list=renderToStaticMarkup(React.createElement(CompanyDirectory,{items,context:route,query:'CSCO'}))
+    assert.ok(list.includes('href="/research/stocks/csco/?from='+encodeURIComponent(route)+'"'),route)
+  }
+})

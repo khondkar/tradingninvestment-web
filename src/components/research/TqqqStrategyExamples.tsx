@@ -5,9 +5,9 @@ import { date } from './IndexRiskSections'
 // Keep these examples in the article, outside the tab panels. They remain
 // readable before hydration, with JavaScript disabled and after changing tabs.
 type Examples=Omit<typeof examples,'crash'>&{sampleStart?:string,crash:{from:string,to:string,ending:string,drop:string,low:string}}
-export default function TqqqStrategyExamples({stock,ticker='NVDA'}:{stock?:Examples,ticker?:'DIS'|'KO'|'HD'|'AVGO'|'V'|'CVX'|'UNH'|'BA'|'WMT'|'CAT'|'NVDA'}){
+export default function TqqqStrategyExamples({stock,ticker='NVDA'}:{stock?:Examples,ticker?:'DIS'|'KO'|'HD'|'CSCO'|'AVGO'|'V'|'CVX'|'UNH'|'BA'|'WMT'|'CAT'|'NVDA'}){
   const symbol=stock?ticker:'TQQQ'
-  const peers=ticker==='AVGO'?'AVGO, QQQ and SPY':['WMT','BA','DIS','KO','HD','V','CVX','UNH'].includes(ticker)?ticker+', DIA and SPY':ticker==='CAT'?'CAT, XLI and DIA':'NVDA, SMH and QQQ'
+  const peers=ticker==='AVGO'?'AVGO, QQQ and SPY':['WMT','BA','DIS','KO','HD','CSCO','V','CVX','UNH'].includes(ticker)?ticker+', DIA and SPY':ticker==='CAT'?'CAT, XLI and DIA':'NVDA, SMH and QQQ'
   const prefix=symbol.toLowerCase()
   const {through,start,deposit,mix,backtest,monte,optimizer}=stock??examples
   const crash=examples.crash
