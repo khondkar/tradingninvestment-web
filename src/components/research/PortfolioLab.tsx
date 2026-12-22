@@ -26,6 +26,10 @@ type Universe={sessions:Day[], names:readonly [string,string,string,'Cash'], His
 export function createPortfolioLab({sessions,names,History,source,indexSeries,sampleNote}:Universe){
   const data={first_date:sessions[0].date,through:sessions.at(-1)!.date}
   const months=monthFactors(sessions)
+  const fitYears=[2016,2018,2020,2022,2024].filter(year=>{
+    const pivot=sessions.findLastIndex(row=>row.date<=year+'-12-31')
+    return pivot>=252&&pivot<sessions.length-252
+  })
   const mixLabel=(w:Mix)=>w.map((weight,i)=>weight?weight+'% '+names[i]:'').filter(Boolean).join(' · ')
 
   const settings=(p:Plan)=>mixLabel(p.mix)+' | Start '+p.start+' | Deposit '+p.deposit+' at month end | Rebalance '+choices.find(c=>c.value===p.every)?.label
@@ -145,7 +149,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       <div className="tl-sub">Find the highest annualized return within a historical drawdown limit. Then test the mix on later dates.</div>
       <div className="tl-fields tl-fit">
         <label>Fit through<select value={year} onChange={e=>setYear(+e.target.value)}>
-          {[2016,2018,2020,2022,2024].map(y=><option key={y} value={y}>Dec {y}</option>)}
+          {fitYears.map(y=><option key={y} value={y}>Dec {y}</option>)}
         </select></label>
         <label>Max drawdown<select value={cap} onChange={e=>setCap(+e.target.value)}>
           {[10,20,30,40,50,60,70,80,90,100].map(c=><option key={c} value={c}>{c}%</option>)}

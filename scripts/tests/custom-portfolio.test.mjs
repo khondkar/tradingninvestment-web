@@ -75,3 +75,22 @@ test('invalid and duplicate allocations cannot silently run and equal weights su
     assert.equal(inputIssue({...half,positions}),'')
   }
 })
+
+test('Disney custom backtests use the same SPY sessions and reinvested returns as the comparison',()=>{
+  const peerData=read('src/data/market/dis/peers.csv').trim().split(/\r?\n/).slice(1).map(line=>line.split(','))
+  const spy=new Map(history('SPY').levels)
+  const last=peerData.at(-1)[0]
+  const rows=matchCloses(['DIS','SPY'].map(history),catalog)
+  assert.equal(rows.at(-1).date,last)
+  // Compare relative changes so changes to the adjusted-close base do not
+  // create a gain or loss at the boundary between the two SPY histories.
+  const [start,,base]=peerData[0]
+  for(const [date,,value] of peerData){
+    assert.ok(Math.abs(spy.get(date)/spy.get(start)/(Number(value)/Number(base))-1)<0.0001,date)
+  }
+  const positions=[{ticker:'DIS',weight:'40'},{ticker:'SPY',weight:'60'}]
+  const result=runCustom(rows,{...plan,positions,benchmark:'SPY'},{from:labDefaults.from,to:last})
+  const sample=JSON.parse(read('src/performance/generated/dis-examples.json'))
+  assert.equal(sample.through,last)
+  assert.ok(Math.abs(result.results[0].balance-Number(sample.backtest.ending.replace(/[$,]/g,'')))<1)
+})

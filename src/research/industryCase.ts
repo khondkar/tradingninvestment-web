@@ -12,15 +12,16 @@ export function industryCase(ticker:IndustryTicker,history:Observation[]){
     return history.filter(p=>p.date.startsWith(year+'-')).reduce((a,b)=>
       (high?b.price>a.price:b.price<a.price)?b:a)
   }
-  const start=ticker==='CVX'?extreme(2014,true):extreme(2024,true)
+  const start=ticker==='DIS'?extreme(2021,true):ticker==='CVX'?extreme(2014,true):extreme(2024,true)
   const firstAfter=(base:Observation,test:(p:Observation)=>boolean)=>{
     const row=history.find(p=>p.date>base.date&&test(p))
     if(!row)throw Error('Incomplete case study for '+ticker)
     return row
   }
-  const middle=ticker==='CVX'?firstAfter(start,p=>p.adjusted>=start.adjusted):
+  const middle=ticker==='DIS'?extreme(2023,false):ticker==='CVX'?firstAfter(start,p=>p.adjusted>=start.adjusted):
     extreme(2025,false)
-  const finish=ticker==='CVX'?firstAfter(start,p=>p.price>=start.price):
+  // Use the next trading day when the fifth anniversary falls on a weekend.
+  const finish=ticker==='DIS'?firstAfter(start,p=>p.date>='2026-03-08'):ticker==='CVX'?firstAfter(start,p=>p.price>=start.price):
     history.filter(p=>p.date.startsWith('2025-')).at(-1)!
   if(!(start.date<middle.date&&middle.date<finish.date))throw Error('Invalid study window for '+ticker)
   const path=history.filter(p=>p.date>=start.date&&p.date<=finish.date).map(p=>({
@@ -29,10 +30,14 @@ export function industryCase(ticker:IndustryTicker,history:Observation[]){
   }))
   const first=path[0],pivot=path.find(p=>p.date===middle.date)!,last=path.at(-1)!
   const delay=(Date.parse(last.date)-Date.parse(pivot.date))/86400000
-  const summary=ticker==='CVX'
+  const summary=ticker==='DIS'
+    ? 'On '+day(first.date)+', The Walt Disney Company closed at $'+first.price.toFixed(2)+', its highest close of 2021. We tracked three separate $10,000 investments from that day through '+day(last.date)+', the first trading day after the fifth anniversary. With dividends reinvested, Disney ended at '+cash(last.totalValue)+', the communication services ETF XLC at '+cash(last.sectorValue)+' and the S&P 500 ETF SPY at '+cash(last.marketValue)+'.'
+    : ticker==='CVX'
     ? 'At Chevron’s '+day(first.date)+' closing high, $10,000 bought shares at $'+first.price.toFixed(2)+'. With dividends reinvested, that stake first crossed $10,000 again on '+day(pivot.date)+'. The share price took another '+delay.toLocaleString('en-US')+' calendar days to recover, on '+day(last.date)+'.'
     : 'Between UnitedHealth’s '+day(first.date)+' closing high and its '+day(pivot.date)+' low, $10,000 shrank to '+cash(pivot.totalValue)+' in UNH and '+cash(pivot.sectorValue)+' in the health care ETF XLV. The same amount in SPY grew to '+cash(pivot.marketValue)+'. All three investments reinvest dividends.'
-  const insight=ticker==='CVX'
+  const insight=ticker==='DIS'
+    ? 'At the '+day(pivot.date)+' low, the Disney investment was worth '+cash(pivot.totalValue)+'. It would have needed a '+((10000/pivot.totalValue-1)*100).toFixed(1)+'% gain to break even. It gained '+((last.totalValue/pivot.totalValue-1)*100).toFixed(1)+'% from that low through '+day(last.date)+'. A purchase on a different date would change the comparison.'
+    : ticker==='CVX'
     ? 'On the first break-even date, the original shares alone were worth '+cash(pivot.priceValue)+'. The additional shares bought with dividends closed the gap. By the time the stock price recovered, the reinvested balance was '+cash(last.totalValue)+'.'
     : 'At the August low, the gap between XLV and UNH was '+cash(pivot.sectorValue-pivot.totalValue)+'. By year-end, XLV was back above $10,000 while UNH was still at '+cash(last.totalValue)+'. The dates follow UNH. Neither ETF necessarily reached a high or a low on those days.'
   return {first,pivot,last,path,delay,summary,insight}

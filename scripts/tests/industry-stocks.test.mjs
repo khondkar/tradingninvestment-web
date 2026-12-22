@@ -204,3 +204,72 @@ test('CVX uses the UNH article layout, with one shared study image and links to 
     assert.ok(!list.includes('href="'+path+'"'),route)
   }
 })
+
+test('Disney five-year study compares the same investment dates and dividends for all three assets',async()=>{
+  const {default:r}=await load('research/disStudy.ts')
+  const {first,pivot,last,path}=r.story
+  assert.deepEqual([first.date,pivot.date,last.date],['2021-03-08','2023-10-04','2026-03-09'])
+  assert.equal(first.price,Math.max(...r.stock.filter(p=>p.date.startsWith('2021-')).map(p=>p.price)))
+  assert.equal(pivot.totalValue,Math.min(...path.map(p=>p.totalValue)))
+  assert.equal(r.comparison.data.find(p=>p.date>='2026-03-08').date,last.date)
+  assert.deepEqual([pivot.totalValue,last.totalValue,last.sectorValue,last.marketValue,last.marketValue-last.totalValue].map(Math.round),[3928,5153,17059,19035,13882])
+  const rows=r.comparison.data.filter(row=>row.date>=first.date&&row.date<=last.date)
+  assert.equal(path.length,rows.length)
+  for(const [i,row] of rows.entries()){
+    assert.equal(path[i].date,row.date)
+    for(const [name,asset] of [['totalValue','dis'],['sectorValue','xlc'],['marketValue','spy']]){
+      assert.ok(Math.abs(path[i][name]-10000*row[asset]/rows[0][asset])<1e-6)
+    }
+  }
+  assert.equal(r.market.rows[0].date,'2018-06-19')
+  assert.equal(r.market.through,r.stock.at(-1).date)
+  assert.equal(read('public/data/dis-comparison.csv'),read('src/data/market/dis/peers.csv'))
+  const {optimize}=await load('research/leveraged-etf/tqqqStrategies.ts')
+  const sample=json('src/performance/generated/dis-examples.json')
+  assert.equal(sample.sampleStart,'2018')
+  assert.equal(sample.through,r.market.through)
+  assert.equal(optimize(r.market.sessions,sample.optimizer.year+'-12-31',sample.optimizer.cap).count,sample.optimizer.count)
+})
+
+test('Disney HTML, publication assets, stock and index directories all lead to the same study',async()=>{
+  const {default:r}=await load('research/disStudy.ts')
+  const {default:Disney}=await load('pages/DISReturnsPage.tsx')
+  const {getHub,getHubItems,researchItems}=await load('research/discovery.ts')
+  const {CompanyDirectory}=await load('components/research/ResearchExperience.tsx')
+  const entry=industryConfig('DIS')
+  const data=json('src/performance/generated/stock-DIS.json')
+  const markup=renderToStaticMarkup(React.createElement(Disney,{config:entry,dataset:data.annualReturns,returnMethodsData:data.returnMethods,study:data.study}))
+  assert.equal(entry.canonicalPath,'/dis-stock-price-returns-risk-backtests/')
+  const title='Disney (DIS) Stock Price, Returns, Risk & Backtests'
+  assert.equal(entry.seo.title,title)
+  assert.equal(researchItems.find(item=>item.path===entry.canonicalPath)?.title,title)
+  assert.ok(markup.includes('>'+title.replace('&','&amp;')+'</h1>'))
+  assert.ok(markup.includes('>'+r.profile.question+'</h2>'))
+  const cover=json('src/research/publication-settings.json')[entry.canonicalPath]
+  assert.equal(cover.image,entry.seo.socialImage)
+  assert.equal(cover.socialImageAlt,r.profile.alt)
+  assert.ok(markup.includes('src="'+cover.image+'"'))
+  assert.ok(markup.includes('data-tni-chart='))
+  const svg=industryCard(r)
+  for(const value of ['$3,928','$5,153','$17,059','$19,035']){
+    assert.ok(svg.includes(value)&&markup.includes(value),value)
+  }
+  assert.ok(svg.includes('$13,882')&&svg.includes('TradingNInvestment'))
+  for(const [,id] of markup.matchAll(/href="#([^"]+)"/g))assert.ok(markup.includes('id="'+id+'"'),id)
+  for(const label of ['SPY, DIA, XLC, VOX, XLY, PEJ','DIS Strategy Lab examples','TNI Mini Lab','Both labs exclude commissions','DIS annual returns since 1981','id="dis-study-date"','id="dis-trading-lab"','id="dis-recovery"'])assert.ok(markup.includes(label),label)
+  const calculator=markup.split('id="dis-calculator"')[1].split('</section>')[0]
+  assert.ok(calculator.includes('>5Y</button>')&&!calculator.includes('>10Y</button>'))
+  assert.equal(markup.match(/prediction-lab\?ticker=DIS/g)?.length,2)
+  assert.equal((markup.match(/holdings-daily-us-en-/g)||[]).length,10)
+  const related=markup.split('class="industry-links"')[1].split('</div>')[0]
+  const links=[...related.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
+  assert.equal(new Set(links).size,18)
+  for(const link of links)assert.ok(researchItems.some(r=>r.path===link),link)
+  assert.equal(getHub('/research/stocks/dis/').view,'studies')
+  for(const route of ['/research/stocks/',...['dow','sp-500'].flatMap(index=>['companies/','sectors/communication-services/'].map(sub=>'/research/indexes/'+index+'/'+sub))]){
+    const items=getHubItems(getHub(route))
+    const list=renderToStaticMarkup(React.createElement(CompanyDirectory,{items,context:route,query:'DIS'}))
+    assert.ok(list.includes('href="/research/stocks/dis/?from='+encodeURIComponent(route)+'"'),route)
+    assert.ok(!list.includes('href="'+entry.canonicalPath+'"'),route)
+  }
+})

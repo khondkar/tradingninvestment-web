@@ -12,7 +12,7 @@ export default function PurchaseCalculator<K extends string>({data,keys,link,act
   const first=data[0].date,through=data.at(-1)!.date
   const symbol=keys[0].toUpperCase()
   const [amount,setAmount]=useState('10000')
-  const [start,setStart]=useState(()=>selectPairRange(data,'5Y')[0].date)
+  const [start,setStart]=useState(()=>selectPairRange(data,'5Y')[0]?.date??first)
   const [end,setEnd]=useState(through)
   const result=compareAssets(data,keys,start,end,Number(amount))
   const primary=result?.funds[0]
@@ -25,7 +25,9 @@ export default function PurchaseCalculator<K extends string>({data,keys,link,act
       <label>End date<input value={end} min={first} max={through} type="date" onChange={e=>setEnd(e.target.value)}/></label>
     </div>
     <div className="tq-switch">{(['YTD','1Y','3Y','5Y','10Y','ALL'] as const).map(range=>{
-      const from=selectPairRange(data,range)[0].date
+      const period=selectPairRange(data,range)
+      if(period.length<2)return null
+      const from=period[0].date
       return <button type="button" key={range} aria-pressed={start===from&&end===through} onClick={()=>{setStart(from);setEnd(through)}}>{range==='ALL'?'All':range}</button>
     })}</div>
     {result&&primary?<div aria-live="polite">
@@ -36,7 +38,7 @@ export default function PurchaseCalculator<K extends string>({data,keys,link,act
           <i style={{width:(100*f.value/Math.max(...result.funds.map(v=>v.value)))+'%'}}/></td>
           <td className={tone(f.change)}>{pct(f.change)}</td><td className={tone(f.loss)}>{pct(f.loss)}</td></tr>)}</tbody>
       </table></div>
-      <p className="tq-note">{primary.loss<0?<>At its deepest drawdown in this period, the {symbol} position lost <strong>{dollars(primary.lost)} ({pct(primary.loss)})</strong> from {date(primary.peak)} to {date(primary.low)}. {primary.recovery?'It regained that peak on '+date(primary.recovery)+'.':'It was still below that peak at the end of the period.'}</>:'{symbol} had no closing decline over this period.'}</p>
+      <p className="tq-note">{primary.loss<0?<>At its deepest drawdown in this period, the {symbol} position lost <strong>{dollars(primary.lost)} ({pct(primary.loss)})</strong> from {date(primary.peak)} to {date(primary.low)}. {primary.recovery?'It regained that peak on '+date(primary.recovery)+'.':'It was still below that peak at the end of the period.'}</>:symbol+' had no closing decline over this period.'}</p>
     </div>:<p role="alert">Enter a positive amount and a range with at least two trading days between {date(first)} and {date(through)}.</p>}
     <p className="tq-muted">This calculation uses the first and last available closes inside your date range. It assumes fractional shares, reinvested distributions and no trading costs or taxes. Drawdown measures the largest percentage fall from a closing high within the period.</p>
     <a href={link}>{action}</a>

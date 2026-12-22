@@ -27,6 +27,11 @@
   "/sp-500-returns/": {
     "homepagePlacement": "featured"
   },
+  "/dis-stock-price-returns-risk-backtests/": {
+    "homepagePlacement": "regular",
+    "image": "/images/social/dis-study-og.png",
+    "socialImageAlt": "From March 8, 2021 to March 9, 2026, $10,000 grew to $19,035 in SPY or $17,059 in XLC and fell to $5,153 in Disney stock with dividends reinvested."
+  },
   "/cvx-stock-price-returns-risk-backtests/": {
     "homepagePlacement": "regular",
     "image": "/images/social/cvx-study-og.png",

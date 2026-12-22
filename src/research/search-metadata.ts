@@ -506,6 +506,10 @@ const pages: Record<string, SearchCopy> = {
     title: "S&P 500 Consumer Staples Stocks | TNI Research",
     description: "See how Walmart compares with SPY and the consumer staples ETF XLP in the S&P 500 research directory.",
   },
+  '/research/stocks/dis/': {
+    title: 'Disney (DIS) Stock Research | TradingNInvestment',
+    description: 'Follow a $10,000 investment in Disney from its March 2021 high. Compare DIS with six ETFs and test trading strategies with historical prices.',
+  },
   '/research/stocks/cvx/': {
     title: 'Chevron (CVX) Stock Research | TradingNInvestment',
     description: 'Explore Chevron stock research, including annual returns, trading simulations and comparisons with six ETFs.',

@@ -127,6 +127,28 @@ Portfolio backtests support monthly deposits and optional monthly, quarterly or 
 Worked examples: https://tradingninvestment.com/cat-stock-price-returns-risk-backtests/#cat-strategy-examples
 Price and total returns through 2026-12-21. Inflation-adjusted returns through 2026-11-30.
 
+## Disney (DIS) Stock Price, Returns, Risk & Backtests
+
+URL: https://tradingninvestment.com/dis-stock-price-returns-risk-backtests/
+Type: annual
+Subject: Disney
+Symbol: DIS
+Description: Five years after Disney’s March 2021 high, $10,000 was worth $5,153 in DIS and $19,035 in SPY. Explore Disney stock returns, drawdowns and backtests.
+Research updated 2026-12-22. Strategy examples use market data through 2026-12-21.
+Strategy Lab: https://tradingninvestment.com/dis-stock-price-returns-risk-backtests/#dis-strategy-lab
+Split-adjusted closes since 1980-01-02. Annual returns since 1981. Backtests exclude commissions, spreads and taxes.
+Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across DIS, DIA, SPY and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
+Worked examples: https://tradingninvestment.com/dis-stock-price-returns-risk-backtests/#dis-strategy-examples
+Author: Kamal Khondkar (https://tradingninvestment.com/about/#kamal-khondkar)
+DIS closed at $130.73 on 2026-12-21. 2026 YTD price return 14.91%, total return 16.69%. Inflation-adjusted total return for 2026 through 2026-11-30 was 9.83%. https://tradingninvestment.com/dis-stock-price-returns-risk-backtests/#dis-data
+On Mar 8, 2021, The Walt Disney Company closed at $201.91, its highest close of 2021. We tracked three separate $10,000 investments from that day through Mar 9, 2026, the first trading day after the fifth anniversary. With dividends reinvested, Disney ended at $5,153, the communication services ETF XLC at $17,059 and the S&P 500 ETF SPY at $19,035. At the Oct 4, 2023 low, the Disney investment was worth $3,928. It would have needed a 154.6% gain to break even. It gained 31.2% from that low through Mar 9, 2026. A purchase on a different date would change the comparison. https://tradingninvestment.com/dis-stock-price-returns-risk-backtests/#dis-study
+DIS weights in 10 ETFs as of 2026-12-21 (State Street): XLC 4.24%, DIA 1.56%, DGT 0.87%, SPYV 0.70%, EFIV 0.61%, SPYX 0.36%, SPY 0.36%, SPYM 0.36%, SPTM 0.33%, SPGM 0.27%. https://tradingninvestment.com/dis-stock-price-returns-risk-backtests/#dis-holdings
+Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. https://tradingninvestment.com/dis-stock-price-returns-risk-backtests/#dis-trading-lab
+Compare DIS, SPY, DIA, XLC, VOX, XLY, PEJ from 2018-06-19 through 2026-12-21. https://tradingninvestment.com/dis-stock-price-returns-risk-backtests/#dis-compare
+Annual returns CSV (percentages with separate CPI dates): https://tradingninvestment.com/data/dis-annual-returns.csv
+Daily adjusted closes CSV (USD): https://tradingninvestment.com/data/dis-comparison.csv
+Data license: https://tradingninvestment.com/research-license/
+
 ## Does the Doji Candlestick Really Work? A 26-Year SPY Study
 
 URL: https://tradingninvestment.com/research/doji-candlestick-spy-26-year-study/

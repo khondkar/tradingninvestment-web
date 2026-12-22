@@ -7,12 +7,40 @@ const text=(x:number,y:number,size:number,label:string,color=ink,anchor='start',
 const line=(x:number,y:number,x2:number,y2:number,color='#bcc4bc',dash='6 6')=>
   `<path d="M${x} ${y}L${x2} ${y2}" stroke="${color}" stroke-dasharray="${dash}" stroke-width="2"/>`
 
-// Both comparisons use a common zero and a linear scale.
+// Draw each series from the same balances shown in the article.
 export function industryCard({symbol,story}:IndustryStudy){
   const {first,pivot,last,delay}=story
   const heading=(s:string)=>text(54,128,58,s,ink,'start',700,'Georgia, serif')
   let chart='',footer='',note=''
-  if(symbol==='UNH'){
+  if(symbol==='DIS'){
+    const {path}=story
+    const x=(date:string)=>132+748*(Date.parse(date)-Date.parse(first.date))/(Date.parse(last.date)-Date.parse(first.date))
+    const y=(v:number)=>477-0.0132*v
+    chart=heading('Disney trailed SPY by '+cash(last.marketValue-last.totalValue))
+    chart+=text(55,176,27,'$10,000 invested at Disney’s '+day(first.date)+' high and held through '+day(last.date),muted,'start',500)
+    for(const n of [5000,10000,15000,20000]){
+      chart+=text(115,y(n)+8,22,'$'+n/1000+'k',muted,'end',n===10000?700:500)
+      chart+=line(132,y(n),880,y(n),n===10000?'#75838d':'#d1d5cc',n===10000?'7 5':'none')
+    }
+    for(let year=2021;year<=2026;year++){
+      const at=x(year+'-03-08')
+      chart+=text(at,506,21,String(year),muted,'middle',500)
+    }
+    const dot=(cx:number,cy:number,color:string)=>'<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="'+color+'" stroke="'+paper+'" stroke-width="3"/>'
+    for(const [name,key,color,label] of [
+      ['SPY','marketValue',green,222],['XLC','sectorValue',blue,273],['DIS','totalValue',red,409],
+    ] as const){
+      const d=path.map((pt,i)=>(i?'L':'M')+x(pt.date).toFixed(1)+' '+y(pt[key]).toFixed(1)).join('')
+      chart+='<path d="'+d+'" stroke="'+color+'" stroke-width="3.7" fill="none" stroke-linejoin="round"/>'
+      chart+=line(880,y(last[key]),913,label,color,'none')+dot(880,y(last[key]),color)
+      chart+=text(927,label+10,28,name,color)+text(1147,label+11,35,cash(last[key]),color,'end')
+    }
+    const px=x(pivot.date),py=y(pivot.totalValue)
+    chart+=line(px,py,px,448,red,'none')+dot(px,py,red)
+    chart+=text(px,470,23,'Oct 2023 low  ·  '+cash(pivot.totalValue),red,'middle')
+    footer='Five years later, Disney was still down '+((1-last.totalValue/10000)*100).toFixed(1)+'%.'
+    note='Dividends reinvested  ·  No taxes or trading costs'
+  }else if(symbol==='UNH'){
     const vals=[['SPY','S&amp;P 500',pivot.marketValue,green],['XLV','Health care',pivot.sectorValue,blue],['UNH','UnitedHealth',pivot.totalValue,red]] as const
     chart=heading('UnitedHealth vs. health care')+text(55,176,26,'$10,000 invested from '+day(first.date)+' to '+day(pivot.date),muted,'start',500)
     const scale=0.0605,left=302,initial=left+scale*10000

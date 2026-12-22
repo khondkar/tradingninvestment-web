@@ -30,6 +30,9 @@ import tslaReturnMethods from "../../data/charts/tslaReturnMethods.json"
 import msftAnnualReturns from "../../data/charts/msftAnnualReturns.json"
 import amdAnnualReturns from "../../data/charts/amdAnnualReturns.json"
 import amdDrawdowns from "../../data/charts/amdVsSp500Drawdowns.json"
+import disAnnualReturns from "../../data/charts/disAnnualReturns.json"
+import disReturnMethods from "../../data/charts/disReturnMethods.json"
+import disCloses from "../../data/market/dis/daily.csv?raw"
 import cvxAnnualReturns from "../../data/charts/cvxAnnualReturns.json"
 import cvxReturnMethods from "../../data/charts/cvxReturnMethods.json"
 import cvxCloses from "../../data/market/cvx/daily.csv?raw"
@@ -170,6 +173,11 @@ export const stockResearchDataRegistry:
     },
 
     AMD: { annualReturns: amdAnnualReturns as AnnualReturnsPageData, drawdownData: amdDrawdowns as LeveragedEtfDrawdownDataset },
+    DIS: {
+      annualReturns: disAnnualReturns as AnnualReturnsPageData,
+      study: stockStudy(disCloses, disReturnMethods, disAnnualReturns),
+      returnMethods: disReturnMethods.data,
+    },
     CVX: {
       annualReturns: cvxAnnualReturns as AnnualReturnsPageData,
       study: stockStudy(cvxCloses, cvxReturnMethods, cvxAnnualReturns),

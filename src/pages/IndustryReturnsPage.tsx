@@ -2,7 +2,7 @@ import {lazy,Suspense,useState} from 'react'
 import type {StockAnnualReturnsPageProps} from '../templates/StockAnnualReturnsPage'
 import GenericAnnualReturnsPage from '../templates/GenericAnnualReturnsPage'
 import type {AnnualReturnsPageData} from '../research/annual-returns/pageShared'
-import {pairRanges,type PairRange} from '../research/leveraged-etf/uproTqqqComparison'
+import {pairRanges,selectPairRange,type PairRange} from '../research/leveraged-etf/uproTqqqComparison'
 import benchmark from '../data/charts/sp500AnnualReturns.json'
 import ArticlePrice from '../components/research/ArticlePrice'
 import AnnualReturnsFAQ from '../components/research/AnnualReturnsFAQ'
@@ -31,6 +31,7 @@ export function industryPage(research:IndustryStudy,examples:NonNullable<Compone
   loadRanges:()=>Promise<{default:string}>){
   const {symbol,key,profile,market,stock,session,comparison,riskOrder,benchmarks,symbols,periods,earlyInvestment}=research
   const {name,issuer,peers}=profile
+  const riskRanges=pairRanges.filter(period=>selectPairRange(market.rows,period).length>=2)
   const {Holdings,Compare,Videos,videoCount}=industrySections(research)
   const tools={ticker:symbol,miniLabTicker:'SPY',miniLabLabel:'TNI Mini Lab',publicMiniLab:true} as const
   const priceUrl='https://finance.yahoo.com/quote/'+symbol+'/history/'
@@ -74,7 +75,7 @@ export function industryPage(research:IndustryStudy,examples:NonNullable<Compone
       'trading-lab':<Suspense fallback={<span role="status">Loading trading charts…</span>}><TradingLab/></Suspense>,
       compare:<Compare/>,
       risk:<MarketRiskPanel asset={symbol} heading={symbol+' risk'} prefix={key} page={config.slug} points={history[key]}
-        range={range} setRange={setRange} ranges={pairRanges} ytd={last.is_ytd} basis="total" treasuryThrough={treasuryThrough}
+        range={range} setRange={setRange} ranges={riskRanges} ytd={last.is_ytd} basis="total" treasuryThrough={treasuryThrough}
         overview={<RiskComparison history={history} tickers={riskOrder} range={range} setRange={setRange} ytd={last.is_ytd}/>}
         rollingNote={days=><VolatilityContext days={days} points={history[key]} symbol={symbol}/>}
         source={<p>Risk measures use <a href={priceUrl}>adjusted closes</a> on shared trading days from {date(market.rows[0].date)} through {date(market.through)}. See <a href={'#'+key+'-drawdown'}>drawdowns since {profile.stockStart.slice(0,4)}</a> for the full stock history.</p>}
@@ -118,10 +119,10 @@ export function industryPage(research:IndustryStudy,examples:NonNullable<Compone
           <div className="industry-links">
             <nav aria-label="Related stocks">
               <h3>Stocks</h3>
-              {symbol==='CVX'?<a href="/unh-stock-price-returns-risk-backtests/">UNH · UnitedHealth Group</a>:<a href="/jnj-stock-returns/">JNJ · Johnson &amp; Johnson</a>}
+              {symbol==='DIS'?<a href="/googl-stock-returns/">GOOGL · Alphabet</a>:symbol==='CVX'?<a href="/unh-stock-price-returns-risk-backtests/">UNH · UnitedHealth Group</a>:<a href="/jnj-stock-returns/">JNJ · Johnson &amp; Johnson</a>}
               <a href="/wmt-stock-price-returns-risk-backtests/">WMT · Walmart</a>
-              <a href="/ba-stock-price-returns-risk-backtests/">BA · Boeing</a>
-              <a href="/cat-stock-price-returns-risk-backtests/">CAT · Caterpillar</a>
+              {symbol==='DIS'?<a href="/amzn-stock-returns/">AMZN · Amazon</a>:<a href="/ba-stock-price-returns-risk-backtests/">BA · Boeing</a>}
+              {symbol==='DIS'?<a href="/msft-stock-returns/">MSFT · Microsoft</a>:<a href="/cat-stock-price-returns-risk-backtests/">CAT · Caterpillar</a>}
               <a href="/nvda-returns/">NVDA · NVIDIA</a>
               <a href="/aapl-stock-yearly-return/">AAPL · Apple</a>
             </nav>

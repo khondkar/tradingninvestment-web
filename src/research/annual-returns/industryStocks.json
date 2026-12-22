@@ -106,5 +106,59 @@
       ]
     ],
     "weightsAsOf": "2026-12-21"
+  },
+  {
+    "ticker": "DIS",
+    "name": "Disney",
+    "stockStart": "1980-01-02",
+    "commonStart": "2018-06-19",
+    "peers": [
+      "SPY",
+      "DIA",
+      "XLC",
+      "VOX",
+      "XLY",
+      "PEJ"
+    ],
+    "fundLabels": [
+      "Communication services",
+      "Broad communication services",
+      "Consumer discretionary",
+      "Leisure & entertainment"
+    ],
+    "sector": "communication-services",
+    "weights": {
+      "XLC": 4.244764,
+      "DIA": 1.559733,
+      "DGT": 0.868961,
+      "SPYV": 0.696137,
+      "EFIV": 0.610271,
+      "SPYX": 0.364174,
+      "SPY": 0.356548,
+      "SPYM": 0.355669,
+      "SPTM": 0.329395,
+      "SPGM": 0.269732
+    },
+    "issuer": "https://thewaltdisneycompany.com/investor-relations/",
+    "overview": "operates theme parks, produces films and television programs, and runs streaming services including Disney+ and Hulu.",
+    "angle": "Compare communication services (XLC, VOX), consumer discretionary stocks (XLY) and leisure and entertainment (PEJ).",
+    "title": "Disney (DIS) Stock Price, Returns, Risk & Backtests",
+    "question": "How did $10,000 become $5,153 in Disney and $19,035 in SPY?",
+    "summary": "Five years after Disney’s March 2021 high, $10,000 was worth $5,153 in DIS and $19,035 in SPY. Explore Disney stock returns, drawdowns and backtests.",
+    "hook": "What happened to $10,000 at Disney’s 2021 high?",
+    "alt": "From March 8, 2021 to March 9, 2026, $10,000 grew to $19,035 in SPY or $17,059 in XLC and fell to $5,153 in Disney stock with dividends reinvested.",
+    "films": [
+      [
+        "oXCAHToubzs",
+        "Disney earnings, streaming and parks",
+        "CNBC’s Julia Boorstin reports on Disney’s parks, streaming business and traditional TV results."
+      ],
+      [
+        "srDb6vj3w-Q",
+        "The economics of streaming",
+        "Bob Iger discusses plans to grow Disney’s streaming business in a CNBC interview."
+      ]
+    ],
+    "weightsAsOf": "2026-12-21"
   }
 ]

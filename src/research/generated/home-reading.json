@@ -12,6 +12,10 @@
     "title": "AMD Returns, Drawdowns & Recovery vs. S&P 500"
   },
   {
+    "path": "/dis-stock-price-returns-risk-backtests/",
+    "title": "Disney (DIS) Stock Price, Returns, Risk & Backtests"
+  },
+  {
     "path": "/cvx-stock-price-returns-risk-backtests/",
     "title": "How did Chevron investors break even four years sooner?"
   },
@@ -26,9 +30,5 @@
   {
     "path": "/wmt-stock-price-returns-risk-backtests/",
     "title": "Walmart Returned 20% in 2008. Could Retail Catch Up?"
-  },
-  {
-    "path": "/cat-stock-price-returns-risk-backtests/",
-    "title": "Caterpillar (CAT) Stock Price, Returns, Risk & Backtests"
   }
 ]

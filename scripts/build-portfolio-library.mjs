@@ -37,11 +37,13 @@ fs.copyFileSync(new URL('market/ba/peers.csv',root),new URL('../ba-comparison.cs
 csv('ba/peers',{ITA:'ITA',XAR:'XAR',PPA:'PPA'})
 fs.copyFileSync(new URL('market/nvda/peers.csv',root),new URL('../nvda-comparison.csv',dir))
 csv('nvda/peers',{SOXX:'SOXX',XLK:'XLK'})
+fs.copyFileSync(new URL('market/dis/peers.csv',root),new URL('../dis-comparison.csv',dir))
+csv('dis/peers',{XLC:'XLC',VOX:'VOX',XLY:'XLY',PEJ:'PEJ'})
 fs.copyFileSync(new URL('market/cvx/peers.csv',root),new URL('../cvx-comparison.csv',dir))
 csv('cvx/peers',{"XLE":"XLE","VDE":"VDE","XOP":"XOP","XES":"XES"})
 fs.copyFileSync(new URL('market/unh/peers.csv',root),new URL('../unh-comparison.csv',dir))
 csv('unh/peers',{"XLV":"XLV","VHT":"VHT","IHF":"IHF","XHS":"XHS"})
-for(const t of ['CVX','UNH','BA','WMT','CAT','XLI','NVDA','AAPL','GS','SNDK','SNXX'])csv(t.toLowerCase()+'/daily',{[t]:'Adj Close'})
+for(const t of ['DIS','CVX','UNH','BA','WMT','CAT','XLI','NVDA','AAPL','GS','SNDK','SNXX'])csv(t.toLowerCase()+'/daily',{[t]:'Adj Close'})
 csv('soxl/daily',{SOXL:'Adj Close',SMH:'SMH Adj Close',USD:'USD Adj Close'})
 csv('sqqq/daily',{SQQQ:'SQQQAdjusted',PSQ:'PSQAdjusted',QID:'QIDAdjusted'})
 csv('qqqm/daily',{QQQM:'QQQMAdjusted',VUG:'VUGAdjusted',SCHG:'SCHGAdjusted',IQQQ:'IQQQAdjusted'})
@@ -58,7 +60,26 @@ for(const name of ['brkbVsSp500','crmVsSp500','ibmVsSp500','jnjVsSp500','jpmVsSp
     const anchor=d.data[0]
     if(earlier.at(-1)[0]!==anchor.date)throw Error('Missing shared SPY close')
     const scale=anchor.benchmark_adjusted_close/Number(earlier.at(-1)[1])
-    save('SPY',[...earlier.slice(0,-1).map(([date,p])=>[date,Number(p)*scale]),...d.data.map(r=>[r.date,r.benchmark_adjusted_close])])
+    const spy=[...earlier.slice(0,-1).map(([date,p])=>[date,Number(p)*scale]),...d.data.map(r=>[r.date,r.benchmark_adjusted_close])]
+    // Disney's six-ETF comparison can be newer than the UPRO archive.
+    // Append only new sessions, rebasing adjusted closes at the overlap so
+    // a dividend adjustment never becomes a one-day return at the seam.
+    const [header,...prices]=read('market/dis/peers.csv').trim().split(/\r?\n/)
+    const col=header.split(',').indexOf('SPY')
+    if(col<1)throw Error('Missing SPY in the Disney comparison')
+    const updated=prices.map(line=>line.split(',')).map(row=>[row[0],Number(row[col])])
+    const [end,level]=spy.at(-1)
+    if(updated.at(-1)[0]>end){
+      const at=updated.findIndex(([date])=>date===end)
+      if(at<20)throw Error('Missing SPY overlap')
+      const factor=level/updated[at][1]
+      for(let i=0;i<20;i++){
+        const [date,price]=updated[at-i], [prior,close]=spy.at(-1-i)
+        if(date!==prior||!(Math.abs(price*factor/close-1)<0.0001))throw Error('Inconsistent SPY history on '+date)
+      }
+      for(const [date,price] of updated.slice(at+1))spy.push([date,price*factor])
+    }
+    save('SPY',spy)
   }
 }
 // Price a Treasury proxy only on covered sessions. A stale rate cannot stand

@@ -12,7 +12,7 @@ import StrategyChart from './StrategyChart'
 import styles from './CustomBacktest.css?raw'
 
 function initial(symbol:string):CustomPlan {
-  const benchmark=['CVX','UNH','BA','WMT','XCMP'].includes(symbol)?'SPY':symbol==='CAT'?'DIA':'QQQ'
+  const benchmark=['DIS','CVX','UNH','BA','WMT','XCMP'].includes(symbol)?'SPY':symbol==='CAT'?'DIA':'QQQ'
   return {start:'10000',deposit:'500',every:1,benchmark,
     positions:[{ticker:symbol,weight:'40'},{ticker:benchmark,weight:'60'}]}
 }

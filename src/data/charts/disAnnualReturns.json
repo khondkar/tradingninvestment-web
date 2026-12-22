@@ -1,0 +1,309 @@
+{
+  "symbol": "Disney",
+  "ticker": "DIS",
+  "metric": "Annual Price Return %",
+  "return_type": "price_return",
+  "source": "Yahoo Finance / DIS",
+  "development_source_only": true,
+  "methodology": {
+    "calculation": "Annual price return compares the final split-adjusted close of each year with the previous year-end close. It excludes dividends.",
+    "current_year": "The current year is shown separately as YTD and excluded from historical statistics."
+  },
+  "summary": {
+    "completed_years_analyzed": 45,
+    "start_year": 1981,
+    "end_year": 2025,
+    "positive_years": 30,
+    "negative_years": 15,
+    "positive_year_pct": 66.67,
+    "negative_year_pct": 33.33,
+    "average_annual_return_pct": 14.13,
+    "median_annual_return_pct": 11.56,
+    "best_year": {
+      "year": 1985,
+      "return_pct": 88.52
+    },
+    "worst_year": {
+      "year": 2022,
+      "return_pct": -43.91
+    }
+  },
+  "current_year": {
+    "year": 2026,
+    "label": "2026 YTD",
+    "return_pct": 14.9073,
+    "through_date": "2026-12-21"
+  },
+  "data": [
+    {
+      "year": 1981,
+      "value": 1.9512,
+      "label": "1981",
+      "status": "positive"
+    },
+    {
+      "year": 1982,
+      "value": 21.0526,
+      "label": "1982",
+      "status": "positive"
+    },
+    {
+      "year": 1983,
+      "value": -16.6008,
+      "label": "1983",
+      "status": "negative"
+    },
+    {
+      "year": 1984,
+      "value": 13.5072,
+      "label": "1984",
+      "status": "positive"
+    },
+    {
+      "year": 1985,
+      "value": 88.5177,
+      "label": "1985",
+      "status": "positive"
+    },
+    {
+      "year": 1986,
+      "value": 52.8239,
+      "label": "1986",
+      "status": "positive"
+    },
+    {
+      "year": 1987,
+      "value": 37.3913,
+      "label": "1987",
+      "status": "positive"
+    },
+    {
+      "year": 1988,
+      "value": 10.9705,
+      "label": "1988",
+      "status": "positive"
+    },
+    {
+      "year": 1989,
+      "value": 70.3422,
+      "label": "1989",
+      "status": "positive"
+    },
+    {
+      "year": 1990,
+      "value": -9.375,
+      "label": "1990",
+      "status": "negative"
+    },
+    {
+      "year": 1991,
+      "value": 12.8079,
+      "label": "1991",
+      "status": "positive"
+    },
+    {
+      "year": 1992,
+      "value": 50.2183,
+      "label": "1992",
+      "status": "positive"
+    },
+    {
+      "year": 1993,
+      "value": -0.8721,
+      "label": "1993",
+      "status": "negative"
+    },
+    {
+      "year": 1994,
+      "value": 7.9179,
+      "label": "1994",
+      "status": "positive"
+    },
+    {
+      "year": 1995,
+      "value": 27.9891,
+      "label": "1995",
+      "status": "positive"
+    },
+    {
+      "year": 1996,
+      "value": 18.4713,
+      "label": "1996",
+      "status": "positive"
+    },
+    {
+      "year": 1997,
+      "value": 41.9355,
+      "label": "1997",
+      "status": "positive"
+    },
+    {
+      "year": 1998,
+      "value": -9.0909,
+      "label": "1998",
+      "status": "negative"
+    },
+    {
+      "year": 1999,
+      "value": -2.5,
+      "label": "1999",
+      "status": "negative"
+    },
+    {
+      "year": 2000,
+      "value": -1.0684,
+      "label": "2000",
+      "status": "negative"
+    },
+    {
+      "year": 2001,
+      "value": -28.3974,
+      "label": "2001",
+      "status": "negative"
+    },
+    {
+      "year": 2002,
+      "value": -21.2838,
+      "label": "2002",
+      "status": "negative"
+    },
+    {
+      "year": 2003,
+      "value": 43.0411,
+      "label": "2003",
+      "status": "positive"
+    },
+    {
+      "year": 2004,
+      "value": 19.1599,
+      "label": "2004",
+      "status": "positive"
+    },
+    {
+      "year": 2005,
+      "value": -13.777,
+      "label": "2005",
+      "status": "negative"
+    },
+    {
+      "year": 2006,
+      "value": 42.9704,
+      "label": "2006",
+      "status": "positive"
+    },
+    {
+      "year": 2007,
+      "value": -4.5178,
+      "label": "2007",
+      "status": "negative"
+    },
+    {
+      "year": 2008,
+      "value": -29.7088,
+      "label": "2008",
+      "status": "negative"
+    },
+    {
+      "year": 2009,
+      "value": 42.1331,
+      "label": "2009",
+      "status": "positive"
+    },
+    {
+      "year": 2010,
+      "value": 16.3101,
+      "label": "2010",
+      "status": "positive"
+    },
+    {
+      "year": 2011,
+      "value": -0.0267,
+      "label": "2011",
+      "status": "negative"
+    },
+    {
+      "year": 2012,
+      "value": 32.7733,
+      "label": "2012",
+      "status": "positive"
+    },
+    {
+      "year": 2013,
+      "value": 53.4445,
+      "label": "2013",
+      "status": "positive"
+    },
+    {
+      "year": 2014,
+      "value": 23.2853,
+      "label": "2014",
+      "status": "positive"
+    },
+    {
+      "year": 2015,
+      "value": 11.5617,
+      "label": "2015",
+      "status": "positive"
+    },
+    {
+      "year": 2016,
+      "value": -0.8184,
+      "label": "2016",
+      "status": "negative"
+    },
+    {
+      "year": 2017,
+      "value": 3.1568,
+      "label": "2017",
+      "status": "positive"
+    },
+    {
+      "year": 2018,
+      "value": 1.9905,
+      "label": "2018",
+      "status": "positive"
+    },
+    {
+      "year": 2019,
+      "value": 31.9015,
+      "label": "2019",
+      "status": "positive"
+    },
+    {
+      "year": 2020,
+      "value": 25.2714,
+      "label": "2020",
+      "status": "positive"
+    },
+    {
+      "year": 2021,
+      "value": -14.5104,
+      "label": "2021",
+      "status": "negative"
+    },
+    {
+      "year": 2022,
+      "value": -43.9086,
+      "label": "2022",
+      "status": "negative"
+    },
+    {
+      "year": 2023,
+      "value": 3.925,
+      "label": "2023",
+      "status": "positive"
+    },
+    {
+      "year": 2024,
+      "value": 23.3248,
+      "label": "2024",
+      "status": "positive"
+    },
+    {
+      "year": 2025,
+      "value": 2.1733,
+      "label": "2025",
+      "status": "positive"
+    }
+  ]
+}
