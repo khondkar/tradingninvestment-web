@@ -44,6 +44,34 @@ export function industryCard({symbol,story}:IndustryStudy){
     chart+=text(px-8,303,20,day(pivot.date),muted,'end',500)
     footer='Price gain  +'+change(last.priceValue)+'     ·     Total return  +'+change(last.totalValue)
     note='Cumulative returns  ·  Before taxes and trading costs'
+  }else if(symbol==='AVGO'){
+    const {path,pivot,last}=story
+    const x=(d:string)=>140+695*(Date.parse(d)-Date.parse(first.date))/(Date.parse(last.date)-Date.parse(first.date))
+    const y=(v:number)=>472-v*0.00066
+    const five=x(pivot.date)
+    chart=text(54,126,55,'Broadcom vs. SMH after the merger',ink,'start',700,'Georgia, serif')
+    chart+=text(55,172,27,'Growth of $10,000 from '+day(first.date)+' to '+day(last.date),muted,'start',500)
+    for(const level of [0,100000,200000,300000,400000]){
+      chart+=text(124,y(level)+7,21,level?'$'+level/1000+'k':'$0',muted,'end',500)
+      chart+=line(140,y(level),835,y(level),'#d5d6cb','none')
+    }
+    for(let year=2016;year<=2026;year+=2)chart+=text(x(year+'-02-01'),506,21,String(year),muted,'middle',500)
+    chart+=line(five,211,five,472,'#879792')
+    const dot=(cx:number,cy:number,color:string)=>'<circle cx="'+cx+'" cy="'+cy+'" r="6.5" fill="'+color+'" stroke="'+paper+'" stroke-width="2.4"/>'
+    for(const [label,key,color] of [['SPY','marketValue','#986337'],['SMH','sectorValue',blue],['AVGO','totalValue',green]] as const){
+      const trace=path.map((p,i)=>(i?'L':'M')+x(p.date).toFixed(1)+' '+y(p[key]).toFixed(1)).join('')
+      chart+='<path d="'+trace+'" stroke="'+color+'" stroke-width="3.6" fill="none" stroke-linejoin="round"/>'
+      const v=y(last[key])
+      chart+=line(835,v,868,v,color,'none')+dot(835,v,color)
+      chart+=text(884,v+9,26,label,color)+text(1148,v+10,33,cash(last[key]),color,'end')
+    }
+    chart+='<rect x="159" y="228" width="303" height="154" rx="12" fill="'+paper+'" stroke="#c2c9c0" stroke-width="1.5"/>'
+    chart+=text(181,265,21,'AFTER FIVE YEARS',muted)
+    chart+=text(181,313,25,'SMH',blue)+text(441,313,31,cash(pivot.sectorValue),blue,'end')
+    chart+=text(181,356,25,'AVGO',green)+text(441,356,31,cash(pivot.totalValue),green,'end')
+    chart+=text(884,215,21,'AFTER TEN YEARS',muted)
+    footer='SMH led at five years. Broadcom led at ten.'
+    note='Dividends reinvested  ·  No taxes or trading costs'
   }else if(symbol==='HD'||symbol==='DIS'||symbol==='V'){
     const hd=symbol==='HD',visa=symbol==='V'
     const {path,last}=story

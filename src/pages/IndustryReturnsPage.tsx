@@ -90,7 +90,7 @@ export function industryPage(research:IndustryStudy,examples:NonNullable<Compone
         <div className="tq-lab-intro" style={{maxWidth:'80ch',marginInline:'auto',textWrap:'balance'}}>
           In <a href={'#'+key+'-strategy-lab'}>Strategy Lab</a>, <a href={'#'+key+'-custom-backtest'}>backtest</a> and optimize portfolios. Try Monte Carlo or <a href={'#'+key+'-strategy-examples'}>pre-2010 history</a>.{' '}
           <a href={'#'+key+'-trading-lab'}>Trading Lab</a> tests crossovers and breakouts.{' '}
-          <a href={'#'+key+'-study'} style={symbol==='HD'||symbol==='V'?{display:'block',paddingBlock:11}:undefined}>{profile.hook}</a>
+          <a href={'#'+key+'-study'} style={symbol==='HD'||symbol==='V'||symbol==='AVGO'?{display:'block',paddingBlock:11}:undefined}>{profile.hook}</a>
         </div>
         <ResearchBoard symbol={symbol} compare={peers.join(', ')} panels={panels} videoCount={videoCount} videos={visible=><Videos visible={visible}/>}/>
         <IndustryStory research={research}/>
@@ -108,7 +108,7 @@ export function industryPage(research:IndustryStudy,examples:NonNullable<Compone
           <p className="tq-muted">The <a href={'#'+key+'-compare'}>comparison</a> covers {[symbol,...peers].join(', ')} from {date(comparison.first_date)} through {date(comparison.through)}. Each row uses one common trading day. Divide the ending adjusted close by the starting adjusted close and subtract one to find the total return.</p>
           <details>
             <summary>How the two backtests work</summary>
-            <p><a href={'#'+key+'-strategy-lab'}>Strategy Lab</a> uses dividend-adjusted closes for {name}, DIA and SPY starting {date(market.rows[0].date)}. You can change the weights, contributions and rebalancing schedule, compare portfolios, or simulate outcomes by resampling historical months.</p>
+            <p><a href={'#'+key+'-strategy-lab'}>Strategy Lab</a> uses dividend-adjusted closes for {name}, {symbols[1]} and SPY starting {date(market.rows[0].date)}. You can change the weights, contributions and rebalancing schedule, compare portfolios, or simulate outcomes by resampling historical months.</p>
             <p><a href={'#'+key+'-trading-lab'}>Trading Lab</a> tests moving average crossovers and cup-with-handle breakouts on daily {symbol} prices. A signal at the close enters at the next close. Optional stops and targets can end a trade early. Overlapping trades can share the same market moves.</p>
             <p>Both labs exclude commissions, bid-ask spreads, other trading costs and taxes. Monte Carlo frequencies describe the sampled history and cannot predict the next trade.</p>
           </details>
@@ -119,10 +119,10 @@ export function industryPage(research:IndustryStudy,examples:NonNullable<Compone
           <div className="industry-links">
             <nav aria-label="Related stocks">
               <h3>Stocks</h3>
-              {symbol==='V'?<a href="/gs-stock-returns/">GS · Goldman Sachs</a>:symbol==='HD'?<a href="/ko-stock-price-returns-risk-backtests/">KO · Coca-Cola</a>:symbol==='KO'?<a href="/dis-stock-price-returns-risk-backtests/">DIS · Disney</a>:symbol==='DIS'?<a href="/googl-stock-returns/">GOOGL · Alphabet</a>:symbol==='CVX'?<a href="/unh-stock-price-returns-risk-backtests/">UNH · UnitedHealth Group</a>:<a href="/jnj-stock-returns/">JNJ · Johnson &amp; Johnson</a>}
-              <a href="/wmt-stock-price-returns-risk-backtests/">WMT · Walmart</a>
-              {['V','HD','DIS','KO'].includes(symbol)?<a href="/amzn-stock-returns/">AMZN · Amazon</a>:<a href="/ba-stock-price-returns-risk-backtests/">BA · Boeing</a>}
-              {symbol==='V'?<a href="/hd-stock-price-returns-risk-backtests/">HD · Home Depot</a>:symbol==='DIS'?<a href="/msft-stock-returns/">MSFT · Microsoft</a>:<a href="/cat-stock-price-returns-risk-backtests/">CAT · Caterpillar</a>}
+              {symbol==='AVGO'?<a href="/googl-stock-returns/">GOOGL · Alphabet</a>:symbol==='V'?<a href="/gs-stock-returns/">GS · Goldman Sachs</a>:symbol==='HD'?<a href="/ko-stock-price-returns-risk-backtests/">KO · Coca-Cola</a>:symbol==='KO'?<a href="/dis-stock-price-returns-risk-backtests/">DIS · Disney</a>:symbol==='DIS'?<a href="/googl-stock-returns/">GOOGL · Alphabet</a>:symbol==='CVX'?<a href="/unh-stock-price-returns-risk-backtests/">UNH · UnitedHealth Group</a>:<a href="/jnj-stock-returns/">JNJ · Johnson &amp; Johnson</a>}
+              {symbol==='AVGO'?<a href="/research/amd-nvidia-stock-forecast-november-2026/">AMD vs. NVIDIA</a>:<a href="/wmt-stock-price-returns-risk-backtests/">WMT · Walmart</a>}
+              {['AVGO','V','HD','DIS','KO'].includes(symbol)?<a href="/amzn-stock-returns/">AMZN · Amazon</a>:<a href="/ba-stock-price-returns-risk-backtests/">BA · Boeing</a>}
+              {symbol==='V'?<a href="/hd-stock-price-returns-risk-backtests/">HD · Home Depot</a>:symbol==='DIS'||symbol==='AVGO'?<a href="/msft-stock-returns/">MSFT · Microsoft</a>:<a href="/cat-stock-price-returns-risk-backtests/">CAT · Caterpillar</a>}
               <a href="/nvda-returns/">NVDA · NVIDIA</a>
               <a href="/aapl-stock-yearly-return/">AAPL · Apple</a>
             </nav>

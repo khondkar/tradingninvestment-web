@@ -29,6 +29,7 @@ import StockAnnualReturnsPage from './templates/StockAnnualReturnsPage'
 import DISReturnsPage from './pages/DISReturnsPage'
 import KOReturnsPage from './pages/KOReturnsPage'
 import VReturnsPage from './pages/VReturnsPage'
+import AVGOReturnsPage from './pages/AVGOReturnsPage'
 import HDReturnsPage from './pages/HDReturnsPage'
 import CVXReturnsPage from './pages/CVXReturnsPage'
 import UNHReturnsPage from './pages/UNHReturnsPage'
@@ -185,6 +186,7 @@ export function renderAnnualPage(page: AnnualPrerenderPage) {
     const Page = page.config.symbol === 'DIS' ? DISReturnsPage
       : page.config.symbol === 'KO' ? KOReturnsPage
       : page.config.symbol === 'V' ? VReturnsPage
+      : page.config.symbol === 'AVGO' ? AVGOReturnsPage
       : page.config.symbol === 'HD' ? HDReturnsPage
       : page.config.symbol === 'CVX' ? CVXReturnsPage
       : page.config.symbol === 'UNH' ? UNHReturnsPage

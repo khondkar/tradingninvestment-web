@@ -506,6 +506,10 @@ const pages: Record<string, SearchCopy> = {
     title: "S&P 500 Consumer Staples Stocks | TNI Research",
     description: "See how Walmart compares with SPY and the consumer staples ETF XLP in the S&P 500 research directory.",
   },
+  '/research/stocks/avgo/': {
+    title: 'Broadcom (AVGO) Stock Research | TradingNInvestment',
+    description: 'Compare Broadcom with SMH after the 2016 merger, see how AVGO recovered from its 2020 drawdown and backtest a portfolio with QQQ and SPY.',
+  },
   '/research/stocks/v/': {
     title: 'Visa (V) Stock Research | TradingNInvestment',
     description: 'Follow $10,000 invested at Visa’s first close through the financial crisis and the next decade. Compare Visa with SPY, XLF and four other ETFs.',

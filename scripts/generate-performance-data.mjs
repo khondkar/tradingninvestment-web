@@ -29,7 +29,7 @@ try {
   write('nvda-board', nvdaBoard)
   write('cat-board', catBoard)
   const { stockExamples } = await vite.ssrLoadModule('/src/research/stockExamples.ts')
-  for(const key of ['cvx','unh','dis','ko','hd','v']){
+  for(const key of ['cvx','unh','dis','ko','hd','v','avgo']){
     const {default:r}=await vite.ssrLoadModule('/src/research/'+key+'Study.ts')
     const samples=stockExamples(r.symbols,r.market.through,r.market.sessions,r.periods,r.earlyInvestment)
     write(key+'-examples',{...samples,sampleStart:r.market.rows[0].date.slice(0,4)})

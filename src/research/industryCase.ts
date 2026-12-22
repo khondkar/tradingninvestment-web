@@ -25,6 +25,10 @@ export function industryCase(ticker:Exclude<IndustryTicker,'KO'>,history:Observa
     return p
   }
   function windowForStudy(){
+    if(ticker==='AVGO'){
+      const merger=fixed('2016-02-01')
+      return [merger,fixed('2021-02-01'),firstAfter(merger,p=>p.date>='2026-02-01')]
+    }
     if(ticker==='V')return [history[0],fixed('2009-03-19'),fixed('2018-03-19')]
     if(ticker==='HD')return [fixed('2007-10-09'),fixed('2009-03-09'),fixed('2012-10-09')]
     if(ticker==='DIS'){
@@ -45,6 +49,24 @@ export function industryCase(ticker:Exclude<IndustryTicker,'KO'>,history:Observa
   }))
   const first=path[0],pivot=path.find(p=>p.date===middle.date)!,last=path.at(-1)!
   const delay=(Date.parse(last.date)-Date.parse(pivot.date))/86400000
+  if(ticker==='AVGO'){
+    // Track the deepest peak-to-trough decline on the same reinvested path.
+    let currentHigh=first,peak=first,trough=first
+    for(const row of path){
+      if(row.totalValue>currentHigh.totalValue)currentHigh=row
+      if(row.totalValue/currentHigh.totalValue<trough.totalValue/peak.totalValue){
+        peak=currentHigh
+        trough=row
+      }
+    }
+    const recovery=path.find(row=>row.date>trough.date&&row.totalValue>=peak.totalValue)
+    if(!recovery||recovery.date>=pivot.date)throw Error('Missing Broadcom recovery before year five')
+    const decline=100*(1-trough.totalValue/peak.totalValue)
+    const milestones=[first,peak,trough,recovery,pivot,last]
+    const summary='Avago and Broadcom completed their merger on '+day(first.date)+'. A $10,000 investment in AVGO at that close grew to '+cash(pivot.totalValue)+' in five years. The same investment in the VanEck Semiconductor ETF (SMH) reached '+cash(pivot.sectorValue)+'. By '+day(last.date)+', the first trading day after the tenth anniversary, AVGO had grown to '+cash(last.totalValue)+' and SMH to '+cash(last.sectorValue)+'.'
+    const insight='The largest drawdown in those ten years came in 2020. The Broadcom investment fell '+decline.toFixed(2)+'%, from '+cash(peak.totalValue)+' on '+day(peak.date)+' to '+cash(trough.totalValue)+' on '+day(trough.date)+'. It first recovered that high on '+day(recovery.date)+'. A sale at the low would have left the investor with less than half the five-year balance.'
+    return {first,pivot,last,path,delay,summary,insight,milestones}
+  }
   if(ticker==='V'){
     const fifth=path.find(p=>p.date==='2013-03-19')
     if(!fifth||first.date!=='2008-03-19')throw Error('Missing Visa anniversary closes')

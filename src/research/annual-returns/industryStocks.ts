@@ -2,7 +2,7 @@ import type { AnnualReturnsAssetConfig } from './types'
 import { kamalResearchAuthor } from '../author'
 import profiles from './industryStocks.json'
 
-export type IndustryTicker='V'|'HD'|'KO'|'DIS'|'CVX'|'UNH'
+export type IndustryTicker='AVGO'|'V'|'HD'|'KO'|'DIS'|'CVX'|'UNH'
 export function stockProfile(symbol:IndustryTicker){
   const profile=profiles.find(p=>p.ticker===symbol)
   if(!profile)throw Error('Missing research profile for '+symbol)
@@ -22,7 +22,7 @@ export function industryConfig(symbol:IndustryTicker):AnnualReturnsAssetConfig{
       comparison:{path:'/data/'+key+'-comparison.csv',firstDate:item.commonStart,section:key+'-compare',symbols:[symbol,...item.peers]},
     },
     returnType:name+' Price Return',sourceLabel:'Yahoo Finance — '+name+' ('+symbol+')',
-    categories:['stock','sp500','djia'],newsSymbols:[symbol],
+    categories:symbol==='AVGO'?['stock','sp500','nasdaq']:['stock','sp500','djia'],newsSymbols:[symbol],
     chart:{
       id:key+'-historical-annual-returns',title:name+' Historical Annual Returns by Year',
       rangeSubtitleSuffix:'Interactive '+name+' price-return history.',metricLabel:'Annual price return',

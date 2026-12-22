@@ -8,10 +8,15 @@ type Point={date:string}&Record<string,number>
 export function buildIndustryStudy(symbol:IndustryTicker,daily:string,peerCsv:string,session:Session){
   const profile=stockProfile(symbol)
   const key=symbol.toLowerCase()
-  const symbols=[symbol,'DIA','SPY'] as const
-  const riskOrder=['spy','dia',key] as const
+  const peer=profile.peers[1],peerKey=peer.toLowerCase()
+  const symbols=[symbol,peer,'SPY'] as const
+  const riskOrder=['spy',peerKey,key] as const
   const stock=stockHistory(daily,key)
-  const periods=symbol==='V'?[
+  const periods=symbol==='AVGO'?[
+    {label:'First close to year-end',from:profile.stockStart,to:'2009-12-31'},
+    {label:'First month',from:profile.stockStart,to:'2009-09-08'},
+    {label:'Q4 2009',from:'2009-09-30',to:'2009-12-31'},
+  ]:symbol==='V'?[
     {label:'Financial crisis',from:profile.stockStart,to:'2009-03-09'},
     {label:'First year',from:profile.stockStart,to:'2009-03-19'},
     {label:'2009 rebound',from:'2009-03-09',to:'2009-12-31'},
@@ -23,7 +28,7 @@ export function buildIndustryStudy(symbol:IndustryTicker,daily:string,peerCsv:st
     {label:'Full period',from:stock[0].date,to:'2009-12-31'},
   ]
   const earlyInvestment=(period:typeof periods[number],amount:number)=>stockScenario(stock,key,period,amount)
-  const labels=[profile.name,'S&P 500','Dow 30',...profile.fundLabels]
+  const labels=[profile.name,'S&P 500',peer==='QQQ'?'Nasdaq-100':'Dow 30',...profile.fundLabels]
   const colors=['#00685e','#2056bf','#c04724','#b42355','#6544bc','#946700','#297b9d']
   const benchmarks=[symbol,...profile.peers].map((ticker,i)=>({ticker,key:ticker.toLowerCase(),label:labels[i],color:colors[i]}))
   const [header,...lines]=peerCsv.trim().split(/\r?\n/)
@@ -40,8 +45,8 @@ export function buildIndustryStudy(symbol:IndustryTicker,daily:string,peerCsv:st
     throw Error(symbol+' quote, history and comparison disagree')
   const comparison={data,through:session.through,first_date:data[0].date,
     next_session:session.next,daily_observations:data.length,latest_close:session.latest}
-  const market=matchStockPeers(stock,[key,'dia','spy'] as const,
-    data.filter(p=>p.date>='2010-02-11').map(({date,dia,spy})=>({date,dia,spy})),session.next)
+  const market=matchStockPeers(stock,[key,peerKey,'spy'] as const,
+    data.filter(p=>p.date>='2010-02-11').map(p=>Object.assign({date:p.date},{[peerKey]:p[peerKey],spy:p.spy})),session.next)
   const common={key,symbols,profile,session,stock,periods,earlyInvestment,benchmarks,comparison,market,riskOrder}
   if(symbol==='KO')return {...common,symbol,story:cocaColaCase(stock.map(p=>({date:p.date,price:p.price,adjusted:p[key]})))} as const
   const story=industryCase(symbol,data.map((p,i)=>({date:p.date,price:matched[i].price,adjusted:p[key],

@@ -29,7 +29,7 @@ try {
   ;({ tqqqAnnualReturnsConfig: tqqq } = await vite.ssrLoadModule('/src/research/annual-returns/tqqq.ts'))
   ;({ nvdaAnnualReturnsConfig: nvda } = await vite.ssrLoadModule('/src/research/annual-returns/nvda.ts'))
   const {industryConfig}=await vite.ssrLoadModule('/src/research/annual-returns/industryStocks.ts')
-  for(const symbol of ['CVX','UNH','DIS','KO','HD','V']){
+  for(const symbol of ['CVX','UNH','DIS','KO','HD','V','AVGO']){
     const {default:r}=await vite.ssrLoadModule('/src/research/'+symbol.toLowerCase()+'Study.ts')
     industryStudies.push({config:industryConfig(symbol),story:r.story,profile:r.profile})
   }
@@ -122,7 +122,7 @@ const strategyPages = new Map([
     const {currentClose,through}=page.study.risk
     const url=siteOrigin+config.canonicalPath+'#'+key+'-'
     return [config.canonicalPath,[
-      ...strategyDetails(config,generated(key+'-examples').through,symbol+', DIA, SPY',
+      ...strategyDetails(config,generated(key+'-examples').through,[symbol,profile.peers[1],profile.peers[0]].join(', '),
         'Split-adjusted closes since '+profile.stockStart+'. Annual returns since '+config.startYear+'. Backtests exclude commissions, spreads and taxes.'),
       'Author: '+config.author.name+' ('+siteOrigin+config.author.url+')',
       symbol+' closed at $'+currentClose.toFixed(2)+' on '+through+'. '+last.year+(last.is_ytd?' YTD':'')+

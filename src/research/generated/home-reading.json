@@ -16,6 +16,10 @@
     "title": "Visa (V) Stock Price, Returns, Risk & Backtests"
   },
   {
+    "path": "/avgo-stock-price-returns-risk-backtests/",
+    "title": "Broadcom (AVGO) Stock Price, Returns, Risk & Backtests"
+  },
+  {
     "path": "/hd-stock-price-returns-risk-backtests/",
     "title": "Home Depot (HD) Stock Price, Returns, Risk & Backtests"
   },
@@ -26,9 +30,5 @@
   {
     "path": "/dis-stock-price-returns-risk-backtests/",
     "title": "Disney (DIS) Stock Price, Returns, Risk & Backtests"
-  },
-  {
-    "path": "/cvx-stock-price-returns-risk-backtests/",
-    "title": "How did Chevron investors break even four years sooner?"
   }
 ]

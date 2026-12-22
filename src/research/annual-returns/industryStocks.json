@@ -322,5 +322,59 @@
       ]
     ],
     "weightsAsOf": "2026-12-21"
+  },
+  {
+    "ticker": "AVGO",
+    "name": "Broadcom",
+    "stockStart": "2009-08-06",
+    "commonStart": "2011-12-20",
+    "peers": [
+      "SPY",
+      "QQQ",
+      "SMH",
+      "SOXX",
+      "XLK",
+      "XSD"
+    ],
+    "fundLabels": [
+      "VanEck semiconductors",
+      "iShares semiconductors",
+      "S&P 500 technology",
+      "S&P semiconductors"
+    ],
+    "sector": "technology",
+    "weights": {
+      "XLK": 6.174945,
+      "SPYG": 6.161886,
+      "SPYX": 3.086489,
+      "XSD": 3.049393,
+      "SPY": 3.01434,
+      "SPYM": 3.009607,
+      "SPTM": 2.785441,
+      "QUS": 2.448839,
+      "SPGM": 1.642717,
+      "DGT": 0.764104
+    },
+    "issuer": "https://investors.broadcom.com/company-information/faqs",
+    "overview": "designs semiconductors and develops infrastructure software. AVGO traded as Avago Technologies until the 2016 merger.",
+    "angle": "Compare Broadcom with three semiconductor funds (SMH, SOXX and XSD) and the technology sector (XLK). The comparison starts at SMH’s inception.",
+    "title": "Broadcom (AVGO) Stock Price, Returns, Risk & Backtests",
+    "question": "Broadcom or SMH? The answer changed between years five and ten.",
+    "summary": "A $10,000 investment in Broadcom trailed SMH after five years and grew to $314,594 after ten. Compare AVGO returns, risk and drawdowns with six ETFs.",
+    "hook": "Broadcom vs. SMH over five and ten years",
+    "alt": "After the 2016 merger, $10,000 grew to $39,894 in AVGO versus $50,223 in SMH at five years. At ten years AVGO reached $314,594, SMH $179,349 and SPY $42,371 with dividends reinvested.",
+    "films": [
+      [
+        "pU2HhJ3jCts",
+        "Broadcom’s work with OpenAI",
+        "Broadcom CEO Hock Tan discusses the OpenAI deal and competition with CNBC’s Jim Cramer."
+      ],
+      [
+        "xuqUbZwAum4",
+        "How Broadcom works with large cloud providers",
+        "In September 2024, Hock Tan spoke to CNBC about demand for AI chips and Broadcom’s quarterly results."
+      ]
+    ],
+    "weightsAsOf": "2026-12-21"
   }
 ]

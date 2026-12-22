@@ -1,4 +1,9 @@
 {
+  "/avgo-stock-price-returns-risk-backtests/": {
+    "homepagePlacement": "regular",
+    "image": "/images/social/avgo-study-og.png",
+    "socialImageAlt": "After the 2016 merger, $10,000 grew to $39,894 in AVGO versus $50,223 in SMH at five years. At ten years AVGO reached $314,594, SMH $179,349 and SPY $42,371 with dividends reinvested."
+  },
   "/v-stock-price-returns-risk-backtests/": {
     "homepagePlacement": "regular",
     "image": "/images/social/v-study-og.png",

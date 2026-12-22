@@ -1,0 +1,317 @@
+{
+  "dataset": "Broadcom price return and total return",
+  "ticker": "AVGO",
+  "start_year": 2010,
+  "end_year": 2026,
+  "current_year_is_ytd": true,
+  "data": [
+    {
+      "year": 2010,
+      "price_return": 55.3308,
+      "total_return": 55.7437,
+      "is_ytd": false,
+      "data_through": "2010-12-31",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2011,
+      "price_return": 1.5839,
+      "total_return": 2.8528,
+      "is_ytd": false,
+      "data_through": "2011-12-30",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2012,
+      "price_return": 9.6674,
+      "total_return": 11.5923,
+      "is_ytd": false,
+      "data_through": "2012-12-31",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2013,
+      "price_return": 67.0774,
+      "total_return": 70.7438,
+      "is_ytd": false,
+      "data_through": "2013-12-31",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2014,
+      "price_return": 90.2231,
+      "total_return": 93.2169,
+      "is_ytd": false,
+      "data_through": "2014-12-31",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2015,
+      "price_return": 44.2986,
+      "total_return": 46.037,
+      "is_ytd": false,
+      "data_through": "2015-12-31",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2016,
+      "price_return": 21.7844,
+      "total_return": 23.6456,
+      "is_ytd": false,
+      "data_through": "2016-12-30",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2017,
+      "price_return": 45.3301,
+      "total_return": 48.1861,
+      "is_ytd": false,
+      "data_through": "2017-12-29",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2018,
+      "price_return": -1.0199,
+      "total_return": 3.6219,
+      "is_ytd": false,
+      "data_through": "2018-12-31",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2019,
+      "price_return": 24.2803,
+      "total_return": 29.0517,
+      "is_ytd": false,
+      "data_through": "2019-12-31",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2020,
+      "price_return": 38.5514,
+      "total_return": 44.88,
+      "is_ytd": false,
+      "data_through": "2020-12-31",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2021,
+      "price_return": 51.9721,
+      "total_return": 56.4849,
+      "is_ytd": false,
+      "data_through": "2021-12-31",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2022,
+      "price_return": -15.9721,
+      "total_return": -13.2697,
+      "is_ytd": false,
+      "data_through": "2022-12-30",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2023,
+      "price_return": 99.6405,
+      "total_return": 104.1842,
+      "is_ytd": false,
+      "data_through": "2023-12-29",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2024,
+      "price_return": 107.6954,
+      "total_return": 110.4929,
+      "is_ytd": false,
+      "data_through": "2024-12-31",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2025,
+      "price_return": 49.284,
+      "total_return": 50.633,
+      "is_ytd": false,
+      "data_through": "2025-12-31",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2026,
+      "price_return": 15.5129,
+      "total_return": 16.3637,
+      "is_ytd": true,
+      "data_through": "2026-12-21",
+      "price_source": "Yahoo Finance AVGO Close",
+      "total_return_source": "Yahoo Finance AVGO Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    }
+  ],
+  "real": [
+    {
+      "year": 2010,
+      "partial": false,
+      "date": "2010-12-31",
+      "realPrice": 53.0417,
+      "real": 53.4485,
+      "inflation": 1.4957
+    },
+    {
+      "year": 2011,
+      "partial": false,
+      "date": "2011-12-30",
+      "realPrice": -1.3388,
+      "real": -0.1064,
+      "inflation": 2.9624
+    },
+    {
+      "year": 2012,
+      "partial": false,
+      "date": "2012-12-31",
+      "realPrice": 7.7907,
+      "real": 9.6827,
+      "inflation": 1.741
+    },
+    {
+      "year": 2013,
+      "partial": false,
+      "date": "2013-12-31",
+      "realPrice": 64.6055,
+      "real": 68.2176,
+      "inflation": 1.5017
+    },
+    {
+      "year": 2014,
+      "partial": false,
+      "date": "2014-12-31",
+      "realPrice": 88.7949,
+      "real": 91.7662,
+      "inflation": 0.7565
+    },
+    {
+      "year": 2015,
+      "partial": false,
+      "date": "2015-12-31",
+      "realPrice": 43.2536,
+      "real": 44.9794,
+      "inflation": 0.7295
+    },
+    {
+      "year": 2016,
+      "partial": false,
+      "date": "2016-12-30",
+      "realPrice": 19.3091,
+      "real": 21.1326,
+      "inflation": 2.0746
+    },
+    {
+      "year": 2017,
+      "partial": false,
+      "date": "2017-12-29",
+      "realPrice": 42.3283,
+      "real": 45.1253,
+      "inflation": 2.1091
+    },
+    {
+      "year": 2018,
+      "partial": false,
+      "date": "2018-12-31",
+      "realPrice": -2.8751,
+      "real": 1.6797,
+      "inflation": 1.9102
+    },
+    {
+      "year": 2019,
+      "partial": false,
+      "date": "2019-12-31",
+      "realPrice": 21.5038,
+      "real": 26.1685,
+      "inflation": 2.2851
+    },
+    {
+      "year": 2020,
+      "partial": false,
+      "date": "2020-12-31",
+      "realPrice": 36.6896,
+      "real": 42.9333,
+      "inflation": 1.362
+    },
+    {
+      "year": 2021,
+      "partial": false,
+      "date": "2021-12-31",
+      "realPrice": 41.9817,
+      "real": 46.1978,
+      "inflation": 7.0364
+    },
+    {
+      "year": 2022,
+      "partial": false,
+      "date": "2022-12-30",
+      "realPrice": -21.0668,
+      "real": -18.5282,
+      "inflation": 6.4544
+    },
+    {
+      "year": 2023,
+      "partial": false,
+      "date": "2023-12-29",
+      "realPrice": 93.1654,
+      "real": 97.5617,
+      "inflation": 3.3521
+    },
+    {
+      "year": 2024,
+      "partial": false,
+      "date": "2024-12-31",
+      "realPrice": 101.8654,
+      "real": 104.5844,
+      "inflation": 2.8881
+    },
+    {
+      "year": 2025,
+      "partial": false,
+      "date": "2025-12-31",
+      "realPrice": 45.3917,
+      "real": 46.7055,
+      "inflation": 2.6771
+    },
+    {
+      "year": 2026,
+      "partial": true,
+      "date": "2026-11-30",
+      "realPrice": -9.6409,
+      "real": -9.1429,
+      "inflation": 3.6988
+    }
+  ]
+}

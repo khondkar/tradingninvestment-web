@@ -331,7 +331,7 @@ const companySectors: Record<string, string> = {
   DIS: 'communication-services', CVX: 'energy', UNH: 'health-care',
   BA: 'industrials',
   CAT: 'industrials',
-  AAPL: 'technology', MSFT: 'technology', NVDA: 'technology', CRM: 'technology',
+  AAPL: 'technology', MSFT: 'technology', NVDA: 'technology', AVGO: 'technology', CRM: 'technology',
   HD: 'consumer-discretionary', AMZN: 'consumer-discretionary', TSLA: 'consumer-discretionary', NKE: 'consumer-discretionary',
   GOOGL: 'communication-services', GOOG: 'communication-services',
   V: 'financials', GS: 'financials', BRKB: 'financials', 'BRK.B': 'financials', 'BRK-B': 'financials',
@@ -406,7 +406,7 @@ for (const hub of [...researchHubs]) {
     hub.view = 'company'; hub.symbol = stockItems.find((item) => hub.path === `/research/stocks/${item.symbol.toLowerCase()}/`)?.symbol
     hub.sector = hub.symbol ? companySectors[hub.symbol.toUpperCase()] : undefined
     // Open the stock's research cards without an intermediate topic menu.
-    if (hub.symbol && ['V', 'HD', 'KO', 'DIS', 'UNH', 'CVX', 'NVDA'].includes(hub.symbol)) hub.view = 'studies'
+    if (hub.symbol && ['AVGO', 'V', 'HD', 'KO', 'DIS', 'UNH', 'CVX', 'NVDA'].includes(hub.symbol)) hub.view = 'studies'
     // Keep both existing NVIDIA topic URLs available when showing its study cards directly.
     if (hub.view === 'company' || hub.symbol === 'NVDA') topicHubs(hub, getHubItems(hub))
   } else if (hub.path.startsWith('/research/indexes/')) {

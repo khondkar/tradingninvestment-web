@@ -113,6 +113,28 @@ Data license: https://tradingninvestment.com/research-license/
 Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. https://tradingninvestment.com/ba-stock-price-returns-risk-backtests/#ba-trading-lab
 Compare BA with SPY, DIA, XLI, ITA, XAR and PPA on matched dates. https://tradingninvestment.com/ba-stock-price-returns-risk-backtests/#ba-compare
 
+## Broadcom (AVGO) Stock Price, Returns, Risk & Backtests
+
+URL: https://tradingninvestment.com/avgo-stock-price-returns-risk-backtests/
+Type: annual
+Subject: Broadcom
+Symbol: AVGO
+Description: A $10,000 investment in Broadcom trailed SMH after five years and grew to $314,594 after ten. Compare AVGO returns, risk and drawdowns with six ETFs.
+Research updated 2026-12-22. Strategy examples use market data through 2026-12-21.
+Strategy Lab: https://tradingninvestment.com/avgo-stock-price-returns-risk-backtests/#avgo-strategy-lab
+Split-adjusted closes since 2009-08-06. Annual returns since 2010. Backtests exclude commissions, spreads and taxes.
+Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across AVGO, QQQ, SPY and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
+Worked examples: https://tradingninvestment.com/avgo-stock-price-returns-risk-backtests/#avgo-strategy-examples
+Author: Kamal Khondkar (https://tradingninvestment.com/about/#kamal-khondkar)
+AVGO closed at $399.79 on 2026-12-21. 2026 YTD price return 15.51%, total return 16.36%. Inflation-adjusted total return for 2026 through 2026-11-30 was -9.14%. https://tradingninvestment.com/avgo-stock-price-returns-risk-backtests/#avgo-data
+Avago and Broadcom completed their merger on Feb 1, 2016. A $10,000 investment in AVGO at that close grew to $39,894 in five years. The same investment in the VanEck Semiconductor ETF (SMH) reached $50,223. By Feb 2, 2026, the first trading day after the tenth anniversary, AVGO had grown to $314,594 and SMH to $179,349. The largest drawdown in those ten years came in 2020. The Broadcom investment fell 48.30%, from $26,541 on Feb 12, 2020 to $13,722 on Mar 18, 2020. It first recovered that high on Jul 6, 2020. A sale at the low would have left the investor with less than half the five-year balance. https://tradingninvestment.com/avgo-stock-price-returns-risk-backtests/#avgo-study
+AVGO weights in 10 ETFs as of 2026-12-21 (State Street): XLK 6.17%, SPYG 6.16%, SPYX 3.09%, XSD 3.05%, SPY 3.01%, SPYM 3.01%, SPTM 2.79%, QUS 2.45%, SPGM 1.64%, DGT 0.76%. https://tradingninvestment.com/avgo-stock-price-returns-risk-backtests/#avgo-holdings
+Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. https://tradingninvestment.com/avgo-stock-price-returns-risk-backtests/#avgo-trading-lab
+Compare AVGO, SPY, QQQ, SMH, SOXX, XLK, XSD from 2011-12-20 through 2026-12-21. https://tradingninvestment.com/avgo-stock-price-returns-risk-backtests/#avgo-compare
+Annual returns CSV (percentages with separate CPI dates): https://tradingninvestment.com/data/avgo-annual-returns.csv
+Daily adjusted closes CSV (USD): https://tradingninvestment.com/data/avgo-comparison.csv
+Data license: https://tradingninvestment.com/research-license/
+
 ## Caterpillar (CAT) Stock Price, Returns, Risk & Backtests
 
 URL: https://tradingninvestment.com/cat-stock-price-returns-risk-backtests/

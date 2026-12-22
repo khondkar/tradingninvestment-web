@@ -39,6 +39,9 @@ import koCloses from "../../data/market/ko/daily.csv?raw"
 import vAnnualReturns from "../../data/charts/vAnnualReturns.json"
 import vReturnMethods from "../../data/charts/vReturnMethods.json"
 import vCloses from "../../data/market/v/daily.csv?raw"
+import avgoAnnualReturns from "../../data/charts/avgoAnnualReturns.json"
+import avgoReturnMethods from "../../data/charts/avgoReturnMethods.json"
+import avgoCloses from "../../data/market/avgo/daily.csv?raw"
 import hdAnnualReturns from "../../data/charts/hdAnnualReturns.json"
 import hdReturnMethods from "../../data/charts/hdReturnMethods.json"
 import hdCloses from "../../data/market/hd/daily.csv?raw"
@@ -196,6 +199,11 @@ export const stockResearchDataRegistry:
       annualReturns: vAnnualReturns as AnnualReturnsPageData,
       study: stockStudy(vCloses, vReturnMethods, vAnnualReturns),
       returnMethods: vReturnMethods.data,
+    },
+    AVGO: {
+      annualReturns: avgoAnnualReturns as AnnualReturnsPageData,
+      study: stockStudy(avgoCloses, avgoReturnMethods, avgoAnnualReturns),
+      returnMethods: avgoReturnMethods.data,
     },
     HD: {
       annualReturns: hdAnnualReturns as AnnualReturnsPageData,

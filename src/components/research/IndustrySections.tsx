@@ -1,6 +1,7 @@
 import {useState} from 'react'
 import {cash,day,change} from '../../research/industryCase'
 import type {IndustryStudy} from '../../research/industryStudy'
+import nasdaq from '../../data/market/nasdaq/holdings.json'
 import dow from '../../data/market/dow/holdings.json'
 import {marketCapVideoUrl,marketCapEmbedUrl,marketCapPublication} from '../../research/market-cap-towers/publication'
 import {createStockPanels} from './StockBoardPanels'
@@ -10,13 +11,17 @@ export function industrySections(r:IndustryStudy){
   const {profile,key,symbol,market,stock,comparison,benchmarks}=r
   const image='/images/social/'+key+'-study-og.png'
   const funds=Object.entries(profile.weights).filter((p):p is [string,number]=>typeof p[1]==='number')
+  const index=symbol==='AVGO'?nasdaq:dow
+  const indexRow=index.holdings.find(row=>row.ticker===symbol)
+  if(!indexRow)throw Error('Missing index holding for '+symbol)
   const holdings=[
     ...funds.map(([name,weight])=>({name,weight,date:profile.weightsAsOf,
       path:'https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/holdings-daily-us-en-'+name.toLowerCase()+'.xlsx'})),
-    {name:'Dow Jones',weight:dow.holdings.find(row=>row.ticker===symbol)!.weight,date:dow.asOf,path:'/stock-market-historical-returns/#dow-holdings'},
+    {name:symbol==='AVGO'?'Nasdaq Composite':'Dow Jones',weight:indexRow.weight,date:index.asOf,
+      path:symbol==='AVGO'?'/nasdaq-historical-annual-returns/#nasdaq-holdings':'/stock-market-historical-returns/#dow-holdings'},
   ]
   const {Holdings}=createStockPanels({
-    assets:[key,'dia','spy'],company:profile.name,market,stock,holdings,funds:funds.map(([name])=>name),
+    assets:[key,profile.peers[1].toLowerCase(),'spy'],company:profile.name,market,stock,holdings,funds:funds.map(([name])=>name),
     holdingNote:'The 10 ETF weights come from State Street. Each fund link downloads its latest holdings, which may differ from this snapshot.',
     videos:[],comparisonNote:'',
   })
@@ -40,7 +45,7 @@ export function industrySections(r:IndustryStudy){
     return <section id={key+'-compare'} aria-label={profile.name+' and six ETFs'}>
       <PerformanceComparison dataset={comparison} defaults={benchmarks} id={key+'-etfs'} prefix={key} symbol={symbol}
         title={profile.name+' vs. six ETFs'}
-        introduction={'Start with the S&P 500 (SPY) and Dow (DIA). '+profile.angle}
+        introduction={'Start with the S&P 500 (SPY) and '+(profile.peers[1]==='QQQ'?'Nasdaq-100 (QQQ). ':'Dow (DIA). ')+profile.angle}
         growthNote={'Prices reflect reinvested dividends. Some funds also own '+profile.name+' shares.'}
         downloads={(custom,through)=><>
           <div className="tni-nasdaq-downloads">
@@ -57,7 +62,7 @@ export function industrySections(r:IndustryStudy){
 export function IndustryStory({research:r}:{research:IndustryStudy}){
   const {symbol,profile,story,key}=r
   const {first,pivot,last,path}=story
-  const compareFunds=symbol==='UNH'||symbol==='DIS'||symbol==='HD'||symbol==='V'
+  const compareFunds=symbol!=='KO'&&symbol!=='CVX'
   const [index,pick]=useState(symbol==='CVX'||symbol==='UNH'?path.findIndex(p=>p===pivot):path.length-1)
   const selected=path[index]
   const columns=compareFunds?[symbol,profile.peers[2],'SPY']:['Price only','Reinvested']
@@ -65,6 +70,7 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
     [cash(row.priceValue),cash(row.totalValue)]
   const recoveries='recoveries' in story?story.recoveries??[]:[]
   const labels={
+    AVGO:['Merger close','2020 peak','2020 low','Recovery','Five years','Ten years'],
     V:['First close','One year','Five years','Ten years'],
     HD:['2007 peak','2009 low',...recoveries.map(({asset})=>asset+' recovery'),'Five years'],
     KO:['1998 high','Reinvested recovery','Price recovery','20 years'],
@@ -72,7 +78,7 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
     UNH:['2024 high','2025 low','Year-end'],
     CVX:['2014 high','Reinvested','Price recovery'],
   }[symbol]
-  const points='fifth' in story&&story.fifth?[first,pivot,story.fifth,last]:symbol==='KO'?[first,pivot,story.recovered,last]:[first,pivot,...recoveries.map(r=>r.point),last]
+  const points='milestones' in story&&story.milestones?story.milestones:'fifth' in story&&story.fifth?[first,pivot,story.fifth,last]:symbol==='KO'?[first,pivot,story.recovered,last]:[first,pivot,...recoveries.map(r=>r.point),last]
   const anchor=key+'-study'
   return <section className="tq-library" id={anchor}>
     <h2>{profile.question}</h2>
@@ -87,9 +93,10 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
           {values(row).map((v,i)=><td key={columns[i]}>{v}</td>)}
         </tr>)}</tbody>
       </table>
-      <figcaption className="tq-muted">{compareFunds?'All balances reinvest dividends.':'Price only excludes dividends. Reinvested uses the dividend-adjusted close.'} Fractional shares, no new deposits, taxes or trading costs. {symbol==='V'?'All three investments start at the market close. The IPO offer price was available only to investors who received an allocation.':symbol==='HD'?'The peak and low refer to the S&P 500 and were chosen in hindsight. Each recovery marks the first close back at $10,000 or more after the index low.':'We selected the highs and lows in hindsight.'}</figcaption>
+      <figcaption className="tq-muted">{compareFunds?'All balances reinvest dividends.':'Price only excludes dividends. Reinvested uses the dividend-adjusted close.'} Fractional shares, no new deposits, taxes or trading costs. {symbol==='AVGO'?'The 2020 dates mark the largest AVGO drawdown in this period and the first close back at its previous high.':symbol==='V'?'All three investments start at the market close. The IPO offer price was available only to investors who received an allocation.':symbol==='HD'?'The peak and low refer to the S&P 500 and were chosen in hindsight. Each recovery marks the first close back at $10,000 or more after the index low.':'We selected the highs and lows in hindsight.'}</figcaption>
     </figure>
     <p>{story.insight}</p>
+    {symbol==='AVGO'&&<p className="tq-muted">The AVGO series starts with <a href="https://www.sec.gov/Archives/edgar/data/1441634/000119312509253349/d10k.htm">Avago Technologies in August 2009</a>. At the <a href="https://www.sec.gov/Archives/edgar/data/1649338/000164933816000151/avgo-10302016x10k.htm">2016 merger</a>, Avago investors received one Broadcom share for each Avago share. The former Broadcom Corporation traded separately as BRCM. The six-fund comparison begins with <a href="https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/overview/">SMH’s inception</a>.</p>}
     <div style={{borderBlock:'1px solid #cad8dc',paddingBlock:'1rem'}}>
       <label htmlFor={anchor+'-date'}><strong>Move the end date</strong></label>
       <p>The purchase stays fixed at {day(first.date)}. See the balance on each trading day.</p>

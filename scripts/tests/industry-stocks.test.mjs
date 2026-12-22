@@ -461,3 +461,82 @@ test('V has a standard headline, first-decade chart, labs and a research card in
     assert.ok(list.includes('href="/research/stocks/v/?from='+encodeURIComponent(route)+'"'),route)
   }
 })
+
+test('AVGO tracks Avago history, merger anniversaries and the deepest reinvested loss from the same prices',async()=>{
+  const {default:r}=await load('research/avgoStudy.ts')
+  const {first,pivot,last,path,milestones}=r.story
+  assert.deepEqual(r.symbols,['AVGO','QQQ','SPY'])
+  assert.deepEqual(r.riskOrder,['spy','qqq','avgo'])
+  assert.equal(r.stock[0].date,'2009-08-06')
+  assert.equal(r.comparison.first_date,'2011-12-20')
+  assert.equal(r.market.rows[0].date,r.comparison.first_date)
+  assert.deepEqual(r.benchmarks.map(f=>f.ticker),['AVGO','SPY','QQQ','SMH','SOXX','XLK','XSD'])
+  const source=r.comparison.data.filter(row=>row.date>='2016-02-01'&&row.date<='2026-02-02')
+  assert.equal(path.length,source.length)
+  for(const [j,row] of source.entries()){
+    assert.equal(path[j].date,row.date)
+    for(const [asset,field] of [['avgo','totalValue'],['smh','sectorValue'],['spy','marketValue']]){
+      assert.ok(Math.abs(10000*row[asset]/source[0][asset]-path[j][field])<1e-6)
+    }
+  }
+  assert.deepEqual(milestones.map(p=>p.date),['2016-02-01','2020-02-12','2020-03-18','2020-07-06','2021-02-01','2026-02-02'])
+  const [,peak,low,recovery]=milestones
+  let high=0,loss=0
+  for(const row of source){high=Math.max(high,row.avgo);loss=Math.max(loss,1-row.avgo/high)}
+  assert.ok(Math.abs(loss-(1-low.totalValue/peak.totalValue))<1e-9)
+  assert.equal(path.find(row=>row.date>low.date&&row.totalValue>=peak.totalValue).date,recovery.date)
+  assert.deepEqual([first,pivot,last].map(row=>[row.totalValue,row.marketValue,row.sectorValue].map(Math.round)),[
+    [10000,10000,10000],[39894,21398,50223],[314594,42371,179349],
+  ])
+  assert.equal(read('public/data/avgo-comparison.csv'),read('src/data/market/avgo/peers.csv'))
+  assert.equal(json('src/performance/generated/avgo-examples.json').through,r.comparison.through)
+  for(const period of r.periods){
+    assert.ok(period.from>=r.profile.stockStart&&period.to<'2010-01-01'&&period.to>period.from)
+    assert.ok(r.earlyInvestment(period,10000).ending>0)
+  }
+  assert.ok(tradingRanges(r.stock.map(p=>[p.date,p.price]),read('src/data/market/avgo/ranges.csv')).at(-1).atr>0)
+  const report=compareAssets(r.comparison.data,r.benchmarks.map(f=>f.key),r.comparison.first_date,r.comparison.through,10000)
+  for(const [i,symbol] of r.symbols.entries()){
+    const result=replay(r.market.sessions,{mix:[0,1,2,3].map(j=>i===j?100:0),start:10000,deposit:0,every:1},false)
+    const fund=report.funds.find(f=>f.symbol===symbol)
+    assert.ok(Math.abs(fund.value-result.balance)<.001)
+  }
+})
+
+test('AVGO has a standard headline, merger chart, labs and a research card in all five directories',async()=>{
+  const {default:r}=await load('research/avgoStudy.ts')
+  const {default:Broadcom}=await load('pages/AVGOReturnsPage.tsx')
+  const {getHub,getHubItems,researchItems}=await load('research/discovery.ts')
+  const {CompanyDirectory}=await load('components/research/ResearchExperience.tsx')
+  const entry=industryConfig('AVGO')
+  const data=json('src/performance/generated/stock-AVGO.json')
+  const markup=renderToStaticMarkup(React.createElement(Broadcom,{config:entry,dataset:data.annualReturns,returnMethodsData:data.returnMethods,study:data.study}))
+  assert.equal(entry.canonicalPath,'/avgo-stock-price-returns-risk-backtests/')
+  const title='Broadcom (AVGO) Stock Price, Returns, Risk & Backtests'
+  assert.equal(entry.seo.title,title)
+  assert.equal(researchItems.find(item=>item.path===entry.canonicalPath)?.title,title)
+  assert.ok(markup.includes('>'+title.replace('&','&amp;')+'</h1>'))
+  assert.ok(markup.includes('>'+r.profile.question+'</h2>'))
+  assert.ok(markup.includes('Nasdaq Composite')&&markup.includes('QQQ and SPY')&&markup.includes('BRCM'))
+  assert.ok(!markup.includes('DIA and SPY'))
+  assert.ok(!getHubItems(getHub('/research/indexes/dow/companies/')).some(item=>item.symbol==='AVGO'))
+  const cover=json('src/research/publication-settings.json')[entry.canonicalPath]
+  assert.equal(cover.image,entry.seo.socialImage)
+  assert.equal(cover.socialImageAlt,r.profile.alt)
+  assert.ok(markup.includes('src="'+cover.image+'"'))
+  const svg=industryCard(r)
+  for(const label of ['$39,894','$50,223','$314,594','$179,349','$42,371']){
+    assert.ok(svg.includes(label)&&markup.includes(label),label)
+  }
+  for(const [,id] of markup.matchAll(/href="#([^"]+)"/g))assert.ok(markup.includes('id="'+id+'"'),id)
+  for(const label of ['SPY, QQQ, SMH, SOXX, XLK, XSD','AVGO Strategy Lab examples','TNI Mini Lab','AVGO annual returns since 2010','id="avgo-study-date"','id="avgo-trading-lab"','id="avgo-recovery"'])assert.ok(markup.includes(label),label)
+  for(const label of ['Merger close','2020 peak','2020 low','Five years','Ten years'])assert.ok(markup.includes('>'+label+'</button>'))
+  assert.equal(markup.match(/prediction-lab\?ticker=AVGO/g)?.length,2)
+  assert.equal((markup.match(/holdings-daily-us-en-/g)||[]).length,10)
+  assert.equal(getHub('/research/stocks/avgo/').view,'studies')
+  for(const route of ['/research/stocks/',...['nasdaq','sp-500'].flatMap(index=>['companies/','sectors/technology/'].map(sub=>'/research/indexes/'+index+'/'+sub))]){
+    const items=getHubItems(getHub(route))
+    const list=renderToStaticMarkup(React.createElement(CompanyDirectory,{items,context:route,query:'AVGO'}))
+    assert.ok(list.includes('href="/research/stocks/avgo/?from='+encodeURIComponent(route)+'"'),route)
+  }
+})
