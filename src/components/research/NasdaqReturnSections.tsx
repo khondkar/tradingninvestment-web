@@ -14,6 +14,9 @@ import SoxlDownloads from './SoxlDownloads'
 import { declineDownloads, MarketTools } from './MarketTools'
 import styles from './NasdaqDistribution.css?raw'
 
+const NasdaqStrategyLab = lazy(() => import('./NasdaqStrategyLab').catch(() => ({
+  default: () => <p role="alert">Strategy Lab could not load. <button type="button" onClick={() => window.location.reload()}>Reload to retry</button>.</p>,
+})))
 const NasdaqRisk = lazy(() => import('./NasdaqRisk'))
 const ids = sectionIds('nasdaq')
 const {risk} = series
@@ -89,13 +92,15 @@ function Basis({view}: {view: 'drawdown' | 'recovery'}) {
 
 const shared = {risk, prefix:'nasdaq', name:'Nasdaq Composite', shortName:'Nasdaq', downloads} as const
 export default function NasdaqReturnSections({children}: {children?:ReactNode}) {
+  const [labOpened, setLabOpened] = useState(false)
   const ytd = prices.current_year
   const [range,setRange] = useState<PairRange>('1Y')
   return <>
     <MarketTools />
     <div className="dow-adjust dow-holdings-first dow-nasdaq-tabs">
     <style>{styles}</style>
-    <IndexNavigation prefix="nasdaq" name="Nasdaq Composite" holdings risk compare="Dow · S&amp;P 500" />
+    <IndexNavigation prefix="nasdaq" name="Nasdaq Composite" holdings risk compare="Dow · S&amp;P 500"
+      onSection={id => { if (id === 'nasdaq-strategy-lab') setLabOpened(true) }} />
       <aside className="dow-price-snapshot" aria-label="Nasdaq Composite closing price">
         <strong>Nasdaq close · {risk.currentClose.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} · {ytd ? pct(ytd.return_pct)+' YTD' : pct(prices.data.at(-1)?.value)+' in '+prices.summary.end_year}</strong>
         <span>Market close on <time dateTime={risk.through}>{risk.through}</time> · <a href={historyUrl}>Yahoo Finance</a></span>
@@ -115,6 +120,12 @@ export default function NasdaqReturnSections({children}: {children?:ReactNode}) 
     <IndexDrawdown {...shared} basis={<Basis view="drawdown" />} />
     <IndexRecovery {...shared} basis={<Basis view="recovery" />} />
     <NasdaqComparison range={range} setRange={setRange} />
+    <section id="nasdaq-strategy-lab" className="dow-adjust-panel" aria-label="Nasdaq Strategy Lab">
+      <span id="nasdaq-custom-backtest" />
+      {labOpened ? <Suspense fallback={<span role="status">Loading Nasdaq strategies…</span>}>
+        <NasdaqStrategyLab />
+      </Suspense> : <p>Nasdaq Strategy Lab uses JavaScript to explore pre-2010 history, backtest index allocations or up to 10 custom tickers, run Monte Carlo simulations and optimize portfolio weights.</p>}
+    </section>
     </div>
   </>
 }

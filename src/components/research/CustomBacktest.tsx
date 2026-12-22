@@ -12,15 +12,15 @@ import StrategyChart from './StrategyChart'
 import styles from './CustomBacktest.css?raw'
 
 function initial(symbol:string):CustomPlan {
-  const benchmark=['CVX','UNH','BA','WMT'].includes(symbol)?'SPY':symbol==='CAT'?'DIA':'QQQ'
+  const benchmark=['CVX','UNH','BA','WMT','XCMP'].includes(symbol)?'SPY':symbol==='CAT'?'DIA':'QQQ'
   return {start:'10000',deposit:'500',every:1,benchmark,
     positions:[{ticker:symbol,weight:'40'},{ticker:benchmark,weight:'60'}]}
 }
 const label=(t:string)=>t==='CASH'?'Cash · 3M Treasury':t==='USD'?'USD · Ultra Semiconductors':t
 const message=(error:unknown)=>error instanceof Error?error.message:'Could not run this portfolio.'
-type Props={symbol:string,active:boolean}
+type Props={symbol:string,active:boolean,indexSeries?:HistorySeries}
 
-export default function CustomBacktest({symbol,active}:Props){
+export default function CustomBacktest({symbol,active,indexSeries}:Props){
   const [plan,setPlan]=useState(()=>initial(symbol))
   const [range,setRange]=useState({from:labDefaults.from,to:''})
   const [info,setInfo]=useState<Library>()
@@ -28,12 +28,13 @@ export default function CustomBacktest({symbol,active}:Props){
   const [issue,setIssue]=useState('')
   const [fileMessage,setFileMessage]=useState('')
   const [retry,setRetry]=useState(0)
-  const [saved,setSaved]=useState<Record<string,HistorySeries>>({})
+  const [saved,setSaved]=useState<Record<string,HistorySeries>>(()=>indexSeries ? {[indexSeries.symbol]:indexSeries} : {})
   const {positions,benchmark}=plan
   const selected=[...new Set([...positions.map(p=>p.ticker),benchmark].filter(Boolean))]
   const key=selected.join('|')
   const localNames=local.map(s=>s.symbol)
   const tickers=Object.keys(info?.library??{}).sort()
+  if(indexSeries && !tickers.includes(indexSeries.symbol))tickers.unshift(indexSeries.symbol)
   const weights=positions.reduce((n,p)=>n+(+p.weight||0),0)
   const validSum=Math.abs(weights-100)<1e-8
 
@@ -77,13 +78,13 @@ export default function CustomBacktest({symbol,active}:Props){
     changed({positions:positions.map((p,i)=>i===index?{...p,...patch}:p)})
   }
   function dates(ticker:string){
-    const s=local.find(s=>s.symbol===ticker)
+    const s=ticker===indexSeries?.symbol ? indexSeries : local.find(s=>s.symbol===ticker)
     return s?{from:s.levels[0][0],to:s.levels.at(-1)![0]}:info?.library[ticker]
   }
   const options=(holding?:number)=>[...localNames,...tickers]
     .filter(t=>holding===undefined||!positions.some((p,i)=>i!==holding&&p.ticker===t))
     .map(t=><option key={t} value={t}>
-      {label(t)}{localNames.includes(t)?' · CSV':''}
+      {label(t)}{indexSeries?.symbol===t?' · Nasdaq Composite total return':''}{localNames.includes(t)?' · CSV':''}
     </option>)
   const imported=selected.filter(t=>localNames.includes(t))
   const notes=[
@@ -115,6 +116,7 @@ export default function CustomBacktest({symbol,active}:Props){
   return <div className="cb">
     <style>{styles}</style>
     <div className="cb-head"><h3>Build your portfolio</h3><button type="button" onClick={reset}>Reset</button></div>
+    {indexSeries && <div className="tl-sub"><a href="https://fred.stlouisfed.org/series/NASDAQXCMP">XCMP</a> tracks the Nasdaq Composite with dividends reinvested. Custom tests use shared dates from the selected histories.</div>}
     {issue&&<><Warning message={issue}/><button type="button" onClick={()=>{setIssue('');setRetry(n=>n+1)}}>Retry</button></>}
     {!info&&!issue&&<p role="status">Loading the ticker list…</p>}
     {info&&<>

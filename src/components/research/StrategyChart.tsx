@@ -7,11 +7,18 @@ const short = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',not
 const colors=['#006d63','#5279b3','#b45415','#647488']
 const stamp=(s:string)=>/^\d{4}-/.test(s)?date(s):s
 
-function download(points:Mark[],labels:string[],file:string,notes:string,symbol:string){
-  const contents=sourceCsv([
+export function strategyCsv(points:Mark[],labels:string[],notes:string,symbol:string){
+  const page = symbol === 'Nasdaq' || symbol === 'XCMP'
+    ? 'nasdaq-historical-annual-returns'
+    : symbol.toLowerCase()+'-returns'
+  return sourceCsv([
     ['Date or step',...labels,'Setup'],
     ...points.map((p,i)=>[p.label,...p.values.map(v=>Number(v.toFixed(6))),i===0?notes:''])
-  ],symbol.toLowerCase()+'-returns')
+  ],page)
+}
+
+function download(points:Mark[],labels:string[],file:string,notes:string,symbol:string){
+  const contents=strategyCsv(points,labels,notes,symbol)
   const link=document.createElement('a')
   link.href=URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}))
   link.download='TNI-'+symbol+'-'+file+'.csv'

@@ -3,6 +3,7 @@ import { backtest, checkPlan, labDefaults, money, monthFactors, optimize, simula
 import {choices,fmt} from './portfolioSettings'
 import {Note,NumberInput,Sources,Summary,Warning} from './PortfolioControls'
 import CustomBacktest from './CustomBacktest'
+import type {HistorySeries} from '../../research/customPortfolio'
 import StrategyChart from './StrategyChart'
 import { date } from './IndexRiskSections'
 import css from './TqqqStrategyLab.css?raw'
@@ -20,9 +21,9 @@ const planFrom=(f:Fields):Plan=>{
 }
 
 type Range={from:string,to:string}
-type Universe={sessions:Day[], names:readonly [string,string,string,'Cash'], History:ComponentType<{active:boolean}>, source:ReactNode}
+type Universe={sessions:Day[], names:readonly [string,string,string,'Cash'], History:ComponentType<{active:boolean}>, source:ReactNode, indexSeries?:HistorySeries, sampleNote?:string}
 // Each route creates one stable set of controls, bound to its own matched market history.
-export function createPortfolioLab({sessions,names,History,source}:Universe){
+export function createPortfolioLab({sessions,names,History,source,indexSeries,sampleNote}:Universe){
   const data={first_date:sessions[0].date,through:sessions.at(-1)!.date}
   const months=monthFactors(sessions)
   const mixLabel=(w:Mix)=>w.map((weight,i)=>weight?weight+'% '+names[i]:'').filter(Boolean).join(' · ')
@@ -122,7 +123,7 @@ export function createPortfolioLab({sessions,names,History,source}:Universe){
       <div className="tl-sub">{simulation.count.toLocaleString('en-US')} hypothetical paths · Shared history since {data.first_date.slice(0,4)}</div>
       {result?<>
         <Summary items={[['10th percentile',money(result.final[1])],['Median ending',money(result.final[0])],['90th percentile',money(result.final[2])]]}/>
-        <Note><b>{result.below.toLocaleString('en-US')} of {result.count.toLocaleString('en-US')}</b> paths ended below the {money(result.paid)} invested. These scenarios reuse historical returns. They exclude the dot-com and 2008 crashes.</Note>
+        <Note><b>{result.below.toLocaleString('en-US')} of {result.count.toLocaleString('en-US')}</b> paths ended below the {money(result.paid)} invested. These scenarios reuse historical returns. {sampleNote ?? 'They exclude the dot-com and 2008 crashes.'}</Note>
         <StrategyChart symbol={names[0]} fan file="monte-carlo" labels={['Median','10th','90th','Invested']} points={result.points}
           notes={settings(plan)+' | '+result.count+' paths | '+block+'-month blocks | seed '+seed+' | data through '+data.through}/>
       </>:<Warning message={error}/>}
@@ -207,7 +208,7 @@ export function createPortfolioLab({sessions,names,History,source}:Universe){
         <button type="button" aria-pressed={!custom} onClick={()=>setCustom(false)}>{names[0]} presets</button>
         <button type="button" aria-pressed={custom} onClick={()=>{setOpened(true);setCustom(true)}}>Custom tickers</button>
       </div>}
-      {opened&&<CustomBacktest symbol={names[0]} active={view===1&&custom}/>}
+      {opened&&<CustomBacktest symbol={indexSeries?.symbol ?? names[0]} indexSeries={indexSeries} active={view===1&&custom}/>}
       {((view===1&&!custom)||view===2)&&<>
         <h3>{view===1?'How would your mix have performed?':'How far apart could outcomes be?'}</h3>
         <EditMix fields={fields} update={setFields}>

@@ -27,12 +27,13 @@ const tabs = [
 
 export function IndexNavigation({prefix, name, holdings = false, risk, compare, video, onSection}: {onSection?:(id:string)=>void, prefix: string, name: string, holdings?: boolean, risk?: boolean, compare?: string, video?: string}) {
   const holdingsTab = { key: 'holdings', title: prefix === 'sqqq' ? 'Exposure' : 'Holdings', detail: prefix === 'sqqq' ? 'Holdings & test' : prefix === 'dow' ? 'All 30 stocks' : 'Top 10 stocks' } as const
-  const sections = {...sectionIds(prefix), holdings: prefix + '-holdings', risk: prefix + '-risk', compare: prefix + '-compare', video: prefix + '-video'}
+  const sections = {...sectionIds(prefix), holdings: prefix + '-holdings', risk: prefix + '-risk', compare: prefix + '-compare', video: prefix + '-video', strategy: prefix + '-strategy-lab'}
   const visibleTabs = [...(holdings ? [holdingsTab] : []), ...tabs.slice(0,3),
     ...(risk ? [{key:'risk' as const, title:'Risk', detail:'Volatility & ratios'}] : []),
     ...tabs.slice(3),
     ...(video ? [{key:'video' as const, title:'Video', detail:video}] : []),
-    ...(compare ? [{key:'compare' as const, title:'Compare', detail:compare}] : [])]
+    ...(compare ? [{key:'compare' as const, title:'Compare', detail:compare}] : []),
+    ...(prefix === 'nasdaq' ? [{key:'strategy' as const, title:'Strategy Lab', detail:'Backtest · Monte Carlo · Optimizer'}] : [])]
   const defaultId = holdings && prefix !== 'nasdaq' && prefix !== 'dow' ? sections.holdings : sections.price
   const [activeId, setActiveId] = useState(defaultId)
   const quick=useResearchTabs(setActiveId,activeId)

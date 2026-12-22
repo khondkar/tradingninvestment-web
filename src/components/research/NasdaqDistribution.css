@@ -73,3 +73,15 @@
 @container dow-article (max-width:27rem) {
   .dow-nasdaq-tabs > section { scroll-margin-top:535px; }
 }
+
+#nasdaq-return-measures a[href="#nasdaq-strategy-lab"] {
+  grid-column: 1 / -1;
+  --method-tint: #e1f6ef;
+  --method-ink: #075648;
+}
+@container dow-article (min-width:64rem) {
+  #nasdaq-return-measures { grid-template-columns:repeat(8,minmax(0,1fr)) minmax(8rem,1.25fr) }
+  #nasdaq-return-measures a[href="#nasdaq-strategy-lab"] { grid-column:auto }
+}
+#nasdaq-strategy-lab { max-width:100%; min-width:0 }
+#nasdaq-strategy-lab .tl-notes p { font-size:inherit; line-height:inherit; margin:8px 0 }
