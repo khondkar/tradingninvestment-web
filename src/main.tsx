@@ -6,7 +6,10 @@ import './components/research/ArticleProse.css'
 import App, { prepareApp } from './App.tsx'
 
 async function start() {
-  if (import.meta.env.DEV) await import('./site-search-entry')
+  if (import.meta.env.DEV && (window.location.pathname !== '/' ||
+      ['articles','about'].includes(new URLSearchParams(window.location.search).get('page') || ''))) {
+    await import('./site-search-entry')
+  }
   const container = document.getElementById('root')!
   // Let the browser paint the fully styled server-rendered homepage before
   // hydration competes for the main thread. No idle timeout or interaction gate.

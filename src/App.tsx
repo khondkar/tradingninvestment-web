@@ -5,7 +5,7 @@ import ScannerLinks from './components/market/ScannerLinks'
 let fundedRoutes: { path: string }[] = []
 import TradingLinks from './components/trading/TradingLinks'
 import tradingRoutes from './components/trading/routes.json'
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 const ArticlesPage = lazy(() => import('./pages/ArticlesPage'))
 import { publishedAnnualReturnsResearchRegistry } from './research/annual-returns/registry'
 import { getStockResearchData } from './performance/researchData'
@@ -283,6 +283,20 @@ function Header({
   setPage: (page: PageName) => void
 }) {
   const isHome = (pathname.replace(/\/+$/, '') || '/') === '/' && page === 'research'
+  const header = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const dismiss = (event: Event) => {
+      for (const menu of header.current?.querySelectorAll<HTMLDetailsElement>('.tni-mobile-menu[open],.tni-market-dropdown[open]') ?? []) {
+        if (!menu.contains(event.target as Node)) menu.open = false
+      }
+    }
+    document.addEventListener('pointerdown',dismiss)
+    document.addEventListener('focusin',dismiss)
+    return () => {
+      document.removeEventListener('pointerdown',dismiss)
+      document.removeEventListener('focusin',dismiss)
+    }
+  }, [])
   function navigate(nextPage: PageName) {
     if (nextPage === 'about') {
       window.location.assign('/about/')
@@ -307,7 +321,7 @@ function Header({
 
   return (
     <>
-      <header className="site-header">
+      <header className="site-header" ref={header}>
         <button
           className="brand"
           type="button"
@@ -383,7 +397,7 @@ function Header({
             ↗ Share
           </button>
 
-          <a className="launch-tni" href="https://app.tradingninvestment.com/live/news" target="_blank" rel="noreferrer">
+          <a className="launch-tni" href="https://app.tradingninvestment.com/" target="_blank" rel="noreferrer">
             Launch TNI
             <span>→</span>
           </a>
@@ -412,12 +426,15 @@ function Header({
               <summary>Research <span aria-hidden="true">⌄</span></summary>
               <div className="tni-mobile-research-links">
                 <a href="/research/">Research Library</a>
+                <a href="/research/stocks/">Stocks</a>
+                <a href="/research/etfs/">ETFs</a>
               </div>
             </details>
             <details className="tni-mobile-research-group" open={page === 'trading' || undefined}><summary>Trading <span aria-hidden="true">⌄</span></summary><div className="tni-mobile-research-links"><TradingLinks active={pathname.replace(/\/+$/, '') + '/'} /></div></details>
+            <a href="https://app.tradingninvestment.com/prediction-lab">Prediction Lab</a>
             <a href="/about/">About</a>
             <button type="button" onClick={shareCurrentPage}>Share this page</button>
-            <a className="tni-mobile-launch" href="https://app.tradingninvestment.com/live/news" target="_blank" rel="noreferrer">Launch TNI <span aria-hidden="true">↗</span></a>
+            <a className="tni-mobile-launch" href="https://app.tradingninvestment.com/" target="_blank" rel="noreferrer">Launch TNI <span aria-hidden="true">↗</span></a>
           </nav>
         </details>
       </header>

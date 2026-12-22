@@ -1,79 +1,144 @@
 import { useEffect, useRef, useState } from 'react'
-import { researchHubs, researchItems } from '../../research/discovery'
 import './SiteSearch.css'
-import trading from '../trading/routes.json'
-import funded from '../trading/funded-routes.json'
-import { equityScanners } from '../market/ScannerLinks'
 
-const tools = [
-  {title: 'Prediction Lab', path: 'https://app.tradingninvestment.com/prediction-lab', keywords: 'predction lab predictionlab QQQ SPY IWM forecast'},
-  {title: 'TNI News Agent', path: 'https://app.tradingninvestment.com/live/news', keywords: 'live market news'},
-  {title: 'Nasdaq Research', path: '/research/indexes/nasdaq/'},
-
-  {title: 'Trading — Strategies, Patterns & Tools', path: '/trading/'},
-  {title: 'Stock Market Today', path: '/stock-market-today/'},
-  {title: 'S&P 500 Heatmap', path: '/stock-market-today/heatmap/'},
-  {title: 'Sector Health', path: '/stock-market-today/sector-health/'},
-  {title: 'Earnings Calendar', path: '/stock-market-today/earnings-calendar/'},
-  {title: 'Leveraged ETF Scanner', path: '/research/scanners/leveraged-etf/'},
-]
-type Destination = {title: string; path: string; keywords?: string}
-const catalog: Destination[] = [...tools, ...equityScanners, ...trading, ...funded,
-  {title: 'Home', path: '/'}, {title: 'Research Library', path: '/research/'},
-  {title: 'About TradingNInvestment', path: '/about/'},
-  {title: 'Research Licensing', path: '/research-license/'},
-  ...researchItems.map(item => ({title: item.title, path: item.path, keywords: item.symbol + ' ' + item.name})),
-  ...researchHubs]
-const entries = catalog.filter((entry, index) => catalog.findIndex(item => item.path === entry.path) === index)
-function findMatches(query: string) {
-  const terms = query.split(/\s+/)
-  return entries.filter(item => {
-    const text = (item.title + ' ' + item.path + ' ' + (item.keywords ?? '')).toLowerCase().replaceAll('-', ' ')
-    return terms.every(term => text.includes(term))
-  }).sort((a,b) => Number(b.title.toLowerCase().startsWith(query)) - Number(a.title.toLowerCase().startsWith(query)))
+type Catalog = typeof import('./searchCatalog')
+type Props = {
+  mode?: 'site' | 'dialog' | 'research'
+  value?: string
+  onQuery?: (text:string) => void
+  placeholder?: string
 }
-export default function HomeSearch() {
-  const [open, setOpen] = useState(false)
-  const [query, setQuery] = useState('')
+
+export default function HomeSearch({mode='site',value,onQuery,placeholder}:Props) {
+  const [open,setOpen] = useState(false)
+  const [text,setText] = useState('')
+  const [catalog,setCatalog] = useState<Catalog>()
+  const [failed,setFailed] = useState(false)
+  const [active,setActive] = useState(-1)
   const input = useRef<HTMLInputElement>(null)
   const root = useRef<HTMLDivElement>(null)
-  const [active, setActive] = useState(-1)
-  const normalized = query.trim().toLowerCase()
-  const results = normalized ? findMatches(normalized) : tools.slice(0,6)
+  const list = useRef<HTMLDivElement>(null)
+  const query = (value ?? text).trim()
+  const id = mode === 'research' ? 'tni-library' : 'tni-site'
+  const results = !catalog || !open ? [] : query
+    ? catalog.findMatches(query,window.location.pathname)
+    : catalog.popular
+
+  function close() {
+    setOpen(false)
+    setActive(-1)
+  }
+  async function load() {
+    if (catalog) return catalog
+    setFailed(false)
+    try {
+      const data = await import('./searchCatalog')
+      setCatalog(data)
+      return data
+    } catch {
+      setFailed(true)
+    }
+  }
+  function show() {
+    setOpen(true)
+    if (!catalog) void load()
+  }
+  function dismiss() {
+    close()
+    root.current?.closest('dialog')?.close()
+    root.current?.closest('aside')?.removeAttribute('data-reveal')
+    input.current?.blur()
+  }
   useEffect(() => {
-    const close = (event: PointerEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false) }
-    document.addEventListener('pointerdown',close)
-    return () => document.removeEventListener('pointerdown',close)
-  }, [])
-  useEffect(() => {
-    if (active >= 0) document.getElementById('tni-match-'+active)?.scrollIntoView({block:'nearest'})
-  }, [active])
-  return <div ref={root} className="tni-global-search" onBlur={e => {if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)}}>
-    <form role="search" aria-label="Search TradingNInvestment" onSubmit={e => {
+    if (mode === 'research') return
+    const shortcut = (e:KeyboardEvent) => {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented ||
+          document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])') ||
+          (e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable]'))) return
       e.preventDefault()
-      const hit = results[active < 0 ? 0 : active]
-      if (normalized && hit) window.location.assign(hit.path)
-      else {input.current?.focus();setOpen(true)}
+      if (mode === 'dialog') document.getElementById('find')?.click()
+      else input.current?.focus()
+    }
+    document.addEventListener('keydown',shortcut)
+    return () => document.removeEventListener('keydown',shortcut)
+  }, [mode])
+  useEffect(() => {
+    if (!open) return
+    // The software keyboard can shrink the visible area without changing CSS vh.
+    const viewport = window.visualViewport
+    const resize = () => {
+      const height = viewport?.height ?? window.innerHeight
+      list.current?.style.setProperty('--search-height',height+'px')
+    }
+    resize()
+    viewport?.addEventListener('resize',resize)
+    // A touch on a result may blur the keyboard before the link receives a click.
+    const outside = (event: Event) => {
+      if (!root.current?.contains(event.target as Node)) close()
+    }
+    document.addEventListener('pointerdown',outside)
+    document.addEventListener('focusin',outside)
+    return () => {
+      viewport?.removeEventListener('resize',resize)
+      document.removeEventListener('pointerdown',outside)
+      document.removeEventListener('focusin',outside)
+    }
+  }, [open])
+  useEffect(() => {
+    if (!open || !list.current) return
+    if (active < 0) list.current.scrollTop = 0
+    else document.getElementById(id+'-match-'+active)?.scrollIntoView({block:'nearest'})
+  }, [active,query,open,id])
+  return <div ref={root} className={'tni-global-search tni-query-'+mode}>
+    <form role="search" aria-label={mode==='research'?'Search research':'Search TradingNInvestment'} onSubmit={async e=>{
+      e.preventDefault()
+      if (!query && active < 0) { input.current?.focus(); show(); return }
+      setOpen(true)
+      const data = await load()
+      if (!data || input.current?.value.trim() !== query || !list.current || list.current.hidden) return
+      const choices = query ? data.findMatches(query,window.location.pathname) : data.popular
+      const hit = choices[Math.max(0,active)]
+      if (hit) {
+        dismiss()
+        window.location.assign(hit.path)
+      } else input.current.focus()
     }}>
-      <label htmlFor="tni-site-query">Search TNI</label>
+      <label htmlFor={id+'-query'}>{mode==='research' ? placeholder : 'Search TNI'}</label>
       <div className="tni-query-wrap">
-        <input id="tni-site-query" ref={input} type="search" role="combobox" aria-autocomplete="list"
-          aria-expanded={open} aria-controls="tni-site-results" aria-activedescendant={open && active>=0 ? 'tni-match-'+active : undefined}
-          placeholder="Search Prediction Lab, Nasdaq, stocks…" value={query} autoComplete="off"
-          onFocus={()=>setOpen(true)} onClick={()=>setOpen(true)} onChange={e=>{setQuery(e.target.value);setActive(-1);setOpen(true)}}
+        <input id={id+'-query'} ref={input} type="search" role="combobox" aria-autocomplete="list"
+          aria-expanded={open} aria-controls={id+'-results'} aria-activedescendant={open && active>=0 ? id+'-match-'+active : undefined}
+          placeholder={placeholder || 'Ticker, company or topic'} value={value ?? text} autoComplete="off"
+          autoCapitalize="none" spellCheck={false} enterKeyHint="search"
+          onFocus={show} onClick={show} onChange={e=>{
+            if (onQuery) onQuery(e.target.value)
+            else setText(e.target.value)
+            setActive(-1)
+            show()
+          }}
           onKeyDown={e=>{
-            if(e.key==='Escape'){e.preventDefault();setOpen(false);setActive(-1)}
-            if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();setOpen(true);setActive(i=>results.length ? (e.key==='ArrowDown' ? Math.min(i+1,results.length-1) : Math.max(0,i-1)) : -1)}
+            if (e.nativeEvent.isComposing) return
+            if (e.key==='Escape') { e.preventDefault(); dismiss() }
+            if (e.key==='ArrowDown'||e.key==='ArrowUp') {
+              e.preventDefault()
+              show()
+              setActive(i=>results.length ? (e.key==='ArrowDown' ? Math.min(i+1,results.length-1) : Math.max(0,i-1)) : -1)
+            }
           }}/>
-        <button type="submit" aria-label="Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+        <button type="submit" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
       </div>
+      {mode !== 'dialog' && open && <button type="button" className="tni-query-done" onClick={dismiss}>Done</button>}
     </form>
-    <div className="tni-matches" hidden={!open}>
-      <div role="status">{normalized ? results.length+' matching destinations' : 'Popular destinations'}</div>
-      <ul id="tni-site-results" role="listbox" aria-label="Destinations">
-        {results.map((item,i)=><li key={item.path} role="option" aria-selected={i===active} id={'tni-match-'+i}><a href={item.path}>{item.title}</a></li>)}
+    <div className="tni-matches" ref={list} hidden={!open}>
+      <div role="status">{failed ? 'Search could not load.' : !catalog ? 'Loading search…' : query ? results.length ? 'Top matches' : 'No matches. Try a ticker or a shorter phrase.' : 'Popular searches'}</div>
+      {failed && <button type="button" onClick={show}>Retry</button>}
+      <ul id={id+'-results'} role="listbox" aria-label="Destinations">
+        {results.map((item,i)=><li key={item.path} role="option" aria-selected={i===active} id={id+'-match-'+i}>
+          <a href={item.path} onClick={e=>{
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+            dismiss()
+          }}>{item.title}</a>
+        </li>)}
       </ul>
-      {!results.length && <p>Try a ticker, “returns” or “news”.</p>}
     </div>
   </div>
 }

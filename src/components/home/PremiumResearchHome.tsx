@@ -1,6 +1,4 @@
 import {
-  lazy,
-  Suspense,
   useEffect,
   useRef,
   useState,
@@ -17,7 +15,7 @@ import ResearchDiscussion from './ResearchDiscussion'
 import { FeaturedStudy, StockOffer } from './HomeOffer'
 import { markets, studyUrl, publicLab, trialUrl } from './homeLinks'
 import { track, trialEvent } from './miniLabEvents'
-const HomeSearch = lazy(() => import('./HomeSearch'))
+import HomeSearch from './HomeSearch'
 const videoTitle = 'TQQQ vs. QLD vs. QQQ. Who won 40 backtests?'
 const coreReading: string[][] = [
   ['/ant-stock/', 'Anthropic (ANT) stock price, IPO returns, drawdowns and risk'],
@@ -100,12 +98,15 @@ export default function PremiumResearchHome() {
   const market = markets[selected].ticker
   const [sticky, setSticky] = useState(false)
   const [playing, setPlaying] = useState(false)
-  const [searchLoaded, setSearchLoaded] = useState(false)
   const searchDialog = useRef<HTMLDialogElement>(null)
   const menu = useRef<HTMLDetailsElement>(null)
   function openSearch() {
-    setSearchLoaded(true)
-    searchDialog.current?.showModal()
+    if (menu.current) menu.current.open = false
+    const dialog = searchDialog.current
+    if (!dialog) return
+    dialog.showModal()
+    // Focus synchronously during the tap so the mobile keyboard can open.
+    dialog.querySelector('input')?.focus({preventScroll:true})
   }
   useEffect(() => {
     const check = () =>
@@ -165,6 +166,8 @@ export default function PremiumResearchHome() {
             <div className="menus">
               <button
                 id="find"
+                aria-haspopup="dialog"
+                aria-controls="tni-search-dialog"
                 aria-label="Search TradingNInvestment"
                 type="button"
                 onClick={openSearch}
@@ -220,7 +223,11 @@ export default function PremiumResearchHome() {
                 >
                   <a href="/stock-market-today/">Stock Market Today</a>
                   <a href="/research/">Research</a>
+                  <a href="/research/stocks/">Stocks</a>
+                  <a href="/research/etfs/">ETFs</a>
+                  <a href="/trading/">Trading</a>
                   <AppLinks />
+                  <a className="menu-trial" href={trialUrl}>Start free</a>
                   <a href="#results">Signal results</a>
                   <a href="#work">Work with TNI</a>
                   <a href="/about/">About</a>
@@ -234,6 +241,7 @@ export default function PremiumResearchHome() {
         </div>
       </header>
       <dialog
+        id="tni-search-dialog"
         ref={searchDialog}
         aria-label="Search TradingNInvestment"
         onKeyDown={(event) => {
@@ -254,11 +262,7 @@ export default function PremiumResearchHome() {
             ×
           </button>
         </div>
-        {searchLoaded && (
-          <Suspense fallback={<p>Loading search…</p>}>
-            <HomeSearch />
-          </Suspense>
-        )}
+        <HomeSearch mode="dialog" />
       </dialog>
 
       <main className="w" id="top">

@@ -5,6 +5,7 @@ import { getPublicationImageAlt } from '../../research/publication'
 import { marketCapCard, marketCapPublication } from '../../research/market-cap-towers/publication'
 import { EtfMarketLinks, EtfSpotlight } from './EtfSpotlight'
 import { objective, formatTarget } from '../../pages/leveragedTargets'
+import HomeSearch from '../home/HomeSearch'
 import './ResearchExperience.css'
 
 const PAGE_SIZE = 12
@@ -190,7 +191,8 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
       <header className="tni-r-hero">{leveraged ? <h2>Find a fund</h2> : <><span className="tni-r-kicker">{isLanding ? 'Original research & market intelligence' : isIndex ? 'Index intelligence' : hub.view === 'company' ? (hub.path.startsWith('/research/etfs/') ? 'Fund intelligence' : 'Company intelligence') : hub.sector ? 'Sector intelligence' : 'Research collection'}</span>
         {isLanding ? <h1 className="tni-r-journey"><span>Data <b>→</b> Evidence <b>→</b></span><span>Research <b>→</b> <em>Decision</em></span></h1> : <h1>{title}{hub.view === 'company' && <small>{hub.symbol}</small>}</h1>}
         {!leveragedFund && <p>{isLanding ? 'Explore the market. Understand its history. Find your perspective.' : hub.description}</p>}</>}
-        {!singleStudy && <form className="tni-r-search" action={hub.path} method="get" onSubmit={(event) => { event.preventDefault(); const url = new URL(window.location.href); query.trim() ? url.searchParams.set('q', query.trim()) : url.searchParams.delete('q'); if (url.protocol !== 'file:') window.history.replaceState(null, '', url) }}><span aria-hidden="true">⌕</span><input aria-label={isDirectory ? (hub.view === 'funds' ? 'Search fund name or ticker' : 'Search company name or ticker') : 'Search published research'} name="q" type="search" placeholder={isDirectory ? (hub.view === 'funds' ? 'Search fund name or ticker' : 'Search company name or ticker') : 'Search a company, index, ticker or topic'} value={query} onChange={(event) => setQuery(event.target.value)} /><button type="submit" aria-label="Search">→</button></form>}
+        {!singleStudy && <HomeSearch mode="research" value={query} onQuery={setQuery}
+          placeholder={isDirectory ? (hub.view === 'funds' ? 'Search fund name or ticker' : 'Search company name or ticker') : 'Search a company, index, ticker or topic'} />}
         {isLanding && <div className="tni-r-suggestions">Start with <a href="/research/indexes/sp-500/">S&P 500</a>{getHub('/research/stocks/nvda/') && <a href="/research/stocks/nvda/">NVIDIA</a>}<a href="/research/market-risk/">Drawdowns</a></div>}
       </header>
       {singleStudy ? <section className="tni-r-fund-feature" aria-label="Fund research">

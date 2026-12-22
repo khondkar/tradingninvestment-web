@@ -1,0 +1,40 @@
+#tni-site-search {
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  position:relative;
+  z-index:150;
+  margin:0;
+  padding:7px 16px;
+  background:#112a46;
+  color:white;
+}
+@media(max-width:540px) {
+  #tni-site-search { padding:6px 8px }
+  .tni-query-site label { position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden }
+  .tni-global-search .tni-query-wrap input { padding-left:10px }
+  .tni-global-search form { gap:6px }
+}
+@media(max-width:1199px) {
+  #tni-site-search:has([aria-expanded=true]), #tni-site-search[data-reveal] { position:sticky;top:0 }
+}
+
+.tni-global-search .tni-query-done {
+  display:none;
+}
+@media(max-width:1199px) {
+  .tni-global-search .tni-query-done {
+    display:block;
+    border:none;
+    padding:0 5px;
+    min-height:44px;
+    font:600 15px system-ui,sans-serif;
+    background:transparent;
+    color:white;
+    cursor:pointer;
+  }
+  .tni-query-research .tni-query-done { color:#0f6058 }
+  .tni-query-site .tni-matches,.tni-query-research .tni-matches {
+    max-height:min(240px,40dvh,calc(var(--search-height,100dvh) * .4));
+  }
+}
