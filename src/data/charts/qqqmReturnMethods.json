@@ -58,7 +58,7 @@
     {
       "year": 2026,
       "price_return": 10.3946,
-      "total_return": 10.7906,
+      "total_return": 10.9863,
       "is_ytd": true,
       "data_through": "2026-12-21",
       "price_source": "Yahoo Finance QQQM Close",
@@ -72,7 +72,7 @@
       "partial": false,
       "date": "2021-12-31",
       "realPrice": 18.5311,
-      "real": 19.0701,
+      "real": 19.07,
       "inflation": 7.0364
     },
     {
@@ -104,7 +104,7 @@
       "partial": false,
       "date": "2025-12-31",
       "realPrice": 17.0471,
-      "real": 17.6999,
+      "real": 17.7,
       "inflation": 2.6771
     },
     {
