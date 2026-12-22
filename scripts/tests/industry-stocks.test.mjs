@@ -329,3 +329,69 @@ test('KO has a standard headline, dividend chart, labs and a research card in al
     assert.ok(list.includes('href="/research/stocks/ko/?from='+encodeURIComponent(route)+'"'),route)
   }
 })
+
+test('HD uses S&P 500 crisis dates and the first post-low recovery close for each investment',async()=>{
+  const {default:r}=await load('research/hdStudy.ts')
+  const {first,pivot,last,path,recoveries}=r.story
+  const sp=read('src/data/market/sp500/daily.csv').trim().split(/\r?\n/).slice(1)
+    .map(line=>line.split(',')).filter(([date])=>date>='2007-01-01'&&date<='2009-12-31')
+  assert.equal(first.date,sp.reduce((a,b)=>+a[4]>=+b[4]?a:b)[0])
+  assert.equal(pivot.date,sp.reduce((a,b)=>+a[4]<=+b[4]?a:b)[0])
+  assert.deepEqual([first.date,pivot.date,last.date],['2007-10-09','2009-03-09','2012-10-09'])
+  const source=r.comparison.data.filter(row=>row.date>=first.date&&row.date<=last.date)
+  assert.equal(path.length,source.length)
+  assert.deepEqual(recoveries.map(({asset,point})=>[asset,point.date]),[
+    ['HD','2010-02-24'],['XHB','2012-03-15'],['SPY','2012-08-16'],
+  ])
+  for(const [i,asset,field] of [[0,'hd','totalValue'],[1,'xhb','sectorValue'],[2,'spy','marketValue']]){
+    const cutoff=source.find(row=>row.date>pivot.date&&row[asset]>=source[0][asset])
+    assert.equal(recoveries[i].point.date,cutoff.date)
+    for(const [j,row] of source.entries()){
+      assert.equal(path[j].date,row.date)
+      assert.ok(Math.abs(10000*row[asset]/source[0][asset]-path[j][field])<1e-6)
+    }
+  }
+  assert.deepEqual([pivot.totalValue,pivot.sectorValue,pivot.marketValue].map(Math.round),[5639,3682,4481])
+  for(const [v,target] of [[last.totalValue,21160.48],[last.sectorValue,11763.38],[last.marketValue,10256.27]])assert.ok(Math.abs(v-target)<1)
+  assert.deepEqual(r.benchmarks.map(f=>f.ticker),['HD','SPY','DIA','XHB','ITB','XLY','XRT'])
+  assert.equal(r.comparison.first_date,'2006-06-22')
+  assert.equal(r.stock.at(-1).date,r.comparison.through)
+  assert.equal(read('public/data/hd-comparison.csv'),read('src/data/market/hd/peers.csv'))
+  assert.equal(json('src/performance/generated/hd-examples.json').through,r.comparison.through)
+})
+
+test('HD has a standard headline, housing crash chart, labs and a research card in all five directories',async()=>{
+  const {default:r}=await load('research/hdStudy.ts')
+  const {default:Depot}=await load('pages/HDReturnsPage.tsx')
+  const {getHub,getHubItems,researchItems}=await load('research/discovery.ts')
+  const {CompanyDirectory}=await load('components/research/ResearchExperience.tsx')
+  const entry=industryConfig('HD')
+  const data=json('src/performance/generated/stock-HD.json')
+  const markup=renderToStaticMarkup(React.createElement(Depot,{config:entry,dataset:data.annualReturns,returnMethodsData:data.returnMethods,study:data.study}))
+  assert.equal(entry.canonicalPath,'/hd-stock-price-returns-risk-backtests/')
+  const title='Home Depot (HD) Stock Price, Returns, Risk & Backtests'
+  assert.equal(entry.seo.title,title)
+  assert.equal(researchItems.find(item=>item.path===entry.canonicalPath)?.title,title)
+  assert.ok(markup.includes('>'+title.replace('&','&amp;')+'</h1>'))
+  assert.ok(markup.includes('>'+r.profile.question+'</h2>'))
+  const cover=json('src/research/publication-settings.json')[entry.canonicalPath]
+  assert.equal(cover.image,entry.seo.socialImage)
+  assert.equal(cover.socialImageAlt,r.profile.alt)
+  assert.ok(markup.includes('src="'+cover.image+'"'))
+  const svg=industryCard(r)
+  for(const label of ['$5,639','$11,763','$10,256','$'+Math.round(r.story.last.totalValue).toLocaleString('en-US')]){
+    assert.ok(svg.includes(label)&&markup.includes(label),label)
+  }
+  for(const [,id] of markup.matchAll(/href="#([^"]+)"/g))assert.ok(markup.includes('id="'+id+'"'),id)
+  for(const label of ['SPY, DIA, XHB, ITB, XLY, XRT','HD Strategy Lab examples','TNI Mini Lab','HD annual returns since 1982','id="hd-study-date"','id="hd-trading-lab"','id="hd-recovery"'])assert.ok(markup.includes(label),label)
+  for(const asset of ['HD','XHB','SPY'])assert.ok(markup.includes('>'+asset+' recovery</button>'))
+  assert.ok(svg.includes('111.60%')&&svg.includes('2.56%'))
+  assert.equal(markup.match(/prediction-lab\?ticker=HD/g)?.length,2)
+  assert.equal((markup.match(/holdings-daily-us-en-/g)||[]).length,10)
+  assert.equal(getHub('/research/stocks/hd/').view,'studies')
+  for(const route of ['/research/stocks/',...['dow','sp-500'].flatMap(index=>['companies/','sectors/consumer-discretionary/'].map(sub=>'/research/indexes/'+index+'/'+sub))]){
+    const items=getHubItems(getHub(route))
+    const list=renderToStaticMarkup(React.createElement(CompanyDirectory,{items,context:route,query:'HD'}))
+    assert.ok(list.includes('href="/research/stocks/hd/?from='+encodeURIComponent(route)+'"'),route)
+  }
+})

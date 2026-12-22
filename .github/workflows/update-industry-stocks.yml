@@ -1,4 +1,4 @@
-name: Refresh Coca-Cola, Disney, Chevron and UnitedHealth prices and ETF comparisons
+name: Refresh Home Depot, Coca-Cola, Disney, Chevron and UnitedHealth prices and ETF comparisons
 
 on:
   workflow_dispatch:
@@ -58,7 +58,7 @@ jobs:
       - run: node --test scripts/tests/industry-stocks.test.mjs
       - name: Publish only the verified studies
         run: |
-          for key in cvx unh dis ko; do
+          for key in cvx unh dis ko hd; do
             git add src/data/market/$key/{daily,ranges,peers}.csv src/data/market/$key/session.json \
               src/data/charts/${key}AnnualReturns.json src/data/charts/${key}ReturnMethods.json public/data/$key-{annual-returns,comparison}.csv \
               src/performance/generated/stock-${key^^}.json src/performance/generated/$key-examples.json \
@@ -67,6 +67,6 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "TNI Research Bot"
           git config user.email "actions@users.noreply.github.com"
-          git commit -m "Update KO, DIS, CVX, UNH and ETF comparisons through $STOCK_CLOSE"
+          git commit -m "Update HD, KO, DIS, CVX, UNH and ETF comparisons through $STOCK_CLOSE"
           git pull --rebase --autostash origin main
           git push origin HEAD:main

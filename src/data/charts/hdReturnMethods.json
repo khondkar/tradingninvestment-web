@@ -1,0 +1,821 @@
+{
+  "dataset": "Home Depot price return and total return",
+  "ticker": "HD",
+  "start_year": 1982,
+  "end_year": 2026,
+  "current_year_is_ytd": true,
+  "data": [
+    {
+      "year": 1982,
+      "price_return": 439.2366,
+      "total_return": 439.2367,
+      "is_ytd": false,
+      "data_through": "1982-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1983,
+      "price_return": 114.2133,
+      "total_return": 114.2132,
+      "is_ytd": false,
+      "data_through": "1983-12-30",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1984,
+      "price_return": -32.7014,
+      "total_return": -32.7014,
+      "is_ytd": false,
+      "data_through": "1984-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1985,
+      "price_return": -29.5776,
+      "total_return": -29.5776,
+      "is_ytd": false,
+      "data_through": "1985-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1986,
+      "price_return": 43.0001,
+      "total_return": 43.0001,
+      "is_ytd": false,
+      "data_through": "1986-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1987,
+      "price_return": 57.3428,
+      "total_return": 57.5227,
+      "is_ytd": false,
+      "data_through": "1987-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1988,
+      "price_return": 68.6666,
+      "total_return": 69.3833,
+      "is_ytd": false,
+      "data_through": "1988-12-30",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1989,
+      "price_return": 73.7155,
+      "total_return": 74.3452,
+      "is_ytd": false,
+      "data_through": "1989-12-29",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1990,
+      "price_return": 58.1911,
+      "total_return": 58.7288,
+      "is_ytd": false,
+      "data_through": "1990-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1991,
+      "price_return": 161.6505,
+      "total_return": 162.2508,
+      "is_ytd": false,
+      "data_through": "1991-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1992,
+      "price_return": 50.2783,
+      "total_return": 50.6146,
+      "is_ytd": false,
+      "data_through": "1992-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1993,
+      "price_return": -21.9753,
+      "total_return": -21.772,
+      "is_ytd": false,
+      "data_through": "1993-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1994,
+      "price_return": 16.4557,
+      "total_return": 16.8505,
+      "is_ytd": false,
+      "data_through": "1994-12-30",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1995,
+      "price_return": 3.8043,
+      "total_return": 4.2643,
+      "is_ytd": false,
+      "data_through": "1995-12-29",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1996,
+      "price_return": 4.9738,
+      "total_return": 5.4311,
+      "is_ytd": false,
+      "data_through": "1996-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1997,
+      "price_return": 76.1845,
+      "total_return": 76.9011,
+      "is_ytd": false,
+      "data_through": "1997-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1998,
+      "price_return": 107.8556,
+      "total_return": 108.4613,
+      "is_ytd": false,
+      "data_through": "1998-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 1999,
+      "price_return": 68.5393,
+      "total_return": 68.9722,
+      "is_ytd": false,
+      "data_through": "1999-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2000,
+      "price_return": -33.5455,
+      "total_return": -33.3161,
+      "is_ytd": false,
+      "data_through": "2000-12-29",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2001,
+      "price_return": 11.6498,
+      "total_return": 12.1898,
+      "is_ytd": false,
+      "data_through": "2001-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2002,
+      "price_return": -52.9112,
+      "total_return": -52.6242,
+      "is_ytd": false,
+      "data_through": "2002-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2003,
+      "price_return": 47.7519,
+      "total_return": 49.0385,
+      "is_ytd": false,
+      "data_through": "2003-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2004,
+      "price_return": 20.4283,
+      "total_return": 21.464,
+      "is_ytd": false,
+      "data_through": "2004-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2005,
+      "price_return": -5.2878,
+      "total_return": -4.3464,
+      "is_ytd": false,
+      "data_through": "2005-12-30",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2006,
+      "price_return": -0.7905,
+      "total_return": 1.0065,
+      "is_ytd": false,
+      "data_through": "2006-12-29",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2007,
+      "price_return": -32.9183,
+      "total_return": -31.1426,
+      "is_ytd": false,
+      "data_through": "2007-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2008,
+      "price_return": -14.5509,
+      "total_return": -11.3872,
+      "is_ytd": false,
+      "data_through": "2008-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2009,
+      "price_return": 25.6733,
+      "total_return": 30.5616,
+      "is_ytd": false,
+      "data_through": "2009-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2010,
+      "price_return": 21.1891,
+      "total_return": 24.9539,
+      "is_ytd": false,
+      "data_through": "2010-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2011,
+      "price_return": 19.9087,
+      "total_return": 23.4962,
+      "is_ytd": false,
+      "data_through": "2011-12-30",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2012,
+      "price_return": 47.1218,
+      "total_return": 50.3411,
+      "is_ytd": false,
+      "data_through": "2012-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2013,
+      "price_return": 33.1285,
+      "total_return": 35.8964,
+      "is_ytd": false,
+      "data_through": "2013-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2014,
+      "price_return": 27.4836,
+      "total_return": 30.2373,
+      "is_ytd": false,
+      "data_through": "2014-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2015,
+      "price_return": 25.9884,
+      "total_return": 28.5239,
+      "is_ytd": false,
+      "data_through": "2015-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2016,
+      "price_return": 1.3837,
+      "total_return": 3.5414,
+      "is_ytd": false,
+      "data_through": "2016-12-30",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2017,
+      "price_return": 41.3559,
+      "total_return": 44.6128,
+      "is_ytd": false,
+      "data_through": "2017-12-29",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2018,
+      "price_return": -9.3442,
+      "total_return": -7.2955,
+      "is_ytd": false,
+      "data_through": "2018-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2019,
+      "price_return": 27.0981,
+      "total_return": 30.5599,
+      "is_ytd": false,
+      "data_through": "2019-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2020,
+      "price_return": 21.632,
+      "total_return": 24.5017,
+      "is_ytd": false,
+      "data_through": "2020-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2021,
+      "price_return": 56.242,
+      "total_return": 59.506,
+      "is_ytd": false,
+      "data_through": "2021-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2022,
+      "price_return": -23.891,
+      "total_return": -21.9762,
+      "is_ytd": false,
+      "data_through": "2022-12-30",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2023,
+      "price_return": 9.7163,
+      "total_return": 12.7694,
+      "is_ytd": false,
+      "data_through": "2023-12-29",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2024,
+      "price_return": 12.2464,
+      "total_return": 14.9958,
+      "is_ytd": false,
+      "data_through": "2024-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2025,
+      "price_return": -11.5401,
+      "total_return": -9.3347,
+      "is_ytd": false,
+      "data_through": "2025-12-31",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2026,
+      "price_return": -4.8067,
+      "total_return": -2.0999,
+      "is_ytd": true,
+      "data_through": "2026-12-21",
+      "price_source": "Yahoo Finance HD Close",
+      "total_return_source": "Yahoo Finance HD Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    }
+  ],
+  "real": [
+    {
+      "year": 1982,
+      "partial": false,
+      "date": "1982-12-31",
+      "realPrice": 419.3467,
+      "real": 419.3468,
+      "inflation": 3.8298
+    },
+    {
+      "year": 1983,
+      "partial": false,
+      "date": "1983-12-30",
+      "realPrice": 106.3891,
+      "real": 106.389,
+      "inflation": 3.791
+    },
+    {
+      "year": 1984,
+      "partial": false,
+      "date": "1984-12-31",
+      "realPrice": -35.2578,
+      "real": -35.2578,
+      "inflation": 3.9487
+    },
+    {
+      "year": 1985,
+      "partial": false,
+      "date": "1985-12-31",
+      "realPrice": -32.1548,
+      "real": -32.1548,
+      "inflation": 3.7987
+    },
+    {
+      "year": 1986,
+      "partial": false,
+      "date": "1986-12-31",
+      "realPrice": 41.4472,
+      "real": 41.4472,
+      "inflation": 1.0979
+    },
+    {
+      "year": 1987,
+      "partial": false,
+      "date": "1987-12-31",
+      "realPrice": 50.6618,
+      "real": 50.8342,
+      "inflation": 4.4344
+    },
+    {
+      "year": 1988,
+      "partial": false,
+      "date": "1988-12-30",
+      "realPrice": 61.528,
+      "real": 62.2144,
+      "inflation": 4.4194
+    },
+    {
+      "year": 1989,
+      "partial": false,
+      "date": "1989-12-29",
+      "realPrice": 66.0009,
+      "real": 66.6026,
+      "inflation": 4.6473
+    },
+    {
+      "year": 1990,
+      "partial": false,
+      "date": "1990-12-31",
+      "realPrice": 49.0874,
+      "real": 49.5942,
+      "inflation": 6.1063
+    },
+    {
+      "year": 1991,
+      "partial": false,
+      "date": "1991-12-31",
+      "realPrice": 153.8712,
+      "real": 154.4536,
+      "inflation": 3.0643
+    },
+    {
+      "year": 1992,
+      "partial": false,
+      "date": "1992-12-31",
+      "realPrice": 46.0421,
+      "real": 46.3689,
+      "inflation": 2.9007
+    },
+    {
+      "year": 1993,
+      "partial": false,
+      "date": "1993-12-31",
+      "realPrice": -24.0624,
+      "real": -23.8645,
+      "inflation": 2.7484
+    },
+    {
+      "year": 1994,
+      "partial": false,
+      "date": "1994-12-30",
+      "realPrice": 13.4218,
+      "real": 13.8063,
+      "inflation": 2.6749
+    },
+    {
+      "year": 1995,
+      "partial": false,
+      "date": "1995-12-29",
+      "realPrice": 1.2346,
+      "real": 1.6832,
+      "inflation": 2.5384
+    },
+    {
+      "year": 1996,
+      "partial": false,
+      "date": "1996-12-31",
+      "realPrice": 1.5983,
+      "real": 2.0409,
+      "inflation": 3.3225
+    },
+    {
+      "year": 1997,
+      "partial": false,
+      "date": "1997-12-31",
+      "realPrice": 73.2354,
+      "real": 73.9399,
+      "inflation": 1.7024
+    },
+    {
+      "year": 1998,
+      "partial": false,
+      "date": "1998-12-31",
+      "realPrice": 104.5584,
+      "real": 105.1544,
+      "inflation": 1.6119
+    },
+    {
+      "year": 1999,
+      "partial": false,
+      "date": "1999-12-31",
+      "realPrice": 64.1331,
+      "real": 64.5546,
+      "inflation": 2.6846
+    },
+    {
+      "year": 2000,
+      "partial": false,
+      "date": "2000-12-29",
+      "realPrice": -35.7224,
+      "real": -35.5005,
+      "inflation": 3.3868
+    },
+    {
+      "year": 2001,
+      "partial": false,
+      "date": "2001-12-31",
+      "realPrice": 9.9438,
+      "real": 10.4755,
+      "inflation": 1.5517
+    },
+    {
+      "year": 2002,
+      "partial": false,
+      "date": "2002-12-31",
+      "realPrice": -54.0045,
+      "real": -53.7241,
+      "inflation": 2.3769
+    },
+    {
+      "year": 2003,
+      "partial": false,
+      "date": "2003-12-31",
+      "realPrice": 45.0261,
+      "real": 46.289,
+      "inflation": 1.8795
+    },
+    {
+      "year": 2004,
+      "partial": false,
+      "date": "2004-12-31",
+      "realPrice": 16.6313,
+      "real": 17.6344,
+      "inflation": 3.2556
+    },
+    {
+      "year": 2005,
+      "partial": false,
+      "date": "2005-12-30",
+      "realPrice": -8.416,
+      "real": -7.5057,
+      "inflation": 3.4157
+    },
+    {
+      "year": 2006,
+      "partial": false,
+      "date": "2006-12-29",
+      "realPrice": -3.2486,
+      "real": -1.4962,
+      "inflation": 2.5407
+    },
+    {
+      "year": 2007,
+      "partial": false,
+      "date": "2007-12-31",
+      "realPrice": -35.5488,
+      "real": -33.8427,
+      "inflation": 4.0813
+    },
+    {
+      "year": 2008,
+      "partial": false,
+      "date": "2008-12-31",
+      "realPrice": -14.6289,
+      "real": -11.4681,
+      "inflation": 0.0914
+    },
+    {
+      "year": 2009,
+      "partial": false,
+      "date": "2009-12-31",
+      "realPrice": 22.3439,
+      "real": 27.1027,
+      "inflation": 2.7213
+    },
+    {
+      "year": 2010,
+      "partial": false,
+      "date": "2010-12-31",
+      "realPrice": 19.4031,
+      "real": 23.1125,
+      "inflation": 1.4957
+    },
+    {
+      "year": 2011,
+      "partial": false,
+      "date": "2011-12-30",
+      "realPrice": 16.4587,
+      "real": 19.943,
+      "inflation": 2.9624
+    },
+    {
+      "year": 2012,
+      "partial": false,
+      "date": "2012-12-31",
+      "realPrice": 44.6042,
+      "real": 47.7685,
+      "inflation": 1.741
+    },
+    {
+      "year": 2013,
+      "partial": false,
+      "date": "2013-12-31",
+      "realPrice": 31.1589,
+      "real": 33.8858,
+      "inflation": 1.5017
+    },
+    {
+      "year": 2014,
+      "partial": false,
+      "date": "2014-12-31",
+      "realPrice": 26.5264,
+      "real": 29.2595,
+      "inflation": 0.7565
+    },
+    {
+      "year": 2015,
+      "partial": false,
+      "date": "2015-12-31",
+      "realPrice": 25.0759,
+      "real": 27.5931,
+      "inflation": 0.7295
+    },
+    {
+      "year": 2016,
+      "partial": false,
+      "date": "2016-12-30",
+      "realPrice": -0.6768,
+      "real": 1.437,
+      "inflation": 2.0746
+    },
+    {
+      "year": 2017,
+      "partial": false,
+      "date": "2017-12-29",
+      "realPrice": 38.4362,
+      "real": 41.6258,
+      "inflation": 2.1091
+    },
+    {
+      "year": 2018,
+      "partial": false,
+      "date": "2018-12-31",
+      "realPrice": -11.0434,
+      "real": -9.0331,
+      "inflation": 1.9102
+    },
+    {
+      "year": 2019,
+      "partial": false,
+      "date": "2019-12-31",
+      "realPrice": 24.2587,
+      "real": 27.643,
+      "inflation": 2.2851
+    },
+    {
+      "year": 2020,
+      "partial": false,
+      "date": "2020-12-31",
+      "realPrice": 19.9976,
+      "real": 22.8287,
+      "inflation": 1.362
+    },
+    {
+      "year": 2021,
+      "partial": false,
+      "date": "2021-12-31",
+      "realPrice": 45.9709,
+      "real": 49.0203,
+      "inflation": 7.0364
+    },
+    {
+      "year": 2022,
+      "partial": false,
+      "date": "2022-12-30",
+      "realPrice": -28.5055,
+      "real": -26.7068,
+      "inflation": 6.4544
+    },
+    {
+      "year": 2023,
+      "partial": false,
+      "date": "2023-12-29",
+      "realPrice": 6.1578,
+      "real": 9.1118,
+      "inflation": 3.3521
+    },
+    {
+      "year": 2024,
+      "partial": false,
+      "date": "2024-12-31",
+      "realPrice": 9.0957,
+      "real": 11.7678,
+      "inflation": 2.8881
+    },
+    {
+      "year": 2025,
+      "partial": false,
+      "date": "2025-12-31",
+      "realPrice": -13.8465,
+      "real": -11.6986,
+      "inflation": 2.6771
+    },
+    {
+      "year": 2026,
+      "partial": true,
+      "date": "2026-11-30",
+      "realPrice": -0.4309,
+      "real": 1.7308,
+      "inflation": 3.6988
+    }
+  ]
+}

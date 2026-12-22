@@ -195,6 +195,28 @@ Subject: Nasdaq Composite
 Symbol: IXIC
 Description: The Nasdaq opened below Friday’s low after a 9.65% rebound. See the three downside levels, the bear-market threshold and the close that would favor buyers.
 
+## Home Depot (HD) Stock Price, Returns, Risk & Backtests
+
+URL: https://tradingninvestment.com/hd-stock-price-returns-risk-backtests/
+Type: annual
+Subject: Home Depot
+Symbol: HD
+Description: Home Depot more than doubled in the five years after the 2007 market peak. Compare HD stock returns with six ETFs, explore drawdowns and backtest strategies.
+Research updated 2026-12-22. Strategy examples use market data through 2026-12-21.
+Strategy Lab: https://tradingninvestment.com/hd-stock-price-returns-risk-backtests/#hd-strategy-lab
+Split-adjusted closes since 1981-09-22. Annual returns since 1982. Backtests exclude commissions, spreads and taxes.
+Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across HD, DIA, SPY and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
+Worked examples: https://tradingninvestment.com/hd-stock-price-returns-risk-backtests/#hd-strategy-examples
+Author: Kamal Khondkar (https://tradingninvestment.com/about/#kamal-khondkar)
+HD closed at $327.56 on 2026-12-21. 2026 YTD price return -4.81%, total return -2.10%. Inflation-adjusted total return for 2026 through 2026-11-30 was 1.73%. https://tradingninvestment.com/hd-stock-price-returns-risk-backtests/#hd-data
+Suppose you invested $10,000 each in Home Depot, the homebuilders ETF XHB and the S&P 500 ETF SPY at the index peak on Oct 9, 2007. By the S&P 500 low on Mar 9, 2009, you had $5,639 in HD, $3,682 in XHB and $4,481 in SPY. After the index low, Home Depot first climbed back to $10,000 on Feb 24, 2010. On that day, XHB was still at $7,118 and SPY at $7,460. By Oct 9, 2012, five years after the purchase, HD had grown to $21,160 compared with $11,763 in XHB and $10,256 in SPY. All three balances include reinvested dividends. https://tradingninvestment.com/hd-stock-price-returns-risk-backtests/#hd-study
+HD weights in 10 ETFs as of 2026-12-21 (State Street): XLY 5.38%, DIA 3.91%, XHB 3.20%, SPYV 1.01%, EFIV 0.88%, DGT 0.73%, SPYX 0.53%, SPY 0.52%, SPYM 0.52%, SPTM 0.48%. https://tradingninvestment.com/hd-stock-price-returns-risk-backtests/#hd-holdings
+Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. https://tradingninvestment.com/hd-stock-price-returns-risk-backtests/#hd-trading-lab
+Compare HD, SPY, DIA, XHB, ITB, XLY, XRT from 2006-06-22 through 2026-12-21. https://tradingninvestment.com/hd-stock-price-returns-risk-backtests/#hd-compare
+Annual returns CSV (percentages with separate CPI dates): https://tradingninvestment.com/data/hd-annual-returns.csv
+Daily adjusted closes CSV (USD): https://tradingninvestment.com/data/hd-comparison.csv
+Data license: https://tradingninvestment.com/research-license/
+
 ## How did $10,000 become $3,861 in UNH and $8,899 in health care?
 
 URL: https://tradingninvestment.com/unh-stock-price-returns-risk-backtests/

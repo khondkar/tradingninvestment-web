@@ -31,7 +31,7 @@ try {
   const { nvdaCard } = await vite.ssrLoadModule('/scripts/nvda-card.ts')
   await renderCard('/nvda-returns/', nvdaCard())
   const { industryCard } = await vite.ssrLoadModule('/scripts/industry-card.ts')
-  for (const key of ['cvx','unh','dis','ko']){
+  for (const key of ['cvx','unh','dis','ko','hd']){
     const {default:research}=await vite.ssrLoadModule('/src/research/'+key+'Study.ts')
     await renderCard('/'+key+'-stock-price-returns-risk-backtests/',industryCard(research))
   }

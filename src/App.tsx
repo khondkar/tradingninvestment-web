@@ -179,6 +179,7 @@ async function prepareRoute(pathname: string) {
         ? import('./pages/StockGrowthEmbedPage').then(module => { StockGrowthEmbedPage = module.default })
         : (entry.config.symbol === 'DIS' ? import('./pages/DISReturnsPage')
           : entry.config.symbol === 'KO' ? import('./pages/KOReturnsPage')
+          : entry.config.symbol === 'HD' ? import('./pages/HDReturnsPage')
           : entry.config.symbol === 'CVX' ? import('./pages/CVXReturnsPage')
           : entry.config.symbol === 'UNH' ? import('./pages/UNHReturnsPage')
           : entry.config.symbol === 'BA'

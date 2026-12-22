@@ -506,6 +506,10 @@ const pages: Record<string, SearchCopy> = {
     title: "S&P 500 Consumer Staples Stocks | TNI Research",
     description: "See how Walmart compares with SPY and the consumer staples ETF XLP in the S&P 500 research directory.",
   },
+  '/research/stocks/hd/': {
+    title: 'Home Depot (HD) Stock Research | TradingNInvestment',
+    description: 'Track a $10,000 investment in Home Depot through the housing crash. Compare HD stock returns with SPY, XHB and four other ETFs and test trading strategies.',
+  },
   '/research/stocks/ko/': {
     title: 'Coca-Cola (KO) Stock Research | TradingNInvestment',
     description: 'How much did dividends add to a $10,000 investment in Coca-Cola? See historical KO returns, compare six ETFs and backtest a portfolio.',

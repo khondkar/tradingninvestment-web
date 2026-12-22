@@ -57,14 +57,21 @@ export function industrySections(r:IndustryStudy){
 export function IndustryStory({research:r}:{research:IndustryStudy}){
   const {symbol,profile,story,key}=r
   const {first,pivot,last,path}=story
-  const compareFunds=symbol==='UNH'||symbol==='DIS'
-  const [index,pick]=useState(symbol==='DIS'||symbol==='KO'?path.length-1:path.findIndex(p=>p===pivot))
+  const compareFunds=symbol==='UNH'||symbol==='DIS'||symbol==='HD'
+  const [index,pick]=useState(symbol==='CVX'||symbol==='UNH'?path.findIndex(p=>p===pivot):path.length-1)
   const selected=path[index]
   const columns=compareFunds?[symbol,profile.peers[2],'SPY']:['Price only','Reinvested']
   const values=(row:typeof first)=>compareFunds&&'sectorValue' in row?[cash(row.totalValue),cash(row.sectorValue),cash(row.marketValue)]:
     [cash(row.priceValue),cash(row.totalValue)]
-  const labels=symbol==='KO'?['1998 high','Reinvested recovery','Price recovery','20 years']:symbol==='DIS'?['2021 high','2023 low','Five years']:compareFunds?['2024 high','2025 low','Year-end']:['2014 high','Reinvested','Price recovery']
-  const points=symbol==='KO'?[first,pivot,story.recovered,last]:[first,pivot,last]
+  const recoveries='recoveries' in story?story.recoveries??[]:[]
+  const labels={
+    HD:['2007 peak','2009 low',...recoveries.map(({asset})=>asset+' recovery'),'Five years'],
+    KO:['1998 high','Reinvested recovery','Price recovery','20 years'],
+    DIS:['2021 high','2023 low','Five years'],
+    UNH:['2024 high','2025 low','Year-end'],
+    CVX:['2014 high','Reinvested','Price recovery'],
+  }[symbol]
+  const points=symbol==='KO'?[first,pivot,story.recovered,last]:[first,pivot,...recoveries.map(r=>r.point),last]
   const anchor=key+'-study'
   return <section className="tq-library" id={anchor}>
     <h2>{profile.question}</h2>
@@ -79,7 +86,7 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
           {values(row).map((v,i)=><td key={columns[i]}>{v}</td>)}
         </tr>)}</tbody>
       </table>
-      <figcaption className="tq-muted">{compareFunds?'All balances reinvest dividends.':'Price only excludes dividends. Reinvested uses the dividend-adjusted close.'} Fractional shares, no new deposits, taxes or trading costs. We selected the highs and lows in hindsight.</figcaption>
+      <figcaption className="tq-muted">{compareFunds?'All balances reinvest dividends.':'Price only excludes dividends. Reinvested uses the dividend-adjusted close.'} Fractional shares, no new deposits, taxes or trading costs. {symbol==='HD'?'The peak and low refer to the S&P 500 and were chosen in hindsight. Each recovery marks the first close back at $10,000 or more after the index low.':'We selected the highs and lows in hindsight.'}</figcaption>
     </figure>
     <p>{story.insight}</p>
     <div style={{borderBlock:'1px solid #cad8dc',paddingBlock:'1rem'}}>

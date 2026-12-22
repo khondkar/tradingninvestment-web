@@ -214,5 +214,59 @@
       ]
     ],
     "weightsAsOf": "2026-12-21"
+  },
+  {
+    "ticker": "HD",
+    "name": "Home Depot",
+    "stockStart": "1981-09-22",
+    "commonStart": "2006-06-22",
+    "peers": [
+      "SPY",
+      "DIA",
+      "XHB",
+      "ITB",
+      "XLY",
+      "XRT"
+    ],
+    "fundLabels": [
+      "Homebuilders & suppliers",
+      "U.S. home construction",
+      "Consumer discretionary",
+      "Retail"
+    ],
+    "sector": "consumer-discretionary",
+    "weights": {
+      "XLY": 5.376975,
+      "DIA": 3.908101,
+      "XHB": 3.200761,
+      "SPYV": 1.007892,
+      "EFIV": 0.884182,
+      "DGT": 0.731004,
+      "SPYX": 0.527733,
+      "SPY": 0.516193,
+      "SPYM": 0.515336,
+      "SPTM": 0.475738
+    },
+    "issuer": "https://ir.homedepot.com/stock-information/dividend-history",
+    "overview": "sells building materials, tools and home improvement supplies to homeowners and professional contractors.",
+    "angle": "Compare homebuilders and suppliers (XHB), home construction (ITB), consumer discretionary stocks (XLY) and retail (XRT).",
+    "title": "Home Depot (HD) Stock Price, Returns, Risk & Backtests",
+    "question": "What happened to $10,000 in Home Depot at the 2007 market peak?",
+    "summary": "Home Depot more than doubled in the five years after the 2007 market peak. Compare HD stock returns with six ETFs, explore drawdowns and backtest strategies.",
+    "hook": "How did Home Depot recover after the housing crash?",
+    "alt": "With dividends reinvested, $10,000 invested on October 9, 2007 grew to $21,160 in Home Depot, $11,763 in XHB or $10,256 in SPY by October 9, 2012.",
+    "films": [
+      [
+        "sKwcjF424Xc",
+        "Housing turnover and home improvement demand",
+        "Home Depot CEO Ted Decker discusses the housing market, quarterly results and the company’s outlook on CNBC in November 2024."
+      ],
+      [
+        "TWPVFE6vBgM",
+        "The shift from goods to services",
+        "In June 2023, Ted Decker spoke to CNBC about shifting consumer spending and what it meant for Home Depot."
+      ]
+    ],
+    "weightsAsOf": "2026-12-21"
   }
 ]

@@ -90,7 +90,7 @@ export function industryPage(research:IndustryStudy,examples:NonNullable<Compone
         <div className="tq-lab-intro" style={{maxWidth:'80ch',marginInline:'auto',textWrap:'balance'}}>
           In <a href={'#'+key+'-strategy-lab'}>Strategy Lab</a>, <a href={'#'+key+'-custom-backtest'}>backtest</a> and optimize portfolios. Try Monte Carlo or <a href={'#'+key+'-strategy-examples'}>pre-2010 history</a>.{' '}
           <a href={'#'+key+'-trading-lab'}>Trading Lab</a> tests crossovers and breakouts.{' '}
-          <a href={'#'+key+'-study'}>{profile.hook}</a>
+          <a href={'#'+key+'-study'} style={symbol==='HD'?{display:'block',paddingBlock:11}:undefined}>{profile.hook}</a>
         </div>
         <ResearchBoard symbol={symbol} compare={peers.join(', ')} panels={panels} videoCount={videoCount} videos={visible=><Videos visible={visible}/>}/>
         <IndustryStory research={research}/>
@@ -119,9 +119,9 @@ export function industryPage(research:IndustryStudy,examples:NonNullable<Compone
           <div className="industry-links">
             <nav aria-label="Related stocks">
               <h3>Stocks</h3>
-              {symbol==='KO'?<a href="/dis-stock-price-returns-risk-backtests/">DIS · Disney</a>:symbol==='DIS'?<a href="/googl-stock-returns/">GOOGL · Alphabet</a>:symbol==='CVX'?<a href="/unh-stock-price-returns-risk-backtests/">UNH · UnitedHealth Group</a>:<a href="/jnj-stock-returns/">JNJ · Johnson &amp; Johnson</a>}
+              {symbol==='HD'?<a href="/ko-stock-price-returns-risk-backtests/">KO · Coca-Cola</a>:symbol==='KO'?<a href="/dis-stock-price-returns-risk-backtests/">DIS · Disney</a>:symbol==='DIS'?<a href="/googl-stock-returns/">GOOGL · Alphabet</a>:symbol==='CVX'?<a href="/unh-stock-price-returns-risk-backtests/">UNH · UnitedHealth Group</a>:<a href="/jnj-stock-returns/">JNJ · Johnson &amp; Johnson</a>}
               <a href="/wmt-stock-price-returns-risk-backtests/">WMT · Walmart</a>
-              {symbol==='DIS'||symbol==='KO'?<a href="/amzn-stock-returns/">AMZN · Amazon</a>:<a href="/ba-stock-price-returns-risk-backtests/">BA · Boeing</a>}
+              {['HD','DIS','KO'].includes(symbol)?<a href="/amzn-stock-returns/">AMZN · Amazon</a>:<a href="/ba-stock-price-returns-risk-backtests/">BA · Boeing</a>}
               {symbol==='DIS'?<a href="/msft-stock-returns/">MSFT · Microsoft</a>:<a href="/cat-stock-price-returns-risk-backtests/">CAT · Caterpillar</a>}
               <a href="/nvda-returns/">NVDA · NVIDIA</a>
               <a href="/aapl-stock-yearly-return/">AAPL · Apple</a>

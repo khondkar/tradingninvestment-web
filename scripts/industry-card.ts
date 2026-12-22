@@ -44,33 +44,38 @@ export function industryCard({symbol,story}:IndustryStudy){
     chart+=text(px-8,303,20,day(pivot.date),muted,'end',500)
     footer='Price gain  +'+change(last.priceValue)+'     ·     Total return  +'+change(last.totalValue)
     note='Cumulative returns  ·  Before taxes and trading costs'
-  }else if(symbol==='DIS'){
+  }else if(symbol==='HD'||symbol==='DIS'){
+    const hd=symbol==='HD'
     const {path,last}=story
     const x=(date:string)=>132+748*(Date.parse(date)-Date.parse(first.date))/(Date.parse(last.date)-Date.parse(first.date))
-    const y=(v:number)=>477-0.0132*v
-    chart=heading('Disney trailed SPY by '+cash(last.marketValue-last.totalValue))
-    chart+=text(55,176,27,'$10,000 invested at Disney’s '+day(first.date)+' high and held through '+day(last.date),muted,'start',500)
+    const y=(v:number)=>477-(hd?0.012:0.0132)*v
+    chart=heading(hd?'Home Depot after the 2007 peak':'Disney trailed SPY by '+cash(last.marketValue-last.totalValue))
+    chart+=text(55,176,27,hd?'$10,000 invested at the S&amp;P 500 peak on '+day(first.date)+' and held to '+day(last.date):'$10,000 invested at Disney’s '+day(first.date)+' high and held through '+day(last.date),muted,'start',500)
     for(const n of [5000,10000,15000,20000]){
       chart+=text(115,y(n)+8,22,'$'+n/1000+'k',muted,'end',n===10000?700:500)
       chart+=line(132,y(n),880,y(n),n===10000?'#75838d':'#d1d5cc',n===10000?'7 5':'none')
     }
-    for(let year=2021;year<=2026;year++){
-      const at=x(year+'-03-08')
+    for(let year=Number(first.date.slice(0,4));year<=Number(last.date.slice(0,4));year++){
+      const at=x(year+first.date.slice(4))
       chart+=text(at,506,21,String(year),muted,'middle',500)
     }
     const dot=(cx:number,cy:number,color:string)=>'<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="'+color+'" stroke="'+paper+'" stroke-width="3"/>'
-    for(const [name,key,color,label] of [
+    const series=hd?[
+      ['SPY','marketValue',red,376],['XHB','sectorValue',blue,322],['HD','totalValue',green,225],
+    ] as const:[
       ['SPY','marketValue',green,222],['XLC','sectorValue',blue,273],['DIS','totalValue',red,409],
-    ] as const){
+    ] as const
+    for(const [name,key,color,label] of series){
       const d=path.map((pt,i)=>(i?'L':'M')+x(pt.date).toFixed(1)+' '+y(pt[key]).toFixed(1)).join('')
       chart+='<path d="'+d+'" stroke="'+color+'" stroke-width="3.7" fill="none" stroke-linejoin="round"/>'
       chart+=line(880,y(last[key]),913,label,color,'none')+dot(880,y(last[key]),color)
       chart+=text(927,label+10,28,name,color)+text(1147,label+11,35,cash(last[key]),color,'end')
     }
     const px=x(pivot.date),py=y(pivot.totalValue)
-    chart+=line(px,py,px,448,red,'none')+dot(px,py,red)
-    chart+=text(px,470,23,'Oct 2023 low  ·  '+cash(pivot.totalValue),red,'middle')
-    footer='Five years later, Disney was still down '+((1-last.totalValue/10000)*100).toFixed(1)+'%.'
+    const marker=hd?green:red
+    chart+=line(px,py,px,448,marker,'none')+dot(px,py,marker)
+    chart+=text(px,470,23,(hd?'Mar 2009  ·  HD ':'Oct 2023 low  ·  ')+cash(pivot.totalValue),marker,'middle')
+    footer=hd?'HD gained '+change(last.totalValue)+' in five years. SPY gained '+change(last.marketValue)+'.':'Five years later, Disney was still down '+((1-last.totalValue/10000)*100).toFixed(1)+'%.'
     note='Dividends reinvested  ·  No taxes or trading costs'
   }else if(symbol==='UNH'){
     const {pivot}=story

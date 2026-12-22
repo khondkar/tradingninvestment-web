@@ -32,7 +32,7 @@ export function MarketTools({ticker, miniLabTicker, miniLabLabel = 'Mini Predict
   )
 }
 
-export function declineDownloads(asset:'DIS'|'KO'|'CVX'|'UNH'|'BA'|'WMT'|'CAT'|'NVDA'|'TQQQ'|'SOXL'|'Nasdaq'|'QQQM'|'SQQQ'|'Dow', page?:string) {
+export function declineDownloads(asset:'DIS'|'KO'|'HD'|'CVX'|'UNH'|'BA'|'WMT'|'CAT'|'NVDA'|'TQQQ'|'SOXL'|'Nasdaq'|'QQQM'|'SQQQ'|'Dow', page?:string) {
   const index = asset === 'Nasdaq' || asset === 'Dow'
   const name = asset === 'Nasdaq' ? 'Nasdaq Composite' : asset === 'Dow' ? 'Dow Jones Industrial Average' : asset
   return function riskDownloads(points:[string, number, number][], base?:number) {

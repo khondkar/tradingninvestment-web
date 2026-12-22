@@ -28,6 +28,7 @@ import GenericAnnualReturnsPage from './templates/GenericAnnualReturnsPage'
 import StockAnnualReturnsPage from './templates/StockAnnualReturnsPage'
 import DISReturnsPage from './pages/DISReturnsPage'
 import KOReturnsPage from './pages/KOReturnsPage'
+import HDReturnsPage from './pages/HDReturnsPage'
 import CVXReturnsPage from './pages/CVXReturnsPage'
 import UNHReturnsPage from './pages/UNHReturnsPage'
 import BAReturnsPage from './pages/BAReturnsPage'
@@ -182,6 +183,7 @@ export function renderAnnualPage(page: AnnualPrerenderPage) {
   if (page.returnMethodsData || page.config.symbol === 'AMD') {
     const Page = page.config.symbol === 'DIS' ? DISReturnsPage
       : page.config.symbol === 'KO' ? KOReturnsPage
+      : page.config.symbol === 'HD' ? HDReturnsPage
       : page.config.symbol === 'CVX' ? CVXReturnsPage
       : page.config.symbol === 'UNH' ? UNHReturnsPage
       : page.config.symbol === 'BA' ? BAReturnsPage

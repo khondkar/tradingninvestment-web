@@ -12,17 +12,31 @@ export function industryCase(ticker:Exclude<IndustryTicker,'KO'>,history:Observa
     return history.filter(p=>p.date.startsWith(year+'-')).reduce((a,b)=>
       (high?b.price>a.price:b.price<a.price)?b:a)
   }
-  const start=ticker==='DIS'?extreme(2021,true):ticker==='CVX'?extreme(2014,true):extreme(2024,true)
   const firstAfter=(base:Observation,test:(p:Observation)=>boolean)=>{
     const row=history.find(p=>p.date>base.date&&test(p))
     if(!row)throw Error('Incomplete case study for '+ticker)
     return row
   }
-  const middle=ticker==='DIS'?extreme(2023,false):ticker==='CVX'?firstAfter(start,p=>p.adjusted>=start.adjusted):
-    extreme(2025,false)
-  // Use the next trading day when the fifth anniversary falls on a weekend.
-  const finish=ticker==='DIS'?firstAfter(start,p=>p.date>='2026-03-08'):ticker==='CVX'?firstAfter(start,p=>p.price>=start.price):
-    history.filter(p=>p.date.startsWith('2025-')).at(-1)!
+  // Use the S&P 500's pre-crisis close and trough for every asset.
+  // These are not necessarily the dates of each security's own extremes.
+  const fixed=(date:string)=>{
+    const p=history.find(row=>row.date===date)
+    if(!p)throw Error('Missing '+ticker+' study close on '+date)
+    return p
+  }
+  function windowForStudy(){
+    if(ticker==='HD')return [fixed('2007-10-09'),fixed('2009-03-09'),fixed('2012-10-09')]
+    if(ticker==='DIS'){
+      const peak=extreme(2021,true)
+      return [peak,extreme(2023,false),firstAfter(peak,p=>p.date>='2026-03-08')]
+    }
+    if(ticker==='CVX'){
+      const peak=extreme(2014,true)
+      return [peak,firstAfter(peak,p=>p.adjusted>=peak.adjusted),firstAfter(peak,p=>p.price>=peak.price)]
+    }
+    return [extreme(2024,true),extreme(2025,false),history.filter(p=>p.date.startsWith('2025-')).at(-1)!]
+  }
+  const [start,middle,finish]=windowForStudy()
   if(!(start.date<middle.date&&middle.date<finish.date))throw Error('Invalid study window for '+ticker)
   const path=history.filter(p=>p.date>=start.date&&p.date<=finish.date).map(p=>({
     ...p,priceValue:10000*p.price/start.price,totalValue:10000*p.adjusted/start.adjusted,
@@ -30,6 +44,16 @@ export function industryCase(ticker:Exclude<IndustryTicker,'KO'>,history:Observa
   }))
   const first=path[0],pivot=path.find(p=>p.date===middle.date)!,last=path.at(-1)!
   const delay=(Date.parse(last.date)-Date.parse(pivot.date))/86400000
+  if(ticker==='HD'){
+    const recoveries=([['HD','totalValue'],['XHB','sectorValue'],['SPY','marketValue']] as const).map(([asset,key])=>{
+      const point=path.find(row=>row.date>pivot.date&&row[key]>=10000)
+      if(!point)throw Error('Missing post-crisis recovery for '+asset)
+      return {asset,point}
+    })
+    const summary='Suppose you invested $10,000 each in Home Depot, the homebuilders ETF XHB and the S&P 500 ETF SPY at the index peak on '+day(first.date)+'. By the S&P 500 low on '+day(pivot.date)+', you had '+cash(pivot.totalValue)+' in HD, '+cash(pivot.sectorValue)+' in XHB and '+cash(pivot.marketValue)+' in SPY.'
+    const insight='After the index low, Home Depot first climbed back to $10,000 on '+day(recoveries[0].point.date)+'. On that day, XHB was still at '+cash(recoveries[0].point.sectorValue)+' and SPY at '+cash(recoveries[0].point.marketValue)+'. By '+day(last.date)+', five years after the purchase, HD had grown to '+cash(last.totalValue)+' compared with '+cash(last.sectorValue)+' in XHB and '+cash(last.marketValue)+' in SPY. All three balances include reinvested dividends.'
+    return {first,pivot,last,path,delay,summary,insight,recoveries}
+  }
   const summary=ticker==='DIS'
     ? 'On '+day(first.date)+', The Walt Disney Company closed at $'+first.price.toFixed(2)+', its highest close of 2021. We tracked three separate $10,000 investments from that day through '+day(last.date)+', the first trading day after the fifth anniversary. With dividends reinvested, Disney ended at '+cash(last.totalValue)+', the communication services ETF XLC at '+cash(last.sectorValue)+' and the S&P 500 ETF SPY at '+cash(last.marketValue)+'.'
     : ticker==='CVX'
