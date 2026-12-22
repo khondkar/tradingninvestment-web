@@ -160,5 +160,59 @@
       ]
     ],
     "weightsAsOf": "2026-12-21"
+  },
+  {
+    "ticker": "KO",
+    "name": "Coca-Cola",
+    "stockStart": "1980-01-02",
+    "commonStart": "2006-05-02",
+    "peers": [
+      "SPY",
+      "DIA",
+      "XLP",
+      "VDC",
+      "PBJ",
+      "VIG"
+    ],
+    "fundLabels": [
+      "S&P 500 consumer staples",
+      "U.S. consumer staples",
+      "Food & beverage",
+      "Dividend growth"
+    ],
+    "sector": "consumer-staples",
+    "weights": {
+      "XLP": 7.269737,
+      "QUS": 1.118842,
+      "SPYV": 1.107866,
+      "DIA": 1.106953,
+      "SDY": 1.105516,
+      "EFIV": 0.970489,
+      "SPYX": 0.580166,
+      "SPY": 0.567476,
+      "SPYM": 0.566133,
+      "SPTM": 0.522679
+    },
+    "issuer": "https://investors.coca-colacompany.com/stock-info/share-history",
+    "overview": "sells beverages and concentrates through a worldwide network of bottling partners.",
+    "angle": "Compare consumer staples (XLP and VDC), food and beverage companies (PBJ) and dividend growth stocks (VIG).",
+    "title": "Coca-Cola (KO) Stock Price, Returns, Risk & Backtests",
+    "question": "What did 20 years of reinvested dividends add to $10,000 in Coca-Cola?",
+    "summary": "From Coca-Cola’s 1998 high, $10,000 grew to $10,173 in shares alone or $16,957 with dividends reinvested over 20 years. Explore KO stock returns and risk.",
+    "hook": "What did dividends add over 20 years?",
+    "alt": "From July 14, 1998 to July 16, 2018, $10,000 in Coca-Cola stock grew to $10,173 on price alone or $16,957 with dividends reinvested.",
+    "films": [
+      [
+        "OMfPffjYk2Y",
+        "How Coca-Cola prices its drinks",
+        "James Quincey discusses consumer demand and competition in a July 2024 CNBC interview."
+      ],
+      [
+        "EQ_cUTAwXuA",
+        "Sales, pricing and quarterly results",
+        "In April 2023, James Quincey spoke to CNBC about first-quarter earnings and how long price increases could last."
+      ]
+    ],
+    "weightsAsOf": "2026-12-21"
   }
 ]

@@ -273,3 +273,59 @@ test('Disney HTML, publication assets, stock and index directories all lead to t
     assert.ok(!list.includes('href="'+entry.canonicalPath+'"'),route)
   }
 })
+
+test('KO uses its own pre-ETF history for the 20-year dividend study and both recovery dates',async()=>{
+  const {default:r}=await load('research/koStudy.ts')
+  const {first,pivot,recovered,last,path}=r.story
+  assert.deepEqual([first.date,pivot.date,recovered.date,last.date],['1998-07-14','2011-03-30','2014-10-08','2018-07-16'])
+  assert.equal(first.price,Math.max(...r.stock.filter(row=>row.date.startsWith('1998-')).map(p=>p.price)))
+  const source=r.stock.filter(p=>p.date>=first.date&&p.date<=last.date)
+  assert.equal(path.length,source.length)
+  assert.equal(source.slice(1).find(p=>p.ko>=source[0].ko).date,pivot.date)
+  assert.equal(source.slice(1).find(p=>p.price>=first.price).date,recovered.date)
+  for(const [i,p] of path.entries()){
+    assert.equal(p.date,source[i].date)
+    assert.ok(Math.abs(p.priceValue-10000*source[i].price/first.price)<1e-6)
+    assert.ok(Math.abs(p.totalValue-10000*source[i].ko/source[0].ko)<1e-6)
+  }
+  assert.deepEqual([pivot.priceValue,last.priceValue,last.totalValue].map(Math.round),[7510,10173,16957])
+  assert.equal(r.comparison.first_date,'2006-05-02')
+  assert.equal(r.stock.at(-1).date,r.comparison.through)
+  assert.equal(read('public/data/ko-comparison.csv'),read('src/data/market/ko/peers.csv'))
+  assert.deepEqual(r.benchmarks.map(f=>f.ticker),['KO','SPY','DIA','XLP','VDC','PBJ','VIG'])
+  assert.equal(json('src/performance/generated/ko-examples.json').through,r.comparison.through)
+})
+
+test('KO has a standard headline, dividend chart, labs and a research card in all five directories',async()=>{
+  const {default:r}=await load('research/koStudy.ts')
+  const {default:Cola}=await load('pages/KOReturnsPage.tsx')
+  const {getHub,getHubItems,researchItems}=await load('research/discovery.ts')
+  const {CompanyDirectory}=await load('components/research/ResearchExperience.tsx')
+  const entry=industryConfig('KO')
+  const data=json('src/performance/generated/stock-KO.json')
+  const markup=renderToStaticMarkup(React.createElement(Cola,{config:entry,dataset:data.annualReturns,returnMethodsData:data.returnMethods,study:data.study}))
+  assert.equal(entry.canonicalPath,'/ko-stock-price-returns-risk-backtests/')
+  const title='Coca-Cola (KO) Stock Price, Returns, Risk & Backtests'
+  assert.equal(entry.seo.title,title)
+  assert.equal(researchItems.find(item=>item.path===entry.canonicalPath)?.title,title)
+  assert.ok(markup.includes('>'+title.replace('&','&amp;')+'</h1>'))
+  assert.ok(markup.includes('>'+r.profile.question+'</h2>'))
+  const cover=json('src/research/publication-settings.json')[entry.canonicalPath]
+  assert.equal(cover.image,entry.seo.socialImage)
+  assert.equal(cover.socialImageAlt,r.profile.alt)
+  assert.ok(markup.includes('src="'+cover.image+'"'))
+  const svg=industryCard(r)
+  for(const label of ['$10,173','$16,957','1.73%','69.57%']){
+    assert.ok(svg.includes(label)&&markup.includes(label),label)
+  }
+  for(const [,id] of markup.matchAll(/href="#([^"]+)"/g))assert.ok(markup.includes('id="'+id+'"'),id)
+  for(const label of ['SPY, DIA, XLP, VDC, PBJ, VIG','KO Strategy Lab examples','TNI Mini Lab','KO annual returns since 1981','id="ko-study-date"','id="ko-trading-lab"','id="ko-recovery"'])assert.ok(markup.includes(label),label)
+  assert.equal(markup.match(/prediction-lab\?ticker=KO/g)?.length,2)
+  assert.equal((markup.match(/holdings-daily-us-en-/g)||[]).length,10)
+  assert.equal(getHub('/research/stocks/ko/').view,'studies')
+  for(const route of ['/research/stocks/',...['dow','sp-500'].flatMap(index=>['companies/','sectors/consumer-staples/'].map(sub=>'/research/indexes/'+index+'/'+sub))]){
+    const items=getHubItems(getHub(route))
+    const list=renderToStaticMarkup(React.createElement(CompanyDirectory,{items,context:route,query:'KO'}))
+    assert.ok(list.includes('href="/research/stocks/ko/?from='+encodeURIComponent(route)+'"'),route)
+  }
+})

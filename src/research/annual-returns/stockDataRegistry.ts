@@ -33,6 +33,9 @@ import amdDrawdowns from "../../data/charts/amdVsSp500Drawdowns.json"
 import disAnnualReturns from "../../data/charts/disAnnualReturns.json"
 import disReturnMethods from "../../data/charts/disReturnMethods.json"
 import disCloses from "../../data/market/dis/daily.csv?raw"
+import koAnnualReturns from "../../data/charts/koAnnualReturns.json"
+import koReturnMethods from "../../data/charts/koReturnMethods.json"
+import koCloses from "../../data/market/ko/daily.csv?raw"
 import cvxAnnualReturns from "../../data/charts/cvxAnnualReturns.json"
 import cvxReturnMethods from "../../data/charts/cvxReturnMethods.json"
 import cvxCloses from "../../data/market/cvx/daily.csv?raw"
@@ -177,6 +180,11 @@ export const stockResearchDataRegistry:
       annualReturns: disAnnualReturns as AnnualReturnsPageData,
       study: stockStudy(disCloses, disReturnMethods, disAnnualReturns),
       returnMethods: disReturnMethods.data,
+    },
+    KO: {
+      annualReturns: koAnnualReturns as AnnualReturnsPageData,
+      study: stockStudy(koCloses, koReturnMethods, koAnnualReturns),
+      returnMethods: koReturnMethods.data,
     },
     CVX: {
       annualReturns: cvxAnnualReturns as AnnualReturnsPageData,

@@ -57,14 +57,14 @@ export function industrySections(r:IndustryStudy){
 export function IndustryStory({research:r}:{research:IndustryStudy}){
   const {symbol,profile,story,key}=r
   const {first,pivot,last,path}=story
-  const compareFunds=symbol!=='CVX'
-  const [index,pick]=useState(symbol==='DIS'?path.length-1:path.indexOf(pivot))
+  const compareFunds=symbol==='UNH'||symbol==='DIS'
+  const [index,pick]=useState(symbol==='DIS'||symbol==='KO'?path.length-1:path.findIndex(p=>p===pivot))
   const selected=path[index]
   const columns=compareFunds?[symbol,profile.peers[2],'SPY']:['Price only','Reinvested']
-  const values=(row:typeof first)=>compareFunds?[cash(row.totalValue),cash(row.sectorValue),cash(row.marketValue)]:
+  const values=(row:typeof first)=>compareFunds&&'sectorValue' in row?[cash(row.totalValue),cash(row.sectorValue),cash(row.marketValue)]:
     [cash(row.priceValue),cash(row.totalValue)]
-  const labels=symbol==='DIS'?['2021 high','2023 low','Five years']:compareFunds?['2024 high','2025 low','Year-end']:['2014 high','Reinvested','Price recovery']
-  const points=[first,pivot,last]
+  const labels=symbol==='KO'?['1998 high','Reinvested recovery','Price recovery','20 years']:symbol==='DIS'?['2021 high','2023 low','Five years']:compareFunds?['2024 high','2025 low','Year-end']:['2014 high','Reinvested','Price recovery']
+  const points=symbol==='KO'?[first,pivot,story.recovered,last]:[first,pivot,last]
   const anchor=key+'-study'
   return <section className="tq-library" id={anchor}>
     <h2>{profile.question}</h2>
@@ -89,10 +89,10 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
         style={{display:'block',width:'100%',minHeight:44,accentColor:'#006b55',cursor:'pointer',margin:0}} onChange={e=>pick(+e.target.value)}/>
       <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
         {points.map((p,i)=><button type="button" key={p.date} aria-pressed={selected===p}
-          style={{background:selected===p?'#0d486a':'white',color:selected===p?'white':'#0d486a',border:'1px solid #0d486a',borderRadius:8,padding:'8px 12px',minHeight:44,cursor:'pointer'}} onClick={()=>pick(path.indexOf(p))}>{labels[i]}</button>)}
+          style={{background:selected===p?'#0d486a':'white',color:selected===p?'white':'#0d486a',border:'1px solid #0d486a',borderRadius:8,padding:'8px 12px',minHeight:44,cursor:'pointer'}} onClick={()=>pick(path.findIndex(row=>row===p))}>{labels[i]}</button>)}
       </div>
       <output htmlFor={anchor+'-date'} style={{display:'block',marginTop:16}}>
-        <strong>{day(selected.date)} · {symbol} {change(compareFunds?selected.totalValue:selected.priceValue)} {compareFunds?'total return':'price return'}</strong>
+        <strong>{day(selected.date)} · {symbol} {symbol==='KO'?<>{change(selected.priceValue)} price return · {change(selected.totalValue)} total return</>:<>{change(compareFunds?selected.totalValue:selected.priceValue)} {compareFunds?'total return':'price return'}</>}</strong>
         <span style={{display:'flex',gap:'10px 24px',flexWrap:'wrap',marginTop:6}}>
           {values(selected).map((v,i)=><span key={columns[i]}>{columns[i]} <b>{v}</b></span>)}
         </span>

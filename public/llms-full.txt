@@ -127,6 +127,28 @@ Portfolio backtests support monthly deposits and optional monthly, quarterly or 
 Worked examples: https://tradingninvestment.com/cat-stock-price-returns-risk-backtests/#cat-strategy-examples
 Price and total returns through 2026-12-21. Inflation-adjusted returns through 2026-11-30.
 
+## Coca-Cola (KO) Stock Price, Returns, Risk & Backtests
+
+URL: https://tradingninvestment.com/ko-stock-price-returns-risk-backtests/
+Type: annual
+Subject: Coca-Cola
+Symbol: KO
+Description: From Coca-Cola’s 1998 high, $10,000 grew to $10,173 in shares alone or $16,957 with dividends reinvested over 20 years. Explore KO stock returns and risk.
+Research updated 2026-12-22. Strategy examples use market data through 2026-12-21.
+Strategy Lab: https://tradingninvestment.com/ko-stock-price-returns-risk-backtests/#ko-strategy-lab
+Split-adjusted closes since 1980-01-02. Annual returns since 1981. Backtests exclude commissions, spreads and taxes.
+Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across KO, DIA, SPY and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
+Worked examples: https://tradingninvestment.com/ko-stock-price-returns-risk-backtests/#ko-strategy-examples
+Author: Kamal Khondkar (https://tradingninvestment.com/about/#kamal-khondkar)
+KO closed at $92.78 on 2026-12-21. 2026 YTD price return 32.71%, total return 36.04%. Inflation-adjusted total return for 2026 through 2026-11-30 was 34.91%. https://tradingninvestment.com/ko-stock-price-returns-risk-backtests/#ko-data
+At Coca-Cola’s Jul 14, 1998 closing high, $10,000 bought shares at a split-adjusted $43.97. On Jul 16, 2018, the first trading day after the 20th anniversary, those shares were worth $10,173. An investor who reinvested each dividend had $16,957. With dividends reinvested, the balance first recovered on Mar 30, 2011. The original shares were then worth only $7,510. The share price first recovered on Oct 8, 2014. The price-only column excludes dividends entirely. Someone who kept the dividends in cash would also have received those payments. https://tradingninvestment.com/ko-stock-price-returns-risk-backtests/#ko-study
+KO weights in 10 ETFs as of 2026-12-21 (State Street): XLP 7.27%, QUS 1.12%, SPYV 1.11%, DIA 1.11%, SDY 1.11%, EFIV 0.97%, SPYX 0.58%, SPY 0.57%, SPYM 0.57%, SPTM 0.52%. https://tradingninvestment.com/ko-stock-price-returns-risk-backtests/#ko-holdings
+Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. https://tradingninvestment.com/ko-stock-price-returns-risk-backtests/#ko-trading-lab
+Compare KO, SPY, DIA, XLP, VDC, PBJ, VIG from 2006-05-02 through 2026-12-21. https://tradingninvestment.com/ko-stock-price-returns-risk-backtests/#ko-compare
+Annual returns CSV (percentages with separate CPI dates): https://tradingninvestment.com/data/ko-annual-returns.csv
+Daily adjusted closes CSV (USD): https://tradingninvestment.com/data/ko-comparison.csv
+Data license: https://tradingninvestment.com/research-license/
+
 ## Disney (DIS) Stock Price, Returns, Risk & Backtests
 
 URL: https://tradingninvestment.com/dis-stock-price-returns-risk-backtests/

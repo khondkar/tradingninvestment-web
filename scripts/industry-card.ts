@@ -1,5 +1,5 @@
 import type {IndustryStudy} from '../src/research/industryStudy'
-import {cash,day} from '../src/research/industryCase'
+import {cash,day,change} from '../src/research/industryCase'
 
 const ink='#10283a',green='#006950',red='#ad392f',blue='#285ba7',paper='#fbf6ea',muted='#526571'
 const text=(x:number,y:number,size:number,label:string,color=ink,anchor='start',weight=700,font='Arial, sans-serif')=>
@@ -9,11 +9,43 @@ const line=(x:number,y:number,x2:number,y2:number,color='#bcc4bc',dash='6 6')=>
 
 // Draw each series from the same balances shown in the article.
 export function industryCard({symbol,story}:IndustryStudy){
-  const {first,pivot,last,delay}=story
+  const {first,pivot,last}=story
   const heading=(s:string)=>text(54,128,58,s,ink,'start',700,'Georgia, serif')
   let chart='',footer='',note=''
-  if(symbol==='DIS'){
+  if(symbol==='KO'){
     const {path}=story
+    const x=(date:string)=>126+723*(Date.parse(date)-Date.parse(first.date))/(Date.parse(last.date)-Date.parse(first.date))
+    const y=(v:number)=>478-0.016*(v-2000)
+    chart=heading('20 years of Coca-Cola dividends')
+    chart+=text(55,176,27,'$10,000 invested at the '+day(first.date)+' high and held through '+day(last.date),muted,'start',500)
+    for(const n of [5000,10000,15000]){
+      chart+=text(107,y(n)+8,22,'$'+n/1000+'k',muted,'end',n===10000?700:500)
+      chart+=line(126,y(n),849,y(n),n===10000?'#75838d':'#d1d5cc',n===10000?'7 5':'none')
+    }
+    for(const year of [1998,2003,2008,2013,2018]){
+      chart+=text(x(year+'-07-14'),506,22,String(year),muted,'middle',500)
+    }
+    const dot=(cx:number,cy:number,color:string)=>'<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="'+color+'" stroke="'+paper+'" stroke-width="3"/>'
+    const trace=(key:'totalValue'|'priceValue')=>path.map(p=>x(p.date).toFixed(1)+' '+y(p[key]).toFixed(1))
+    const total=trace('totalValue'),prices=trace('priceValue')
+    chart+='<path fill="#cde6d9" d="M'+total.join('L')+'L'+prices.slice().reverse().join('L')+'Z"/>'
+    for(const [label,points,value,color,top] of [
+      ['Dividends reinvested',total,last.totalValue,green,222],
+      ['Price only',prices,last.priceValue,blue,351],
+    ] as const){
+      chart+='<path d="M'+points.join('L')+'" stroke="'+color+'" stroke-width="3.3" fill="none" stroke-linejoin="round"/>'
+      chart+=line(849,y(value),883,top+13,color,'none')+dot(849,y(value),color)
+      chart+=text(896,top,24,label,color)+text(896,top+46,43,cash(value),color)
+    }
+    const px=x(pivot.date),py=y(pivot.totalValue)
+    chart+=line(px,py,px,281,green,'none')+dot(px,py,green)
+    chart+='<rect x="318" y="250" width="265" height="33" fill="'+paper+'"/>'
+    chart+=text(px-8,241,24,'Back to $10,000',green,'end')+text(px-8,272,22,'with dividends reinvested',green,'end',500)
+    chart+=text(px-8,303,20,day(pivot.date),muted,'end',500)
+    footer='Price gain  +'+change(last.priceValue)+'     ·     Total return  +'+change(last.totalValue)
+    note='Cumulative returns  ·  Before taxes and trading costs'
+  }else if(symbol==='DIS'){
+    const {path,last}=story
     const x=(date:string)=>132+748*(Date.parse(date)-Date.parse(first.date))/(Date.parse(last.date)-Date.parse(first.date))
     const y=(v:number)=>477-0.0132*v
     chart=heading('Disney trailed SPY by '+cash(last.marketValue-last.totalValue))
@@ -41,6 +73,7 @@ export function industryCard({symbol,story}:IndustryStudy){
     footer='Five years later, Disney was still down '+((1-last.totalValue/10000)*100).toFixed(1)+'%.'
     note='Dividends reinvested  ·  No taxes or trading costs'
   }else if(symbol==='UNH'){
+    const {pivot}=story
     const vals=[['SPY','S&amp;P 500',pivot.marketValue,green],['XLV','Health care',pivot.sectorValue,blue],['UNH','UnitedHealth',pivot.totalValue,red]] as const
     chart=heading('UnitedHealth vs. health care')+text(55,176,26,'$10,000 invested from '+day(first.date)+' to '+day(pivot.date),muted,'start',500)
     const scale=0.0605,left=302,initial=left+scale*10000
@@ -55,6 +88,7 @@ export function industryCard({symbol,story}:IndustryStudy){
     footer='The sector fund finished '+cash(pivot.sectorValue-pivot.totalValue)+' ahead of UNH.'
     note='UNH closing high in 2024 to closing low in 2025  ·  Dividends reinvested'
   }else{
+    const {delay}=story
     const days=(date:string)=>(Date.parse(date)-Date.parse(first.date))/86400000
     const full=days(last.date),early=days(pivot.date)
     const end=54+1092*early/full

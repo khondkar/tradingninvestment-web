@@ -7,7 +7,7 @@ export const change=(v:number)=>((v/10000-1)*100).toFixed(2)+'%'
 
 // Select dates from the observed closes. Every series in a comparison
 // uses one common start, including when reinvestment changes the recovery date.
-export function industryCase(ticker:IndustryTicker,history:Observation[]){
+export function industryCase(ticker:Exclude<IndustryTicker,'KO'>,history:Observation[]){
   function extreme(year:number,high:boolean){
     return history.filter(p=>p.date.startsWith(year+'-')).reduce((a,b)=>
       (high?b.price>a.price:b.price<a.price)?b:a)
@@ -43,3 +43,22 @@ export function industryCase(ticker:IndustryTicker,history:Observation[]){
   return {first,pivot,last,path,delay,summary,insight}
 }
 export type IndustryCase=ReturnType<typeof industryCase>
+
+// KO's 1998 peak predates all-six ETF coverage. This study uses only
+// the two observed KO series, independently of the ETF comparison.
+export function cocaColaCase(rows:{date:string,price:number,adjusted:number}[]){
+  const start=rows.filter(row=>row.date.startsWith('1998-')).reduce((a,b)=>a.price>=b.price?a:b)
+  const anniversary=String(Number(start.date.slice(0,4))+20)+start.date.slice(4)
+  const finish=rows.find(row=>row.date>=anniversary)
+  if(!finish)throw Error('Missing KO 20-year anniversary')
+  const path=rows.filter(p=>p.date>=start.date&&p.date<=finish.date).map(p=>({
+    ...p,priceValue:10000*p.price/start.price,totalValue:10000*p.adjusted/start.adjusted,
+  }))
+  const first=path[0],last=path.at(-1)!
+  const pivot=path.find(p=>p.date>first.date&&p.adjusted>=first.adjusted)
+  const recovered=path.find(p=>p.date>first.date&&p.price>=first.price)
+  if(!pivot||!recovered)throw Error('Missing KO recovery dates')
+  const summary='At Coca-Cola’s '+day(first.date)+' closing high, $10,000 bought shares at a split-adjusted $'+first.price.toFixed(2)+'. On '+day(last.date)+', the first trading day after the 20th anniversary, those shares were worth '+cash(last.priceValue)+'. An investor who reinvested each dividend had '+cash(last.totalValue)+'.'
+  const insight='With dividends reinvested, the balance first recovered on '+day(pivot.date)+'. The original shares were then worth only '+cash(pivot.priceValue)+'. The share price first recovered on '+day(recovered.date)+'. The price-only column excludes dividends entirely. Someone who kept the dividends in cash would also have received those payments.'
+  return {first,pivot,recovered,last,path,summary,insight}
+}

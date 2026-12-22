@@ -29,7 +29,7 @@ try {
   ;({ tqqqAnnualReturnsConfig: tqqq } = await vite.ssrLoadModule('/src/research/annual-returns/tqqq.ts'))
   ;({ nvdaAnnualReturnsConfig: nvda } = await vite.ssrLoadModule('/src/research/annual-returns/nvda.ts'))
   const {industryConfig}=await vite.ssrLoadModule('/src/research/annual-returns/industryStocks.ts')
-  for(const symbol of ['CVX','UNH','DIS']){
+  for(const symbol of ['CVX','UNH','DIS','KO']){
     const {default:r}=await vite.ssrLoadModule('/src/research/'+symbol.toLowerCase()+'Study.ts')
     industryStudies.push({config:industryConfig(symbol),story:r.story,profile:r.profile})
   }
