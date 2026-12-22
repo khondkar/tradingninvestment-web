@@ -506,6 +506,18 @@ const pages: Record<string, SearchCopy> = {
     title: "S&P 500 Consumer Staples Stocks | TNI Research",
     description: "See how Walmart compares with SPY and the consumer staples ETF XLP in the S&P 500 research directory.",
   },
+  '/research/stocks/unh/': {
+    title: "UnitedHealth Group (UNH) Stock Research | TradingNInvestment",
+    description: "Explore UnitedHealth Group stock research, including annual returns, trading simulations and comparisons with six ETFs.",
+  },
+  '/research/indexes/dow/sectors/health-care/': {
+    title: "Dow Jones Health Care Stocks | TNI Research",
+    description: "Browse Dow Jones health care research. Examine UnitedHealth Group returns alongside health care funds and market benchmarks.",
+  },
+  '/research/indexes/sp-500/sectors/health-care/': {
+    title: "S&P 500 Health Care Stocks | TNI Research",
+    description: "Browse S&P 500 health care research. Examine UnitedHealth Group returns alongside health care funds and market benchmarks.",
+  },
   '/research/stocks/ba/': {
     title: "Boeing (BA) Stock Research | TradingNInvestment",
     description: "Explore Boeing stock performance, the 2020 rebound, backtests and comparisons with the Dow, S&P 500 and aerospace ETFs.",

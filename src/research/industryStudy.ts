@@ -1,0 +1,44 @@
+import {stockHistory,matchStockPeers,stockScenario} from './stockBoard'
+import {industryCase} from './industryCase'
+import {stockProfile,type IndustryTicker} from './annual-returns/industryStocks'
+import type {QuoteSeries} from './annual-returns/quoteSeries'
+
+type Session=Omit<QuoteSeries,'rows'>&{next:string,latest:Record<string,number>}
+type Point={date:string}&Record<string,number>
+export function buildIndustryStudy(symbol:IndustryTicker,daily:string,peerCsv:string,session:Session){
+  const profile=stockProfile(symbol)
+  const key=symbol.toLowerCase()
+  const symbols=[symbol,'DIA','SPY'] as const
+  const riskOrder=['spy','dia',key] as const
+  const stock=stockHistory(daily,key)
+  const periods=[
+    {label:'Financial crisis',from:'2007-10-09',to:'2009-03-09'},
+    {label:'1987 crash',from:'1986-12-31',to:'1987-12-31'},
+    {label:'Dot-com crash',from:'1999-12-31',to:'2002-12-31'},
+    {label:'Full period',from:stock[0].date,to:'2009-12-31'},
+  ]
+  const earlyInvestment=(period:typeof periods[number],amount:number)=>stockScenario(stock,key,period,amount)
+  const labels=[profile.name,'S&P 500','Dow 30',...profile.fundLabels]
+  const colors=['#00685e','#2056bf','#c04724','#b42355','#6544bc','#946700','#297b9d']
+  const benchmarks=[symbol,...profile.peers].map((ticker,i)=>({ticker,key:ticker.toLowerCase(),label:labels[i],color:colors[i]}))
+  const [header,...lines]=peerCsv.trim().split(/\r?\n/)
+  if(header!==['Date',...benchmarks.map(f=>f.ticker)].join(','))throw Error('Incorrect peer columns for '+symbol)
+  const matched=stock.filter(r=>r.date>=profile.commonStart)
+  const data=lines.map((line,i)=>{
+    const [date,...values]=line.split(',')
+    if(date!==matched[i]?.date||+values[0]!==matched[i][key]||values.length!==benchmarks.length||
+      values.some(v=>!(+v>0&&Number.isFinite(+v))))throw Error('Invalid '+symbol+' comparison on '+date)
+    return Object.assign({date},Object.fromEntries(benchmarks.map((b,j)=>[b.key,+values[j]]))) as Point
+  })
+  if(stock[0].date!==profile.stockStart||session.symbol!==symbol||data[0].date!==profile.commonStart||
+    data.length!==matched.length||session.through!==data.at(-1)?.date||session.latest[key]!==stock.at(-1)?.price)
+    throw Error(symbol+' quote, history and comparison disagree')
+  const comparison={data,through:session.through,first_date:data[0].date,
+    next_session:session.next,daily_observations:data.length,latest_close:session.latest}
+  const market=matchStockPeers(stock,[key,'dia','spy'] as const,
+    data.filter(p=>p.date>='2010-02-11').map(({date,dia,spy})=>({date,dia,spy})),session.next)
+  const story=industryCase(symbol,data.map((p,i)=>({date:p.date,price:matched[i].price,adjusted:p[key],
+    spy:p.spy,sector:p[benchmarks[3].key]})))
+  return {symbol,key,symbols,profile,session,stock,periods,earlyInvestment,benchmarks,comparison,market,riskOrder,story}
+}
+export type IndustryStudy=ReturnType<typeof buildIndustryStudy>

@@ -30,6 +30,9 @@ import tslaReturnMethods from "../../data/charts/tslaReturnMethods.json"
 import msftAnnualReturns from "../../data/charts/msftAnnualReturns.json"
 import amdAnnualReturns from "../../data/charts/amdAnnualReturns.json"
 import amdDrawdowns from "../../data/charts/amdVsSp500Drawdowns.json"
+import unhAnnualReturns from "../../data/charts/unhAnnualReturns.json"
+import unhReturnMethods from "../../data/charts/unhReturnMethods.json"
+import unhCloses from "../../data/market/unh/daily.csv?raw"
 import baAnnualReturns from "../../data/charts/baAnnualReturns.json"
 import baReturnMethods from "../../data/charts/baReturnMethods.json"
 import baCloses from "../../data/market/ba/daily.csv?raw"
@@ -164,6 +167,11 @@ export const stockResearchDataRegistry:
     },
 
     AMD: { annualReturns: amdAnnualReturns as AnnualReturnsPageData, drawdownData: amdDrawdowns as LeveragedEtfDrawdownDataset },
+    UNH: {
+      annualReturns: unhAnnualReturns as AnnualReturnsPageData,
+      study: stockStudy(unhCloses, unhReturnMethods, unhAnnualReturns),
+      returnMethods: unhReturnMethods.data,
+    },
     BA: {
       annualReturns: baAnnualReturns as AnnualReturnsPageData,
       study: stockStudy(baCloses, baReturnMethods, baAnnualReturns),

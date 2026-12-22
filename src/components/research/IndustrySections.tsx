@@ -1,0 +1,102 @@
+import {useState} from 'react'
+import {cash,day,change} from '../../research/industryCase'
+import type {IndustryStudy} from '../../research/industryStudy'
+import dow from '../../data/market/dow/holdings.json'
+import {marketCapVideoUrl,marketCapEmbedUrl,marketCapPublication} from '../../research/market-cap-towers/publication'
+import {createStockPanels} from './StockBoardPanels'
+import PerformanceComparison from './PerformanceComparison'
+
+export function industrySections(r:IndustryStudy){
+  const {profile,key,symbol,market,stock,comparison,benchmarks}=r
+  const image='/images/social/'+key+'-study-og.png'
+  const funds=Object.entries(profile.weights).filter((p):p is [string,number]=>typeof p[1]==='number')
+  const holdings=[
+    ...funds.map(([name,weight])=>({name,weight,date:profile.weightsAsOf,
+      path:'https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/holdings-daily-us-en-'+name.toLowerCase()+'.xlsx'})),
+    {name:'Dow Jones',weight:dow.holdings.find(row=>row.ticker===symbol)!.weight,date:dow.asOf,path:'/stock-market-historical-returns/#dow-holdings'},
+  ]
+  const {Holdings}=createStockPanels({
+    assets:[key,'dia','spy'],company:profile.name,market,stock,holdings,funds:funds.map(([name])=>name),
+    holdingNote:'The 10 ETF weights come from State Street. Each fund link downloads its latest holdings, which may differ from this snapshot.',
+    videos:[],comparisonNote:'',
+  })
+  const films=[
+    ...profile.films.map(([id,title,detail])=>({title,detail,url:'https://youtu.be/'+id,embed:'https://www.youtube-nocookie.com/embed/'+id})),
+    {title:'The ten largest U.S. companies by decade',detail:'TNI follows market leaders across decades.',url:marketCapVideoUrl,embed:marketCapEmbedUrl},
+  ]
+  function Videos({visible}:{visible:boolean}){
+    const [selected,select]=useState(0)
+    const film=films[selected]
+    return <section id={key+'-video'} className="tq-content">
+      <h2>{profile.name} video research</h2>
+      {visible&&<iframe className="tq-player" title={film.title} src={film.embed} referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/>}
+      {films.map((f,i)=><article key={f.url} className="tq-film">
+        <button type="button" aria-pressed={i===selected} onClick={()=>select(i)}>▶ {f.title}</button>
+        <p>{f.detail}</p><a href={i===films.length-1?marketCapPublication.path:profile.issuer}>{i===films.length-1?'Read the study':symbol+' stock information'} →</a> · <a href={f.url} target="_blank" rel="noopener">YouTube ↗</a>
+      </article>)}
+    </section>
+  }
+  function Compare(){
+    return <section id={key+'-compare'} aria-label={profile.name+' and six ETFs'}>
+      <PerformanceComparison dataset={comparison} defaults={benchmarks} id={key+'-etfs'} prefix={key} symbol={symbol}
+        title={profile.name+' vs. six ETFs'}
+        introduction={'Start with the S&P 500 (SPY) and Dow (DIA). '+profile.angle}
+        growthNote={'Prices reflect reinvested dividends. Some funds also own '+profile.name+' shares.'}
+        downloads={(custom,through)=><>
+          <div className="tni-nasdaq-downloads">
+            <a className="tni-nasdaq-download" href={'/data/'+key+'-comparison.csv'} download>Download {symbol} and six ETFs (CSV)</a>
+            <a className="tni-nasdaq-download" href={image} download>Download study chart (PNG)</a>
+          </div>
+          <p className="tni-nasdaq-note">Yahoo Finance adjusted closes through {through}. {custom?'The CSV covers the original seven tickers. ':''}All seven share trading dates from {day(comparison.first_date)}.</p>
+        </>}/>
+    </section>
+  }
+  return {Holdings,Videos,Compare,videoCount:films.length}
+}
+
+export function IndustryStory({research:r}:{research:IndustryStudy}){
+  const {symbol,profile,story,key}=r
+  const {first,pivot,last,path}=story
+  const [index,pick]=useState(path.indexOf(pivot))
+  const selected=path[index]
+  const columns=['UNH','XLV','SPY']
+  const values=(row:typeof first)=>[cash(row.totalValue),cash(row.sectorValue),cash(row.marketValue)]
+  const labels=['2024 high','2025 low','Year-end']
+  const points=[first,pivot,last]
+  const anchor=key+'-study'
+  return <section className="tq-library" id={anchor}>
+    <h2>{profile.question}</h2>
+    <p>{story.summary}</p>
+    <figure style={{margin:'1rem 0'}}>
+      <img src={'/images/social/'+key+'-study-og.png'} width="1200" height="630" loading="lazy" alt={profile.alt} style={{width:'100%',height:'auto'}}/>
+      <table style={{width:'100%',textAlign:'right',fontVariantNumeric:'tabular-nums',borderSpacing:'0 10px',fontSize:'clamp(13px,3.6vw,17px)'}}>
+        <caption style={{textAlign:'left',fontWeight:700}}>One $10,000 purchase on {day(first.date)} per investment</caption>
+        <thead><tr><th scope="col" style={{textAlign:'left'}}>Date</th>{columns.map(col=><th scope="col" key={col}>{col}</th>)}</tr></thead>
+        <tbody>{points.map(row=><tr key={row.date}>
+          <th scope="row" style={{textAlign:'left'}}><time dateTime={row.date}>{day(row.date)}</time></th>
+          {values(row).map((v,i)=><td key={columns[i]}>{v}</td>)}
+        </tr>)}</tbody>
+      </table>
+      <figcaption className="tq-muted">All balances reinvest dividends. Fractional shares, no new deposits, taxes or trading costs. We selected the highs and lows in hindsight.</figcaption>
+    </figure>
+    <p>{story.insight}</p>
+    <div style={{borderBlock:'1px solid #cad8dc',paddingBlock:'1rem'}}>
+      <label htmlFor={anchor+'-date'}><strong>Move the end date</strong></label>
+      <p>The purchase stays fixed at {day(first.date)}. See the balance on each trading day.</p>
+      <input type="range" id={anchor+'-date'} min={0} max={path.length-1} value={index} aria-valuetext={day(selected.date)}
+        style={{display:'block',width:'100%',minHeight:44,accentColor:'#006b55',cursor:'pointer',margin:0}} onChange={e=>pick(+e.target.value)}/>
+      <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+        {points.map((p,i)=><button type="button" key={p.date} aria-pressed={selected===p}
+          style={{background:selected===p?'#0d486a':'white',color:selected===p?'white':'#0d486a',border:'1px solid #0d486a',borderRadius:8,padding:'8px 12px',minHeight:44,cursor:'pointer'}} onClick={()=>pick(path.indexOf(p))}>{labels[i]}</button>)}
+      </div>
+      <output htmlFor={anchor+'-date'} style={{display:'block',marginTop:16}}>
+        <strong>{day(selected.date)} · {symbol} {change(selected.totalValue)} total return</strong>
+        <span style={{display:'flex',gap:'10px 24px',flexWrap:'wrap',marginTop:6}}>
+          {values(selected).map((v,i)=><span key={columns[i]}>{columns[i]} <b>{v}</b></span>)}
+        </span>
+      </output>
+    </div>
+    <p>We use <a href={'https://finance.yahoo.com/quote/'+symbol+'/history/'}>Yahoo Finance closing prices</a> adjusted for splits. See <a href={profile.issuer}>{profile.name} investor information</a> for distributions.</p>
+    <a href={'#'+key+'-period-returns'}>Compare annual returns for {profile.name} and six ETFs →</a>
+  </section>
+}

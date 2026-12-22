@@ -27,6 +27,11 @@
   "/sp-500-returns/": {
     "homepagePlacement": "featured"
   },
+  "/unh-stock-price-returns-risk-backtests/": {
+    "homepagePlacement": "regular",
+    "image": "/images/social/unh-study-og.png",
+    "socialImageAlt": "From November 11, 2024 to August 1, 2025, $10,000 with dividends reinvested became $3,861 in UNH, $8,899 in XLV and $10,481 in SPY."
+  },
   "/ba-stock-price-returns-risk-backtests/": {
     "homepagePlacement": "regular",
     "image": "/images/social/ba-rebound-og.png",

@@ -35,6 +35,7 @@ import { dowAnnualReturnsConfig } from "./dow"
 import { msftAnnualReturnsConfig } from "./msft"
 import { nasdaqAnnualReturnsConfig } from "./nasdaq"
 import { amdAnnualReturnsConfig } from "./amd"
+import { industryConfig } from './industryStocks'
 import { baAnnualReturnsConfig } from "./ba"
 import { wmtAnnualReturnsConfig } from "./wmt"
 import { catAnnualReturnsConfig } from "./cat"
@@ -94,6 +95,7 @@ export const annualReturnsResearchRegistry:
     {
       config: amdAnnualReturnsConfig, legacyPublished: true, featured: false,
     },
+    { config: industryConfig("UNH"), publishAt: "2026-12-22T00:00:00-05:00", featured: false },
     { config: baAnnualReturnsConfig, publishAt: "2026-12-22T00:00:00-05:00", featured: false },
     { config: wmtAnnualReturnsConfig, publishAt: "2026-12-22T00:00:00-05:00", featured: false },
     { config: catAnnualReturnsConfig, publishAt: "2026-12-20T00:00:00-05:00", featured: false },

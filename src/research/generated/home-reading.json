@@ -12,6 +12,10 @@
     "title": "AMD Returns, Drawdowns & Recovery vs. S&P 500"
   },
   {
+    "path": "/unh-stock-price-returns-risk-backtests/",
+    "title": "How did $10,000 become $3,861 in UNH and $8,899 in health care?"
+  },
+  {
     "path": "/ba-stock-price-returns-risk-backtests/",
     "title": "Boeing Stock More Than Doubled. Why Was $10,000 Still Worth $4,662?"
   },
@@ -26,9 +30,5 @@
   {
     "path": "/msft-stock-returns/",
     "title": "Microsoft (MSFT) Stock Returns"
-  },
-  {
-    "path": "/aapl-stock-yearly-return/",
-    "title": "Apple (AAPL) Returns, Drawdowns and Recovery"
   }
 ]

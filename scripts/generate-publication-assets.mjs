@@ -28,6 +28,11 @@ try {
   const nasdaq = JSON.parse(fs.readFileSync(path.join(root, 'src/data/charts/nasdaqAnnualReturns.json'), 'utf8'))
   await renderCard('/nasdaq-historical-annual-returns/', nasdaqDistributionCard(nasdaq.data, nasdaq.summary.end_year))
 
+  const { industryCard } = await vite.ssrLoadModule('/scripts/industry-card.ts')
+  for (const key of ['unh']){
+    const {default:research}=await vite.ssrLoadModule('/src/research/'+key+'Study.ts')
+    await renderCard('/'+key+'-stock-price-returns-risk-backtests/',industryCard(research))
+  }
   const { baCard } = await vite.ssrLoadModule('/scripts/ba-card.ts')
   await renderCard('/ba-stock-price-returns-risk-backtests/', baCard())
   const { wmtCard } = await vite.ssrLoadModule('/scripts/wmt-card.ts')

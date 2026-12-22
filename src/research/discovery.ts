@@ -328,6 +328,7 @@ export const researchSectors = [
 // ResearchItem.sector explicitly; unknown companies remain in the A-Z directory.
 const companySectors: Record<string, string> = {
   WMT: 'consumer-staples',
+  UNH: 'health-care',
   BA: 'industrials',
   CAT: 'industrials',
   AAPL: 'technology', MSFT: 'technology', NVDA: 'technology', CRM: 'technology',
@@ -365,14 +366,21 @@ export function sortResearch(items: ResearchItem[], sort: 'newest' | 'title' = '
       date(b.publishedAt) - date(a.publishedAt) || a.title.localeCompare(b.title)
   })
 }
+// Open the UNH article in one click while it is the company's only study.
+function directStockStudy(symbol: string) {
+  if (symbol !== 'UNH') return
+  const studies = researchItems.filter(item => item.symbol === symbol && has(item, 'stock'))
+  return studies.length === 1 ? studies[0].path : undefined
+}
 export function getResearchCompanies(items: ResearchItem[], category: 'stock' | 'etf' = 'stock') {
-  const companies = new Map<string, { symbol: string; name: string; path: string; count: number; sector?: string }>()
+  const companies = new Map<string, { symbol: string; name: string; path: string; count: number; sector?: string; directStudy?: string }>()
   for (const item of uniqueResearch(items).filter((item) => has(item, category))) {
     // An index study may discuss ETFs without being a fund itself.
     if (category === 'etf' && has(item, 'index')) continue
     const existing = companies.get(item.symbol)
     if (existing) existing.count += 1
     else companies.set(item.symbol, { symbol: item.symbol, name: item.name,
+        directStudy: category === 'stock' ? directStockStudy(item.symbol) : undefined,
       path: `/research/${category === 'stock' ? 'stocks' : 'etfs'}/${item.symbol.toLowerCase()}/`, count: 1, sector: getResearchSector(item) })
   }
   return [...companies.values()].sort((a, b) => a.name.localeCompare(b.name))
@@ -404,7 +412,8 @@ for (const hub of [...researchHubs]) {
   else if (hub.path.startsWith('/research/stocks/')) {
     hub.view = 'company'; hub.symbol = stockItems.find((item) => hub.path === `/research/stocks/${item.symbol.toLowerCase()}/`)?.symbol
     hub.sector = hub.symbol ? companySectors[hub.symbol.toUpperCase()] : undefined
-    topicHubs(hub, getHubItems(hub))
+    if (hub.symbol && directStockStudy(hub.symbol)) hub.view = 'studies'
+    else topicHubs(hub, getHubItems(hub))
   } else if (hub.path.startsWith('/research/indexes/')) {
     hub.view = 'index'
     const scope = hub.match

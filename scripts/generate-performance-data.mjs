@@ -28,6 +28,12 @@ try {
   write('tqqq-strategy-examples', examples)
   write('nvda-board', nvdaBoard)
   write('cat-board', catBoard)
+  const { stockExamples } = await vite.ssrLoadModule('/src/research/stockExamples.ts')
+  for(const key of ['unh']){
+    const {default:r}=await vite.ssrLoadModule('/src/research/'+key+'Study.ts')
+    const samples=stockExamples(r.symbols,r.market.through,r.market.sessions,r.periods,r.earlyInvestment)
+    write(key+'-examples',{...samples,sampleStart:r.market.rows[0].date.slice(0,4)})
+  }
   const { buildBaExamples } = await vite.ssrLoadModule('/src/research/baExamples.ts')
   write('ba-examples', buildBaExamples())
   const { buildWmtExamples } = await vite.ssrLoadModule('/src/research/wmtExamples.ts')

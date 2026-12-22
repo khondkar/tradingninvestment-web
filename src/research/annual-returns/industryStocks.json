@@ -1,0 +1,56 @@
+[
+  {
+    "ticker": "UNH",
+    "name": "UnitedHealth Group",
+    "stockStart": "1984-10-17",
+    "commonStart": "2011-09-29",
+    "peers": [
+      "SPY",
+      "DIA",
+      "XLV",
+      "VHT",
+      "IHF",
+      "XHS"
+    ],
+    "fundLabels": [
+      "S&P 500 health care",
+      "Broad health care",
+      "Health care providers",
+      "Health care services"
+    ],
+    "sector": "health-care",
+    "weights": {
+      "XLV": 4.82775,
+      "DIA": 4.160679,
+      "XHS": 1.647485,
+      "SPYV": 0.963676,
+      "EFIV": 0.844549,
+      "QUS": 0.531726,
+      "SPYX": 0.504533,
+      "SPY": 0.493548,
+      "SPYM": 0.492642,
+      "SPTM": 0.457814
+    },
+    "issuer": "https://www.unitedhealthgroup.com/investors/stock.html",
+    "overview": "provides health insurance through UnitedHealthcare and health services through Optum.",
+    "angle": "Compare broad health care funds (XLV, VHT) with provider and service funds (IHF, XHS).",
+    "title": "UnitedHealth (UNH) Lost 61% With Dividends. How Did XLV Fare?",
+    "question": "How did $10,000 become $3,861 in UNH and $8,899 in health care?",
+    "summary": "From UnitedHealth’s 2024 closing high to its 2025 low, compare $10,000 in UNH, XLV and SPY with dividends reinvested. Explore returns, risk and backtests.",
+    "hook": "How much of UnitedHealth’s decline did the sector share?",
+    "alt": "From November 11, 2024 to August 1, 2025, $10,000 with dividends reinvested became $3,861 in UNH, $8,899 in XLV and $10,481 in SPY.",
+    "films": [
+      [
+        "Buv_mijy82E",
+        "How UnitedHealth grew",
+        "CNBC examines the insurance and health services businesses behind UnitedHealth Group."
+      ],
+      [
+        "AiSj-kDHIrI",
+        "The 2025 earnings surprise",
+        "Reuters reports on UnitedHealth’s earnings miss and the market reaction."
+      ]
+    ],
+    "weightsAsOf": "2026-12-21"
+  }
+]

@@ -17,6 +17,7 @@ const vite = await createServer({
   logLevel: 'error',
 })
 
+const industryStudies=[]
 let researchItems
 let tqqq, nvda, cat, wmt, retailRace, ba, rebound
 
@@ -27,6 +28,11 @@ try {
     ))
   ;({ tqqqAnnualReturnsConfig: tqqq } = await vite.ssrLoadModule('/src/research/annual-returns/tqqq.ts'))
   ;({ nvdaAnnualReturnsConfig: nvda } = await vite.ssrLoadModule('/src/research/annual-returns/nvda.ts'))
+  const {industryConfig}=await vite.ssrLoadModule('/src/research/annual-returns/industryStocks.ts')
+  for(const symbol of ['UNH']){
+    const {default:r}=await vite.ssrLoadModule('/src/research/'+symbol.toLowerCase()+'Study.ts')
+    industryStudies.push({config:industryConfig(symbol),story:r.story,profile:r.profile})
+  }
   ;({ baAnnualReturnsConfig: ba } = await vite.ssrLoadModule('/src/research/annual-returns/ba.ts'))
   ;({ rebound } = await vite.ssrLoadModule('/src/research/baStudy.ts'))
   ;({ wmtAnnualReturnsConfig: wmt } = await vite.ssrLoadModule('/src/research/annual-returns/wmt.ts'))
@@ -107,6 +113,31 @@ const { study } = generated('stock-NVDA')
 const strategyPages = new Map([
   [tqqq.canonicalPath, strategyDetails(tqqq, generated('tqqq-strategy-examples').through, 'TQQQ, QLD, QQQ',
     'Before the fund launched on ' + tqqq.leveragedEtf.inceptionDate + ', results are hypothetical. The pre-2010 model resets 3× Nasdaq-100 exposure daily and accounts for fund expenses and borrowing at the federal funds rate plus a spread.')],
+  ...industryStudies.map(({config,profile,story})=>{
+    const {symbol}=config
+    const key=symbol.toLowerCase()
+    const page=generated('stock-'+symbol)
+    const last=page.returnMethods.at(-1)
+    const real=page.study.real.at(-1)
+    const {currentClose,through}=page.study.risk
+    const url=siteOrigin+config.canonicalPath+'#'+key+'-'
+    return [config.canonicalPath,[
+      ...strategyDetails(config,generated(key+'-examples').through,symbol+', DIA, SPY',
+        'Split-adjusted closes since '+profile.stockStart+'. Annual returns since '+config.startYear+'. Backtests exclude commissions, spreads and taxes.'),
+      'Author: '+config.author.name+' ('+siteOrigin+config.author.url+')',
+      symbol+' closed at $'+currentClose.toFixed(2)+' on '+through+'. '+last.year+(last.is_ytd?' YTD':'')+
+        ' price return '+last.price_return.toFixed(2)+'%, total return '+last.total_return.toFixed(2)+
+        '%. Inflation-adjusted total return for '+real.year+' through '+real.date+' was '+real.real.toFixed(2)+'%. '+url+'data',
+      story.summary+' '+story.insight+' '+url+'study',
+      symbol+' weights in '+Object.keys(profile.weights).length+' ETFs as of '+profile.weightsAsOf+' (State Street): '+
+        Object.entries(profile.weights).map(([name,w])=>name+' '+w.toFixed(2)+'%').join(', ')+'. '+url+'holdings',
+      'Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. '+url+'trading-lab',
+      'Compare '+[symbol,...profile.peers].join(', ')+' from '+profile.commonStart+' through '+through+'. '+url+'compare',
+      'Annual returns CSV (percentages with separate CPI dates): '+siteOrigin+config.csvPath,
+      'Daily adjusted closes CSV (USD): '+siteOrigin+config.publicData.comparison.path,
+      'Data license: '+siteOrigin+'/research-license/',
+    ]]
+  }),
   [ba.canonicalPath, [
     ...strategyDetails(ba, generated('ba-examples').through, 'BA, DIA, SPY',
       'The BA article uses split-adjusted closes from 1980 and annual returns from 1981. ETF comparisons use dividend-adjusted closes. The rebound study tracks closing prices before dividends, trading costs and taxes.'),
