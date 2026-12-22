@@ -138,7 +138,8 @@ export function dowHistory(): Plugin {
       const home = readFileSync(resolve(dir,'index.html'),'utf8')
       const assets = home.match(/<script type="module"[^>]*><\/script>|<link rel="(?:stylesheet|modulepreload)"[^>]*>/g)
       if (!assets?.some(tag => tag.includes('type="module"'))) throw Error('Missing TNI application entry')
-      const tracking = home.match(/<script async src="https:\/\/www.googletagmanager.com[^]*?<\/script>\s*<script>[^]*?<\/script>/)?.[0] || ''
+      const tracking = home.match(/<script id="tni-analytics">[^]*?<\/script>/)?.[0]
+      if (!tracking) throw Error('Missing production-only analytics snippet')
       const title = `Dow Jones 100-Year Chart &amp; Yearly Returns, 1920–${year}`
       const description = 'Explore more than 100 years of Dow Jones history since 1920. Switch between the daily chart and yearly returns to trace stock market crashes and recoveries.'
       const canonical = 'https://tradingninvestment.com' + route + '/'
