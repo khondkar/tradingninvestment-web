@@ -27,3 +27,4 @@ Allow: /
 
 Sitemap: https://tradingninvestment.com/sitemap.xml
 Sitemap: https://tradingninvestment.com/sitemap-sox-research.xml
+Sitemap: https://tradingninvestment.com/sitemap-images.xml
