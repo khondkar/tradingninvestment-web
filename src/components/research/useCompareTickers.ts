@@ -17,8 +17,9 @@ export function useCompareTickers<K extends string,T extends {date:string}&Recor
 
   // A hidden Compare tab should not download even the catalog.
   useEffect(()=>{
+    const target=host.current
+    if(!target) return // Standalone charts omit the custom ticker picker.
     const controller=new AbortController()
-    const target=host.current!
     const observer=new IntersectionObserver(entries=>{
       if(!entries.some(e=>e.isIntersecting))return
       observer.disconnect()

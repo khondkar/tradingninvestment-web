@@ -1,3 +1,4 @@
+import ChartEmbedAction from './ChartEmbedAction'
 import IndexCumulativeReturns from './IndexCumulativeReturns'
 import { useEffect, useRef, useState } from 'react'
 import { line, scaleLinear } from 'd3'
@@ -19,7 +20,7 @@ const end = Math.min(...series.map(s => Math.max(...s.values.keys())))
 const years = Array.from({ length: end - 1928 + 1 }, (_, i) => 1928 + i)
 const pct = (v: number | undefined) => v == null ? 'Unavailable' : (v > 0 ? '+' : '') + v.toFixed(2) + '%'
 
-function ReturnsChart() {
+export function ReturnsChart() {
   const [period, setPeriod] = useState(0)
   const [selected, setSelected] = useState(end)
   const [hidden, setHidden] = useState<string[]>([])
@@ -64,13 +65,14 @@ function ReturnsChart() {
     </svg></div>
     <label>Inspect year <select value={year} onChange={e=>setSelected(Number(e.target.value))}>{shown.map(k=><option key={k}>{k}</option>)}</select></label>
     <p aria-live="polite" className="tni-index-values">{visible.map(s=><span key={s.name}>{s.name} <strong>{pct(s.values.get(year))}</strong></span>)}</p>
+    <ChartEmbedAction asset="sp500" chart="indexes"/>
     <details><summary>Year-by-year comparison table</summary><table><thead><tr><th>Year</th>{series.map(s=><th key={s.name}>{s.name}</th>)}</tr></thead><tbody>
       {shown.slice().reverse().map(k=><tr key={k}><th scope="row">{k}</th>{series.map(s=><td key={s.name}>{pct(s.values.get(k))}</td>)}</tr>)}
     </tbody></table></details>
   </section>
 }
 
-function DrawdownChart() {
+export function DrawdownChart() {
   const ref = useRef<HTMLDivElement>(null)
   const [error, setError] = useState(false)
   useEffect(() => {
@@ -110,6 +112,7 @@ function DrawdownChart() {
     <p>Each line measures the percentage below its own highest daily close since January 3, 1928. A return to zero means the index has regained its prior closing high. Both series run through November 13, 2026.</p>
     {error && <p role="status">Daily drawdown history could not be loaded. <a href="/data/sp500-dow-closing-drawdowns.json">Open the chart data</a>.</p>}
     <div ref={ref} className="tni-index-drawdown"/>
+    <ChartEmbedAction asset="sp500" chart="drawdown"/>
     <h3>Which index recovered first in 2020?</h3>
     <p>Both indexes bottomed on March 23. The S&amp;P 500 fell 33.92% from its February 19 high and regained it on August 18. The Dow fell 37.09% from its February 12 high and took until November 16 to recover, nearly three months longer.</p>
     <details><summary>Daily data and methodology</summary><p>We calculate each drawdown before matching trading dates, so a missing Dow close cannot change the S&amp;P high. The chart shows only dates with both closing prices.</p>

@@ -1,3 +1,4 @@
+import ChartEmbedAction from './ChartEmbedAction'
 import { useId, useMemo, useState, type PointerEvent, type ReactNode } from 'react'
 import { savedQuote, type QuoteSeries } from '../../research/annual-returns/quoteSeries'
 import { priceWindows, type WindowName } from '../../research/annual-returns/quoteWindows'
@@ -109,5 +110,6 @@ function PricePanel({series,children,showAll}:{series:QuoteSeries,children?:Reac
       </button>)}
     </div>
     <small>Closing prices · Cumulative price returns exclude distributions. Move across the chart or use the arrow keys to inspect a close.</small>
+    <ChartEmbedAction asset={symbol==='^IXIC'?'nasdaq':symbol==='^GSPC'?'sp500':symbol} chart="price"/>
   </section>
 }

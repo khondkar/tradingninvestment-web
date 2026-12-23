@@ -1,3 +1,4 @@
+import ChartEmbedAction, {embeddedChart} from './ChartEmbedAction'
 import { useState, type ReactNode } from 'react'
 import type { AnnualReturnsPageData } from '../../research/annual-returns/pageShared'
 import type { AnnualReturnsAssetConfig } from '../../research/annual-returns/types'
@@ -104,6 +105,8 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
       <>YTD through {date(latest.through_date)} is separate from full years. </>}
       <span className="tp-gap">Gap is {symbol} minus {peerLabel} in percentage points.</span>
     </div>
+    <ChartEmbedAction asset={symbol} chart="annual"/>
+    {!embeddedChart && <>
     <div id={slug+'-period-returns'} className="tp-metrics">
       <div><span>Average year</span><b>{pct(stats.averageReturnPct)}</b></div>
       <div><span>Median year</span><b>{pct(stats.medianReturnPct)}</b></div>
@@ -140,5 +143,6 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
       </details>
       <ResearchShareButtons title={symbol+' price returns by year'} symbol={symbol} researchType="annual"/>
     </div>
+    </>}
   </section>
 }

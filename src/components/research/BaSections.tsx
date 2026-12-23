@@ -1,3 +1,4 @@
+import ChartEmbedAction from './ChartEmbedAction'
 import {useState} from 'react'
 import {date} from './IndexRiskSections'
 import dow from '../../data/market/dow/holdings.json'
@@ -69,6 +70,7 @@ export function BaCrisis(){
       By {date(twice.date)}, the first buyer had <strong>{money(balance(twice.price))}</strong> and the second had <strong>{money(lowBuyer)}</strong> before dividends.</p>
     <figure style={{margin:'1rem 0'}}>
       <img src="/images/social/ba-rebound-og.png" width="1200" height="630" loading="lazy" alt="Value of the original Boeing investment from the 2019 high through the 2020 rebound. The table gives each closing price and balance." style={{width:'100%',height:'auto'}}/>
+      <ChartEmbedAction asset={"BA"} chart="study"/>
       <table style={{width:'100%',textAlign:'right',fontVariantNumeric:'tabular-nums',borderSpacing:'0 10px'}}>
         <caption style={{textAlign:'left',fontWeight:700}}>Value of $10,000 invested at the 2019 closing high</caption>
         <thead><tr><th scope="col" style={{textAlign:'left'}}>Date</th><th scope="col">BA close</th><th scope="col">Value</th></tr></thead>

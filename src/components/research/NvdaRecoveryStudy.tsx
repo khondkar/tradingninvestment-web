@@ -1,3 +1,4 @@
+import ChartEmbedAction from './ChartEmbedAction'
 import {useState} from 'react'
 import {cash,day,change} from '../../research/industryCase'
 import {declines,summary,graphicAlt,speed,count} from '../../research/nvdaDrawdowns'
@@ -14,6 +15,7 @@ export default function NvdaRecoveryStudy(){
     <figure style={{margin:'1rem 0'}}>
       <img src="/images/social/nvda-study-og.png" width="1200" height="630" loading="lazy"
         data-tni-chart="NVDA recovery times after the 2002, 2007 and 2021 peaks" alt={graphicAlt} style={{width:'100%',height:'auto'}}/>
+      <ChartEmbedAction asset={"NVDA"} chart="study"/>
       <div className="tq-scroll">
         <table className="tq-table">
           <caption>What happened to $10,000 invested at each peak?</caption>

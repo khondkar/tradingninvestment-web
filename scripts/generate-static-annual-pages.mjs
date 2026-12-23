@@ -186,6 +186,7 @@ if (!fs.existsSync(templatePath)) {
 
 const {
   annualPrerenderPages,
+  loadQuoteSeries,
   annualDataLinks,
   dowFaq,
   renderAnnualPage,
@@ -214,6 +215,7 @@ for (
     }
   }
 
+  if (config.symbol === '^GSPC' || config.symbol === '^IXIC') await loadQuoteSeries(config.symbol)
   const bodyHtml =
     renderAnnualPage(
       page,

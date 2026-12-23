@@ -1,5 +1,4 @@
-import { lazy, Suspense } from 'react'
-import embedCatalog from '../research/embedCatalog.json'
+import ChartEmbedAction, {embeddedChart} from '../components/research/ChartEmbedAction'
 import ResearchUsage from '../components/research/ResearchUsage'
 import ArticlePrice from '../components/research/ArticlePrice'
 import SP500HistoricalReturnsArticle from '../components/research/SP500HistoricalReturnsArticle'
@@ -107,8 +106,6 @@ export type GenericAnnualReturnsPageProps = {
 // TNI RETURN EXPLORER — MAIN PAGE
 // ============================================================================
 
-const EmbedPicker = lazy(() => import('../components/research/EmbedPicker'))
-
 export default function GenericAnnualReturnsPage({
   config,
   dataset,
@@ -138,7 +135,6 @@ export default function GenericAnnualReturnsPage({
   finalSection,
 }: GenericAnnualReturnsPageProps) {
   const isSP500 = config.slug === 'sp-500-returns'
-  const [embedOpen, setEmbedOpen] = useState(false)
   const isDow = config.symbol === '^DJI'
   const useShortStockIntro = (config.categories.includes('stock') || config.symbol === 'SOXL' || config.symbol === 'SQQQ' || config.symbol === 'QQQM') && Boolean(adjustedReturnsThrough)
 
@@ -1026,6 +1022,57 @@ export default function GenericAnnualReturnsPage({
     />
   )
 
+  const annualFigure = (<GenericAnnualReturnsChart
+                data={
+                  filteredData
+                }
+                config={{
+                  id:
+                    config.chart.id,
+
+                  title:
+                    config.chart.title,
+
+                  subtitle:
+                    `Showing ${rangeSummary}. ${config.chart.rangeSubtitleSuffix}`,
+
+                  symbol:
+                    config.symbol,
+
+                  metricLabel:
+                    config.chart.metricLabel,
+
+                  positiveLabel:
+                    config.chart.positiveLabel,
+
+                  negativeLabel:
+                    config.chart.negativeLabel,
+
+                  branding: {
+                    brandName:
+                      "TradingNInvestment",
+
+                    watermarkText:
+                      "TradingNInvestment.com | TNI Research",
+
+                    sourceLabel:
+                      config.sourceLabel,
+                  },
+
+                  showZeroLine: true,
+                  showWatermark: true,
+                  showSource: true,
+
+                  height:
+                    config.chart.height,
+                }}
+              />)
+  if (embeddedChart==='annual') return <div className="index-annual-embed">
+    <h2>{config.chart.title}</h2>
+    <p>{annualFigure.props.config.subtitle}</p>
+    {annualFigure}
+  </div>
+
   return (
     <main className="tni-annual-page"
       style={{
@@ -1192,15 +1239,6 @@ export default function GenericAnnualReturnsPage({
                 performance using the interactive research explorer.
               </p>))}
           </>}
-          {Object.hasOwn(embedCatalog.pages, config.slug) && (
-            <details style={{margin:'12px auto'}} onToggle={event=>setEmbedOpen(event.currentTarget.open)}>
-              <summary style={{cursor:'pointer',color:'#124e88',fontWeight:700}}>Embed a chart</summary>
-              {embedOpen && <Suspense fallback="Loading chart options…">
-                <EmbedPicker key={config.slug} slug={config.slug}/>
-              </Suspense>}
-            </details>
-          )}
-
 
           {/* =============================================================
               TNI S&P 500 RESEARCH — VISIBLE AUTHORSHIP & ENTITY SIGNAL
@@ -1886,51 +1924,7 @@ export default function GenericAnnualReturnsPage({
                 margin: 0,
               }}
             >
-              <GenericAnnualReturnsChart
-                data={
-                  filteredData
-                }
-                config={{
-                  id:
-                    config.chart.id,
-
-                  title:
-                    config.chart.title,
-
-                  subtitle:
-                    `Showing ${rangeSummary}. ${config.chart.rangeSubtitleSuffix}`,
-
-                  symbol:
-                    config.symbol,
-
-                  metricLabel:
-                    config.chart.metricLabel,
-
-                  positiveLabel:
-                    config.chart.positiveLabel,
-
-                  negativeLabel:
-                    config.chart.negativeLabel,
-
-                  branding: {
-                    brandName:
-                      "TradingNInvestment",
-
-                    watermarkText:
-                      "TradingNInvestment.com | TNI Research",
-
-                    sourceLabel:
-                      config.sourceLabel,
-                  },
-
-                  showZeroLine: true,
-                  showWatermark: true,
-                  showSource: true,
-
-                  height:
-                    config.chart.height,
-                }}
-              />
+              {annualFigure}
 
               {/* =========================================================
                   TNI S&P 500 CHART — RESEARCH / PROVENANCE CREDIT
@@ -1947,6 +1941,8 @@ export default function GenericAnnualReturnsPage({
                 calculations, analysis and presentation by Kamal Khondkar.
                 Underlying market data source: {dataset.source}.
               </figcaption>
+              {isSP500 && <ChartEmbedAction asset="sp500" chart="annual"/>}
+              {config.symbol==='^IXIC' && <ChartEmbedAction asset="nasdaq" chart="annual"/>}
             </figure>
           ) : (
             <div className="tni-no-filter-results">
