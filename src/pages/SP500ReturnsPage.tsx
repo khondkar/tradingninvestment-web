@@ -10,6 +10,7 @@
 import { ResearchConnections } from "../components/research/ResearchDiscovery"
 import ResearchUsage from "../components/research/ResearchUsage"
 import Sp500ReturnsOpening from "../components/research/Sp500ReturnsOpening"
+import Sp500IndexComparisons from "../components/research/Sp500IndexComparisons"
 import sp500AnnualReturns from "../data/charts/sp500AnnualReturns.json"
 
 import { sp500AnnualReturnsConfig } from "../research/annual-returns/sp500"
@@ -38,6 +39,7 @@ export default function SP500ReturnsPage() {
         config={sp500AnnualReturnsConfig}
         dataset={dataset}
         opening={<Sp500ReturnsOpening dataset={dataset} />}
+        indexComparisons={<Sp500IndexComparisons />}
       />
       <ResearchConnections path={sp500AnnualReturnsConfig.canonicalPath} />
       <footer id="sp500-usage" aria-label="Usage and licensing">
