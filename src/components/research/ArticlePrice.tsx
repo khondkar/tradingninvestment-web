@@ -56,8 +56,8 @@ function PricePanel({series,children,showAll}:{series:QuoteSeries,children?:Reac
       <div><span>{name} · Close</span><strong>{value(close)}</strong>
         <b className={hue(change)}>{sign(change)}{value(Math.abs(change))} ({percent(100*change/previous)})</b>
       </div>
-      <a href={'https://finance.yahoo.com/quote/'+encodeURIComponent(symbol.replace('.','-'))+'/history/'}>
-        <time dateTime={through}>{day(through)}</time> · Yahoo Finance ↗
+      <a href={symbol==='XLF'?'https://stockanalysis.com/etf/xlf/history/':'https://finance.yahoo.com/quote/'+encodeURIComponent(symbol.replace('.','-'))+'/history/'}>
+        <time dateTime={through}>{day(through)}</time> · {symbol==='XLF'?'Stock Analysis':'Yahoo Finance'} ↗
       </a>
     </div>
     <div className="ap-grid">
@@ -99,7 +99,7 @@ function PricePanel({series,children,showAll}:{series:QuoteSeries,children?:Reac
         <div><dt>Previous close</dt><dd>{value(previous)}</dd></div>
         <div><dt>Open</dt><dd>{value(open)}</dd></div>
         <div><dt>Day range</dt><dd>{value(low)} – {value(high)}</dd></div>
-        {!symbol.startsWith('^')&&<div><dt>Volume (Yahoo)</dt><dd>{volume.toLocaleString('en-US')}</dd></div>}
+        {!symbol.startsWith('^')&&<div><dt>Volume{symbol!=='XLF'&&' (Yahoo)'}</dt><dd>{volume.toLocaleString('en-US')}</dd></div>}
         {children}
       </dl>
     </div>

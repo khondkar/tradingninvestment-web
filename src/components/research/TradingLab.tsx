@@ -277,7 +277,7 @@ export default function TradingLab({symbol,rows,source,rangeCsv}:{symbol:string,
     if(!board||!nav)return
     // Switching from a side rail to a single row changes the anchor as the lazy panel loads.
     const frame=requestAnimationFrame(()=>{
-      if(nav.scrollWidth>nav.clientWidth&&location.hash==='#'+symbol.toLowerCase()+'-trading-lab'){
+      if(!nav.closest('.x-tabs')&&nav.scrollWidth>nav.clientWidth&&location.hash==='#'+symbol.toLowerCase()+'-trading-lab'){
         board.scrollIntoView({block:'start',behavior:'instant'})
       }
     })
@@ -289,7 +289,7 @@ export default function TradingLab({symbol,rows,source,rangeCsv}:{symbol:string,
       if(!width)return
       setWide(width>=800)
       const current=nav.querySelector<HTMLElement>('a[aria-current][href$="-trading-lab"]')
-      if(current&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=current.offsetLeft-(nav.clientWidth-current.offsetWidth)/2
+      if(!nav.closest('.x-tabs')&&current&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=current.offsetLeft-(nav.clientWidth-current.offsetWidth)/2
     })
     observer.observe(root.current!)
     return ()=>{observer.disconnect();cancelAnimationFrame(frame)}

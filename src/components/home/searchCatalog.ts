@@ -56,20 +56,20 @@ export function normalizeQuery(value: string) {
 }
 
 const pages: Destination[] = researchItems.map(item => ({
-  ...item, primary: item.kind === 'annual' || item.path === '/ant-stock/' || item.path === '/snxx-etf/',
+  ...item, primary: item.kind === 'annual' || item.symbol === 'XLF' || item.path === '/ant-stock/' || item.path === '/snxx-etf/',
 }))
 const sections: Destination[] = []
 for (const page of pages) {
   if (!page.symbol || !page.primary) continue
-  const board = page.path.endsWith('-stock-price-returns-risk-backtests/') ||
+  const board = page.symbol === 'XLF' || page.path.endsWith('-stock-price-returns-risk-backtests/') ||
     page.path === '/tqqq-returns/' || page.path === '/nvda-returns/'
   if (!board && !['ANT','QQQM','SQQQ','SOXL'].includes(page.symbol)) continue
   const labels = ['Risk','Holdings','Compare','Drawdown','Recovery']
-  if (board || page.symbol === 'ANT') labels.push('Calculator','Video')
+  if (board || page.symbol === 'ANT') labels.push('Calculator',page.symbol==='XLF'?'Dividends':'Video')
   if (board) labels.push('Strategy Lab')
   if (board && page.symbol !== 'CAT') labels.push('Trading Lab')
   for (const label of labels) {
-    const hash = page.symbol.toLowerCase()+'-'+label.toLowerCase().replace(' ','-')
+    const hash = label==='Dividends'?'xlf-video':page.symbol.toLowerCase()+'-'+label.toLowerCase().replace(' ','-')
     const names = [page.symbol+' '+label, label+' '+page.symbol, page.name+' '+label]
     if (page.symbol === 'TQQQ' && label.endsWith('Lab')) names.push(label)
     if (label === 'Trading Lab') names.push('moving average crossover','cup with handle breakout')

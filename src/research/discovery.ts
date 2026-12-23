@@ -1,3 +1,4 @@
+import xlf from '../pages/xlf/publication.json'
 import { isArticlePublic } from './articleVisibility'
 import { getHomepagePlacement, getPublicationImage, type HomepagePlacement } from './publication'
 import { publishedAnnualReturnsResearchRegistry } from './annual-returns/registry'
@@ -27,6 +28,11 @@ export type ResearchItem = {
 }
 
 export const researchItems: ResearchItem[] = ([
+  {
+    ...xlf, name: 'Financial Select Sector SPDR ETF', symbol: 'XLF',
+    categories: ['etf', 'sp500', 'comparison', 'drawdowns'], kind: 'article',
+    topics: ['risk', 'comparisons'],
+  },
   ...publishedAnnualReturnsResearchRegistry.map(({ config, previewImage, featured, publishAt, additionalEtfSymbols }) => ({
     additionalEtfSymbols,
     image: config.seo.socialImage || previewImage || config.annualReturnImage,

@@ -21,9 +21,9 @@ const planFrom=(f:Fields):Plan=>{
 }
 
 type Range={from:string,to:string}
-type Universe={sessions:Day[], names:readonly [string,string,string,'Cash'], History:ComponentType<{active:boolean}>, source:ReactNode, indexSeries?:HistorySeries, sampleNote?:string}
+type Universe={sessions:Day[], names:readonly [string,string,string,'Cash'], History:ComponentType<{active:boolean}>, source:ReactNode, indexSeries?:HistorySeries, sampleNote?:string, Fan?:ComponentType<{plan:Plan, years:number, block:number, seed:number, result:ReturnType<typeof simulate>, notes:string}>}
 // Each route creates one stable set of controls, bound to its own matched market history.
-export function createPortfolioLab({sessions,names,History,source,indexSeries,sampleNote}:Universe){
+export function createPortfolioLab({sessions,names,History,source,indexSeries,sampleNote,Fan}:Universe){
   const data={first_date:sessions[0].date,through:sessions.at(-1)!.date}
   const months=monthFactors(sessions)
   const fitYears=[2016,2018,2020,2022,2024].filter(year=>{
@@ -108,7 +108,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
   }
 
   function MonteCarlo({plan,active}:{plan:Plan,active:boolean}){
-    const [years,setYears]=useState(simulation.years)
+    const [years,setYears]=useState<number>(Fan?10:simulation.years)
     const [block,setBlock]=useState(simulation.block)
     const [seed,setSeed]=useState(simulation.seed)
     const error=checkPlan(plan)
@@ -124,12 +124,18 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
         </select></label>
         <button type="button" onClick={()=>setSeed(seed+1)}>Resample ↻</button>
       </div>
-      <div className="tl-sub">{simulation.count.toLocaleString('en-US')} hypothetical paths · Shared history since {data.first_date.slice(0,4)}</div>
+      {!Fan&&<div className="tl-sub">{simulation.count.toLocaleString('en-US')} hypothetical paths · Shared history since {data.first_date.slice(0,4)}</div>}
       {result?<>
+        {Fan?<>
+          <Fan plan={plan} years={years} block={block} seed={seed} result={result}
+            notes={settings(plan)+' | '+result.count+' paths | '+block+'-month blocks | seed '+seed+' | monthly total returns Jul 2006 to Nov 2026'}/>
+          <Note>The median is the middle outcome across {result.count.toLocaleString('en-US')} simulations. The darkest band contains the middle 50% at each month. The full band contains the middle 80%. These scenarios include the 2008 financial crisis in the sample. Actual results can fall outside both bands.</Note>
+        </>:<>
         <Summary items={[['10th percentile',money(result.final[1])],['Median ending',money(result.final[0])],['90th percentile',money(result.final[2])]]}/>
         <Note><b>{result.below.toLocaleString('en-US')} of {result.count.toLocaleString('en-US')}</b> paths ended below the {money(result.paid)} invested. These scenarios reuse historical returns. {sampleNote ?? 'They exclude the dot-com and 2008 crashes.'}</Note>
         <StrategyChart symbol={names[0]} fan file="monte-carlo" labels={['Median','10th','90th','Invested']} points={result.points}
           notes={settings(plan)+' | '+result.count+' paths | '+block+'-month blocks | seed '+seed+' | data through '+data.through}/>
+        </>}
       </>:<Warning message={error}/>}
       <Sources>
         <p>We sample blocks of consecutive monthly returns with replacement from {months.length} complete months of shared history. Each block uses the same months for every holding. Cash flows and rebalancing occur at month end. The shaded band spans the 10th to 90th percentiles at each step.</p>
@@ -176,11 +182,17 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
   }
 
   return function PortfolioLab(){
-    const [view,setView]=useState(0)
-    const [custom,setCustom]=useState(false)
-    const [opened,setOpened]=useState(false)
+    const prefix='#'+names[0].toLowerCase()+'-'
+    const initialView=Fan?(window.location.hash===prefix+'crisis-test'?0:window.location.hash===prefix+'monte-carlo'?2:1):0
+    const [view,setView]=useState(initialView)
+    const [custom,setCustom]=useState(Boolean(Fan))
+    const [opened,setOpened]=useState(initialView===1)
     useEffect(()=>{
+      const showCrisis=()=>setView(0)
+      const showBacktest=()=>{setView(1);setOpened(true);setCustom(true)}
       const follow=()=>{
+        if(Fan&&window.location.hash===prefix+'crisis-test')showCrisis()
+        if(Fan&&window.location.hash===prefix+'monte-carlo')setView(2)
         if(window.location.hash==='#'+names[0].toLowerCase()+'-custom-backtest'){
           setView(1)
           setOpened(true)
@@ -189,9 +201,19 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       }
       follow()
       window.addEventListener('hashchange',follow)
-      return ()=>window.removeEventListener('hashchange',follow)
+      if(Fan){
+        window.addEventListener('show-crisis',showCrisis)
+        window.addEventListener('show-backtest',showBacktest)
+      }
+      return ()=>{
+        window.removeEventListener('hashchange',follow)
+        window.removeEventListener('show-crisis',showCrisis)
+        window.removeEventListener('show-backtest',showBacktest)
+      }
     },[])
     const [fields,setFields]=useState(defaults)
+    const [mc,setMC]=useState({...defaults,deposit:'0',funds:['100','0','0']})
+    const montePlan=useMemo(()=>planFrom(mc),[mc])
     const [range,setRange]=useState<Range>({from:labDefaults.from,to:data.through})
     const plan=useMemo(()=>planFrom(fields),[fields])
     function apply(mix:Mix,from:string){
@@ -205,7 +227,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       <style>{css}</style>
       <h2>{names[0]} strategy lab</h2>
       <div className="tl-tabs" role="group" aria-label="Strategy tools">
-        {tools.map((label,i)=><button type="button" key={label} aria-pressed={i===view} onClick={()=>setView(i)}>{label}</button>)}
+        {tools.map((label,i)=><button type="button" key={label} aria-pressed={i===view} onClick={()=>{if(Fan&&i===1)setOpened(true);setView(i)}}>{Fan&&i===0?'Crisis test':label}</button>)}
       </div>
       <History active={view===0}/>
       {view===1&&<div className="tl-periods tl-mode" role="group" aria-label="Backtest mode">
@@ -215,7 +237,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       {opened&&<CustomBacktest symbol={indexSeries?.symbol ?? names[0]} indexSeries={indexSeries} active={view===1&&custom}/>}
       {((view===1&&!custom)||view===2)&&<>
         <h3>{view===1?'How would your mix have performed?':'How far apart could outcomes be?'}</h3>
-        <EditMix fields={fields} update={setFields}>
+        <EditMix fields={Fan&&view===2?mc:fields} update={Fan&&view===2?setMC:setFields}>
           {view===1&&<div className="tl-fields tl-range">
             <label>From<input type="date" min={full.from} max={full.to} value={range.from} onChange={e=>setRange({...range,from:e.target.value})}/></label>
             <label>Through<input type="date" min={full.from} max={full.to} value={range.to} onChange={e=>setRange({...range,to:e.target.value})}/></label>
@@ -224,7 +246,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
         </EditMix>
       </>}
       {view===1&&!custom&&<Backtest plan={plan} range={range}/>}
-      <MonteCarlo plan={plan} active={view===2}/>
+      <MonteCarlo plan={Fan?montePlan:plan} active={view===2}/>
       <Optimizer apply={apply} active={view===3}/>
     </div>
   }

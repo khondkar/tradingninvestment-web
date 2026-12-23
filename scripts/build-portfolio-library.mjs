@@ -45,7 +45,9 @@ fs.copyFileSync(new URL('market/hd/peers.csv',root),new URL('../hd-comparison.cs
 // XLY and XRT already have dedicated histories in the shared library.
 csv('hd/peers',{XHB:'XHB',ITB:'ITB'})
 fs.copyFileSync(new URL('market/v/peers.csv',root),new URL('../v-comparison.csv',dir))
-csv('v/peers',{XLF:'XLF',VFH:'VFH',IYG:'IYG',KBE:'KBE'})
+csv('v/peers',{VFH:'VFH',IYG:'IYG'})
+const financials=JSON.parse(read('../pages/xlf/history.json'))
+for(const ticker of ['XLF','KBE','KRE'])save(ticker,financials[ticker].map(([day,,value])=>[day,value]))
 fs.copyFileSync(new URL('market/avgo/peers.csv',root),new URL('../avgo-comparison.csv',dir))
 fs.copyFileSync(new URL('market/mu/peers.csv',root),new URL('../mu-comparison.csv',dir))
 csv('avgo/peers',{XSD:'XSD'})
@@ -91,7 +93,13 @@ for(const name of ['brkbVsSp500','crmVsSp500','ibmVsSp500','jnjVsSp500','jpmVsSp
       }
       for(const [date,price] of updated.slice(at+1))spy.push([date,price*factor])
     }
-    save('SPY',spy)
+    const recent=financials.SPY.map(([day,,value])=>[day,value])
+    if(recent.at(-1)[0]>spy.at(-1)[0]){
+      const anchor=spy.findIndex(([day])=>day===recent[0][0])
+      if(anchor<0)throw Error('SPY histories do not overlap')
+      const scale=spy[anchor][1]/recent[0][1]
+      save('SPY',spy.slice(0,anchor).concat(recent.map(([day,value])=>[day,value*scale])))
+    }else save('SPY',spy)
   }
 }
 // Price a Treasury proxy only on covered sessions. A stale rate cannot stand

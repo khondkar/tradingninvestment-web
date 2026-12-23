@@ -1,4 +1,9 @@
 {
+  "/xlf-stock-price-return-holdings-and-backtests/": {
+    "homepagePlacement": "regular",
+    "image": "/images/social/xlf-895-days.png",
+    "socialImageAlt": "XLF recovered from its June 2007 peak 895 days earlier with dividends reinvested than on price alone."
+  },
   "/mu-stock-price-returns-risk-backtests/": {
     "homepagePlacement": "regular",
     "image": "/images/social/mu-study-og.png",
