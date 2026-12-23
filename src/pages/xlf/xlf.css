@@ -226,39 +226,39 @@ html body .tni-annual-page .analysis p{font-size:17px!important;line-height:1.7!
 /* Keep the native article header clean inside semantic article markup. */
 .tni-annual-page:has(.ap)>div>article>section:first-child>div:has(>.tni-research-identity),
 .tni-annual-page:has(.ap)>div>article>section:first-child>div:nth-child(2):has(+h1){display:none}
-#xlf-chart-data,.xlf-data details,#xlf-recovery-study,#xlf-monte-carlo{scroll-margin-top:122px}
+.xlf-data,.xlf-data details,.xlf-page .analysis,.xlf-page [id$="-monte-carlo"]{scroll-margin-top:122px}
 #board nav.linkbar{line-height:1.65}
 @media(max-width:780px){#board nav.linkbar{display:flex;justify-content:flex-start;gap:7px 16px}}
 
-#xlf-compare .cmp-reset{background:none;border:0;padding:8px 0;color:#155776;font:650 14px system-ui}
-#xlf-compare .cmp-build{background:#f4f7fa;padding:13px 14px;border-radius:11px;border:1px solid #e1e8ee;margin:16px 0}
-#xlf-compare .cmp-funds,#xlf-compare .cmp-chip,#xlf-compare .cmp-fixed,#xlf-compare .cmp-dates{display:flex;align-items:center}
-#xlf-compare .cmp-funds{flex-wrap:wrap;gap:8px}
-#xlf-compare :is(.cmp-chip,.cmp-add,.cmp-fixed){background:white;border-radius:8px;border:1px solid #cdd9e4;min-height:44px;font:700 14px system-ui;padding-left:10px}
-#xlf-compare .cmp-fixed{padding:0 16px 0 12px;border-color:#aaccc3;color:#006657;background:#e4f1ec}
-#xlf-compare :is(.cmp-fixed,.cmp-chip)::before{content:"";width:10px;height:10px;background:var(--fund);border-radius:50%;flex-shrink:0}
-#xlf-compare .cmp-fixed::before{margin-right:9px}
-#xlf-compare .cmp-chip select{width:86px;max-width:100%;font:inherit;min-height:42px;background-color:white;border:none;color:#133b56;padding:3px 4px;cursor:pointer}
-#xlf-compare .cmp-chip button{background:transparent;border:none;border-left:1px solid #e0e7ed;color:#486078;font:500 21px system-ui;width:37px;padding:0;min-height:42px;border-radius:0 7px 7px 0}
-#xlf-compare .cmp-chip button:hover{background:#f9eeea;color:#983928}
-#xlf-compare .cmp-add{width:123px;background:#12486c;color:white;cursor:pointer;border-color:#12486c;padding:0 6px}
-#xlf-compare .cmp-add :is(option,optgroup){color:#153953;background:white}
-#xlf-compare .cmp-info,#xlf-compare .cmp-dates{font:550 13px/1.5 system-ui;color:#4b6276;margin-top:10px}
-#xlf-compare .cmp-dates{gap:5px 10px;justify-content:space-between;flex-wrap:wrap}
-#xlf-compare .cmp-tools button:disabled{opacity:.45;cursor:default}
-#xlf-compare .curve{margin-top:8px}
-#xlf-compare :is(select,button):focus-visible{outline:2px solid #0e78b2;outline-offset:2px}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-reset{background:none;border:0;padding:8px 0;color:#155776;font:650 14px system-ui}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-build{background:#f4f7fa;padding:13px 14px;border-radius:11px;border:1px solid #e1e8ee;margin:16px 0}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-funds,:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-chip,:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-fixed,:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-dates{display:flex;align-items:center}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-funds{flex-wrap:wrap;gap:8px}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) :is(.cmp-chip,.cmp-add,.cmp-fixed){background:white;border-radius:8px;border:1px solid #cdd9e4;min-height:44px;font:700 14px system-ui;padding-left:10px}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-fixed{padding:0 16px 0 12px;border-color:#aaccc3;color:#006657;background:#e4f1ec}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) :is(.cmp-fixed,.cmp-chip)::before{content:"";width:10px;height:10px;background:var(--fund);border-radius:50%;flex-shrink:0}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-fixed::before{margin-right:9px}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-chip select{width:86px;max-width:100%;font:inherit;min-height:42px;background-color:white;border:none;color:#133b56;padding:3px 4px;cursor:pointer}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-chip button{background:transparent;border:none;border-left:1px solid #e0e7ed;color:#486078;font:500 21px system-ui;width:37px;padding:0;min-height:42px;border-radius:0 7px 7px 0}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-chip button:hover{background:#f9eeea;color:#983928}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-add{width:123px;background:#12486c;color:white;cursor:pointer;border-color:#12486c;padding:0 6px}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-add :is(option,optgroup){color:#153953;background:white}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-info,:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-dates{font:550 13px/1.5 system-ui;color:#4b6276;margin-top:10px}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-dates{gap:5px 10px;justify-content:space-between;flex-wrap:wrap}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-tools button:disabled{opacity:.45;cursor:default}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) .curve{margin-top:8px}
+:is(#xlf-compare,.xlf-page [id$="-compare"]) :is(select,button):focus-visible{outline:2px solid #0e78b2;outline-offset:2px}
 @container dow-article (max-width:650px){
- #xlf-compare .cmp-funds{display:grid;grid-template-columns:1fr 1fr;gap:6px}
- #xlf-compare .cmp-build{padding:9px}
- #xlf-compare .cmp-add{width:100%}
- #xlf-compare .cmp-chip select{flex:1;min-width:0;width:60px;font-size:13px}
- #xlf-compare .cmp-chip{padding-left:6px}
- #xlf-compare .cmp-chip button{width:34px}
- #xlf-compare .cmp-tools .tq-switch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}
- #xlf-compare .cmp-tools .tq-switch:last-child{grid-template-columns:1fr 1fr}
- #xlf-compare .cmp-tools .tq-switch button{min-width:0;font-size:12px;padding:4px 1px}
- #xlf-compare .cmp-dates{font-size:12px}
+ :is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-funds{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ :is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-build{padding:9px}
+ :is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-add{width:100%}
+ :is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-chip select{flex:1;min-width:0;width:60px;font-size:13px}
+ :is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-chip{padding-left:6px}
+ :is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-chip button{width:34px}
+ :is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-tools .tq-switch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}
+ :is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-tools .tq-switch:last-child{grid-template-columns:1fr 1fr}
+ :is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-tools .tq-switch button{min-width:0;font-size:12px;padding:4px 1px}
+ :is(#xlf-compare,.xlf-page [id$="-compare"]) .cmp-dates{font-size:12px}
 }
 
 

@@ -1,3 +1,4 @@
+import {sectors} from '../pages/sectors/catalog'
 import { chartAlt, nasdaqOpenPublication } from './nasdaq-dec7/publication'
 import { paydayPublication, paydaySocial } from './tqqq-payday/publication'
 import settings from './publication-settings.json'
@@ -5,7 +6,10 @@ import generatedImages from './generated/publication-images.json'
 
 export type HomepagePlacement = 'none' | 'regular' | 'featured'
 export type PublicationOptions = { homepagePlacement?: HomepagePlacement; image?: string; socialImage?: string; socialImageAlt?: string }
-export const publicationSettings = settings as Record<string, PublicationOptions>
+export const publicationSettings = {
+  ...Object.fromEntries(sectors.map(f=>[f.path,{homepagePlacement:'regular',image:f.image,socialImageAlt:f.imageAlt}])),
+  ...settings,
+} as Record<string, PublicationOptions>
 export const publicationImages = generatedImages as Record<string, string>
 export const getHomepagePlacement = (path: string): HomepagePlacement =>
   publicationSettings[path]?.homepagePlacement || 'none'

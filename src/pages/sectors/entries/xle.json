@@ -1,0 +1,107 @@
+{
+  "publication": {
+    "symbol": "XLE",
+    "name": "Energy Select Sector SPDR ETF",
+    "slug": "xle-stock-price-return-holdings-and-backtests",
+    "title": "XLE Returns by Year, YTD, Holdings & Backtests",
+    "path": "/xle-stock-price-return-holdings-and-backtests/",
+    "publishedAt": "2026-12-23",
+    "description": "Explore XLE holdings and returns since 1998. Compare energy ETFs, test strategies and see how reinvesting distributions shortened recovery by 1428 days.",
+    "image": "/images/social/xle-1428-days.png",
+    "imageAlt": "XLE regained its Jun 23, 2014 peak on Mar 4, 2022 with payouts reinvested, 1428 days before its price recovered on Jan 30, 2026."
+  },
+  "notes": {
+    "hook": "How much of each $10,000 goes to ExxonMobil and Chevron?",
+    "allocation": "The two largest positions together outweigh the other eight stocks in the top ten. Both companies have businesses beyond oil production. A change in crude prices alone cannot explain the performance of the portfolio.",
+    "question": "Why can XLE and an exploration fund recover at different speeds?",
+    "answer": "VDE offers a second broad energy portfolio. XOP emphasizes exploration and production. Compare both with XLE to see how much the choice of companies mattered across the oil downturn and rebound.",
+    "recovery": "An investor who bought at the June 2014 high was still underwater at the March 2020 low. The reinvested position recovered in early 2022. A price chart alone kept showing a loss for almost four more years.",
+    "links": [
+      "CVX",
+      "CAT",
+      "XLB",
+      "XLI",
+      "XLU",
+      "XLF"
+    ]
+  },
+  "charts": {
+    "mc": {
+      "src": "/images/research/xle-monte-carlo-simulation-10-year.png",
+      "alt": "100% XLE Monte Carlo simulation over 10 years with $10,000 initially and $0 monthly. Median $20,149, middle 80% from $6,674 to $54,456."
+    },
+    "checkpoints": {
+      "count": 2000,
+      "below": 420,
+      "steps": [
+        [
+          0,
+          10000,
+          10000,
+          10000
+        ],
+        [
+          1,
+          7831.880898441615,
+          11037.637487391134,
+          14758.44526564579
+        ],
+        [
+          2,
+          7244.048188974375,
+          11872.84081045125,
+          17872.983070844533
+        ],
+        [
+          3,
+          6969.9812928448,
+          12734.839780434651,
+          20862.977734024575
+        ],
+        [
+          4,
+          6853.598409983601,
+          13651.513697720173,
+          24904.731107510415
+        ],
+        [
+          5,
+          6770.819277697691,
+          14289.018829682467,
+          28856.49476559911
+        ],
+        [
+          6,
+          6696.947070220457,
+          15417.202446478432,
+          33087.03923048646
+        ],
+        [
+          7,
+          6413.987079162804,
+          17025.141634507247,
+          38394.726771974514
+        ],
+        [
+          8,
+          6714.217737275452,
+          17897.55965119812,
+          43095.67852512754
+        ],
+        [
+          9,
+          6580.107960381839,
+          19007.525794477602,
+          48357.858041359235
+        ],
+        [
+          10,
+          6673.976489519053,
+          20149.05057133199,
+          54455.733018333405
+        ]
+      ]
+    },
+    "sample": "Jul 2006 – Nov 2026"
+  }
+}

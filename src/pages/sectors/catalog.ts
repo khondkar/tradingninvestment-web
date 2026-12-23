@@ -1,0 +1,7 @@
+// A sector becomes routable when its own entry is present.
+type Publication={symbol:string,name:string,slug:string,path:string,title:string,publishedAt:string,description:string,image:string,imageAlt:string}
+type Entry={publication:Publication,notes:unknown,charts:unknown}
+const files=import.meta.glob<Entry>('./entries/xl*.json',{eager:true,import:'default'})
+export const entries=Object.values(files)
+export const sectors=entries.map(e=>e.publication)
+export const sectorByPath=new Map(sectors.map(f=>[f.path.slice(0,-1),f.symbol.toLowerCase()]))

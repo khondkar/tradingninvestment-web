@@ -1,3 +1,4 @@
+import {isSectorFund} from '../../research/sectorSymbol'
 import { researchHubs, researchItems } from '../../research/discovery'
 import trading from '../trading/routes.json'
 import funded from '../trading/funded-routes.json'
@@ -56,24 +57,26 @@ export function normalizeQuery(value: string) {
 }
 
 const pages: Destination[] = researchItems.map(item => ({
-  ...item, primary: item.kind === 'annual' || item.symbol === 'XLF' || item.path === '/ant-stock/' || item.path === '/snxx-etf/',
+  ...item, primary: item.kind === 'annual' || isSectorFund(item.symbol) || item.path === '/ant-stock/' || item.path === '/snxx-etf/',
 }))
 const sections: Destination[] = []
 for (const page of pages) {
   if (!page.symbol || !page.primary) continue
-  const board = page.symbol === 'XLF' || page.path.endsWith('-stock-price-returns-risk-backtests/') ||
+  const board = isSectorFund(page.symbol) || page.path.endsWith('-stock-price-returns-risk-backtests/') ||
     page.path === '/tqqq-returns/' || page.path === '/nvda-returns/'
   if (!board && !['ANT','QQQM','SQQQ','SOXL'].includes(page.symbol)) continue
   const labels = ['Risk','Holdings','Compare','Drawdown','Recovery']
-  if (board || page.symbol === 'ANT') labels.push('Calculator',page.symbol==='XLF'?'Dividends':'Video')
+  if (board || page.symbol === 'ANT') labels.push('Calculator',isSectorFund(page.symbol)?'Dividends':'Video')
+  if (isSectorFund(page.symbol) && page.symbol!=='XLF') labels.push('Fundamentals')
   if (board) labels.push('Strategy Lab')
   if (board && page.symbol !== 'CAT') labels.push('Trading Lab')
   for (const label of labels) {
-    const hash = label==='Dividends'?'xlf-video':page.symbol.toLowerCase()+'-'+label.toLowerCase().replace(' ','-')
+    const hash = label==='Dividends'?page.symbol.toLowerCase()+'-video':page.symbol.toLowerCase()+'-'+label.toLowerCase().replace(' ','-')
     const names = [page.symbol+' '+label, label+' '+page.symbol, page.name+' '+label]
     if (page.symbol === 'TQQQ' && label.endsWith('Lab')) names.push(label)
     if (label === 'Trading Lab') names.push('moving average crossover','cup with handle breakout')
     if (label === 'Strategy Lab') names.push('backtest','backtests','monte carlo','portfolio optimizer')
+    if (label === 'Fundamentals') names.push(...['forward PE','P/E','P/B','EPS growth'].map(name=>page.symbol+' '+name))
     if (label === 'Video') names.push('videos')
     sections.push({title: page.symbol+' · '+label, path: page.path+'#'+hash, aliases: names})
   }

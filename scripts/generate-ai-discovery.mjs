@@ -1,3 +1,4 @@
+import {sectorPublications} from './sector-catalog.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -189,6 +190,21 @@ const strategyPages = new Map([
     'NVIDIA vs. Enron and the SEC investigations: ' + siteOrigin + nvda.canonicalPath + '#nvda-video',
   ]],
 ])
+
+// Use the same dated observations as the HTML and the interactive comparison.
+const sectorFile = file => JSON.parse(fs.readFileSync(path.join(root, 'src/pages/sectors', file), 'utf8'))
+const snapshot = sectorFile('fundamentals.json')
+for (const { symbol, path: route } of sectorPublications) {
+  const f = snapshot.funds[symbol]
+  const key = symbol.toLowerCase()
+  strategyPages.set(route, [
+    'Fundamentals: ' + siteOrigin + route + '#' + key + '-fundamentals',
+    'State Street (' + snapshot.issuerDate + '): forward P/E ' + f.forwardPE.toFixed(2) +
+      'x, P/B ' + f.pb.toFixed(2) + 'x, estimated 3–5 year EPS growth ' + f.growth.toFixed(2) + '%. ' + f.source,
+    'Stock Analysis (observed ' + snapshot.peObserved + '): P/E ' + f.pe.toFixed(2) +
+      'x. https://stockanalysis.com/etf/' + key + '/',
+  ])
+}
 
 const full = [
   '# TradingNInvestment Research Corpus',

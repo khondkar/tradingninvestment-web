@@ -1,0 +1,107 @@
+{
+  "publication": {
+    "symbol": "XLK",
+    "name": "Technology Select Sector SPDR ETF",
+    "slug": "xlk-stock-price-return-holdings-and-backtests",
+    "title": "XLK Returns by Year, YTD, Holdings & Backtests",
+    "path": "/xlk-stock-price-return-holdings-and-backtests/",
+    "publishedAt": "2026-12-23",
+    "description": "Explore XLK holdings and returns since 1998. Compare technology ETFs, test strategies and see how reinvesting distributions shortened recovery by 268 days.",
+    "image": "/images/social/xlk-268-days.png",
+    "imageAlt": "XLK regained its Mar 27, 2000 peak on Mar 1, 2017 with payouts reinvested, 268 days before its price recovered on Nov 24, 2017."
+  },
+  "notes": {
+    "hook": "How much technology exposure comes from chipmakers?",
+    "allocation": "Apple and Microsoft are the two largest stocks, yet semiconductors and chip equipment form the largest industry. NVIDIA and Broadcom help explain why a ranking by company can give a different impression from a ranking by industry.",
+    "question": "Is XLK a proxy for the semiconductor industry?",
+    "answer": "SOXX isolates chip companies more closely. VGT provides a broader technology comparison. Try the same entry date for both and look at the worst drawdown alongside the return.",
+    "recovery": "The dot-com peak is a particularly demanding entry date. An investor who watched the balance fall below $1,800 had to wait until 2017 to get back to $10,000. Even that recovery says nothing about the purchasing power lost over those years.",
+    "links": [
+      "AAPL",
+      "MSFT",
+      "NVDA",
+      "AVGO",
+      "MU",
+      "CSCO"
+    ]
+  },
+  "charts": {
+    "mc": {
+      "src": "/images/research/xlk-monte-carlo-simulation-10-year.png",
+      "alt": "100% XLK Monte Carlo simulation over 10 years with $10,000 initially and $0 monthly. Median $42,572, middle 80% from $19,154 to $86,640."
+    },
+    "checkpoints": {
+      "count": 2000,
+      "below": 28,
+      "steps": [
+        [
+          0,
+          10000,
+          10000,
+          10000
+        ],
+        [
+          1,
+          9097.664509491413,
+          11764.79466222454,
+          14269.043349045913
+        ],
+        [
+          2,
+          9557.587032495634,
+          13549.747265929329,
+          18056.797286124263
+        ],
+        [
+          3,
+          10342.333118864026,
+          15760.567976632341,
+          22377.615930128402
+        ],
+        [
+          4,
+          11305.778410840416,
+          18039.062850615774,
+          27415.602484757866
+        ],
+        [
+          5,
+          11870.525535406878,
+          20853.92947380196,
+          33234.75519999393
+        ],
+        [
+          6,
+          12822.844973562105,
+          24132.725932507707,
+          40104.90988888276
+        ],
+        [
+          7,
+          14184.626041190028,
+          27702.11314144375,
+          49319.08275900364
+        ],
+        [
+          8,
+          15712.128221709343,
+          31911.896000366447,
+          59737.09493642909
+        ],
+        [
+          9,
+          17291.97491919094,
+          36845.64279537996,
+          71244.47369052729
+        ],
+        [
+          10,
+          19154.30644398532,
+          42571.80860968288,
+          86640.4142755644
+        ]
+      ]
+    },
+    "sample": "Feb 2004 – Nov 2026"
+  }
+}

@@ -26,6 +26,9 @@ function currentPathname() { return typeof window === 'undefined' ? '/' : window
 let LeveragedEtfScannerPage: typeof import('./pages/LeveragedEtfScannerPage')['default']
 let AmdNvidiaForecast: typeof import('./pages/AmdNvidiaForecast')['default']
 let SecCasesResearch: typeof import('./pages/SecCasesResearch')['default']
+import {loadSector} from './pages/sectors/loader'
+import {sectorByPath} from './pages/sectors/catalog'
+let SectorPage:typeof import('./pages/xlf/Page.jsx')['default']
 let XlfPage: typeof import('./pages/xlf/Page.jsx')['default']
 let AntStockPage: typeof import('./pages/AntStockPage')['default']
 let AnthropicIpoResearch: typeof import('./pages/AnthropicIpoResearch')['default']
@@ -132,6 +135,8 @@ async function prepareRoute(pathname: string) {
   }
   if (path === '/research/scanners/leveraged-etf') { LeveragedEtfScannerPage = (await import('./pages/LeveragedEtfScannerPage')).default; return }
   if (path === '/10-sec-accounting-cases-enron-nvidia-stock-recovery') { SecCasesResearch = (await import('./pages/SecCasesResearch')).default; return }
+  const sector=sectorByPath.get(path)
+  if (sector) { SectorPage=(await loadSector(sector)).Page; return }
   if (path === '/xlf-stock-price-return-holdings-and-backtests') { XlfPage = (await import('./pages/xlf/Page.jsx')).default; return }
   if (path === '/ant-stock') { AntStockPage = (await import('./pages/AntStockPage')).default; return }
   if (path === '/research/anthropic-ipo-debut-performance') { AnthropicIpoResearch = (await import('./pages/AnthropicIpoResearch')).default; return }
@@ -582,6 +587,9 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   }
   if (normalizedPath === '/10-sec-accounting-cases-enron-nvidia-stock-recovery') {
     return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><SecCasesResearch /><Footer setPage={setPage} /></div>
+  }
+  if (sectorByPath.has(normalizedPath)) {
+    return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><SectorPage /><Footer setPage={setPage} /></div>
   }
   if (normalizedPath === '/xlf-stock-price-return-holdings-and-backtests') {
     return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><XlfPage /><Footer setPage={setPage} /></div>

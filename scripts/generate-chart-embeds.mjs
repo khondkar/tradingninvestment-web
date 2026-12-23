@@ -1,8 +1,14 @@
+import {sectorPublications} from './sector-catalog.mjs'
 import {readFileSync, mkdirSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 
 export function generateEmbeds(out='dist') {
   const catalog=JSON.parse(readFileSync('src/research/embedCatalog.json','utf8'))
+  for(const {symbol,slug} of sectorPublications){
+    const key=symbol.toLowerCase()
+    catalog.pages[slug]=key
+    catalog[key]=catalog.xlf
+  }
   const manifest=JSON.parse(readFileSync(join(out,'.vite/manifest.json'),'utf8'))
   const entry='src/chart-embed.tsx'
   const styles=new Set()

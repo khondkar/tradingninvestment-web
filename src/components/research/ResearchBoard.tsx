@@ -27,9 +27,11 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels,M
   Menu?:typeof import('../../pages/xlf/Menu').default, symbol:string, compare:string, videos:(visible:boolean)=>ReactNode, videoCount:number, panels:Record<string,ReactNode>
 }){
   const tabs=symbol==='ANT'&&panels.options?antTabs:panels['strategy-lab']?strategyTabs:baseTabs
-  const available=panels['trading-lab']?tabs.flatMap(tab=>
-    tab[0]==='strategy-lab'?[tab,['trading-lab','Trading lab']]:[tab]
-  ):tabs
+  const available=tabs.flatMap(tab=>{
+    if(tab[0]==='strategy-lab'&&panels['trading-lab'])return [tab,['trading-lab','Trading lab']]
+    if(tab[0]==='risk'&&panels.fundamentals)return [tab,['fundamentals','Fundamentals']]
+    return [tab]
+  })
   // Group the navigation only. The individual panels keep their original anchors and state.
   const grouped=Boolean(panels['strategy-lab'])
   const groupRisk=grouped&&Boolean(panels['trading-lab'])
@@ -37,7 +39,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels,M
     if(tab[0]==='price-return')return [['return','Return']]
     if(groupRisk&&tab[0]==='calculator')return []
     return isReturn(tab[0])?[]:[tab]
-  }):tabs
+  }):available
   const subtitles:Partial<Record<string,string>>={
     compare,
     return:returnTabs.map(([,label])=>label).join(', '),

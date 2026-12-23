@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import catalog from '../../research/embedCatalog.json'
+import catalog from '../../pages/sectors/embeds'
 
 type Chart = keyof typeof catalog.titles
 
