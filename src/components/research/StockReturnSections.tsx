@@ -1,3 +1,4 @@
+import ChartEmbedAction from './ChartEmbedAction'
 import { lazy, Suspense, useState, type ReactNode } from 'react'
 import type { StockStudy } from '../../research/annual-returns/stockDataRegistry'
 import type { AnnualReturnsAssetConfig } from '../../research/annual-returns/types'
@@ -99,6 +100,7 @@ export function AdjustedSection({ config, methods, study, method, downloads, chi
     </p>}
     <ReturnStatistics method={method} rows={history} through={through} />
     <ReturnChart method={method} history={history} showYearOptions />
+    <ChartEmbedAction asset={prefix} chart={real?'real':'dividends'}/>
     {downloads}
     {children}
     <h3>{real ? 'Purchasing power by year' : 'Price and total returns by year'}</h3>

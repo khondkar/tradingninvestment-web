@@ -1,3 +1,4 @@
+import {generateEmbeds} from './generate-chart-embeds.mjs'
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -185,6 +186,7 @@ if (!fs.existsSync(templatePath)) {
 
 const {
   annualPrerenderPages,
+  loadQuoteSeries,
   annualDataLinks,
   dowFaq,
   renderAnnualPage,
@@ -213,6 +215,7 @@ for (
     }
   }
 
+  if (config.symbol === '^GSPC' || config.symbol === '^IXIC') await loadQuoteSeries(config.symbol)
   const bodyHtml =
     renderAnnualPage(
       page,
@@ -818,3 +821,5 @@ fs.rmSync(
     force: true,
   },
 )
+
+generateEmbeds(distDir)

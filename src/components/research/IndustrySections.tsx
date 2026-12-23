@@ -1,3 +1,4 @@
+import ChartEmbedAction from './ChartEmbedAction'
 import {useState} from 'react'
 import {cash,day,change} from '../../research/industryCase'
 import type {IndustryStudy} from '../../research/industryStudy'
@@ -88,6 +89,7 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
     <p>{story.summary}</p>
     <figure style={{margin:'1rem 0'}}>
       <img data-tni-chart={profile.question} src={'/images/social/'+key+'-study-og.png'} width="1200" height="630" loading="lazy" alt={profile.alt} style={{width:'100%',height:'auto'}}/>
+      <ChartEmbedAction asset={symbol} chart="study"/>
       <table style={{width:'100%',textAlign:'right',fontVariantNumeric:'tabular-nums',borderSpacing:'0 10px',fontSize:'clamp(13px,3.6vw,17px)'}}>
         <caption style={{textAlign:'left',fontWeight:700}}>One $10,000 purchase on {day(first.date)}{compareFunds?' per investment':''}</caption>
         <thead><tr><th scope="col" style={{textAlign:'left'}}>Date</th>{columns.map(col=><th scope="col" key={col}>{col}</th>)}</tr></thead>

@@ -1,0 +1,133 @@
+{
+  "pages": {
+    "mu-stock-price-returns-risk-backtests": "mu",
+    "avgo-stock-price-returns-risk-backtests": "avgo",
+    "ba-stock-price-returns-risk-backtests": "ba",
+    "csco-stock-price-returns-risk-backtests": "csco",
+    "cvx-stock-price-returns-risk-backtests": "cvx",
+    "dis-stock-price-returns-risk-backtests": "dis",
+    "hd-stock-price-returns-risk-backtests": "hd",
+    "ko-stock-price-returns-risk-backtests": "ko",
+    "unh-stock-price-returns-risk-backtests": "unh",
+    "v-stock-price-returns-risk-backtests": "v",
+    "wmt-stock-price-returns-risk-backtests": "wmt",
+    "nvda-returns": "nvda",
+    "sp-500-returns": "sp500",
+    "nasdaq-historical-annual-returns": "nasdaq"
+  },
+  "stock": [
+    "price",
+    "study",
+    "annual",
+    "growth",
+    "drawdown"
+  ],
+  "sp500": [
+    "price",
+    "annual",
+    "drawdown",
+    "indexes"
+  ],
+  "nasdaq": [
+    "price",
+    "annual",
+    "distribution",
+    "recovery"
+  ],
+  "titles": {
+    "annual": "Annual price returns",
+    "growth": "Growth of $10,000",
+    "drawdown": "Drawdown from closing high",
+    "dividends": "Total returns",
+    "indexes": "S&P 500 vs. Dow and Nasdaq",
+    "distribution": "Annual price return distribution",
+    "recovery": "Recovery from a market peak",
+    "price": "Price & performance",
+    "study": "Research graphic",
+    "real": "Real returns"
+  },
+  "graphics": {
+    "mu": "/images/social/mu-study-og.png",
+    "avgo": "/images/social/avgo-study-og.png",
+    "ba": "/images/social/ba-rebound-og.png",
+    "csco": "/images/social/csco-study-og.png",
+    "cvx": "/images/social/cvx-study-og.png",
+    "dis": "/images/social/dis-study-og.png",
+    "hd": "/images/social/hd-study-og.png",
+    "ko": "/images/social/ko-study-og.png",
+    "unh": "/images/social/unh-study-og.png",
+    "v": "/images/social/v-study-og.png",
+    "wmt": "/images/social/wmt-total-return-og.png",
+    "nvda": "/images/social/nvda-study-og.png"
+  },
+  "csco": [
+    "price",
+    "study",
+    "dividends",
+    "growth",
+    "drawdown"
+  ],
+  "cvx": [
+    "price",
+    "study",
+    "dividends",
+    "growth",
+    "drawdown"
+  ],
+  "dis": [
+    "price",
+    "study",
+    "real",
+    "growth",
+    "drawdown"
+  ],
+  "hd": [
+    "price",
+    "study",
+    "dividends",
+    "growth",
+    "drawdown"
+  ],
+  "ko": [
+    "price",
+    "study",
+    "dividends",
+    "growth",
+    "drawdown"
+  ],
+  "unh": [
+    "price",
+    "study",
+    "dividends",
+    "growth",
+    "drawdown"
+  ],
+  "v": [
+    "price",
+    "study",
+    "dividends",
+    "growth",
+    "drawdown"
+  ],
+  "wmt": [
+    "price",
+    "study",
+    "dividends",
+    "growth",
+    "drawdown"
+  ],
+  "avgo": [
+    "price",
+    "study",
+    "dividends",
+    "growth",
+    "drawdown"
+  ],
+  "ba": [
+    "price",
+    "study",
+    "real",
+    "growth",
+    "drawdown"
+  ]
+}

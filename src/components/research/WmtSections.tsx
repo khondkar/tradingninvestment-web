@@ -1,3 +1,4 @@
+import ChartEmbedAction from './ChartEmbedAction'
 import {useState} from 'react'
 import {date} from './IndexRiskSections'
 import dow from '../../data/market/dow/holdings.json'
@@ -65,6 +66,7 @@ export function WmtCrisis(){
     <p>Start with $10,000 in each investment. By the end of 2008, Walmart had grown to <strong>{money(wmt.ending)}</strong>. The XRT retail ETF had fallen to <strong>{money(xrt.ending)}</strong>. The S&amp;P 500 ETF (SPY) finished at {money(spy.ending)}.</p>
     <figure style={{margin:'1rem 0'}}>
       <img src="/images/social/wmt-total-return-og.png" width="1200" height="630" loading="lazy" alt="Walmart’s return turned negative in 2009 as the retail ETF rebounded. The table below gives both years’ returns and balances." style={{width:'100%',height:'auto'}}/>
+      <ChartEmbedAction asset={"WMT"} chart="study"/>
       <table style={{width:'100%',textAlign:'right',fontVariantNumeric:'tabular-nums',borderSpacing:'0 10px'}}>
         <caption style={{textAlign:'left',fontWeight:700}}>Annual total returns and year-end value of $10,000 invested on December 31, 2007</caption>
         <thead><tr><th scope="col" style={{textAlign:'left'}}>Year</th><th scope="col">Walmart (WMT)</th><th scope="col">Retail ETF (XRT)</th></tr></thead>

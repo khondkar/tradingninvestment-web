@@ -35,6 +35,7 @@ export default defineConfig({
     manifest: true,
     rolldownOptions: { input: {
       index: 'index.html',
+      chartEmbed: 'src/chart-embed.tsx',
       siteSearch: 'src/site-search-entry.tsx',
       returnsEmbed: 'average-stock-market-return/embed/chart.html',
       gsAnnualEmbed: 'embed/gs-stock-returns/index.html',

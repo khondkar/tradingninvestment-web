@@ -147,6 +147,7 @@ function resolveAnnualPrerenderPage(
   return { ...indexData, config }
 }
 
+export {loadQuoteSeries} from './research/annual-returns/quoteSeries'
 export function renderAnnualPage(page: AnnualPrerenderPage) {
   if (page.config.symbol === "^DJI") return renderToStaticMarkup(<DowReturnsPage />)
   if (page.config.symbol === "^GSPC") return renderToStaticMarkup(<SP500ReturnsPage />)

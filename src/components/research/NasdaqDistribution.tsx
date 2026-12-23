@@ -1,3 +1,4 @@
+import ChartEmbedAction from './ChartEmbedAction'
 import { useState, type CSSProperties } from 'react'
 import { distribution, distributionColors, type Observation } from '../../research/annual-returns/nasdaqMeasures'
 import { pct } from './IndexReturnControls'
@@ -76,5 +77,6 @@ export function NasdaqDistribution({method, rows, index = 'nasdaq'}: Props) {
       <ul>{active.years.map(row => <li key={row.year}>{row.year} <b>{pct(row.value)}</b></li>)}</ul>
     </div>
     <small>Each block represents one completed calendar year. Ranges include the lower limit and exclude the upper limit. Partial years are excluded.</small>
+    {index==='nasdaq'&&method==='price'&&<ChartEmbedAction asset="nasdaq" chart="distribution"/>}
   </section>
 }

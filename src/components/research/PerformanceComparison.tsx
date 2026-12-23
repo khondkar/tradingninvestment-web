@@ -1,3 +1,4 @@
+import ChartEmbedAction, {embeddedChart} from './ChartEmbedAction'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { type PairRange } from '../../research/leveraged-etf/uproTqqqComparison'
 import { periodPairs, type ComparisonFrequency } from '../../research/leveraged-etf/tqqqQldQqqComparison'
@@ -124,20 +125,21 @@ export default function PerformanceComparison<K extends string>({dataset,default
       {['All',...defaults.slice(1).map(f=>f.ticker)].map(key=><button type="button" key={key} aria-pressed={focus===key}
         onClick={()=>{picker.remove();setFocus(key)}}>{key==='All'?'All':key}</button>)}
     </div>}
+    {!embeddedChart&&<>
     <ComparePicker picker={picker}/>
     {!custom&&<p>{introduction}{' '}The data covers <strong>{dataset.first_date} through {dataset.through}</strong> on {dataset.daily_observations.toLocaleString('en-US')} matching trading dates.</p>}
     <nav className="tni-nasdaq-sections" aria-label={defaults.map(f=>f.ticker).join(', ')+' comparison sections'}>
       <a href={'#'+prefix+'-drawdown-recovery'}>Drawdown &amp; recovery</a>
       <a href={'#'+prefix+'-growth'}>Growth &amp; total returns</a>
       <a href={'#'+prefix+'-period-returns'}>Yearly, monthly, weekly &amp; daily</a>
-    </nav>
+    </nav></>}
     <div className="tni-nasdaq-controls" aria-label="Comparison period">
       {available.map(value => <button type="button" key={value} aria-pressed={active === value}
         onClick={() => setRange(value)}>{rangeLabel(value)}</button>)}
     </div>
     <p className="tni-nasdaq-note">Selected chart and recovery period — <strong>{start.date} through {end.date}</strong>.</p>
 
-    <section className="tni-nasdaq-section" id={prefix+'-drawdown-recovery'} aria-labelledby={prefix+'-drawdown-heading'}>
+    {embeddedChart!=='growth'&&<section className="tni-nasdaq-section" id={prefix+'-drawdown-recovery'} aria-labelledby={prefix+'-drawdown-heading'}>
       <h3 id={prefix+'-drawdown-heading'}>Drawdown &amp; recovery</h3>
       {!custom&&assets.length<=3&&<div className="tni-nasdaq-summary">
         {stats.map(fund => <article key={fund.key}>
@@ -149,6 +151,7 @@ export default function PerformanceComparison<K extends string>({dataset,default
         </article>)}
       </div>}
       <ComparisonChart<K> key={`drawdown-${active}-${selection}`} rows={rows} assets={assets} mode="drawdown" />
+      {!embeddedChart&&<>
       {(custom||assets.length>3)&&<CompareStats stats={stats}/>}
       <h4 className="tni-nasdaq-table-heading">{rangeLabel(active)} recovery comparison</h4>
     <div className="tni-nasdaq-table"><table>
@@ -168,12 +171,15 @@ export default function PerformanceComparison<K extends string>({dataset,default
     </table></div>
     <p className="tni-nasdaq-note">Recovery is the first subsequent adjusted close at or above the prior peak. Calendar days include weekends and holidays. Changing the period resets each running peak at the selected starting close. Total return uses adjusted closes as a distribution-reinvested return proxy. YTD is unannualized.</p>
 
-    </section>
+    </>}
+    </section>}
 
     <section className="tni-nasdaq-section" id={prefix+'-growth'} aria-labelledby={prefix+'-growth-heading'}>
       <h3 id={prefix+'-growth-heading'}>Growth of $10,000 &amp; total returns</h3>
       <p>Each investment starts with $10,000 at the selected starting close. {growthNote}</p>
       <ComparisonChart<K> key={`growth-${active}-${selection}`} rows={rows} assets={assets} mode="growth" />
+      <ChartEmbedAction asset={symbol} chart="growth"/>
+      {!embeddedChart&&<>
       <div className="tni-nasdaq-table"><table>
         <caption>Distribution-adjusted returns over {start.date} through {end.date}.</caption>
         <thead><tr><th scope="col">Metric</th>{stats.map(fund => <th scope="col" key={fund.key}>{fund.ticker}</th>)}</tr></thead>
@@ -183,8 +189,10 @@ export default function PerformanceComparison<K extends string>({dataset,default
         <tr><th scope="row">Ending value of $10,000</th>{stats.map(fund => <td key={fund.key}>{money(fund.ending)}</td>)}</tr>
         </tbody>
       </table></div>
+    </>}
     </section>
 
+    {!embeddedChart&&<>
     <section className="tni-nasdaq-section" id={prefix+'-period-returns'} aria-labelledby={prefix+'-period-heading'}>
     <h3 id={prefix+'-period-heading'}>Yearly, monthly, weekly and daily returns</h3>
     {!custom&&<div className="tni-nasdaq-close">
@@ -213,5 +221,6 @@ export default function PerformanceComparison<K extends string>({dataset,default
     <p className="tni-nasdaq-note">Daily returns compare consecutive closes. Other frequencies compare the last available closes of adjacent calendar years, months or Friday-ending weeks. The first bucket is used as the return baseline. The current unfinished period is labeled “In progress”.</p>
     </section>
     {downloads(custom,end.date)}
+    </>}
   </div>
 }
