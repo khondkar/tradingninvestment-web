@@ -14,7 +14,7 @@ export default function ChartEmbedAction({asset,chart}:{asset:string,chart:Chart
   return <div data-embed-chart={chart} style={{paddingInline:chart==='price'?12:0,marginBlock:12,textAlign:'left'}}>
     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:6,flexWrap:'wrap'}}>
       <a href={'/'+slug+'/'} style={{display:'inline-flex',alignItems:'center',gap:6,color:'#35526c',font:'600 13px system-ui',textDecoration:'none'}}>
-        <img src="/favicon.svg" width="24" height="24" alt="" loading="lazy"/>TradingNInvestment
+        <img src="/favicon.svg" width="24" height="24" alt="" aria-hidden="true" loading="lazy"/>TradingNInvestment
       </a>
       <button type="button" aria-expanded={open} aria-label={'Embed '+catalog.titles[chart]}
         style={{border:'1px solid #cadbe6',borderRadius:7,background:'white',color:'#125173',font:'600 14px system-ui',cursor:'pointer',padding:'9px 12px'}}
