@@ -22,6 +22,7 @@ async function comparison(key:string) {
 }
 
 async function renderChart(key:string,slug:string,id:string) {
+  if(key==='xlf') return (await import('./pages/xlf/Page.jsx')).xlfEmbed(id)
   const config = publishedAnnualReturnsResearchRegistry.find(row=>row.config.slug===slug)?.config
   if(!config) throw Error('Unknown article')
   if(id==='price') return (await import('./PriceEmbed')).priceEmbed(key,config.symbol)

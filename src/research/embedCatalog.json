@@ -1,5 +1,6 @@
 {
   "pages": {
+    "xlf-stock-price-return-holdings-and-backtests": "xlf",
     "mu-stock-price-returns-risk-backtests": "mu",
     "avgo-stock-price-returns-risk-backtests": "avgo",
     "ba-stock-price-returns-risk-backtests": "ba",
@@ -15,6 +16,7 @@
     "sp-500-returns": "sp500",
     "nasdaq-historical-annual-returns": "nasdaq"
   },
+  "xlf": ["price", "study", "dividends", "drawdown"],
   "stock": [
     "price",
     "study",
@@ -47,6 +49,7 @@
     "real": "Real returns"
   },
   "graphics": {
+    "xlf": "/images/social/xlf-895-days.png",
     "mu": "/images/social/mu-study-og.png",
     "avgo": "/images/social/avgo-study-og.png",
     "ba": "/images/social/ba-rebound-og.png",

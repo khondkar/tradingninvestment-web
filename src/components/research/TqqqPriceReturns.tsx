@@ -37,7 +37,7 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
   const {symbol,slug}=config
   const stock=config.categories.includes('stock')
   const prefix=symbol.toLowerCase()
-  const peerLabel=stock?'S&P 500':'QQQ'
+  const peerLabel=stock?'S&P 500':symbol==='XLF'?'SPY':'QQQ'
   const [view,setView] = useState<View>('All years')
   const complete = annual.data.slice().sort((a,b)=>a.year-b.year)
   const latest = annual.current_year
@@ -123,7 +123,7 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
         <strong>{twoYears<1?'Why the 2023 rally didn’t erase the 2022 loss':'What the 2023 rebound meant for a 2022 investor'}</strong>
         <div>After {pct(rebound[0].value)} in 2022, $10,000 fell to {amount(10000*(1+rebound[0].value/100))}. A {pct(rebound[1].value)} return in 2023 brought it to {amount(10000*twoYears)}. <a href={'#'+prefix+'-recovery'}>See recovery times →</a></div>
       </div>}
-      {!stock&&<More title="Daily, weekly and monthly returns vs. QQQ">
+      {!stock&&symbol!=='XLF'&&<More title="Daily, weekly and monthly returns vs. QQQ">
         <LazyLeveragedEtfPeriodComparison symbol="TQQQ" benchmark="QQQ"/>
       </More>}
       <More title={'Rolling 10-year returns vs. '+peerLabel}>
@@ -134,7 +134,7 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
       </More>
       <details className="tp-more">
         <summary>Calculation, data and chart downloads</summary>
-        <div className="tp-caption">Each year compares the last split-adjusted close with the preceding year-end close. The annualized rate compounds full calendar years. The average gives each year equal weight. Prices come from Yahoo Finance for <a href={'https://finance.yahoo.com/quote/'+symbol+'/history/'}>{symbol}</a> and <a href={stock?'/sp-500-returns/':'https://finance.yahoo.com/quote/QQQ/history/'}>{peerLabel}</a>.</div>
+        <div className="tp-caption">Each year compares the last split-adjusted close with the preceding year-end close. The annualized rate compounds full calendar years. The average gives each year equal weight. Prices come from Yahoo Finance for <a href={'https://finance.yahoo.com/quote/'+symbol+'/history/'}>{symbol}</a> and <a href={stock?'/sp-500-returns/':'https://finance.yahoo.com/quote/'+peerLabel+'/history/'}>{peerLabel}</a>.</div>
         {downloads}
         <div className="tp-tools">
           <a href={config.csvPath} download>Full calendar years CSV</a>

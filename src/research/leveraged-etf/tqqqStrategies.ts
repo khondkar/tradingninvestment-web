@@ -11,7 +11,7 @@ export const labDefaults = {
   simulation:{years:5,block:6,seed:43210,count:2000},
   fit:{year:2020,cap:50},
 }
-export type Mark = { label:string, values:number[] }
+export type Mark = { label:string, values:number[], quartiles?:number[] }
 export type Day = { date:string, gross:Mix, monthEnd:boolean }
 export type IndexStep = {date:string, change:number, funding:number}
 export type Quote = {date:string,tqqq:number,qld:number,qqq:number}
@@ -171,11 +171,11 @@ export function simulate(months:Mix[],plan:Plan,years:number,block:number,seed:n
     }
     if(samples[size-1][path]<paid) below++
   }
-  const points:Mark[]=[{label:'Start',values:[plan.start,plan.start,plan.start,plan.start]}]
+  const points:Mark[]=[{label:'Start',quartiles:[plan.start,plan.start],values:[plan.start,plan.start,plan.start,plan.start]}]
   samples.forEach((row,m)=>{
     row.sort()
     const q=(p:number)=>row[Math.round((count-1)*p)]
-    points.push({label:'Month '+(m+1),values:[q(.5),q(.1),q(.9),plan.start+plan.deposit*(m+1)]})
+    points.push({label:'Month '+(m+1),quartiles:[q(.25),q(.75)],values:[q(.5),q(.1),q(.9),plan.start+plan.deposit*(m+1)]})
   })
   return {points,paid,below,count,final:points.at(-1)!.values}
 }

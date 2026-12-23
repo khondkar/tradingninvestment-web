@@ -45,7 +45,7 @@ export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport, 
     ctx.font = weight + ' ' + size + 'px Arial, sans-serif'
     ctx.fillText(value, x, y, max)
   }
-  box(0,0,width,ctx.canvas.height,'#ffffff')
+  box(0,0,width,ctx.canvas.height,page.startsWith('xlf-')?'#fbf6ea':'#ffffff')
   box(0,0,width,9,'#16796a')
   text(report.title,margin,66,46,700,ink,'left',inner-215)
   text(report.subtitle,margin,123,26,400,muted,'left',inner-180)
@@ -94,7 +94,7 @@ export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport, 
   const limit = bars && Math.max(0.001,...bars.values.map(Math.abs))
   table.forEach((row,i) => {
     const top = tableTop + i*rowHeight
-    box(margin,top,inner,rowHeight,i===0 ? ink : i%2 ? '#f0f5fa' : '#ffffff')
+    box(margin,top,inner,rowHeight,i===0 ? ink : page.startsWith('xlf-') ? (i%2 ? '#f2ebdc' : '#fbf6ea') : i%2 ? '#f0f5fa' : '#ffffff')
     let start = margin
     row.forEach((cell,j) => {
       const w = inner*widths[j]
@@ -116,6 +116,6 @@ export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport, 
   ctx.restore()
   box(margin,bottom,inner,2,'#c5d6e4')
   text(report.note,margin,bottom+39,23,400,muted)
-  text('TradingNInvestment.com/'+page+'/',margin,bottom+91,26,700,'#114a79')
+  text('TradingNInvestment.com/'+page+'/',margin,bottom+91,26,700,'#114a79','left',page.startsWith('xlf-')?inner-280:inner)
   text('TNI  /  RESEARCH',width-margin,bottom+91,22,700,green,'right')
 }

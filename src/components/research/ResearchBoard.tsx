@@ -23,8 +23,8 @@ const antTabs=[
 ]
 
 // Keeping selection here lets React reuse the chart trees across taps.
-export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:{
-  symbol:string, compare:string, videos:(visible:boolean)=>ReactNode, videoCount:number, panels:Record<string,ReactNode>
+export default function ResearchBoard({symbol,compare,videos,videoCount,panels,Menu}:{
+  Menu?:typeof import('../../pages/xlf/Menu').default, symbol:string, compare:string, videos:(visible:boolean)=>ReactNode, videoCount:number, panels:Record<string,ReactNode>
 }){
   const tabs=symbol==='ANT'&&panels.options?antTabs:panels['strategy-lab']?strategyTabs:baseTabs
   const available=panels['trading-lab']?tabs.flatMap(tab=>
@@ -85,7 +85,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
       if(!target||!key)return
       setActive(key)
       frame=requestAnimationFrame(()=>{
-        const anchor=hash===prefix+key||hash===prefix+'custom-backtest'?board:target
+        const anchor=hash===prefix+key||hash===prefix+'custom-backtest'||(Menu&&[prefix+'crisis-test',prefix+'monte-carlo'].includes(hash))?board:target
         anchor.scrollIntoView({block:'start',behavior:'instant'})
       })
     }
@@ -96,7 +96,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
       cancelAnimationFrame(frame)
       window.removeEventListener('hashchange',follow)
     }
-  },[prefix,setActive])
+  },[prefix,setActive,Menu])
 
   const quick=useResearchTabs(key=>{
     const board=document.getElementById(prefix+'return-measures')!
@@ -116,19 +116,21 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels}:
   }
   return (
     <div className="tq-board" id={prefix+'return-measures'}>
-      <nav className="tq-nav" aria-label={symbol+' research'} {...quick.nav}>
+      {Menu?<Menu active={active} label={symbol+' research'} navProps={quick.nav}>
+        {navigation.map(([key,label])=><a key={key} {...quick.link(prefix+(destinations[key]??key))} title={subtitles[key]} onPointerMove={undefined}>{key==='video'?'Dividends':label}</a>)}
+      </Menu>:<nav className="tq-nav" aria-label={symbol+' research'} {...quick.nav}>
         {navigation.map(([key,label])=><a key={key} {...quick.link(prefix+(destinations[key]??key))}>
           {subtitles[key]?<b className="tq-tab-label">{label}<small>{subtitles[key]}</small></b>:label}
           {key==='video'?<span>{videoCount}</span>:<span aria-hidden="true">›</span>}</a>)}
-      </nav>
+      </nav>}
       <div className="dow-adjust tq-panels">
         {['risk','options','drawdown','recovery','dividend-adjusted-return','inflation-adjusted-return'].includes(active)&&<style>{measureStyles}</style>}
         {grouped&&subTabs('return type',returnTabs,isReturn(active))}
         {groupRisk&&subTabs('risk tools',riskTabs,isRiskTool(active))}
         {available.map(([key])=><div key={key} data-tqqq-panel={key} hidden={active!==key}>
           {key==='video'?videos(active==='video'):key==='strategy-lab'?
-            <section id={prefix+key} aria-label={symbol+' strategy lab'}><span id={prefix+'custom-backtest'}/>{labOpened?panels[key]:
-              <p>Strategy Lab uses JavaScript for custom portfolios, optimization and Monte Carlo simulations. <a href={'#'+prefix+'strategy-examples'}>See the historical examples</a>.</p>}</section>:
+            <section id={prefix+key} aria-label={symbol+' strategy lab'}><span id={prefix+'custom-backtest'}/>{Menu&&<><span id={prefix+'crisis-test'}/><span id={prefix+'monte-carlo'}/></>}{labOpened?panels[key]:
+              <p>Strategy Lab uses JavaScript for custom portfolios, optimization and Monte Carlo simulations. <a href={'#'+prefix+(Menu?'chart-data':'strategy-examples')}>See the historical examples</a>.</p>}</section>:
             key==='trading-lab'?<section id={prefix+key} aria-label={symbol+' trading lab'}>{tradingOpened?panels[key]:
               <p>Trading Lab tests moving average crossovers and cup-with-handle breakouts on {symbol} daily prices. Enable JavaScript to change stops, targets and holding periods.</p>}</section>:panels[key]}
         </div>)}
