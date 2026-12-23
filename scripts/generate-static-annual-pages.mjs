@@ -1,3 +1,4 @@
+import {generateEmbeds} from './generate-chart-embeds.mjs'
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -818,3 +819,5 @@ fs.rmSync(
     force: true,
   },
 )
+
+generateEmbeds(distDir)

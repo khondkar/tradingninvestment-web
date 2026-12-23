@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react'
+import embedCatalog from '../research/embedCatalog.json'
 import ResearchUsage from '../components/research/ResearchUsage'
 import ArticlePrice from '../components/research/ArticlePrice'
 import SP500HistoricalReturnsArticle from '../components/research/SP500HistoricalReturnsArticle'
@@ -105,6 +107,8 @@ export type GenericAnnualReturnsPageProps = {
 // TNI RETURN EXPLORER — MAIN PAGE
 // ============================================================================
 
+const EmbedPicker = lazy(() => import('../components/research/EmbedPicker'))
+
 export default function GenericAnnualReturnsPage({
   config,
   dataset,
@@ -134,6 +138,7 @@ export default function GenericAnnualReturnsPage({
   finalSection,
 }: GenericAnnualReturnsPageProps) {
   const isSP500 = config.slug === 'sp-500-returns'
+  const [embedOpen, setEmbedOpen] = useState(false)
   const isDow = config.symbol === '^DJI'
   const useShortStockIntro = (config.categories.includes('stock') || config.symbol === 'SOXL' || config.symbol === 'SQQQ' || config.symbol === 'QQQM') && Boolean(adjustedReturnsThrough)
 
@@ -1187,6 +1192,15 @@ export default function GenericAnnualReturnsPage({
                 performance using the interactive research explorer.
               </p>))}
           </>}
+          {Object.hasOwn(embedCatalog.pages, config.slug) && (
+            <details style={{margin:'12px auto'}} onToggle={event=>setEmbedOpen(event.currentTarget.open)}>
+              <summary style={{cursor:'pointer',color:'#124e88',fontWeight:700}}>Embed a chart</summary>
+              {embedOpen && <Suspense fallback="Loading chart options…">
+                <EmbedPicker key={config.slug} slug={config.slug}/>
+              </Suspense>}
+            </details>
+          )}
+
 
           {/* =============================================================
               TNI S&P 500 RESEARCH — VISIBLE AUTHORSHIP & ENTITY SIGNAL
