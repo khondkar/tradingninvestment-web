@@ -1,3 +1,4 @@
+import {isSectorFund} from '../../research/sectorSymbol'
 import ChartEmbedAction, {embeddedChart} from './ChartEmbedAction'
 import { useState, type ReactNode } from 'react'
 import type { AnnualReturnsPageData } from '../../research/annual-returns/pageShared'
@@ -37,7 +38,7 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
   const {symbol,slug}=config
   const stock=config.categories.includes('stock')
   const prefix=symbol.toLowerCase()
-  const peerLabel=stock?'S&P 500':symbol==='XLF'?'SPY':'QQQ'
+  const peerLabel=stock?'S&P 500':isSectorFund(symbol)?'SPY':'QQQ'
   const [view,setView] = useState<View>('All years')
   const complete = annual.data.slice().sort((a,b)=>a.year-b.year)
   const latest = annual.current_year
@@ -123,12 +124,12 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
         <strong>{twoYears<1?'Why the 2023 rally didn’t erase the 2022 loss':'What the 2023 rebound meant for a 2022 investor'}</strong>
         <div>After {pct(rebound[0].value)} in 2022, $10,000 fell to {amount(10000*(1+rebound[0].value/100))}. A {pct(rebound[1].value)} return in 2023 brought it to {amount(10000*twoYears)}. <a href={'#'+prefix+'-recovery'}>See recovery times →</a></div>
       </div>}
-      {!stock&&symbol!=='XLF'&&<More title="Daily, weekly and monthly returns vs. QQQ">
+      {!stock&&!isSectorFund(symbol)&&<More title="Daily, weekly and monthly returns vs. QQQ">
         <LazyLeveragedEtfPeriodComparison symbol="TQQQ" benchmark="QQQ"/>
       </More>}
-      <More title={'Rolling 10-year returns vs. '+peerLabel}>
+      {complete.length>=10&&<More title={'Rolling 10-year returns vs. '+peerLabel}>
         <RollingTenYearComparison assetName={symbol} assetDataset={annual} benchmarkName={peerLabel} benchmarkDataset={benchmark}/>
-      </More>
+      </More>}
       <More title="Growth of $10,000 with and without dividends">
         <DividendCompoundingExplorer data={methods} assetName={symbol}/>
       </More>

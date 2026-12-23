@@ -1,3 +1,4 @@
+import {sectors} from '../pages/sectors/catalog'
 import xlf from '../pages/xlf/publication.json'
 import { isArticlePublic } from './articleVisibility'
 import { getHomepagePlacement, getPublicationImage, type HomepagePlacement } from './publication'
@@ -33,6 +34,9 @@ export const researchItems: ResearchItem[] = ([
     categories: ['etf', 'sp500', 'comparison', 'drawdowns'], kind: 'article',
     topics: ['risk', 'comparisons'],
   },
+  ...sectors.map((fund):ResearchItem=>({
+    ...fund, categories:['etf','sp500','comparison','drawdowns'], kind:'article',topics:['risk','comparisons']
+  })),
   ...publishedAnnualReturnsResearchRegistry.map(({ config, previewImage, featured, publishAt, additionalEtfSymbols }) => ({
     additionalEtfSymbols,
     image: config.seo.socialImage || previewImage || config.annualReturnImage,

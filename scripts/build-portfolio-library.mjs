@@ -1,3 +1,4 @@
+import {sectorPublications} from './sector-catalog.mjs'
 import fs from 'node:fs'
 import {parseTreasury, riskSeries} from '../src/research/leveraged-etf/fundRisk.ts'
 
@@ -9,9 +10,18 @@ fs.mkdirSync(dir,{recursive:true})
 const read=file=>fs.readFileSync(new URL(file,root),'utf8')
 const chart=name=>JSON.parse(read('charts/'+name+'.json'))
 const library={}
+const sectors=new Map()
+for(const {symbol} of sectorPublications){
+  const data=JSON.parse(read('../pages/sectors/'+symbol.toLowerCase()+'.json'))
+  for(const ticker of [symbol,...data.profile.peers]){
+    sectors.set(ticker,data[ticker].map(([day,,value])=>[day,value]))
+  }
+}
 const write=(name,value)=>fs.writeFileSync(new URL(name+'.json',dir),JSON.stringify(value))
 function save(symbol,rows) {
   if (library[symbol] || rows.length<2) throw Error('Invalid portfolio series '+symbol)
+  const other=sectors.get(symbol)
+  if(other && other[0][0]<=rows[0][0] && other.at(-1)[0]>=rows.at(-1)[0])rows=other
   const first=rows[0][1]
   const levels=rows.map(([date,price],i)=>{
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||
@@ -114,6 +124,7 @@ for (const row of rates){
   cash.push([row.date,value])
 }
 save('CASH',cash)
+for(const [ticker,series] of sectors)if(!library[ticker])save(ticker,series)
 // The day after the last observation is known only for the maintained calendar.
 const dates=[...read('market/sp500/daily.csv').trim().split(/\r?\n/).slice(1).map(l=>l.slice(0,10))
   .filter(d=>d<nasdaq.data[0].date),...nasdaq.data.map(r=>r.date),nasdaq.next_session]

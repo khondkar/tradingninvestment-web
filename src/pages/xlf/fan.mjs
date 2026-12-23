@@ -1,15 +1,15 @@
 export const money=v=>'$'+v.toLocaleString('en-US',{maximumFractionDigits:v<100?2:0})
 export const fmt=v=>v.toLocaleString('en-US')
 export const assets=['XLF','KRE','SPY','Cash']
-export const mixText=p=>p.mix.map((v,i)=>v?Number(v.toFixed(2))+'% '+assets[i]:'').filter(Boolean).join('  /  ')
+export const mixText=(p,labels=assets)=>p.mix.map((v,i)=>v?Number(v.toFixed(2))+'% '+labels[i]:'').filter(Boolean).join('  /  ')
 export const primary=({plan,years,block,seed})=>plan.start===10000&&plan.deposit===0&&plan.mix[0]===100&&years===10&&block===6&&seed===43210
-export const altText=({plan,years,result})=>mixText(plan)+' Monte Carlo simulation over '+years+' '+(years===1?'year':'years')+' with '+money(plan.start)+' initially and '+money(plan.deposit)+' monthly. Median '+money(result.final[0])+', middle 80% from '+money(result.final[1])+' to '+money(result.final[2])+'.'
+export const altText=({plan,years,result,labels})=>mixText(plan,labels)+' Monte Carlo simulation over '+years+' '+(years===1?'year':'years')+' with '+money(plan.start)+' initially and '+money(plan.deposit)+' monthly. Median '+money(result.final[0])+', middle 80% from '+money(result.final[1])+' to '+money(result.final[2])+'.'
 const ink='#102a3c',cream='#fbf6ea',sea='#006d5e',slate='#425969',blue='#254e89',clay='#ab4b2b'
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 export function drawFan(opts,logo,log=false){
- const {plan,years,block,seed,result}=opts
+ const {plan,years,block,seed,result,labels=assets,sample='Jul 2006 – Nov 2026'}=opts
  const {points,final,below,paid,count}=result
- const title=plan.mix[0]===100?'XLF':'Portfolio'
+ const title=plan.mix[0]===100?labels[0]:'Portfolio'
  const startX=135,endX=1070,top=251,bottom=705
  const n=points.length-1
  const max=Math.max(...points.map(d=>Math.max(...d.values)))
@@ -30,7 +30,7 @@ export function drawFan(opts,logo,log=false){
  const dot=(u,v,r,col)=>{s+='<circle cx="'+u+'" cy="'+v+'" r="'+r+'" fill="'+col+'" stroke="'+cream+'" stroke-width="3"/>'}
  const fill=(a,b,col)=>{s+='<polygon fill="'+col+'" points="'+path(a).concat(path(b).reverse()).join(' ')+'"/>'}
  const curve=(j,color,width,dash='none')=>{s+='<polyline fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+dash+'" points="'+path(d=>d.values[j]).join(' ')+'"/>'}
- txt(62,55,plan.mix[0]===100?'FINANCIAL SELECT SECTOR SPDR ETF':'PORTFOLIO RESEARCH',22,sea,700,'start','Arial, sans-serif','letter-spacing="2.1"')
+ txt(62,55,plan.mix[0]===100?(opts.sector??'Financial').toUpperCase()+' SELECT SECTOR SPDR ETF':'PORTFOLIO RESEARCH',22,sea,700,'start','Arial, sans-serif','letter-spacing="2.1"')
  if(logo)s+='<g transform="translate(1094 23) scale(.66667)">'+logo+'</g>'
  txt(1378,55,'TradingNInvestment',24,ink,700,'end')
  line(62,82,1378,82)
@@ -54,10 +54,10 @@ export function drawFan(opts,logo,log=false){
  fill(d=>d.quartiles[1],d=>d.quartiles[0],'#80c6b9')
  curve(2,sea,3.6);curve(1,clay,3.6);curve(3,'#637483',2.7,'8 8');curve(0,ink,5)
  dot(startX,y(plan.start),7,ink)
- const labels=[[2,'90th percentile',sea],[0,'Median',ink],[1,'10th percentile',clay]]
+ const percentiles=[[2,'90th percentile',sea],[0,'Median',ink],[1,'10th percentile',clay]]
  const mid=Math.min(bottom-84,Math.max(top+84,y(final[0])))
  const centers=[Math.max(top+8,Math.min(mid-88,y(final[2]))),mid,Math.min(bottom-9,Math.max(mid+88,y(final[1])))]
- labels.forEach(([j,label,col],i)=>{
+ percentiles.forEach(([j,label,col],i)=>{
   const v=y(final[j]),u=centers[i]
   line(endX,v,endX+14,v,col,2);line(endX+14,v,endX+37,u,col,2);line(endX+37,u,endX+48,u,col,2)
   dot(endX,v,8,col)
@@ -73,7 +73,7 @@ export function drawFan(opts,logo,log=false){
  const desc=fmt(below)+' of '+fmt(count)+' paths ended below the '+money(paid)+' invested.'
  txt(62,864,desc,29,ink,700)
  txt(1378,864,'Hypothetical results',21,slate,500,'end')
- const note=(plan.mix[0]===100?'XLF total returns':mixText(plan))+'   ·   Jul 2006 – Nov 2026   ·   '+block+'-month blocks   ·   Seed '+seed+(plan.mix[0]===100?'':'   ·   '+({0:'No',1:'Monthly',3:'Quarterly',12:'Annual'}[plan.every])+' rebalancing')
+ const note=(plan.mix[0]===100?labels[0]+' total returns':mixText(plan,labels))+'   ·   '+sample+'   ·   '+block+'-month blocks   ·   Seed '+seed+(plan.mix[0]===100?'':'   ·   '+({0:'No',1:'Monthly',3:'Quarterly',12:'Annual'}[plan.every])+' rebalancing')
  txt(62,903,note,Math.min(21,Math.floor(2450/note.length)),slate,400)
  return s+'</svg>'
 }

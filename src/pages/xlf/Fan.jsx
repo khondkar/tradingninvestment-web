@@ -1,17 +1,19 @@
-import {slug} from './publication.json'
+import {slug as originalSlug} from './publication.json'
 import {useMemo,useState,useRef} from 'react'
 import {altText,drawFan,money,primary} from './fan.mjs'
-import meta from './mc-meta.json'
+import original from './mc-meta.json'
 import {sourceCsv} from '../../research/leveraged-etf/soxlDownloads'
 
 const site='https://tradingninvestment.com'
-const article=site+'/'+slug+'/#xlf-monte-carlo'
-const standard=meta.src
-export default function Fan({plan,years,block,seed,result,notes}){
+export default function Fan({plan,years,block,seed,result,notes,profile}){
+ const {symbol='XLF',slug=originalSlug,mc=original,labels,sample}=profile??{}
+ const meta={...mc,logo:original.logo}
+ const article=site+'/'+slug+'/#'+symbol.toLowerCase()+'-monte-carlo'
+ const standard=meta.src
  const [log,setLog]=useState(false),[at,setAt]=useState(null),[open,toggle]=useState(false)
  const [status,setStatus]=useState('')
  const preview=useRef(null),input=useRef(null)
- const opts={plan,years,block,seed,result}
+ const opts={sector:profile?.sector,labels,sample,plan,years,block,seed,result}
  const fixed=primary(opts)&&!log,alt=altText(opts)
  const src=useMemo(()=>fixed?standard:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(drawFan(opts,meta.logo,log)),[result,log])
  const code=useRef(null)
@@ -20,9 +22,9 @@ export default function Fan({plan,years,block,seed,result,notes}){
  const {points}=result,last=points.length-1
  const i=Math.min(last,at??last),now=points[i]
  const readout=[now.label,...['Median','10th','90th','Invested'].map((label,k)=>label+' '+money(now.values[k]))].join(' · ')
- const file='TNI-'+(plan.mix[0]===100?'XLF':'portfolio')+'-monte-carlo-'+years+'-year'
+ const file='TNI-'+(plan.mix[0]===100?symbol:'portfolio')+'-monte-carlo-'+years+'-year'
  const embedSource=fixed?site+meta.src:src
- const snippet='<figure style="margin:0"><a href="'+article+'"><img src="'+embedSource+'" width="2160" height="1398" alt="'+alt+'" style="display:block;width:100%;height:auto"></a><figcaption>Source: <a href="'+article+'">TradingNInvestment · XLF Monte Carlo simulation</a></figcaption></figure>'
+ const snippet='<figure style="margin:0"><a href="'+article+'"><img src="'+embedSource+'" width="2160" height="1398" alt="'+alt+'" style="display:block;width:100%;height:auto"></a><figcaption>Source: <a href="'+article+'">TradingNInvestment · '+symbol+' Monte Carlo simulation</a></figcaption></figure>'
  async function copy(){
   try{await navigator.clipboard.writeText(snippet);setStatus('Copied')}
   catch{code.current.focus();code.current.select();setStatus('Code selected. Press Ctrl+C to copy.')}
@@ -60,7 +62,7 @@ export default function Fan({plan,years,block,seed,result,notes}){
   </div>
   {open&&<div className="mc-embed">
    <b>Embed this chart</b>
-   <p>{fixed?'Use this code to display the original XLF chart and its source.':'This code includes your custom chart and links back to the XLF study.'}</p>
+   <p>{fixed?'Use this code to display the original '+symbol+' chart and its source.':'This code includes your custom chart and links back to the '+symbol+' study.'}</p>
    <textarea ref={code} readOnly rows={3} aria-label="Monte Carlo embed code" value={snippet} onFocus={e=>e.currentTarget.select()}/>
    <button type="button" onClick={copy}>Copy code</button> <span role="status">{status}</span>
   </div>}

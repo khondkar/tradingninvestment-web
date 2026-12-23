@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const vite = await createServer({root,server:{middlewareMode:true},appType:'custom',logLevel:'error'})
 try {
   const { researchItems } = await vite.ssrLoadModule('/src/research/discovery.ts')
-  const settings = JSON.parse(fs.readFileSync(path.join(root,'src/research/publication-settings.json'),'utf8'))
+  const { publicationSettings: settings } = await vite.ssrLoadModule('/src/research/publication.ts')
   // Build from the same data as the interactive charts before the image audit.
   // Vite copies each dated image once for research cards and social previews.
   async function renderCard(route, svg) {

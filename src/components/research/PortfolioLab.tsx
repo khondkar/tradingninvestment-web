@@ -128,8 +128,8 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       {result?<>
         {Fan?<>
           <Fan plan={plan} years={years} block={block} seed={seed} result={result}
-            notes={settings(plan)+' | '+result.count+' paths | '+block+'-month blocks | seed '+seed+' | monthly total returns Jul 2006 to Nov 2026'}/>
-          <Note>The median is the middle outcome across {result.count.toLocaleString('en-US')} simulations. The darkest band contains the middle 50% at each month. The full band contains the middle 80%. These scenarios include the 2008 financial crisis in the sample. Actual results can fall outside both bands.</Note>
+            notes={settings(plan)+' | '+result.count+' paths | '+block+'-month blocks | seed '+seed+' | monthly total returns '+(sampleNote??'Jul 2006 to Nov 2026')}/>
+          <Note>The median is the middle outcome across {result.count.toLocaleString('en-US')} simulations. The darkest band contains the middle 50% at each month. The full band contains the middle 80%. {sampleNote?'Sample period: '+sampleNote+'.':'These scenarios include the 2008 financial crisis in the sample.'} Actual results can fall outside both bands.</Note>
         </>:<>
         <Summary items={[['10th percentile',money(result.final[1])],['Median ending',money(result.final[0])],['90th percentile',money(result.final[2])]]}/>
         <Note><b>{result.below.toLocaleString('en-US')} of {result.count.toLocaleString('en-US')}</b> paths ended below the {money(result.paid)} invested. These scenarios reuse historical returns. {sampleNote ?? 'They exclude the dot-com and 2008 crashes.'}</Note>

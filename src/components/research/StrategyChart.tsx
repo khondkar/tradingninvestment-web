@@ -1,3 +1,4 @@
+import {isSectorFund} from '../../research/sectorSymbol'
 import { useMemo, useState } from 'react'
 import { sourceCsv } from '../../research/leveraged-etf/soxlDownloads'
 import { money, type Mark } from '../../research/leveraged-etf/tqqqStrategies'
@@ -10,7 +11,7 @@ const stamp=(s:string)=>/^\d{4}-/.test(s)?date(s):s
 export function strategyCsv(points:Mark[],labels:string[],notes:string,symbol:string){
   const page = symbol === 'Nasdaq' || symbol === 'XCMP'
     ? 'nasdaq-historical-annual-returns'
-    : symbol==='XLF'?'xlf-stock-price-return-holdings-and-backtests':symbol.toLowerCase()+'-returns'
+    : isSectorFund(symbol)?symbol.toLowerCase()+'-stock-price-return-holdings-and-backtests':symbol.toLowerCase()+'-returns'
   return sourceCsv([
     ['Date or step',...labels,'Setup'],
     ...points.map((p,i)=>[p.label,...p.values.map(v=>Number(v.toFixed(6))),i===0?notes:''])

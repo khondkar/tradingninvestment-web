@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react'
-import catalog from '../../research/embedCatalog.json'
+import catalog from '../../pages/sectors/embeds'
 
 const Code = lazy(() => import('./EmbedPicker'))
 export type ChartId = keyof typeof catalog.titles
