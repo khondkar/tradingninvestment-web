@@ -2,7 +2,6 @@ import ChartEmbedAction, {embeddedChart} from '../components/research/ChartEmbed
 import ResearchUsage from '../components/research/ResearchUsage'
 import ArticlePrice from '../components/research/ArticlePrice'
 import SP500HistoricalReturnsArticle from '../components/research/SP500HistoricalReturnsArticle'
-import Sp500IndexComparisons from "../components/research/Sp500IndexComparisons"
 import { ArticleAuthorBio } from "../components/research/AuthorBiography"
 // ============================================================================
 // TNI ANNUAL RETURNS — GENERIC PAGE BASELINE
@@ -84,6 +83,7 @@ export type GenericAnnualReturnsPageProps = {
   Body?: ComponentType<{ children?: ReactNode }>
   researchBody?: ReactNode
   opening?: ReactNode
+  indexComparisons?: ReactNode
   introContent?: ReactNode
   returnsArticle?: ReactNode
   compact?: boolean
@@ -117,6 +117,7 @@ export default function GenericAnnualReturnsPage({
   Body = Fragment,
   researchBody,
   opening,
+  indexComparisons,
   introContent,
   returnsArticle,
   compact = false,
@@ -2589,7 +2590,7 @@ export default function GenericAnnualReturnsPage({
           </div>
         </section>
 
-        {config.slug === 'sp-500-returns' && <Sp500IndexComparisons />}
+        {indexComparisons}
 
         {/* =================================================================
             TNI ANNUAL RETURNS — DYNAMIC FILTERED STATISTICS

@@ -7,7 +7,7 @@ import TradingLinks from './components/trading/TradingLinks'
 import tradingRoutes from './components/trading/routes.json'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 const ArticlesPage = lazy(() => import('./pages/ArticlesPage'))
-import { publishedAnnualReturnsResearchRegistry } from './research/annual-returns/registry'
+let publishedAnnualReturnsResearchRegistry: typeof import('./research/annual-returns/registry').publishedAnnualReturnsResearchRegistry = []
 import { getStockResearchData } from './performance/researchData'
 import { getLeveragedEtfResearchData } from './performance/researchData'
 import { getEtfResearchData } from './performance/researchData'
@@ -73,6 +73,10 @@ let SnxxResearchPage: typeof import('./pages/SnxxResearchPage')['default']
 
 export async function prepareApp(pathname: string) {
   const route=pathname.replace(/\/+$/, '')+'/'
+  // The homepage has its own compact previews and never resolves an annual article.
+  if (route !== '/' && !publishedAnnualReturnsResearchRegistry.length) {
+    publishedAnnualReturnsResearchRegistry = (await import('./research/annual-returns/registry')).publishedAnnualReturnsResearchRegistry
+  }
   const entry=publishedAnnualReturnsResearchRegistry.find(({config})=>config.canonicalPath===route)
   // Related studies and article breadcrumbs are absent from the homepage.
   await Promise.all([

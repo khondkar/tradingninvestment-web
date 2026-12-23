@@ -4,6 +4,7 @@ import { date } from './IndexRiskSections'
 import { pct } from './IndexReturnControls'
 import SoxlDownloads from './SoxlDownloads'
 import './SoxlHoldings.css'
+import './StockHoldingsTable.css'
 
 type Holding = {
   name:string, ticker:string, weight:number, gain:number, dd:number, ytd:number|null,
