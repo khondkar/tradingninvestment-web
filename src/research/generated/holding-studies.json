@@ -1,0 +1,191 @@
+{
+  "stocks": [
+    {
+      "symbol": "AMD",
+      "path": "/amd-stock-returns-drawdowns-and-recovery/",
+      "title": "AMD Returns, Drawdowns & Recovery vs. S&P 500"
+    },
+    {
+      "symbol": "V",
+      "path": "/v-stock-price-returns-risk-backtests/",
+      "title": "Visa (V) Stock Price, Returns, Risk & Backtests"
+    },
+    {
+      "symbol": "AVGO",
+      "path": "/avgo-stock-price-returns-risk-backtests/",
+      "title": "Broadcom (AVGO) Stock Price, Returns, Risk & Backtests"
+    },
+    {
+      "symbol": "MU",
+      "path": "/mu-stock-price-returns-risk-backtests/",
+      "title": "Micron Technology (MU) Stock Price, Returns, Risk & Backtests"
+    },
+    {
+      "symbol": "CSCO",
+      "path": "/csco-stock-price-returns-risk-backtests/",
+      "title": "Cisco (CSCO) Stock Price, Returns, Risk & Backtests"
+    },
+    {
+      "symbol": "HD",
+      "path": "/hd-stock-price-returns-risk-backtests/",
+      "title": "Home Depot (HD) Stock Price, Returns, Risk & Backtests"
+    },
+    {
+      "symbol": "KO",
+      "path": "/ko-stock-price-returns-risk-backtests/",
+      "title": "Coca-Cola (KO) Stock Price, Returns, Risk & Backtests"
+    },
+    {
+      "symbol": "DIS",
+      "path": "/dis-stock-price-returns-risk-backtests/",
+      "title": "Disney (DIS) Stock Price, Returns, Risk & Backtests"
+    },
+    {
+      "symbol": "CVX",
+      "path": "/cvx-stock-price-returns-risk-backtests/",
+      "title": "How did Chevron investors break even four years sooner?"
+    },
+    {
+      "symbol": "UNH",
+      "path": "/unh-stock-price-returns-risk-backtests/",
+      "title": "How did $10,000 become $3,861 in UNH and $8,899 in health care?"
+    },
+    {
+      "symbol": "BA",
+      "path": "/ba-stock-price-returns-risk-backtests/",
+      "title": "Boeing Stock More Than Doubled. Why Was $10,000 Still Worth $4,662?"
+    },
+    {
+      "symbol": "WMT",
+      "path": "/wmt-stock-price-returns-risk-backtests/",
+      "title": "Walmart Returned 20% in 2008. Could Retail Catch Up?"
+    },
+    {
+      "symbol": "CAT",
+      "path": "/cat-stock-price-returns-risk-backtests/",
+      "title": "Caterpillar (CAT) Stock Price, Returns, Risk & Backtests"
+    },
+    {
+      "symbol": "NVDA",
+      "path": "/nvda-returns/",
+      "title": "Why did NVIDIA investors wait 1,356 extra days to break even?"
+    },
+    {
+      "symbol": "MSFT",
+      "path": "/msft-stock-returns/",
+      "title": "Microsoft (MSFT) Stock Returns"
+    },
+    {
+      "symbol": "AAPL",
+      "path": "/aapl-stock-yearly-return/",
+      "title": "Apple (AAPL) Returns, Drawdowns and Recovery"
+    },
+    {
+      "symbol": "BRK.B",
+      "path": "/look-berkshire-hathaway-stock-brk-b-berkshire-hathaway-performance-vs-sp-500/",
+      "title": "Is Berkshire Really Safer Than the S&P 500?"
+    },
+    {
+      "symbol": "GS",
+      "path": "/gs-stock-returns/",
+      "title": "Goldman Sachs (GS) Stock Returns Since 2000"
+    },
+    {
+      "symbol": "GOOGL",
+      "path": "/googl-stock-returns/",
+      "title": "Alphabet (GOOGL) Stock Returns"
+    },
+    {
+      "symbol": "IBM",
+      "path": "/ibm-stock-returns/",
+      "title": "IBM Stock Returns"
+    },
+    {
+      "symbol": "NKE",
+      "path": "/nke-stock-returns/",
+      "title": "Nike (NKE) Stock Returns"
+    },
+    {
+      "symbol": "JPM",
+      "path": "/jpm-stock-returns/",
+      "title": "JPMorgan Chase (JPM) Stock Returns"
+    },
+    {
+      "symbol": "MS",
+      "path": "/ms-stock-returns/",
+      "title": "Morgan Stanley (MS) Stock Returns"
+    },
+    {
+      "symbol": "JNJ",
+      "path": "/jnj-stock-returns/",
+      "title": "Johnson & Johnson (JNJ) Stock Returns"
+    },
+    {
+      "symbol": "AMZN",
+      "path": "/amzn-stock-returns/",
+      "title": "Amazon (AMZN) Stock Returns"
+    },
+    {
+      "symbol": "CRM",
+      "path": "/crm-stock-returns/",
+      "title": "Salesforce (CRM) Stock Returns"
+    },
+    {
+      "symbol": "TSLA",
+      "path": "/tsla-stock-returns/",
+      "title": "Tesla (TSLA) Stock Returns"
+    },
+    {
+      "symbol": "AAPL",
+      "path": "/new-iphone-release-apple-stock-price-history/",
+      "title": "iPhone Launch & Stock Performance (2007–2026)"
+    },
+    {
+      "symbol": "ANT",
+      "path": "/ant-stock/",
+      "title": "Anthropic (ANT) Stock Price, Returns & Risk"
+    },
+    {
+      "symbol": "NVDA",
+      "path": "/10-sec-accounting-cases-enron-nvidia-stock-recovery/",
+      "title": "Is NVDA Following the Path of Enron? (10 Landmark SEC Cases)"
+    },
+    {
+      "symbol": "ANT",
+      "path": "/research/anthropic-ipo-debut-performance/",
+      "title": "Anthropic IPO: Who Gets the First-Day Gains?"
+    },
+    {
+      "symbol": "AMD",
+      "path": "/research/amd-nvidia-stock-forecast-november-2026/",
+      "title": "Are AMD and Nvidia a Buy, or Could Both Fall Again? TNI’s 15-Day Stock Forecast"
+    },
+    {
+      "symbol": "IBM",
+      "path": "/research/ibm-earnings-prediction-october-2026/",
+      "title": "IBM Earnings Prediction: First 30 Minutes, Hourly Returns and Full-Day Outlook"
+    },
+    {
+      "symbol": "GS",
+      "path": "/research/jpm-vs-gs-earnings-analysis/",
+      "title": "JPMorgan vs. Goldman Sachs Earnings: Historical EPS, Revenue and Market Reactions"
+    }
+  ],
+  "sectorFunds": [
+    {
+      "symbol": "XLF",
+      "path": "/xlf-stock-price-return-holdings-and-backtests/",
+      "title": "XLF Returns by Year, YTD, Holdings & Backtests"
+    },
+    {
+      "symbol": "XLE",
+      "path": "/xle-stock-price-return-holdings-and-backtests/",
+      "title": "XLE Returns by Year, YTD, Holdings & Backtests"
+    },
+    {
+      "symbol": "XLK",
+      "path": "/xlk-stock-price-return-holdings-and-backtests/",
+      "title": "XLK Returns by Year, YTD, Holdings & Backtests"
+    }
+  ]
+}

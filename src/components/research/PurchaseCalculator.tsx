@@ -6,8 +6,8 @@ import {date} from './IndexRiskSections'
 const dollars=(n:number)=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
 const tone=(n:number)=>n>0?'tq-up':n<0?'tq-down':''
 
-export default function PurchaseCalculator<K extends string>({data,keys,link,action}:{
-  data:({date:string}&Record<K,number>)[],keys:readonly K[],link:string,action:string
+export default function PurchaseCalculator<K extends string>({data,keys,link,action,priceOnly=false}:{
+  data:({date:string}&Record<K,number>)[],keys:readonly K[],link:string,action:string,priceOnly?:boolean
 }){
   const first=data[0].date,through=data.at(-1)!.date
   const symbol=keys[0].toUpperCase()
@@ -32,15 +32,15 @@ export default function PurchaseCalculator<K extends string>({data,keys,link,act
     })}</div>
     {result&&primary?<div aria-live="polite">
       <div className="tq-scroll"><table className="tq-table">
-        <caption>From {date(result.start)} through {date(result.end)} · Distributions reinvested</caption>
-        <thead><tr><th>Asset</th><th>Ending value</th><th>Total return</th><th>Max drawdown</th></tr></thead>
+        <caption>From {date(result.start)} through {date(result.end)} · {priceOnly?'Price indexes, excluding dividends':'Distributions reinvested'}</caption>
+        <thead><tr><th>Asset</th><th>Ending value</th><th>{priceOnly?'Price return':'Total return'}</th><th>Max drawdown</th></tr></thead>
         <tbody>{result.funds.map(f=><tr key={f.symbol}><th scope="row">{f.symbol}</th><td>{dollars(f.value)}
           <i style={{width:(100*f.value/Math.max(...result.funds.map(v=>v.value)))+'%'}}/></td>
           <td className={tone(f.change)}>{pct(f.change)}</td><td className={tone(f.loss)}>{pct(f.loss)}</td></tr>)}</tbody>
       </table></div>
       <p className="tq-note">{primary.loss<0?<>At its deepest drawdown in this period, the {symbol} position lost <strong>{dollars(primary.lost)} ({pct(primary.loss)})</strong> from {date(primary.peak)} to {date(primary.low)}. {primary.recovery?'It regained that peak on '+date(primary.recovery)+'.':'It was still below that peak at the end of the period.'}</>:symbol+' had no closing decline over this period.'}</p>
     </div>:<p role="alert">Enter a positive amount and a range with at least two trading days between {date(first)} and {date(through)}.</p>}
-    <p className="tq-muted">This calculation uses the first and last available closes inside your date range. It assumes fractional shares, reinvested distributions and no trading costs or taxes. Drawdown measures the largest percentage fall from a closing high within the period.</p>
+    <p className="tq-muted">This calculation uses the first and last available closes inside your date range. {priceOnly?'The indexes exclude dividends, costs and taxes.':'It assumes fractional shares, reinvested distributions and no trading costs or taxes.'} Drawdown measures the largest percentage fall from a closing high within the period.</p>
     <a href={link}>{action}</a>
   </section>
 }

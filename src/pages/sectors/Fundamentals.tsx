@@ -4,7 +4,6 @@ import './fundamentals.css'
 
 const {funds}=snapshot
 type SymbolKey=keyof typeof funds
-type Sector=Exclude<SymbolKey,'SPY'>
 const metrics=[
   ['forwardPE','Forward P/E','Price relative to forecast earnings for the next fiscal year'],
   ['pb','Price / book (P/B)','Price relative to reported book value'],
@@ -19,8 +18,8 @@ function gap(v:number,unit:string,places:number){
   return Math.abs(v)<0.5*10**(-places)?'the same as':Math.abs(v).toFixed(places)+unit+(v>0?' higher than':' lower than')
 }
 
-export default function Fundamentals({symbol,plain=false}:{symbol:Sector,plain?:boolean}){
-  const [peer,choose]=useState<SymbolKey>('SPY')
+export default function Fundamentals({symbol,plain=false}:{symbol:SymbolKey,plain?:boolean}){
+  const [peer,choose]=useState<SymbolKey>(symbol==='SPY'?'XLE':'SPY')
   const primary=funds[symbol], secondary=funds[peer]
   const period=formatDate(snapshot.issuerDate), quoteDate=formatDate(snapshot.peObserved)
   const id=symbol.toLowerCase()+'-fundamentals'

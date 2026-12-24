@@ -1,4 +1,4 @@
-import type { TreasuryPoint } from '../leveraged-etf/fundRisk'
+import type { TreasuryPoint } from '../leveraged-etf/fundRisk.ts'
 
 export type IndexPoint = {date:string, nasdaq:number, dow:number, sp500:number}
 

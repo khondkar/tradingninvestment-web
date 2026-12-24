@@ -3,19 +3,18 @@ import IndexCumulativeReturns from './IndexCumulativeReturns'
 import { useEffect, useRef, useState } from 'react'
 import { line, scaleLinear } from 'd3'
 import sp from '../../data/charts/sp500AnnualReturns.json'
-import dow from '../../data/charts/dowAnnualReturns.json'
+import { dowReturns } from 'virtual:market-comparison'
 import nasdaq from '../../data/charts/nasdaqAnnualReturns.json'
 import { renderDrawdownComparisonChart, type TNIDrawdownComparisonPoint } from '../../charts/tni/renderDrawdownComparisonChart'
 import './Sp500IndexComparisons.css'
 
+const completed = (source: typeof sp | typeof nasdaq) => new Map<number,number>(source.data
+  .filter(r => r.year <= source.summary.end_year && !r.label.includes('YTD')).map(r => [r.year, r.value]))
 const series = [
-  { name: 'S&P 500', color: '#ae2033', source: sp },
-  { name: 'Dow Jones Industrial Average', color: '#596676', source: dow },
-  { name: 'Nasdaq Composite', color: '#1457a1', source: nasdaq },
-].map(s => ({
-  name: s.name, color: s.color,
-  values: new Map(s.source.data.filter(r => r.year <= s.source.summary.end_year && !r.label.includes('YTD')).map(r => [r.year, r.value])),
-}))
+  { name: 'S&P 500', color: '#ae2033', values: completed(sp) },
+  { name: 'Dow Jones Industrial Average', color: '#596676', values: new Map(dowReturns) },
+  { name: 'Nasdaq Composite', color: '#1457a1', values: completed(nasdaq) },
+]
 const end = Math.min(...series.map(s => Math.max(...s.values.keys())))
 const years = Array.from({ length: end - 1928 + 1 }, (_, i) => 1928 + i)
 const pct = (v: number | undefined) => v == null ? 'Unavailable' : (v > 0 ? '+' : '') + v.toFixed(2) + '%'
@@ -47,7 +46,7 @@ export function ReturnsChart() {
   }
   return <section id="index-annual-comparison">
     <h2>S&amp;P 500, Dow and Nasdaq returns by year</h2>
-    <p>The S&amp;P and Dow series span 1928–{end}. The Nasdaq Composite joins in 1972, its first full calendar year in this dataset.</p>
+    <p>The S&amp;P and Dow series span 1928–{end}. The Nasdaq Composite joins in 1972. Annual changes use the final closes of consecutive years. Early Dow history includes Saturday sessions.</p>
     <label>Period <select value={period} onChange={e => setPeriod(Number(e.target.value))}>
       <option value={0}>1928–{end}</option><option value={20}>Last 20 years</option><option value={10}>Last 10 years</option>
     </select></label>
@@ -119,6 +118,6 @@ export function DrawdownChart() {
     <p><a href="https://finance.yahoo.com/quote/%5EGSPC/history/">S&amp;P index history</a> · <a href="https://svmiller.com/stevedata/reference/DJIA.html">Dow daily history before 1992</a> · <a href="https://finance.yahoo.com/quote/%5EDJI/history/">Dow history from 1992</a></p></details>
   </section>
 }
-export default function Sp500IndexComparisons() {
-  return <div className="tni-sp-index-study"><IndexCumulativeReturns/><ReturnsChart/><DrawdownChart/></div>
+export default function Sp500IndexComparisons({ market = false }: { market?: boolean }) {
+  return <div className="tni-sp-index-study"><IndexCumulativeReturns market={market}/><ReturnsChart/><DrawdownChart/></div>
 }

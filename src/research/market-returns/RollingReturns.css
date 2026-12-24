@@ -1,0 +1,235 @@
+.mr-study .mr-roll {
+  --paper:#fbf7ec; --card:#fffdf7; --rule:#dad6c7; --hint:#4e6068; --accent:var(--sea);
+  color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:16px;
+  padding:22px 30px; box-shadow:0 4px 15px #1b35480a; line-height:1.4;
+}
+.mr-roll :is(button,select) { touch-action:manipulation; font-variant-numeric:tabular-nums }
+.mr-roll :is(button,a,summary):focus-visible { outline:3px solid #1365ae; outline-offset:2px }
+.mr-roll button:disabled { cursor:default }
+.mr-brand, .mr-intro, .mr-choices, .mr-caption, .mr-compare, .mr-shortcuts, .mr-current, .mr-roll footer {
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+}
+.mr-brand { padding-bottom:12px; border-bottom:1px solid var(--rule); font-size:14px }
+.mr-brand span { font-weight:760; text-transform:uppercase; color:var(--sea); letter-spacing:.09em; font-size:13px }
+.mr-brand i, .mr-caption i { font-style:normal; padding-inline:4px }
+.mr-brand b { display:flex; align-items:center; gap:9px; letter-spacing:-.02em }
+.mr-watermark { width:38px; height:auto; display:block }
+.mr-intro { margin:14px 0 }
+.mr-roll .mr-intro h2 { font:700 clamp(27px,2.8vw,36px)/1.13 Georgia,serif; margin:0; letter-spacing:-.037em; text-wrap:pretty }
+.mr-intro h2 span { color:var(--sea) }
+.mr-intro .mr-reset, .mr-caption button {
+  display:inline-flex; align-items:center; gap:4px; color:var(--sea); background:transparent;
+  border:0; padding:0 3px; min-height:38px; font-size:14px; font-weight:650; white-space:nowrap;
+}
+.mr-intro .mr-reset:disabled { color:#637277 }
+.mr-reset:hover:enabled,.mr-caption button:hover { text-decoration:underline }
+.mr-roll .mr-segments, .mr-style {
+  display:flex; align-items:stretch; gap:2px; padding:3px; background:#eeeadd; border-radius:9px; flex-wrap:nowrap;
+}
+.mr-roll .mr-segments { flex:1 }
+.mr-roll .mr-segments button, .mr-roll .mr-style button {
+  color:#324956; background:transparent; border:0; border-radius:6px; font-size:14px; font-weight:650;
+  min-height:42px; padding:0 6px; white-space:nowrap; flex:auto;
+}
+.mr-roll .mr-segments button[aria-pressed=true] { background:var(--sea); color:white; box-shadow:0 1px 3px #13433429 }
+.mr-roll .mr-segments button[aria-pressed=false]:hover, .mr-roll .mr-style button[aria-pressed=false]:hover, .mr-stepper :enabled:hover,
+.mr-period-picker:hover { background:#e1ece6; color:var(--sea) }
+.mr-roll .mr-short { display:none }
+.mr-stepper, .mr-period-picker { display:flex; justify-content:center; align-items:center }
+.mr-stepper { border:1px solid #c8c6b8; border-radius:9px; background:var(--card); overflow:hidden }
+.mr-roll .mr-stepper button { color:var(--ink); background:none; border:0; font:27px/1 system-ui; width:44px; height:44px }
+.mr-roll .mr-stepper button:disabled { opacity:.4 }
+.mr-roll .mr-stepper button:focus-visible, .mr-period-picker:focus-within { outline:2px solid #1365ae; outline-offset:-3px }
+.mr-period-picker { position:relative; min-width:155px; gap:7px; height:44px; border-inline:1px solid var(--rule); font-size:17px }
+.mr-period-picker select { opacity:0; position:absolute; inset:0; height:100%; width:100%; cursor:pointer; font-size:16px }
+.mr-caption { margin:9px 0 3px; font-size:14px; min-height:36px; color:var(--hint) }
+.mr-caption strong { color:var(--ink) }
+.mr-caption button { min-height:36px }
+.mr-tip { font-size:13px }
+.mr-metrics, .mr-extremes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+.mr-metrics button {
+  display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:5px; text-align:left; padding:14px 18px;
+  color:var(--ink); background:var(--card); border:1px solid var(--rule); border-radius:10px; line-height:1.2;
+}
+.mr-metrics button:is(:hover,[aria-pressed=true]) { border-color:var(--accent) }
+.mr-metrics button[aria-pressed=true] { box-shadow:inset 0 -3px var(--accent) }
+.mr-metrics span { font-weight:700; font-size:15px; color:var(--accent) }
+.mr-metrics span::before { content:''; display:inline-block; width:10px; height:10px; margin-right:6px; border-radius:50%; background:currentColor }
+.mr-metrics strong { grid-row:2; font-size:clamp(25px,2.6vw,34px); letter-spacing:-.045em }
+.mr-metrics b { grid-row:2; grid-column:2; text-align:right; font-size:17px; color:var(--accent) }
+.mr-metrics em { font:500 13px system-ui; color:var(--hint) }
+.mr-metrics small { grid-column:2; grid-row:1; font-size:13px; color:var(--hint); text-align:right }
+.mr-compare { margin:17px 0 22px }
+.mr-roll .mr-guide { font-weight:680; font-size:16px; margin:0 }
+.mr-roll .mr-style button { min-height:36px; font-size:13px; display:flex; align-items:center; gap:5px; padding:0 12px }
+.mr-roll .mr-style button[aria-pressed=true] { color:var(--sea); background:var(--card); box-shadow:0 1px 4px #132e4320 }
+.mr-plot { position:relative; height:clamp(185px,18vw,228px); margin:0 7px 40px 46px }
+.mr-window { position:absolute; inset:-7px 0 -41px }
+.mr-strip { position:relative; top:7px; height:calc(100% - 48px) }
+.mr-roll[data-bars=true] .mr-window { overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; scrollbar-color:#9fafa8 transparent; overscroll-behavior-x:contain }
+.mr-roll[data-bars=true] .mr-strip { min-width:calc(var(--groups) * var(--width)) }
+.mr-strip svg { width:100%; height:100%; display:block; cursor:crosshair }
+.mr-axis, .mr-tick span { color:var(--hint); font-size:12px }
+.mr-axis { position:absolute; top:calc(100% + 9px); width:100% }
+.mr-axis span { position:absolute; transform:translateX(-50%) }
+.mr-axis span:first-child { transform:none }
+.mr-axis span:last-child { transform:translateX(-100%) }
+.mr-tick { position:absolute; left:0; right:0; height:1px; background:#dfddcf; pointer-events:none }
+.mr-tick[data-zero=true] { background:#81928c }
+.mr-tick span { position:absolute; right:calc(100% + 8px); transform:translateY(-50%) }
+.mr-cross { position:absolute; inset-block:0; border-left:1px dashed currentColor; pointer-events:none }
+.mr-cross i, .mr-gap-chart i {
+  position:absolute; display:block; left:-.5px; width:11px; height:11px; border:2px solid var(--paper);
+  border-radius:50%; background:currentColor; transform:translate(-50%,-50%);
+}
+.mr-dates {
+  visibility:hidden; position:absolute; top:calc(100% + 6px); padding:3px 7px; width:max-content; white-space:nowrap;
+  font-size:12px; font-weight:680; line-height:1.45; border-radius:5px; pointer-events:none; color:white;
+}
+.mr-scrub { display:flex; align-items:center; gap:12px; font-size:13px; color:var(--hint) }
+.mr-scrub input { flex:1; min-width:0; margin:0; height:42px; cursor:pointer; accent-color:var(--sea); touch-action:pan-y }
+.mr-scrub .mr-play { font-size:14px; min-width:86px; font-weight:680; color:var(--sea); background:var(--card); border:1px solid #b5c7be; border-radius:8px; min-height:42px }
+.mr-play span { display:inline-block; height:10px; width:8px; margin-right:3px }
+.mr-play .is-playing { border-left:8px solid; border-block:5px solid transparent }
+.mr-play .is-paused { border-inline:3px solid }
+.mr-shortcuts { margin:16px 0 }
+.mr-roll .mr-highlight { font-size:15px; color:var(--hint); line-height:1.55; margin:0 }
+.mr-highlight b, .mr-highlight strong { color:var(--ink) }
+.mr-extremes { flex:1; max-width:65% }
+.mr-roll .mr-extremes button { border:1px solid var(--rule); border-radius:9px; background:var(--card); color:var(--ink); font-size:15px; font-weight:600; line-height:1.45; padding:9px 4px; min-height:44px }
+.mr-extremes b { margin-left:6px; color:var(--accent) }
+.mr-extremes small { display:block; color:var(--hint); font-size:13px; font-weight:500 }
+.mr-roll .mr-extremes button:only-child { grid-column:1/-1; justify-self:end; padding-inline:16px }
+.mr-roll .mr-extremes button[data-active=true] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent) }
+.mr-dividend-path {
+  display:grid; grid-template-columns:1fr 46%; align-items:center; gap:12px; padding:15px 19px;
+  background:#eaf1e7; color:#163637; border-radius:10px; font-size:15px;
+}
+.mr-dividend-path strong { color:var(--sea); font-size:23px; letter-spacing:-.025em }
+.mr-dividend-path small { color:#435e58; display:block; font-size:13px }
+.mr-gap-chart { position:relative; height:54px; margin:4px 6px 21px; border-bottom:1px solid #9db6ad }
+.mr-gap-chart svg, .mr-gap-chart input { position:absolute; inset:0; width:100%; height:100%; margin:0 }
+.mr-gap-chart input { opacity:0; cursor:crosshair; touch-action:pan-y }
+.mr-gap-chart:focus-within { outline:2px solid var(--sea); outline-offset:4px }
+.mr-gap-chart i { color:var(--sea) }
+.mr-gap-chart div { position:absolute; top:calc(100% + 5px); left:0; width:100%; display:flex; justify-content:space-between; font-size:12px; color:#435e58 }
+.mr-current { margin:16px 0; font-size:14px; color:var(--hint) }
+.mr-ytd-date { display:grid; font-size:12px }
+.mr-ytd-date b { color:var(--ink); font-size:15px }
+.mr-current div { display:flex; align-items:baseline; gap:7px }
+.mr-current strong { font-size:17px }
+.mr-current time { font-size:12px }
+.mr-roll footer { flex-wrap:wrap; border-top:1px solid var(--rule); padding-top:12px; color:var(--hint); font-size:14px }
+.mr-roll .mr-help { padding:0; margin:0; border:0 }
+.mr-roll .mr-help[open] { flex-basis:100% }
+.mr-roll .mr-help summary { padding:10px 0; font-size:14px; color:var(--hint); min-height:42px }
+.mr-roll .mr-help p { max-width:78ch; margin:7px 0; line-height:1.6 }
+.mr-roll .mr-export { display:flex; gap:8px; align-items:center; margin-left:auto }
+.mr-roll .mr-export > :is(a,button) {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px; border:1px solid var(--rule);
+  min-height:42px; border-radius:8px; padding:0 16px; text-decoration:none; background:var(--card); color:var(--ink);
+  font-size:14px; font-weight:650; white-space:nowrap;
+}
+.mr-roll .mr-export a:first-child { background:var(--sea); border-color:var(--sea); color:white }
+.mr-roll .mr-export > :is(a,button):hover,.mr-scrub .mr-play:hover,.mr-roll .mr-extremes button:hover { border-color:var(--sea); box-shadow:0 1px 4px #13364a1f }
+.mr-roll [role=alert] { font-size:14px; margin-top:12px }
+@media(max-width:1090px) {
+  .mr-study .mr-roll { padding:20px }
+  .mr-stepper .mr-period-picker { min-width:132px }
+  .mr-roll .mr-long { display:none }
+  .mr-roll .mr-short { display:inline }
+  .mr-metrics button { display:flex; flex-direction:column; align-items:center; padding:12px 3px; text-align:center }
+  .mr-metrics small { text-align:center; text-wrap:balance }
+  .mr-extremes, .mr-metrics { gap:7px }
+  .mr-current div { display:grid; grid-template-columns:auto auto; gap:1px 6px }
+  .mr-current div > span { grid-column:1/-1 }
+}
+@media(max-width:760px) {
+  .mr-study .mr-roll { padding:15px 13px; border-radius:12px }
+  .mr-page:not(.mr-frame) .mr-roll { margin-inline:-4px; max-width:none }
+  .mr-brand { padding-bottom:10px; font-size:12px; gap:4px }
+  .mr-brand b { gap:5px }
+  .mr-brand span { font-size:11px; letter-spacing:.035em }
+  .mr-brand i { padding:0 }
+  .mr-watermark { width:28px }
+  .mr-intro { margin:12px 0 }
+  .mr-roll .mr-intro h2 { font-size:clamp(22px,6vw,28px) }
+  .mr-intro .mr-reset { font-size:13px; padding:0 }
+  .mr-choices { flex-wrap:wrap; gap:10px }
+  .mr-roll .mr-segments { flex-basis:100%; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)) }
+  .mr-roll .mr-segments button { padding:0 1px; font-size:clamp(12px,3.45vw,15px); min-height:40px }
+  .mr-stepper { flex:1; max-width:340px; margin-inline:auto }
+  .mr-period-picker { flex:1; height:40px; font-size:16px }
+  .mr-roll .mr-stepper button { height:40px; width:52px }
+  .mr-caption { margin:3px 0; justify-content:center; min-height:32px; font-size:12px }
+  .mr-caption > span:first-child { display:none }
+  .mr-caption button { font-size:13px; min-height:32px }
+  .mr-metrics { gap:5px }
+  .mr-metrics button { padding:10px 1px; border-radius:8px; gap:4px }
+  .mr-metrics span { font-size:clamp(11px,3.15vw,14px) }
+  .mr-metrics span::before { width:7px; height:7px; margin-right:4px }
+  .mr-metrics strong { font-size:clamp(17px,5.1vw,24px); letter-spacing:-.04em }
+  .mr-metrics b { font-size:clamp(12px,3.55vw,16px) }
+  .mr-metrics em { font-size:11px }
+  .mr-metrics small { display:grid; align-items:center; font-size:clamp(11px,2.9vw,13px); min-height:2.4em; max-width:100% }
+  .mr-compare { margin:14px 0 18px; gap:5px }
+  .mr-roll .mr-guide { font-size:14px; line-height:1.2; text-wrap:balance }
+  .mr-roll .mr-style button { min-height:35px; font-size:12px; padding:0 7px; gap:4px }
+  .mr-plot { height:clamp(170px,44vw,204px); margin-left:36px; margin-bottom:36px }
+  .mr-roll[data-bars=true] .mr-strip { min-width:calc(var(--groups) * 15px) }
+  .mr-roll[data-bars=true] .mr-window { scrollbar-width:none }
+  .mr-tick span, .mr-axis, .mr-dates { font-size:11px }
+  .mr-cross i { width:9px; height:9px }
+  .mr-scrub { gap:8px; font-size:12px }
+  .mr-scrub .mr-play { min-width:72px; font-size:13px }
+  .mr-shortcuts { flex-wrap:wrap; gap:10px; margin:10px 0 14px }
+  .mr-roll .mr-highlight { font-size:14px; text-align:center; flex:1 }
+  .mr-extremes { max-width:none; gap:5px }
+  .mr-extremes:has(b) { flex-basis:100%; order:-1 }
+  .mr-roll .mr-extremes button { padding:6px 1px; font-size:13px }
+  .mr-extremes b { display:block; margin:0; font-size:clamp(15px,4.25vw,18px) }
+  .mr-extremes small { font-size:12px }
+  .mr-dividend-path { grid-template-columns:1fr 36%; gap:8px; padding:12px; font-size:13px }
+  .mr-dividend-path strong { font-size:19px }
+  .mr-dividend-path small { font-size:12px }
+  .mr-gap-chart { margin:4px 1px 18px }
+  .mr-gap-chart div { font-size:10px; white-space:nowrap }
+  .mr-current { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:14px 0; font-size:13px }
+  .mr-ytd-date { grid-column:1/-1; display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--rule); padding-bottom:6px }
+  .mr-current div { display:flex; flex-direction:column; align-items:center; gap:0 }
+  .mr-current strong { font-size:16px }
+  .mr-roll footer { gap:8px; padding-top:10px; justify-content:center }
+  .mr-roll .mr-export { flex:1; order:-1; gap:5px; min-width:100% }
+  .mr-roll .mr-export > :is(a,button) { flex:auto; font-size:13px; padding:0 5px; gap:3px }
+  .mr-roll .mr-help summary { padding:9px 0; font-size:13px }
+}
+@media(max-width:365px) {
+  .mr-study .mr-roll { padding:12px 8px }
+  .mr-brand span { font-size:10px }
+  .mr-brand b { font-size:11px }
+  .mr-metrics strong { font-size:16px }
+  .mr-metrics em { font-size:10px }
+  .mr-metrics span::before { margin-right:2px }
+  .mr-style svg { display:none }
+  .mr-gap-chart div { font-size:9px }
+  .mr-roll .mr-export > :is(a,button) { padding-inline:3px; font-size:12px }
+}
+
+/* Also fit existing published iframes without shrinking touch targets. */
+.mr-frame .mr-roll { padding:12px 15px }
+.mr-frame .mr-brand { padding-bottom:7px }
+.mr-frame .mr-intro, .mr-frame .mr-current, .mr-frame .mr-shortcuts { margin:9px 0 }
+.mr-frame .mr-compare { margin:9px 0 15px }
+.mr-frame .mr-plot { height:170px }
+.mr-frame .mr-dividend-path { padding:9px 12px }
+.mr-frame .mr-roll footer { padding-top:7px }
+@media(max-width:760px) {
+  .mr-frame .mr-roll { padding:10px }
+  .mr-frame .mr-roll .mr-export { min-width:0; margin:0; flex:none; order:0 }
+  .mr-frame .mr-roll footer { justify-content:space-between }
+  .mr-frame .mr-intro h2 { font-size:23px }
+  .mr-frame .mr-metrics strong { font-size:19px }
+}
+@media(max-width:365px) {
+  .mr-frame .mr-metrics strong { font-size:16px }
+}

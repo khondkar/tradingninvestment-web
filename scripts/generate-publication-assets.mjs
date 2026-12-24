@@ -53,6 +53,18 @@ try {
   const {mapping,actions} = await generatePublicationAssets(root,researchItems,settings)
   const target = path.join(root,'src/research/generated/publication-images.json')
   fs.mkdirSync(path.dirname(target),{recursive:true})
+  // Keep the complete research catalog out of the holdings bundle. Discovery
+  // already applies the annual registry schedule and article visibility rules.
+  const published = researchItems.filter(item => item.symbol &&
+    (!item.publishedAt || Date.parse(item.publishedAt) <= Date.now()))
+  const stocks = published
+    .filter(item => item.categories.includes('stock'))
+    .sort((a, b) => Number(b.kind === 'annual') - Number(a.kind === 'annual'))
+    .map(({symbol, path, title}) => ({symbol, path, title}))
+  const sectorFunds = published
+    .filter(item => item.categories.includes('etf') && item.symbol.startsWith('XL'))
+    .map(({symbol, path, title}) => ({symbol, path, title}))
+  fs.writeFileSync(path.join(path.dirname(target), 'holding-studies.json'), JSON.stringify({stocks, sectorFunds}, null, 2) + '\n')
   // The homepage needs only these links. Keep the full catalog in search and article chunks.
   const featuredPaths = new Set(JSON.parse(fs.readFileSync(
     path.join(root, 'src/components/home/featuredArticles.json'), 'utf8'

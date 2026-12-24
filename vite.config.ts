@@ -1,6 +1,7 @@
 import { stockComparisonPlugin } from './scripts/stock-comparison.mjs'
 import { nasdaqData } from './scripts/nasdaq-history.ts'
 import { dowHistory } from './scripts/dow-history.ts'
+import { marketComparison } from './scripts/market-comparison.ts'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -16,6 +17,7 @@ export default defineConfig({
   plugins: [
     react(),
     dowHistory(),
+    marketComparison(),
     nasdaqData(),
     stockComparisonPlugin(),
     {

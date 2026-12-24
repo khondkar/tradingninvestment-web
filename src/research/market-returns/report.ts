@@ -1,6 +1,6 @@
 import annual from '../../data/charts/sp500AnnualReturns.json'
 import dataset from '../../data/sp500-historical-return-methods.json'
-import { completeYears, fromInception, holdingPeriods, rolling, summarize } from './math'
+import { completeYears, fromInception, holdingPeriods, median, rolling, summarize } from './math'
 
 export const rows = dataset.data
 export const complete = completeYears(rows)
@@ -25,18 +25,63 @@ export const date = (s: string) => s ? new Date(s + 'T00:00:00Z').toLocaleDateSt
 }) : 'pending'
 export const fullSeries = fromInception(complete)
 export const decadeSeries = rolling(complete, 10)
-export const headline = `Average Stock Market Return Since ${start}`
+export const coverage = `${start}–present`
+export const headline = `Average Stock Market Return (${coverage})`
 export const hook = `What ${pct(nominal.mean)} Hides`
 export const reportMetadata = {
   updated: marketDate > '2026-12-14' ? marketDate : '2026-12-14',
   title: `${headline} — ${hook}`,
-  description: `U.S. stocks averaged ${pct(nominal.mean)} but compounded at ${pct(nominal.cagr)} a year. Compare price, total and real returns across ${decadeSeries.length} ten-year periods and see what dividends added.`,
+  description: `${pct(nominal.cagr)} a year, or ${pct(real.cagr)} after inflation. See U.S. stock returns with dividends reinvested over the last 150+ years (${coverage}). Why was the average ${pct(nominal.mean)}?`,
 }
+
+// Use the same full-year windows in the visible table and the downloadable data.
+const windows = holdingPeriods.map(years => ({ years, periods: years === 10 ? decadeSeries : rolling(complete, years) }))
+export const holdingResults = windows.map(({ years, periods }) => ({
+  years, count: periods.length,
+  medianTotal: median(periods.map(p => p.total_return)),
+  nominalLosses: periods.filter(p => p.total_return < 0).length,
+  realLosses: periods.filter(p => p.real_total_return < 0).length,
+  worstReal: periods.reduce((worst, p) => p.real_total_return < worst.real_total_return ? p : worst),
+}))
+const worstDecade = holdingResults.find(r => r.years === 10)!.worstReal
+const lastDecade = decadeSeries[decadeSeries.length - 1]
+const inflationLosses = decadeSeries.filter(r => r.total_return > 0 && r.real_total_return < 0)
+const decadeBalance = (rate: number) => money(10000 * (1 + rate / 100) ** 10)
+export const returnQuestions = [
+  {
+    question: 'What was the average annual U.S. stock market return?',
+    answer: `With dividends reinvested, the arithmetic average was ${pct(nominal.mean)} across ${complete.length} complete calendar years. A single investment compounded at ${pct(nominal.cagr)} a year, or ${pct(real.cagr)} after inflation. The ${coverage} series shows year-to-date figures separately.`,
+  },
+  {
+    question: 'What did $10,000 grow to over the last full decade?',
+    answer: `Over the most recent ten complete calendar years, $10,000 grew to ${decadeBalance(lastDecade.price_return)} from price changes alone and ${decadeBalance(lastDecade.total_return)} with dividends reinvested. After inflation, the latter bought what ${decadeBalance(lastDecade.real_total_return)} bought at the start.`,
+  },
+  {
+    question: 'How often did a ten-year gain fail to keep up with inflation?',
+    answer: `In ${inflationLosses.length} of ${decadeSeries.length} overlapping ten-year periods, an investor ended with more dollars but less purchasing power. The calculation includes reinvested dividends and excludes taxes and fees.`,
+  },
+  {
+    question: 'Which ten years were hardest on purchasing power?',
+    answer: `The lowest annualized real return was ${pct(worstDecade.real_total_return)} over ${worstDecade.start}–${worstDecade.end}. A $10,000 investment finished with ${decadeBalance(worstDecade.real_total_return)} in starting-year dollars, even with dividends reinvested.`,
+  },
+  {
+    question: 'How much of the long-term return came from price changes alone?',
+    answer: `Prices compounded at ${pct(price.cagr)} a year across all complete years. With dividends reinvested, the compound rate was ${pct(nominal.cagr)}. The ${(nominal.cagr - price.cagr).toFixed(2)} percentage point difference includes growth on reinvested dividends.`,
+  },
+  {
+    question: 'How can the data begin in 1872 if the S&P 500 launched in 1957?',
+    answer: 'TNI uses reconstructed U.S. stock returns and predecessor benchmarks for the early years. The full series describes the history of U.S. stocks. The modern S&P 500 began on March 4, 1957.',
+  },
+  {
+    question: 'Why can the year-to-date return after inflation have an earlier date?',
+    answer: 'Stock indexes close each trading day. Consumer prices are published monthly. TNI matches the market return to the latest available inflation month and shows each observation date in the dashboard.',
+  },
+]
 
 export function rollingCsv() {
   const lines = ['holding_years,start_year,end_year,price_cagr_pct,total_cagr_pct,real_total_cagr_pct']
-  for (const n of holdingPeriods) {
-    for (const r of rolling(complete, n)) {
+  for (const { years: n, periods } of windows) {
+    for (const r of periods) {
       lines.push([n, r.start, r.end, r.price_return.toFixed(6), r.total_return.toFixed(6), r.real_total_return.toFixed(6)].join(','))
     }
   }

@@ -85,7 +85,7 @@ export default function CustomBacktest({symbol,active,indexSeries}:Props){
   const options=(holding?:number)=>[...localNames,...tickers]
     .filter(t=>holding===undefined||!positions.some((p,i)=>i!==holding&&p.ticker===t))
     .map(t=><option key={t} value={t}>
-      {label(t)}{indexSeries?.symbol===t?' · Nasdaq Composite total return':''}{localNames.includes(t)?' · CSV':''}
+      {label(t)}{indexSeries?.symbol===t?(t==='SP500'?' · S&P 500 price index':' · Nasdaq Composite total return'):''}{localNames.includes(t)?' · CSV':''}
     </option>)
   const imported=selected.filter(t=>localNames.includes(t))
   const notes=[
@@ -117,7 +117,7 @@ export default function CustomBacktest({symbol,active,indexSeries}:Props){
   return <div className="cb">
     <style>{styles}</style>
     <div className="cb-head"><h3>Build your portfolio</h3><button type="button" onClick={reset}>Reset</button></div>
-    {indexSeries && <div className="tl-sub"><a href="https://fred.stlouisfed.org/series/NASDAQXCMP">XCMP</a> tracks the Nasdaq Composite with dividends reinvested. Custom tests use shared dates from the selected histories.</div>}
+    {indexSeries?.symbol==='SP500' ? <div className="tl-sub">SP500 tracks the S&amp;P 500 price index without dividends. Use SPY for a fund with distributions reinvested. Custom tests use shared dates.</div> : indexSeries && <div className="tl-sub"><a href="https://fred.stlouisfed.org/series/NASDAQXCMP">XCMP</a> tracks the Nasdaq Composite with dividends reinvested. Custom tests use shared dates from the selected histories.</div>}
     {issue&&<><Warning message={issue}/><button type="button" onClick={()=>{setIssue('');setRetry(n=>n+1)}}>Retry</button></>}
     {!info&&!issue&&<p role="status">Loading the ticker list…</p>}
     {info&&<>

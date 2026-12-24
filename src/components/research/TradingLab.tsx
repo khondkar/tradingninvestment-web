@@ -5,7 +5,8 @@ import './TradingLab.css'
 
 const dates=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
 const day=(iso:string)=>dates.format(new Date(iso))
-const cash=(p:number)=>'$'+p.toFixed(p<1?4:2)
+const priceLabel=(p:number)=>'$'+p.toFixed(p<1?4:2)
+const pointLabel=(p:number)=>p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
 const percent=(n:number|null,places=1)=>n===null?'—':(n>0?'+':'')+n.toFixed(places)+'%'
 const hue=(n:number|null)=>n===null||n===0?'':n>0?'tni-trade-gain':'tni-trade-loss'
 const pairs=[[10,20],[20,50],[50,200]]
@@ -29,8 +30,8 @@ function Icon({name}:{name:keyof typeof paths}){
   return <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>
 }
 
-function SignalChart({rows,ranges,candles,signal,sessions,averages,fast,slow}:{
-  rows:Close[],ranges:ReturnType<typeof tradingRanges>|null,candles:boolean,
+function SignalChart({formatPrice,rows,ranges,candles,signal,sessions,averages,fast,slow}:{
+  formatPrice:(p:number)=>string,rows:Close[],ranges:ReturnType<typeof tradingRanges>|null,candles:boolean,
   signal:Example,sessions:number,averages?:Averages,fast:number,slow:number
 }){
   const gradient=useId()
@@ -65,7 +66,7 @@ function SignalChart({rows,ranges,candles,signal,sessions,averages,fast,slow}:{
   const y=(p:number)=>32+(high-p)/(high-low||1)*(h-51)
   const line=(series:number[])=>series.flatMap((p,i)=>Number.isFinite(p)?[x(i+start)+','+y(p)]:[]).join(' ')
   const label=cup?'Breakout':'Cross'
-  const readout=day(rows[active][0])+' · '+cash(rows[active][1])
+  const readout=day(rows[active][0])+' · '+formatPrice(rows[active][1])
   const tickCount=Math.max(1,Math.min(7,Math.floor((right-pad)/88)))
   const tickDates=Array.from({length:tickCount+1},(_,i)=>Math.round(start+i*(end-start)/tickCount))
   const prices=ranges?.[active]
@@ -77,13 +78,13 @@ function SignalChart({rows,ranges,candles,signal,sessions,averages,fast,slow}:{
     data-tni-chart={(cup?'Cup with handle breakout candidate':fast+' / '+slow+' moving average crossover')+' · '+day(rows[signal.at][0])}>
     <div className="tni-trade-key">
       <b>{day(rows[active][0])}</b>
-      {bars&&prices&&<span className="tni-ohl">O <b>{cash(prices.open)}</b> H <b>{cash(prices.high)}</b> L <b>{cash(prices.low)}</b></span>}
-      <span className="tni-close">Close <b>{cash(rows[active][1])}</b></span>
+      {bars&&prices&&<span className="tni-ohl">O <b>{formatPrice(prices.open)}</b> H <b>{formatPrice(prices.high)}</b> L <b>{formatPrice(prices.low)}</b></span>}
+      <span className="tni-close">Close <b>{formatPrice(rows[active][1])}</b></span>
       {averages?<>{[[fast,averages.short[active]],[slow,averages.long[active]]].map(([span,value],i)=>
-        <span className={i?'tni-trade-long':'tni-trade-fast'} key={span}>{span} SMA {Number.isFinite(value)?cash(value):'—'}</span>)}</>:
-        cup&&<span className="tni-trade-long">Left rim {cash(rows[cup.left][1])}</span>}
-      {showStop&&<span className="tni-trade-stop">Stop {cash(level)}</span>}
-      {goal!==null&&<span className="tni-trade-target">Target {cash(goal)}</span>}
+        <span className={i?'tni-trade-long':'tni-trade-fast'} key={span}>{span} SMA {Number.isFinite(value)?formatPrice(value):'—'}</span>)}</>:
+        cup&&<span className="tni-trade-long">Left rim {formatPrice(rows[cup.left][1])}</span>}
+      {showStop&&<span className="tni-trade-stop">Stop {formatPrice(level)}</span>}
+      {goal!==null&&<span className="tni-trade-target">Target {formatPrice(goal)}</span>}
     </div>
     <svg viewBox={'0 0 '+width+' '+(h+24)} width="100%" height={h+24}
       role="slider" aria-label={label+' chart, use arrow keys to inspect closes'} tabIndex={0}
@@ -103,7 +104,7 @@ function SignalChart({rows,ranges,candles,signal,sessions,averages,fast,slow}:{
         const p=low+(high-low)*t
         return <g key={t}>
           <line x1={pad} x2={right+5} y1={y(p)} y2={y(p)} stroke="#27374b"/>
-          <text x={width-2} y={y(p)+4} textAnchor="end">{cash(p)}</text>
+          <text x={width-2} y={y(p)+4} textAnchor="end">{formatPrice(p)}</text>
         </g>
       })}
       {tickDates.map((i,j)=><g key={i}>
@@ -216,7 +217,8 @@ function TradeSimulation({returns,trades,setTrades,capital}:{
   </div>
 }
 
-export default function TradingLab({symbol,rows,source,rangeCsv}:{symbol:string,rows:Close[],source:string,rangeCsv:string}){
+export default function TradingLab({symbol,rows,source,rangeCsv,indexName}:{symbol:string,rows:Close[],source:string,rangeCsv:string,indexName?:string}){
+  const formatPrice=indexName?pointLabel:priceLabel
   const [strategy,setStrategy]=useState<StrategyId>('crossover')
   const cup=strategy==='cup'
   const [pair,setPair]=useState(1)
@@ -296,20 +298,20 @@ export default function TradingLab({symbol,rows,source,rangeCsv}:{symbol:string,
   },[symbol])
   const stake=valid?capital.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0}):'Edit position'
   const stopLabel=withStop?(mode==='atr'?multiple+'× ATR':distance+'%')+' stop':'No stop'
-  const targetLabel=withTarget?invalidTarget?'Edit target':(targetMode==='price'?cash(targetValue):targetMode==='atr'?targetMultiple+'× ATR':targetPercent+'%')+' target':'No target'
+  const targetLabel=withTarget?invalidTarget?'Edit target':(targetMode==='price'?formatPrice(targetValue):targetMode==='atr'?targetMultiple+'× ATR':targetPercent+'%')+' target':'No target'
   return <div className="tni-trade-lab" ref={root}
     data-strategy={cup?'Cup with handle':fast+' / '+slow+' SMA '+name}>
     <div className="tni-trade-header">
       <div className="tni-trade-title">
         <div className="tni-trade-symbol"><Icon name="candles"/></div>
-        <div><h2>{symbol} Trading Lab</h2>
+        <div><h2>{indexName??symbol} Trading Lab</h2>
           <div className="tni-trade-latest" role="status">
             <b data-match={matched}>{last<eligible?'Insufficient history':(matched?'New ':'No new ')+name}</b>
-            {averages&&last>=eligible&&<span>{fast} SMA {cash(averages.short[last])} · {slow} SMA {cash(averages.long[last])}</span>}
+            {averages&&last>=eligible&&<span>{fast} SMA {formatPrice(averages.short[last])} · {slow} SMA {formatPrice(averages.long[last])}</span>}
           </div>
         </div>
       </div>
-      <div className="tni-trade-quote"><strong>{cash(closes[last])}</strong><span>{day(rows[last][0])} close</span></div>
+      <div className="tni-trade-quote"><strong>{formatPrice(closes[last])}</strong><span>{day(rows[last][0])} close</span></div>
     </div>
     <div className="tni-trade-setup">
       <label className="tni-trade-strategy">
@@ -351,9 +353,9 @@ export default function TradingLab({symbol,rows,source,rangeCsv}:{symbol:string,
           setTargetMode(e.target.value as typeof targetMode)
         }}>
           <option value="none">No target</option><option value="percent">Percentage</option>
-          <option value="price">Price ($)</option><option value="atr">ATR (14)</option>
+          <option value="price">{indexName?'Index points':'Price ($)'}</option><option value="atr">ATR (14)</option>
         </select></label>
-        {targetMode==='price'&&<label className="tni-trade-slider">Target price ($)
+        {targetMode==='price'&&<label className="tni-trade-slider">{indexName?'Target (points)':'Target price ($)'}
           <input aria-invalid={invalidTarget} type="number" min="0.0001" max="1000000000" step="any" inputMode="decimal"
             value={targetPrice} onChange={e=>setTargetPrice(e.target.value)}/></label>}
         {targetMode==='percent'&&<label className="tni-trade-slider">Target gain <b>{targetPercent}%</b>
@@ -369,8 +371,8 @@ export default function TradingLab({symbol,rows,source,rangeCsv}:{symbol:string,
       {!ranges&&<div role="alert">Stops and targets are unavailable because the daily ranges do not match the close history.</div>}
     </div>
     <div className="tni-trade-results">
-      {invalidTarget?<div role="alert">Enter a positive target price up to $1 billion or choose No target.</div>:<>
-      {targetMode==='price'&&<div className="tni-trade-notice">Fixed target {cash(targetValue)} per share. Skipped {skipped} {skipped===1?'entry':'entries'} at or above it.</div>}
+      {invalidTarget?<div role="alert">Enter a positive target price up to {indexName?'1 billion points':'$1 billion'} or choose No target.</div>:<>
+      {targetMode==='price'&&<div className="tni-trade-notice">Fixed target {formatPrice(targetValue)} {indexName?'points':'per share'}. Skipped {skipped} {skipped===1?'entry':'entries'} at or above it.</div>}
       {ambiguous>0&&<div className="tni-trade-notice">Both levels touched in {ambiguous} {ambiguous===1?'case':'cases'} with unknown order. Stop counted first.</div>}
       <div className="tni-trade-views" role="group" aria-label="Trading Lab results">
         <button aria-pressed={!simulation} onClick={()=>setSimulation(false)}><Icon name="history"/>Historical results</button>
@@ -421,19 +423,19 @@ export default function TradingLab({symbol,rows,source,rangeCsv}:{symbol:string,
               <button aria-label="Line chart" title="Line chart" aria-pressed={!candles} onClick={()=>setCandles(false)}><Icon name="line"/></button>
             </div>}
           </div>
-          {!event.skipped&&<SignalChart key={[event.at,sessions,name,pair,minCup].join('-')} {...{rows,ranges,candles,signal:event,sessions,averages,fast,slow}}/>}
+          {!event.skipped&&<SignalChart key={[event.at,sessions,name,pair,minCup].join('-')} {...{formatPrice,rows,ranges,candles,signal:event,sessions,averages,fast,slow}}/>}
         </div>
-        {event.skipped?<div className="tni-trade-notice" role="status">Skipped. The entry close was {cash(closes[event.at+1])}. Raise the target above that price or select another date.</div>:<>
+        {event.skipped?<div className="tni-trade-notice" role="status">Skipped. The entry close was {formatPrice(closes[event.at+1])}. Raise the target above that price or select another date.</div>:<>
         <div className="tni-trade-outcome" aria-live="polite">
-          <div>Entry close <b>{event.at<last?cash(closes[event.at+1]):'Pending'}</b>{event.at<last&&day(rows[event.at+1][0])}</div>
-          <div>{event.reached?'Target hit':event.gap?'Gap exit':event.stopped?'Stop hit':'Exit close'} <b>{event.fill===null?'Pending':cash(event.fill)}</b>{event.exit!==null&&day(rows[event.exit][0])}</div>
+          <div>Entry close <b>{event.at<last?formatPrice(closes[event.at+1]):'Pending'}</b>{event.at<last&&day(rows[event.at+1][0])}</div>
+          <div>{event.reached?'Target hit':event.gap?'Gap exit':event.stopped?'Stop hit':'Exit close'} <b>{event.fill===null?'Pending':formatPrice(event.fill)}</b>{event.exit!==null&&day(rows[event.exit][0])}</div>
           <div>Profit / loss <b className={hue(event.change)}>{percent(event.change,2)}</b>
             {valid&&event.change!==null&&<span className={hue(event.change)}>{(capital*event.change/100).toLocaleString('en-US',{style:'currency',currency:'USD',signDisplay:'exceptZero'})}</span>}</div>
         </div>
         {usingRules&&<div className="tni-trade-note">
-          {(mode==='atr'||targetMode==='atr')&&<>Signal ATR {cash(ranges![event.at].atr)}. </>}
-          {event.level!==null&&(event.level>0?'Fixed stop at '+cash(event.level)+'. ':'Stop falls below the price floor. ')}
-          {event.goal!==null&&<>Target {cash(event.goal)}. </>}
+          {(mode==='atr'||targetMode==='atr')&&<>Signal ATR {formatPrice(ranges![event.at].atr)}. </>}
+          {event.level!==null&&(event.level>0?'Fixed stop at '+formatPrice(event.level)+'. ':'Stop falls below the price floor. ')}
+          {event.goal!==null&&<>Target {formatPrice(event.goal)}. </>}
           {event.ambiguous?'Both levels touched. Stop assumed first. ':event.gap?
             event.reached?'Opened above the target. ':'Opened below the stop. ':event.stopped?'Exited at the stop. ':
             event.reached?'Exited at the target. ':event.exit!==null?'Held to the final close. ':''}
@@ -447,11 +449,11 @@ export default function TradingLab({symbol,rows,source,rangeCsv}:{symbol:string,
         <summary>How this test works</summary>
         {cup?<p>The left rim is a 10-session high after a gain of at least 10% in 30 sessions. The cup spans {minCup}–126 sessions and falls 12–45%. The low must occur in the middle half, with at least five closes in the bottom quarter. The right rim recovers to within 5% of the left. The handle lasts 5–20 sessions, dips 2–15% and stays in the upper half. The first close above the left rim counts once. These are TNI screening rules. <a href="https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/cup-with-handle">Pattern background</a></p>:
           <p>A simple moving average (SMA) is the mean of the last daily closes, including the current close. We flag the day the {fast}-day average moves {above?'above':'below'} the {slow}-day average after being {above?'at or below':'at or above'} it. <a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/sma">SMA background</a></p>}
-        <p>Signals use only prices available at that close. Each example buys at the next close, even after a downward cross. Shading marks time in the position. It exits at the first target or stop, or after {sessions} sessions. Dollar P&amp;L assumes fractional shares. Hold to end ignores both exit rules for the same entries.</p>
-        <p>The target is a percentage gain, a fixed price per share, or a multiple of signal-day ATR added to the entry. A fixed price skips entries at or above it. Starting after the entry session, a high reaching the target assumes a sale there, or at the open if higher. The green dot marks a target exit. If the open is between both levels and the day touches both, we assume the stop came first. <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/limit-orders">Limit order fills are not guaranteed.</a></p>
+        <p>Signals use only prices available at that close. Each example buys at the next close, even after a downward cross. Shading marks time in the position. It exits at the first target or stop, or after {sessions} sessions. {indexName?'Dollar results model a position that tracks the price index.':'Dollar P&L assumes fractional shares.'} Hold to end ignores both exit rules for the same entries.</p>
+        <p>The target is a percentage gain, a fixed {indexName?'index level':'price per share'}, or a multiple of signal-day ATR added to the entry. A fixed price skips entries at or above it. Starting after the entry session, a high reaching the target assumes a sale there, or at the open if higher. The green dot marks a target exit. If the open is between both levels and the day touches both, we assume the stop came first. <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/limit-orders">Limit order fills are not guaranteed.</a></p>
         <p>The stop stays fixed below entry by the chosen percentage or a multiple of the signal day’s <a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/atr">14-session average true range</a> (Wilder smoothing). Beginning the session after entry, a low at or below the stop exits at the stop price, or at the open if it gaps below. The red dot marks a simulated stop exit. <a href="https://www.finra.org/investors/insights/stop-orders-factors-consider-during-volatile-markets">Actual fills can differ.</a></p>
         <p>The baseline win rate applies the same exit rules to {total.toLocaleString('en-US')} complete windows after the minimum history for this rule. Summary figures exclude unfinished windows, even after an early stop. Average P&amp;L is the arithmetic mean of individual returns. Windows can overlap, so observations may be related.</p>
-        <p><a href={source}>Split-adjusted closes</a> exclude distributions, trading costs and taxes. Past results do not predict future returns.</p>
+        <p><a href={source}>{indexName?'Index closes':'Split-adjusted closes'}</a> exclude distributions, trading costs and taxes. Past results do not predict future returns.</p>
       </details>
     </div>
   </div>

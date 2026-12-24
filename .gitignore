@@ -31,5 +31,6 @@ dist-ssr
 
 # Rebuilt from the market datasets before development and production builds.
 /public/images/social/average-stock-market-return-rolling.png
+/public/images/social/average-stock-market-return-cream.png
 /public/images/social/dow-jones-full-history.png
 /public/data/portfolio-lab/
