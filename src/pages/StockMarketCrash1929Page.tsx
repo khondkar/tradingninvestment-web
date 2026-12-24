@@ -65,6 +65,7 @@ export default function StockMarketCrash1929Page() {
 
     canonical.href =
       'https://tradingninvestment.com/stock-market-crash-of-1929/'
+    if (location.hash === '#dow-crash-chart') document.getElementById('dow-crash-chart')?.scrollIntoView()
   }, [])
 
   return (
@@ -122,13 +123,17 @@ export default function StockMarketCrash1929Page() {
           </a>
         </p>
 
-        <figure className="crash1929-chart">
+        <figure id="dow-crash-chart" className="crash1929-chart">
           <a href="/wp-content/uploads/2016/03/Dow-Jones-History-1920-to-1940.jpg">
             <img
               src="/wp-content/uploads/2016/03/Dow-Jones-History-1920-to-1940.jpg"
-              alt="Dow Jones history from 1920 to 1940"
+              alt="Dow Jones history from 1920 to 1940, showing the 1929 crash and the July 1932 low"
+              width="736" height="606"
             />
           </a>
+          <figcaption>
+            The original chart labels Black Thursday as a 12.6% drop. The Dow closed at 299.47 on October 24, 1929, down 2.09% from the previous close of 305.85.
+          </figcaption>
         </figure>
 
         <section aria-labelledby="crash1929-roaring">

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
+import MarketBoard from '../../research/market-returns/MarketBoard'
 import { ArticleAuthorBio } from './AuthorBiography'
 import ResearchShareButton from './ResearchShareButton'
 import AnnualExplorer, { CurrentYear } from '../../research/market-returns/AnnualExplorer'
@@ -6,7 +7,7 @@ import RollingReturns from '../../research/market-returns/RollingReturns'
 import { median, summarize } from '../../research/market-returns/math'
 import {
   annualFile, complete, date, decadeSeries as tens, end, headline, hook, money, nominal, pageUrl, pct, price, priceYtd, quote, real,
-  reportMetadata, rollingFile, rows, start,
+  coverage, holdingResults, reportMetadata, returnQuestions, rollingFile, rows,
 } from '../../research/market-returns/report'
 import './SP500ReturnMethodsResearch.css'
 
@@ -37,15 +38,21 @@ const movement = (n: number) => n < 0 ? 'mr-minus' : n > 0 ? 'mr-up' : ''
 function MarketClose() {
   const change = quote.close - quote.previous_close
   const percent = 100 * change / quote.previous_close
-  return <aside className="mr-close" aria-label="Latest S&P 500 close">
+  return <aside id="sp-500-close" className="mr-close" aria-label="Latest S&P 500 close">
     <div>
-      <a href="/sp-500-returns/">S&amp;P 500 close</a>
+      <a href="/sp-500-returns/">S&amp;P 500 close<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16">
+        <path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      </svg></a>
       <time dateTime={quote.date}>{date(quote.date)}</time>
     </div>
-    <div><span>Index level</span><strong>{points(quote.close)}</strong></div>
+    <div className="mr-close-level"><span>Index level</span><strong>{points(quote.close)}</strong></div>
+    <div className="mr-close-prior">
+      <span>Previous close</span>
+      <strong title={date(quote.previous_date)}>{points(quote.previous_close)}</strong>
+    </div>
     <div><span>Daily change</span>
       <strong className={movement(change)} title={'Previous close on ' + date(quote.previous_date) + ' · ' + points(quote.previous_close)}>
-        {signed(change, points(Math.abs(change)))} ({signed(percent, pct(Math.abs(percent)))})
+        {signed(change, points(Math.abs(change)))} <span className="mr-daily-pct">({signed(percent, pct(Math.abs(percent)))})</span>
       </strong>
     </div>
     {priceYtd != null && <div><span>YTD price return</span>
@@ -56,7 +63,10 @@ function MarketClose() {
 
 function PeriodTable() {
   return <section id="historical-return-summary" className="mr-section">
-    <div className="mr-tag">Trailing returns</div>
+    <div id="sp500-chart-data" className="mr-period-title">
+      <div className="mr-tag">Trailing returns</div>
+      <a href={annualFile} download>Annual data (CSV) ↓</a>
+    </div>
     <h2>Average stock market returns over the last 10, 20, 30 and 100 years</h2>
     <p>The {recent.first}–{end} period delivered <strong>{pct(recent.total.cagr)} a year</strong> with dividends reinvested. The median across all {tens.length} ten-year periods was <strong>{pct(median(tens.map(r => r.total_return)))}</strong> a year. The most recent decade is only one of the periods you could have held.</p>
     <p className="mr-note" id="period-key">All periods end in {end}, the last complete calendar year. The average is the arithmetic mean of yearly total returns. The other three columns are annual compound rates (CAGR).</p>
@@ -69,6 +79,33 @@ function PeriodTable() {
       </tr>)}</tbody>
     </table>
     <CurrentYear />
+  </section>
+}
+
+function HoldingResults() {
+  return <section className="mr-section" id="rolling-loss-history" aria-labelledby="holding-title">
+    <div className="mr-tag">Holding periods · {coverage}</div>
+    <h2 id="holding-title">How often did stocks lose money over 1 to 30 years?</h2>
+    <p>A higher ending balance can still buy less. The first loss column counts periods when the balance fell. The second counts periods when it lost purchasing power. Both include reinvested dividends.</p>
+    <table className="mr-table mr-periods mr-holding" aria-describedby="holding-method">
+      <caption>U.S. stock returns across every complete holding period</caption>
+      <thead><tr>
+        <th scope="col">Years<small>held</small></th>
+        <th scope="col">Median<small>total / year</small></th>
+        <th scope="col">Losses<small>in dollars</small></th>
+        <th scope="col">Losses<small>after inflation</small></th>
+        <th scope="col">Worst real<small>per year</small></th>
+      </tr></thead>
+      <tbody>{holdingResults.map(r => <tr key={r.years}>
+        <th scope="row">{r.years}</th>
+        <td>{pct(r.medianTotal)}</td>
+        <td>{r.nominalLosses} of {r.count}</td>
+        <td>{r.realLosses} of {r.count}</td>
+        <td>{pct(r.worstReal.real_total_return)}<small>{r.years === 1 ? r.worstReal.start : r.worstReal.start + '–' + r.worstReal.end}</small></td>
+      </tr>)}</tbody>
+    </table>
+    <p className="mr-note" id="holding-method">Each period starts one January later than the previous one. Two consecutive ten-year periods share nine years, so the counts overlap. These historical frequencies cannot predict the next period.</p>
+    <div className="mr-downloads"><a href="#rolling-returns">Explore the rolling returns chart ↑</a><a download href={rollingFile}>Download every period (CSV) ↓</a></div>
   </section>
 }
 
@@ -122,7 +159,7 @@ function DividendStudy() {
         </table>
       </div>
     </details>
-    <a className="mr-action" download href="/images/social/sp500-150-year-compounding.png">Download the 1872–2025 growth chart (PNG) ↓</a>
+    <a className="mr-action" download href="/images/social/sp500-150-year-compounding.png">Download the long-term growth chart (PNG) ↓</a>
   </section>
 }
 
@@ -158,19 +195,11 @@ export default function SP500ReturnMethodsResearch() {
         <span>Page updated <time dateTime={reportMetadata.updated}>{date(reportMetadata.updated)}</time></span>
         <ResearchShareButton title={reportMetadata.title} text={reportMetadata.description} url={pageUrl} />
       </div>
-      <p>U.S. stocks averaged <strong>{pct(nominal.mean)} a year</strong> from {start} through {end} with dividends reinvested. An investment held for the full period compounded at <strong>{pct(nominal.cagr)} a year</strong>, or <strong>{pct(real.cagr)} after inflation</strong>.</p>
+      <p><strong>{pct(nominal.cagr)} a year</strong>, or <strong>{pct(real.cagr)} after inflation</strong>. That’s how fast U.S. stocks compounded with dividends reinvested over the last 150+ years ({coverage}). The arithmetic average was <strong>{pct(nominal.mean)} a year</strong>. All three figures use {complete.length} complete calendar years. Year-to-date returns are shown separately.</p>
       <MarketClose />
-      <nav aria-label="Stock market return research">
-        <a href="#historical-return-summary">Returns by period</a>
-        <a href="#rolling-returns">Rolling returns</a>
-        <a href="#lost-decades">Lost decades</a>
-        <a href="#stock-market-returns-by-year">By year</a>
-        <a href="#dividends-and-compounding">Dividends</a>
-        <a href="#methodology-sources-verification">Sources</a>
-        <a href={annualFile} download>Download CSV ↓</a>
-      </nav>
     </header>
     <RollingReturns />
+    <MarketBoard />
     <PeriodTable />
     <section id="understanding-average-stock-market-return" className="mr-section">
       <div className="mr-tag">Reading the numbers</div>
@@ -182,9 +211,17 @@ export default function SP500ReturnMethodsResearch() {
         <p>Prices fell {pct(-example.price_return)}. Dividends turned that loss into a {pct(example.total_return)} gain. With inflation at {pct(example.inflation)}, the same investor lost {pct(-example.real_total_return)} in purchasing power.</p>
       </aside>
     </section>
+    <HoldingResults />
     <Decades />
     <AnnualExplorer />
     <DividendStudy />
+    <section className="mr-section" id="stock-return-questions" aria-labelledby="return-faq-heading">
+      <div className="mr-tag">Questions and answers</div>
+      <h2 id="return-faq-heading">U.S. stock market returns, dividends and inflation</h2>
+      {returnQuestions.map(({ question, answer }) => <details key={question}>
+        <summary>{question}</summary><p>{answer}</p>
+      </details>)}
+    </section>
     <Methods />
     <section className="mr-section" aria-labelledby="related-historical-research">
       <h2 id="related-historical-research">Compare the major U.S. indexes</h2>
@@ -193,6 +230,8 @@ export default function SP500ReturnMethodsResearch() {
         <a href="/stock-market-historical-returns/">Dow returns since 1921 →</a>
         <a href="/nasdaq-historical-annual-returns/">Nasdaq returns by year →</a>
         <a href="/sp-500-monthly-returns/">S&amp;P 500 monthly returns →</a>
+        <a href="/100-years-dow-jones-industrial-average-djia-events-history-chart/">100 years of Dow Jones history →</a>
+        <a href="/stock-market-crash-of-1929/#dow-crash-chart">1929 Dow Jones crash chart →</a>
       </div>
     </section>
     <ArticleAuthorBio />

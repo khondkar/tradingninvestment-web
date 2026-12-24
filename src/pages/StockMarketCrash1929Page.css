@@ -82,6 +82,14 @@
 
 .crash1929-chart {
   margin: 28px 0 38px;
+  scroll-margin-top: 120px;
+}
+
+.crash1929-chart figcaption {
+  max-width: 736px;
+  margin: 10px auto 0;
+  color: #465962;
+  font: 14px/1.5 system-ui, sans-serif;
 }
 
 .crash1929-chart img {

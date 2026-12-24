@@ -2,7 +2,7 @@ import type { ChartInfo } from './targets'
 
 const excluded = '.tni-chart-tools,button,select,input,textarea,iframe,dialog,video,[role="tooltip"],.tl-plot-actions,[data-no-chart-share]'
 
-async function capture(el: Element) {
+async function capture(el: Element, paper: string) {
   if (el instanceof HTMLImageElement) {
     await el.decode()
     if (!el.naturalWidth || !el.naturalHeight) throw Error('Image unavailable')
@@ -17,7 +17,7 @@ async function capture(el: Element) {
   const night=el.matches('.tni-trade-chart,.tni-mc-chart')
   const source = await domToCanvas(el, {
     width:w, height:h, scale:Math.min(3, 1650/w, 7000/h, Math.sqrt(10500000/(w*h))),
-    backgroundColor:night?'#0e1c30':'#fff', font:false, timeout:8000, maximumCanvasSize:7400,
+    backgroundColor:night?'#0e1c30':paper, font:false, timeout:8000, maximumCanvasSize:7400,
     style:{ maxHeight:'none', maxWidth:'none', overflow:'visible', margin:'0', transform:'none',
       ...(el.matches('.tni-trade-chart')?{background:'#0e1c30'}:{}) },
     filter:node => !(node instanceof Element && node.matches(excluded)),
@@ -50,7 +50,8 @@ function titleLines(ctx:CanvasRenderingContext2D, text:string, max:number) {
 
 // Only the requested plot is drawn. No page screenshots or transfer to a remote service.
 export async function chartFile(el:Element, info:ChartInfo) {
-  const {source,w,h}=await capture(el)
+  const paper = getComputedStyle(el).getPropertyValue('--chart-export-paper').trim() || '#fff'
+  const {source,w,h}=await capture(el, paper)
   if (!w || !h) throw Error('Empty chart')
   const poster=el instanceof HTMLImageElement
   const canvas=document.createElement('canvas')
@@ -67,7 +68,7 @@ export async function chartFile(el:Element, info:ChartInfo) {
   const foot=top+height+(poster?0:Math.round((info.note?53:23)*u))
   canvas.width=width
   canvas.height=foot+Math.ceil(70*u)
-  ctx.fillStyle='#fff'
+  ctx.fillStyle=paper
   ctx.fillRect(0,0,width,canvas.height)
   ctx.fillStyle='#10283a'
   ctx.font=titleFont

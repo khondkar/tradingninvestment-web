@@ -23,7 +23,7 @@ const planFrom=(f:Fields):Plan=>{
 type Range={from:string,to:string}
 type Universe={sessions:Day[], names:readonly [string,string,string,'Cash'], History:ComponentType<{active:boolean}>, source:ReactNode, indexSeries?:HistorySeries, sampleNote?:string, Fan?:ComponentType<{plan:Plan, years:number, block:number, seed:number, result:ReturnType<typeof simulate>, notes:string}>}
 // Each route creates one stable set of controls, bound to its own matched market history.
-export function createPortfolioLab({sessions,names,History,source,indexSeries,sampleNote,Fan}:Universe){
+export function createPortfolioLab({sessions,names,History,source,indexSeries,sampleNote,Fan,crisisTest=Boolean(Fan)}:Universe & {crisisTest?:boolean}){
   const data={first_date:sessions[0].date,through:sessions.at(-1)!.date}
   const months=monthFactors(sessions)
   const fitYears=[2016,2018,2020,2022,2024].filter(year=>{
@@ -183,16 +183,16 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
 
   return function PortfolioLab(){
     const prefix='#'+names[0].toLowerCase()+'-'
-    const initialView=Fan?(window.location.hash===prefix+'crisis-test'?0:window.location.hash===prefix+'monte-carlo'?2:1):0
+    const initialView=crisisTest?(window.location.hash===prefix+'crisis-test'?0:window.location.hash===prefix+'monte-carlo'?2:1):0
     const [view,setView]=useState(initialView)
-    const [custom,setCustom]=useState(Boolean(Fan))
+    const [custom,setCustom]=useState(crisisTest)
     const [opened,setOpened]=useState(initialView===1)
     useEffect(()=>{
       const showCrisis=()=>setView(0)
       const showBacktest=()=>{setView(1);setOpened(true);setCustom(true)}
       const follow=()=>{
-        if(Fan&&window.location.hash===prefix+'crisis-test')showCrisis()
-        if(Fan&&window.location.hash===prefix+'monte-carlo')setView(2)
+        if(crisisTest&&window.location.hash===prefix+'crisis-test')showCrisis()
+        if(crisisTest&&window.location.hash===prefix+'monte-carlo')setView(2)
         if(window.location.hash==='#'+names[0].toLowerCase()+'-custom-backtest'){
           setView(1)
           setOpened(true)
@@ -201,7 +201,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       }
       follow()
       window.addEventListener('hashchange',follow)
-      if(Fan){
+      if(crisisTest){
         window.addEventListener('show-crisis',showCrisis)
         window.addEventListener('show-backtest',showBacktest)
       }
@@ -227,7 +227,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       <style>{css}</style>
       <h2>{names[0]} strategy lab</h2>
       <div className="tl-tabs" role="group" aria-label="Strategy tools">
-        {tools.map((label,i)=><button type="button" key={label} aria-pressed={i===view} onClick={()=>{if(Fan&&i===1)setOpened(true);setView(i)}}>{Fan&&i===0?'Crisis test':label}</button>)}
+        {tools.map((label,i)=><button type="button" key={label} aria-pressed={i===view} onClick={()=>{if(crisisTest&&i===1)setOpened(true);setView(i)}}>{crisisTest&&i===0?'Crisis test':label}</button>)}
       </div>
       <History active={view===0}/>
       {view===1&&<div className="tl-periods tl-mode" role="group" aria-label="Backtest mode">
@@ -237,7 +237,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       {opened&&<CustomBacktest symbol={indexSeries?.symbol ?? names[0]} indexSeries={indexSeries} active={view===1&&custom}/>}
       {((view===1&&!custom)||view===2)&&<>
         <h3>{view===1?'How would your mix have performed?':'How far apart could outcomes be?'}</h3>
-        <EditMix fields={Fan&&view===2?mc:fields} update={Fan&&view===2?setMC:setFields}>
+        <EditMix fields={crisisTest&&view===2?mc:fields} update={crisisTest&&view===2?setMC:setFields}>
           {view===1&&<div className="tl-fields tl-range">
             <label>From<input type="date" min={full.from} max={full.to} value={range.from} onChange={e=>setRange({...range,from:e.target.value})}/></label>
             <label>Through<input type="date" min={full.from} max={full.to} value={range.to} onChange={e=>setRange({...range,to:e.target.value})}/></label>
@@ -246,7 +246,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
         </EditMix>
       </>}
       {view===1&&!custom&&<Backtest plan={plan} range={range}/>}
-      <MonteCarlo plan={Fan?montePlan:plan} active={view===2}/>
+      <MonteCarlo plan={crisisTest?montePlan:plan} active={view===2}/>
       <Optimizer apply={apply} active={view===3}/>
     </div>
   }

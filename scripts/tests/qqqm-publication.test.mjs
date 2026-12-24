@@ -47,18 +47,25 @@ test('QQQM card, Open Graph, large X card and article schema use the same image'
   assert.ok(final.includes('"image":"' + url + '"'))
 })
 
-test('the Research landing page features the TQQQ chart and Trading Lab before hydration', async () => {
+test('Research leads with market history and keeps TQQQ beside the Dow before hydration', async () => {
   const { getHub } = await vite.ssrLoadModule('/src/research/discovery.ts')
   const { default: ResearchExperience } = await vite.ssrLoadModule('/src/components/research/ResearchExperience.tsx')
   const html = renderToStaticMarkup(React.createElement(ResearchExperience, {hub: getHub('/research/')}))
   const feature = html.split('<section class="tni-r-fund-feature">')[1].split('</section>')[0]
   assert.ok(feature.includes('<h2>Featured article</h2>'))
-  assert.ok(feature.includes('href="/tqqq-returns/"'))
-  assert.ok(feature.includes('Trading Lab'))
-  const chart = getPublicationImage('/tqqq-returns/', 'tqqq-returns')
-  assert.ok(feature.includes('src="' + chart + '"'))
-  assert.ok(feature.includes('alt="' + getPublicationImageAlt('/tqqq-returns/', chart) + '"'))
-  assert.equal(html.split('href="/tqqq-returns/"').length, 2)
+  const pair = html.split('<div class="tni-r-featured">')[1].split('</section>')[0]
+  assert.ok(feature.includes('1872–present'))
+  assert.ok(feature.includes('Browse indexes'))
+  assert.ok(pair.includes('Trading Lab'))
+  assert.ok(pair.indexOf('href="/100-years-dow') > pair.indexOf('href="/tqqq-returns/"'))
+  for (const [section, slug] of [[feature, 'average-stock-market-return'], [pair, 'tqqq-returns']]) {
+    const path = '/' + slug + '/'
+    const chart = getPublicationImage(path, slug)
+    assert.ok(section.includes('href="' + path + '"'))
+    assert.ok(section.includes('src="' + chart + '"'))
+    assert.ok(section.includes('alt="' + getPublicationImageAlt(path, chart) + '"'))
+    assert.equal(html.split('href="' + path + '"').length, 2)
+  }
   assert.ok(!html.includes('href="/qqqm-stock/"'))
 })
 

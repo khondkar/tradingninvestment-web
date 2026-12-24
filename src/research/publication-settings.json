@@ -46,8 +46,8 @@
   },
   "/average-stock-market-return/": {
     "homepagePlacement": "featured",
-    "image": "/images/social/average-stock-market-return-rolling.png",
-    "socialImageAlt": "What $10,000 became over the last complete 10 years in U.S. stocks. Gold shows price return, green includes reinvested dividends and purple adjusts for inflation. The chart compares 10-year periods since 1872 with YTD above."
+    "image": "/images/social/average-stock-market-return-cream.png",
+    "socialImageAlt": "U.S. stock returns, 1872–present. Average and compound returns with dividends, before and after inflation, above a chart of rolling 10-year returns. YTD figures are separate."
   },
   "/sp-500-returns/": {
     "homepagePlacement": "featured"

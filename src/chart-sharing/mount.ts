@@ -29,7 +29,7 @@ function save(file:File) {
   window.setTimeout(()=>URL.revokeObjectURL(link.href),60000)
 }
 
-function sharePreview(info:ChartInfo, file?:File) {
+export function sharePreview(info:Pick<ChartInfo, 'title' | 'url'>, file?:File) {
   const dialog=document.createElement('dialog')
   dialog.className='tni-chart-preview'
   dialog.setAttribute('aria-label','Share chart')

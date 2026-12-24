@@ -259,6 +259,6 @@ export function renderAverageStockMarketReturnPage() {
   )
 }
 
-export { reportMetadata, rollingCsv, rollingFile, annualFile } from './research/market-returns/report'
+export { reportMetadata, returnQuestions, rollingCsv, rollingFile, annualFile } from './research/market-returns/report'
 
 export { defaultRollingGraphic } from './research/market-returns/rollingGraphic'
