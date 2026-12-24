@@ -23,7 +23,8 @@ const antTabs=[
 ]
 
 // Keeping selection here lets React reuse the chart trees across taps.
-export default function ResearchBoard({symbol,compare,videos,videoCount,panels,Menu}:{
+export default function ResearchBoard({symbol,compare,videos,videoCount,panels,Menu,Investment}:{
+  Investment?:(key:string)=>ReactNode
   Menu?:typeof import('../../pages/xlf/Menu').default, symbol:string, compare:string, videos:(visible:boolean)=>ReactNode, videoCount:number, panels:Record<string,ReactNode>
 }){
   const tabs=symbol==='ANT'&&panels.options?antTabs:panels['strategy-lab']?strategyTabs:baseTabs
@@ -49,7 +50,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels,M
   }
   const prefix=symbol.toLowerCase()+'-'
   const [active,select]=useState('holdings')
-  const [returnKey,selectReturn]=useState('price-return')
+  const [returnKey,selectReturn]=useState(Investment?'dividend-adjusted-return':'price-return')
   const [riskKey,selectRisk]=useState('risk')
   const destinations:Partial<Record<string,string>>={return:returnKey,risk:groupRisk?riskKey:'risk'}
   // Defer loading until first use, then preserve edits across tab switches.
@@ -127,6 +128,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels,M
       </nav>}
       <div className="dow-adjust tq-panels">
         {['risk','options','drawdown','recovery','dividend-adjusted-return','inflation-adjusted-return'].includes(active)&&<style>{measureStyles}</style>}
+        {Investment&&<div className="tni-return-tool" hidden={!isReturn(active)}>{Investment(returnKey)}</div>}
         {grouped&&subTabs('return type',returnTabs,isReturn(active))}
         {groupRisk&&subTabs('risk tools',riskTabs,isRiskTool(active))}
         {available.map(([key])=><div key={key} data-tqqq-panel={key} hidden={active!==key}>

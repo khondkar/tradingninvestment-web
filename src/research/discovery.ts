@@ -1,4 +1,4 @@
-import {sectors} from '../pages/sectors/catalog'
+import {sectors,dowStocks} from '../pages/sectors/catalog'
 import xlf from '../pages/xlf/publication.json'
 import { isArticlePublic } from './articleVisibility'
 import { getHomepagePlacement, getPublicationImage, type HomepagePlacement } from './publication'
@@ -34,6 +34,9 @@ export const researchItems: ResearchItem[] = ([
     categories: ['etf', 'sp500', 'comparison', 'drawdowns'], kind: 'article',
     topics: ['risk', 'comparisons'],
   },
+  ...dowStocks.map((stock):ResearchItem=>({
+    ...stock, categories:['stock','djia','sp500','comparison','drawdowns'], kind:'article',topics:['risk','comparisons']
+  })),
   ...sectors.map((fund):ResearchItem=>({
     ...fund, categories:['etf','sp500','comparison','drawdowns'], kind:'article',topics:['risk','comparisons']
   })),
@@ -337,6 +340,7 @@ export const researchSectors = [
 // Editorial grouping of the currently covered companies. New records can set
 // ResearchItem.sector explicitly; unknown companies remain in the A-Z directory.
 const companySectors: Record<string, string> = {
+  PG: 'consumer-staples',
   WMT: 'consumer-staples', KO: 'consumer-staples',
   DIS: 'communication-services', CVX: 'energy', UNH: 'health-care',
   BA: 'industrials',

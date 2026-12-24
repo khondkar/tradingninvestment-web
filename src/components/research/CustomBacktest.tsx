@@ -1,4 +1,4 @@
-import {isSectorFund} from '../../research/sectorSymbol'
+import {isSectorFund,isDowBoard} from '../../research/sectorSymbol'
 import {useEffect,useMemo,useState} from 'react'
 import {
   equalWeights,importSeries,inputIssue,matchCloses,maxPositions,runCustom,
@@ -13,7 +13,7 @@ import StrategyChart from './StrategyChart'
 import styles from './CustomBacktest.css?raw'
 
 function initial(symbol:string):CustomPlan {
-  const benchmark=isSectorFund(symbol)||['MU','AVGO','DIS','KO','HD','CSCO','V','CVX','UNH','BA','WMT','XCMP'].includes(symbol)?'SPY':symbol==='CAT'?'DIA':'QQQ'
+  const benchmark=isSectorFund(symbol)||isDowBoard(symbol)||['MU','AVGO','DIS','KO','HD','CSCO','V','CVX','UNH','BA','WMT','XCMP'].includes(symbol)?'SPY':symbol==='CAT'?'DIA':'QQQ'
   return {start:'10000',deposit:'500',every:1,benchmark,
     positions:[{ticker:symbol,weight:'40'},{ticker:benchmark,weight:'60'}]}
 }

@@ -13,7 +13,7 @@ export default function Fan({plan,years,block,seed,result,notes,profile}){
  const [log,setLog]=useState(false),[at,setAt]=useState(null),[open,toggle]=useState(false)
  const [status,setStatus]=useState('')
  const preview=useRef(null),input=useRef(null)
- const opts={sector:profile?.sector,labels,sample,plan,years,block,seed,result}
+ const opts={stock:profile?.stock,sector:profile?.sector,labels,sample,plan,years,block,seed,result}
  const fixed=primary(opts)&&!log,alt=altText(opts)
  const src=useMemo(()=>fixed?standard:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(drawFan(opts,meta.logo,log)),[result,log])
  const code=useRef(null)

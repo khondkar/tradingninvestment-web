@@ -1,10 +1,10 @@
-import {sectorPublications} from './sector-catalog.mjs'
+import {sectorPublications,dowStocks} from './sector-catalog.mjs'
 import {readFileSync, mkdirSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 
 export function generateEmbeds(out='dist') {
   const catalog=JSON.parse(readFileSync('src/research/embedCatalog.json','utf8'))
-  for(const {symbol,slug} of sectorPublications){
+  for(const {symbol,slug} of [...sectorPublications,...dowStocks]){
     const key=symbol.toLowerCase()
     catalog.pages[slug]=key
     catalog[key]=catalog.xlf
