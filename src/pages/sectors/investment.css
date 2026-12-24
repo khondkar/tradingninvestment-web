@@ -77,3 +77,20 @@
  #board .tni-invest .ti-links a{font-size:12px}
  .tni-invest .ti-links a span{font-size:13px}
 }
+.tni-invest .ti-share,.tni-invest .ti-share>div,.tni-invest .ti-code>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tni-invest .ti-share{justify-content:space-between;border-top:1px solid var(--ti-line);padding-top:10px;margin-top:10px}
+.tni-invest .ti-share .ti-credit,#board .tni-invest .ti-credit{display:inline-flex;gap:6px;align-items:center;font:600 13px system-ui;color:#35526c;text-decoration:none}
+.tni-invest .ti-share img{width:23px;height:23px;margin:0}
+.tni-invest :is(.ti-share,.ti-code) button{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fffefa;color:#21445a;border:1px solid #c9ccc1;border-radius:7px;padding:7px 11px;min-height:36px;cursor:pointer;font:600 13px/1.25 system-ui;text-transform:none;margin:0}
+.tni-invest .ti-share button:hover{background:#eeece1}
+.tni-invest .ti-code{padding-top:14px;font-size:14px}
+.tni-invest .ti-code label{font-weight:700}
+.tni-invest .ti-code .ti-help{display:block;color:#40555e;font-size:14px;line-height:1.4;margin:4px 0 0}
+.tni-invest .ti-code textarea{width:100%;border-radius:6px;background:#fffefa;border:1px solid #c9ccc1;color:var(--ti-ink);margin:9px 0;padding:8px;font:13px/1.4 monospace;resize:vertical}
+.tni-invest .ti-code button{background:var(--ti-green);color:white;border-color:transparent}
+#board .tni-invest .ti-code a{font-size:14px;color:var(--ti-green)}
+.tni-invest .ti-code [role=status]:not(:empty){margin-top:7px}
+@container invest (max-width:480px){
+ .tni-invest .ti-share>div{width:100%}
+ .tni-invest .ti-share button{flex:1 auto;min-height:41px;padding-inline:6px}
+}

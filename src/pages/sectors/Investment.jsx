@@ -1,5 +1,6 @@
 import {useState,useId} from 'react'
-import {bases,investmentOutcome,investorYears} from './investment.mjs'
+import {bases,investmentOutcome,initialInvestment} from './investment.mjs'
+import InvestmentShare from './InvestmentShare.jsx'
 import './investment.css'
 
 const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
@@ -8,15 +9,14 @@ const date=d=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{timeZone:'UTC',m
 const percent=n=>(n>0?'+':'')+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%'
 const parse=s=>/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(s)?Number(s):NaN
 
-export function createInvestment(symbol,methods,real,rows){
- const history=investorYears(methods,real,rows)
+export function createInvestment({symbol,name,slug},history){
  const years=[...history].reverse()
  const first=history[0].year,latest=history.at(-1).year
  const lastFull=history.findLast(r=>!r.partial).year
- const initial={raw:'10000',start:Math.max(first,lastFull-9),end:lastFull,basis:1}
+ const initial=initialInvestment(history)
  const periods=[1,3,5,10,15,20,30,40,50].filter(n=>n<=lastFull-first+1)
- return function Investment({explore,spyFrom}){
-  const [{raw,start,end,basis},change]=useState(initial)
+ return function Investment({explore,spyFrom,embedded=false}){
+  const [{raw,start,end,basis},change]=useState(()=>embedded?initialInvestment(history,location.search):initial)
   const [editing,focus]=useState(false)
   const id=useId()
   const amount=parse(raw)
@@ -73,10 +73,15 @@ export function createInvestment(symbol,methods,real,rows){
     <div><span>Annualized</span><strong data-loss={result.annual<0}>{result.annual===null?'Under 1 year':percent(result.annual)}</strong></div>
    </div>
    <div className="ti-note"><span>{date(result.begin)} – {date(result.through)}</span><span>{basisNote} · Before fees and taxes</span></div>
-   <div className="ti-links">
+   {!embedded&&<div className="ti-links">
     {result.begin<spyFrom?<span>SPY comparisons start in {Number(spyFrom.slice(0,4))+1}</span>:<a {...link('compare')}>Compare with SPY <span aria-hidden="true">→</span></a>}
     <a {...link('risk')}>View investment risk <span aria-hidden="true">→</span></a>
-   </div></>
+   </div>}
+   {symbol==='PG'&&<InvestmentShare {...{symbol,name,slug,embedded,history,amount,start,end,basis,result,basisNote}}
+    amountText={money(amount)} balanceText={money(result.balance)} gainText={money(Math.abs(result.gain))}
+    returnText={percent(result.change)} annualText={result.annual===null?'Under 1 year':percent(result.annual)}
+    dates={date(result.begin)+' – '+date(result.through)}/>}
+   </>
    :<div className="ti-error" role="alert">Enter a positive amount with up to two decimal places.</div>}
   </div>
  }

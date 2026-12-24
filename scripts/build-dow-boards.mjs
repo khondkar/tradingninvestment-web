@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import sharp from 'sharp'
 import {portfolioDays,monthFactors,simulate} from '../src/research/leveraged-etf/tqqqStrategies.ts'
 import {sectorHistory} from '../src/pages/sectors/series.mjs'
+import {annualReturns,inflationAdjusted,investorYears} from '../src/pages/sectors/investment.mjs'
 import {drawFan,altText} from '../src/pages/xlf/fan.mjs'
 const path='src/pages/sectors/'
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'))
@@ -16,12 +17,21 @@ import assert from 'node:assert/strict'
 // coverage are documented in scripts/data/dow/README.md.
 const snapshot=name=>JSON.parse(gunzipSync(Buffer.from(fs.readFileSync('scripts/data/dow/'+name+'.gz.b64','utf8'),'base64')))
 const {series,cpi,rates,current}=snapshot('shared')
+const etfHoldings=read('scripts/data/dow/etf-holdings.json')
 const out=path+'dow/'
 fs.mkdirSync(out,{recursive:true})
 for(const dir of ['public/images/social','public/images/research'])fs.mkdirSync(dir,{recursive:true})
 for(const publication of read(path+'dow-catalog.json')){
- const {profile,dist,stocks,arr}=snapshot(publication.symbol)
+ const {profile,dist,arr}=snapshot(publication.symbol)
  const {symbol,key,sector,slug,title,study,peers}=profile
+ const stocks=etfHoldings[symbol]
+ assert(stocks?.some(f=>f.ticker===peers[1]),symbol+' missing sector ETF weight')
+ assert.equal(new Set(stocks.map(f=>f.ticker)).size,stocks.length)
+ for(const f of stocks){
+  assert(f.name&&f.ticker&&Number.isFinite(f.weight)&&f.weight>0&&f.weight<=100)
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(f.date)&&f.date<=publication.publishedAt&&Number.isFinite(Date.parse(f.date)))
+  assert(new URL(f.source).protocol==='https:')
+ }
  const data={profile,dist,stocks,cpi,rates,current,[symbol]:arr.map(r=>r.slice(0,3)),ohlc:arr.map(r=>r.slice(3))}
  assert.equal(publication.slug,slug)
  assert.equal(publication.title,title)
@@ -50,6 +60,13 @@ for(const publication of read(path+'dow-catalog.json')){
  await sharp(Buffer.from(chart)).png({compressionLevel:9}).toFile('public'+mc.src)
  const {image,imageAlt}=publication
  fs.writeFileSync(out+key+'.json',JSON.stringify({...data,image,imageAlt,charts}))
+ if(symbol==='PG'){
+  const rows=data[symbol],methods=annualReturns(rows)
+  const history=investorYears(methods,inflationAdjusted(methods,rows,cpi),rows)
+  assert(history.every(r=>r.rates.every(Number.isFinite)))
+  fs.mkdirSync(out+'years',{recursive:true})
+  fs.writeFileSync(out+'years/'+key+'.json',JSON.stringify({symbol,slug,name:profile.name,history}))
+ }
  const rows=data[symbol].filter(r=>r[0]>=peak&&r[0]<=price)
  const returns=rows.map(r=>[r[0],r[1]/rows[0][1]*10000,r[2]/rows[0][2]*10000])
  const a=returns.findIndex((r,i)=>i&&r[2]>=10000),b=returns.findIndex((r,i)=>i&&r[1]>=10000),l=returns.findIndex(r=>r[0]===low)

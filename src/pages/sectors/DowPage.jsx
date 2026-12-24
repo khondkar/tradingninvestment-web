@@ -1,5 +1,6 @@
 import './dow.css'
 import {createInvestment} from './Investment.jsx'
+import {annualReturns, inflationAdjusted, investorYears} from './investment.mjs'
 import sp500 from '../../data/charts/sp500AnnualReturns.json'
 import Fundamentals from './DowFundamentals'
 import {Holdings,Payouts} from './DowPanels'
@@ -59,6 +60,7 @@ const {daily,shared,labels,keys}=sectorHistory(data)
 const Compare=makeCompare(data)
 const prices='https://finance.yahoo.com/quote/'+symbol+'/history/'
 const {SPY,stocks}=data
+const sectorHolding=stocks.find(f=>f.ticker===peers[1])
 const fund=data[symbol], startYear=Number(fund[0][0].slice(0,4))+1
 const windowYears=2026-startYear>10?10:5
 
@@ -67,19 +69,8 @@ const cash=(n,dp=0)=>'$'+fmt(n,dp), pct=n=>(n>0?'+':'')+fmt(n)+'%',days=(b,a)=>M
 const rows=fund.map(([d,c])=>[d,c])
 const rangeCsv='Date,Open,High,Low,Close\n'+fund.map(([d,c],i)=>[d,...data.ohlc[i],c].join(',')).join('\n')
 const {risk}=priceHistory(rangeCsv,{fullPrecision:true})
-const yearly=(arr,first=startYear)=>{
- let m=new Map(arr.map(r=>[r[0].slice(0,4),r]))
- return Array.from({length:2027-first},(_,i)=>{
-   const year=first+i, end=m.get(String(year)), start=m.get(String(year-1))
-   return {year,price_return:end[1]===null?null:100*(end[1]/start[1]-1),total_return:100*(end[2]/start[2]-1),is_ytd:year===2026,data_through:end[0]}
- })
-}
-const methods=yearly(fund)
-const real=methods.map(r=>{
- const y=r.year, key=y+(r.is_ytd?'-11':'-12'),end=fund.findLast(a=>a[0].startsWith(key)),base=fund.findLast(a=>a[0].startsWith((y-1)+'-12'))
- const factor=cpi[key]/cpi[(y-1)+'-12']
- return {year:y,partial:r.is_ytd,date:end[0],real:100*(end[2]/base[2]/factor-1),realPrice:100*(end[1]/base[1]/factor-1),inflation:100*(factor-1)}
-})
+const methods=annualReturns(fund)
+const real=inflationAdjusted(methods,fund,cpi)
 const annual=arr=>{
  const data=arr.slice(0,-1).map(m=>({year:m.year,value:m.price_return}))
  const ranked=[...data].sort((a,b)=>a.value-b.value)
@@ -163,7 +154,7 @@ function Metrics({period}){
 const firstComparison=Math.max(1994,startYear)
 const sorted=methods.filter(r=>r.year>=firstComparison&&!r.is_ytd)
 const end=sorted.reduce((v,r)=>v*(1+r.total_return/100),10000)
-const benchmark=yearly(SPY,firstComparison)
+const benchmark=annualReturns(SPY,firstComparison)
 const spyEnd=benchmark.slice(0,-1).reduce((v,r)=>v*(1+r.total_return/100),10000)
 const mix=sorted.map((r,i)=>r.total_return-benchmark[i].total_return)
 const wins=mix.filter(v=>v>0).length
@@ -191,7 +182,7 @@ function Research({plain}){
   <p>{windowWins.length>1?'Adjacent periods share '+(windowYears-1)+' years of returns.':'Only one complete decade is available. That result describes one investment period.'} The comparison starts with the first full calendar year shared by {symbol} and SPY.</p>
  <Reference {...{plain,methods,real,stocks,rows,data,date,compare:chartCompare,mc,checkpoints,sample}}/>
  <h2>{symbol} questions and data</h2>
-  <details><summary>How much exposure to {symbol} does {peers[1]} provide?</summary><p>At the {date(stocks[0].date)} holdings snapshot, {symbol} accounted for {fmt(stocks[0].weight)}% of {peers[1]}. That corresponds to {cash(100*stocks[0].weight,2)} for every $10,000 held in the ETF. <a href={'#'+key+'-holdings'}>Try another investment amount →</a></p></details>
+  <details><summary>How much exposure to {symbol} does {peers[1]} provide?</summary><p>On {date(sectorHolding.date)}, {symbol} accounted for {fmt(sectorHolding.weight)}% of <a href={sectorHolding.source}>{sectorHolding.ticker}</a>. That corresponds to {cash(100*sectorHolding.weight,2)} for every $10,000 held in the ETF. <a href={'#'+key+'-holdings'}>Try another investment amount →</a></p></details>
  <details><summary>Why do the risk and drawdown tabs give different losses?</summary><p>Risk uses reinvested distributions over your chosen interval. Drawdown follows split-adjusted prices from their prior closing highs, even when that high was before the selected chart window.</p></details>
  <details><summary>What does the investment calculator assume?</summary><p>The calculator follows {symbol} and SPY on shared dates with distributions reinvested. The crisis test also shows what the original shares were worth without dividend cash. Both omit personal taxes and transaction costs.</p></details>
  <details><summary>What period and data sources are used?</summary>
@@ -203,7 +194,7 @@ function Research({plain}){
 }
 const common={prefix:key,name:symbol,shortName:symbol,risk,downloads:declineDownloads(symbol,slug),basis:<p>Daily split-adjusted price closes, excluding dividends. <a href={'#'+key+'-recovery-study'}>Compare the two recovery dates →</a></p>}
 const download=<div className="xbuttons"><a href={annualCsv} download={symbol+'-returns.csv'}>Download annual returns ↓</a></div>
-const Investment=createInvestment(symbol,methods,real,rows)
+const Investment=createInvestment(data.profile,investorYears(methods,real,rows))
 function Board(){
  const [visits,remember]=useState({})
  const explore=(tab,destination,selection)=>remember(previous=>({...previous,[destination]:{
