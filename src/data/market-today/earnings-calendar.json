@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2026-12-24T03:22:36.616Z",
-  "as_of": "2026-12-23",
+  "generated_at_utc": "2026-12-24T17:47:42.543Z",
+  "as_of": "2026-12-24",
   "history_start": "2026-11-11",
-  "through": "2027-01-27",
+  "through": "2027-01-28",
   "earnings": [
     {
       "ticker": "JPM",
@@ -1625,7 +1625,7 @@
       "sector": "Industrials",
       "report_date": "2027-01-12",
       "period": "Dec/2026",
-      "timing": "unspecified",
+      "timing": "pre-market",
       "eps_estimate": 1.36,
       "actual_eps": null,
       "surprise": null,
@@ -1690,18 +1690,6 @@
       "actual_eps": null,
       "surprise": null,
       "analysts": 9
-    },
-    {
-      "ticker": "MTB",
-      "company": "M&T Bank",
-      "sector": "Financials",
-      "report_date": "2027-01-15",
-      "period": "Dec/2026",
-      "timing": "unspecified",
-      "eps_estimate": 5,
-      "actual_eps": null,
-      "surprise": null,
-      "analysts": 8
     },
     {
       "ticker": "PNC",
@@ -1822,6 +1810,18 @@
       "actual_eps": null,
       "surprise": null,
       "analysts": 5
+    },
+    {
+      "ticker": "MTB",
+      "company": "M&T Bank",
+      "sector": "Financials",
+      "report_date": "2027-01-19",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 5,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
     },
     {
       "ticker": "UAL",
@@ -2021,7 +2021,7 @@
       "sector": "Energy",
       "report_date": "2027-01-22",
       "period": "Dec/2026",
-      "timing": "unspecified",
+      "timing": "pre-market",
       "eps_estimate": 0.73,
       "actual_eps": null,
       "surprise": null,
@@ -2046,7 +2046,7 @@
       "report_date": "2027-01-25",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 0.67,
+      "eps_estimate": 0.66,
       "actual_eps": null,
       "surprise": null,
       "analysts": 6
@@ -2106,7 +2106,7 @@
       "report_date": "2027-01-26",
       "period": "Dec/2026",
       "timing": "post-market",
-      "eps_estimate": 4.93,
+      "eps_estimate": 4.92,
       "actual_eps": null,
       "surprise": null,
       "analysts": 7
@@ -2166,7 +2166,7 @@
       "report_date": "2027-01-26",
       "period": "Dec/2026",
       "timing": "pre-market",
-      "eps_estimate": 2.53,
+      "eps_estimate": 2.41,
       "actual_eps": null,
       "surprise": null,
       "analysts": 7
@@ -2345,7 +2345,7 @@
       "sector": "Industrials",
       "report_date": "2027-01-27",
       "period": "Dec/2026",
-      "timing": "unspecified",
+      "timing": "pre-market",
       "eps_estimate": 2.91,
       "actual_eps": null,
       "surprise": null,
@@ -2589,7 +2589,7 @@
       "eps_estimate": 6.72,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 1
+      "analysts": 2
     },
     {
       "ticker": "NVR",
@@ -2710,6 +2710,186 @@
       "actual_eps": null,
       "surprise": null,
       "analysts": 7
+    },
+    {
+      "ticker": "ABT",
+      "company": "Abbott Laboratories",
+      "sector": "Health Care",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.64,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
+    },
+    {
+      "ticker": "CMCSA",
+      "company": "Comcast",
+      "sector": "Communication Services",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 0.65,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "CSX",
+      "company": "CSX Corporation",
+      "sector": "Industrials",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.53,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "DOV",
+      "company": "Dover Corporation",
+      "sector": "Industrials",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 2.8,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "FCX",
+      "company": "Freeport-McMoRan",
+      "sector": "Materials",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.89,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "FDXF",
+      "company": "FedEx Freight",
+      "sector": "Industrials",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "post-market",
+      "eps_estimate": 0.71,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "GE",
+      "company": "GE Aerospace",
+      "sector": "Industrials",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.03,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "HBAN",
+      "company": "Huntington Bancshares",
+      "sector": "Financials",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.4,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
+    },
+    {
+      "ticker": "INTC",
+      "company": "Intel",
+      "sector": "Information Technology",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.15,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 13
+    },
+    {
+      "ticker": "ISRG",
+      "company": "Intuitive Surgical",
+      "sector": "Health Care",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.47,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "MKC",
+      "company": "McCormick & Company",
+      "sector": "Consumer Staples",
+      "report_date": "2027-01-28",
+      "period": "Nov/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.77,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "PHM",
+      "company": "PulteGroup",
+      "sector": "Consumer Discretionary",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 2.47,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "TMUS",
+      "company": "T-Mobile US",
+      "sector": "Communication Services",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "post-market",
+      "eps_estimate": 2.71,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "VLO",
+      "company": "Valero Energy",
+      "sector": "Energy",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 18.06,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "WY",
+      "company": "Weyerhaeuser",
+      "sector": "Real Estate",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "post-market",
+      "eps_estimate": -0.07,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 5
     }
   ]
 }
