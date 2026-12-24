@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { getHub, getHubItems, getResearchBreadcrumbs, getResearchCompanies, getResearchTopics, researchHubs, researchItems, researchSectors, researchTopics, sortResearch, uniqueResearch, type ResearchHub, type ResearchItem } from '../../research/discovery'
 import { getHubSearch } from '../../research/search-metadata'
 import { getPublicationImageAlt } from '../../research/publication'
@@ -7,6 +7,7 @@ import { EtfMarketLinks, EtfSpotlight } from './EtfSpotlight'
 import { objective, formatTarget } from '../../pages/leveragedTargets'
 import HomeSearch from '../home/HomeSearch'
 import './ResearchExperience.css'
+import './ResearchLanding.css'
 
 const PAGE_SIZE = 12
 const landingFeatures = [
@@ -18,22 +19,62 @@ const collectionPaths = ['/research/indexes/', '/research/stocks/', '/research/s
 const collectionNames = ['Indexes', 'Stocks', 'Stock Forecasts', 'ETFs', 'History & Risk', 'Technical Analysis']
 const collectionDescriptions = ['The broad market, in perspective.', 'One company. A deeper understanding.', '15-day stock outlooks from TNI Prediction Lab.', 'Look beneath the fund.', 'Past cycles. Enduring lessons.', 'Patterns, price action, and trading evidence.']
 
-function StudyCard({ item, eager = false }: { item: ResearchItem; eager?: boolean }) {
+function StudyChart({ src, alt, title, eager, onError }: {
+  src: string; alt: string; title: string; eager: boolean; onError: () => void
+}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const pane = useRef<HTMLDivElement>(null)
+  const [zoomed, setZoomed] = useState(false)
+  function resize(large: boolean) {
+    setZoomed(large)
+    pane.current?.scrollTo(0, 0)
+  }
+  function open() {
+    resize(window.innerWidth < 760)
+    dialog.current?.showModal()
+  }
+  return <>
+    <button type="button" className="tni-r-study-art" aria-haspopup="dialog"
+      aria-label={'Enlarge chart for ' + title} onClick={open}>
+      <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={onError} />
+    </button>
+    <dialog className="tni-r-chart-view" ref={dialog} aria-label={title}
+      onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}>
+      <nav>
+        <button type="button" onClick={() => resize(!zoomed)}>{zoomed ? 'Fit chart' : 'Zoom in'}</button>
+        <button type="button" onClick={() => dialog.current?.close()}>Close</button>
+      </nav>
+      <div ref={pane} data-big={zoomed} tabIndex={0} role="region" aria-label="Chart">
+        <img src={src} alt={alt} loading="lazy" />
+      </div>
+    </dialog>
+  </>
+}
+
+function StudyCard({ item, eager = false, enlarge = false }: { item: ResearchItem; eager?: boolean; enlarge?: boolean }) {
   const [broken, setBroken] = useState(false)
   const category = researchTopics.find((topic) => topic.id === getResearchTopics(item)[0])?.name || 'Research'
   const card = item.path === marketCapPublication.path ? marketCapCard : undefined
   const image = item.symbol === 'IWM'
     ? '/images/social/research/iwm-returns-tni-og.png'
     : item.image?.startsWith('/') || item.image?.startsWith('https://') ? item.image : undefined
-  const study = <a className="tni-r-study" href={item.path}>
-    {image && !broken ? <div className="tni-r-study-art"><img src={image} alt={getPublicationImageAlt(item.path, image, item.title)} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setBroken(true)} /></div>
-      : <div className="tni-r-study-art tni-r-editorial-art"><span>TRADINGNINVESTMENT / ORIGINAL RESEARCH</span><strong>{item.name}</strong><small>{category}</small></div>}
-    <div className="tni-r-study-body">
+  const alt = image ? getPublicationImageAlt(item.path, image, item.title) : ''
+  const body = <>
       <span className="tni-r-kicker">{card?.label ?? category}</span>
       <h3>{card?.title ?? item.title}</h3>
       <p>{card?.description ?? item.description}</p>
       <span className="tni-r-card-footer">{card?.action ?? 'Explore study'} <span aria-hidden="true">↗</span></span>
-    </div>
+  </>
+  if (enlarge && image && !broken) {
+    return <article className="tni-r-study tni-r-chart-study">
+      <StudyChart src={image} alt={alt} title={item.title} eager={eager} onError={() => setBroken(true)} />
+      <a className="tni-r-study-body" href={item.path}>{body}</a>
+    </article>
+  }
+  const study = <a className="tni-r-study" href={item.path}>
+    {image && !broken ? <div className="tni-r-study-art"><img src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setBroken(true)} /></div>
+      : <div className="tni-r-study-art tni-r-editorial-art"><span>TRADINGNINVESTMENT / ORIGINAL RESEARCH</span><strong>{item.name}</strong><small>{category}</small></div>}
+    <div className="tni-r-study-body">{body}</div>
   </a>
   return image?.endsWith("-study-og.png") && !broken
     ? <div className="tni-r-share-study">{study}</div> : study
@@ -143,6 +184,15 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
   const leveragedFund = hub.view === 'company' && hub.parent === '/research/etfs/leveraged/'
   const singleStudy = leveragedFund && items.length === 1
   const isLanding = hub.view === 'landing'
+  const [compactSearch, setCompactSearch] = useState(false)
+  useEffect(() => {
+    if (!isLanding) return
+    const narrow = window.matchMedia('(max-width: 480px)')
+    const update = () => setCompactSearch(narrow.matches)
+    update()
+    narrow.addEventListener('change', update)
+    return () => narrow.removeEventListener('change', update)
+  }, [isLanding])
   const isDirectory = hub.view === 'directory' || hub.view === 'funds'
   const isIndex = hub.view === 'index'
   const leadPath = isLanding ? '/average-stock-market-return/' : hub.path === '/research/etfs/' ? '/qqqm-stock/' : undefined
@@ -192,7 +242,7 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
         {isLanding ? <h1 className="tni-r-journey"><span>Data <b>→</b> Evidence <b>→</b></span><span>Research <b>→</b> <em>Decision</em></span></h1> : <h1>{title}{hub.view === 'company' && <small>{hub.symbol}</small>}</h1>}
         {!leveragedFund && <p>{isLanding ? 'Explore the market. Understand its history. Find your perspective.' : hub.description}</p>}</>}
         {!singleStudy && <HomeSearch mode="research" value={query} onQuery={setQuery}
-          placeholder={isDirectory ? (hub.view === 'funds' ? 'Search fund name or ticker' : 'Search company name or ticker') : 'Search a company, index, ticker or topic'} />}
+          placeholder={isDirectory ? (hub.view === 'funds' ? 'Search fund name or ticker' : 'Search company name or ticker') : isLanding && compactSearch ? 'Search by ticker or topic' : 'Search a company, index, ticker or topic'} />}
         {isLanding && <div className="tni-r-suggestions">Start with <a href="/research/indexes/sp-500/">S&P 500</a>{getHub('/research/stocks/nvda/') && <a href="/research/stocks/nvda/">NVIDIA</a>}<a href="/research/market-risk/">Drawdowns</a></div>}
       </header>
       {singleStudy ? <section className="tni-r-fund-feature" aria-label="Fund research">
@@ -218,14 +268,14 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
         {isLanding && <LatestArticles items={items} featured={lead ? [lead, ...featured] : featured} />}
         {lead && <section className="tni-r-fund-feature">
           <SectionTitle title={isLanding ? 'Featured article' : 'ETF research'} label={isLanding ? 'Browse indexes' : 'Fund comparison'} href={isLanding ? '/research/indexes/' : undefined} />
-          <StudyCard item={lead} eager />
+          <StudyCard item={lead} eager enlarge={isLanding} />
         </section>}
         {(isLanding || isIndex) && featured.length > 0 && <section>
           <SectionTitle title={isLanding ? 'A deeper perspective.' : 'Essential perspectives'} label={isLanding ? 'Featured articles' : 'Index-level research'} />
           <div className="tni-r-featured">{featured.map((item, index) => <StudyCard key={item.path} item={isLanding && item.path === '/tqqq-returns/' ? {
             ...item,
             description: 'Compare TQQQ with QLD and QQQ. In Trading Lab, test how stop losses and profit targets changed historical results after moving average crossovers and cup-with-handle breakouts.',
-          } : item} eager={index === 0} />)}</div>
+          } : item} eager={index === 0} enlarge={isLanding} />)}</div>
         </section>}
         {isLanding && <section><SectionTitle title="Follow your curiosity." label="Explore all research" href="/research/archive/" /><div className="tni-r-collections">{collectionPaths.map((path, index) => <a href={path} key={path}><span>0{index + 1}</span><h3>{collectionNames[index]}</h3><p>{collectionDescriptions[index]}</p><small>Explore collection ↗</small></a>)}</div><div className="tni-r-closing"><h2>Complex markets.<br />Clearer questions.</h2><p>Every path leads to the evidence.<br />Explore by index, company, or the question on your mind.</p></div></section>}
         {hub.view === 'indexes' && <section><SectionTitle title={hub.path === '/research/etfs/' ? 'Two ways to explore funds.' : 'A wider lens.'} /><div className="tni-r-hubs">{children.filter((child) => getHubItems(child).length > 0 && (hub.path !== '/research/etfs/' || ['/research/etfs/regular/', '/research/etfs/leveraged/'].includes(child.path))).map((child) => <HubCard key={child.path} hub={child} label={hub.path === '/research/etfs/' ? `${getResearchCompanies(getHubItems(child), 'etf').length} funds with research` : 'Index intelligence'} />)}</div></section>}

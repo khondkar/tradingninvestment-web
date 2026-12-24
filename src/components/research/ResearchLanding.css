@@ -1,0 +1,244 @@
+/* Public research landing page. The site search is mounted outside .site. */
+@font-face {
+  font-family: 'TNI Research Sans';
+  src: url('/fonts/home/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+body:has(.tni-r-landing), .tni-r-landing {
+  color-scheme: light;
+  --research-font: -apple-system, BlinkMacSystemFont, 'TNI Research Sans', system-ui, Arial, sans-serif;
+}
+@supports (-webkit-hyphens: none) {
+  body:has(.tni-r-landing), .tni-r-landing {
+    --research-font: -apple-system, system-ui, Arial, sans-serif;
+  }
+}
+.site:has(> .tni-r-landing) { background: white }
+.site:has(> .tni-r-landing) .site-header .brand-copy small { font: 700 12px/1.32 var(--research-font); letter-spacing: .055em; color: #2e465e }
+.site:has(> .tni-r-landing) .site-header .brand-copy strong { font: 700 17px/1.25 var(--research-font) }
+.site:has(> .tni-r-landing) .site-header .brand-mark strong { color: #0557ac }
+.site:has(> .tni-r-landing) .site-header :is(.launch-tni, .tni-mobile-menu-panel .tni-mobile-launch) {
+  color: white;
+  background: #064c98;
+  font: 700 15px/1.4 var(--research-font);
+}
+.site:has(> .tni-r-landing) .site-header :is(.launch-tni, .tni-mobile-menu-panel .tni-mobile-launch):hover { background: #06386f }
+.site:has(> .tni-r-landing) .header-share-button { font: 650 15px/1.25 var(--research-font); color: #183653 }
+.site:has(> .tni-r-landing) .site-header .desktop-nav :is(button, summary) { font-family: var(--research-font); font-weight: 700 }
+.site:has(> .tni-r-landing) .site-footer,
+.site:has(> .tni-r-landing) .site-footer :is(.footer-bottom span, .footer-brand small, .footer-disclaimer p) {
+  font: 500 15px/1.65 var(--research-font);
+  color: #304256;
+  letter-spacing: 0;
+}
+.site:has(> .tni-r-landing) .site-footer :is(.footer-main nav a, .footer-main nav button, .footer-disclaimer strong, .footer-brand div strong) {
+  font: 700 16px/1.5 var(--research-font);
+  color: #142e46;
+}
+.site:has(> .tni-r-landing) .footer-bottom a { color: #215573; text-underline-offset: 3px }
+
+.tni-research-experience.tni-r-landing {
+  --r-ink: #132d26;
+  --r-muted: #2f3f47;
+  --r-gold: #684912;
+  --r-line: #dde0e4;
+  background: #f5f5f7 linear-gradient(white, #fafafc 42%, #f5f5f7) top center / 100% min(465px, 63vw) no-repeat;
+  font: 520 17px/1.6 var(--research-font);
+  letter-spacing: 0;
+}
+.tni-r-landing .tni-r-hero h1.tni-r-journey {
+  font-weight: 700;
+  letter-spacing: -.037em;
+  font-size: clamp(44px, 4.5vw, 62px);
+  line-height: 1.16;
+}
+.tni-r-landing .tni-r-journey :is(em,b) { font-weight: 700 }
+.tni-r-landing .tni-r-hero > p { font: 540 19px/1.55 var(--research-font); max-width: 690px; text-wrap: balance }
+.tni-r-landing .tni-r-kicker { font: 700 14px/1.45 var(--research-font); letter-spacing: .115em }
+.tni-r-landing .tni-r-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  justify-content: center;
+  align-items: baseline;
+  font: 550 16px/1.55 var(--research-font);
+}
+.tni-r-landing .tni-r-suggestions a { margin: 0; font-weight: 700; border: 0 }
+.tni-r-landing .tni-r-suggestions a, .tni-r-landing .tni-r-section-title > a {
+  color: #064e48;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #488479;
+}
+body:has(.tni-r-landing) .tni-global-search .tni-query-wrap input { font: 550 17px/1.4 var(--research-font); color: #112a46 }
+body:has(.tni-r-landing) .tni-global-search .tni-query-wrap input::placeholder {
+  font-weight: 520;
+  color: #394957;
+  opacity: 1;
+  -webkit-text-fill-color: #394957;
+}
+.tni-r-landing .tni-query-research .tni-query-wrap {
+  border-color: #687a82;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px #1720380c, 0 1px 3px #17203806;
+}
+.tni-r-landing .tni-query-research .tni-query-wrap button { background: #075952; border-radius: 11px }
+
+.tni-r-landing :is(.tni-r-latest, .tni-r-study, .tni-r-collections) {
+  border: 1px solid #0000000b;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px #16162304, 0 7px 18px #16162305;
+}
+.tni-r-landing :is(.tni-r-latest, .tni-r-section-title, .tni-r-closing) h2 {
+  font: 700 29px/1.23 Georgia, serif;
+  letter-spacing: -.028em;
+}
+.tni-r-landing .tni-r-latest { padding: 10px 28px; grid-template-columns: 21% minmax(0, 1fr) }
+.tni-r-landing .tni-r-latest h2 { font-size: 25px }
+.tni-r-landing .tni-r-latest a {
+  font: 700 20px/1.4 var(--research-font);
+  text-align: left;
+  padding-block: 15px;
+  grid-template-columns: 115px minmax(0, 1fr) auto;
+}
+.tni-r-landing .tni-r-latest time { font: 600 16px/1.4 var(--research-font); color: #314550 }
+.tni-r-landing .tni-r-latest li + li { border-color: #c9d1d5 }
+.tni-r-landing .tni-r-section-title h2 { text-align: left }
+.tni-r-landing .tni-r-section-title > :is(a,span) { font: 650 16px/1.45 var(--research-font) }
+.tni-r-landing .tni-r-section-title > a span, .tni-r-landing .tni-r-card-footer > span { font: 400 17px/1 Arial,sans-serif }
+
+/* Keep the chart control separate from the link to the full article. */
+.tni-r-landing .tni-r-study:hover { transform: none; border-color: #a5b3b8 }
+.tni-r-landing .tni-r-study h3 { font: 700 26px/1.28 Georgia,serif; letter-spacing: -.028em; text-wrap: balance }
+.tni-r-landing .tni-r-study .tni-r-study-body p { font: 520 17px/1.58 var(--research-font); color: #2b3942; text-wrap: pretty }
+.tni-r-landing .tni-r-study-body .tni-r-card-footer {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  gap: 9px;
+  font: 700 16px/1.35 var(--research-font);
+  color: #044f45;
+}
+.tni-r-landing .tni-r-study-body:hover .tni-r-card-footer { text-decoration: underline; text-underline-offset: 4px }
+.tni-r-landing .tni-r-featured .tni-r-study-body { padding: 28px 30px 30px }
+.tni-r-landing .tni-r-fund-feature { scroll-margin-top: 125px }
+.tni-r-landing .tni-r-fund-feature .tni-r-study {
+  --r-ink: #102942;
+  --r-gold: #064e48;
+  --r-line: #dad6c7;
+  grid-template-columns: 51% minmax(0, 1fr);
+  align-items: stretch;
+}
+.tni-r-landing .tni-r-fund-feature .tni-r-study-art { align-self: center }
+.tni-r-landing .tni-r-fund-feature .tni-r-study-body { justify-content: center }
+.tni-r-landing .tni-r-fund-feature .tni-r-study h3 { font: 700 clamp(26px, 2.25vw, 32px)/1.23 Georgia,serif; letter-spacing: -.03em }
+.tni-r-landing .tni-r-fund-feature .tni-r-card-footer { margin-top: 0; background: #00584e; color: white; padding: 12px 22px; border-radius: 28px }
+.tni-r-landing .tni-r-fund-feature .tni-r-study-body:hover .tni-r-card-footer { background: #00453d; text-decoration: none }
+.tni-r-landing .tni-r-chart-study :is(button, a):focus-visible { outline: 3px solid #054f91; outline-offset: -5px }
+.tni-r-landing button.tni-r-study-art {
+  display: flex;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1200 / 630;
+  cursor: zoom-in;
+  position: relative;
+  background: white;
+}
+.tni-r-landing button.tni-r-study-art:is(:hover,:focus-visible)::after {
+  content: 'Enlarge chart';
+  position: absolute;
+  background: #102942;
+  color: white;
+  padding: 9px 16px;
+  border-radius: 30px;
+  white-space: nowrap;
+  font: 650 15px/1.25 var(--research-font);
+}
+.tni-r-chart-view {
+  width: min(96vw, 1250px);
+  max-width: none;
+  max-height: 94dvh;
+  background: white;
+  border: none;
+  border-radius: 16px;
+  padding: 0;
+  margin: auto;
+  color: #142e46;
+}
+.tni-r-chart-view::backdrop { background: #081b2ee0 }
+.tni-r-chart-view nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; gap: 8px; border-bottom: 1px solid #d1d8de }
+.tni-r-chart-view nav button { min-height: 44px; padding: 8px 16px; background: #e7eff2; color: #0d2940; font: 700 16px/1.35 var(--research-font); border: 0; border-radius: 10px }
+.tni-r-chart-view nav button:last-child { color: white; background: #00584e }
+.tni-r-chart-view div { overflow: auto; overscroll-behavior: contain; max-height: calc(94dvh - 68px) }
+.tni-r-chart-view img { display: block; width: 100%; height: auto; max-width: none }
+.tni-r-chart-view [data-big=true] img { width: max(155%, 1200px) }
+body:has(.tni-r-chart-view[open]) { overflow: hidden }
+
+.tni-r-landing .tni-r-collections { overflow: hidden; grid-template-columns: repeat(3,minmax(0,1fr)) }
+.tni-r-landing .tni-r-collections > a { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 25px 18px }
+.tni-r-landing .tni-r-collections > a:hover { background: #fafafb }
+.tni-r-landing .tni-r-collections > a:focus-visible { outline-offset: -4px }
+.tni-r-landing .tni-r-collections a > span { font: italic 700 18px/1.25 Georgia,serif }
+.tni-r-landing .tni-r-collections h3 { font: 700 24px/1.27 Georgia,serif; letter-spacing: -.02em; margin: 10px 0 7px; text-wrap: balance }
+.tni-r-landing .tni-r-collections p, .tni-r-landing .tni-r-closing p { font: 520 17px/1.52 var(--research-font); text-wrap: pretty; min-height: 0 }
+.tni-r-landing .tni-r-collections small { display: block; margin-top: auto; padding-top: 16px; font: 680 15px/1.5 var(--research-font); color: #064e48 }
+@media (min-width: 761px) {
+  .tni-r-landing .tni-r-collections > a:nth-child(3n) { border-right: 0 }
+  .tni-r-landing .tni-r-collections > a:nth-child(n+4) { border-top: 1px solid var(--r-line) }
+}
+@media (max-width: 1060px) {
+  .tni-r-landing .tni-r-latest { grid-template-columns: 1fr }
+  .tni-r-landing .tni-r-latest h2 { margin: 12px 0 0 }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .tni-r-landing .tni-r-fund-feature .tni-r-study { display: flex }
+  .tni-r-landing .tni-r-fund-feature .tni-r-study-body { border: 0 }
+}
+@media (max-width: 760px) {
+  body:has(.tni-r-landing), .tni-r-landing { --research-font: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Arial, sans-serif }
+  .site:has(> .tni-r-landing) .site-header .brand-copy small { font: 700 11px/1.35 Arial,sans-serif; letter-spacing: .03em; white-space: normal }
+  .site:has(> .tni-r-landing) .site-header .brand-copy strong { font-size: 16px }
+  .tni-research-experience.tni-r-landing { background-size: 100% 370px }
+  .tni-r-landing .tni-r-kicker { font-size: 13px; letter-spacing: .07em }
+  .tni-r-landing .tni-r-hero h1.tni-r-journey { font-size: clamp(25px,7.6vw,43px); line-height: 1.21; letter-spacing: -.045em }
+  .tni-r-landing .tni-r-hero > p { font-size: 18px }
+  .tni-r-landing .tni-r-suggestions { font-size: 15px; column-gap: 13px }
+  .tni-r-landing .tni-r-latest { padding: 2px 18px 5px }
+  .tni-r-landing .tni-r-latest a { font-size: 18px }
+  .tni-r-landing .tni-r-latest time { font-size: 15px }
+  .tni-r-landing .tni-r-section-title h2, .tni-r-landing .tni-r-latest h2 { font-size: 24px }
+  .tni-r-landing .tni-r-section-title { flex-direction: column; align-items: flex-start; gap: 5px; margin-block: 32px 15px }
+  .tni-r-landing .tni-r-section-title > :is(a,span) { font-size: 15px }
+  .tni-r-landing .tni-r-study .tni-r-study-body { padding: 25px 20px 27px }
+  .tni-r-landing .tni-r-study .tni-r-study-body h3 { font-size: 24px }
+  .tni-r-landing .tni-r-study .tni-r-study-body p { font-weight: 550 }
+  .tni-r-landing .tni-r-collections { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .tni-r-landing .tni-r-collections h3 { font-size: clamp(19px,5.1vw,23px); margin: 12px 0 10px }
+  .tni-r-landing .tni-r-collections p { font-size: 16px; min-height: 42px }
+  .tni-r-landing .tni-r-collections small { padding-top: 10px; font: 680 14px/1.5 Arial,sans-serif }
+  .tni-r-landing .tni-r-collections > a { padding-inline: 10px !important }
+}
+@media (max-width: 640px) {
+  .tni-r-landing .tni-r-latest a { grid-template-columns: minmax(0,1fr) auto }
+}
+@media (max-width: 380px) {
+  .site:has(> .tni-r-landing) .site-header { gap: 6px; padding-inline: 12px }
+  .site:has(> .tni-r-landing) .site-header .brand-copy small { letter-spacing: 0; font-size: 10.5px }
+  .site:has(> .tni-r-landing) .site-header .tni-mobile-menu > summary { padding-inline: 10px; font-size: 16px }
+  .tni-r-landing .tni-r-suggestions { font-size: 14px; column-gap: 10px }
+  .tni-r-landing .tni-r-study .tni-r-study-body { padding-inline: 15px }
+  .tni-r-landing .tni-r-collections h3 { font-size: 18px }
+}
+@media (max-width: 350px) {
+  .tni-r-landing .tni-r-collections { grid-template-columns: 1fr }
+  .tni-r-landing .tni-r-collections a { border-right: 0; border-bottom: 1px solid var(--r-line) }
+  .tni-r-landing .tni-r-collections a:last-child { border-bottom: 0 }
+  .tni-r-landing .tni-r-collections h3 { font-size: 21px }
+  .tni-r-landing .tni-r-suggestions { column-gap: 8px }
+  body:has(.tni-r-landing) .tni-global-search .tni-query-wrap input { padding-inline: 6px; font-size: 16px }
+}

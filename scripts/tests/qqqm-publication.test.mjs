@@ -57,6 +57,11 @@ test('Research leads with market history and keeps TQQQ beside the Dow before hy
   assert.ok(feature.includes('1872–present'))
   assert.ok(feature.includes('Browse indexes'))
   assert.ok(pair.includes('Trading Lab'))
+  // Each landing chart opens separately from its crawlable article link.
+  assert.equal((feature + pair).match(/aria-haspopup="dialog"/g)?.length, 3)
+  assert.equal((feature + pair).match(/<dialog class="tni-r-chart-view"/g)?.length, 3)
+  assert.equal((feature + pair).match(/<a class="tni-r-study-body" href=/g)?.length, 3)
+  assert.doesNotMatch(feature + pair, /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<button\b/)
   assert.ok(pair.indexOf('href="/100-years-dow') > pair.indexOf('href="/tqqq-returns/"'))
   for (const [section, slug] of [[feature, 'average-stock-market-return'], [pair, 'tqqq-returns']]) {
     const path = '/' + slug + '/'
