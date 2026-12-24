@@ -21,7 +21,7 @@ test('homepage desktop and mobile menus link directly to the TNI app and its too
       const links = [...menu.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
         .map(([, href, label]) => [label.trim(), href])
       for (const [name, url] of [
-        ['TNI App', 'https://app.tradingninvestment.com/'],
+        ['TNI APP', 'https://app.tradingninvestment.com/'],
         ['Prediction Lab', 'https://app.tradingninvestment.com/prediction-lab'],
         ['News Agent', 'https://app.tradingninvestment.com/live/news'],
       ]) {

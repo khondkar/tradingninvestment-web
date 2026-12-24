@@ -124,9 +124,13 @@ export default function MarketBreadthDonut({ snapshot, showBenchmarks = true }: 
             })}
           </svg>
           <div className="orbit-dial-center"><strong>{total || '—'}</strong><span>S&amp;P 500 STOCKS</span></div>
-          {(['advancing','declining'] as Direction[]).map(direction => <button disabled={!total} key={direction} className={`orbit-callout ${directionClass(direction)}`} onClick={() => show(direction)}><span>{direction === 'advancing' ? '↗' : '↘'} TAP FOR<br/>TOP 10<br/>{names(direction).toUpperCase()}</span><strong>{valid ? counts[direction] : '—'}<small>({pct(counts?.[direction])})</small></strong></button>)}
+          {(['advancing','declining'] as Direction[]).map(direction => (
+            <button disabled={!total} key={direction} className={`orbit-callout ${directionClass(direction)}`} onClick={() => show(direction)}>
+              <span>View top 10 {names(direction).toLowerCase()}</span>
+              <strong>{valid ? counts[direction] : '—'}<small>({pct(counts?.[direction])})</small></strong>
+            </button>
+          ))}
         </div>
-        <p className="orbit-tap-hint">Tap a side to see the top 10 stocks <span>→</span></p>
         <div className="orbit-insight"><span aria-hidden="true">☼</span><div><strong>{headline}</strong><p>{insight}</p></div></div>
       </section>
       <Movers direction="declining"/>

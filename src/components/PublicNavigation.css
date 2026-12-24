@@ -1,0 +1,114 @@
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;src:url('/fonts/home/bricolage-grotesque.woff2') format('woff2');font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:400 700;src:url('/fonts/home/instrument-sans.woff2') format('woff2');font-display:swap}
+.pub-header,.pub-search {
+  --pub-ink:#101f31;
+  --pub-teal:#0b7269;
+  color-scheme:light;
+  font:650 14px/1.35 "Instrument Sans","Segoe UI",sans-serif;
+  color:var(--pub-ink);
+  background:white;
+  letter-spacing:normal;
+  text-align:left;
+}
+.pub-header{position:relative;z-index:120;width:100%;border-bottom:1px solid #dbe3e9}
+.tni-redesign>.pub-header{position:sticky;top:0}
+.pub-header *,.pub-search{box-sizing:border-box}
+.pub-header.pub-header :is(a,button,summary){
+  color:inherit;text-decoration:none;border:none;background:none;padding:0;margin:0;
+  display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;
+  cursor:pointer;font:inherit;white-space:nowrap;letter-spacing:normal;
+}
+.pub-header.pub-header [hidden]{display:none}
+.pub-header.pub-header :is(a,button,summary):hover{color:var(--pub-teal);text-decoration:none}
+.pub-header :focus-visible,.pub-search button:focus-visible{outline:3px solid #177bb8;outline-offset:1px}
+.pub-header summary{list-style:none}
+.pub-header summary::-webkit-details-marker{display:none}
+.pub-header svg{flex:none}
+.pub-header .pub-wrap{width:min(1144px,calc(100% - 56px));margin:auto}
+.pub-header :is(.pub-bar,.pub-wide,.pub-destination,.pub-actions,.pub-tabs){display:flex;align-items:center}
+.pub-header .pub-bar{min-height:68px;justify-content:space-between;gap:14px}
+.pub-header.pub-header .pub-logo{font:750 22px/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em;gap:10px}
+.pub-logo span{letter-spacing:inherit}
+.pub-logo small{display:block;font:600 10.2px/1.2 "Instrument Sans",sans-serif;letter-spacing:.106em;margin-top:3px;color:#35465b}
+.pub-wide{gap:18px}
+.pub-destination,.pub-header details{position:relative}
+.pub-destination[data-active]{color:#075f58}
+.pub-destination[data-active]::before{content:"";position:absolute;inset:2px -6px;border-radius:8px;background:#dff3ef;z-index:-1}
+.pub-header.pub-header .pub-destination summary{width:22px}
+.pub-actions{gap:12px}
+.pub-header.pub-header .pub-actions button{min-width:36px}
+.pub-header.pub-header .pub-trial{color:white;background:#0b7269;border-radius:9px;padding:8px 14px;min-height:37px;font-weight:700}
+.pub-header.pub-header .pub-trial:hover{color:white;background:#075a54}
+.pub-header .pub-mobile{display:none}
+.pub-header .pub-panel{
+  position:absolute;top:calc(100% + 3px);left:-30px;width:255px;
+  max-width:calc(100vw - 24px);max-height:min(65dvh,570px);overflow:auto;
+  z-index:2;padding:8px;background:white;border-radius:13px;border:1px solid #d7e3e8;
+  box-shadow:0 10px 36px #12243526;color:var(--pub-ink);overscroll-behavior:contain;
+}
+.pub-header :is(.pub-destination:last-child,.pub-mobile,.pub-more) .pub-panel{right:0;left:auto}
+.pub-header.pub-header .pub-panel :is(a,button){padding:9px 12px;font-size:15px;justify-content:flex-start;white-space:normal;border-radius:8px;min-height:44px}
+.pub-header.pub-header .pub-panel :is(a,button):hover{background:#e6f5f2}
+.pub-section{border-top:1px solid #e9eef1}
+.pub-tabs{gap:7px;min-height:57px;padding:8px 0;position:relative}
+.pub-header.pub-header .pub-tab{
+  padding:8px 15px;gap:7px;min-height:40px;flex:none;
+  font-size:15px;font-weight:650;line-height:1.25;
+  border:1px solid #e1e9ed;border-radius:10px;background:#f1f5f7;color:#243b4f
+}
+.pub-header.pub-header .pub-tab:hover{background:#e2f3f0}
+.pub-header.pub-header .pub-tab[aria-current]{color:white;background:var(--pub-teal);border-color:var(--pub-teal);font-weight:700}
+.pub-header .pub-more{margin-left:auto;color:#075f58;border-left:1px solid #dbe3e9;padding-left:10px}
+.pub-header.pub-header .pub-more summary{min-height:40px;font-size:15px}
+.pub-header.pub-header .pub-notice{position:absolute;top:100%;right:14px;background:#10283a;color:white;border-radius:9px;padding:12px;white-space:normal}
+.pub-search#tni-search-dialog{border:0;border-radius:17px;padding:18px 22px 22px;width:min(650px,calc(100% - 28px));max-height:88dvh;margin:8dvh auto auto;box-shadow:0 16px 56px #0003}
+.pub-search::backdrop{background:#0a1c30a1}
+.pub-search .searchhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pub-search .searchhead h2{margin:0;color:#10283a;font:730 25px/1.3 "Bricolage Grotesque",sans-serif}
+.pub-search .searchhead button{color:#10283a;cursor:pointer;font:600 26px system-ui;background:none;padding:0;border:0;min-height:42px;min-width:42px}
+.pub-search .tni-query-dialog .tni-matches{position:static;box-shadow:none;margin-top:6px}
+.pub-search .tni-matches li a{color:#12324a}
+.pub-search .tni-query-dialog .tni-query-wrap button{color:white}
+@media(max-width:1199px){
+  .pub-header .pub-wrap{width:calc(100% - 40px)}
+  .pub-wide,.pub-actions{gap:11px}
+}
+/* Keep all six destinations in order until the mobile menu takes over. */
+@media(min-width:1081px) and (max-width:1199px){
+  .pub-header .pub-bar{width:calc(100% - 24px);gap:10px}
+  .pub-header.pub-header .pub-logo{font-size:20px;gap:7px}
+  .pub-logo small{font-size:9.2px}
+  .pub-wide,.pub-actions{gap:10px}
+  .pub-header.pub-header .pub-trial{padding-inline:10px}
+}
+@media(max-width:1080px){
+  .pub-header .pub-wide,.pub-header.pub-header .pub-share{display:none}
+  .pub-header .pub-mobile{display:block}
+  .pub-header.pub-header .pub-mobile summary{min-width:36px}
+  .pub-header .pub-tabs{min-height:56px}
+}
+@media(max-width:610px){
+  .pub-header .pub-wrap{width:calc(100% - 20px)}
+  .pub-header .pub-bar{min-height:58px;gap:5px}
+  .pub-header.pub-header .pub-logo{font-size:17px;gap:6px}
+  .pub-header .pub-logo svg{width:22px;height:22px}
+  .pub-logo small,.pub-header.pub-header .pub-login{display:none}
+  .pub-header.pub-header .pub-trial{font-size:13px;padding:9px 10px}
+  .pub-header .pub-tabs{width:calc(100% - 28px);gap:6px;padding:7px 0}
+  .pub-header.pub-header .pub-tab{padding:9px 8px;gap:5px;font-size:14px;min-height:41px}
+  .pub-header .pub-actions{gap:5px}
+}
+@media(max-width:374px){
+  .pub-header.pub-header .pub-logo{font-size:15px;gap:4px}
+  .pub-header .pub-logo svg{width:19px;height:19px}
+  .pub-header.pub-header .pub-trial{font-size:12px;padding:8px 6px}
+  .pub-header .pub-actions{gap:2px}
+  .pub-header.pub-header .pub-actions :is(button,.pub-mobile summary){min-width:29px}
+}
+@media(max-width:1080px){
+  .pub-header .pub-tabs:not([data-fit]) .pub-tab:not([aria-current]){display:none}
+}
+@media(min-width:1081px){.pub-header .pub-tabs:not([data-fit]) .pub-more{display:none}}
+/* Market and trading pages already expose these destinations in the section tabs. */
+body:has(.pub-section) .site .tni-market-layout{display:block}
+body:has(.pub-section) .site .tni-market-sidebar{display:none}
