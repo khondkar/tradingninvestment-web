@@ -1,0 +1,16 @@
+.dow-board .dow-exposure,.dow-board .dow-income{display:grid;grid-template-columns:.8fr 1fr 1fr;align-items:center;column-gap:40px;row-gap:15px;background:#fbf6ea;border-radius:12px; border:1px solid #ddd7cb;padding:20px;margin-block:17px}
+.dow-board .dow-income{grid-template-columns:repeat(4,1fr);gap:16px}
+.dow-exposure label,.dow-income label,.dow-income small,.dow-exposure span{color:#425969;font-size:14px;font-weight:600}
+.dow-board .dow-exposure input,.dow-board .dow-income input{background:#fff;font-weight:700;font-size:17px;display:block;width:100%;max-width:210px;border:1px solid #b9ccda;padding:9px 11px;border-radius:7px;margin-top:6px;color:#102d46;font-size:17px}
+.dow-board .dow-income b{display:block;font-size:23px;color:#026c59;margin-top:7px}
+.dow-board .dow-spread{display:flex;justify-content:space-between;align-items:baseline;font-size:16px}
+.dow-board .dow-spread strong{font-size:22px;color:#12354d}
+.dow-board .dow-track{height:10px;background:#e3dfd2;margin:9px 0;border-radius:3px}
+.dow-board .dow-track i{display:block;background:#047769;height:100%;border-radius:3px}
+.dow-board .dow-exposure>div:last-child i{background:#2c5b9b}
+.dow-board #board .dow-values td:last-child{text-align:left;white-space:normal;min-width:180px}
+.dow-board #board .dow-values td b{color:#006858}
+.dow-board #board .tq-table{background-color:#fbf6ea}
+.dow-board .tq-content a:focus-visible,.dow-board button:focus-visible{outline:2px solid #087768;outline-offset:2px}
+@media(max-width:910px){.dow-board .dow-income,.dow-board .dow-exposure{grid-template-columns:1fr 1fr;gap:14px}.dow-board .dow-exposure label{grid-column:1/-1}.dow-board .dow-exposure input{max-width:100%}}
+@media(max-width:600px){.dow-board .dow-exposure,.dow-board .dow-income{grid-template-columns:1fr;padding:15px}.dow-board .dow-income input{max-width:none}.dow-board .dow-spread strong{font-size:19px}.dow-board .dow-exposure span{font-size:13px}}

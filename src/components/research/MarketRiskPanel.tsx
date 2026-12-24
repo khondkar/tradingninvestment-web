@@ -22,45 +22,53 @@ function values(metrics:RiskMetrics) {
 const csvValue = (n:number | null) => n == null ? '' : +n.toFixed(8)
 
 type Props = PeriodProps & {
+  investment?:{begin:string,through:string,partial:boolean}
   points:RiskPoint[], ytd:boolean, asset:string, prefix:string, page?:string,
   treasuryThrough:string, source:ReactNode, comparison:ReactNode, children?:ReactNode,
   basis:'price'|'total', note:string
   sinceListing?:boolean, overview?:ReactNode, heading?:string, rollingNote?:(days:number)=>ReactNode
 }
-export default function MarketRiskPanel({points,range,setRange,ranges,ytd,asset,prefix,page,treasuryThrough,source,comparison,children,basis,note,overview,heading,rollingNote,sinceListing=false}:Props) {
+export default function MarketRiskPanel({investment,points,range,setRange,ranges,ytd,asset,prefix,page,treasuryThrough,source,comparison,children,basis,note,overview,heading,rollingNote,sinceListing=false}:Props) {
   const [window, setWindow] = useState(sinceListing ? 5 : 63)
   const price = basis === 'price'
+  const [useDates,selectDates]=useState(Boolean(investment))
+  const selected=useDates?investment:undefined
+  const clipped=useMemo(()=>selected?points.filter(p=>p.date<=selected.through):points,[points,selected])
+  const sourceRows=useMemo(()=>selected?clipped.filter(p=>p.date>=selected.begin):points,[points,clipped,selected])
   const history = useMemo(()=>{
-    const years=annualRisk(points,ytd)
+    const years=annualRisk(sourceRows,selected?selected.partial:ytd)
     if (sinceListing) {
       const year=points[0].date.slice(0,4)
       const first=points.filter(p=>p.date.startsWith(year))
       years.push({label:year+' since listing',start:first[0].date,end:first.at(-1)!.date,metrics:riskMetrics(first,false)})
     }
     return years
-  },[points,ytd,sinceListing])
-  const rows = useMemo(()=>selectPairRange(points, range),[points,range])
-  const full = sinceListing ? Date.parse(rows.at(-1)!.date)-Date.parse(rows[0].date)>=365*86400000 : range !== 'YTD' || !ytd
+  },[points,sourceRows,selected,ytd,sinceListing])
+  const rows = useMemo(()=>selected?sourceRows:selectPairRange(points,range),[selected,sourceRows,points,range])
+  const full = selected ? !selected.partial||selected.through.slice(0,4)!==rows[1].date.slice(0,4) : sinceListing ? Date.parse(rows.at(-1)!.date)-Date.parse(rows[0].date)>=365*86400000 : range !== 'YTD' || !ytd
   const metrics = useMemo(()=>riskMetrics(rows,full),[rows,full])
   const start = rows[0].date, end = rows.at(-1)!.date
-  const rolling = useMemo(()=>rollingVolatility(points,window,start),[points,window,start])
+  const rolling = useMemo(()=>rollingVolatility(clipped,window,start),[clipped,window,start])
   const series = useMemo(()=>[{key:prefix, label:window+'-day volatility', color:'#08715b',
     values:rolling.map(p=>p.volatility)}],[rolling,window,prefix])
   const figures = values(metrics)
-  const period = range === 'ALL' ? 'All' : range
+  const period = selected?'Calculator':range === 'ALL' ? 'All' : range
   const summary = [{label:period,start,end,metrics}, ...history.filter(r=>r.start !== start || r.end !== end)]
   return <section className="dow-adjust-panel soxl-risk" id={prefix+'-risk'} aria-labelledby={prefix+'-risk-title'}>
     <h2 id={prefix+'-risk-title'}>{heading??(asset+' volatility and risk-adjusted returns')}</h2>
-    {children}
+    {(!investment||selected)&&children}
     <div className="soxl-choices">
       <strong>{date(start)} – {date(end)}</strong>
-      <PeriodPicker label="Risk period" range={range} setRange={setRange} ranges={ranges} />
+      {investment?<div role="group" aria-label="Risk period">
+        <button type="button" onClick={()=>selectDates(true)} aria-pressed={Boolean(selected)}>Calculator dates</button>
+        {ranges?.map(r=><button key={r} type="button" aria-pressed={!selected&&range===r} onClick={()=>{selectDates(false);setRange(r)}}>{r==='ALL'?'All':r}</button>)}
+      </div>:<PeriodPicker label="Risk period" range={range} setRange={setRange} ranges={ranges} />}
     </div>
     {overview??<><p aria-live="polite">{asset} returned <strong>{pct(metrics.total)}</strong> {price ? 'excluding dividends' : 'with distributions reinvested'}. Its maximum drawdown over the same period was <strong>{pct(metrics.drawdown)}</strong>.</p>
     <dl className="soxl-risk-cards">{measures.map(({key,label,detail},i)=>
       <div key={key}><dt>{label}</dt><dd>{figures[i]}<small>{detail}</small></dd></div>)}</dl></>}
     {metrics.downside == null && <p className="dow-adjust-note">There are too few daily returns or Treasury observations for the rate-based measures.</p>}
-    {range === 'YTD' && ytd && <p className="dow-adjust-note">Calmar is available after the year closes.</p>}
+    {(selected?!full:range === 'YTD' && ytd) && <p className="dow-adjust-note">Calmar is available after the year closes.</p>}
     {metrics.total < 0 && metrics.sharpe != null && metrics.sharpe > 0 &&
       <p className="dow-adjust-note"><strong>Why is the Sharpe ratio positive when {asset} lost money?</strong> It uses the average daily excess return. Large swings can leave that average positive while compounding produces a loss.</p>}
     <div className="soxl-chart-box">

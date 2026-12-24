@@ -1,7 +1,7 @@
 import original from '../../research/embedCatalog.json'
-import {sectors} from './catalog'
+import {sectors,dowStocks} from './catalog'
 const catalog={...original,pages:{...original.pages},graphics:{...original.graphics}}
-for(const {symbol,slug,image} of sectors){
+for(const {symbol,slug,image} of [...sectors,...dowStocks]){
   const key=symbol.toLowerCase()
   Object.assign(catalog.pages,{[slug]:key})
   Object.assign(catalog.graphics,{[key]:image})
