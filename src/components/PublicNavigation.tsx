@@ -18,7 +18,7 @@ const paths = {
   calendar:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 14h2m4 0h3',
   share:'M8 11l8-5M8 13l8 5M8 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0'
 }
-function Icon({name, size = 17}:{name:keyof typeof paths, size?:number}) {
+export function Icon({name, size = 17}:{name:keyof typeof paths, size?:number}) {
   return <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" fill="none"><path d={paths[name]}/></svg>
 }
 type Tab = [string, string, keyof typeof paths]
@@ -210,8 +210,8 @@ export default function PublicNavigation({pathname}:{pathname:string}) {
             </details>}
           </div>)}
           <a className="pub-work" href={prefix+'#work'}>Work with TNI</a>
-          <div className="pub-destination"><a href={app}>TNI App</a>
-            <details><summary aria-label="TNI App tools"><Icon name="down" size={15}/></summary>
+          <div className="pub-destination"><a href={app}>TNI APP</a>
+            <details><summary aria-label="TNI APP tools"><Icon name="down" size={15}/></summary>
               <div className="pub-panel"><a href={publicLab}>Prediction Lab</a><a href="https://app.tradingninvestment.com/live/news">News Agent</a></div>
             </details>
           </div>
@@ -227,7 +227,7 @@ export default function PublicNavigation({pathname}:{pathname:string}) {
               {names.map(name=><a key={name} href={groups[name][0][0]}>{name}</a>)}
               <a href="/research/stocks/">Stocks</a><a href="/research/etfs/">ETFs</a>
               <a href={prefix+'#work'}>Work with TNI</a>
-              <a href={app}>TNI App</a><a href={publicLab}>Prediction Lab</a><a href="https://app.tradingninvestment.com/live/news">News Agent</a>
+              <a href={app}>TNI APP</a><a href={publicLab}>Prediction Lab</a><a href="https://app.tradingninvestment.com/live/news">News Agent</a>
               <a href={prefix+'#results'}>Signal results</a><a href={signIn}>Sign in</a>
               <a href={prefix+trialUrl}>Start free</a>
               {!home&&<button type="button" onClick={share}>Share this page</button>}

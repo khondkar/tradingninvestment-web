@@ -184,16 +184,13 @@ export default function StockMarketTodayPage() {
           id="overview"
         >
           <span className="market-eyebrow">
-            TNI MARKET INTELLIGENCE
+            U.S. market overview
           </span>
 
           <h1>Stock Market Today</h1>
-          <MarketBenchmarkStrip benchmarks={snapshot.benchmarks} />
 
           <p>
-            Track major U.S. market benchmarks, sector leadership,
-            earnings events, and the strongest and weakest stocks
-            in the S&amp;P 500.
+            Follow U.S. benchmarks, sector trends, upcoming earnings, and the biggest S&amp;P 500 movers.
           </p>
 
           <div className="market-update-status">
@@ -207,15 +204,10 @@ export default function StockMarketTodayPage() {
 
             {stale ? 'SAVED SNAPSHOT' : marketIsOpen ? 'MARKET OPEN' : snapshot.market_status.replaceAll('_', ' ').toUpperCase()}
 
-            <span>·</span>
-
-            Updated {updatedTime}
-
-            <span>·</span>
-
-            {snapshot.coverage.successful}/
-            {snapshot.coverage.expected} stocks
+            <span className="market-coverage">{snapshot.coverage.successful}/{snapshot.coverage.expected} stocks</span>
+            <span className="market-timestamp">Updated {updatedTime}</span>
           </div>
+          <MarketBenchmarkStrip benchmarks={snapshot.benchmarks} />
         </section>
 
         <a className="tni-overview-heatmap-cta tni-heatmap-preview" href="/stock-market-today/heatmap/">
@@ -225,7 +217,7 @@ export default function StockMarketTodayPage() {
             {(['gainers', 'decliners'] as const).map(direction => {
               const rows = (snapshot.sectors ?? []).filter(s => Number.isFinite(s.average_change_pct) && (direction === 'gainers' ? s.average_change_pct > 0 : s.average_change_pct < 0)).sort((a,b) => direction === 'gainers' ? b.average_change_pct - a.average_change_pct : a.average_change_pct - b.average_change_pct).slice(0,3)
               return <span className="tni-heatmap-sector-group" key={direction}>
-                <span className="tni-heatmap-group-label">{direction === 'gainers' ? 'Top gaining sectors' : 'Worst declining sectors'}</span>
+                <span className="tni-heatmap-group-label">{direction === 'gainers' ? 'Gaining sectors' : 'Declining sectors'}</span>
                 <span className="tni-heatmap-preview-tiles">{rows.map(sector => <span key={sector.sector} className={`tni-heatmap-preview-tile ${direction === 'gainers' ? 'is-up' : 'is-down'}`}>
                   <span>{sector.sector.replace('Information Technology', 'Technology').replace('Communication Services', 'Communication')}</span>
                   <b>{sector.average_change_pct > 0 ? '+' : ''}{sector.average_change_pct.toFixed(2)}%</b>

@@ -20,7 +20,7 @@ const shortcuts: Destination[] = [
   {title: 'ETFs', path: '/research/etfs/', aliases: ['funds', 'etf']},
   {title: 'Prediction Lab', path: 'https://app.tradingninvestment.com/prediction-lab', aliases: ['predictionlab','predction lab','predictions','forecast']},
   {title: 'News Agent', path: 'https://app.tradingninvestment.com/live/news', aliases: ['newsagent','news','live market news','tni news agent']},
-  {title: 'TNI App', path: 'https://app.tradingninvestment.com/', aliases: ['app']},
+  {title: 'TNI APP', path: 'https://app.tradingninvestment.com/', aliases: ['app']},
   {title: 'Sign in', path: 'https://app.tradingninvestment.com/sign-in', aliases: ['login', 'log in']},
   {title: 'Trading — Strategies, Patterns & Tools', path: '/trading/', aliases: ['trading']},
   {title: 'Stock Market Today', path: '/stock-market-today/', aliases: ['market', 'market today']},

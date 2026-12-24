@@ -1,203 +1,149 @@
-/* Overview typography: 30% above existing mobile and desktop sizes. */
-.orbit-page .market-eyebrow,.orbit-page .top-movers-intro>span,.orbit-page .market-breadth span,.orbit-page .heatmap-heading>div>span,.orbit-page .movers-kicker{font-size:14.3px;}
-.orbit-page .market-today-hero h1{font-size:clamp(52px,6.5vw,88.4px);}
-.orbit-page .market-today-hero p{font-size:22.1px;}
-.orbit-page .market-update-status{font-size:14.3px;}
-.orbit-page .market-index-card>span{font-size:13px;}
-.orbit-page .market-index-card strong{font-size:28.6px;}
-.orbit-page .market-index-card b{font-size:22.1px;}
-.orbit-page .top-movers-intro h2{font-size:clamp(39px,5.2vw,58.5px);}
-.orbit-page .top-movers-intro p{font-size:18.2px;}
-.orbit-page .movers-card-header h2{font-size:32.5px;}
-.orbit-page .movers-period{font-size:11.7px;}
-.orbit-page .movers-column-labels{font-size:11.7px;}
-.orbit-page .mover-rank{font-size:14.3px;}
-.orbit-page .mover-logo{font-size:16.9px;}
-.orbit-page .mover-identity strong{font-size:20.8px;}
-.orbit-page .mover-identity span{font-size:14.3px;}
-.orbit-page .mover-identity small{font-size:11.7px;}
-.orbit-page .mover-price{font-size:15.6px;}
-.orbit-page .mover-change{font-size:23.4px;}
-.orbit-page .market-breadth strong{font-size:35.1px;}
-.orbit-page .market-breadth small{font-size:14.3px;}
-.orbit-page .heatmap-heading h2{font-size:40.3px;}
-.orbit-page .heatmap-heading p{font-size:16.9px;}
-.orbit-page .heatmap-periods button{font-size:13px;}
-.orbit-page .heatmap-placeholder span{font-size:13px;}
-.orbit-page .heatmap-placeholder strong{font-size:28.6px;}
-@media (max-width:560px){.orbit-page .mover-change{font-size:20.8px;}}
-.orbit-page .market-subnav a{font-size:15.6px;}
-@media (max-width:900px){.orbit-page .market-subnav a{font-size:14.3px;}}
-.orbit-page .earnings-calendar-heading>span{font-size:14.3px;}
-.orbit-page .earnings-calendar-heading h2{font-size:clamp(37.7px,5.2vw,52px);}
-.orbit-page .earnings-calendar-heading p{font-size:16.9px;}
-.orbit-page .earnings-calendar-placeholder>span{font-size:13px;}
-.orbit-page .earnings-calendar-placeholder strong{font-size:28.6px;}
-.orbit-page .earnings-calendar-placeholder small{font-size:14.3px;}
-@media (max-width:560px){.orbit-page .earnings-calendar-placeholder strong{font-size:24.7px;}}
-.orbit-page .market-today-subnav a{font-size:1.014rem;}
-@media (max-width:720px){.orbit-page .market-today-subnav a{font-size:0.962rem;}}
-.orbit-page .market-today-hero .heatmap-page-title{font-size:1.17rem;}
-.orbit-page .market-seo-eyebrow{font-size:15.6px;}
-.orbit-page .market-today-seo h2{font-size:clamp(39px,5.2vw,59.8px);}
-.orbit-page .market-today-seo h3{font-size:28.6px;}
-.orbit-page .market-today-seo p{font-size:20.8px;}
-.orbit-page .market-seo-link{font-size:18.2px;}
-@media (max-width:700px){.orbit-page .market-today-seo h2{font-size:37.7px;}}
-@media (max-width:700px){.orbit-page .market-today-seo h3{font-size:26px;}}
-@media (max-width:700px){.orbit-page .market-today-seo p{font-size:19.5px;}}
-.orbit-page .market-overview-explainer h2{font-size:31.2px;}
-.orbit-page .market-overview-explainer p{font-size:19.5px;}
-.orbit-page .market-guide h2{font-size:clamp(2.08rem,3.9vw,2.73rem);}
-.orbit-page .market-guide h3{font-size:1.3rem;}
-.orbit-page .market-guide .market-guide-note{font-size:1.066rem;}
-.orbit-page .orbit-brand b{font-size:27.3px;}
-.orbit-page .orbit-brand span{font-size:15.6px;}
-.orbit-page .orbit-nav-links a{font-size:15.6px;}
-.orbit-page .orbit-search-shortcut{font-size:15.6px!important;}
-.orbit-page .market-today-hero h1{font-size:clamp(46.8px,5.46vw,75.4px);}
-.orbit-page .market-today-hero p{font-size:20.8px;}
-.orbit-page .market-update-status{font-size:14.3px;}
-.orbit-page .orbit-status-note{font-size:14.3px;}
-.orbit-page .market-orbit{font-size:16.9px;}
-.orbit-page .orbit-arrow{font-size:46.8px;}
-.orbit-page .orbit-mover-label h2{font-size:18.2px;}
-.orbit-page .orbit-badge{font-size:10.4px;}
-.orbit-page .orbit-mover-heading strong{font-size:44.2px;}
-.orbit-page .orbit-mover-heading small{font-size:23.4px;}
-.orbit-page .orbit-movers>p{font-size:15.6px;}
-.orbit-page .orbit-stocks{font-size:14.3px;}
-.orbit-page .orbit-stocks thead th{font-size:13px;}
-.orbit-page .orbit-monogram{font-size:13px;}
-.orbit-page .orbit-outline{font-size:15.6px!important;}
-.orbit-page .orbit-eyebrow{font-size:13px;}
-.orbit-page .orbit-breadth header p{font-size:13px;}
-.orbit-page .orbit-unchanged{font-size:13px!important;}
-.orbit-page .orbit-unchanged strong{font-size:16.9px;}
-.orbit-page .orbit-dial-center strong{font-size:clamp(44.2px,4.55vw,65px);}
-.orbit-page .orbit-dial-center span{font-size:13px;}
-.orbit-page .orbit-callout>span{font-size:11.7px;}
-.orbit-page .orbit-callout strong{font-size:28.6px;}
-.orbit-page .orbit-callout small{font-size:23.4px;}
-.orbit-page .orbit-insight>span{font-size:44.2px;}
-.orbit-page .orbit-insight strong{font-size:15.6px;}
-.orbit-page .orbit-insight p{font-size:13px;}
-.orbit-page .orbit-sector-card small{font-size:14.3px;}
-.orbit-page .orbit-sector-card strong{font-size:20.8px;}
-.orbit-page .orbit-sector-card b{font-size:26px;}
-.orbit-page .orbit-sector-card em{font-size:14.3px;}
-.orbit-page .orbit-heatmap strong{font-size:19.5px;}
-.orbit-page .orbit-heatmap small{font-size:14.3px;}
-.orbit-page .orbit-heatmap>span:last-child{font-size:29.9px;}
-.orbit-page .orbit-benchmarks h2{font-size:13px;}
-.orbit-page .orbit-benchmarks article>span{font-size:13px;}
-.orbit-page .orbit-benchmarks article>strong{font-size:26px;}
-.orbit-page .orbit-benchmarks small{font-size:13px;}
-.orbit-page .orbit-sector-analytics h2{font-size:16.9px;}
-.orbit-page .orbit-sector-list button{font-size:14.3px;}
-.orbit-page .orbit-sector-list b{font-size:14.3px;}
-.orbit-page .market-orbit .orbit-method{font-size:13px;}
-.orbit-page .orbit-dialog-toolbar button{font-size:15.6px;}
-.orbit-page .orbit-dialog-toolbar .orbit-close{font-size:36.4px;}
-.orbit-page .orbit-detail-heading h2{font-size:26px;}
-.orbit-page .orbit-detail-heading strong{font-size:36.4px;}
-.orbit-page .orbit-detail-description{font-size:16.9px;}
-.orbit-page .orbit-tabs button{font-size:15.6px;}
-.orbit-page .orbit-dialog .orbit-stocks{font-size:15.6px;}
-.orbit-page .orbit-detail-sectors h3{font-size:16.9px;}
-.orbit-page .orbit-dialog .orbit-sector-list button{font-size:15.6px;}
-.orbit-page .orbit-dialog .orbit-sector-list b{font-size:15.6px;}
-.orbit-page .orbit-sector-caption{font-size:14.3px;}
-.orbit-page .orbit-all-label{font-size:16.9px;}
-.orbit-page .orbit-empty{font-size:16.9px;}
-.orbit-page .orbit-search-label{font-size:15.6px;}
-.orbit-page .orbit-search-label input{font-size:20.8px;}
-@media (min-width:1000px) and (max-width:1250px){.orbit-page .orbit-brand span{font-size:13px;}}
-@media (min-width:1000px) and (max-width:1250px){.orbit-page .orbit-arrow{font-size:37.7px;}}
-@media (min-width:1000px) and (max-width:1250px){.orbit-page .orbit-mover-heading strong{font-size:37.7px;}}
-@media (min-width:1000px) and (max-width:1250px){.orbit-page .orbit-mover-heading small{font-size:19.5px;}}
-@media (min-width:1000px) and (max-width:1250px){.orbit-page .orbit-sector-card strong{font-size:18.2px;}}
-@media (min-width:1000px) and (max-width:1250px){.orbit-page .orbit-sector-analytics h2{font-size:15.6px;}}
-@media (max-width:999px){.orbit-page .orbit-brand span{font-size:11.7px;}}
-@media (max-width:999px){.orbit-page .orbit-brand b{font-size:26px;}}
-@media (max-width:999px){.orbit-page .orbit-breadth header h2{font-size:32.5px;}}
-@media (max-width:999px){.orbit-page .orbit-dial-center strong{font-size:57.2px;}}
-@media (max-width:999px){.orbit-page .orbit-tap-hint{font-size:14.3px;}}
-@media (max-width:999px){.orbit-page .orbit-sector-card strong{font-size:18.2px;}}
-@media (max-width:999px){.orbit-page .orbit-sector-card small{font-size:13px;}}
-@media (max-width:999px){.orbit-page .orbit-sector-card b{font-size:27.3px;}}
-@media (max-width:999px){.orbit-page .orbit-sector-card em{font-size:13px;}}
-@media (max-width:999px){.orbit-page .orbit-sector-list button{font-size:15.6px;}}
-@media (max-width:999px){.orbit-page .orbit-bottom-nav a{font-size:11.7px;}}
-@media (max-width:600px){.orbit-page .market-today-hero h1{font-size:49.4px;}}
-@media (max-width:600px){.orbit-page .market-today-hero p{font-size:18.2px;}}
-@media (max-width:600px){.orbit-page .market-update-status{font-size:11.7px;}}
-@media (max-width:600px){.orbit-page .orbit-breadth header h2{font-size:28.6px;}}
-@media (max-width:600px){.orbit-page .orbit-dial-center strong{font-size:50.7px;}}
-@media (max-width:600px){.orbit-page .orbit-dial-center span{font-size:11.7px;}}
-@media (max-width:600px){.orbit-page .orbit-callout>span{font-size:10.4px;}}
-@media (max-width:600px){.orbit-page .orbit-callout strong{font-size:26px;}}
-@media (max-width:600px){.orbit-page .orbit-callout small{font-size:20.8px;}}
-@media (max-width:600px){.orbit-page .orbit-insight strong{font-size:14.3px;}}
-@media (max-width:600px){.orbit-page .orbit-insight p{font-size:13px;}}
-@media (max-width:600px){.orbit-page .orbit-benchmarks article>strong{font-size:26px;}}
-@media (max-width:600px){.orbit-page .orbit-sector-analytics h2{font-size:16.9px;}}
-@media (max-width:600px){.orbit-page .orbit-sector-list button{font-size:14.3px;}}
-@media (max-width:600px){.orbit-page .orbit-dialog .orbit-stocks{font-size:14.3px;}}
-@media (max-width:600px){.orbit-page .orbit-detail-heading h2{font-size:24.7px;}}
-@media (max-width:600px){.orbit-page .orbit-detail-heading strong{font-size:35.1px;}}
-@media (max-width:600px){.orbit-page .orbit-detail-description{font-size:16.9px;}}
-@media (max-width:600px){.orbit-page .orbit-dialog .orbit-sector-list button{font-size:14.3px;}}
-.orbit-page .orbit-dial-center strong{font-size:57.2px;}
-@media (max-width:999px){.orbit-page .orbit-dial-center strong{font-size:49.4px;}}
-@media (max-width:999px){.orbit-page .orbit-breadth header h2{font-size:28.6px;}}
-@media (max-width:600px){.orbit-page .market-today-hero h1{font-size:45.5px;}}
-@media (max-width:600px){.orbit-page .market-today-hero p{font-size:16.9px;}}
-@media (max-width:600px){.orbit-page .market-update-status{font-size:11.7px;}}
-@media (max-width:600px){.orbit-page .orbit-breadth header h2{font-size:27.3px;}}
-@media (max-width:600px){.orbit-page .orbit-breadth header p{font-size:11.7px;}}
-@media (max-width:600px){.orbit-page .orbit-unchanged{font-size:10.4px!important;}}
-@media (max-width:600px){.orbit-page .orbit-unchanged strong{font-size:14.3px;}}
-@media (max-width:600px){.orbit-page .orbit-callout>span{font-size:10.4px;}}
-@media (max-width:600px){.orbit-page .orbit-callout strong{font-size:23.4px;}}
-@media (max-width:600px){.orbit-page .orbit-callout small{font-size:19.5px;}}
-@media (max-width:600px){.orbit-page .orbit-dial-center strong{font-size:45.5px;}}
-@media (max-width:600px){.orbit-page .orbit-dial-center span{font-size:10.4px;}}
-@media (max-width:600px){.orbit-page .orbit-insight>span{font-size:35.1px;}}
-@media (max-width:600px){.orbit-page .orbit-insight strong{font-size:13px;}}
-@media (max-width:600px){.orbit-page .orbit-insight p{font-size:11.7px;}}
-@media (max-width:600px){.orbit-page .orbit-tap-hint{font-size:13px;}}
-@media (max-width:600px){.orbit-page .orbit-sector-card small{font-size:11.7px;}}
-@media (max-width:600px){.orbit-page .orbit-sector-card strong{font-size:15.6px;}}
-@media (max-width:600px){.orbit-page .orbit-sector-card em{font-size:11.7px;}}
-@media (max-width:360px){.orbit-page .orbit-callout>span{font-size:9.1px;}}
-@media (max-width:360px){.orbit-page .orbit-callout small{font-size:16.9px;}}
-@media (max-width:360px){.orbit-page .orbit-callout strong{font-size:20.8px;}}
-@media (max-width:360px){.orbit-page .orbit-breadth header h2{font-size:24.7px;}}
-@media (max-width:360px){.orbit-page .orbit-sector-card strong{font-size:14.3px;}}
-.orbit-page .orbit-nav .orbit-home-link{font-size:16.9px;}
-@media (max-width:760px){.orbit-page .orbit-nav .orbit-home-link{font-size:15.6px;}}
-/* High contrast text without changing gain/loss meaning. */
-.site .orbit-page{--orbit-ink:#142238;--orbit-muted:#34465c;--orbit-green:#087443;--orbit-red:#b42335;--orbit-blue:#0756b3;color:#142238}
-.site .orbit-page p,.site .orbit-page .market-update-status,
-.site .orbit-page .orbit-stocks th,.site .orbit-page .orbit-sector-card small,
-.site .orbit-page .orbit-sector-card em,.site .orbit-page .orbit-method,
-.site .orbit-page .orbit-unchanged,.site .orbit-page .orbit-dial-center span{color:#34465c;opacity:1}
-.site .orbit-page h1,.site .orbit-page h2,.site .orbit-page h3,
-.site .orbit-page .orbit-stocks td,.site .orbit-page .orbit-stocks td strong{color:#142238}
-.site .orbit-page .orbit-positive,.site .orbit-page .orbit-positive b{color:#087443}
-.site .orbit-page .orbit-negative,.site .orbit-page .orbit-negative b{color:#b42335}
-.site .orbit-page .market-overview-explainer p,.site .orbit-page .market-today-seo p{line-height:1.7}
-.site .orbit-page .market-update-status{line-height:1.6;flex-wrap:wrap}
+/* Public overview. Keep the other market tools and their compact ticker independent. */
+.site:has(.market-today-page.orbit-page),
+.site .tni-market-layout:has(.market-today-page.orbit-page){background:#f4f6f8}
+.site .market-today-page.orbit-page{
+  width:min(1144px,calc(100% - 56px));margin:auto;padding:29px 0 56px;
+  color:#101f31;text-align:left;font:550 17px/1.56 "Instrument Sans","Segoe UI",sans-serif;
+  letter-spacing:normal;-webkit-font-smoothing:antialiased;
+}
+.site .orbit-page,.site .orbit-page *{box-sizing:border-box}
+.site .orbit-page,.site .orbit-page .market-orbit{
+  --orbit-ink:#101f31;--orbit-muted:#314355;--orbit-line:#dbe3e9;
+  --orbit-green:#067044;--orbit-red:#b12237;--orbit-blue:#07665d;
+}
+.site .orbit-page :is(.market-today-hero,.tni-heatmap-preview,.market-overview-explainer,.market-guide,.market-today-seo){
+  margin:0 0 20px;padding:26px 30px;background:#fff;color:#101f31;
+  border:1px solid #dbe3e9;border-radius:19px;max-width:none;width:100%;
+}
+.site .orbit-page .market-today-hero{padding:31px 38px;border-radius:21px}
+.site .orbit-page :is(.market-eyebrow,.market-today-eyebrow,.market-seo-eyebrow){
+  display:flex;gap:9px;align-items:center;color:#07665d;font-size:13px;
+  line-height:1.4;letter-spacing:.055em;font-weight:750;text-transform:uppercase;
+}
+.site .orbit-page .market-eyebrow::before{content:"";width:21px;height:3px;background:#0d877a}
+.site .orbit-page :is(h1,h2,h3),.site .orbit-page .tni-heatmap-preview-heading strong{
+  font:750 27px/1.15 "Bricolage Grotesque","Segoe UI",sans-serif;
+  letter-spacing:-.035em;color:#101f31;text-wrap:pretty;
+}
+.site .orbit-page .market-today-hero h1{
+  margin:12px 0;font-size:clamp(36px,3.5vw,46px);max-width:none;letter-spacing:-.045em;line-height:1.07;
+}
+.site .orbit-page .market-today-hero p{
+  font:inherit;font-size:18px;line-height:1.52;max-width:78ch;color:#293b4d;
+}
+.site .orbit-page .market-update-status{
+  color:#384d60;margin-top:12px;gap:5px 8px;flex-wrap:wrap;
+  font:620 15px/1.45 "Instrument Sans","Segoe UI",sans-serif;
+}
+.site .orbit-page :is(.market-timestamp,.market-coverage){padding-left:9px;border-left:1px solid #bdcdd7}
+.site .orbit-page .tni-benchmark-strip{
+  margin:22px 0 0;padding:0;background:none;border:none;border-radius:0;font:inherit;overflow:visible;
+}
+.site .orbit-page .tni-benchmark-strip-row{
+  display:grid;width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;
+}
+.site .orbit-page .tni-benchmark-strip-item{
+  background:#f4f7f9;border:1px solid #e0e7ec;border-radius:12px;
+  display:grid;grid-template-columns:1fr auto;gap:4px 6px;padding:13px 16px;
+  font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums;
+}
+.site .orbit-page .tni-benchmark-strip-item strong{color:#283b4e;font-weight:750}
+.site .orbit-page .tni-benchmark-strip-item b{
+  font:750 26px/1.15 "Bricolage Grotesque","Segoe UI",sans-serif;
+  letter-spacing:-.03em;grid-row:2;grid-column:1/-1;color:#101f31;
+}
+.site .orbit-page .tni-benchmark-strip-item em{font-weight:730}
+.site .orbit-page .tni-benchmark-strip-item .is-down{color:var(--orbit-red)}
+.site .orbit-page .tni-benchmark-strip-item .is-up{color:var(--orbit-green)}
+
+.site .orbit-page .tni-heatmap-preview{
+  display:flex;flex-direction:column;gap:16px;touch-action:manipulation;text-decoration:none;
+}
+.site .orbit-page .tni-heatmap-preview:hover{border-color:#0b7269}
+.site .orbit-page .tni-heatmap-preview:focus-visible{outline:3px solid #0b7269;outline-offset:4px}
+.site .orbit-page .tni-heatmap-preview-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;color:#07665d;font-size:24px;
+}
+.site .orbit-page .tni-heatmap-preview-description{font-size:16px;line-height:1.45;color:#314355}
+.site .orbit-page .tni-heatmap-preview-heading+.tni-heatmap-preview-description{margin-top:-12px}
+.site .orbit-page .tni-heatmap-sector-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.site .orbit-page .tni-heatmap-sector-group{display:flex;flex-direction:column;gap:8px;min-width:0}
+.site .orbit-page .tni-heatmap-group-label{font-size:16px;font-weight:730;color:#1c3043;line-height:1.4}
+.site .orbit-page .tni-heatmap-preview-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.site .orbit-page .tni-heatmap-preview-tile{
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0;
+  padding:14px 12px;border-radius:10px;color:white;background:#465b70;
+}
+.site .orbit-page .tni-heatmap-preview-tile.is-up{background:#08714e}
+.site .orbit-page .tni-heatmap-preview-tile.is-down{background:#b42c40}
+.site .orbit-page .tni-heatmap-preview-tile>span{font-size:16px;line-height:1.3;font-weight:665;overflow-wrap:break-word}
+.site .orbit-page .tni-heatmap-preview-tile>b{font-size:22px;line-height:1.2;color:#fff;font-weight:740}
+.site .orbit-page .tni-heatmap-preview-action{
+  display:flex;justify-content:space-between;align-items:center;align-self:flex-start;gap:15px;
+  min-height:46px;padding:10px 18px;border-radius:10px;background:#0b7269;color:white;
+  font-size:16px;font-weight:720;line-height:1.4;
+}
+.site .orbit-page .tni-heatmap-preview:hover .tni-heatmap-preview-action{background:#075e56}
+
+/* Market breadth, company names and changes */
+.site .orbit-page .market-orbit{font:inherit;font-size:16px;margin-bottom:20px}
+.site .orbit-page .orbit-main-grid{gap:16px}
+.site .orbit-page :is(.orbit-movers,.orbit-breadth,.orbit-sector-card,.orbit-sector-analytics>section){
+  border-radius:17px;border:1px solid #dbe3e9;background:#fff;
+}
+.site .orbit-page .orbit-breadth{padding:18px 14px;gap:4px}
+.site .orbit-page .orbit-breadth .orbit-unchanged{font-size:13px!important;color:#314355}
+.site .orbit-page .orbit-movers .orbit-outline{font-size:15px!important;font-weight:670;color:#07665d;min-height:44px}
+.site .orbit-page .orbit-stocks :is(th,td):first-child{width:28px;font-weight:600}
+.site .orbit-page .orbit-stocks th[scope="row"]{overflow:visible}
+.site .orbit-page .orbit-dial{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;
+  gap:10px;width:100%;height:auto;aspect-ratio:auto;margin:0 auto 8px;
+}
+.site .orbit-page .orbit-dial>svg,.site .orbit-page .orbit-dial-center{
+  grid-column:1/-1;grid-row:1;position:static;place-self:center;
+}
+.site .orbit-page .orbit-dial>svg{width:min(100%,276px);height:auto;aspect-ratio:1}
+.site .orbit-page .orbit-dial-center strong{font:750 42px/1 "Bricolage Grotesque","Segoe UI",sans-serif;letter-spacing:-.03em}
+.site .orbit-page .orbit-dial>.tni-chart-tools{grid-row:3;grid-column:1/-1;justify-content:center}
+.site .orbit-page .orbit-callout{
+  position:static;grid-row:2;padding:10px 3px;border-radius:12px;background:#ebfaf2;border:1px solid #b6e7d4;
+  display:flex;flex-direction:column-reverse;gap:7px;justify-content:flex-end;align-items:center;
+}
+.site .orbit-page .orbit-callout.orbit-down{background:#fff3f4;border-color:#f7cbd0}
+.site .orbit-page .orbit-callout>span{
+  font-size:14px;line-height:1.3;padding:0;border:none;background:none;text-decoration:underline;
+  text-underline-offset:3px;text-wrap:balance;
+}
+.site .orbit-page .orbit-callout>span::after{display:none}
+.site .orbit-page .orbit-callout strong{margin:0}
+.site .orbit-page .orbit-callout small{font-size:16px}
+.site .orbit-page .orbit-insight{padding:13px 12px;background:#f7f9fb}
+.site .orbit-page .orbit-heatmap{background:#e7f6f2}
+.site .orbit-page .orbit-breadth header .orbit-eyebrow{margin-bottom:8px}
+.site .orbit-page .orbit-breadth header h2{font-size:24px;line-height:1.15}
+.site .orbit-page .orbit-eyebrow{color:#07665d;font-size:13px;font-weight:730;letter-spacing:.09em}
+.site .orbit-page .orbit-mover-label h2{font-size:18px;line-height:1.18}
+.site .orbit-page .orbit-badge{font-size:11px;letter-spacing:0}
+.site .orbit-page .orbit-mover-heading strong{font-size:38px}
+.site .orbit-page .orbit-mover-heading small{font-size:21px}
+.site .orbit-page .orbit-movers>p{font-size:16px;line-height:1.4}
+.site .orbit-page .orbit-insight p,.site .orbit-page .orbit-breadth header p,
+.site .orbit-page .orbit-method{font-size:14px;line-height:1.5;color:#304457}
+.site .orbit-page .orbit-unchanged,.site .orbit-page .orbit-dial-center span{font-size:13px;color:#304457}
+.site .orbit-page .orbit-unchanged strong{font-size:17px}
+.site .orbit-page .orbit-callout strong{font-size:25px}
+.site .orbit-page .orbit-insight strong,.site .orbit-page .orbit-heatmap small{font-size:16px}
+.site .orbit-page :is(.orbit-heatmap strong,.orbit-sector-analytics h2){font-size:19px}
+.site .orbit-page .orbit-sector-card b{font-size:25px}
+.site .orbit-page .orbit-stocks{font-size:15px}
+.site .orbit-page .orbit-stocks th:nth-child(2){width:71px}
+.site .orbit-page .orbit-stocks :is(th,td):last-child{width:79px}
 .site .orbit-page .orbit-stocks{width:100%}
 .site .orbit-page .orbit-stocks th,.site .orbit-page .orbit-stocks td{height:auto;min-height:40px;padding-top:9px;padding-bottom:9px}
 .site .orbit-page .orbit-sector-list button{height:auto;min-height:44px}
 .site .orbit-page .orbit-sector-card{min-width:0}
 .site .orbit-page .orbit-sector-card strong,.site .orbit-page .orbit-sector-card em{overflow-wrap:anywhere;white-space:normal}
-.site .orbit-page .tni-benchmark-strip-label{font-size:13px;color:#34465c}
-.site .orbit-page .tni-benchmark-strip-item{font-size:15.6px}
-@media(min-width:600px){.site .orbit-page .tni-benchmark-strip-item{font-size:16.9px}}
-@media(max-width:600px){.site .orbit-page .market-today-hero h1{max-width:none;letter-spacing:-1.2px}.site .orbit-page .orbit-sector-list button{grid-template-columns:14px minmax(0,1fr) 45px 65px}}
 .site .orbit-page .orbit-stocks td.orbit-positive{color:#087443}
 .site .orbit-page .orbit-stocks td.orbit-negative{color:#b42335}
 /* Readability v3: explicit sizes for names, symbols and sector labels. */
@@ -214,51 +160,68 @@
 .site .orbit-page .orbit-sector-card strong{font-size:18px;font-weight:750;color:#122238;line-height:1.4}
 .site .orbit-page .orbit-sector-card em{font-size:15px;color:#34465c;font-weight:600;line-height:1.5}
 .site .orbit-page .orbit-sector-card small{font-size:14px;color:#34465c;font-weight:650;line-height:1.4}
-.site .orbit-page .tni-benchmark-strip-label{font-size:15.6px}
-.site .orbit-page .tni-benchmark-strip-item{font-size:18.72px}
-@media(min-width:600px){.site .orbit-page .tni-benchmark-strip-item{font-size:20.28px}}
-@media(min-width:1000px){
- .site .orbit-page .orbit-stocks tbody th[scope="row"]{font-size:18px}
- .site .orbit-page .orbit-stocks tbody td:nth-child(3){font-size:17px}
- .site .orbit-page .orbit-sector-list button>span:nth-child(2){font-size:17px}
- .site .orbit-page .orbit-sector-card strong{font-size:20px}
+
+.site .orbit-page :is(.market-guide,.market-overview-explainer,.market-today-seo) :is(p,li){
+  font:inherit;line-height:1.65;color:#293b4d;opacity:1;
+}
+.site .orbit-page :is(.market-guide,.market-overview-explainer,.market-today-seo) h3{font-size:22px}
+.site .orbit-page :is(.market-guide,.market-overview-explainer,.market-today-seo) a{
+  color:#07665d;text-underline-offset:3px;font-weight:700;
+}
+.site .orbit-page .market-seo-link{font-size:16px}
+@media(max-width:1050px){
+  .site .orbit-page .tni-benchmark-strip-row{gap:8px}
+  .site .orbit-page .tni-benchmark-strip-item{padding:12px 10px;font-size:15px}
+  .site .orbit-page .tni-heatmap-preview-tiles{grid-template-columns:1fr}
+  .site .orbit-page .tni-heatmap-preview-tile{flex-direction:row;align-items:center;flex-wrap:wrap;padding:12px}
+  .site .orbit-page .tni-heatmap-preview-tile>b{font-size:19px}
+}
+@media(max-width:920px){
+  .site .market-today-page.orbit-page,.site .orbit-page .market-update-status{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  .site .orbit-page .orbit-callout{font-weight:700}
+}
+@media(max-width:880px){
+  .site .orbit-page .tni-benchmark-strip-item{grid-template-columns:auto}
+  .site .orbit-page .tni-benchmark-strip-item b{font-size:22px}
+  .site .orbit-page .market-today-hero{padding:25px}
+}
+@media(max-width:710px){
+  .site .market-today-page.orbit-page{width:calc(100% - 28px);padding:21px 0 38px}
+  .site .orbit-page :is(.market-today-hero,.tni-heatmap-preview,.market-overview-explainer,.market-guide,.market-today-seo){
+    margin-bottom:15px;padding:20px 16px;border-radius:17px;
+  }
+  .site .orbit-page .market-today-hero h1{font-size:clamp(29px,8.35vw,36px)}
+  .site .orbit-page .market-today-hero p{font-size:17px}
+  .site .orbit-page .market-update-status{font-size:14px}
+  .site .orbit-page .market-timestamp{flex-basis:100%;padding-left:0;border:none}
+  .site .orbit-page .tni-benchmark-strip{margin:15px 0 -9px}
+  .site .orbit-page .tni-benchmark-strip-row{grid-template-columns:1fr;gap:0}
+  .site .orbit-page .tni-benchmark-strip-item{
+    grid-template-columns:1fr 1fr 1fr;align-items:center;background:none;
+    padding:10px 0;border:none;border-top:1px solid #dbe3e9;border-radius:0;font-size:16px;
+  }
+  .site .orbit-page .tni-benchmark-strip-item b{grid-area:auto;text-align:right;font-size:19px}
+  .site .orbit-page .tni-benchmark-strip-item em{text-align:right}
+  .site .orbit-page :is(.tni-heatmap-preview-heading strong,.market-overview-explainer h2,.market-guide h2,.market-today-seo h2){font-size:24px}
+  .site .orbit-page .tni-heatmap-preview-heading{line-height:1.15}
+  .site .orbit-page .tni-heatmap-sector-groups{grid-template-columns:1fr;gap:14px}
+  .site .orbit-page .tni-heatmap-preview-tiles{gap:6px}
+  .site .orbit-page .tni-heatmap-preview-tile{padding:10px 12px}
+  .site .orbit-page .tni-heatmap-preview-action{align-self:stretch;padding:11px 12px}
+}
+@media(max-width:370px){
+  .site .orbit-page .orbit-sector-highlights{grid-template-columns:1fr}
+  .site .orbit-page .orbit-sector-card{grid-column:1}
+  .site .orbit-page .orbit-dial-center span{font-size:12px}
+  .site .orbit-page .orbit-callout>span{font-size:13px}
 }
 
-/* Primary heatmap action below overview benchmarks and above market breadth. */
-.site .orbit-page .tni-overview-heatmap-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;box-sizing:border-box;margin:4px 0 24px;padding:20px 22px;background:#0756b3;color:#fff;border:2px solid #0756b3;border-radius:12px;text-decoration:none;box-shadow:0 6px 16px #0756b326;min-height:88px;touch-action:manipulation}
-.site .orbit-page .tni-overview-heatmap-cta-copy{display:grid;gap:7px;min-width:0}
-.site .orbit-page .tni-overview-heatmap-cta strong{color:#fff;font-size:22px;font-weight:800;line-height:1.25}
-.site .orbit-page .tni-overview-heatmap-cta-copy>span{color:#fff;font-size:15px;font-weight:500;line-height:1.45}
-.site .orbit-page .tni-overview-heatmap-cta-arrow{color:#fff;font-size:30px;font-weight:700;flex-shrink:0}
-.site .orbit-page .tni-overview-heatmap-cta:hover{background:#06458f;border-color:#06458f}
-.site .orbit-page .tni-overview-heatmap-cta:focus-visible{outline:3px solid #142238;outline-offset:4px}
-@media(min-width:700px){.site .orbit-page .tni-overview-heatmap-cta{padding:22px 28px}.site .orbit-page .tni-overview-heatmap-cta strong{font-size:26px}.site .orbit-page .tni-overview-heatmap-cta-copy>span{font-size:17px}}
-
-/* Mini sector heatmap replaces the plain banner; one accessible link. */
-.site .orbit-page .tni-heatmap-preview{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:16px;background:#f7fbff;border:1px solid #c4d9ef;color:#0c2342;border-radius:14px;box-shadow:0 4px 16px #0c23420c}
-.site .orbit-page .tni-heatmap-preview:hover{background:#edf5ff;border-color:#0756b3}
-.site .orbit-page .tni-heatmap-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#0756b3;font-size:24px}
-.site .orbit-page .tni-heatmap-preview strong{color:#0c2342;font-size:21px;font-weight:800;line-height:1.3}
-.site .orbit-page .tni-heatmap-preview-description{font-size:13px;line-height:1.4;color:#35516f}
-.site .orbit-page .tni-heatmap-preview-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.site .orbit-page .tni-heatmap-preview-tile{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;min-height:88px;box-sizing:border-box;padding:12px 9px;border-radius:6px;color:#fff;background:#465b70}
-.site .orbit-page .tni-heatmap-preview-tile.is-up{background:linear-gradient(135deg,#007841,#079250)}
-.site .orbit-page .tni-heatmap-preview-tile.is-down{background:linear-gradient(135deg,#ae2434,#ca3545)}
-.site .orbit-page .tni-heatmap-preview-tile>span{font-size:12px;line-height:1.3;font-weight:750;overflow-wrap:anywhere}
-.site .orbit-page .tni-heatmap-preview-tile>b{font-size:17px;line-height:1.2;color:#fff;font-weight:800}
-.site .orbit-page .tni-heatmap-preview-action{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:10px 14px;box-sizing:border-box;border-radius:8px;background:#0756b3;color:white;font-size:15px;font-weight:800;line-height:1.4}
-@media(min-width:800px){
- .site .orbit-page .tni-heatmap-preview{padding:20px;gap:12px}
- .site .orbit-page .tni-heatmap-preview strong{font-size:25px}
- .site .orbit-page .tni-heatmap-preview-tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
- .site .orbit-page .tni-heatmap-preview-tile{min-height:94px;padding:14px 12px}
- .site .orbit-page .tni-heatmap-preview-tile>span{font-size:14px}
- .site .orbit-page .tni-heatmap-preview-tile>b{font-size:20px}
- .site .orbit-page .tni-heatmap-preview-action{font-size:17px}
+/* Specify the variable font axis for engines that otherwise choose the regular face. */
+.site .orbit-page :is(.market-today-hero p,.market-guide p,.market-today-seo p,.market-overview-explainer p,.tni-heatmap-preview-description,.market-update-status,.orbit-sector-list button,.orbit-sector-card em,.orbit-sector-card small,.orbit-stocks td){
+  font-variation-settings:"wght" 575;
 }
-
-.site .orbit-page .tni-heatmap-sector-groups{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.site .orbit-page .tni-heatmap-sector-group{display:flex;flex-direction:column;gap:8px;min-width:0}
-.site .orbit-page .tni-heatmap-group-label{font-size:14px;font-weight:800;color:#173451;line-height:1.4}
-.site .orbit-page .tni-heatmap-sector-group .tni-heatmap-preview-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(min-width:800px){.site .orbit-page .tni-heatmap-sector-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+.site .orbit-page :is(.market-eyebrow,.tni-benchmark-strip-item strong,.tni-benchmark-strip-item em,.tni-heatmap-group-label,.tni-heatmap-preview-tile,.tni-heatmap-preview-action,.orbit-callout,.orbit-sector-card strong,.orbit-sector-card b,.orbit-sector-list b,.orbit-unchanged,.orbit-stocks th){
+  font-variation-settings:"wght" 700;
+}
