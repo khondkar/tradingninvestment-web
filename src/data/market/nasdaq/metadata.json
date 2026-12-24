@@ -7,9 +7,9 @@
   "return_basis": "Close",
   "dividends_included": false,
   "first_date": "1971-02-05",
-  "last_date": "2026-12-21",
-  "rows": 14087,
-  "retrieved_at_utc": "2026-12-22T03:22:01.878202+00:00",
+  "last_date": "2026-12-23",
+  "rows": 14089,
+  "retrieved_at_utc": "2026-12-24T10:54:33.142386+00:00",
   "columns": [
     "Open",
     "High",
