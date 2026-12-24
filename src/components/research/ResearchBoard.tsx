@@ -49,8 +49,10 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels,M
     'trading-lab':'Crossovers, Cup with handle',
   }
   const prefix=symbol.toLowerCase()+'-'
-  const [active,select]=useState('holdings')
-  const [returnKey,selectReturn]=useState(Investment?'dividend-adjusted-return':'price-return')
+  const initialReturn=Investment?'dividend-adjusted-return':'price-return'
+  const defaultPanel=symbol==='PG'?initialReturn:'holdings'
+  const [active,select]=useState(defaultPanel)
+  const [returnKey,selectReturn]=useState(initialReturn)
   const [riskKey,selectRisk]=useState('risk')
   const destinations:Partial<Record<string,string>>={return:returnKey,risk:groupRisk?riskKey:'risk'}
   // Defer loading until first use, then preserve edits across tab switches.
@@ -82,7 +84,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels,M
       cancelAnimationFrame(frame)
       const requested=window.location.hash.slice(1)
       const hash=requested==='ant-history-metrics'?'ant-risk':requested
-      if(!hash){setActive('holdings');return}
+      if(!hash){setActive(defaultPanel);return}
       const target=document.getElementById(hash)
       const key=target?.closest<HTMLElement>('[data-tqqq-panel]')?.dataset.tqqqPanel
       if(!target||!key)return
@@ -99,7 +101,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels,M
       cancelAnimationFrame(frame)
       window.removeEventListener('hashchange',follow)
     }
-  },[prefix,setActive,Menu])
+  },[prefix,setActive,Menu,defaultPanel])
 
   const quick=useResearchTabs(key=>{
     const board=document.getElementById(prefix+'return-measures')!
