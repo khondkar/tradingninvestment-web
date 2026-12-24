@@ -6,8 +6,7 @@ import './components/research/ArticleProse.css'
 import App, { prepareApp } from './App.tsx'
 
 async function start() {
-  if (import.meta.env.DEV && (window.location.pathname !== '/' ||
-      ['articles','about'].includes(new URLSearchParams(window.location.search).get('page') || ''))) {
+  if (import.meta.env.DEV && window.location.pathname !== '/' && !window.location.pathname.startsWith('/embed/')) {
     await import('./site-search-entry')
   }
   const container = document.getElementById('root')!

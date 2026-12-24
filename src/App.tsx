@@ -1,11 +1,10 @@
+import PublicNavigation from './components/PublicNavigation'
 let ResearchHubPage: typeof import('./components/research/ResearchExperience')['default']
 let ResearchLicensePage: typeof import('./pages/ResearchLicensePage')['ResearchLicensePage']
 let AboutPage: typeof import('./pages/AboutPage')['default']
-import ScannerLinks from './components/market/ScannerLinks'
 let fundedRoutes: { path: string }[] = []
-import TradingLinks from './components/trading/TradingLinks'
 import tradingRoutes from './components/trading/routes.json'
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 const ArticlesPage = lazy(() => import('./pages/ArticlesPage'))
 let publishedAnnualReturnsResearchRegistry: typeof import('./research/annual-returns/registry').publishedAnnualReturnsResearchRegistry = []
 import { getStockResearchData } from './performance/researchData'
@@ -250,212 +249,6 @@ type PageName = 'research' | 'market' | 'articles' | 'about' | 'trading'
    ========================================================================== */
 
 /* ==========================================================================
-   TNI PUBLIC WEBSITE — HEADER
-   ========================================================================== */
-
-async function shareCurrentPage() {
-  const shareData = {
-    title: document.title,
-    url: window.location.href,
-  }
-
-  try {
-    if (navigator.share) {
-      await navigator.share(shareData)
-      window.gtag?.("event", "page_share", {
-        platform: "native",
-        page_path: window.location.pathname,
-      })
-      return
-    }
-
-    await navigator.clipboard.writeText(window.location.href)
-
-    window.gtag?.("event", "page_share", {
-      platform: "copy_link",
-      page_path: window.location.pathname,
-    })
-  } catch (error) {
-    if (error instanceof DOMException && error.name === "AbortError") {
-      return
-    }
-
-    console.error("TNI SHARE ERROR:", error)
-  }
-}
-
-function Header({
-  pathname = currentPathname(),
-  page,
-  setPage,
-}: {
-  pathname?: string
-  page: PageName
-  setPage: (page: PageName) => void
-}) {
-  const isHome = (pathname.replace(/\/+$/, '') || '/') === '/' && page === 'research'
-  const header = useRef<HTMLElement>(null)
-  useEffect(() => {
-    const dismiss = (event: Event) => {
-      for (const menu of header.current?.querySelectorAll<HTMLDetailsElement>('.tni-mobile-menu[open],.tni-market-dropdown[open]') ?? []) {
-        if (!menu.contains(event.target as Node)) menu.open = false
-      }
-    }
-    document.addEventListener('pointerdown',dismiss)
-    document.addEventListener('focusin',dismiss)
-    return () => {
-      document.removeEventListener('pointerdown',dismiss)
-      document.removeEventListener('focusin',dismiss)
-    }
-  }, [])
-  function navigate(nextPage: PageName) {
-    if (nextPage === 'about') {
-      window.location.assign('/about/')
-      return
-    }
-    const currentPath =
-      pathname.replace(/\/+$/, '') || '/'
-
-    if (currentPath !== '/') {
-      const target =
-        nextPage === 'research'
-          ? '/'
-          : '/?page=' + nextPage
-
-      window.location.assign(target)
-      return
-    }
-
-    setPage(nextPage)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  return (
-    <>
-      <header className="site-header" ref={header}>
-        <button
-          className="brand"
-          type="button"
-          onClick={() => navigate('research')}
-        >
-          <span className="brand-mark">
-            <span>T</span>
-            <strong>N</strong>
-            <span>I</span>
-          </span>
-
-          <span className="brand-copy">
-            <strong>TradingNInvestment</strong>
-            <small>RESEARCH · DATA · INTELLIGENCE</small>
-          </span>
-        </button>
-
-        <nav className="desktop-nav">
-          {isHome && <a href="/" className="tni-home-nav-home" aria-current="page">Home</a>}
-          <div className="tni-research-dropdown">
-            <button
-              type="button"
-              className={page === 'research' && !isHome ? 'active' : ''}
-              onClick={() => window.location.assign('/research/')}
-              aria-haspopup="true"
-            >
-              Research <span aria-hidden="true">⌄</span>
-            </button>
-            <div className="tni-research-dropdown-panel" aria-label="Research destinations">
-              <a href="/research/">Research Library <small>Original research and historical data</small></a>
-            </div>
-          </div>
-
-          <details className="tni-market-dropdown" onKeyDown={event => {
-            if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus() }
-          }}>
-            <summary className={page === 'market' ? 'active' : ''}>Stock Market Today <span aria-hidden="true">⌄</span></summary>
-            <nav className="tni-market-dropdown-panel" aria-label="Stock Market Today destinations">
-              <a href="/stock-market-today/">Overview</a>
-              <a href="https://app.tradingninvestment.com/live/news">News Agent</a>
-              <details className="tni-scanner-group" open={pathname.includes('/stock-market-today/heatmap') || undefined}><summary>Heatmap + Scanner <span aria-hidden="true">⌄</span></summary><a href="/stock-market-today/heatmap/">S&amp;P 500</a></details>
-              <a href="/stock-market-today/sector-health/">Sector Health</a>
-              <a href="/stock-market-today/earnings-calendar/">Earnings Calendar</a>
-              <ScannerLinks active={pathname}/>
-            </nav>
-          </details>
-
-          <details className="tni-market-dropdown" onKeyDown={event => { if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus() } }}>
-            <summary className={page === 'trading' ? 'active' : ''}>Trading <span aria-hidden="true">⌄</span></summary>
-            <nav className="tni-market-dropdown-panel" aria-label="Trading destinations"><TradingLinks active={pathname.replace(/\/+$/, '') + '/'} /></nav>
-          </details>
-
-          <button
-            type="button"
-            className={page === 'about' ? 'active' : ''}
-            onClick={() => navigate('about')}
-          >
-            About
-          </button>
-        </nav>
-
-        {isHome && <button className="tni-home-share" type="button" onClick={shareCurrentPage} aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg></button>}
-        {isHome && <a className="tni-home-header-launch" href="https://app.tradingninvestment.com/live/news">Launch TNI <span aria-hidden="true">→</span></a>}
-        <div className="header-actions">
-
-          <button
-            type="button"
-            className="header-share-button"
-            onClick={shareCurrentPage}
-            aria-label="Share this page"
-            title="Share this page"
-          >
-            ↗ Share
-          </button>
-
-          <a className="launch-tni" href="https://app.tradingninvestment.com/" target="_blank" rel="noreferrer">
-            Launch TNI
-            <span>→</span>
-          </a>
-        </div>
-        <details className="tni-mobile-menu" onKeyDown={(event) => {
-          if (event.key === 'Escape') {
-            event.currentTarget.open = false
-            event.currentTarget.querySelector('summary')?.focus()
-          }
-        }}>
-          <summary>Menu <span aria-hidden="true">⌄</span></summary>
-          <nav className="tni-mobile-menu-panel" aria-label="Mobile navigation">
-            <a href="/">Home</a>
-            <details className="tni-mobile-research-group" open={page === 'market' || undefined}>
-              <summary>Stock Market Today <span aria-hidden="true">⌄</span></summary>
-              <div className="tni-mobile-research-links">
-                <a href="/stock-market-today/">Overview</a>
-                <a href="https://app.tradingninvestment.com/live/news">News Agent</a>
-                <details className="tni-scanner-group" open={pathname.includes('/stock-market-today/heatmap') || undefined}><summary>Heatmap + Scanner <span aria-hidden="true">⌄</span></summary><a href="/stock-market-today/heatmap/">S&amp;P 500</a></details>
-                <a href="/stock-market-today/sector-health/">Sector Health</a>
-                <a href="/stock-market-today/earnings-calendar/">Earnings Calendar</a>
-                <ScannerLinks active={pathname}/>
-              </div>
-            </details>
-            <details className="tni-mobile-research-group">
-              <summary>Research <span aria-hidden="true">⌄</span></summary>
-              <div className="tni-mobile-research-links">
-                <a href="/research/">Research Library</a>
-                <a href="/research/stocks/">Stocks</a>
-                <a href="/research/etfs/">ETFs</a>
-              </div>
-            </details>
-            <details className="tni-mobile-research-group" open={page === 'trading' || undefined}><summary>Trading <span aria-hidden="true">⌄</span></summary><div className="tni-mobile-research-links"><TradingLinks active={pathname.replace(/\/+$/, '') + '/'} /></div></details>
-            <a href="https://app.tradingninvestment.com/prediction-lab">Prediction Lab</a>
-            <a href="/about/">About</a>
-            <button type="button" onClick={shareCurrentPage}>Share this page</button>
-            <a className="tni-mobile-launch" href="https://app.tradingninvestment.com/" target="_blank" rel="noreferrer">Launch TNI <span aria-hidden="true">↗</span></a>
-          </nav>
-        </details>
-      </header>
-
-
-    </>
-  )
-}
-
-/* ==========================================================================
    TNI PUBLIC WEBSITE — RESEARCH HOME PAGE
    ========================================================================== */
 
@@ -583,28 +376,27 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
     pathname.replace(/\/+$/, '') || '/'
 
   if (normalizedPath === '/research/scanners/leveraged-etf') {
-    return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><LeveragedEtfScannerPage /><Footer setPage={setPage} /></div>
+    return <div className="site"><LeveragedEtfScannerPage /><Footer setPage={setPage} /></div>
   }
   if (normalizedPath === '/10-sec-accounting-cases-enron-nvidia-stock-recovery') {
-    return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><SecCasesResearch /><Footer setPage={setPage} /></div>
+    return <div className="site"><SecCasesResearch /><Footer setPage={setPage} /></div>
   }
   if (sectorByPath.has(normalizedPath)) {
-    return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><SectorPage /><Footer setPage={setPage} /></div>
+    return <div className="site"><SectorPage /><Footer setPage={setPage} /></div>
   }
   if (normalizedPath === '/xlf-stock-price-return-holdings-and-backtests') {
-    return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><XlfPage /><Footer setPage={setPage} /></div>
+    return <div className="site"><XlfPage /><Footer setPage={setPage} /></div>
   }
   if (normalizedPath === '/ant-stock') {
-    return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><AntStockPage /><Footer setPage={setPage} /></div>
+    return <div className="site"><AntStockPage /><Footer setPage={setPage} /></div>
   }
 
   if (normalizedPath === '/research/anthropic-ipo-debut-performance') {
-    return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><AnthropicIpoResearch /><Footer setPage={setPage} /></div>
+    return <div className="site"><AnthropicIpoResearch /><Footer setPage={setPage} /></div>
   }
   if (normalizedPath === '/research/amd-nvidia-stock-forecast-november-2026') {
     return (
       <div className="site">
-        <Header pathname={pathname} page="research" setPage={setPage} />
         <AmdNvidiaForecast />
 
         <Footer setPage={setPage} />
@@ -614,7 +406,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/research/ibm-earnings-prediction-october-2026') {
     return (
       <div className="site">
-        <Header pathname={pathname} page="research" setPage={setPage} />
         <IBMEarningsResearchPage />
 
         <Footer setPage={setPage} />
@@ -624,7 +415,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/research/jpm-vs-gs-earnings-analysis') {
     return (
       <div className="site">
-        <Header pathname={pathname} page="research" setPage={setPage} />
         <JPMvsGSEarningsResearchPage />
 
         <Footer setPage={setPage} />
@@ -634,7 +424,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/research/doji-candlestick-spy-26-year-study') {
     return (
       <div className="site">
-        <Header pathname={pathname} page="research" setPage={setPage} />
         <SPYDojiResearchPage />
 
         <Footer setPage={setPage} />
@@ -642,20 +431,19 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
     )
   }
   if (normalizedPath === '/new-iphone-release-apple-stock-price-history') {
-    return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><AppleIphoneResearchPage /><Footer setPage={setPage} /></div>
+    return <div className="site"><AppleIphoneResearchPage /><Footer setPage={setPage} /></div>
   }
 
   if (normalizedPath === '/gravestone-doji-candlestick-pattern') {
-    return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><GravestoneDojiArticle /><Footer setPage={setPage} /></div>
+    return <div className="site"><GravestoneDojiArticle /><Footer setPage={setPage} /></div>
   }
 
   if (normalizedPath === '/magic-doji-or-myth-and-how-to-use-doji-for-stock-trading') {
-    return <div className="site"><Header pathname={pathname} page="research" setPage={setPage} /><MagicDojiPage /><Footer setPage={setPage} /></div>
+    return <div className="site"><MagicDojiPage /><Footer setPage={setPage} /></div>
   }
   if (normalizedPath === '/nasdaq-selloff-2026') {
     return (
       <div className="site">
-        <Header pathname={pathname} page="research" setPage={setPage} />
         <NasdaqSelloff2026Page />
         <Footer setPage={setPage} />
       </div>
@@ -664,7 +452,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/nasdaq-ai-crash-2026') {
     return (
       <div className="site">
-        <Header pathname={pathname} page="research" setPage={setPage} />
         <NasdaqAICrash2026Page />
         <Footer setPage={setPage} />
       </div>
@@ -673,7 +460,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/ai-chip-stocks-vs-dot-com-crash') {
     return (
       <div className="site">
-        <Header pathname={pathname} page="research" setPage={setPage} />
         <SoxDotComPage />
         <Footer setPage={setPage} />
       </div>
@@ -681,7 +467,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   }
   if (normalizedPath === '/top-10-us-companies-by-market-cap-by-decade') {
     return <div className="site">
-      <Header pathname={pathname} page="research" setPage={setPage} />
       <MarketCapTowers />
       <ResearchConnections path="/top-10-us-companies-by-market-cap-by-decade/" />
       <Footer setPage={setPage} />
@@ -689,7 +474,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   }
   if (normalizedPath === '/nasdaq-dead-cat-bounce-december-7-2026') {
     return <div className="site">
-      <Header pathname={pathname} page="research" setPage={setPage} />
       <NasdaqDecemberOpen />
       <ResearchConnections path="/nasdaq-dead-cat-bounce-december-7-2026/" />
       <Footer setPage={setPage} />
@@ -699,7 +483,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/nasdaq-ai-selloff-vs-dot-com-crash') {
     return (
       <div className="site">
-        <Header pathname={pathname} page="research" setPage={setPage} />
         <NasdaqSelloffComparisonPage />
         <Footer setPage={setPage} />
       </div>
@@ -709,7 +492,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/stock-market-crash-of-1929') {
     return (
       <div className="site">
-        <Header pathname={pathname} page="research" setPage={setPage} />
         <StockMarketCrash1929Page />
         <Footer setPage={setPage} />
       </div>
@@ -719,7 +501,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   const researchHub = getHub?.(normalizedPath)
   if (normalizedPath === '/about') {
     return <div className="site">
-      <Header pathname={pathname} page="about" setPage={setPage} />
       <AboutPage />
       <Footer setPage={setPage} />
     </div>
@@ -727,14 +508,12 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
 
   if (normalizedPath === '/research-license') {
     return <div className="site">
-      <Header pathname={pathname} page="research" setPage={setPage} />
       <ResearchLicensePage />
       <Footer setPage={setPage} />
     </div>
   }
   if (researchHub) {
     return <div className="site">
-      <Header pathname={pathname} page="research" setPage={setPage} />
       <ResearchHubPage key={researchHub.path} hub={researchHub} />
       <Footer setPage={setPage} />
     </div>
@@ -746,15 +525,11 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   // ============================================================================
 
   const tradingRoute = [...tradingRoutes, ...fundedRoutes].find(route => route.path === normalizedPath + '/')
-  if (tradingRoute) return <div className="site"><Header pathname={pathname} page="trading" setPage={setPage} /><TradingPage path={tradingRoute.path} /><Footer setPage={setPage} /></div>
+  if (tradingRoute) return <div className="site"><TradingPage path={tradingRoute.path} /><Footer setPage={setPage} /></div>
 
   if (normalizedPath === '/stock-market-today/earnings-calendar') {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="market"
-          setPage={setPage}
-        />
 
         <StockMarketEarningsCalendarPage />
 
@@ -766,10 +541,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/stock-market-today/sector-health') {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="market"
-          setPage={setPage}
-        />
 
         <StockMarketSectorHealthPage />
 
@@ -781,10 +552,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/stock-market-today/heatmap') {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="market"
-          setPage={setPage}
-        />
         <StockMarketHeatmapPage />
       </div>
     )
@@ -793,7 +560,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/stock-market-today') {
     return (
       <div className="site orbit-site">
-        <Header pathname={pathname} page="market" setPage={setPage} />
         <StockMarketTodayPage />
       </div>
     )
@@ -802,10 +568,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/sp-500-returns') {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="research"
-          setPage={setPage}
-        />
         <ResearchTrail path="/sp-500-returns/" />
         <SP500ReturnsPage />
       </div>
@@ -819,10 +581,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/average-stock-market-return') {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="research"
-          setPage={setPage}
-        />
         <AverageStockMarketReturnPage />
       </div>
     )
@@ -838,7 +596,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === dowHistoryPath || normalizedPath === dowHistoryPath + '/index.html') {
     return (
       <div className="site">
-        <Header pathname={pathname} page="research" setPage={setPage} />
         <ResearchTrail path={dowHistoryPath + '/'} />
         <DowHistoricalArticle />
         <ResearchConnections path={dowHistoryPath + '/'} />
@@ -850,10 +607,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/stock-market-historical-returns') {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="research"
-          setPage={setPage}
-        />
         <ResearchTrail path="/stock-market-historical-returns/" />
         <DowReturnsPage />
         <ResearchConnections path="/stock-market-historical-returns/" />
@@ -877,10 +630,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/sp-500-monthly-returns') {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="research"
-          setPage={setPage}
-        />
         <SP500MonthlyReturnsPage />
 
         <ResearchConnections path="/sp-500-monthly-returns/" />
@@ -891,7 +640,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/stock-market-prediction-january-2027') {
     return (
       <div className="site">
-        <Header pathname={pathname} page="research" setPage={setPage} />
         <January2027Outlook />
         <ResearchConnections path="/stock-market-prediction-january-2027/" />
       </div>
@@ -900,7 +648,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/qqq-qld-tqqq-monthly-vs-dip-vs-200-day-sma') {
     return (
       <div className="site">
-        <Header pathname={pathname} page="research" setPage={setPage} />
         <TqqqPaydayPage />
         <ResearchConnections path="/qqq-qld-tqqq-monthly-vs-dip-vs-200-day-sma/" />
       </div>
@@ -909,10 +656,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/qqq-qld-tqqq-dca-vs-buy-and-hold') {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="research"
-          setPage={setPage}
-        />
         <QqqQldTqqqBacktestPage />
 
         <ResearchConnections path="/qqq-qld-tqqq-dca-vs-buy-and-hold/" />
@@ -922,10 +665,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/qqq-vs-tqqq-dca-vs-buy-and-hold') {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="research"
-          setPage={setPage}
-        />
         <QqqTqqqDcaPage />
 
         <ResearchConnections path="/qqq-vs-tqqq-dca-vs-buy-and-hold/" />
@@ -936,10 +675,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/nasdaq-monthly-returns') {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="research"
-          setPage={setPage}
-        />
         <NasdaqMonthlyReturnsPage />
 
         <ResearchConnections path="/nasdaq-monthly-returns/" />
@@ -960,10 +695,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   ) {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="research"
-          setPage={setPage}
-        />
         <TniBull2027 />
         <ResearchConnections path="/sp-500-2027-bull-case/" />
       </div>
@@ -976,10 +707,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   ) {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="research"
-          setPage={setPage}
-        />
         <SP500DrawdownsPage />
         <ResearchConnections path="/stock-market-correction-myth-and-reality/" />
       </div>
@@ -1027,7 +754,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/snxx-etf') {
     return (
       <div className="site">
-        <Header pathname={pathname} page="research" setPage={setPage} />
         <SnxxResearchPage />
       </div>
     )
@@ -1054,10 +780,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
     if (leveragedEtfData) {
       return (
         <div className="site">
-          <Header pathname={pathname}
-            page="research"
-            setPage={setPage}
-          />
 
           <ResearchTrail
             path={
@@ -1123,10 +845,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
     if (etfData) {
       return (
         <div className="site">
-          <Header pathname={pathname}
-            page="research"
-            setPage={setPage}
-          />
 
           <ResearchTrail
             path={
@@ -1177,10 +895,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
     if (stockData) {
       return (
         <div className="site">
-          <Header pathname={pathname}
-            page="research"
-            setPage={setPage}
-          />
 
           <ResearchTrail
             path={
@@ -1219,10 +933,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/msft-stock-returns') {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="research"
-          setPage={setPage}
-        />
         <ResearchTrail path="/msft-stock-returns/" />
         <MSFTReturnsPage />
         <ResearchConnections path="/msft-stock-returns/" />
@@ -1240,10 +950,6 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   if (normalizedPath === '/nasdaq-historical-annual-returns') {
     return (
       <div className="site">
-        <Header pathname={pathname}
-          page="research"
-          setPage={setPage}
-        />
         <ResearchTrail path="/nasdaq-historical-annual-returns/" />
         <NasdaqReturnsPage />
         <ResearchConnections path="/nasdaq-historical-annual-returns/" />
@@ -1265,8 +971,8 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
 
   return (
     <div className="site">
-      <Header pathname={pathname} page={page} setPage={setPage} />
 
+      {normalizedPath === '/' && <PublicNavigation pathname={page === 'about' ? '/about/' : '/research/'} />}
       {page === 'articles' && <Suspense fallback={<p role="status">Loading articles…</p>}><ArticlesPage /></Suspense>}
 
       {page === 'about' && <AboutPage />}

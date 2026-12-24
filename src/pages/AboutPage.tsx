@@ -1,266 +1,118 @@
-import { AboutAuthorBio } from "../components/research/AuthorBiography"
+import { useRef, useState } from 'react'
+import { AboutAuthorBio } from '../components/research/AuthorBiography'
+import { marketCapPublication } from '../research/market-cap-towers/publication'
+import { baseline, snapshots } from '../research/market-cap-towers/snapshots'
+
+const rankings = [baseline, ...snapshots].reverse()
+const dowImage = '/wp-content/uploads/2016/03/Dow-Jones-History-1920-to-1940.jpg'
+const studies = [
+  { label: 'S&P 500', href: '/average-stock-market-return/', title: 'Average Stock Market Return (1872–present)' },
+  { label: 'Top 10', href: marketCapPublication.path, title: marketCapPublication.title },
+  { label: 'SPY', href: '/research/doji-candlestick-spy-26-year-study/', title: 'Does the Doji Candlestick Really Work? A 26-Year SPY Study' },
+]
+
+function MarketCapFeature() {
+  const [year, setYear] = useState(rankings[0].year)
+  const ranking = rankings.find(item => item.year === year)!
+  const href = marketCapPublication.path + '#year-' + year
+  const alt = year + ' U.S. market cap ranking, led by ' + ranking.companies[0].join(' at ') +
+    ', with ' + ranking.companies[9].join(' at ') + ' in tenth place.'
+  return <section className="about-ranking" aria-labelledby="ranking-heading">
+    <h2 id="ranking-heading">Top 10 U.S. companies by market cap</h2>
+    <a href={href}>
+      <img src={'/research-media/market-cap-towers/' + year + '.webp?v=tni'}
+        alt={alt} width="1536" height="720" fetchPriority="high"/>
+    </a>
+    <div className="about-controls">
+      <label>
+        <span>Snapshot</span>
+        <select aria-label="Market cap ranking date" value={year}
+          onChange={event => setYear(Number(event.target.value))}>
+          {rankings.map(item => <option key={item.year} value={item.year}>
+            {item.year === 2026 ? 'Dec 4, 2026' : 'Dec ' + item.year}
+          </option>)}
+        </select>
+      </label>
+      <a href={href}>View rankings →</a>
+    </div>
+  </section>
+}
+
+function DowChart() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const alt = 'Dow Jones Industrial Average from 1920 to 1940, including the 1929 peak and 1932 low'
+  return <figure className="about-dow">
+    <a href={dowImage} onClick={event => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !dialog.current?.showModal) return
+      event.preventDefault()
+      dialog.current.showModal()
+    }}>
+      <img src={dowImage} loading="lazy" alt={alt}/>
+      <span>Enlarge Dow chart
+        <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" aria-hidden="true">
+          <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+        </svg>
+      </span>
+    </a>
+    <dialog ref={dialog} aria-label="Dow Jones history" onClick={event => {
+      if (event.target === event.currentTarget) event.currentTarget.close()
+    }}>
+      <div className="about-controls">
+        <h2>Dow Jones, 1920–1940</h2>
+        <button type="button" onClick={() => dialog.current?.close()} aria-label="Close chart">×</button>
+      </div>
+      <div className="about-zoom"><img src={dowImage} alt={alt}/></div>
+      <p>The original chart labels Black Thursday as a 12.6% drop. The Dow closed down 2.09% on October 24, 1929.</p>
+    </dialog>
+  </figure>
+}
+
 export default function AboutPage() {
-  return (
-    <main className="inner-page">
-
-      {/* ==================================================================
-          TNI ABOUT — PRIMARY INTRODUCTION
-          ================================================================== */}
-
-      <section className="inner-intro">
-        <span className="eyebrow">
-          ABOUT TRADINGNINVESTMENT
-        </span>
-
-        <h1>
-          Markets are complex.
-          <br />
-          <span>Research should not be.</span>
-        </h1>
-
-        <p>
-          TradingNInvestment (TNI) turns financial data, market history, and
-          quantitative research into clear visual intelligence for investors,
-          researchers, and market participants.
-        </p>
-      </section>
-
-
-      <AboutAuthorBio />
-
-      {/* ==================================================================
-          TNI ABOUT — RESEARCH PHILOSOPHY
-          ================================================================== */}
-
-      <section className="tni-about-statement">
-        <span className="content-tag">
-          OUR APPROACH
-        </span>
-
-        <h2>
-          Evidence first. Clear presentation. Deeper intelligence when needed.
-        </h2>
-
-        <p>
-          We begin with verified market data and historical evidence, then
-          present the results in a format that is simple to read and easy to
-          understand.
-        </p>
-
-        <p>
-          TradingNInvestment public research focuses on market history,
-          interactive visualizations, and data-driven analysis. TNI extends
-          that foundation into quantitative signals, real-time market
-          intelligence, news analysis, and AI-powered research tools.
-        </p>
-      </section>
-
-
-      {/* ==================================================================
-          TNI ABOUT — CONTACT
-          ================================================================== */}
-
-      <section className="tni-about-statement tni-contact-premium">
-        <div className="tni-contact-main">
-
-          <div className="tni-contact-copy">
-            <div className="tni-contact-eyebrow">
-              <span aria-hidden="true" />
-              <strong>CONTACT TNI</strong>
-            </div>
-
-            <h2>
-              Discuss your project.
-            </h2>
-
-            <p>
-              TNI works with financial technology teams, publishers,
-              organizations, and research groups on specialized financial
-              research and market intelligence.
-            </p>
-
-            <div className="tni-contact-capabilities">
-              <span>Quantitative &amp; ML Signal Research</span>
-              <span>News-Based Predictive Modeling &amp; Event Ratings</span>
-              <span>Deep Financial Data Research</span>
-              <span>Custom Data Visualization</span>
-              <span>Sponsored Research</span>
-            </div>
-          </div>
-
-
-          <div
-            className="tni-contact-intelligence"
-            aria-label="TNI research capabilities"
-          >
-            <div
-              className="tni-contact-orbit"
-              aria-hidden="true"
-            />
-
-            <article className="tni-contact-mini tni-contact-mini-signals">
-              <header>
-                <strong>Quantitative Signals</strong>
-                <span>MODELS</span>
-              </header>
-
-              <div className="tni-contact-spark" aria-hidden="true">
-                <svg viewBox="0 0 190 60">
-                  <path
-                    d="M2 49 L18 43 L31 47 L47 34 L61 38 L78 26 L94 33 L111 20 L128 27 L145 17 L160 22 L187 6"
-                    fill="none"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </svg>
-              </div>
-            </article>
-
-            <article className="tni-contact-mini tni-contact-mini-market">
-              <header>
-                <strong>Market Intelligence</strong>
-                <span>INSIGHTS</span>
-              </header>
-
-              <div className="tni-contact-bars" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
-              </div>
-            </article>
-
-            <article className="tni-contact-mini tni-contact-mini-research">
-              <header>
-                <strong>Custom Research</strong>
-                <span>RESEARCH</span>
-              </header>
-
-              <div className="tni-contact-data-grid" aria-hidden="true">
-                {Array.from({ length: 28 }).map((_, index) => (
-                  <i key={index} />
-                ))}
-              </div>
-            </article>
-          </div>
-
-
-          <aside className="tni-contact-action">
-            <div className="tni-contact-action-top">
-              <span>START A CONVERSATION</span>
-
-              <i aria-hidden="true">
-                <b />
-                <b />
-                <b />
-              </i>
-            </div>
-
-            <h3>
-              Have a research, data,
-              <br />
-              or intelligence problem?
-            </h3>
-
-            <p>
-              Tell us what you're building, the data involved,
-              and what you want to understand.
-            </p>
-
-            <a
-              className="tni-contact-action-button"
-              href="mailto:contact@tradingninvestment.com?subject=TNI%20Research%20Project"
-            >
-              <span>Discuss your project</span>
-              <b aria-hidden="true">↗</b>
+  return <main className="about-tni">
+    <section className="about-intro about-box">
+      <div>
+        <span className="about-tag">ABOUT TRADINGNINVESTMENT</span>
+        <h1>Markets are complex.<br/><span>Research should not be.</span></h1>
+        <p>TradingNInvestment (TNI) turns financial data, market history, and quantitative research into clear visual intelligence for investors, researchers, and market participants.</p>
+        <a className="about-button" href="/research/">Explore research →</a>
+      </div>
+      <MarketCapFeature/>
+    </section>
+    <div className="about-columns">
+      <div className="about-box">
+        <span className="about-tag">The researcher</span>
+        <AboutAuthorBio/>
+      </div>
+      <aside className="about-box" aria-label="Research approach">
+        <h2>Research approach</h2>
+        <p>We begin with verified market data and historical evidence, then present the results in a format that is simple to read and easy to understand.</p>
+        <ol className="about-studies">
+          {studies.map(study => <li key={study.href}>
+            <a href={study.href}>
+              <span>{study.label}</span>
+              <strong>{study.title}</strong>
+              <span aria-hidden="true">→</span>
             </a>
-
-            <div className="tni-contact-action-details">
-              <a href="mailto:contact@tradingninvestment.com">
-                <span aria-hidden="true">✉</span>
-                contact@tradingninvestment.com
-              </a>
-
-              <small>
-                <span aria-hidden="true">●</span>
-                New York, NY, United States
-              </small>
-            </div>
-          </aside>
-        </div>
-
-
-        <div className="tni-contact-proof">
-          <div>
-            <span className="tni-contact-proof-icon">◎</span>
-
-            <p>
-              <strong>Original Research</strong>
-              <small>
-                Deep analysis across indexes, sectors and assets.
-              </small>
-            </p>
-          </div>
-
-          <div>
-            <span className="tni-contact-proof-icon">▥</span>
-
-            <p>
-              <strong>Quantitative Intelligence</strong>
-              <small>
-                Data-driven models and market insights.
-              </small>
-            </p>
-          </div>
-
-          <div>
-            <span className="tni-contact-proof-icon">◇</span>
-
-            <p>
-              <strong>Visual Data &amp; Research Assets</strong>
-              <small>
-                Clear, publication-ready charts and analysis.
-              </small>
-            </p>
-          </div>
-        </div>
-      </section>
-
-
-      {/* ==================================================================
-          TNI ABOUT — PRODUCT CONNECTION
-          ================================================================== */}
-
-      <section className="about-cta">
-        <div>
-          <span>
-            GO FURTHER WITH TNI
-          </span>
-
-          <h2>
-            Research is only the beginning.
-          </h2>
-
-          <p>
-            Move from public market research into real-time intelligence,
-            quantitative signals, news analysis, and AI-powered investment
-            research.
-          </p>
-        </div>
-
-        <a
-          href="https://app.tradingninvestment.com/live/news"
-          target="_blank"
-          rel="noreferrer"
-          className="primary-action"
-        >
-          Launch TNI
-          <span>→</span>
-        </a>
-      </section>
-
-    </main>
-  )
+          </li>)}
+        </ol>
+        <DowChart/>
+      </aside>
+    </div>
+    <section id="work" className="about-work">
+      <div>
+        <span className="about-tag">Work with TNI</span>
+        <h2>Build intelligence from your data.</h2>
+        <p>TNI works with financial technology teams, publishers, organizations, and research groups on specialized financial research and market intelligence.</p>
+      </div>
+      <div>
+        <ul>
+          <li>Quantitative research and modeling</li>
+          <li>News analysis and event ratings</li>
+          <li>Financial data visualization</li>
+          <li>Sponsored research</li>
+        </ul>
+        <a className="about-button" href="mailto:contact@tradingninvestment.com?subject=TNI%20Research%20Project">Discuss your project ↗</a>
+      </div>
+    </section>
+  </main>
 }
