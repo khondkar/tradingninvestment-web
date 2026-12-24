@@ -1,0 +1,107 @@
+{
+  "publication": {
+    "symbol": "XLY",
+    "name": "Consumer Discretionary Select Sector SPDR ETF",
+    "slug": "xly-stock-price-return-holdings-and-backtests",
+    "title": "XLY Returns by Year, YTD, Holdings & Backtests",
+    "path": "/xly-stock-price-return-holdings-and-backtests/",
+    "publishedAt": "2026-12-23",
+    "description": "Explore XLY holdings and returns since 1998. Compare consumer discretionary ETFs, test strategies and see how reinvesting distributions shortened recovery by 90 days.",
+    "image": "/images/social/xly-90-days.png",
+    "imageAlt": "XLY regained its Jun 4, 2007 peak on Jan 27, 2011 with payouts reinvested, 90 days before its price recovered on Apr 27, 2011."
+  },
+  "notes": {
+    "hook": "How much of XLY depends on Amazon and Tesla?",
+    "allocation": "The two largest stocks account for more than two fifths of the portfolio. Hotels, restaurants and leisure still form its largest industry. Look at both views before treating XLY as a measure of shopping activity.",
+    "question": "How does a discretionary portfolio differ from a retail fund?",
+    "answer": "XRT gives a retail comparison and VCR provides a broader view of discretionary spending. XLY also owns automakers and restaurant chains. Their returns can diverge from those of retailers.",
+    "recovery": "The June 2007 entry left less than $4,100 by the March 2009 low. The reinvested position and the share price both reached break-even in 2011, three months apart. The much longer wait was the climb back from the low.",
+    "links": [
+      "AMZN",
+      "TSLA",
+      "HD",
+      "NKE",
+      "WMT",
+      "XLP"
+    ]
+  },
+  "charts": {
+    "mc": {
+      "src": "/images/research/xly-monte-carlo-simulation-10-year.png",
+      "alt": "100% XLY Monte Carlo simulation over 10 years with $10,000 initially and $0 monthly. Median $29,724, middle 80% from $13,618 to $59,194."
+    },
+    "checkpoints": {
+      "count": 2000,
+      "below": 83,
+      "steps": [
+        [
+          0,
+          10000,
+          10000,
+          10000
+        ],
+        [
+          1,
+          8773.898652495303,
+          11282.917670788207,
+          13654.88553055492
+        ],
+        [
+          2,
+          8751.036541654894,
+          12529.074232166036,
+          16872.745714195
+        ],
+        [
+          3,
+          9234.226053831437,
+          13940.428261089655,
+          20625.27970816374
+        ],
+        [
+          4,
+          9385.390440073286,
+          15443.943774762483,
+          24081.0530339653
+        ],
+        [
+          5,
+          9784.663787374373,
+          17314.611941976473,
+          28770.350203320675
+        ],
+        [
+          6,
+          10332.603103937836,
+          19409.811798425904,
+          33353.75242757996
+        ],
+        [
+          7,
+          11197.284307317357,
+          21705.81754711161,
+          39169.93584731545
+        ],
+        [
+          8,
+          11754.995728641043,
+          24263.932720400662,
+          45137.721128536265
+        ],
+        [
+          9,
+          12794.932260206679,
+          26648.597972511117,
+          52489.73997123602
+        ],
+        [
+          10,
+          13618.42669678444,
+          29723.531248056646,
+          59193.671649665455
+        ]
+      ]
+    },
+    "sample": "Jul 2006 – Nov 2026"
+  }
+}
