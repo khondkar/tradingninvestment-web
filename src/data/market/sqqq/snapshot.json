@@ -1,59 +1,59 @@
 {
-  "through": "2026-12-21",
+  "through": "2026-12-23",
   "cpiThrough": "2026-11-30",
   "volume50": {
-    "SQQQ": 60225724,
-    "PSQ": 18901872,
-    "QID": 7353285,
-    "QQQ": 51662224,
-    "TQQQ": 94838220
+    "SQQQ": 60630216,
+    "PSQ": 18690582,
+    "QID": 7175485,
+    "QQQ": 51952620,
+    "TQQQ": 96077490
   },
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-22",
   "fee": 0.94,
   "exposure": [
     {
       "label": "NASDAQ 100 INDEX SWAP GOLDMAN SACHS INTERNATIONAL",
-      "weight": -39.95
+      "weight": -38.63
     },
     {
       "label": "NASDAQ 100 INDEX SWAP UBS AG",
-      "weight": -37.08
-    },
-    {
-      "label": "NASDAQ 100 INDEX SWAP MORGAN STANLEY & CO. INTERNATIONAL PLC",
-      "weight": -33.12
-    },
-    {
-      "label": "NASDAQ 100 INDEX SWAP NOMURA CAPITAL",
-      "weight": -31.53
-    },
-    {
-      "label": "NASDAQ 100 INDEX SWAP CITIBANK NA",
-      "weight": -29.72
-    },
-    {
-      "label": "NASDAQ 100 INDEX SWAP BNP PARIBAS",
-      "weight": -26.69
-    },
-    {
-      "label": "NASDAQ 100 INDEX SWAP JPMORGAN CHASE BANK NA",
-      "weight": -23.69
+      "weight": -35.85
     },
     {
       "label": "NASDAQ 100 INDEX SWAP BANK OF AMERICA NA",
-      "weight": -22.54
+      "weight": -32.5
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP MORGAN STANLEY & CO. INTERNATIONAL PLC",
+      "weight": -32.03
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP NOMURA CAPITAL",
+      "weight": -30.48
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP CITIBANK NA",
+      "weight": -27.94
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP BNP PARIBAS",
+      "weight": -25.8
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP JPMORGAN CHASE BANK NA",
+      "weight": -22.91
     },
     {
       "label": "NASDAQ 100 INDEX SWAP SOCIETE GENERALE",
-      "weight": -22.29
+      "weight": -21.55
     },
     {
       "label": "NASDAQ 100 INDEX SWAP BARCLAYS CAPITAL",
-      "weight": -18.16
+      "weight": -17.56
     },
     {
       "label": "NASDAQ 100 E-MINI EQUITY INDEX 19/MAR/2027 NQH7 INDEX",
-      "weight": -15.24
+      "weight": -14.74
     }
   ]
 }
