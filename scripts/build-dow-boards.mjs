@@ -16,12 +16,21 @@ import assert from 'node:assert/strict'
 // coverage are documented in scripts/data/dow/README.md.
 const snapshot=name=>JSON.parse(gunzipSync(Buffer.from(fs.readFileSync('scripts/data/dow/'+name+'.gz.b64','utf8'),'base64')))
 const {series,cpi,rates,current}=snapshot('shared')
+const etfHoldings=read('scripts/data/dow/etf-holdings.json')
 const out=path+'dow/'
 fs.mkdirSync(out,{recursive:true})
 for(const dir of ['public/images/social','public/images/research'])fs.mkdirSync(dir,{recursive:true})
 for(const publication of read(path+'dow-catalog.json')){
- const {profile,dist,stocks,arr}=snapshot(publication.symbol)
+ const {profile,dist,arr}=snapshot(publication.symbol)
  const {symbol,key,sector,slug,title,study,peers}=profile
+ const stocks=etfHoldings[symbol]
+ assert(stocks?.some(f=>f.ticker===peers[1]),symbol+' missing sector ETF weight')
+ assert.equal(new Set(stocks.map(f=>f.ticker)).size,stocks.length)
+ for(const f of stocks){
+  assert(f.name&&f.ticker&&Number.isFinite(f.weight)&&f.weight>0&&f.weight<=100)
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(f.date)&&f.date<=publication.publishedAt&&Number.isFinite(Date.parse(f.date)))
+  assert(new URL(f.source).protocol==='https:')
+ }
  const data={profile,dist,stocks,cpi,rates,current,[symbol]:arr.map(r=>r.slice(0,3)),ohlc:arr.map(r=>r.slice(3))}
  assert.equal(publication.slug,slug)
  assert.equal(publication.title,title)

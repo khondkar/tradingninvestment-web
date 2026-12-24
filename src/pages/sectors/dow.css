@@ -1,16 +1,53 @@
-.dow-board .dow-exposure,.dow-board .dow-income{display:grid;grid-template-columns:.8fr 1fr 1fr;align-items:center;column-gap:40px;row-gap:15px;background:#fbf6ea;border-radius:12px; border:1px solid #ddd7cb;padding:20px;margin-block:17px}
+.dow-board .dow-income{display:grid;grid-template-columns:.8fr 1fr 1fr;align-items:center;column-gap:40px;row-gap:15px;background:#fbf6ea;border-radius:12px; border:1px solid #ddd7cb;padding:20px;margin-block:17px}
 .dow-board .dow-income{grid-template-columns:repeat(4,1fr);gap:16px}
-.dow-exposure label,.dow-income label,.dow-income small,.dow-exposure span{color:#425969;font-size:14px;font-weight:600}
-.dow-board .dow-exposure input,.dow-board .dow-income input{background:#fff;font-weight:700;font-size:17px;display:block;width:100%;max-width:210px;border:1px solid #b9ccda;padding:9px 11px;border-radius:7px;margin-top:6px;color:#102d46;font-size:17px}
+.dow-income label,.dow-income small{color:#425969;font-size:14px;font-weight:600}
+.dow-board .dow-income input{background:#fff;font-weight:700;font-size:17px;display:block;width:100%;max-width:210px;border:1px solid #b9ccda;padding:9px 11px;border-radius:7px;margin-top:6px;color:#102d46;font-size:17px}
 .dow-board .dow-income b{display:block;font-size:23px;color:#026c59;margin-top:7px}
-.dow-board .dow-spread{display:flex;justify-content:space-between;align-items:baseline;font-size:16px}
-.dow-board .dow-spread strong{font-size:22px;color:#12354d}
-.dow-board .dow-track{height:10px;background:#e3dfd2;margin:9px 0;border-radius:3px}
-.dow-board .dow-track i{display:block;background:#047769;height:100%;border-radius:3px}
-.dow-board .dow-exposure>div:last-child i{background:#2c5b9b}
 .dow-board #board .dow-values td:last-child{text-align:left;white-space:normal;min-width:180px}
 .dow-board #board .dow-values td b{color:#006858}
 .dow-board #board .tq-table{background-color:#fbf6ea}
 .dow-board .tq-content a:focus-visible,.dow-board button:focus-visible{outline:2px solid #087768;outline-offset:2px}
-@media(max-width:910px){.dow-board .dow-income,.dow-board .dow-exposure{grid-template-columns:1fr 1fr;gap:14px}.dow-board .dow-exposure label{grid-column:1/-1}.dow-board .dow-exposure input{max-width:100%}}
-@media(max-width:600px){.dow-board .dow-exposure,.dow-board .dow-income{grid-template-columns:1fr;padding:15px}.dow-board .dow-income input{max-width:none}.dow-board .dow-spread strong{font-size:19px}.dow-board .dow-exposure span{font-size:13px}}
+@media(max-width:910px){.dow-board .dow-income{grid-template-columns:1fr 1fr;gap:14px}}
+@media(max-width:600px){.dow-board .dow-income{grid-template-columns:1fr;padding:15px}.dow-board .dow-income input{max-width:none}}
+.dow-board .dow-exposure{background:#fbf6ea;border-radius:12px;border:1px solid #ddd7cb;padding:18px 24px;margin:17px 0;container:exposure / inline-size;color:#12354d;font-variant-numeric:tabular-nums}
+.dow-exposure .de-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.dow-exposure .de-controls label{font-size:16px;font-weight:700}
+.dow-exposure .de-input{display:flex;align-items:center;gap:6px;padding:0 12px;background:#fff;border:1px solid #bac6c2;border-radius:8px;color:#006651;font-weight:700;min-width:0;box-sizing:border-box}
+.dow-exposure .de-input:focus-within{outline:2px solid #087768;outline-offset:2px}
+.dow-exposure .de-input input{border:none;outline:none;box-shadow:none;font:inherit;font-size:17px;color:#102d46;width:165px;max-width:100%;height:42px;padding:0;background:transparent;min-width:0}
+.dow-exposure .de-controls button{font:inherit;font-weight:650;font-size:14px;padding:0 4px;min-height:42px;border:none;background:transparent;color:#006651;cursor:pointer}
+.dow-exposure .de-controls button:hover{text-decoration:underline}
+.dow-exposure [role=alert]{margin-bottom:14px;color:#922e25}
+.dow-exposure .de-header,.dow-exposure .de-row{display:grid;align-items:center;grid-template-columns:minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,1fr) minmax(110px,.8fr);gap:20px}
+.dow-exposure .de-header,.dow-exposure .de-foot,.dow-exposure time,.dow-exposure .de-fund>span{font-size:13px;color:#485e69;line-height:1.4}
+.dow-exposure .de-header{font-weight:700;padding:0 0 7px}
+.dow-exposure .de-row{padding:14px 0;border-top:1px solid #ded8ca}
+.dow-exposure .de-fund{display:grid;gap:2px}
+#board .dow-exposure .de-fund a{justify-self:start;color:#12354d;font-size:17px;font-weight:750;text-decoration:none}
+#board .dow-exposure .de-fund a:hover{text-decoration:underline}
+.dow-exposure .de-fund a span{font-size:13px;color:#006651}
+.dow-exposure .de-weight{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700}
+.dow-exposure .de-weight>span{min-width:56px;text-align:right}
+.dow-exposure .de-weight small{display:none}
+.dow-exposure .de-track{border-radius:8px;background:#e4ded1;flex:1;overflow:hidden}
+.dow-exposure .de-track i{display:block;background:#037763;border-radius:inherit;height:9px}
+.dow-exposure .de-header span:nth-child(n+3),.dow-exposure .de-value,.dow-exposure time{text-align:right}
+.dow-exposure .de-value{color:#006651;font-size:21px;font-weight:720;letter-spacing:-.5px;overflow-wrap:anywhere}
+.dow-exposure .de-foot{border-top:1px solid #ded8ca;padding-top:12px}
+@container exposure (max-width:740px){
+ .dow-exposure .de-header{display:none}
+ .dow-exposure .de-row{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);grid-template-areas:'fund value' 'weight day';gap:10px 14px}
+ .dow-exposure .de-fund{grid-area:fund}
+ .dow-exposure .de-weight{grid-area:weight;font-size:13px;gap:6px}
+ .dow-exposure .de-weight small{display:inline;font-size:12px}
+ .dow-exposure .de-value{grid-area:value;font-size:19px}
+ .dow-exposure time{grid-area:day}
+}
+@container exposure (max-width:480px){
+ .dow-exposure .de-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin-bottom:12px}
+ .dow-exposure .de-controls label{grid-column:1/-1;font-size:14px}
+ .dow-exposure .de-fund>span,.dow-exposure time,.dow-exposure .de-foot{font-size:12px}
+ .dow-exposure .de-value{font-size:17px}
+}
+@media(max-width:650px){.dow-board .dow-exposure{padding:14px}}
+

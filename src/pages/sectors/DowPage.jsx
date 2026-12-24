@@ -59,6 +59,7 @@ const {daily,shared,labels,keys}=sectorHistory(data)
 const Compare=makeCompare(data)
 const prices='https://finance.yahoo.com/quote/'+symbol+'/history/'
 const {SPY,stocks}=data
+const sectorHolding=stocks.find(f=>f.ticker===peers[1])
 const fund=data[symbol], startYear=Number(fund[0][0].slice(0,4))+1
 const windowYears=2026-startYear>10?10:5
 
@@ -191,7 +192,7 @@ function Research({plain}){
   <p>{windowWins.length>1?'Adjacent periods share '+(windowYears-1)+' years of returns.':'Only one complete decade is available. That result describes one investment period.'} The comparison starts with the first full calendar year shared by {symbol} and SPY.</p>
  <Reference {...{plain,methods,real,stocks,rows,data,date,compare:chartCompare,mc,checkpoints,sample}}/>
  <h2>{symbol} questions and data</h2>
-  <details><summary>How much exposure to {symbol} does {peers[1]} provide?</summary><p>At the {date(stocks[0].date)} holdings snapshot, {symbol} accounted for {fmt(stocks[0].weight)}% of {peers[1]}. That corresponds to {cash(100*stocks[0].weight,2)} for every $10,000 held in the ETF. <a href={'#'+key+'-holdings'}>Try another investment amount →</a></p></details>
+  <details><summary>How much exposure to {symbol} does {peers[1]} provide?</summary><p>On {date(sectorHolding.date)}, {symbol} accounted for {fmt(sectorHolding.weight)}% of <a href={sectorHolding.source}>{sectorHolding.ticker}</a>. That corresponds to {cash(100*sectorHolding.weight,2)} for every $10,000 held in the ETF. <a href={'#'+key+'-holdings'}>Try another investment amount →</a></p></details>
  <details><summary>Why do the risk and drawdown tabs give different losses?</summary><p>Risk uses reinvested distributions over your chosen interval. Drawdown follows split-adjusted prices from their prior closing highs, even when that high was before the selected chart window.</p></details>
  <details><summary>What does the investment calculator assume?</summary><p>The calculator follows {symbol} and SPY on shared dates with distributions reinvested. The crisis test also shows what the original shares were worth without dividend cash. Both omit personal taxes and transaction costs.</p></details>
  <details><summary>What period and data sources are used?</summary>
