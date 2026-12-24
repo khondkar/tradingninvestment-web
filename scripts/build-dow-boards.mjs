@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import sharp from 'sharp'
 import {portfolioDays,monthFactors,simulate} from '../src/research/leveraged-etf/tqqqStrategies.ts'
 import {sectorHistory} from '../src/pages/sectors/series.mjs'
+import {annualReturns,inflationAdjusted,investorYears} from '../src/pages/sectors/investment.mjs'
 import {drawFan,altText} from '../src/pages/xlf/fan.mjs'
 const path='src/pages/sectors/'
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'))
@@ -59,6 +60,13 @@ for(const publication of read(path+'dow-catalog.json')){
  await sharp(Buffer.from(chart)).png({compressionLevel:9}).toFile('public'+mc.src)
  const {image,imageAlt}=publication
  fs.writeFileSync(out+key+'.json',JSON.stringify({...data,image,imageAlt,charts}))
+ if(symbol==='PG'){
+  const rows=data[symbol],methods=annualReturns(rows)
+  const history=investorYears(methods,inflationAdjusted(methods,rows,cpi),rows)
+  assert(history.every(r=>r.rates.every(Number.isFinite)))
+  fs.mkdirSync(out+'years',{recursive:true})
+  fs.writeFileSync(out+'years/'+key+'.json',JSON.stringify({symbol,slug,name:profile.name,history}))
+ }
  const rows=data[symbol].filter(r=>r[0]>=peak&&r[0]<=price)
  const returns=rows.map(r=>[r[0],r[1]/rows[0][1]*10000,r[2]/rows[0][2]*10000])
  const a=returns.findIndex((r,i)=>i&&r[2]>=10000),b=returns.findIndex((r,i)=>i&&r[1]>=10000),l=returns.findIndex(r=>r[0]===low)

@@ -38,6 +38,7 @@ export default defineConfig({
     rolldownOptions: { input: {
       index: 'index.html',
       chartEmbed: 'src/chart-embed.tsx',
+      pgInvestment: 'embed/pg-stock-price-returns-risk-backtests/investment/index.html',
       siteSearch: 'src/site-search-entry.tsx',
       returnsEmbed: 'average-stock-market-return/embed/chart.html',
       gsAnnualEmbed: 'embed/gs-stock-returns/index.html',
