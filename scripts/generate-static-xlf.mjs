@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import React from 'react'
 import { renderToString } from 'react-dom/server'
+import { researchChartImage } from './publication-html.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -40,18 +41,14 @@ html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, `<link rel=
 html = html.replace('<div id="root"></div>', () => `<div id="root" data-tni-hydrate="article">${markup}</div>`)
 
 const publisher={'@type':'Organization',name:'TradingNInvestment',url:origin+'/'}
-const picture=(src,name,caption,width,height)=>({
-  '@type':'ImageObject',url:origin+src,contentUrl:origin+src,name,caption,width,height,
-  creditText:'TradingNInvestment Research',creator:publisher
-})
 const schema={
   '@context':'https://schema.org','@type':'Article','@id':origin+route+'#article',
   url:origin+route,headline:title,description,mainEntityOfPage:origin+route,
   author:{'@type':'Person',name:'Kamal Khondkar',url:origin+'/about/#kamal-khondkar'},
   publisher,datePublished:publishedAt,dateModified:publishedAt,inLanguage:'en-US',
   // Publication processing reserves image for the verified social card.
-  image,hasPart:[picture(cover,'XLF recovery after the 2007 peak',imageAlt,1200,630),
-         picture(mc.src,'XLF 10-year Monte Carlo simulation',mc.alt,2160,1398)],
+  image,hasPart:[researchChartImage(publisher,cover,'XLF recovery after the 2007 peak',imageAlt,1200,630),
+         researchChartImage(publisher,mc.src,'XLF 10-year Monte Carlo simulation',mc.alt,2160,1398)],
   about:{'@type':'InvestmentFund',name:'State Street Financial Select Sector SPDR ETF',alternateName:'XLF'}
 }
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'dist/.vite/manifest.json'), 'utf8'))

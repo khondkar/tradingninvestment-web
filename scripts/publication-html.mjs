@@ -1,4 +1,16 @@
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+export function researchChartImage(publisher, src, name, caption, width, height) {
+  const url = new URL(src, publisher.url).href
+  // TNI publishes the reuse terms and licensing contact on the same page.
+  const license = new URL('/research-license/', publisher.url).href
+  return {
+    '@type': 'ImageObject', url, contentUrl: url, name, caption, width, height,
+    creditText: 'TradingNInvestment Research', creator: publisher,
+    copyrightNotice: 'Copyright © TradingNInvestment. All rights reserved.',
+    license, acquireLicensePage: license,
+  }
+}
+
 export function applySocialImage(html, image, alt = '', metadata = {}) {
   if (!html.includes('</head>')) throw new Error('Missing document head')
   // Remove only image-related social metadata; retain all unrelated metadata.
