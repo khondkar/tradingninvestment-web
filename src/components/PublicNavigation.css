@@ -71,8 +71,15 @@
 .pub-search .tni-query-dialog .tni-query-wrap button{color:white}
 @media(max-width:1199px){
   .pub-header .pub-wrap{width:calc(100% - 40px)}
-  .pub-header.pub-header .pub-work{display:none}
   .pub-wide,.pub-actions{gap:11px}
+}
+/* Keep all six destinations in order until the mobile menu takes over. */
+@media(min-width:1081px) and (max-width:1199px){
+  .pub-header .pub-bar{width:calc(100% - 24px);gap:10px}
+  .pub-header.pub-header .pub-logo{font-size:20px;gap:7px}
+  .pub-logo small{font-size:9.2px}
+  .pub-wide,.pub-actions{gap:10px}
+  .pub-header.pub-header .pub-trial{padding-inline:10px}
 }
 @media(max-width:1080px){
   .pub-header .pub-wide,.pub-header.pub-header .pub-share{display:none}
