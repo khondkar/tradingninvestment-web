@@ -1,127 +1,127 @@
 {
-  "asOf": "2026-12-23",
-  "through": "2026-12-23",
+  "asOf": "2026-12-24",
+  "through": "2026-12-24",
   "baseline": "2025-12-31",
   "holdings": [
     {
       "ticker": "AVGO",
       "name": "BROADCOM INC",
-      "weight": 5.2138831357,
+      "weight": 5.1274857898,
       "base": 346.1,
       "date": "2026-06-02",
       "peak": 481.57,
-      "end": 399.65,
+      "end": 398.38,
       "gain": 39.14,
-      "dd": -17.01,
-      "ytd": 15.47
-    },
-    {
-      "ticker": "MU",
-      "name": "MICRON TECHNOLOGY INC",
-      "weight": 4.8739346854,
-      "base": 285.41,
-      "date": "2026-06-25",
-      "peak": 1213.56,
-      "end": 771.03,
-      "gain": 325.2,
-      "dd": -36.47,
-      "ytd": 170.15
+      "dd": -17.27,
+      "ytd": 15.11
     },
     {
       "ticker": "AMD",
       "name": "ADVANCED MICRO DEVICES",
-      "weight": 4.8338015786,
+      "weight": 4.7428035866,
       "base": 214.16,
       "date": "2026-10-06",
       "peak": 649.42,
-      "end": 487.62,
+      "end": 481.1,
       "gain": 203.24,
-      "dd": -24.91,
-      "ytd": 127.69
+      "dd": -25.92,
+      "ytd": 124.65
+    },
+    {
+      "ticker": "MU",
+      "name": "MICRON TECHNOLOGY INC",
+      "weight": 4.6473230473,
+      "base": 285.41,
+      "date": "2026-06-25",
+      "peak": 1213.56,
+      "end": 760.19,
+      "gain": 325.2,
+      "dd": -37.36,
+      "ytd": 166.35
     },
     {
       "ticker": "INTC",
       "name": "INTEL CORP",
-      "weight": 4.1763451198,
+      "weight": 4.0765275451,
       "base": 36.9,
       "date": "2026-06-22",
       "peak": 140.94,
-      "end": 58,
+      "end": 57.07,
       "gain": 281.95,
-      "dd": -58.85,
-      "ytd": 57.18
+      "dd": -59.51,
+      "ytd": 54.66
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA CORP",
-      "weight": 3.8454567457,
+      "weight": 3.8408033541,
       "base": 186.5,
       "date": "2026-10-06",
       "peak": 239.24,
-      "end": 140.81,
+      "end": 141.83,
       "gain": 28.28,
-      "dd": -41.14,
-      "ytd": -24.5
+      "dd": -40.72,
+      "ytd": -23.95
     },
     {
       "ticker": "MRVL",
       "name": "MARVELL TECHNOLOGY INC",
-      "weight": 2.4225400168,
+      "weight": 2.3623366498,
       "base": 84.98,
       "date": "2026-06-04",
       "peak": 316.43,
-      "end": 164.58,
+      "end": 160.61,
       "gain": 272.36,
-      "dd": -47.99,
-      "ytd": 93.67
+      "dd": -49.24,
+      "ytd": 89
     },
     {
       "ticker": "MPWR",
       "name": "MONOLITHIC POWER SYSTEMS INC",
-      "weight": 2.342322229,
+      "weight": 2.2913771813,
       "base": 906.36,
       "date": "2026-06-03",
       "peak": 1689.89,
-      "end": 1449.62,
+      "end": 1435.27,
       "gain": 86.45,
-      "dd": -14.22,
-      "ytd": 59.94
+      "dd": -15.07,
+      "ytd": 58.36
     },
     {
       "ticker": "NXPI",
       "name": "NXP SEMICONDUCTORS NV",
-      "weight": 2.2350705946,
+      "weight": 2.1770888537,
       "base": 217.06,
       "date": "2026-05-26",
       "peak": 332.67,
-      "end": 269.74,
+      "end": 267.52,
       "gain": 53.26,
-      "dd": -18.92,
-      "ytd": 24.27
-    },
-    {
-      "ticker": "TXN",
-      "name": "TEXAS INSTRUMENTS INC",
-      "weight": 2.2300702829,
-      "base": 173.49,
-      "date": "2026-06-22",
-      "peak": 332.28,
-      "end": 293.7,
-      "gain": 91.53,
-      "dd": -11.61,
-      "ytd": 69.29
+      "dd": -19.58,
+      "ytd": 23.25
     },
     {
       "ticker": "ADI",
       "name": "ANALOG DEVICES INC",
-      "weight": 2.2095936758,
+      "weight": 2.1505485562,
       "base": 271.2,
       "date": "2026-06-22",
       "peak": 445.48,
-      "end": 362.62,
+      "end": 359.32,
       "gain": 64.26,
-      "dd": -18.6,
-      "ytd": 33.71
+      "dd": -19.34,
+      "ytd": 32.49
+    },
+    {
+      "ticker": "TXN",
+      "name": "TEXAS INSTRUMENTS INC",
+      "weight": 2.147849712,
+      "base": 173.49,
+      "date": "2026-06-22",
+      "peak": 332.28,
+      "end": 293.69,
+      "gain": 91.53,
+      "dd": -11.61,
+      "ytd": 69.28
     }
   ]
 }
