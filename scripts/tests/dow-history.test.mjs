@@ -2,7 +2,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { embedHistory, historyData, renderHistory } from '../dow-history.ts'
+import { dowArchiveLinks, dowQueryTarget } from '../../src/dowArchive.ts'
+import { dowRedirect, embedHistory, historyData, renderHistory } from '../dow-history.ts'
 import { dowHistoryCard } from '../dow-history-card.ts'
 
 const read = path => readFileSync(new URL('../../' + path, import.meta.url), 'utf8')
@@ -127,9 +128,48 @@ test('the Dow card plots every close since 1920 and keeps both TNI marks', () =>
 })
 
 test('the Dow card date, price and return follow the same latest session as the article', () => {
-  const sample = csv.trim().split('\n').filter(line => line === 'Date,Close' || line.slice(0,10) <= '2026-12-15').join('\n')
+  const sample = csv.trim().split(/\r?\n/).filter(line => line === 'Date,Close' || line.slice(0,10) <= '2026-12-15').join('\n')
   const svg = dowHistoryCard(sample, template)
   for (const value of ['Dec 15, 2026', '47,713.51', '−0.73% YTD']) assert.ok(svg.includes(value))
   const next = dowHistoryCard(sample + '\n2026-12-16,48063.29', template)
   for (const value of ['Dec 16, 2026', '48,063.29', '0.00% YTD']) assert.ok(next.includes(value))
+})
+
+test('archived WordPress citations return readers to the right Dow research section',()=>{
+  const path='/100-years-dow-jones-industrial-average-djia-events-history-chart/'
+  assert.equal(dowQueryTarget('/','?p=249'),path)
+  assert.equal(dowQueryTarget('/','?p=249&page=3'),path+'#original-page-3')
+  assert.equal(dowQueryTarget('/','?attachment_id=692'),path+'#original-page-2')
+  assert.equal(dowQueryTarget('/other/','?p=249'),undefined)
+  assert.equal(dowQueryTarget('/','?p=2490'),undefined)
+  assert.equal(dowRedirect('not-a-chart'),undefined)
+  for (const [slug,anchor] of dowArchiveLinks) {
+    assert.equal(template.split('id="'+anchor+'"').length,2)
+    assert.ok(dowRedirect(slug).includes('url='+path+'#'+anchor+'"'))
+  }
+  for(const [,link] of template.matchAll(/href="(\/wp-content\/uploads\/[^"]+)"/g))
+    assert.ok(readFileSync(new URL('../../public'+link,import.meta.url)).length>100)
+  const pages={'dow-jones-history-1920-to-1940-r43':2,2:2,3:3,4:4}
+  for (const [legacy,page] of Object.entries(pages)){
+    const redirect=dowRedirect(legacy)
+    const target=path+'#original-page-'+page
+    assert.ok(redirect.includes('<link rel="canonical" href="https://tradingninvestment.com'+path+'">'))
+    assert.ok(redirect.includes('http-equiv="refresh" content="0; url='+target+'"'))
+    assert.ok(redirect.includes('<a href="'+target+'">'))
+    assert.equal(template.split('id="original-page-'+page+'"').length,2)
+  }
+  assert.ok(template.split('id="original-page-2"')[1].split('</section>')[0].includes('Dow-Jones-History-1920-to-1940.jpg'))
+  assert.equal(template.match(/href="\/spy-return-drawdown-recovery\/#spy-recovery-study"/g)?.length,1)
+  assert.ok(!embedHistory(template).includes('spy-return-drawdown-recovery'))
+})
+
+test('every archived chart has a local source and reserves space before loading',()=>{
+  const images=Array.from(template.matchAll(/<img\b[^>]*>/g),m=>m[0])
+  assert.ok(images.length>=9)
+  for(const tag of images){
+    assert.match(tag,/width="[1-9]\d*"/)
+    assert.match(tag,/height="[1-9]\d*"/)
+    const src=tag.match(/src="(\/[^"]+)"/)[1]
+    assert.ok(readFileSync(new URL('../../public'+src,import.meta.url)).length>100)
+  }
 })
