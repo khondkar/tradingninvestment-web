@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2026-12-25T03:11:27.564Z",
-  "as_of": "2026-12-24",
+  "generated_at_utc": "2026-12-25T17:49:23.467Z",
+  "as_of": "2026-12-25",
   "history_start": "2026-11-11",
-  "through": "2027-01-28",
+  "through": "2027-01-29",
   "earnings": [
     {
       "ticker": "JPM",
@@ -2914,6 +2914,150 @@
       "actual_eps": null,
       "surprise": null,
       "analysts": 5
+    },
+    {
+      "ticker": "AON",
+      "company": "Aon plc",
+      "sector": "Financials",
+      "report_date": "2027-01-29",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 4.71,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 10
+    },
+    {
+      "ticker": "APD",
+      "company": "Air Products",
+      "sector": "Materials",
+      "report_date": "2027-01-29",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 3.44,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "AXP",
+      "company": "American Express",
+      "sector": "Financials",
+      "report_date": "2027-01-29",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 4.3,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "BEN",
+      "company": "Franklin Resources",
+      "sector": "Financials",
+      "report_date": "2027-01-29",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.74,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 4
+    },
+    {
+      "ticker": "CHD",
+      "company": "Church & Dwight",
+      "sector": "Consumer Staples",
+      "report_date": "2027-01-29",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.01,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
+    },
+    {
+      "ticker": "CHTR",
+      "company": "Charter Communications",
+      "sector": "Communication Services",
+      "report_date": "2027-01-29",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 9.06,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "CL",
+      "company": "Colgate-Palmolive",
+      "sector": "Consumer Staples",
+      "report_date": "2027-01-29",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.98,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
+    },
+    {
+      "ticker": "CVX",
+      "company": "Chevron Corporation",
+      "sector": "Energy",
+      "report_date": "2027-01-29",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 5.42,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "LYB",
+      "company": "LyondellBasell",
+      "sector": "Materials",
+      "report_date": "2027-01-29",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.02,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "REGN",
+      "company": "Regeneron Pharmaceuticals",
+      "sector": "Health Care",
+      "report_date": "2027-01-29",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 24.07,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 5
+    },
+    {
+      "ticker": "VZ",
+      "company": "Verizon",
+      "sector": "Communication Services",
+      "report_date": "2027-01-29",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.16,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
+    },
+    {
+      "ticker": "XOM",
+      "company": "ExxonMobil",
+      "sector": "Energy",
+      "report_date": "2027-01-29",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 3.97,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
     }
   ]
 }
