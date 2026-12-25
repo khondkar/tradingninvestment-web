@@ -23,7 +23,7 @@ export default function Fan({plan,years,block,seed,result,notes,profile}){
  const i=Math.min(last,at??last),now=points[i]
  const readout=[now.label,...['Median','10th','90th','Invested'].map((label,k)=>label+' '+money(now.values[k]))].join(' · ')
  const file='TNI-'+(plan.mix[0]===100?symbol:'portfolio')+'-monte-carlo-'+years+'-year'
- const embedSource=fixed?site+meta.src:src
+ const embedSource=fixed?new URL(meta.src,site).href:src
  const snippet='<figure style="margin:0"><a href="'+article+'"><img src="'+embedSource+'" width="2160" height="1398" alt="'+alt+'" style="display:block;width:100%;height:auto"></a><figcaption>Source: <a href="'+article+'">TradingNInvestment · '+symbol+' Monte Carlo simulation</a></figcaption></figure>'
  async function copy(){
   try{await navigator.clipboard.writeText(snippet);setStatus('Copied')}
@@ -43,7 +43,7 @@ export default function Fan({plan,years,block,seed,result,notes,profile}){
    ...points.map(({values:v,quartiles:q},m)=>[m,...[v[1],q[0],v[0],q[1],v[2],v[3]].map(n=>+n.toFixed(6)),m?'':notes])],slug)
   return 'data:text/csv;charset=utf-8,'+encodeURIComponent(data)
  },[result,notes])
- return <figure className="mc-figure" data-tni-chart="Monte Carlo portfolio paths">
+ return <figure className="mc-figure" data-no-chart-share={symbol==='QQQ'?'':undefined} data-tni-chart="Monte Carlo portfolio paths">
   <div className="mc-plot">
    <img onLoad={preparePng} src={src} alt={alt} width="2160" height="1398"/>
    <div className="mc-hit" onPointerMove={e=>{

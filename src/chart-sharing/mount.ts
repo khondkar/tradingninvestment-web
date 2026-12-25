@@ -140,7 +140,7 @@ export function installChartSharing() {
     if (e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey ||
         !(e.target instanceof Element)) return
     const a=e.target.closest<HTMLAnchorElement>('a[download][href^="/images/"]')
-    if (!a || !/\.(png|jpe?g|webp)$/i.test(a.pathname) || a.origin!==location.origin) return
+    if (!a || a.closest('[data-no-chart-share]') || !/\.(png|jpe?g|webp)$/i.test(a.pathname) || a.origin!==location.origin) return
     e.preventDefault()
     if (a.hasAttribute('aria-busy')) return
     const poster=new Image()

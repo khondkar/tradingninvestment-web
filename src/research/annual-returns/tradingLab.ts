@@ -89,7 +89,12 @@ export function tradingRanges(rows:[string,number][],csv:string):Range[] {
   })
 }
 
-export function outcomes(prices:number[], signals:Signal[], eligible:number, sessions:number, stop?:Stop, target?:Target) {
+export function outcomes(prices:number[], signals:Signal[], eligible:number, sessions:number, stop?:Stop, target?:Target, slippageBps=0) {
+  if(!Number.isFinite(slippageBps)||slippageBps<0||slippageBps>=10000)throw new RangeError('Invalid slippage per side')
+  // Keep signals and exit triggers on the observed prices. Apply adverse execution
+  // to both fills, including gap exits and the buy-and-hold comparison.
+  const impact=slippageBps/10000
+  const net=(buy:number,sell:number)=>100*(sell*(1-impact)/(buy*(1+impact))-1)
   if(!Number.isInteger(sessions) || sessions<1) throw new RangeError('Invalid horizon')
   for(const rule of [stop,target]){
     if(rule && (rule.ranges.length!==prices.length || !Number.isFinite(rule.value) || rule.value<=0 ||
@@ -99,7 +104,7 @@ export function outcomes(prices:number[], signals:Signal[], eligible:number, ses
   const ranges=stop?.ranges??target?.ranges
   function result(i:number){
     const entry=i+1, end=entry+sessions, price=prices[entry]
-    const unprotected=end<prices.length ? 100*(prices[end]/price-1) : null
+    const unprotected=end<prices.length ? net(price,prices[end]) : null
     const level=stop && entry<prices.length ? price-(stop.type==='percent'?
       price*stop.value/100 : stop.ranges[i].atr*stop.value) : null
     const goal=!target||entry>=prices.length ? null : target.type==='price'?target.value :
@@ -119,7 +124,7 @@ export function outcomes(prices:number[], signals:Signal[], eligible:number, ses
         const ambiguous=down&&up&&open>level!&&open<goal!
         const threshold=stopped?level!:goal!
         const fill=stopped?Math.min(open,threshold):Math.max(open,threshold)
-        return {...base,exit:j,fill,stopped,reached:!stopped,ambiguous,gap:fill!==threshold,change:100*(fill/price-1)}
+        return {...base,exit:j,fill,stopped,reached:!stopped,ambiguous,gap:fill!==threshold,change:net(price,fill)}
       }
     }
     return {...base,exit:unprotected===null?null:end,fill:prices[end]??null,change:unprotected}
@@ -143,6 +148,7 @@ export function outcomes(prices:number[], signals:Signal[], eligible:number, ses
     targets:complete.filter(e=>e.reached).length,
     ambiguous:complete.filter(e=>e.ambiguous).length,
     mean:n?returns.reduce((a,b)=>a+b,0)/n:null,
+    holdWins:complete.filter(e=>e.unprotected!>0).length,
     noStopMean:n?complete.reduce((sum,e)=>sum+e.unprotected!,0)/n:null,
     hits:complete.filter(e=>e.stopped).length,
     median:n ? (returns[Math.floor((n-1)/2)]+returns[Math.floor(n/2)])/2 : null,

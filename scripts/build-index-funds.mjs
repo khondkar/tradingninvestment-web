@@ -1,0 +1,32 @@
+import fs from 'node:fs'
+import {gunzipSync} from 'node:zlib'
+import assert from 'node:assert/strict'
+import {investmentOutcome} from '../src/pages/sectors/investment.mjs'
+
+// These research snapshots are intentionally dated. The top quote reads the
+// newer verified article price series independently of the adjusted study.
+const path='src/pages/sectors/'
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
+const write=(p,value)=>fs.writeFileSync(path+'indexdata/'+p+'.json',JSON.stringify(value))
+fs.mkdirSync(path+'indexdata/years',{recursive:true})
+for(const publication of read(path+'index-funds.json')){
+  const {symbol,slug,title,description}=publication
+  const key=symbol.toLowerCase()
+  const archive=fs.readFileSync('scripts/data/index-funds/'+symbol+'.json.gz.b64','utf8')
+  const data=JSON.parse(gunzipSync(Buffer.from(archive,'base64')))
+  assert.equal(data.profile.symbol,symbol)
+  assert.equal(data.profile.slug,slug)
+  data.profile.title=title
+  const {history}=data
+  const expected=investmentOutcome(history,10000,2016,2025)[1].balance
+  assert(description.includes('$'+Math.round(expected).toLocaleString('en-US')),symbol+' calculator and metadata must agree')
+  const spy=investmentOutcome(history.map(row=>({...row,rates:row.spyRates})),10000,2016,2025)[1].balance
+  assert(description.includes('$'+Math.round(spy).toLocaleString('en-US')), 'SPY calculator and metadata must agree')
+  assert(history.every(row=>row.spyRates.length===3&&row.spyRates.every(Number.isFinite)))
+  assert.equal(data[symbol].at(-1)[0],history.at(-1).through[1])
+  for(const image of [data.image,data.charts.mc.src])assert(fs.existsSync('public'+image),image)
+  write(key,data)
+  write('years/'+key,{symbol,slug,name:publication.name,history})
+}
+const {library}=read('public/data/portfolio-lab/index.json')
+write('tickers',Object.keys(library).filter(t=>t!=='CASH').sort())

@@ -8,3 +8,5 @@ export const sectorEntries=fs.readdirSync(dir).filter(f=>/^xl[a-z]+\.json$/.test
 export const sectorPublications=sectorEntries.map(e=>e.publication)
 
 export const dowStocks=JSON.parse(fs.readFileSync(new URL('../dow-catalog.json',dir),'utf8'))
+
+export const indexFunds=JSON.parse(fs.readFileSync(new URL('../index-funds.json',dir),'utf8'))

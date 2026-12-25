@@ -22,13 +22,18 @@ function values(metrics:RiskMetrics) {
 const csvValue = (n:number | null) => n == null ? '' : +n.toFixed(8)
 
 type Props = PeriodProps & {
+  comparisonTools?:{
+    controls:ReactNode
+    lines:{ticker:string,color:string,points:RiskPoint[]}[]
+    render:(items:{ticker:string,color:string,metrics:RiskMetrics}[])=>ReactNode
+  }
   investment?:{begin:string,through:string,partial:boolean}
   points:RiskPoint[], ytd:boolean, asset:string, prefix:string, page?:string,
   treasuryThrough:string, source:ReactNode, comparison:ReactNode, children?:ReactNode,
   basis:'price'|'total', note:string
   sinceListing?:boolean, overview?:ReactNode, heading?:string, rollingNote?:(days:number)=>ReactNode
 }
-export default function MarketRiskPanel({investment,points,range,setRange,ranges,ytd,asset,prefix,page,treasuryThrough,source,comparison,children,basis,note,overview,heading,rollingNote,sinceListing=false}:Props) {
+export default function MarketRiskPanel({investment,points,range,setRange,ranges,ytd,asset,prefix,page,treasuryThrough,source,comparison,children,basis,note,overview,heading,rollingNote,sinceListing=false,comparisonTools}:Props) {
   const [window, setWindow] = useState(sinceListing ? 5 : 63)
   const price = basis === 'price'
   const [useDates,selectDates]=useState(Boolean(investment))
@@ -45,17 +50,25 @@ export default function MarketRiskPanel({investment,points,range,setRange,ranges
     return years
   },[points,sourceRows,selected,ytd,sinceListing])
   const rows = useMemo(()=>selected?sourceRows:selectPairRange(points,range),[selected,sourceRows,points,range])
-  const full = selected ? !selected.partial||selected.through.slice(0,4)!==rows[1].date.slice(0,4) : sinceListing ? Date.parse(rows.at(-1)!.date)-Date.parse(rows[0].date)>=365*86400000 : range !== 'YTD' || !ytd
+  const full = selected ? !selected.partial||selected.through.slice(0,4)!==rows[1].date.slice(0,4) : sinceListing||comparisonTools&&range==='ALL' ? Date.parse(rows.at(-1)!.date)-Date.parse(rows[0].date)>=365*86400000 : range !== 'YTD' || !ytd
   const metrics = useMemo(()=>riskMetrics(rows,full),[rows,full])
   const start = rows[0].date, end = rows.at(-1)!.date
   const rolling = useMemo(()=>rollingVolatility(clipped,window,start),[clipped,window,start])
-  const series = useMemo(()=>[{key:prefix, label:window+'-day volatility', color:'#08715b',
-    values:rolling.map(p=>p.volatility)}],[rolling,window,prefix])
+  const lines=comparisonTools?.lines
+  const items=useMemo(()=>lines?.map(({ticker,color,points:prices},i)=>({
+    ticker,color,metrics:i===0?metrics:riskMetrics(prices.filter(p=>p.date>=start&&p.date<=end),full)
+  })),[lines,metrics,start,end,full])
+  const series = useMemo(()=>lines?lines.map(({ticker,color,points:prices},i)=>({
+    key:ticker,label:ticker,color,values:(i===0?rolling:rollingVolatility(prices.filter(p=>p.date<=end),window,start)).map(p=>p.volatility)
+  })):[{key:prefix, label:window+'-day volatility', color:'#08715b',
+    values:rolling.map(p=>p.volatility)}],[rolling,window,prefix,lines,start,end])
+  const tickers=lines?.map(l=>l.ticker).join(' vs. ')??asset
   const figures = values(metrics)
   const period = selected?'Calculator':range === 'ALL' ? 'All' : range
   const summary = [{label:period,start,end,metrics}, ...history.filter(r=>r.start !== start || r.end !== end)]
   return <section className="dow-adjust-panel soxl-risk" id={prefix+'-risk'} aria-labelledby={prefix+'-risk-title'}>
     <h2 id={prefix+'-risk-title'}>{heading??(asset+' volatility and risk-adjusted returns')}</h2>
+    {comparisonTools?.controls}
     {(!investment||selected)&&children}
     <div className="soxl-choices">
       <strong>{date(start)} – {date(end)}</strong>
@@ -65,10 +78,10 @@ export default function MarketRiskPanel({investment,points,range,setRange,ranges
       </div>:<PeriodPicker label="Risk period" range={range} setRange={setRange} ranges={ranges} />}
     </div>
     {overview??<><p aria-live="polite">{asset} returned <strong>{pct(metrics.total)}</strong> {price ? 'excluding dividends' : 'with distributions reinvested'}. Its maximum drawdown over the same period was <strong>{pct(metrics.drawdown)}</strong>.</p>
-    <dl className="soxl-risk-cards">{measures.map(({key,label,detail},i)=>
-      <div key={key}><dt>{label}</dt><dd>{figures[i]}<small>{detail}</small></dd></div>)}</dl></>}
+    {comparisonTools&&items?comparisonTools.render(items):<dl className="soxl-risk-cards">{measures.map(({key,label,detail},i)=>
+      <div key={key}><dt>{label}</dt><dd>{figures[i]}<small>{detail}</small></dd></div>)}</dl>}</>}
     {metrics.downside == null && <p className="dow-adjust-note">There are too few daily returns or Treasury observations for the rate-based measures.</p>}
-    {(selected?!full:range === 'YTD' && ytd) && <p className="dow-adjust-note">Calmar is available after the year closes.</p>}
+    {!full && <p className="dow-adjust-note">Calmar requires a full year of returns.</p>}
     {metrics.total < 0 && metrics.sharpe != null && metrics.sharpe > 0 &&
       <p className="dow-adjust-note"><strong>Why is the Sharpe ratio positive when {asset} lost money?</strong> It uses the average daily excess return. Large swings can leave that average positive while compounding produces a loss.</p>}
     <div className="soxl-chart-box">
@@ -76,27 +89,30 @@ export default function MarketRiskPanel({investment,points,range,setRange,ranges
         <h3>Rolling annualized volatility</h3>
         <div className={sinceListing?'ar-windows':undefined} role="group" aria-label="Rolling trading days">{(sinceListing?[5,10,21,63,252]:[21,63,252]).map(n=>
           <button key={n} type="button" aria-pressed={n === window}
-            disabled={sinceListing&&points.length<n+2}
+            disabled={Boolean((sinceListing||comparisonTools)&&clipped.length<n+2)}
             title={sinceListing&&points.length<n+2?`A ${n}-day chart needs at least ${n+2} closes`:undefined} onClick={()=>setWindow(n)}>{n} days</button>)}</div>
       </div>
       {rollingNote?.(window)}
-      <SoxlSeries key={basis+range+window} rows={rolling} unsigned series={series} label={asset+' annualized volatility over the trailing '+window+' trading days'} />
+      {rolling.length>=2?<SoxlSeries key={tickers+basis+range+window+start+end} rows={rolling} unsigned series={series} label={tickers+' annualized volatility over the trailing '+window+' trading days'} />:
+        <p className="dow-adjust-note">Too few shared closes for a {window}-day chart. Choose a shorter window or remove a ticker.</p>}
       <p className="dow-adjust-note">Each point uses the previous {window} trading days through that close. {sinceListing&&points.length<254?'Longer windows become available as trading history grows.':'Higher values mean larger swings in either direction.'}</p>
     </div>
-    <SoxlDownloads page={page} filename={asset+(page ? '-'+basis : '')+'-risk-'+start+'-'+end+'-'+window+'d'} report={()=>({
-      title:asset+'   /   Risk and rolling volatility',
+    <SoxlDownloads page={page} filename={(items?.map(i=>i.ticker).join('-')??asset)+(page ? '-'+basis : '')+'-risk-'+start+'-'+end+'-'+window+'d'} report={()=>({
+      title:items?'Risk and rolling volatility':asset+'   /   Risk and rolling volatility',
       subtitle:date(start)+' – '+date(end)+'   /   '+window+' trading days per point   /   '+(price ? 'Price returns' : 'Distributions reinvested'),
-      chart:{dates:rolling.map(p=>p.date), lines:series},
-      table:[['Period','Sharpe','Sortino','Ann. volatility','Downside dev.','Calmar'],...summary.map(r=>[r.label,...values(r.metrics)])],
+      chart:rolling.length>=2?{dates:rolling.map(p=>p.date), lines:series}:undefined,
+      table:[[items?'Ticker':'Period','Sharpe','Sortino','Ann. volatility','Downside dev.','Calmar'],...(items?items.map(r=>[r.ticker,...values(r.metrics)]):summary.map(r=>[r.label,...values(r.metrics)]))],
       widths:[.18,.14,.14,.2,.2,.14],
       note,
     })} data={()=>[
-      ['Date',asset+(price ? ' close' : ' total return level'),'Daily '+basis+' return (%)','Treasury return for interval (%)',window+'-day annualized volatility (%)'],
-      ...rolling.map(p=>[p.date,p.close,csvValue(p.daily*100),csvValue(p.cash == null ? null : p.cash*100),csvValue(p.volatility)]),
+      ['Date',asset+(price ? ' close' : ' total return level'),'Daily '+basis+' return (%)','Treasury return for interval (%)',...series.map(s=>s.key+' '+window+'-day annualized volatility (%)')],
+      ...rolling.map((p,i)=>[p.date,p.close,csvValue(p.daily*100),csvValue(p.cash == null ? null : p.cash*100),...series.map(s=>csvValue(s.values[i]))]),
     ]} tableCsv={()=>[
-      ['Period','Start close','End close',...measures.map(m=>m.label+(percent(m.key) ? ' (%)' : '')),'Total return (%)','Maximum drawdown (%)'],
-      ...summary.map(r=>[r.label,r.start,r.end,...measures.map(m=>csvValue(r.metrics[m.key])),csvValue(r.metrics.total),csvValue(r.metrics.drawdown)]),
+      [...(items?['Ticker']:[]),'Period','Start close','End close',...measures.map(m=>m.label+(percent(m.key) ? ' (%)' : '')),'Total return (%)','Maximum drawdown (%)'],
+      ...(items??[]).map(r=>[r.ticker,period,start,end,...measures.map(m=>csvValue(r.metrics[m.key])),csvValue(r.metrics.total),csvValue(r.metrics.drawdown)]),
+      ...(items?summary.slice(1):summary).map(r=>[...(items?[asset]:[]),r.label,r.start,r.end,...measures.map(m=>csvValue(r.metrics[m.key])),csvValue(r.metrics.total),csvValue(r.metrics.drawdown)]),
     ]} />
+    {history.length===0?<p>Yearly risk requires a prior year-end close.</p>:<>
     <h3>{asset} risk by year</h3>
     <p className="dow-adjust-note">{sinceListing?<>The {history.at(-1)?.label} row covers the first close on {date(points[0].date)} through {date(history.at(-1)!.end)}. This is a partial year.</>:<>The table starts in {history.at(-1)?.label}, the first full year in this series. Each row uses the prior year’s final close as its starting point.</>} Volatility and downside deviation are annualized.</p>
     <div className={sinceListing?'ar-year':undefined}><table aria-label={'Annual '+asset+' risk statistics'}>
@@ -106,6 +122,7 @@ export default function MarketRiskPanel({investment,points,range,setRange,ranges
       </tr>)}</tbody>
     </table></div>
     <p className="dow-adjust-note">A dash marks insufficient data, a zero denominator or a partial year for Calmar.</p>
+    </>}
     <details>
       <summary>How TNI calculates {asset} risk</summary>
       {source}

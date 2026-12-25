@@ -1,3 +1,4 @@
+import {indexFunds} from './sector-catalog.mjs'
 import {generateEmbeds} from './generate-chart-embeds.mjs'
 import fs from "node:fs"
 import path from "node:path"
@@ -208,6 +209,9 @@ for (
     config,
     dataset,
   } = page
+
+  // These existing routes use the interactive fund board and its static research tables.
+  if(indexFunds.some(p=>p.slug===config.slug))continue
 
   for (const field of ['name', 'role', 'bio', 'url']) {
     if (typeof config.author?.[field] !== 'string' || !config.author[field].trim()) {
