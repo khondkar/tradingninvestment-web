@@ -1,55 +1,59 @@
-import { date, decadeSeries, money, quote, start } from './report'
-import { rollingChart, ytd, ytdYear } from './rollingChart'
+import { complete, coverage, date, decadeSeries, nominal, pct, quote, real } from './report'
+import { metrics, rollingChart, ytd, ytdYear } from './rollingChart'
 import { markOnRight, tniMarkSvg } from './tniMark'
 
-// A static, legible preview of the opening view for link unfurlers.
-// Use the same row, bar scale and dated YTD observations as the interactive chart.
+// Reuse the dashboard's complete ten-year paths, including its axes and colors.
+// The three headline statistics cover all complete years. YTD has its own row.
 export function rollingSocial() {
   const chart = rollingChart(decadeSeries, 'all', 'Latest')
-  const mint = '#77e7cd', muted = '#c8dbea'
-  const text = (x: number, y: number, value: string, size: number, color = '#fff',
+  const ink = '#102942', mint = '#006859', muted = '#4e6068', rule = '#dad6c7'
+  const text = (x: number, y: number, value: string, size: number, color = ink,
     weight = 600, anchor = 'start') =>
     `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${value}</text>`
-  const strip = ytd.map((item, i) => {
-    const x = 228 + i * 318
-    return text(x, 55, item.title.split(' ')[0], 22, muted) +
-      text(x+73, 56, item.text, 27, item.color, 700) + text(x+201, 54, item.day, 18, muted, 500)
-  }).join('')
-  const cards = chart.comparison.map((item,i) => {
+  const cards = [
+    {title: 'Compound return', rate: nominal.cagr, detail: 'Dividends reinvested', color: metrics[1].color},
+    {title: 'After inflation', rate: real.cagr, detail: 'Real compound return', color: metrics[2].color},
+    {title: 'Average annual return', rate: nominal.mean, detail: 'Arithmetic mean', color: ink},
+  ].map(({title, rate, detail, color}, i) => {
     const x = 40 + i * 378
-    return `<rect x="${x}" y="198" width="364" height="136" rx="14" fill="#183853"/>` +
-      text(x+19, 232, item.title, 24, '#fff', 700) +
-      text(x+19, 283, item.balance, 43, item.color, 750) +
-      text(x+345, 281, item.rate + '/yr', 20, muted, 600, 'end') +
-      text(x+19, 315, item.detail, 20, muted, 500)
+    return `<rect x="${x}" y="134" width="364" height="148" rx="15" stroke="${rule}" fill="#fffdf7"/>` +
+      text(x + 21, 168, title, 23, ink, 700) +
+      text(x + 19, 230, pct(rate), 62, color, 700) +
+      text(x + 21, 263, detail, 21, muted, 500)
   }).join('')
-  const y = (v: number) => 395 + chart.y(v) * 130
+  const legend = metrics.map((item, i) => {
+    const x = [638, 817, 1050][i]
+    return `<path d="M${x} 320 h29" stroke="${item.color}" stroke-width="5" stroke-linecap="round"/>` +
+      text(x + 39, 327, ['Price only', 'With dividends', 'Real'][i], 18, item.color, 700)
+  }).join('')
+  const y = (v: number) => 355 + chart.y(v) * 138
   const grid = chart.ticks.map(v =>
-    `<path d="M106 ${y(v)} H1157" stroke="${v ? '#32516c' : '#9fb8d0'}"/>` +
-    text(94, y(v) + 6, v + '%', 16, muted, 500, 'end')
+    `<path d="M102 ${y(v)} H1156" stroke="${v ? rule : '#87948c'}" stroke-width="${v ? 1 : 1.5}"/>` +
+    text(88, y(v) + 6, v + '%', 17, muted, 500, 'end')
   ).join('')
-  const bars = chart.bars.map(b =>
-    `<rect x="${106 + b.left*1051}" y="${395 + b.top*130}" width="${b.width*1051}" height="${b.height*130}" fill="${b.fill}"/>`
+  const lines = chart.lines.map(line =>
+    `<polyline points="${line.points}" transform="translate(102 355) scale(1.054 1.38)" stroke="${line.color}" stroke-width="${line.key === chart.focus.key ? 2.6 : 1.7}" stroke-linejoin="round" fill="none"/>`
   ).join('')
   const labels = [0,1,2,3,4,5,6].map(n => {
     const i = Math.round(n * chart.last / 6)
-    return text(106 + 1051 * chart.x(i), 551, String(chart.yearAt(i)), 17, muted, 500, n === 0 ? 'start' : n === 6 ? 'end' : 'middle')
+    return text(102 + 1054 * chart.x(i), 521, String(chart.yearAt(i)), 18, muted, 500, n === 0 ? 'start' : n === 6 ? 'end' : 'middle')
   }).join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="DejaVu Sans,Arial,sans-serif">
-    <rect width="1200" height="630" fill="#0b233d"/>
-    <rect x="40" y="17" width="1120" height="58" rx="12" fill="#17334e"/>
-    ${text(60,43,ytdYear + ' YTD',22,mint,700)}
-    ${text(60,65,date(quote.date),16,muted)}${strip}
-    ${text(40,133,'What if you invested $10,000 for 10 years?',45,'#fff',700)}
-    ${text(42,174,'U.S. stocks   /   ' + chart.label(chart.index),26,mint,700)}
-    ${text(1158,174,'Reinvested dividends added ' + money(chart.dividends.at(-1)!.gap),24,muted,600,'end')}
+  const strip = ytd.map((item, i) => {
+    const x = 226 + i * 315
+    return text(x, 587, item.title.split(' ')[0], 21, muted) +
+      text(x + 70, 588, item.text, 26, item.color, 700) + text(x + 198, 586, item.day, 18, muted, 500)
+  }).join('')
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Arial,Liberation Sans,DejaVu Sans,sans-serif">
+    <rect width="1200" height="630" fill="#fbf7ec"/>
+    ${tniMarkSvg(40, 24, 48, 1, ink)}
+    ${text(100,47,'TradingNInvestment',22,mint,700)}
+    ${text(1158,46,complete.length + ' complete years   ·   Updated ' + date(quote.date),20,muted,500,'end')}
+    ${text(38,108,'Average U.S. stock market return',45,ink,700)}
+    ${text(1158,106,coverage,34,mint,700,'end')}
     ${cards}
-    ${text(42,373,'Annualized 10-year returns by start year',22,'#fff',700)}
-    ${text(1158,373,decadeSeries.length+' periods since '+start,20,muted,500,'end')}
-    ${grid}${tniMarkSvg(markOnRight(chart) ? 1095 : 118, 400, 44)}${bars}${labels}
-    <path d="M40 572 H1160" stroke="#42607a"/>
-    ${tniMarkSvg(41, 583, 50, 1)}
-    ${text(106,608,'/   TradingNInvestment.com',22,mint,700)}
-    ${text(1158,608,'U.S. STOCK MARKET RETURNS',18,muted,700,'end')}
+    ${text(40,328,'Annualized 10-year returns by start year',24,ink,700)}${legend}
+    ${grid}${tniMarkSvg(markOnRight(chart) ? 1095 : 114, 363, 44, .5, ink)}${lines}${labels}
+    <rect x="40" y="546" width="1120" height="65" rx="13" fill="#f0ebdb"/>
+    ${text(59,587,ytdYear + ' YTD',23,mint,700)}${strip}
   </svg>`
 }

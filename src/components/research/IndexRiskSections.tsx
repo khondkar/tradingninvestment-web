@@ -22,8 +22,9 @@ const days = (start: string, end: string) => (Date.parse(end) - Date.parse(start
 const formatDay = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' })
 export const date = (iso: string) => formatDay.format(new Date(iso))
 const number = (value: number) => Math.abs(value)>99.995 && Math.abs(value)<100 ? value.toFixed(5) : value.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })
+const isIndex = (prefix: string) => ['dow', 'nasdaq', 'sp500'].includes(prefix)
 const closingPrice = (prefix: string, value: number) =>
-  prefix === 'dow' || prefix === 'nasdaq' ? number(value) : '$' + value.toFixed(value < 1 ? 4 : 2)
+  isIndex(prefix) ? number(value) : '$' + value.toFixed(value < 1 ? 4 : 2)
 const percent = (value: number) => number(value) + '%'
 const duration = (count: number) => count.toLocaleString('en-US') + (count === 1 ? ' day' : ' days')
 
@@ -72,7 +73,7 @@ export function IndexDrawdown({risk, prefix, name, shortName, basis, downloads}:
         {risk.windows.map(({ years }) => <option key={years} value={years}>{years} {years === 1 ? 'year' : 'years'}</option>)}
         <option value="all">Since {since}</option>
       </select></label>} />
-    <ChartEmbedAction asset={prefix} chart="drawdown"/>
+    {prefix !== 'sp500' && <ChartEmbedAction asset={prefix} chart="drawdown"/>}
     {downloads?.(selected)}
     <div className="dow-adjust-stats">
       <StatCard label={period === 'all' ? 'Deepest drawdown since ' + since : `Deepest in ${period}-year view`} value={percent(deepest[2])} detail={date(deepest[0]) + ' close'} />
@@ -96,7 +97,7 @@ export function IndexRecovery({risk, prefix, shortName, basis, downloads}: Props
   const end = e.recovery ?? risk.through
   const data = points.filter(([iso]) => iso >= e.peak && iso <= end)
   return <section id={prefix + "-recovery"} className="dow-adjust-panel" aria-labelledby={prefix + "-recovery-title"}>
-    <h2 id={prefix + "-recovery-title"}>How long did {prefix === 'dow' || prefix === 'nasdaq' ? 'the ' : ''}{shortName} take to recover?</h2>
+    <h2 id={prefix + "-recovery-title"}>How long did {isIndex(prefix) ? 'the ' : ''}{shortName} take to recover?</h2>
     <p>Recovery starts with a closing peak and ends on the first close back at or above that level. Select a decline to see how long the fall lasted and how much longer it took to regain the high. All durations use calendar days.</p>
     <RiskChart data={data} base={e.peakClose} shareOfPeak={prefix !== 'dow'}
       title={prefix !== 'dow' ? shortName + ' close as a percentage of its peak' : 'Value of $100 invested at the peak'} control={
@@ -110,7 +111,7 @@ export function IndexRecovery({risk, prefix, shortName, basis, downloads}: Props
       <StatCard label={e.recovery ? 'Trough to recovery' : 'Since the trough'} value={duration(days(e.trough, end))} detail={e.recovery ? 'Recovered ' + date(end) : 'Ongoing through ' + date(end)} />
       <StatCard label={e.recovery ? 'Total time to recover' : 'Time below peak so far'} value={duration(days(e.peak, end))} detail={date(e.peak) + ' to ' + date(end)} />
     </div>
-    <div className="dow-adjust-table"><table><caption>{prefix === 'dow' || prefix === 'nasdaq' ? 'Closing index levels' : 'Split-adjusted closing prices'} for the selected decline</caption>
+    <div className="dow-adjust-table"><table><caption>{isIndex(prefix) ? 'Closing index levels' : 'Split-adjusted closing prices'} for the selected decline</caption>
       <thead><tr><th scope="col">Milestone</th><th scope="col">Date</th><th scope="col">{shortName} close</th></tr></thead>
       <tbody><tr><th scope="row">Peak</th><td>{date(e.peak)}</td><td>{closingPrice(prefix, e.peakClose)}</td></tr>
         <tr><th scope="row">Trough</th><td>{date(e.trough)}</td><td>{closingPrice(prefix, e.troughClose)}</td></tr>

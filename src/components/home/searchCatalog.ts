@@ -1,4 +1,4 @@
-import {isSectorFund} from '../../research/sectorSymbol'
+import {isSectorFund,isDowBoard,isIndexFundBoard} from '../../research/sectorSymbol'
 import { researchHubs, researchItems } from '../../research/discovery'
 import trading from '../trading/routes.json'
 import funded from '../trading/funded-routes.json'
@@ -20,7 +20,7 @@ const shortcuts: Destination[] = [
   {title: 'ETFs', path: '/research/etfs/', aliases: ['funds', 'etf']},
   {title: 'Prediction Lab', path: 'https://app.tradingninvestment.com/prediction-lab', aliases: ['predictionlab','predction lab','predictions','forecast']},
   {title: 'News Agent', path: 'https://app.tradingninvestment.com/live/news', aliases: ['newsagent','news','live market news','tni news agent']},
-  {title: 'TNI App', path: 'https://app.tradingninvestment.com/', aliases: ['app']},
+  {title: 'TNI APP', path: 'https://app.tradingninvestment.com/', aliases: ['app']},
   {title: 'Sign in', path: 'https://app.tradingninvestment.com/sign-in', aliases: ['login', 'log in']},
   {title: 'Trading — Strategies, Patterns & Tools', path: '/trading/', aliases: ['trading']},
   {title: 'Stock Market Today', path: '/stock-market-today/', aliases: ['market', 'market today']},
@@ -57,17 +57,17 @@ export function normalizeQuery(value: string) {
 }
 
 const pages: Destination[] = researchItems.map(item => ({
-  ...item, primary: item.kind === 'annual' || isSectorFund(item.symbol) || item.path === '/ant-stock/' || item.path === '/snxx-etf/',
+  ...item, primary: item.kind === 'annual' || isSectorFund(item.symbol) || isDowBoard(item.symbol) || item.path === '/ant-stock/' || item.path === '/snxx-etf/',
 }))
 const sections: Destination[] = []
 for (const page of pages) {
   if (!page.symbol || !page.primary) continue
-  const board = isSectorFund(page.symbol) || page.path.endsWith('-stock-price-returns-risk-backtests/') ||
+  const board = isIndexFundBoard(page.symbol) || isSectorFund(page.symbol) || page.path.endsWith('-stock-price-returns-risk-backtests/') ||
     page.path === '/tqqq-returns/' || page.path === '/nvda-returns/'
   if (!board && !['ANT','QQQM','SQQQ','SOXL'].includes(page.symbol)) continue
   const labels = ['Risk','Holdings','Compare','Drawdown','Recovery']
-  if (board || page.symbol === 'ANT') labels.push('Calculator',isSectorFund(page.symbol)?'Dividends':'Video')
-  if (isSectorFund(page.symbol) && page.symbol!=='XLF') labels.push('Fundamentals')
+  if (board || page.symbol === 'ANT') labels.push('Calculator',(isSectorFund(page.symbol)||isDowBoard(page.symbol)||isIndexFundBoard(page.symbol))?'Dividends':'Video')
+  if ((isSectorFund(page.symbol)||isDowBoard(page.symbol)||isIndexFundBoard(page.symbol)) && page.symbol!=='XLF') labels.push('Fundamentals')
   if (board) labels.push('Strategy Lab')
   if (board && page.symbol !== 'CAT') labels.push('Trading Lab')
   for (const label of labels) {

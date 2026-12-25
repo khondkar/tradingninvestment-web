@@ -6,6 +6,7 @@ export type ChartView = {
   period: number | 'all'
   mode: Mode
   pick: Selection
+  barsView?: boolean
 }
 
 export function embedView(query: string): ChartView {
@@ -16,7 +17,8 @@ export function embedView(query: string): ChartView {
   const year = Number(params.get(period === 'all' ? 'end' : 'start'))
   const latest = complete.length - (period === 'all' ? 1 : period)
   const index = year - start
-  return { period, mode, pick: Number.isInteger(index) && index >= 0 && index < latest ? index : 'Latest' }
+  const view = params.get('plot') === 'bars' ? { barsView: true } : {}
+  return { period, mode, ...view, pick: Number.isInteger(index) && index >= 0 && index < latest ? index : 'Latest' }
 }
 
 export function embedInfo(chart: RollingChart) {
@@ -24,6 +26,7 @@ export function embedInfo(chart: RollingChart) {
   url.searchParams.set('years', chart.full ? 'all' : String(chart.length))
   url.searchParams.set(chart.full ? 'end' : 'start', String(chart.yearAt(chart.index)))
   if (chart.mode !== 'all') url.searchParams.set('view', chart.mode)
+  if (chart.barsView) url.searchParams.set('plot', 'bars')
   const title = 'U.S. stock market returns, ' + chart.label(chart.index) + ' | TradingNInvestment'
   const src = url.href.replaceAll('&', '&amp;')
   // A publisher's article column can be much narrower than the browser.
@@ -31,5 +34,5 @@ export function embedInfo(chart: RollingChart) {
   const code = `<div style="container-type:inline-size">
   <iframe src="${src}" title="${title}" width="100%" height="1200" style="display:block;width:100%;height:clamp(995px, 1450px - 37cqw, 1200px);border:0" loading="lazy"></iframe>
 </div>`
-  return { href: url.href, code }
+  return { href: url.href, code, article: pageUrl + url.search + '#rolling-returns', title }
 }

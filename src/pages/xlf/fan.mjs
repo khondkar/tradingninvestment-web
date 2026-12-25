@@ -30,7 +30,7 @@ export function drawFan(opts,logo,log=false){
  const dot=(u,v,r,col)=>{s+='<circle cx="'+u+'" cy="'+v+'" r="'+r+'" fill="'+col+'" stroke="'+cream+'" stroke-width="3"/>'}
  const fill=(a,b,col)=>{s+='<polygon fill="'+col+'" points="'+path(a).concat(path(b).reverse()).join(' ')+'"/>'}
  const curve=(j,color,width,dash='none')=>{s+='<polyline fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+dash+'" points="'+path(d=>d.values[j]).join(' ')+'"/>'}
- txt(62,55,plan.mix[0]===100?(opts.sector??'Financial').toUpperCase()+' SELECT SECTOR SPDR ETF':'PORTFOLIO RESEARCH',22,sea,700,'start','Arial, sans-serif','letter-spacing="2.1"')
+ txt(62,55,plan.mix[0]===100?(opts.sector??'Financial').toUpperCase()+(opts.stock?' / STOCK RESEARCH':' SELECT SECTOR SPDR ETF'):'PORTFOLIO RESEARCH',22,sea,700,'start','Arial, sans-serif','letter-spacing="2.1"')
  if(logo)s+='<g transform="translate(1094 23) scale(.66667)">'+logo+'</g>'
  txt(1378,55,'TradingNInvestment',24,ink,700,'end')
  line(62,82,1378,82)

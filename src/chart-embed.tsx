@@ -1,5 +1,5 @@
 import {loadSector} from './pages/sectors/loader'
-import {isSectorFund} from './research/sectorSymbol'
+import {isSectorFund,isDowBoard,isIndexFundBoard} from './research/sectorSymbol'
 import {createRoot} from 'react-dom/client'
 import {publishedAnnualReturnsResearchRegistry} from './research/annual-returns/registry'
 import {loadResearchData,getStockResearchData} from './performance/researchData'
@@ -25,7 +25,7 @@ async function comparison(key:string) {
 
 async function renderChart(key:string,slug:string,id:string) {
   if(key==='xlf') return (await import('./pages/xlf/Page.jsx')).xlfEmbed(id)
-  if(isSectorFund(key.toUpperCase()))return (await loadSector(key)).embed(id)
+  if(isIndexFundBoard(key.toUpperCase())||isSectorFund(key.toUpperCase())||isDowBoard(key.toUpperCase()))return (await loadSector(key)).embed(id)
   const config = publishedAnnualReturnsResearchRegistry.find(row=>row.config.slug===slug)?.config
   if(!config) throw Error('Unknown article')
   if(id==='price') return (await import('./PriceEmbed')).priceEmbed(key,config.symbol)

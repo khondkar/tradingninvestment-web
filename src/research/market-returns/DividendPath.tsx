@@ -16,8 +16,8 @@ export default function DividendPath({ chart }: { chart: RollingChart }) {
     </div>
     <div className="mr-gap-chart">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d={path + ' L100,100 Z'} fill="#57dcbc" opacity=".14" />
-        <path d={path} fill="none" stroke="#57dcbc" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <path d={path + ' L100,100 Z'} fill="#00735e" opacity=".14" />
+        <path d={path} fill="none" stroke="#00735e" strokeWidth="2" vectorEffect="non-scaling-stroke" />
       </svg>
       <i style={{left: 100*(active+1)/length+'%', top:100*gapY(row.gap)+'%'}} />
       <div><span>Jan {dividends[0].year}</span><span>Dec {dividends[length-1].year}</span></div>

@@ -1,0 +1,16 @@
+.ix-split{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:17px 2px 12px}.ix-split b{font-size:clamp(18px,2.1vw,24px);display:block;color:#006651;overflow-wrap:anywhere}.ix-split span{font-size:14px;color:#455e68}.ix-bar{height:9px;overflow:hidden;border-radius:6px;background:#dcd8cd}.ix-bar i{display:block;height:100%;background:#087561}.ix-fund .tni-invest .ti-help{font-size:14px}.ix-fund #board .tq-scroll table{font-variant-numeric:tabular-nums}@media(max-width:560px){.ix-split{grid-template-columns:1fr 1fr}.ix-split div:last-child{grid-column:1/-1}}
+
+/* The existing AVGO hints, wrapped within the horizontal fund menu. */
+.ix-fund #board .x-tabs .tq-nav a{min-height:60px;padding:4px 6px}
+.ix-fund #board .x-tabs .tq-nav .tq-tab-label{white-space:normal;max-width:115px}
+.ix-fund #board .x-tabs .tq-nav .tq-tab-label small{text-wrap:balance}
+@container xlf-tabs (max-width:955px){
+ .ix-fund #board .x-tabs .tq-nav a{padding-inline:2px}
+ .ix-fund #board .x-tabs .tq-nav .tq-tab-label small{font-size:10px}
+}
+@container xlf-tabs (min-width:956px){
+ .ix-fund #board .x-tabs .tq-nav a{min-width:0;flex-basis:auto}
+ .ix-fund #board .x-tabs .tq-nav a:has(.tq-tab-label){flex-shrink:1;min-width:92px}
+}
+
+@media(max-width:650px){.ix-fund .tni-trade-settings .ix-execution{grid-column:1/-1}}

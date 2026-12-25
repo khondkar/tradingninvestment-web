@@ -1,13 +1,13 @@
-import {sectorPublications} from './sector-catalog.mjs'
+import {sectorPublications,dowStocks,indexFunds} from './sector-catalog.mjs'
 import {readFileSync, mkdirSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 
 export function generateEmbeds(out='dist') {
   const catalog=JSON.parse(readFileSync('src/research/embedCatalog.json','utf8'))
-  for(const {symbol,slug} of sectorPublications){
+  for(const {symbol,slug} of [...sectorPublications,...dowStocks,...indexFunds]){
     const key=symbol.toLowerCase()
     catalog.pages[slug]=key
-    catalog[key]=catalog.xlf
+    catalog[key]=(key==='qqq'||key==='xlv')?[...catalog.xlf,'annual','compare']:catalog.xlf
   }
   const manifest=JSON.parse(readFileSync(join(out,'.vite/manifest.json'),'utf8'))
   const entry='src/chart-embed.tsx'
@@ -27,7 +27,7 @@ export function generateEmbeds(out='dist') {
     const name=key==='sp500'?'S&P 500':key==='nasdaq'?'Nasdaq Composite':key.toUpperCase()
     for(const id of catalog[key]??catalog.stock){
       if(id==='study') continue // The original branded graphic embeds directly as a linked image.
-      const title=(name+' · '+catalog.titles[id]).replaceAll('&','&amp;')
+      const title=(name+' · '+(id==='compare'?'Stock and ETF comparison':catalog.titles[id])).replaceAll('&','&amp;')
       const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>${title} | TradingNInvestment</title>
 ${css}
@@ -68,6 +68,8 @@ html,body{height:100%;margin:0;display:block;background:white;color:#10233f}
       const dir=join(out,'embed',slug,id)
       mkdirSync(dir,{recursive:true})
       writeFileSync(join(dir,'index.html'),html)
+      // Previously published iframes use the parent path without a chart suffix.
+      if(key==='qqq' && id==='annual')writeFileSync(join(out,'embed',slug,'index.html'),html)
     }
   }
 }

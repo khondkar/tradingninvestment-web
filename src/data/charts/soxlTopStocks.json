@@ -1,127 +1,127 @@
 {
-  "asOf": "2026-12-22",
-  "through": "2026-12-21",
+  "asOf": "2026-12-24",
+  "through": "2026-12-24",
   "baseline": "2025-12-31",
   "holdings": [
     {
       "ticker": "AVGO",
       "name": "BROADCOM INC",
-      "weight": 4.5719502745,
+      "weight": 5.1274857898,
       "base": 346.1,
       "date": "2026-06-02",
       "peak": 481.57,
-      "end": 399.79,
+      "end": 398.38,
       "gain": 39.14,
-      "dd": -16.98,
-      "ytd": 15.51
+      "dd": -17.27,
+      "ytd": 15.11
     },
     {
       "ticker": "AMD",
       "name": "ADVANCED MICRO DEVICES",
-      "weight": 4.3774277456,
+      "weight": 4.7428035866,
       "base": 214.16,
       "date": "2026-10-06",
       "peak": 649.42,
-      "end": 504.94,
+      "end": 481.1,
       "gain": 203.24,
-      "dd": -22.25,
-      "ytd": 135.78
+      "dd": -25.92,
+      "ytd": 124.65
     },
     {
       "ticker": "MU",
       "name": "MICRON TECHNOLOGY INC",
-      "weight": 4.2980467868,
+      "weight": 4.6473230473,
       "base": 285.41,
       "date": "2026-06-25",
       "peak": 1213.56,
-      "end": 800,
+      "end": 760.19,
       "gain": 325.2,
-      "dd": -34.08,
-      "ytd": 180.3
+      "dd": -37.36,
+      "ytd": 166.35
     },
     {
       "ticker": "INTC",
       "name": "INTEL CORP",
-      "weight": 3.7086628435,
+      "weight": 4.0765275451,
       "base": 36.9,
       "date": "2026-06-22",
       "peak": 140.94,
-      "end": 59.2,
+      "end": 57.07,
       "gain": 281.95,
-      "dd": -58,
-      "ytd": 60.43
+      "dd": -59.51,
+      "ytd": 54.66
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA CORP",
-      "weight": 3.4387014563,
+      "weight": 3.8408033541,
       "base": 186.5,
       "date": "2026-10-06",
       "peak": 239.24,
-      "end": 141.44,
+      "end": 141.83,
       "gain": 28.28,
-      "dd": -40.88,
-      "ytd": -24.16
+      "dd": -40.72,
+      "ytd": -23.95
     },
     {
       "ticker": "MRVL",
       "name": "MARVELL TECHNOLOGY INC",
-      "weight": 2.237642888,
+      "weight": 2.3623366498,
       "base": 84.98,
       "date": "2026-06-04",
       "peak": 316.43,
-      "end": 174.9,
+      "end": 160.61,
       "gain": 272.36,
-      "dd": -44.73,
-      "ytd": 105.81
+      "dd": -49.24,
+      "ytd": 89
     },
     {
       "ticker": "MPWR",
       "name": "MONOLITHIC POWER SYSTEMS INC",
-      "weight": 2.1591532881,
+      "weight": 2.2913771813,
       "base": 906.36,
       "date": "2026-06-03",
       "peak": 1689.89,
-      "end": 1532.54,
+      "end": 1435.27,
       "gain": 86.45,
-      "dd": -9.31,
-      "ytd": 69.09
+      "dd": -15.07,
+      "ytd": 58.36
     },
     {
       "ticker": "NXPI",
       "name": "NXP SEMICONDUCTORS NV",
-      "weight": 1.959179271,
+      "weight": 2.1770888537,
       "base": 217.06,
       "date": "2026-05-26",
       "peak": 332.67,
-      "end": 272.35,
+      "end": 267.52,
       "gain": 53.26,
-      "dd": -18.13,
-      "ytd": 25.47
-    },
-    {
-      "ticker": "TXN",
-      "name": "TEXAS INSTRUMENTS INC",
-      "weight": 1.9492269969,
-      "base": 173.49,
-      "date": "2026-06-22",
-      "peak": 332.28,
-      "end": 299.03,
-      "gain": 91.53,
-      "dd": -10.01,
-      "ytd": 72.36
+      "dd": -19.58,
+      "ytd": 23.25
     },
     {
       "ticker": "ADI",
       "name": "ANALOG DEVICES INC",
-      "weight": 1.9464967137,
+      "weight": 2.1505485562,
       "base": 271.2,
       "date": "2026-06-22",
       "peak": 445.48,
-      "end": 368.22,
+      "end": 359.32,
       "gain": 64.26,
-      "dd": -17.34,
-      "ytd": 35.77
+      "dd": -19.34,
+      "ytd": 32.49
+    },
+    {
+      "ticker": "TXN",
+      "name": "TEXAS INSTRUMENTS INC",
+      "weight": 2.147849712,
+      "base": 173.49,
+      "date": "2026-06-22",
+      "peak": 332.28,
+      "end": 293.69,
+      "gain": 91.53,
+      "dd": -11.61,
+      "ytd": 69.28
     }
   ]
 }

@@ -1,15 +1,15 @@
 import { dividendPath, median, type Measure, type rolling } from './math'
 import { complete, date, latest, money, pct, priceYtd, quote, start } from './report'
 
-export const colors = { Worst: '#ff5961', Best: '#489bff', Latest: '#ffffff' }
+export const colors = { Worst: '#ad3d32', Best: '#006858', Latest: '#163958' }
 export type Shortcut = keyof typeof colors
 export type Selection = Shortcut | number
 export const shortcuts: Shortcut[] = ['Worst', 'Best', 'Latest']
 export type Mode = 'all' | Measure
 export const metrics = [
-  { key: 'price_return', title: 'Price return', detail: 'No dividends', color: '#ffbf69' },
-  { key: 'total_return', title: 'Total return', detail: 'Dividends reinvested', color: '#57dcbc' },
-  { key: 'real_total_return', title: 'Real return', detail: 'Total after inflation', color: '#c4a5ff' },
+  { key: 'price_return', title: 'Price return', detail: 'No dividends', color: '#a35a09' },
+  { key: 'total_return', title: 'Total return', detail: 'Dividends reinvested', color: '#00735e' },
+  { key: 'real_total_return', title: 'Real return', detail: 'After inflation', color: '#465fa4' },
 ] as const
 
 // Individual dates matter when CPI or the total return index lags the price.
@@ -29,7 +29,7 @@ export function compactMoney(value: number) {
   return money(value)
 }
 
-export function rollingChart(series: ReturnType<typeof rolling>, mode: Mode, selection: Selection, full = false) {
+export function rollingChart(series: ReturnType<typeof rolling>, mode: Mode, selection: Selection, full = false, barsView = false) {
   const yearAt = (i: number) => full ? series[i].end : series[i].start
   const shown = metrics.filter(m => mode === 'all' || mode === m.key)
   const focus = mode === 'all' ? metrics[1] : shown[0]
@@ -61,6 +61,12 @@ export function rollingChart(series: ReturnType<typeof rolling>, mode: Mode, sel
       fill: i === index && metric.key === focus.key ? highlight : metric.color,
     }
   }))
+  // Every point uses the same observation and scale as the grouped bars.
+  const lines = barsView ? [] : shown.map(metric => ({
+    ...metric,
+    selectedY: y(current[metric.key]),
+    points: series.map((row, i) => (1000*x(i)).toFixed(2) + ',' + (100*y(row[metric.key])).toFixed(3)).join(' '),
+  })).sort((a, b) => Number(a.key === focus.key) - Number(b.key === focus.key))
   const lossCount = values.filter(v => v < 0).length
   const question = full ? 'What if you invested $10,000 in ' + start + '?' :
     'How often did stocks lose ' + (mode === 'real_total_return' ? 'purchasing power' : 'money') +
@@ -75,7 +81,7 @@ export function rollingChart(series: ReturnType<typeof rolling>, mode: Mode, sel
   const largest = Math.max(1, ...dividends.map(p => p.gap))
   const gapY = (v: number) => 1 - v / largest
   const path = 'M0,100 ' + dividends.map((r, i) => 'L' + (i+1)*100/length + ',' + gapY(r.gap)*100).join(' ')
-  return { full, current, yearAt, length, mode, question, focus, values, last, positions, index, active, highlight, bars,
+  return { full, barsView, lines, current, yearAt, length, mode, question, focus, values, last, positions, index, active, highlight, bars,
     label, x, y, ticks, lossCount, comparison, dividends, path, gapY, median: median(values) }
 }
 

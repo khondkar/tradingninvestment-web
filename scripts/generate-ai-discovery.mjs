@@ -20,6 +20,7 @@ const vite = await createServer({
 
 const industryStudies=[]
 let researchItems
+let marketHistory
 let tqqq, nvda, cat, wmt, retailRace, ba, rebound
 
 try {
@@ -41,7 +42,17 @@ try {
   ;({ catAnnualReturnsConfig: cat } = await vite.ssrLoadModule('/src/research/annual-returns/cat.ts'))
   // Use the article's calculated figures without importing the complete
   // market history into the client-side research directory.
-  const { pageUrl, reportMetadata } = await vite.ssrLoadModule('/src/research/market-returns/report.ts')
+  const { pageUrl, reportMetadata, annualFile, rollingFile, returnQuestions } =
+    await vite.ssrLoadModule('/src/research/market-returns/report.ts')
+  marketHistory = [new URL(pageUrl).pathname, [
+    'Market data updated ' + reportMetadata.updated + '.',
+    ...returnQuestions.map(({ question, answer }) => question + ' ' + answer),
+    'Annual price, total and inflation-adjusted returns ' + pageUrl + '#stock-market-returns-by-year',
+    'Rolling 1, 5, 10, 15, 20 and 30-year loss frequencies ' + pageUrl + '#rolling-loss-history',
+    'Sources and calculation methods ' + pageUrl + '#methodology-sources-verification',
+    'Annual data (CSV) ' + siteOrigin + annualFile,
+    'Complete rolling periods (CSV) ' + siteOrigin + rollingFile,
+  ]]
   researchItems = researchItems.map(item => siteOrigin + item.path === pageUrl
     ? { ...item, title: reportMetadata.title, description: reportMetadata.description }
     : item)
@@ -111,7 +122,8 @@ const wmtReal = walmart.study.real.at(-1)
 const wmtUrl = siteOrigin + wmt.canonicalPath
 const board = generated('nvda-board')
 const { study } = generated('stock-NVDA')
-const strategyPages = new Map([
+const researchDetails = new Map([
+  marketHistory,
   [tqqq.canonicalPath, strategyDetails(tqqq, generated('tqqq-strategy-examples').through, 'TQQQ, QLD, QQQ',
     'Before the fund launched on ' + tqqq.leveragedEtf.inceptionDate + ', results are hypothetical. The pre-2010 model resets 3× Nasdaq-100 exposure daily and accounts for fund expenses and borrowing at the federal funds rate plus a spread.')],
   ...industryStudies.map(({config,profile,story})=>{
@@ -197,7 +209,7 @@ const snapshot = sectorFile('fundamentals.json')
 for (const { symbol, path: route } of sectorPublications) {
   const f = snapshot.funds[symbol]
   const key = symbol.toLowerCase()
-  strategyPages.set(route, [
+  researchDetails.set(route, [
     'Fundamentals: ' + siteOrigin + route + '#' + key + '-fundamentals',
     'State Street (' + snapshot.issuerDate + '): forward P/E ' + f.forwardPE.toFixed(2) +
       'x, P/B ' + f.pb.toFixed(2) + 'x, estimated 3–5 year EPS growth ' + f.growth.toFixed(2) + '%. ' + f.source,
@@ -224,7 +236,7 @@ const full = [
         ? [`Symbol: ${item.symbol}`]
         : []),
       `Description: ${item.description}`,
-      ...(strategyPages.get(item.path) ?? []),
+      ...(researchDetails.get(item.path) ?? []),
       '',
     ],
   ),

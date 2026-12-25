@@ -1,6 +1,22 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+import { createElement } from 'react'
+import { renderToString } from 'react-dom/server'
+import { createServer } from 'vite'
+
+const vite = await createServer({
+  appType: 'custom', logLevel: 'error',
+  server: { middlewareMode: true, hmr: false, watch: null },
+  optimizeDeps: { noDiscovery: true },
+})
+let Navigation
+try {
+  Navigation = (await vite.ssrLoadModule('/src/components/PublicNavigation.tsx')).default
+} finally {
+  await vite.close()
+}
+
 const root = 'dist'
 const manifest = JSON.parse(fs.readFileSync(path.join(root,'.vite/manifest.json'),'utf8'))
 const entry = manifest['src/site-search-entry.tsx']
@@ -25,8 +41,10 @@ function visit(dir) {
     const html = fs.readFileSync(target,'utf8')
     // The homepage opens this same search component from its masthead.
     if (html.includes(script) || html.includes('class="tni-redesign"')) continue
+    const pathname = '/' + path.relative(root,dir).split(path.sep).join('/') + '/'
+    const markup = renderToString(createElement(Navigation, { pathname }))
     fs.writeFileSync(target,html.replace('</head>',styles+script+'</head>')
-      .replace(/<body[^>]*>/i,'$&<aside id="tni-site-search" aria-label="Site search"></aside>'))
+      .replace(/<body[^>]*>/i, tag => tag+'<div id="tni-public-nav">'+markup+'</div>'))
   }
 }
 visit(root)

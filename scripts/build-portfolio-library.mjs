@@ -1,4 +1,4 @@
-import {sectorPublications} from './sector-catalog.mjs'
+import {sectorPublications,dowStocks} from './sector-catalog.mjs'
 import fs from 'node:fs'
 import {parseTreasury, riskSeries} from '../src/research/leveraged-etf/fundRisk.ts'
 
@@ -16,6 +16,10 @@ for(const {symbol} of sectorPublications){
   for(const ticker of [symbol,...data.profile.peers]){
     sectors.set(ticker,data[ticker].map(([day,,value])=>[day,value]))
   }
+}
+for(const {symbol} of dowStocks){
+  const data=JSON.parse(read('../pages/sectors/dow/'+symbol.toLowerCase()+'.json'))
+  sectors.set(symbol,data[symbol].map(([day,,value])=>[day,value]))
 }
 const write=(name,value)=>fs.writeFileSync(new URL(name+'.json',dir),JSON.stringify(value))
 function save(symbol,rows) {

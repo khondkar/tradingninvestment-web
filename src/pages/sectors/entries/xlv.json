@@ -3,12 +3,14 @@
     "symbol": "XLV",
     "name": "Health Care Select Sector SPDR ETF",
     "slug": "xlv-stock-price-return-holdings-and-backtests",
-    "title": "XLV Returns by Year, YTD, Holdings & Backtests",
+    "title": "XLV Returns Since 1999, Holdings, Risk, Recovery & Investment Calculator",
     "path": "/xlv-stock-price-return-holdings-and-backtests/",
-    "publishedAt": "2026-12-23",
-    "description": "Explore XLV holdings and returns since 1998. Compare health care ETFs, test strategies and see how reinvesting distributions shortened recovery by 322 days.",
+    "publishedAt": "2026-12-25",
+    "description": "$10,000 grew to $25,384 in XLV versus $39,466 in SPY with dividends reinvested from 2016 to 2025. Explore health care holdings, risk, recovery and backtests.",
     "image": "/images/social/xlv-322-days.png",
-    "imageAlt": "XLV regained its Dec 10, 2007 peak on Apr 26, 2011 with payouts reinvested, 322 days before its price recovered on Mar 13, 2012."
+    "imageAlt": "XLV regained its Dec 10, 2007 peak on Apr 26, 2011 with payouts reinvested, 322 days before its price recovered on Mar 13, 2012.",
+    "seoTitle": "XLV Returns by Year Since 1999, Holdings & Recovery | TNI",
+    "socialTitle": "How dividends shortened XLV’s recovery by 322 days"
   },
   "notes": {
     "hook": "How much of XLV is in pharmaceuticals and biotechnology?",

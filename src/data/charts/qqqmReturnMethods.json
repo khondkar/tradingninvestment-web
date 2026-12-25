@@ -38,7 +38,7 @@
     {
       "year": 2024,
       "price_return": 24.8665,
-      "total_return": 25.6831,
+      "total_return": 25.6832,
       "is_ytd": false,
       "data_through": "2024-12-31",
       "price_source": "Yahoo Finance QQQM Close",
@@ -57,10 +57,10 @@
     },
     {
       "year": 2026,
-      "price_return": 10.3946,
-      "total_return": 10.9863,
+      "price_return": 10.2681,
+      "total_return": 10.8591,
       "is_ytd": true,
-      "data_through": "2026-12-21",
+      "data_through": "2026-12-23",
       "price_source": "Yahoo Finance QQQM Close",
       "total_return_source": "Yahoo Finance QQQM Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
@@ -88,7 +88,7 @@
       "partial": false,
       "date": "2023-12-29",
       "realPrice": 48.8848,
-      "real": 49.9841,
+      "real": 49.984,
       "inflation": 3.3521
     },
     {
@@ -96,7 +96,7 @@
       "partial": false,
       "date": "2024-12-31",
       "realPrice": 21.3615,
-      "real": 22.1552,
+      "real": 22.1553,
       "inflation": 2.8881
     },
     {
@@ -104,7 +104,7 @@
       "partial": false,
       "date": "2025-12-31",
       "realPrice": 17.0471,
-      "real": 17.7,
+      "real": 17.6999,
       "inflation": 2.6771
     },
     {

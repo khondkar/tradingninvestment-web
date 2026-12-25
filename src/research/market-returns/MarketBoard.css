@@ -1,0 +1,114 @@
+/* Use the sector pages' horizontal rail and controls inside the long-form article. */
+.mr-study .mr-market .tq-board { margin-top:24px; scroll-margin-top:var(--tq-top,112px) }
+.mr-market .x-tabs a { color:#29435f; text-decoration:none }
+.mr-market .x-tabs a[aria-current], .mr-market .tq-return-tabs a[aria-current] { color:white }
+.mr-market .x-tabs a:focus-visible { outline-offset:-3px }
+.mr-market .tq-content h2 { margin:0; font-size:clamp(23px,2.2vw,30px) }
+.mr-market .tq-content p, .mr-market .tq-panels .dow-adjust-panel p { font-size:15px; line-height:1.55; margin:10px 0 14px }
+.mr-market .tq-content p.tq-muted { color:#486076; font-size:14px }
+.mr-market .tq-content input[type=number] { max-width:135px }
+.mr-market .tq-content .tq-tools { gap:10px; margin-bottom:14px }
+.mr-market .tq-tools select { max-width:100%; height:42px; padding:0 10px; border:1px solid #b5c8da; border-radius:7px; background:white; color:#123b5f; font-size:15px }
+.mr-market .tq-tools input { flex:1; min-width:160px; max-width:320px }
+.mr-market .look { background:#fcf8ef; border-color:#e3dac6 }
+.mr-market .look>div:first-child { gap:4px 10px }
+.mr-market .look strong { color:#102942 }
+.mr-market .look .mixkeys { display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:3px 22px }
+.mr-market .mr-sector { display:flex; align-items:center; gap:7px; min-width:0 }
+.mr-market .tq-table .dot { height:9px; width:9px; margin:0 6px 0 0 }
+.mr-market .mr-sector-link { display:inline-block; padding:5px 3px; color:#006859; text-decoration:underline; text-underline-offset:3px; font:700 13px/1.4 system-ui,sans-serif; white-space:nowrap }
+.mr-market .mr-sector-link:hover { color:#074697 }
+.mr-market .mixkeys button { background:transparent; color:#304961; padding:3px 0; border:none; text-align:left; font:500 13px/1.45 system-ui,sans-serif }
+.mr-market .mixkeys button:hover, .mr-market .mixkeys button[aria-pressed=true] { text-decoration:underline; text-underline-offset:3px }
+.mr-market .tq-scroll.tq-long { max-height:480px }
+.mr-market .tq-long .tq-table td { white-space:normal }
+.mr-market .tq-long small { display:block; font-size:12px; font-weight:500; color:#486076 }
+.mr-market #sp500-holdings .tq-tools .tq-switch { grid-template-columns:1fr 1.3fr 1fr }
+.mr-market .tq-long .mr-stock-link { display:inline-block; color:#006859; font-weight:750; text-decoration:underline; text-underline-offset:3px }
+.mr-market .mr-stock-link small { color:inherit }
+.mr-market .tq-long .mr-stock-story { display:block; max-width:30ch; font-size:12px; line-height:1.4; margin-top:6px; white-space:normal }
+.mr-market .tq-long a:is(:hover,:focus-visible) { color:#074697; text-decoration:underline }
+.mr-market .tq-switch button { font:650 13px/1.25 system-ui,sans-serif }
+.mr-market .tq-panels [data-tqqq-panel] > div > .dow-adjust-panel { margin-top:0 }
+@media (max-width:650px) {
+  .mr-market .tq-heading { gap:4px }
+  .mr-market .look { padding:12px }
+  .mr-market .look .mixkeys { grid-template-columns:1fr 1fr; gap:5px 10px }
+  .mr-market .mr-sector { flex-wrap:wrap; align-content:center; justify-content:flex-start; gap:0 5px }
+  .mr-market .mr-sector-link { font-size:12px }
+  .mr-market #sp500-holdings .look>div:first-child { grid-template-columns:1fr; font-size:13px }
+  .mr-market #sp500-holdings .tq-scroll:not(.tq-long) :is(td,th) { padding:10px 4px; white-space:normal; font-size:12px }
+  .mr-market #sp500-holdings .tq-scroll:not(.tq-long) button { grid-template-columns:14px 1fr; min-width:0; font-size:12px }
+  .mr-market .mixkeys button { font-size:12px }
+  .mr-market .tq-tools select { flex:1 0 70%; min-width:0; width:100% }
+  .mr-market .tq-tools input { flex:1 0 100%; max-width:none }
+  .mr-market .tq-long .tq-table :is(th,td):last-child { display:none }
+}
+@media print { .mr-market .x-tabs { display:none } }
+
+/* The paper, border and accent match the rolling dashboard. Only the study
+   tables and comparison figures use this palette, leaving the tabs intact. */
+.mr-study {
+  --mr-paper:#fbf7ec; --mr-tile:#fffdf7; --mr-rule:#dad6c7;
+  --mr-heading:#f1ead9; --mr-hover:#e9f1e7;
+}
+.mr-market :is(.mr-paper,.tni-sp-index-study section) {
+  background:var(--mr-paper); color:#102942; border:1px solid var(--mr-rule);
+  border-radius:16px; padding:clamp(15px,2vw,25px); box-shadow:0 4px 15px #1b35480a;
+}
+.mr-market .tni-sp-index-study { margin:0; --chart-export-paper:var(--mr-paper) }
+.mr-market .mr-range-dates strong { white-space:nowrap }
+.mr-market .tni-sp-index-study section { margin:0 0 18px }
+.mr-market .tni-sp-index-study p { font:500 15px/1.5 system-ui,sans-serif; color:#405766; margin:10px 0 14px }
+.mr-market .tni-sp-index-study h2, .mr-market .mr-paper h2, .mr-market .tl .mr-crisis h3 {
+  font:700 clamp(22px,2.3vw,30px)/1.18 Georgia,serif; letter-spacing:-.028em;
+}
+.mr-market .tni-sp-index-study :is(label,summary), .mr-market .mr-paper label { font-size:14px; font-weight:650 }
+.mr-market .tni-index-values { align-items:center }
+.mr-market .tni-index-values[aria-live] { font-size:15px; margin:12px 0 }
+.mr-market .tni-sp-index-study :is(select,button), .mr-market .mr-paper input,
+.mr-market .mr-crisis .tl-periods button {
+  background:var(--mr-tile); color:#15344a; border:1px solid #c7c2b2;
+  border-radius:8px; font-weight:650; min-height:38px;
+}
+.mr-market .tni-sp-index-study .tni-index-legend button { font-size:14px; padding:9px 12px }
+.mr-market .mr-crisis .tl-periods button[aria-pressed=true],
+.mr-market #index-cumulative-comparison .tni-index-legend button:first-child {
+  background:#006859; color:white; border-color:#006859;
+}
+.mr-market #sp500-compare .tni-index-drawdown svg { background:var(--mr-paper) !important }
+.mr-market #sp500-compare svg line:is([stroke="#cbd4dd"],[stroke="#d1d9e1"]) { stroke:var(--mr-rule) }
+.mr-market .tni-sp-index-study details { border-top:1px solid var(--mr-rule); margin-top:14px; padding-top:12px }
+.mr-market .tni-sp-index-study details[open] { overflow:auto }
+.mr-market .tni-sp-index-study table { margin-top:12px; font-size:14px }
+.mr-market .mr-paper .tq-scroll { border:1px solid var(--mr-rule); border-radius:10px }
+.mr-market .mr-paper .tq-table, .mr-market .tni-sp-index-study table, .mr-study .mr-wealth .mr-table {
+  background:var(--mr-paper); border-color:var(--mr-rule); color:#132e42;
+}
+.mr-market .mr-paper .tq-table :is(th,td), .mr-market .tni-sp-index-study table :is(th,td), .mr-study .mr-wealth .mr-table :is(th,td) {
+  border-color:var(--mr-rule); padding:12px 14px;
+}
+.mr-market .mr-paper .tq-table thead th, .mr-market .tni-sp-index-study thead th,
+.mr-study .mr-wealth .mr-table thead th { background:var(--mr-heading); color:#304b59; font-weight:700 }
+.mr-market .mr-paper .tq-table tbody tr:last-child > * { border-bottom:0 }
+.mr-study :is(.mr-paper,.tni-sp-index-study,.mr-wealth) table tbody tr:nth-child(odd) { background:var(--mr-tile) }
+.mr-study :is(.mr-paper,.tni-sp-index-study,.mr-wealth) table tbody tr:hover { background:var(--mr-hover) }
+.mr-market .mr-paper .tq-table .tq-up { color:#006859 }
+.mr-market .mr-paper .tq-table .tq-down { color:#a13728 }
+.mr-market .mr-paper .tq-table { font-size:15px }
+.mr-market .mr-crisis .tl-periods button { padding:9px 13px }
+.mr-market .mr-crisis .tq-table th:first-child { width:38% }
+@container dow-article (max-width:610px) {
+  .mr-market :is(.mr-paper,.tni-sp-index-study section) { padding:14px 10px }
+  .mr-market .mr-crisis .tl-periods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .mr-market .mr-crisis .tl-periods button { padding:7px 2px; min-height:42px }
+  .mr-market .mr-paper .tq-table { font-size:clamp(11px,3.55cqi,14px); letter-spacing:-.025em }
+  .mr-market .mr-paper .tq-table :is(th,td) { padding:11px 4px }
+  .mr-market .mr-paper .tq-table thead th { font-size:clamp(10px,3.25cqi,13px); white-space:normal }
+  .mr-market .tni-sp-index-study table { table-layout:auto; font-size:12px }
+  .mr-market .tni-sp-index-study table :is(th,td) { padding:9px 4px }
+  .mr-market .tni-index-values { gap:6px 10px }
+  .mr-market .tni-sp-index-study .tni-index-legend { gap:6px }
+  .mr-market .tni-sp-index-study .tni-index-legend button { font-size:13px }
+  .mr-market #index-cumulative-comparison svg text { font-size:21px }
+}

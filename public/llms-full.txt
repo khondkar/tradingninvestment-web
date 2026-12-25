@@ -84,13 +84,26 @@ Subject: AMD and Nvidia
 Symbol: AMD
 Description: TNI’s 15-day stock forecast rates AMD and Nvidia HOLD. See why Nvidia’s Quant Agent signaled BUY and what the price trends show for both stocks.
 
-## Average Stock Market Return Since 1872 — What 10.88% Hides
+## Average Stock Market Return (1872–present) — What 10.88% Hides
 
 URL: https://tradingninvestment.com/average-stock-market-return/
 Type: article
 Subject: U.S. Stock Market
 Symbol: SP500
-Description: U.S. stocks averaged 10.88% but compounded at 9.24% a year. Compare price, total and real returns across 145 ten-year periods and see what dividends added.
+Description: 9.24% a year, or 6.96% after inflation. See U.S. stock returns with dividends reinvested over the last 150+ years (1872–present). Why was the average 10.88%?
+Market data updated 2026-12-22.
+What was the average annual U.S. stock market return? With dividends reinvested, the arithmetic average was 10.88% across 154 complete calendar years. A single investment compounded at 9.24% a year, or 6.96% after inflation. The 1872–present series shows year-to-date figures separately.
+What did $10,000 grow to over the last full decade? Over the most recent ten complete calendar years, $10,000 grew to $33,492 from price changes alone and $39,506 with dividends reinvested. After inflation, the latter bought what $28,773 bought at the start.
+How often did a ten-year gain fail to keep up with inflation? In 13 of 145 overlapping ten-year periods, an investor ended with more dollars but less purchasing power. The calculation includes reinvested dividends and excludes taxes and fees.
+Which ten years were hardest on purchasing power? The lowest annualized real return was −4.15% over 1911–1920. A $10,000 investment finished with $6,544 in starting-year dollars, even with dividends reinvested.
+How much of the long-term return came from price changes alone? Prices compounded at 4.83% a year across all complete years. With dividends reinvested, the compound rate was 9.24%. The 4.41 percentage point difference includes growth on reinvested dividends.
+How can the data begin in 1872 if the S&P 500 launched in 1957? TNI uses reconstructed U.S. stock returns and predecessor benchmarks for the early years. The full series describes the history of U.S. stocks. The modern S&P 500 began on March 4, 1957.
+Why can the year-to-date return after inflation have an earlier date? Stock indexes close each trading day. Consumer prices are published monthly. TNI matches the market return to the latest available inflation month and shows each observation date in the dashboard.
+Annual price, total and inflation-adjusted returns https://tradingninvestment.com/average-stock-market-return/#stock-market-returns-by-year
+Rolling 1, 5, 10, 15, 20 and 30-year loss frequencies https://tradingninvestment.com/average-stock-market-return/#rolling-loss-history
+Sources and calculation methods https://tradingninvestment.com/average-stock-market-return/#methodology-sources-verification
+Annual data (CSV) https://tradingninvestment.com/data/sp500-historical-return-methods.csv
+Complete rolling periods (CSV) https://tradingninvestment.com/data/us-stock-market-rolling-returns.csv
 
 ## Boeing Stock More Than Doubled. Why Was $10,000 Still Worth $4,662?
 

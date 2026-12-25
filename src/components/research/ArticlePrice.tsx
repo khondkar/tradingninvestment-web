@@ -13,15 +13,17 @@ const percent=(n:number)=>sign(n)+num(Math.abs(n))+'%'
 const hue=(n:number)=>n>0?'ap-gain':n<0?'ap-loss':''
 const label:Record<string,string>={'^IXIC':'Nasdaq Composite','^GSPC':'S&P 500','^DJI':'Dow Jones'}
 
-export default function ArticlePrice({symbol,series=savedQuote(symbol),children,showAll=false}:{
-  symbol:string,series?:QuoteSeries,children?:ReactNode,showAll?:boolean
+export default function ArticlePrice({symbol,series=savedQuote(symbol),children,detailed=false,showAll=false}:{
+  symbol:string,series?:QuoteSeries,children?:ReactNode,showAll?:boolean,detailed?:boolean
 }){
-  return series?<PricePanel series={series} showAll={showAll}>{children}</PricePanel>:null
+  return series?<PricePanel series={series} detailed={detailed} showAll={showAll}>{children}</PricePanel>:null
 }
 
-function PricePanel({series,children,showAll}:{series:QuoteSeries,children?:ReactNode,showAll:boolean}){
+function PricePanel({series,children,showAll,detailed}:{detailed:boolean,series:QuoteSeries,children?:ReactNode,showAll:boolean}){
   const {rows,open,high,low,volume,through,symbol}=series
   const [range,setRange]=useState<WindowName|'All'>(showAll?'All':'1M')
+  const [showStats,toggleStats]=useState(false)
+  const statsId=useId()
   const [cursor,setCursor]=useState<number|null>(null)
   const gradient=useId().replace(/[^a-z0-9]/gi,'')+'price'
   const ranges=useMemo(()=>{
@@ -64,13 +66,13 @@ function PricePanel({series,children,showAll}:{series:QuoteSeries,children?:Reac
     <div className="ap-grid">
       <div className="ap-chart">
         <div className="ap-caption">
-          <span>{day(points[0][0])} – {day(date)}</span>
-          <b>{value(price)} <span className={hue(delta)}>{percent(delta)}</span></b>
+          {detailed?<span>{cursor===null?(selected.label==='All'?'Price return since '+day(points[0][0]):selected.label+' price return'):day(date)}</span>:<span>{day(points[0][0])} – {day(date)}</span>}
+          <b>{(!detailed||cursor!==null)&&value(price)} <span className={hue(delta)}>{percent(delta)}</span></b>
         </div>
         <div className="ap-plot">
           <svg viewBox="0 0 800 160" preserveAspectRatio="none" onPointerMove={inspect} onPointerDown={inspect}
-            onPointerLeave={e=>{if(e.pointerType==='mouse')setCursor(null)}} onPointerCancel={()=>setCursor(null)}
-            className={hue(selected.percent)} role="slider" tabIndex={0} aria-label={name+' daily closing price'}
+            onPointerLeave={e=>{if(e.pointerType==='mouse')setCursor(null)}} onPointerUp={e=>{if(detailed&&e.pointerType!=='mouse'&&cursor===points.length-1)setCursor(null)}} onPointerCancel={()=>setCursor(null)}
+            className={hue(selected.percent)} role="slider" tabIndex={0} aria-label={name+' daily closing price. Use the arrow keys or drag to inspect a close.'}
             aria-valuemin={1} aria-valuemax={points.length} aria-valuenow={at+1} aria-valuetext={day(date)+' '+value(price)}
             onBlur={()=>setCursor(null)}
             onKeyDown={e=>{
@@ -96,21 +98,27 @@ function PricePanel({series,children,showAll}:{series:QuoteSeries,children?:Reac
         <div className="ap-axis" aria-hidden="true">{[0,.5,1].map(pos=>
           <span key={pos}>{day(points[Math.round(pos*(points.length-1))][0])}</span>)}</div>
       </div>
-      <dl className="ap-stats">
+      <dl id={statsId} className="ap-stats" data-expanded={showStats}>
         <div><dt>Previous close</dt><dd>{value(previous)}</dd></div>
         <div><dt>Open</dt><dd>{value(open)}</dd></div>
         <div><dt>Day range</dt><dd>{value(low)} – {value(high)}</dd></div>
-        {!symbol.startsWith('^')&&<div><dt>Volume{!isSectorFund(symbol)&&' (Yahoo)'}</dt><dd>{volume.toLocaleString('en-US')}</dd></div>}
+        {!symbol.startsWith('^')&&<div><dt>Volume{!detailed&&!isSectorFund(symbol)&&' (Yahoo)'}</dt><dd>{volume.toLocaleString('en-US')}</dd></div>}
         {children}
       </dl>
     </div>
+    {symbol==="XLV"&&detailed&&<div className="nm-dates"><span>Annual returns from <b>{Number(rows[0][0].slice(0,4))+1}</b></span><span>Daily prices from <b>{rows[0][0].slice(0,4)}</b></span></div>}
     <div className="ap-periods" role="group" aria-label="Cumulative price returns">
       {ranges.map(item=><button type="button" key={item.label} aria-pressed={selected.label===item.label}
         onClick={()=>{setRange(item.label);setCursor(null)}}>
-        <b>{item.label}</b><span className={hue(item.percent)}>{percent(item.percent)}</span>
+        <b>{item.label==="All"&&symbol==="XLV"&&detailed?"Since "+rows[0][0].slice(0,4):item.label}</b><span className={hue(item.percent)}>{percent(item.percent)}</span>
       </button>)}
     </div>
+    {detailed?<div className="sf-price-foot">
+       <button className="sf-stats" type="button" aria-controls={statsId} aria-expanded={showStats} onClick={()=>toggleStats(!showStats)}>Quote details<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.7" fill="none"/></svg></button>
+       <span className="sf-basis">Price returns exclude dividends.</span>
+    <ChartEmbedAction asset={symbol==='^IXIC'?'nasdaq':symbol==='^GSPC'?'sp500':symbol} chart="price"/></div>:<>
     <small>Closing prices · Cumulative price returns exclude distributions. Move across the chart or use the arrow keys to inspect a close.</small>
     <ChartEmbedAction asset={symbol==='^IXIC'?'nasdaq':symbol==='^GSPC'?'sp500':symbol} chart="price"/>
+    </>}
   </section>
 }

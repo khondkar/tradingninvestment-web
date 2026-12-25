@@ -91,6 +91,18 @@
   .tni-r-fund-feature .tni-r-study-art { background: white }
   .tni-r-fund-feature .tni-r-study-body { border-left: 1px solid var(--r-line) }
 }
+.tni-r-study[href="/average-stock-market-return/"] {
+  --r-ink: #102942;
+  --r-gold: #006859;
+  --r-muted: #465962;
+  --r-line: #dad6c7;
+  background: #fbf7ec;
+}
+.tni-r-study[href="/average-stock-market-return/"] .tni-r-study-art { background: #fbf7ec }
+.tni-r-study[href="/average-stock-market-return/"] .tni-r-study-body { justify-content: center; align-self: stretch; background: #fffdf7 }
+.tni-r-study[href="/average-stock-market-return/"] .tni-r-card-footer { margin-top: 0; font-weight: 700 }
+.tni-r-study[href="/average-stock-market-return/"] h3 { font-size: clamp(24px, 2.6vw, 32px); text-wrap: balance }
+.tni-r-study[href="/average-stock-market-return/"] p { font-size: 14px }
 @media (max-width: 980px) {
   .tni-r-latest { grid-template-columns: minmax(0, 1fr) }
   .tni-r-latest h2 { margin: 16px 0 4px }

@@ -1,0 +1,107 @@
+{
+  "publication": {
+    "symbol": "XLP",
+    "name": "Consumer Staples Select Sector SPDR ETF",
+    "slug": "xlp-stock-price-return-holdings-and-backtests",
+    "title": "XLP Returns by Year, YTD, Holdings & Backtests",
+    "path": "/xlp-stock-price-return-holdings-and-backtests/",
+    "publishedAt": "2026-12-23",
+    "description": "Explore XLP holdings and returns since 1998. Compare consumer staples ETFs, test strategies and see how reinvesting distributions shortened recovery by 398 days.",
+    "image": "/images/social/xlp-398-days.png",
+    "imageAlt": "XLP regained its Dec 28, 2000 peak on Oct 26, 2006 with payouts reinvested, 398 days before its price recovered on Nov 28, 2007."
+  },
+  "notes": {
+    "hook": "How much of XLP goes to the stores selling everyday goods?",
+    "allocation": "Walmart and Costco together account for about a fifth of the fund. The stores selling groceries sit alongside the makers of beverages and household products. Higher input costs can affect those groups differently.",
+    "question": "How can I separate the retail exposure from the rest of XLP?",
+    "answer": "Set XLP alongside VDC for a second view of staples. XRT spans retail businesses across product categories. Its comparison with XLP helps show how a retail portfolio differed from one that also held consumer brands.",
+    "recovery": "A defensive label did little to shorten the wait for a buyer at the December 2000 high. The reinvested position first broke even in 2006. An investor following price alone waited through most of 2007.",
+    "links": [
+      "WMT",
+      "KO",
+      "HD",
+      "XLY",
+      "XLV",
+      "XLU"
+    ]
+  },
+  "charts": {
+    "mc": {
+      "src": "/images/research/xlp-monte-carlo-simulation-10-year.png",
+      "alt": "100% XLP Monte Carlo simulation over 10 years with $10,000 initially and $0 monthly. Median $23,936, middle 80% from $15,772 to $35,240."
+    },
+    "checkpoints": {
+      "count": 2000,
+      "below": 16,
+      "steps": [
+        [
+          0,
+          10000,
+          10000,
+          10000
+        ],
+        [
+          1,
+          9605.34079347298,
+          11026.201803967046,
+          12316.149772779418
+        ],
+        [
+          2,
+          9913.389530640095,
+          12011.8823267554,
+          14216.555369041667
+        ],
+        [
+          3,
+          10447.963909168686,
+          13171.482650527929,
+          16168.6475393849
+        ],
+        [
+          4,
+          10978.171580925607,
+          14433.842500171731,
+          18214.881156789957
+        ],
+        [
+          5,
+          11777.745317186838,
+          15745.257927938148,
+          20464.70174816348
+        ],
+        [
+          6,
+          12294.35334074292,
+          17122.990660248528,
+          22669.128684025258
+        ],
+        [
+          7,
+          13064.374097747252,
+          18742.470859234614,
+          25284.49046614203
+        ],
+        [
+          8,
+          13916.74028622419,
+          20459.92674363462,
+          28599.244684247114
+        ],
+        [
+          9,
+          14875.82726849455,
+          22062.56881850757,
+          31777.39237884459
+        ],
+        [
+          10,
+          15771.510537165805,
+          23936.07554168168,
+          35240.21053241317
+        ]
+      ]
+    },
+    "sample": "Jul 2006 – Nov 2026"
+  }
+}

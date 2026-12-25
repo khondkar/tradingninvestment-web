@@ -23,8 +23,12 @@ const antTabs=[
 ]
 
 // Keeping selection here lets React reuse the chart trees across taps.
-export default function ResearchBoard({symbol,compare,videos,videoCount,panels,Menu}:{
-  Menu?:typeof import('../../pages/xlf/Menu').default, symbol:string, compare:string, videos:(visible:boolean)=>ReactNode, videoCount:number, panels:Record<string,ReactNode>
+export default function ResearchBoard({signup,symbol,compare,videos,videoCount,panels,Menu,Investment,crashYear,showHints=false}:{
+  crashYear?:string
+  showHints?:boolean
+  Investment?:(key:string,onMethod:(key:string)=>void)=>ReactNode
+  signup?:ReactNode
+  Menu?:typeof import('../../pages/sectors/ResearchMenu').default, symbol:string, compare:string, videos:(visible:boolean)=>ReactNode, videoCount:number, panels:Record<string,ReactNode>
 }){
   const tabs=symbol==='ANT'&&panels.options?antTabs:panels['strategy-lab']?strategyTabs:baseTabs
   const available=tabs.flatMap(tab=>{
@@ -42,14 +46,16 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels,M
   }):available
   const subtitles:Partial<Record<string,string>>={
     compare,
-    return:returnTabs.map(([,label])=>label).join(', '),
+    return:showHints?'Calculator, Price, Total, Real':returnTabs.map(([,label])=>label).join(', '),
     risk:groupRisk?riskTabs.map(([,label])=>label).join(', '):undefined,
     'strategy-lab':'Backtest, Optimizer, Monte\u00a0Carlo',
-    'trading-lab':'Crossovers, Cup with handle',
+    'trading-lab':showHints?'Trade plan, Crossovers, Cup with handle':'Crossovers, Cup with handle',
   }
   const prefix=symbol.toLowerCase()+'-'
-  const [active,select]=useState('holdings')
-  const [returnKey,selectReturn]=useState('price-return')
+  const initialReturn=Investment?'dividend-adjusted-return':'price-return'
+  const defaultPanel=symbol==='PG'||symbol==='QQQ'||signup?initialReturn:'holdings'
+  const [active,select]=useState(defaultPanel)
+  const [returnKey,selectReturn]=useState(initialReturn)
   const [riskKey,selectRisk]=useState('risk')
   const destinations:Partial<Record<string,string>>={return:returnKey,risk:groupRisk?riskKey:'risk'}
   // Defer loading until first use, then preserve edits across tab switches.
@@ -80,14 +86,20 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels,M
     function follow(){
       cancelAnimationFrame(frame)
       const requested=window.location.hash.slice(1)
-      const hash=requested==='ant-history-metrics'?'ant-risk':requested
-      if(!hash){setActive('holdings');return}
+      const legacy:Record<string,string>={
+        'qqq-returns-historical-statistics':'qqq-price-return',
+        'qqq-returns-period-returns':'qqq-price-return',
+        'benchmark-comparison-heading':'qqq-compare',
+        'qqq-historical-annual-returns':'qqq-price-return'
+      }
+      const hash=symbol==='QQQ'?(legacy[requested]??requested):requested==='ant-history-metrics'?'ant-risk':requested
+      if(!hash){setActive(defaultPanel);return}
       const target=document.getElementById(hash)
       const key=target?.closest<HTMLElement>('[data-tqqq-panel]')?.dataset.tqqqPanel
       if(!target||!key)return
       setActive(key)
       frame=requestAnimationFrame(()=>{
-        const anchor=hash===prefix+key||hash===prefix+'custom-backtest'||(Menu&&[prefix+'crisis-test',prefix+'monte-carlo'].includes(hash))?board:target
+        const anchor=hash===prefix+key||hash===prefix+'custom-backtest'||(Menu&&[prefix+'crisis-test',prefix+'monte-carlo',prefix+'optimizer',prefix+'trade-plan',prefix+'crossovers',prefix+'cup-handle',prefix+'trade-simulation'].includes(hash))?board:target
         anchor.scrollIntoView({block:'start',behavior:'instant'})
       })
     }
@@ -98,7 +110,7 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels,M
       cancelAnimationFrame(frame)
       window.removeEventListener('hashchange',follow)
     }
-  },[prefix,setActive,Menu])
+  },[prefix,setActive,Menu,defaultPanel,symbol])
 
   const quick=useResearchTabs(key=>{
     const board=document.getElementById(prefix+'return-measures')!
@@ -117,9 +129,14 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels,M
     </div>
   }
   return (
-    <div className="tq-board" id={prefix+'return-measures'}>
-      {Menu?<Menu active={active} label={symbol+' research'} navProps={quick.nav}>
-        {navigation.map(([key,label])=><a key={key} {...quick.link(prefix+(destinations[key]??key))} title={subtitles[key]} onPointerMove={undefined}>{key==='video'?'Dividends':label}</a>)}
+    <div className="tq-board" id={prefix+'return-measures'} onClickCapture={event=>{
+      const item=(event.target as Element).closest('.x-tabs a[aria-current]')
+      if(!showHints||!item||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
+      const board=event.currentTarget
+      if(board.getBoundingClientRect().top>innerHeight*.60)board.scrollIntoView({block:'start',behavior:'instant'})
+    }}>
+      {Menu?<Menu active={active} crashYear={crashYear} label={symbol+' research'} navProps={quick.nav}>
+        {navigation.map(([key,label])=><a key={key} {...quick.link(prefix+(destinations[key]??key))} title={subtitles[key]} onPointerMove={undefined}>{showHints&&subtitles[key]?<b className="tq-tab-label">{label}<small>{subtitles[key]}</small></b>:key==='video'?'Dividends':label}</a>)}
       </Menu>:<nav className="tq-nav" aria-label={symbol+' research'} {...quick.nav}>
         {navigation.map(([key,label])=><a key={key} {...quick.link(prefix+(destinations[key]??key))}>
           {subtitles[key]?<b className="tq-tab-label">{label}<small>{subtitles[key]}</small></b>:label}
@@ -127,16 +144,23 @@ export default function ResearchBoard({symbol,compare,videos,videoCount,panels,M
       </nav>}
       <div className="dow-adjust tq-panels">
         {['risk','options','drawdown','recovery','dividend-adjusted-return','inflation-adjusted-return'].includes(active)&&<style>{measureStyles}</style>}
-        {grouped&&subTabs('return type',returnTabs,isReturn(active))}
+        {Investment&&<div className="tni-return-tool" hidden={!isReturn(active)}>{Investment(returnKey,next=>{
+         if(!isReturn(next)||next===returnKey)return
+         setActive(next)
+         const hash='#'+prefix+next
+         if(window.location.hash!==hash)history.pushState(history.state,'',hash)
+       })}</div>}
+        {signup?(isReturn(active)&&signup):(grouped&&subTabs("return type",returnTabs,isReturn(active)))}
         {groupRisk&&subTabs('risk tools',riskTabs,isRiskTool(active))}
         {available.map(([key])=><div key={key} data-tqqq-panel={key} hidden={active!==key}>
           {key==='video'?videos(active==='video'):key==='strategy-lab'?
-            <section id={prefix+key} aria-label={symbol+' strategy lab'}><span id={prefix+'custom-backtest'}/>{Menu&&<><span id={prefix+'crisis-test'}/><span id={prefix+'monte-carlo'}/></>}{labOpened?panels[key]:
+            <section id={prefix+key} aria-label={symbol+' strategy lab'}><span id={prefix+'custom-backtest'}/>{Menu&&<><span id={prefix+'crisis-test'}/><span id={prefix+'monte-carlo'}/>{signup&&<span id={prefix+'optimizer'}/>}</>}{labOpened?panels[key]:
               <p>Strategy Lab uses JavaScript for custom portfolios, optimization and Monte Carlo simulations. <a href={'#'+prefix+(Menu?'chart-data':'strategy-examples')}>See the historical examples</a>.</p>}</section>:
-            key==='trading-lab'?<section id={prefix+key} aria-label={symbol+' trading lab'}>{tradingOpened?panels[key]:
+            key==='trading-lab'?<section id={prefix+key} aria-label={symbol+' trading lab'}>{signup&&['trade-plan','crossovers','cup-handle','trade-simulation'].map(t=><span key={t} id={prefix+t}/>)}{tradingOpened?panels[key]:
               <p>Trading Lab tests moving average crossovers and cup-with-handle breakouts on {symbol} daily prices. Enable JavaScript to change stops, targets and holding periods.</p>}</section>:panels[key]}
         </div>)}
       </div>
+      {!isReturn(active)&&signup}
     </div>
   )
 }

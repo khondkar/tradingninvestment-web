@@ -104,8 +104,8 @@ export const pct = (n?: number) => n == null ? '—' : n>-100 && n<-99.995 ? n.t
 }).format(n / 100)
 const periodLabel = (row: Row) => row.partial ? row.year + ' YTD' : String(row.year)
 
-export function ReturnStatistics({ method, rows, through, note }: {
-  method: Method, rows: Row[], through: string, note?: ReactNode
+export function ReturnStatistics({ method, rows, through, note, compact=false }: {
+  method: Method, rows: Row[], through: string, note?: ReactNode, compact?: boolean
 }) {
   const latest = rows[0]
   const lastFull = rows.find(row => !row.partial)!
@@ -122,7 +122,7 @@ export function ReturnStatistics({ method, rows, through, note }: {
   return <section aria-label={heading}>
     <h3>{heading}</h3>
     <p>The historical statistics cover {completed} ({firstYear}–{lastFull.year}). {note}</p>
-    <div className="dow-adjust-stats">
+    {compact?<dl className="nm-stats"><div><dt>Years covered</dt><dd>{firstYear}–{latest.year}</dd></div><div><dt>{latest.partial ? "Year to date" : "Latest year"} <small>· {through}</small></dt><dd>{pct(currentValue)}</dd></div><div><dt>Average annual return</dt><dd>{pct(stats.averageReturnPct)}</dd></div><div><dt>Median annual return</dt><dd>{pct(stats.medianReturnPct)}</dd></div><div><dt>Positive or flat years</dt><dd><small>{stats.nonNegativeCount} of {stats.completedYearCount}</small> {stats.nonNegativeRatePct.toFixed(2)}%</dd></div><div><dt>Negative years</dt><dd><small>{stats.negativeCount} of {stats.completedYearCount}</small> {stats.negativeRatePct.toFixed(2)}%</dd></div><div><dt>Best year <small>· {stats.bestYear.year}</small></dt><dd className="nm-gain">{pct(stats.bestYear.value)}</dd></div><div><dt>Worst year <small>· {stats.worstYear.year}</small></dt><dd className="nm-loss">{pct(stats.worstYear.value)}</dd></div></dl>:<div className="dow-adjust-stats">
       <StatCard label="Historical Coverage" value={`${firstYear}–${latest.year}`} detail={`Through ${through}`} />
       <StatCard label="Average Annual Return" value={pct(stats.averageReturnPct)} detail={`Arithmetic mean of ${stats.completedYearCount} years`} />
       <StatCard label="Median Annual Return" value={pct(stats.medianReturnPct)} detail={completed} />
@@ -132,7 +132,7 @@ export function ReturnStatistics({ method, rows, through, note }: {
       <StatCard label="Worst Year" value={pct(stats.worstYear.value)} detail={String(stats.worstYear.year)} />
       <StatCard label={latest.partial ? "Current Year Return" : "Latest Year Return"} value={pct(currentValue)} detail={`${periodLabel(latest)} · Through ${through}`}
         valueColor={currentValue == null ? undefined : currentValue >= 0 ? '#15803d' : '#b91c1c'} detailColor="#123b73" />
-    </div>
+    </div>}
   </section>
 }
 

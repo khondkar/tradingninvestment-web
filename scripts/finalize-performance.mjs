@@ -1,3 +1,4 @@
+import {indexFunds} from './sector-catalog.mjs'
 import { findResearchStyles } from './research-css-assets.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -30,6 +31,8 @@ const routes = new Map([
   ['/stock-market-correction-myth-and-reality/', 'src/pages/SP500DrawdownsPage.tsx'],
 ])
 for (const { config } of entries) {
+  // The fund board generator links the route's own CSS and renders its hydration root.
+  if (indexFunds.some(f=>f.path===config.canonicalPath)) continue
   if (['CVX','UNH','DIS','KO','HD','V','AVGO','CSCO','MU'].includes(config.symbol)) routes.set(config.canonicalPath, 'src/pages/'+config.symbol+'ReturnsPage.tsx')
   if (config.symbol === 'BA') routes.set(config.canonicalPath, 'src/pages/BAReturnsPage.tsx')
   if (config.symbol === 'WMT') routes.set(config.canonicalPath, 'src/pages/WMTReturnsPage.tsx')

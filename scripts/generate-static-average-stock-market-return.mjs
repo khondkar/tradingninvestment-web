@@ -126,7 +126,7 @@ if (
 }
 
 
-const { reportMetadata, rollingCsv, rollingFile, annualFile } = prerenderModule
+const { reportMetadata, returnQuestions, rollingCsv, rollingFile, annualFile } = prerenderModule
 const { title, description } = reportMetadata
 const ogTitle = title
 const lastObservation = researchDataset.data.at(-1)
@@ -268,6 +268,9 @@ const structuredData =
           `${canonicalUrl}#article`,
 
         headline: title,
+        inLanguage: "en-US",
+        hasPart: { "@id": `${canonicalUrl}#stock-return-questions` },
+        articleSection: ["Rolling returns", "Historical losses", "Dividends and compounding", "Inflation", "Methodology and sources"],
         dateModified: reportMetadata.updated,
 
         description,
@@ -351,6 +354,16 @@ const structuredData =
               "Inflation-adjusted stock market return",
           },
         ],
+      },
+
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#stock-return-questions`,
+        inLanguage: "en-US",
+        mainEntity: returnQuestions.map(({ question, answer }) => ({
+          "@type": "Question", name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
       },
 
       {

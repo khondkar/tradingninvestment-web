@@ -1,0 +1,332 @@
+#article[data-sector-study] .sf-start{--ink:#0a2135;--link:#004e6e;--accent:#006957;--quiet:#2e475a;--line:#cfdfdf}
+#article[data-sector-study] .sf-start .fast-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 15px}
+html body main.ix-fund #article[data-sector-study] .sf-start .fast-heading h1.tni-sp500-research-title{font-size:clamp(27px,2.8vw,36px)!important;line-height:1.14!important;font-weight:750!important;letter-spacing:-.04em!important;text-align:left!important;color:var(--ink)!important;margin:0!important;padding:0!important;max-width:none!important}
+html body main.ix-fund #article[data-sector-study] .sf-start .fast-heading .sf-facts{margin:0!important;max-width:100%!important;width:auto!important;padding:0!important}
+html body main.ix-fund #article[data-sector-study] .sf-start .fast-heading .sf-facts summary{font-size:15px!important;font-weight:600!important;line-height:1.4;color:var(--quiet)}
+#article[data-sector-study] .fast-heading:has(details[open]){display:grid;grid-template-columns:1fr}
+#article[data-sector-study] .fast-heading:has(details[open]) summary{justify-content:flex-start}
+#article[data-sector-study] .fast-lead{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);line-height:1.3;font-size:16px;text-align:left;margin:0 0 18px;letter-spacing:normal}
+#article[data-sector-study] .fast-lead *{box-sizing:border-box}
+#article[data-sector-study] .fast-lead [hidden]{display:none}
+#article[data-sector-study] .fast-row{display:grid;grid-template-columns:1fr 1.24fr;align-items:center;gap:10px;padding:19px 10px 20px 23px;background:linear-gradient(112deg,#ecfaf5 0%,#f5fbfa 42%,#f8fbfc 90%);border:1px solid var(--line);border-radius:15px}
+#article[data-sector-study] .fast-number{font-weight:650;letter-spacing:-.046em;font-variant-numeric:lining-nums;font-size:clamp(30px,3.4vw,46px);line-height:1.05;display:flex;align-items:center;gap:14px}
+#article[data-sector-study] .fast-number strong{font-size:1.12em;font-weight:760;color:var(--accent);letter-spacing:-.045em}
+#article[data-sector-study] .fast-arrow{width:1.02em;height:.64em;color:var(--accent)}
+#article[data-sector-study] .fast-sub{display:flex;align-items:baseline;font-size:clamp(13px,1.26vw,16px);font-weight:550;letter-spacing:-.018em;gap:.5em;margin-top:8px;color:var(--quiet)}
+#article[data-sector-study] .fast-sub i{font-weight:700;font-style:normal}
+#article[data-sector-study] .fast-sub b{font-weight:650;color:var(--ink)}
+#article[data-sector-study] .fast-sub b:last-child{color:#005445;font-weight:700}
+#article[data-sector-study] .fast-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid var(--line);align-items:stretch;margin:0;padding:0;background:none}
+#article[data-sector-study] .fast-lead button,#article[data-sector-study] .fast-lead a{background:none;border:none;box-shadow:none;text-decoration:none;cursor:pointer;font:inherit;color:inherit;padding:0;margin:0}
+#article[data-sector-study] .fast-actions>:is(button,a){display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:66px;font-size:clamp(16px,1.55vw,20px);color:var(--link);font-weight:700;letter-spacing:-.025em;border-radius:0}
+#article[data-sector-study] .fast-actions>:is(button,a)+*{border-left:1px solid var(--line)}
+#article[data-sector-study] .fast-actions span,#article[data-sector-study] .fs-note a{display:inline-flex;align-items:center;gap:6px}
+#article[data-sector-study] .fast-actions svg{width:.92em;height:.92em;stroke:none}
+#article[data-sector-study] .fast-actions small{color:var(--quiet);font-weight:600;font-size:clamp(13px,1.23vw,15px);letter-spacing:-.014em}
+#article[data-sector-study] .fast-actions button[aria-expanded="true"],#article[data-sector-study] .fast-actions>:hover{background:#dff3ed;color:#004f42}
+#article[data-sector-study] .fast-lead :is(a,button):focus-visible{outline:3px solid #1164ad;outline-offset:1px}
+#article[data-sector-study] .fast-actions [aria-expanded="true"] svg{transform:rotate(180deg)}
+#article[data-sector-study] .fast-story{padding:22px 24px 16px;border:1px solid var(--line);border-top:none;border-radius:0 0 14px 14px}
+#article[data-sector-study] .fast-row:has([aria-expanded="true"]){border-radius:14px 14px 0 0}
+#article[data-sector-study] .fs-story-title{font-size:clamp(21px,2.4vw,29px);font-weight:720;letter-spacing:-.035em;line-height:1.18;text-wrap:balance}
+#article[data-sector-study] .fs-story-title em{color:#245394;font-style:normal}
+#article[data-sector-study] .fs-story-grid{display:grid;grid-template-columns:2fr 3.1fr;gap:26px;align-items:center;margin:13px 0}
+#article[data-sector-study] .fs-pair{display:grid;gap:5px}
+#article[data-sector-study] .fs-pair button{display:block;text-align:left;padding:9px 11px;border:1px solid transparent;border-radius:9px;color:var(--ink)}
+#article[data-sector-study] .fs-pair button:hover,#article[data-sector-study] .fs-pair button[aria-pressed="true"]{background:#f4f9fa;border-color:var(--accent)}
+#article[data-sector-study] .fs-line1{display:flex;align-items:baseline;gap:14px;font-size:18px;letter-spacing:-.02em;font-weight:650}
+#article[data-sector-study] .fs-line1 strong{color:var(--accent);font-size:20px}
+#article[data-sector-study] .fs-line1 b{color:#8a273e;font-size:16px}
+#article[data-sector-study] .fs-line1 span{margin-left:auto}
+#article[data-sector-study] .fs-date,#article[data-sector-study] .fs-note{color:var(--quiet);font-weight:550;font-size:15px}
+#article[data-sector-study] .fs-bar{display:block;width:100%;background:#e7eeef;border-radius:5px;height:10px;margin:7px 0 5px}
+#article[data-sector-study] .fs-bar i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+#article[data-sector-study] .fs-trace{display:block;width:100%;height:auto;overflow:visible}
+#article[data-sector-study] .fs-trace text{fill:var(--quiet);font-size:16px;font-weight:600}
+#article[data-sector-study] .fs-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid #d8e3e5;padding-top:12px;line-height:1.45}
+#article[data-sector-study] .fs-note a{color:var(--link);font-weight:700}
+#article[data-sector-study] .fs-note a:hover{text-decoration:underline}
+#article[data-sector-study] #board .sf-signup{margin:24px auto}
+@media(max-width:980px){
+ #article[data-sector-study] .sf-start .fast-heading{flex-direction:column;gap:7px;padding-bottom:12px}
+ #article[data-sector-study] .fast-row{grid-template-columns:1fr;gap:15px;padding:16px 8px 8px}
+ #article[data-sector-study] .fast-focus{display:flex;flex-direction:column;align-items:center}
+ #article[data-sector-study] .fast-number{font-size:clamp(28px,8.8vw,43px);gap:.31em}
+ #article[data-sector-study] .fast-sub{font-size:clamp(12px,3.49vw,16px);gap:.38em}
+ #article[data-sector-study] .fast-actions{border:0;border-top:1px solid var(--line);padding-top:8px}
+ #article[data-sector-study] .fast-actions>:is(button,a){min-height:55px;font-size:clamp(14px,4.2vw,19px);gap:3px}
+ #article[data-sector-study] .fast-actions small{font-size:clamp(12px,3.35vw,15px)}
+ #article[data-sector-study] .fs-story-grid{grid-template-columns:1fr;gap:5px}
+ #article[data-sector-study] .fs-pair{grid-template-columns:1fr 1fr;gap:12px}
+ #article[data-sector-study] .fs-trace text{font-size:19px}
+}
+@media(max-width:670px){
+ #article[data-sector-study] .sf-start .fast-heading{gap:7px;padding:0 0 12px}
+ html body main.ix-fund #article[data-sector-study] .sf-start .fast-heading h1.tni-sp500-research-title{font-size:clamp(24px,7vw,30px)!important;text-align:center!important}
+ html body main.ix-fund #article[data-sector-study] .sf-start .fast-heading .sf-facts summary{font-size:clamp(13px,3.6vw,15px)!important}
+ #article[data-sector-study] .fast-fee{display:none}
+ #article[data-sector-study] .fast-lead{margin:0 0 12px}
+ #article[data-sector-study] .fast-row{padding:15px 2px 6px;gap:12px}
+ #article[data-sector-study] .fast-sub{margin-top:6px}
+ #article[data-sector-study] .fast-actions{padding-top:5px}
+ #article[data-sector-study] .fast-actions span{gap:3px}
+ #article[data-sector-study] .fast-actions>:is(button,a){letter-spacing:-.032em}
+ #article[data-sector-study] .fast-actions small{letter-spacing:-.03em}
+ #article[data-sector-study] .fast-story{padding:15px 12px 13px}
+ #article[data-sector-study] .fs-pair{grid-template-columns:1fr;gap:0}
+ #article[data-sector-study] .fs-story-title{font-size:clamp(19px,5.1vw,23px)}
+ #article[data-sector-study] .fs-pair button{padding:7px 4px}
+ #article[data-sector-study] .fs-line1{font-size:16px}
+ #article[data-sector-study] .fs-line1 strong{font-size:17px}
+ #article[data-sector-study] .fs-date,#article[data-sector-study] .fs-note{font-size:14px}
+ #article[data-sector-study] .fs-story-grid{margin:6px 0 12px;gap:11px}
+ #article[data-sector-study] .fs-trace{width:96%;margin-left:3%}
+ #article[data-sector-study] .fs-trace text{font-size:24px}
+ #article[data-sector-study] .fs-note a{min-height:32px}
+}
+@media(max-width:365px){
+ #article[data-sector-study] .fast-sub{letter-spacing:-.035em;gap:.2em}
+ #article[data-sector-study] .fast-actions svg{width:.76em}
+ #article[data-sector-study] .fast-actions small{font-size:11.7px}
+ #article[data-sector-study] .fast-actions span{gap:1px}
+}
+@media(min-width:720px) and (max-width:1024px){
+ main.ix-fund #article[data-sector-study] #intro .ap .ap-periods{grid-template-columns:repeat(9,minmax(0,1fr));padding:0 10px;gap:5px}
+ main.ix-fund #article[data-sector-study] #intro .ap-periods button{padding-inline:0;font-size:clamp(13px,1.72vw,15px);min-width:0}
+}
+@media(min-width:480px) and (max-width:719px){
+ main.ix-fund #article[data-sector-study] #intro .ap .ap-periods{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:670px){
+ #article[data-sector-study] .sf-start .fast-heading{gap:1px;padding-bottom:6px}
+ #article[data-sector-study] .fast-sub{font-size:clamp(12px,3.62vw,16px)}
+ #article[data-sector-study] .fast-actions small{font-weight:610;font-size:clamp(11.7px,3.41vw,15px)}
+}
+
+/* SPY research navigation */
+html body main.ix-fund #article[data-sector-study] #board .tq-board{
+ --nm-ink:#10263a;--nm-deep:#005847;--nm-line:#d4e1de;--nm-muted:#30485c;
+ --nm-rad:14px;
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools{
+ color:var(--nm-ink);background:#fff;position:sticky;top:var(--tq-top,0px);
+ border:1px solid var(--nm-line);border-radius:var(--nm-rad);padding:5px;margin:0;
+ box-shadow:0 -6px 0 0 white, 0 3px 7px -5px #0028293b;
+ font-size:clamp(14px,1.63vw,15.5px);line-height:1.15;--qn-accent:#005847;--qn-ink:#10263a
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip{gap:2px;display:flex}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip :is(a,button){
+ gap:6px;padding:0 6px;border-radius:9px;letter-spacing:-.02em;font-weight:675;min-height:44px;color:var(--nm-ink);background:transparent;
+ transition:color 120ms ease, background-color 120ms ease;
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip .nm-glyph{
+ width:18px;height:18px;flex-shrink:0;stroke-width:1.95;stroke:currentColor;color:#005f57;transform:none;fill:none
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip .nm-chevron{height:14px;width:14px;margin-left:-2px;flex-shrink:0}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip :is(a,button):after{display:none}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip .qn-more{color:#004a42;background:#e8f4f0}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip .qn-more .nm-glyph{display:none}
+@media(hover:hover){
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip :is(a,button):hover{background:#e8f5f2;color:#004b41}
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip :is(a[aria-current],button[aria-expanded=true],button.qn-in-more){
+ color:white;background:#005749;font-weight:715;
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip a[aria-current] .nm-glyph{color:#fff}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip :is(a,button):focus-visible{outline:3px solid #4389c1;outline-offset:0}
+html body main.ix-fund #article[data-sector-study] #board .tq-board :is(.nm-way,.nm-guide){
+ box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:45px;
+ background:#fff;color:var(--nm-muted);font:600 14.5px/1.28 var(--tni-face);text-align:center;
+ margin:0 auto 5px;gap:0;width:100%;letter-spacing:-.012em;border:0;padding:0;
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-guide{gap:9px;padding:6px 0}
+html body main.ix-fund #article[data-sector-study] #board .tq-board :is(.nm-way b,.nm-guide strong){
+ color:#10263a;font-weight:705;padding-right:15px;border-right:1px solid #bdcfcd
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-way a{
+ font:inherit;color:#005b50;font-weight:660;text-underline-offset:4px;text-decoration:none;min-height:44px;
+ display:inline-flex;position:relative;align-items:center;justify-content:center;padding:0 17px;gap:5px;letter-spacing:-.012em
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-way a:after{
+ content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-1px) rotate(45deg);margin-left:3px
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-way a:hover{text-decoration:underline}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-way a:focus-visible{outline:2px solid #146397;border-radius:7px}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-target{scroll-margin-top:calc(70px + var(--tq-top,0px))!important}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-target:focus{outline:none}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-target:focus-visible{outline:2px solid #24769f;outline-offset:1px}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-choices{
+ top:calc(100% - 4px);left:-1px;right:-1px;background:#fff;
+ border:1px solid #cddedc;box-shadow:0 12px 30px #123b4926;
+ padding:8px;border-radius:0 0 14px 14px;
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools[data-expanded=true]{border-radius:var(--nm-rad) var(--nm-rad) 0 0}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-directory a{
+ padding:8px 11px;border:1px solid transparent;border-radius:9px;min-height:55px;background:#f6f9fa;
+ text-align:left;color:#10263a;row-gap:3px;column-gap:5px
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-directory a[aria-current]{color:#00493d;background:#e0f3ec;border-color:#9bcdbf}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-directory .qn-item-hint{
+ color:#294258;font-weight:560;font-size:14px;letter-spacing:-.012em
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-extra{border-top:1px solid #d4e1de;letter-spacing:.055em;font-size:12px;color:#30485c;margin:9px 6px 0;padding-top:9px}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-sub a{min-height:40px;text-align:left;color:#00574c;font-weight:670;padding:3px 8px}
+@media(hover:hover){
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-directory a:hover{border-color:#92c8bb;background:#eaf6f2}
+}
+@media(min-width:761px) and (max-width:865px){
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip :is(a,button){gap:4px;padding-inline:2px}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip .nm-glyph{width:16px;height:16px}
+}
+@media(max-width:760px){
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools{padding:4px;--nm-rad:13px;font-size:clamp(13px,3.75vw,16px)}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip :is(a,button){min-height:44px;padding:0 1px;gap:4px;font-weight:700;letter-spacing:-.03em}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip .nm-glyph{width:16px;height:16px}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip .qn-more .nm-glyph{display:none}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip .nm-chevron{margin-left:0}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-choices{padding:5px}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-directory{gap:4px}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-directory a{padding:8px;min-height:54px;display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-directory .qn-tick{display:none}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-directory .qn-item-name{font-size:clamp(14px,3.8vw,16px);letter-spacing:-.02em}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-directory .qn-item-hint{font-size:clamp(13px,3.42vw,14px);line-height:1.26;font-weight:570;text-wrap:pretty}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-sub{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-sub a{min-height:44px;font-size:clamp(13px,3.58vw,15px);padding-inline:6px}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board :is(.nm-way,.nm-guide){font-size:clamp(13px,3.65vw,15.5px);margin:0 0 3px}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-way{justify-content:space-around}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-way b{display:none}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-way a{padding:0 1px;letter-spacing:-.025em;gap:3px}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-way a:after{width:5px;height:5px;margin-left:2px}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-guide{gap:7px;letter-spacing:-.023em}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-guide strong{padding-right:7px}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-target{scroll-margin-top:calc(114px + var(--tq-top,0px))!important}
+}
+@media(max-width:365px){
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip .nm-glyph{display:none}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip :is(a,button){font-size:13.6px}
+}
+@media(prefers-reduced-motion:reduce){
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip :is(a,button){transition:none}
+}
+
+html body main.ix-fund #article[data-sector-study] .fast-actions button .nm-years{
+ display:flex;align-items:center;flex-direction:column;gap:2px;font-size:clamp(14px,1.17vw,15px);font-weight:600;
+ color:#2b4355;font-variant-numeric:tabular-nums;line-height:1.22
+}
+html body main.ix-fund #article[data-sector-study] .fast-actions .nm-years span{gap:7px;display:flex;align-items:baseline}
+html body main.ix-fund #article[data-sector-study] .fast-actions .nm-years b:after{content:"·";margin-left:7px;color:#365364}
+@media(min-width:761px){
+ html body main.ix-fund #article[data-sector-study] .fast-actions>:is(button,a){min-height:72px;justify-content:flex-start;padding:0 2px}
+ html body main.ix-fund #article[data-sector-study] .fast-actions>a small{margin-top:8px}
+}
+html body main.ix-fund #article[data-sector-study] .fast-actions .nm-years b{font-weight:740;color:#153a4a}
+html body main.ix-fund #article[data-sector-study] .fast-actions .nm-years span+span b{color:#224b85}
+html body main.ix-fund #article[data-sector-study] #intro .ap .nm-dates{
+ display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0;color:#314355;
+ font:595 14.5px/1.4 var(--tni-face);letter-spacing:-.012em;margin:-3px 8px 10px;text-align:center
+}
+html body main.ix-fund #article[data-sector-study] #intro .ap .nm-dates span+span:before{
+ content:'·';font-weight:800;margin:0 10px;color:#435460
+}
+html body main.ix-fund #article[data-sector-study] #intro .ap .nm-dates b{font-weight:730;color:#142938}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .sf-signup{margin:17px 0 25px;width:100%}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .sf-signup :is(.sf-product,.sf-product small){color:white}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .sf-signup .sf-trial a{color:#052428}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 38px;align-items:stretch;
+ margin:12px 0 20px;border-top:1px solid #c9d7d9;padding:0;font:600 16px/1.3 var(--tni-face);color:#172c3f
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats>div{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;
+ min-height:46px;background:transparent;border:none;border-bottom:1px solid #dbe3e5;border-radius:0
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats :is(dt,dd){
+ margin:0;padding:0;font:inherit;letter-spacing:-.015em;text-align:left;text-transform:none
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats dd{
+ font:715 18px/1.3 var(--tni-face);color:#071a2b;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats small{
+ font:570 14.5px/1.22 var(--tni-face);color:#344d61;letter-spacing:-.015em
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats dd small{margin-right:7px}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats dd.nm-loss{color:#932139}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats dd.nm-gain{color:#005749}
+html body main.ix-fund #article[data-sector-study] #board .nm-library .nm-library-groups{
+ display:grid;grid-template-columns:1.03fr 1fr 1fr;gap:32px
+}
+html body main.ix-fund #article[data-sector-study] #board .nm-library .nm-library-groups nav{display:flex;flex-direction:column;width:100%;align-items:stretch;margin:0;border:0;background:white;padding:0}
+html body main.ix-fund #article[data-sector-study] #board .nm-library .nm-library-groups h3{font:710 18px/1.32 var(--tni-face);margin:0 0 6px;color:#102434;letter-spacing:-.02em}
+html body main.ix-fund #article[data-sector-study] #board .nm-library .nm-library-groups a{
+ display:flex;align-items:center;min-height:43px;font:605 15px/1.3 var(--tni-face);
+ color:#004b65;border-top:1px solid #dce4e6;letter-spacing:-.012em;background:white;
+ padding:8px 0;text-decoration:none;box-sizing:border-box
+}
+html body main.ix-fund #article[data-sector-study] #board .nm-library .nm-library-groups a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats{grid-template-columns:1fr}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats>div{padding:10px 1px;min-height:43px;gap:4px}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats{font-size:clamp(14px,3.95vw,16px)}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats dd{font-size:clamp(15px,4.4vw,18px)}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats small{font-size:clamp(13px,3.55vw,15px)}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-stats dd small{margin-right:3px}
+ html body main.ix-fund #article[data-sector-study] #board .nm-library .nm-library-groups{grid-template-columns:1fr;gap:20px}
+ html body main.ix-fund #article[data-sector-study] #board .nm-library .nm-library-groups nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}
+ html body main.ix-fund #article[data-sector-study] #board .nm-library .nm-library-groups nav h3{grid-column:1/-1}
+ html body main.ix-fund #article[data-sector-study] #board .nm-library .nm-library-groups a{font-size:clamp(14px,3.8vw,16px);min-height:44px}
+}
+@media(max-width:760px){
+ html body main.ix-fund #article[data-sector-study] .fast-actions button .nm-years{font-size:clamp(11.8px,3.38vw,14px);gap:0}
+ html body main.ix-fund #article[data-sector-study] .fast-actions .nm-years span{gap:3px}
+ html body main.ix-fund #article[data-sector-study] .fast-actions .nm-years b:after{margin-left:3px}
+ html body main.ix-fund #article[data-sector-study] .fast-actions>:is(button,a){min-height:61px;gap:2px;justify-content:flex-start;padding-top:4px}
+ html body main.ix-fund #article[data-sector-study] .fast-actions>a small{margin-top:6px}
+ html body main.ix-fund #article[data-sector-study] #intro .ap .nm-dates{font-size:clamp(12px,3.4vw,14px);letter-spacing:-.02em;margin:0 2px 10px}
+ html body main.ix-fund #article[data-sector-study] #intro .ap .nm-dates span+span:before{margin:0 5px}
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .sf-signup{margin:14px 0 21px}
+}
+@media(max-width:355px){
+ html body main.ix-fund #article[data-sector-study] #intro .ap .nm-dates{letter-spacing:-.035em}
+ html body main.ix-fund #article[data-sector-study] #intro .ap .nm-dates span+span:before{margin:0 3px}
+}
+
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip .tn-hint{flex:0 0 12px;margin-left:-3px}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip a[aria-expanded=true] .tn-hint{transform:rotate(180deg)}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .qn-strip a[aria-expanded=true]:not([aria-current]){color:#004139;background:#e2f4ee}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .tn-fly{
+ position:absolute;top:calc(100% - 2px);left:14%;z-index:55;width:min(588px,82%);display:grid;
+ grid-template-columns:1fr 1fr;gap:1px;box-sizing:border-box;overflow:auto;max-height:calc(100dvh - 84px);
+ padding:7px;border-radius:17px;background:#fff;box-shadow:0 6px 12px -6px #0c2c4328,0 18px 42px -12px #0c2c433b;border:1px solid #b3cac9
+}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .tn-fly[data-group="trading-lab"]{left:23%;width:min(594px,75%)}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .tn-fly[data-group="risk"]{left:auto;right:0}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .tn-fly a{display:flex;flex-direction:column;gap:5px;align-items:stretch;justify-content:center;
+ text-align:left;min-width:0;min-height:77px;padding:11px 15px;white-space:normal;border:0;background:#fff;border-radius:11px;
+ color:#102637;text-decoration:none;box-sizing:border-box;letter-spacing:-.012em;line-height:1.25}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .tn-fly a::after{display:none}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .tn-fly a strong{display:flex;align-items:center;gap:5px;justify-content:space-between;font-size:16.5px;font-weight:735;letter-spacing:-.023em}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .tn-fly a svg{color:#006555;flex-shrink:0}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .tn-fly a span{color:#344f60;font-size:14px;font-weight:555;letter-spacing:-.01em;line-height:1.3}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .tn-fly a:is(:hover,:focus-visible){background:#e5f6f1;color:#00483d}
+html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .tn-fly a:focus-visible{outline:2px solid #126c9b;outline-offset:-2px}
+@media(max-width:899px){html body main.ix-fund #article[data-sector-study] #board .tq-board .nm-tools .tn-hint{display:none}}
+html body main.ix-fund #article[data-sector-study] #board .tn-trade-links,html body main.ix-fund #article[data-sector-study] #board .tn-reading{
+ display:flex;align-items:center;justify-content:center;gap:10px;
+ font:665 15px/1.2 var(--tni-face);letter-spacing:-.012em;color:#064e49
+}
+html body main.ix-fund #article[data-sector-study] #board .tn-reading{position:sticky;top:var(--tq-top,0px);z-index:12;max-width:900px;margin:20px auto 16px;background:white;
+ border-block:1px solid #cfdeda;box-shadow:0 5px 10px -9px #15304c66;padding:1px 3px;gap:10px}
+html body main.ix-fund #article[data-sector-study] #board .tn-reading a,html body main.ix-fund #article[data-sector-study] #board .tn-trade-links a{display:flex;flex-direction:row;align-items:center;justify-content:center;
+ min-height:44px;gap:5px;font:inherit;color:#004e49;text-decoration:none;letter-spacing:-.02em;padding:0 9px;white-space:nowrap;border-radius:8px}
+html body main.ix-fund #article[data-sector-study] #board .tn-reading a.tn-up{margin-right:auto}
+html body main.ix-fund #article[data-sector-study] #board .tn-reading a:hover,html body main.ix-fund #article[data-sector-study] #board .tn-trade-links a:hover{background:#e4f4ee}
+html body main.ix-fund #article[data-sector-study] #board :is(#xlv-recovery-study,#xlv-chart-data,[id$="-faq-heading"]){scroll-margin-top:62px!important}
+@media(max-width:500px){
+ html body main.ix-fund #article[data-sector-study] #board .tn-reading,html body main.ix-fund #article[data-sector-study] #board .tn-trade-links{gap:3px;font-size:clamp(13px,3.76vw,15px)}
+ html body main.ix-fund #article[data-sector-study] #board .tn-reading a,html body main.ix-fund #article[data-sector-study] #board .tn-trade-links a{padding:0 clamp(4px,1.65vw,8px)}
+}
+@media(max-width:760px){
+ html body main.ix-fund #article[data-sector-study] #board .tq-board [data-tqqq-panel="strategy-lab"]{padding-top:15px}
+}

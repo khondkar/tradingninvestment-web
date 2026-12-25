@@ -29,7 +29,7 @@ function save(file:File) {
   window.setTimeout(()=>URL.revokeObjectURL(link.href),60000)
 }
 
-function sharePreview(info:ChartInfo, file?:File) {
+export function sharePreview(info:Pick<ChartInfo, 'title' | 'url'>, file?:File) {
   const dialog=document.createElement('dialog')
   dialog.className='tni-chart-preview'
   dialog.setAttribute('aria-label','Share chart')
@@ -140,7 +140,7 @@ export function installChartSharing() {
     if (e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey ||
         !(e.target instanceof Element)) return
     const a=e.target.closest<HTMLAnchorElement>('a[download][href^="/images/"]')
-    if (!a || !/\.(png|jpe?g|webp)$/i.test(a.pathname) || a.origin!==location.origin) return
+    if (!a || a.closest('[data-no-chart-share]') || !/\.(png|jpe?g|webp)$/i.test(a.pathname) || a.origin!==location.origin) return
     e.preventDefault()
     if (a.hasAttribute('aria-busy')) return
     const poster=new Image()

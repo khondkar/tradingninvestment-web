@@ -1,6 +1,5 @@
 import {
   useEffect,
-  useRef,
   useState,
   type MouseEvent,
 } from 'react'
@@ -15,7 +14,7 @@ import ResearchDiscussion from './ResearchDiscussion'
 import { FeaturedStudy, StockOffer } from './HomeOffer'
 import { markets, studyUrl, publicLab, trialUrl } from './homeLinks'
 import { track, trialEvent } from './miniLabEvents'
-import HomeSearch from './HomeSearch'
+import PublicNavigation from '../PublicNavigation'
 const videoTitle = 'TQQQ vs. QLD vs. QQQ. Who won 40 backtests?'
 const coreReading: string[][] = [
   ['/ant-stock/', 'Anthropic (ANT) stock price, IPO returns, drawdowns and risk'],
@@ -83,31 +82,11 @@ function conversion(event: MouseEvent<HTMLDivElement>) {
     field.focus({ preventScroll: true })
   }
 }
-function AppLinks() {
-  return (
-    <>
-      <a href="https://app.tradingninvestment.com/">TNI App</a>
-      <a href={publicLab}>Prediction Lab</a>
-      <a href="https://app.tradingninvestment.com/live/news">News Agent</a>
-    </>
-  )
-}
-
 export default function PremiumResearchHome() {
   const [selected, setSelected] = useState(0)
   const market = markets[selected].ticker
   const [sticky, setSticky] = useState(false)
   const [playing, setPlaying] = useState(false)
-  const searchDialog = useRef<HTMLDialogElement>(null)
-  const menu = useRef<HTMLDetailsElement>(null)
-  function openSearch() {
-    if (menu.current) menu.current.open = false
-    const dialog = searchDialog.current
-    if (!dialog) return
-    dialog.showModal()
-    // Focus synchronously during the tap so the mobile keyboard can open.
-    dialog.querySelector('input')?.focus({preventScroll:true})
-  }
   useEffect(() => {
     const check = () =>
       setSticky(
@@ -117,153 +96,15 @@ export default function PremiumResearchHome() {
             window.scrollY >
             220,
       )
-    const close = (e: Event) => {
-      if (menu.current && !menu.current.contains(e.target as Node))
-        menu.current.open = false
-    }
     check()
     window.addEventListener('scroll', check, { passive: true })
-    document.addEventListener('pointerdown', close)
     return () => {
       window.removeEventListener('scroll', check)
-      document.removeEventListener('pointerdown', close)
     }
   }, [])
   return (
     <div className="tni-redesign" id="home" onClick={conversion}>
-      <header className="mast" id="header">
-        <div className="w">
-          <div className="bar">
-            <a className="logo" href="#home">
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 32 32"
-                aria-hidden="true"
-              >
-                <rect width="32" height="32" rx="8" fill="#0f766e" />
-                <path
-                  d="M7 22l6-8 5 4 7-10"
-                  fill="none"
-                  stroke="#fff"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span>
-                TradingNInvestment<small>RESEARCH · DATA · INTELLIGENCE</small>
-              </span>
-            </a>
-            <nav className="wide-nav" aria-label="Main navigation">
-              <a href="/stock-market-today/">Stock Market Today</a>
-              <a href="/research/">Research</a>
-              <AppLinks />
-              <a href="#work">Work with TNI</a>
-              <a href="/about/">About</a>
-            </nav>
-
-            <div className="menus">
-              <button
-                id="find"
-                aria-haspopup="dialog"
-                aria-controls="tni-search-dialog"
-                aria-label="Search TradingNInvestment"
-                type="button"
-                onClick={openSearch}
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <circle cx="10" cy="10" r="6.5" />
-                  <path d="m15 15 6 6" />
-                </svg>
-              </button>
-              <a
-                className="login"
-                href="https://app.tradingninvestment.com/sign-in"
-              >
-                Sign in
-              </a>
-              <a className="btn sm" href={trialUrl} data-placement="navigation">
-                Start free
-              </a>
-              <details
-                ref={menu}
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape') {
-                    e.currentTarget.open = false
-                    e.currentTarget.querySelector('summary')?.focus()
-                  }
-                }}
-              >
-                <summary aria-label="Menu">
-                  <svg
-                    width="22"
-                    height="22"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path d="M3 6h18M3 12h18M3 18h18" />
-                  </svg>
-                </summary>
-                <nav
-                  aria-label="More links"
-                  onClick={() => {
-                    if (menu.current) menu.current.open = false
-                  }}
-                >
-                  <a href="/stock-market-today/">Stock Market Today</a>
-                  <a href="/research/">Research</a>
-                  <a href="/research/stocks/">Stocks</a>
-                  <a href="/research/etfs/">ETFs</a>
-                  <a href="/trading/">Trading</a>
-                  <AppLinks />
-                  <a className="menu-trial" href={trialUrl}>Start free</a>
-                  <a href="#results">Signal results</a>
-                  <a href="#work">Work with TNI</a>
-                  <a href="/about/">About</a>
-                  <a href="https://app.tradingninvestment.com/sign-in">
-                    Sign in
-                  </a>
-                </nav>
-              </details>
-            </div>
-          </div>
-        </div>
-      </header>
-      <dialog
-        id="tni-search-dialog"
-        ref={searchDialog}
-        aria-label="Search TradingNInvestment"
-        onKeyDown={(event) => {
-          if (event.key === 'Escape') event.currentTarget.close()
-        }}
-        onClick={(event) => {
-          if (event.target === event.currentTarget)
-            searchDialog.current?.close()
-        }}
-      >
-        <div className="searchhead">
-          <h2>Search TNI</h2>
-          <button
-            type="button"
-            aria-label="Close search"
-            onClick={() => searchDialog.current?.close()}
-          >
-            ×
-          </button>
-        </div>
-        <HomeSearch mode="dialog" />
-      </dialog>
+      <PublicNavigation pathname="/" />
 
       <main className="w" id="top">
         <div id="tni-mini-lab" className="hero unity">
