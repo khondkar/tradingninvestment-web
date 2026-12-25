@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { drawReport, sourceCsv, type CsvRows, type ExportReport } from '../../research/leveraged-etf/soxlDownloads'
 
 type DownloadProps = {
+  logo?: boolean
   page?: string
   filename: string
   report: () => ExportReport
@@ -20,15 +21,16 @@ function save(file:Blob, filename:string) {
   window.setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
 
-export default function SoxlDownloads({filename, report, data, tableCsv, page}: DownloadProps) {
+export default function SoxlDownloads({filename, report, data, tableCsv, page, logo}: DownloadProps) {
   const [failed,setFailed]=useState(false)
-  const png = () => {
+  const png = async () => {
     setFailed(false)
     try {
       const canvas=document.createElement('canvas')
       const context=canvas.getContext('2d')
       if (!context) throw Error('Canvas unavailable')
-      drawReport(context,report(),page)
+      const mark=logo?await (await import('./tniChartLogo')).tniChartLogo():undefined
+      drawReport(context,report(),page,mark)
       canvas.toBlob(blob => {
         if (blob) save(blob,filename+'.png')
         else setFailed(true)

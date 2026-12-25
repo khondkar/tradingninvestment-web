@@ -38,6 +38,7 @@ export default defineConfig({
     rolldownOptions: { input: {
       index: 'index.html',
       chartEmbed: 'src/chart-embed.tsx',
+      xlvInvestment: 'embed/xlv-stock-price-return-holdings-and-backtests/investment/index.html',
       qqqInvestment: 'embed/qqq-returns/investment/index.html',
       pgInvestment: 'embed/pg-stock-price-returns-risk-backtests/investment/index.html',
       siteSearch: 'src/site-search-entry.tsx',

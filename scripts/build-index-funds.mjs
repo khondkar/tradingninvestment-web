@@ -28,5 +28,13 @@ for(const publication of read(path+'index-funds.json')){
   write(key,data)
   write('years/'+key,{symbol,slug,name:publication.name,history})
 }
+const {pairedYears}=await import('../src/pages/sectors/pairedYears.mjs')
+const registered=read(path+'study/funds.json')
+for(const key of Object.keys(registered)){
+  const data=read(path+key+'.json')
+  const rows=pairedYears(data,read('src/data/market/stock-cpi.json'))
+  assert(rows.every(r=>[...r.rates,...r.spyRates].every(Number.isFinite)))
+  write('years/'+key,rows)
+}
 const {library}=read('public/data/portfolio-lab/index.json')
 write('tickers',Object.keys(library).filter(t=>t!=='CASH').sort())

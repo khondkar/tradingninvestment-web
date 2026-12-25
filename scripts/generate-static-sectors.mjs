@@ -5,12 +5,14 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import React from 'react'
 import { renderToString } from 'react-dom/server'
+import {chartSections} from '../src/pages/sectors/study/chartFacts.mjs'
 import { researchChartImage } from './publication-html.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 const read=file=>JSON.parse(fs.readFileSync(path.join(root,'src/pages/sectors',file),'utf8'))
 const {funds, issuerDate, peObserved}=read('fundamentals.json')
+const studyFunds=read('study/funds.json')
 const origin='https://tradingninvestment.com'
 const template = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8')
 const vite = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
@@ -66,6 +68,12 @@ try {
             citation:indexFund?[publication.issuer,'https://stockanalysis.com/etf/'+key+'/']:stock?['https://stockanalysis.com/stocks/'+key+'/statistics/']:[fund.source,'https://stockanalysis.com/etf/'+key+'/']}],
     about:stock?{'@type':'Corporation',name,tickerSymbol:symbol}:{'@type':'InvestmentFund',name:indexFund?name:'State Street '+name,alternateName:symbol}
   }
+  if(Object.hasOwn(studyFunds,key)){
+    for(const {id,title,description} of chartSections(symbol)){
+      if(!markup.includes('id="'+id+'"'))throw Error('Missing chart explanation '+id)
+      schema.hasPart.push({'@type':'WebPageElement','@id':origin+route+'#'+id,name:title,description})
+    }
+  }
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'dist/.vite/manifest.json'), 'utf8'))
   const assets = new Set()
   const seen = new Set()
@@ -78,6 +86,7 @@ try {
     for (const dependency of chunk.imports ?? []) visit(dependency)
   }
   visit(indexFund?'src/pages/sectors/IndexPage.jsx':stock?'src/pages/sectors/DowPage.jsx':'src/pages/sectors/Page.jsx')
+  if(Object.hasOwn(studyFunds,key)) visit('src/pages/sectors/SectorDashboard.jsx')
   const cssLinks = [...assets].filter(asset => !html.includes(`href="/${asset}"`)).map(asset => `<link rel="stylesheet" href="/${asset}" />`).join('\n')
   html = html.replace('</head>', `${cssLinks}\n<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>`)
   const destination = path.join(root, 'dist', route.slice(1), 'index.html')

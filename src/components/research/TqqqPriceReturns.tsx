@@ -1,3 +1,4 @@
+import {hasStudy} from '../../pages/sectors/study/registry'
 import {isSectorFund} from '../../research/sectorSymbol'
 import ChartEmbedAction, {embeddedChart} from './ChartEmbedAction'
 import { useState, type ReactNode } from 'react'
@@ -81,7 +82,7 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
       {bySign ? <><strong>{years} {view==='Gains'?'up':'down'} years</strong> · {Number((100*years/complete.length).toFixed(1))}% of full years · {complete[0].year}–{complete.at(-1)!.year}</>
         : <><strong>{up} of {years} years up</strong> · {first}–{last} · <strong>{pct(100*(growth**(1/years)-1))}</strong> annualized</>}
     </div>
-    <table className="tp-chart" aria-label={'Calendar-year price returns for '+symbol+' and '+peerLabel+', excluding dividends'}>
+    <table className="tp-chart" data-no-chart-share={hasStudy(symbol)?'':undefined} aria-label={'Calendar-year price returns for '+symbol+' and '+peerLabel+', excluding dividends'}>
       <thead><tr><th scope="col">Year</th><th scope="col" aria-label={symbol+' price changes'}>
         <span className="tp-axis" style={{left:zero+'%'}}>0%</span></th>
         <th scope="col">{symbol}</th><th scope="col">{peerLabel}</th><th scope="col" className="tp-gap">Gap (pts)</th>
@@ -106,7 +107,11 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
       <>YTD through {date(latest.through_date)} is separate from full years. </>}
       <span className="tp-gap">Gap is {symbol} minus {peerLabel} in percentage points.</span>
     </div>
-    <ChartEmbedAction asset={symbol} chart="annual"/>
+    <ChartEmbedAction asset={symbol} chart="annual" png={hasStudy(symbol)?{
+      symbol,slug,kind:'price',filter:view,benchmark:peerLabel,limits:[min,min+span],
+      through:latest.through_date?date(latest.through_date):undefined,
+      rows:rows.map(r=>({...r,peer:matches.get(r.year)}))
+    }:undefined}/>
     {!embeddedChart && <>
     <div id={slug+'-period-returns'} className="tp-metrics">
       <div><span>Average year</span><b>{pct(stats.averageReturnPct)}</b></div>

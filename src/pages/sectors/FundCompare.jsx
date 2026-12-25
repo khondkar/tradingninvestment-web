@@ -47,7 +47,7 @@ return function Compare({palette,Curve,period,FromCalculator,list}){
   <div className="cmp-dates"><span>{date(first)} – {date(last)} · {sample.length.toLocaleString('en-US')} shared closes</span><a href={file} download={'TNI-'+chosen.join('-')+'-'+actual+'.csv'}>Download CSV ↓</a></div>
   {range!==actual&&<p className="tq-note">The selected assets have less than {range==='Selected'?'the full calculator period':range==='YTD'?'a full year-to-date history':parseInt(range)+' years of shared history'}. Showing all shared dates.</p>}
   <Curve amount={amount} key={chosen.join('-')+actual+view} records={sample} keys={chosen} labels={chosen} loss={view==='Drawdown'}/>
-  <CompareShare {...{amount,chosen,sample,palette,first,last}} loss={view==='Drawdown'} canEmbed={chosen.every(t=>list.publicTickers.includes(t))}/>
+  <CompareShare slug={data.profile.slug} {...{amount,chosen,sample,palette,first,last}} loss={view==='Drawdown'} canEmbed={chosen.every(t=>list.publicTickers.includes(t))}/>
   <div className="tq-scroll"><table className="tq-table"><caption>{growth} with distributions reinvested</caption><thead><tr><th>Fund</th><th>Ending value</th><th>Return</th><th>Worst decline</th><th>Low</th><th>Recovery</th></tr></thead><tbody>
    {results.funds.map((f,i)=><tr key={f.symbol}><th scope="row" style={{color:palette[i]}}>{f.symbol}</th><td>{format(f.value)}</td><td>{pct(f.change)}</td><td className="tq-down">{pct(f.loss)}</td><td>{date(f.low)}</td><td>{f.recovery?date(f.recovery):f.loss<0?'Open':'—'}</td></tr>)}
   </tbody></table></div>

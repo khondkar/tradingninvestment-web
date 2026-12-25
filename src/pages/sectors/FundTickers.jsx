@@ -124,7 +124,7 @@ export function FundTickers({list,palette,label,onReset}){
      Custom
     </button>
    </div>
-   <span>{editing?'QQQ and SPY stay on the chart.':'Choose Custom to add up to 5 stocks or ETFs to QQQ and SPY.'}</span>
+   <span>{editing?tickers[0]+' and SPY stay on the chart.':'Choose Custom to add up to 5 stocks or ETFs to '+tickers[0]+' and SPY.'}</span>
   </div>}
   <div className="ix-line">
    <div className="ix-chips">

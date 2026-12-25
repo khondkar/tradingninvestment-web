@@ -104,8 +104,8 @@ export const pct = (n?: number) => n == null ? '—' : n>-100 && n<-99.995 ? n.t
 }).format(n / 100)
 const periodLabel = (row: Row) => row.partial ? row.year + ' YTD' : String(row.year)
 
-export function ReturnStatistics({ method, rows, through, note }: {
-  method: Method, rows: Row[], through: string, note?: ReactNode
+export function ReturnStatistics({ method, rows, through, note, compact=false }: {
+  method: Method, rows: Row[], through: string, note?: ReactNode, compact?: boolean
 }) {
   const latest = rows[0]
   const lastFull = rows.find(row => !row.partial)!
@@ -122,7 +122,7 @@ export function ReturnStatistics({ method, rows, through, note }: {
   return <section aria-label={heading}>
     <h3>{heading}</h3>
     <p>The historical statistics cover {completed} ({firstYear}–{lastFull.year}). {note}</p>
-    <div className="dow-adjust-stats">
+    {compact?<dl className="nm-stats"><div><dt>Years covered</dt><dd>{firstYear}–{latest.year}</dd></div><div><dt>{latest.partial ? "Year to date" : "Latest year"} <small>· {through}</small></dt><dd>{pct(currentValue)}</dd></div><div><dt>Average annual return</dt><dd>{pct(stats.averageReturnPct)}</dd></div><div><dt>Median annual return</dt><dd>{pct(stats.medianReturnPct)}</dd></div><div><dt>Positive or flat years</dt><dd><small>{stats.nonNegativeCount} of {stats.completedYearCount}</small> {stats.nonNegativeRatePct.toFixed(2)}%</dd></div><div><dt>Negative years</dt><dd><small>{stats.negativeCount} of {stats.completedYearCount}</small> {stats.negativeRatePct.toFixed(2)}%</dd></div><div><dt>Best year <small>· {stats.bestYear.year}</small></dt><dd className="nm-gain">{pct(stats.bestYear.value)}</dd></div><div><dt>Worst year <small>· {stats.worstYear.year}</small></dt><dd className="nm-loss">{pct(stats.worstYear.value)}</dd></div></dl>:<div className="dow-adjust-stats">
       <StatCard label="Historical Coverage" value={`${firstYear}–${latest.year}`} detail={`Through ${through}`} />
       <StatCard label="Average Annual Return" value={pct(stats.averageReturnPct)} detail={`Arithmetic mean of ${stats.completedYearCount} years`} />
       <StatCard label="Median Annual Return" value={pct(stats.medianReturnPct)} detail={completed} />
@@ -132,12 +132,13 @@ export function ReturnStatistics({ method, rows, through, note }: {
       <StatCard label="Worst Year" value={pct(stats.worstYear.value)} detail={String(stats.worstYear.year)} />
       <StatCard label={latest.partial ? "Current Year Return" : "Latest Year Return"} value={pct(currentValue)} detail={`${periodLabel(latest)} · Through ${through}`}
         valueColor={currentValue == null ? undefined : currentValue >= 0 ? '#15803d' : '#b91c1c'} detailColor="#123b73" />
-    </div>
+    </div>}
   </section>
 }
 
-export function ReturnChart({ method, history, showYearOptions = false }: {
+export function ReturnChart({ method, history, showYearOptions = false, exportActions }: {
   method: Method; history: Row[]; showYearOptions?: boolean
+  exportActions?: (rows: Row[], limit: number) => ReactNode
 }) {
   const full = history.filter(row => !row.partial && row[method] != null)
   const decades = [...new Set(full.map(row => Math.floor(row.year / 10) * 10))]
@@ -150,8 +151,9 @@ export function ReturnChart({ method, history, showYearOptions = false }: {
   })
   const limit = Math.max(10, Math.ceil(Math.max(...selected.map(row => Math.abs(row[method]!))) / 10) * 10)
 
-  return (
-    <figure className="dow-adjust-chart">
+  const displayRows = selected.slice().reverse()
+  return (<>
+    <figure className="dow-adjust-chart" data-no-chart-share={exportActions?'':undefined}>
       <figcaption>
         <strong>{method === 'total' ? 'Returns with dividends reinvested' : 'Returns after dividends and inflation'}</strong>
         <label>Chart period <select value={range} onChange={event => setRange(event.target.value)}>
@@ -165,7 +167,7 @@ export function ReturnChart({ method, history, showYearOptions = false }: {
       </figcaption>
       <div className="dow-adjust-scale" aria-hidden="true"><span>−{limit}%</span><span>0%</span><span>+{limit}%</span></div>
       <ol aria-label="Annual returns, oldest first">
-        {selected.slice().reverse().map(row => {
+        {displayRows.map(row => {
           const value = row[method]!
           return <li key={row.year}>
             <span>{row.year}{row.estimated ? '*' : ''}</span>
@@ -178,7 +180,8 @@ export function ReturnChart({ method, history, showYearOptions = false }: {
       </ol>
       {selected.some(row => row.estimated) && <small>* Estimated using year-end dividend reinvestment.</small>}
     </figure>
-  )
+    {exportActions?.(displayRows,limit)}
+  </>)
 }
 
 export function ReturnTable({ method, history, caption }: { method: Method; history: Row[]; caption: string }) {

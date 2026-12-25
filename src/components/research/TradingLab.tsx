@@ -1,3 +1,4 @@
+import {hasStudy} from '../../pages/sectors/study/registry'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { Close } from '../../research/annual-returns/quoteSeries'
 import { crossovers, cupBreakouts, outcomes, simulateTrades, tradingRanges, type Stop, type Target } from '../../research/annual-returns/tradingLab'
@@ -246,6 +247,18 @@ export default function TradingLab({symbol,rows,source,rangeCsv,indexName,execut
     catch(error){console.error(error);return null}
   },[rows,rangeCsv])
   const [index,setIndex]=useState(0)
+useEffect(()=>{
+function direct(){
+   if(!hasStudy(symbol))return
+const key=location.hash.replace('#'+symbol.toLowerCase()+'-','')
+if(!['trade-plan','crossovers','cup-handle','trade-simulation'].includes(key))return
+showPlan(key==='trade-plan')
+setSimulation(key==='trade-simulation')
+if(key==='cup-handle'||key==='crossovers'){setStrategy(key==='cup-handle'?'cup':'crossover');setIndex(0)}
+}
+direct();window.addEventListener('hashchange',direct)
+return ()=>window.removeEventListener('hashchange',direct)
+},[symbol])
   const [fast,slow]=pairs[pair]
   const closes=useMemo(()=>rows.map(row=>row[1]),[rows])
   const screen=useMemo(()=>{

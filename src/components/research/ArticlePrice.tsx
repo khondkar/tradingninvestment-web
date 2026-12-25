@@ -1,3 +1,4 @@
+import {hasStudy} from '../../pages/sectors/study/registry'
 import {isSectorFund} from '../../research/sectorSymbol'
 import ChartEmbedAction from './ChartEmbedAction'
 import { useId, useMemo, useState, type PointerEvent, type ReactNode } from 'react'
@@ -106,16 +107,18 @@ function PricePanel({series,children,showAll,detailed}:{detailed:boolean,series:
         {children}
       </dl>
     </div>
+    {hasStudy(symbol)&&detailed&&<div className="nm-dates"><span>Annual returns from <b>{Number(rows[0][0].slice(0,4))+1}</b></span><span>Daily prices from <b>{rows[0][0].slice(0,4)}</b></span></div>}
     <div className="ap-periods" role="group" aria-label="Cumulative price returns">
       {ranges.map(item=><button type="button" key={item.label} aria-pressed={selected.label===item.label}
         onClick={()=>{setRange(item.label);setCursor(null)}}>
-        <b>{item.label}</b><span className={hue(item.percent)}>{percent(item.percent)}</span>
+        <b>{item.label==="All"&&hasStudy(symbol)&&detailed?"Since "+rows[0][0].slice(0,4):item.label}</b><span className={hue(item.percent)}>{percent(item.percent)}</span>
       </button>)}
     </div>
     {detailed?<div className="sf-price-foot">
-       <button className="sf-stats" type="button" aria-controls={statsId} aria-expanded={showStats} onClick={()=>toggleStats(!showStats)}>Quote details<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.7" fill="none"/></svg></button>
+       <button className="sf-stats" type="button" aria-controls={statsId} aria-expanded={showStats} onClick={()=>toggleStats(!showStats)}>{symbol==='XLV'?<span><span className="sf-quote-word">Quote </span>details</span>:'Quote details'}<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.7" fill="none"/></svg></button>
        <span className="sf-basis">Price returns exclude dividends.</span>
-    <ChartEmbedAction asset={symbol==='^IXIC'?'nasdaq':symbol==='^GSPC'?'sp500':symbol} chart="price"/></div>:<>
+    <ChartEmbedAction asset={symbol==='^IXIC'?'nasdaq':symbol==='^GSPC'?'sp500':symbol} chart="price"
+      png={symbol==='XLV'?{symbol,points,line,min,max}:undefined}/></div>:<>
     <small>Closing prices · Cumulative price returns exclude distributions. Move across the chart or use the arrow keys to inspect a close.</small>
     <ChartEmbedAction asset={symbol==='^IXIC'?'nasdaq':symbol==='^GSPC'?'sp500':symbol} chart="price"/>
     </>}
