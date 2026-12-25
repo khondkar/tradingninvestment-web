@@ -8,52 +8,52 @@
     "QQQ": 51280084,
     "TQQQ": 95665564
   },
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "fee": 0.94,
   "exposure": [
     {
       "label": "NASDAQ 100 INDEX SWAP GOLDMAN SACHS INTERNATIONAL",
-      "weight": -38.28
+      "weight": -37.1
     },
     {
       "label": "NASDAQ 100 INDEX SWAP UBS AG",
-      "weight": -35.52
-    },
-    {
-      "label": "NASDAQ 100 INDEX SWAP MORGAN STANLEY & CO. INTERNATIONAL PLC",
-      "weight": -31.74
+      "weight": -36.41
     },
     {
       "label": "NASDAQ 100 INDEX SWAP NOMURA CAPITAL",
-      "weight": -30.21
+      "weight": -30.96
     },
     {
       "label": "NASDAQ 100 INDEX SWAP BANK OF AMERICA NA",
-      "weight": -29.41
+      "weight": -30.15
     },
     {
       "label": "NASDAQ 100 INDEX SWAP CITIBANK NA",
-      "weight": -27.69
+      "weight": -28.38
+    },
+    {
+      "label": "NASDAQ 100 INDEX SWAP MORGAN STANLEY & CO. INTERNATIONAL PLC",
+      "weight": -26.84
     },
     {
       "label": "NASDAQ 100 INDEX SWAP BNP PARIBAS",
-      "weight": -25.57
+      "weight": -26.53
     },
     {
       "label": "NASDAQ 100 INDEX SWAP BARCLAYS CAPITAL",
-      "weight": -22.95
+      "weight": -23.52
     },
     {
       "label": "NASDAQ 100 INDEX SWAP JPMORGAN CHASE BANK NA",
-      "weight": -22.7
+      "weight": -23.27
     },
     {
       "label": "NASDAQ 100 INDEX SWAP SOCIETE GENERALE",
-      "weight": -21.36
+      "weight": -21.89
     },
     {
       "label": "NASDAQ 100 E-MINI EQUITY INDEX 19/MAR/2027 NQH7 INDEX",
-      "weight": -14.6
+      "weight": -14.96
     }
   ]
 }
