@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { Plugin } from 'vite'
 import { dowArchiveLinks, dowPath } from '../src/dowArchive.ts'
+import { writeDowImageSizes } from './dow-archive-images.ts'
 
 const route = dowPath.slice(0,-1)
 
@@ -150,8 +151,9 @@ export function dowHistory(): Plugin {
         res.end(embedHistory(article().markup))
       })
     },
-    writeBundle({dir}) {
+    async writeBundle({dir}) {
       if (!dir || this.environment.name !== 'client') return
+      await writeDowImageSizes(root, dir)
       const {markup,year} = article()
       const base = resolve(dir, '.' + route)
       for (const [slug, anchor] of dowArchiveLinks) {

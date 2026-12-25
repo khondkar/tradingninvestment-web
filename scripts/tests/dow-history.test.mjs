@@ -2,12 +2,30 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import sharp from 'sharp'
+import { writeDowImageSizes } from '../dow-archive-images.ts'
 import { dowArchiveLinks, dowQueryTarget } from '../../src/dowArchive.ts'
 import { dowRedirect, embedHistory, historyData, renderHistory } from '../dow-history.ts'
 import { dowHistoryCard } from '../dow-history-card.ts'
 
 const read = path => readFileSync(new URL('../../' + path, import.meta.url), 'utf8')
 const csv = read('src/data/market/dow/daily.csv')
+
+test('preserve the 31 image sizes referenced by archived Dow articles', async t => {
+  const output = await mkdtemp(join(tmpdir(), 'tni-dow-images-'))
+  t.after(()=>rm(output, {recursive:true,force:true}))
+  const files = await writeDowImageSizes(fileURLToPath(new URL('../../',import.meta.url)), output)
+  assert.equal(new Set(files).size,31)
+  for (const file of files) {
+    const {width,height,format} = await sharp(file).metadata()
+    const ext = format === 'jpeg' ? 'jpg' : 'png'
+    assert.ok(file.endsWith('-'+width+'x'+height+'.'+ext))
+  }
+})
 const template = read('src/research/dow-history/article.html')
 const { years, points } = historyData(csv)
 const daily = new Map(points.map(([time, value]) => [new Date(time * 86400000).toISOString().slice(0, 10), value]))
