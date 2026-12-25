@@ -183,9 +183,23 @@ test('archived WordPress citations return readers to the right Dow research sect
   assert.ok(template.split('id="original-page-2"')[1].split('</section>')[0].includes('Dow-Jones-History-1920-to-1940.jpg'))
   assert.equal(template.match(/href="\/spy-return-drawdown-recovery\/#spy-recovery-study"/g)?.length,1)
   assert.ok(!embedHistory(template).includes('spy-return-drawdown-recovery'))
+  const annual = read('src/components/research/DowReturnSections.tsx')
+  assert.equal(annual.match(/href="\/spy-return-drawdown-recovery\/"/g)?.length, 1)
+  assert.ok(annual.includes('href="/sp-500-returns/"'))
+  assert.ok(annual.includes('href="'+path+'"'))
 })
 
 test('every archived chart has a local source and reserves space before loading',()=>{
+  for (const file of [
+    '2016/03/Dow-Jones-Industrial-Average-History-Chart-1961-to-1980.jpg',
+    '2015/12/Dow-Jones-History-1920-to-1940-r43.jpg',
+    '2016/03/Dow-Jones-History-1941-to-1960-...png',
+    '2016/03/Dow-Jones-Industrial-Average-History-Chart-1981-to-1990.jpg',
+  ]) {
+    const path='/wp-content/uploads/'+file
+    assert.ok(template.includes('"'+path+'"'), 'Missing original chart URL '+path)
+    assert.ok(readFileSync(new URL('../../public'+path,import.meta.url)).length>100)
+  }
   const images=Array.from(template.matchAll(/<img\b[^>]*>/g),m=>m[0])
   assert.ok(images.length>=9)
   for(const tag of images){
