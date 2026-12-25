@@ -4,8 +4,14 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import './components/research/ArticleProse.css'
 import App, { prepareApp } from './App.tsx'
+import { dowQueryTarget } from './dowArchive'
 
 async function start() {
+  const legacy = dowQueryTarget(location.pathname, location.search)
+  if (legacy) {
+    location.replace(legacy)
+    return
+  }
   if (import.meta.env.DEV && window.location.pathname !== '/' && !window.location.pathname.startsWith('/embed/')) {
     await import('./site-search-entry')
   }

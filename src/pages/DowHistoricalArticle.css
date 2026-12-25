@@ -17,3 +17,5 @@
   .site #history .dow-byline span:before {display:none}
   .dow-links {font-size:14px;gap:6px 14px}
 }
+
+#history .original-research :is(h2[id],figure[id],#attachment_266) {scroll-margin-top:94px}

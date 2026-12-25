@@ -195,7 +195,7 @@ window.setupDowSharing = function setupDowSharing(views) {
     const source = new URL(image.dataset.source || image.getAttribute('src'),permalink)
     const filename = source.pathname.split('/').pop()
     const format = filename.split('.').pop().toUpperCase()
-    const fragment = '#' + (image.closest('[id]')?.id || 'original-research')
+    const fragment = '#' + (image.dataset.chartAnchor || image.closest('[id]')?.id || 'original-research')
     const parent = image.closest('figure') || image.closest('p') || image.closest('a') || image
     parent.after(host)
     actions(host,()=>({image,title:image.alt,source:source.href,filename,fragment}),format)

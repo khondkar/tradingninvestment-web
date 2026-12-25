@@ -189,9 +189,10 @@ export default function DowReturnSections({ children }: { children?: ReactNode }
         <strong>Dow close · {indexLevel.format(lastClose.close)} · {pct(lastClose.return_pct)} YTD</strong>
         <span>Market close on <time dateTime={lastClose.through_date}>{lastClose.through_date}</time> · <a href={quote.source}>Yahoo Finance</a></span>
       </>}
-      <nav className="nas-yearly-links" aria-label="Other index returns by year">
+      <nav className="nas-yearly-links" aria-label="Related index and ETF returns">
         <a href="/nasdaq-historical-annual-returns/">Nasdaq yearly returns</a>
         <a href="/sp-500-returns/">S&amp;P 500 yearly returns</a>
+        <a href="/spy-return-drawdown-recovery/">SPY returns and investment calculator</a>
         <a href="/100-years-dow-jones-industrial-average-djia-events-history-chart/">100 years of Dow history</a>
       </nav>
     </aside>

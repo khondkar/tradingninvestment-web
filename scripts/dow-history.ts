@@ -1,8 +1,26 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { Plugin } from 'vite'
+import { dowArchiveLinks, dowPath } from '../src/dowArchive.ts'
+import { writeDowImageSizes } from './dow-archive-images.ts'
 
-const route = '/100-years-dow-jones-industrial-average-djia-events-history-chart'
+const route = dowPath.slice(0,-1)
+
+// The static host serves directory indexes. The instant refresh also works
+// without JavaScript. Keep the published article as the single canonical URL.
+export function dowRedirect(slug: string) {
+  const anchor = dowArchiveLinks.get(slug)
+  if (!anchor) return
+  const target = dowPath + '#' + anchor
+  return `<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dow Jones history chart archive | TradingNInvestment</title>
+  <link rel="canonical" href="https://tradingninvestment.com${dowPath}">
+  <meta http-equiv="refresh" content="0; url=${target}">
+</head><body><a href="${target}">View the original Dow Jones chart</a></body></html>`
+}
 const day = 86_400_000
 const number = (n: number) => n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})
 
@@ -122,15 +140,28 @@ export function dowHistory(): Plugin {
     },
     configureServer(server) {
       server.middlewares.use((req,res,next) => {
+        const pathname = (req.url || '').split('?')[0]
+        const redirect = pathname.startsWith(dowPath) && dowRedirect(pathname.slice(dowPath.length).replace(/\/$/, ''))
+        if (redirect) {
+          res.setHeader('Content-Type','text/html; charset=utf-8')
+          return res.end(redirect)
+        }
         if ((req.url || '').split('?')[0] !== route + '/embed/chart.html') return next()
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
         res.end(embedHistory(article().markup))
       })
     },
-    writeBundle({dir}) {
+    async writeBundle({dir}) {
       if (!dir || this.environment.name !== 'client') return
+      await writeDowImageSizes(root, dir)
       const {markup,year} = article()
       const base = resolve(dir, '.' + route)
+      for (const [slug, anchor] of dowArchiveLinks) {
+        if (!markup.includes(`id="${anchor}"`)) throw Error('Missing Dow archive destination ' + anchor)
+        const folder = resolve(base, slug)
+        mkdirSync(folder, { recursive: true })
+        writeFileSync(resolve(folder, 'index.html'), dowRedirect(slug)!)
+      }
       mkdirSync(resolve(base,'embed'), {recursive:true})
       writeFileSync(resolve(base,'embed/chart.html'), embedHistory(markup))
       // Supply metadata and the Vite application entry. The standard research
