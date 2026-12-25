@@ -29,7 +29,7 @@ export function CompareShare({amount,chosen,sample,palette,first,last,loss,canEm
  return <div className="ix-share">
   <div className="ix-share-row">
    <a href={origin+'/qqq-returns/#qqq-compare'} target="_blank" rel="noopener">
-    <img src="/favicon.svg" width="23" height="23" alt=""/>TradingNInvestment
+    <img src="/favicon.svg" width="23" height="23" alt="" aria-hidden="true"/>TradingNInvestment
    </a>
    <div>
     <button type="button" onClick={save} disabled={busy}>

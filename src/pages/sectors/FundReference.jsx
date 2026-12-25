@@ -16,7 +16,7 @@ function SimulationShare({chart,slug,symbol}){
  }
  return <div className="ix-share ix-simulation-share">
   <div className="ix-share-row">
-   <a href={'#'+symbol.toLowerCase()+'-monte-carlo'}><img src="/favicon.svg" alt="" width="23" height="23"/>TradingNInvestment</a>
+   <a href={'#'+symbol.toLowerCase()+'-monte-carlo'}><img src="/favicon.svg" alt="" aria-hidden="true" width="23" height="23"/>TradingNInvestment</a>
    <div>
     <a className="ix-download" download={'TNI-'+symbol+'-monte-carlo-10-year.png'} href={chart.src}>
      <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M2 13v4h16v-4"/></svg>
