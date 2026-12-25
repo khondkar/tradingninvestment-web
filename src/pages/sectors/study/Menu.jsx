@@ -24,9 +24,9 @@ const defaultHints = {
 function ordinary(event) {
     return !event.altKey && !event.metaKey && !event.shiftKey && !event.ctrlKey && event.button === 0;
 }
-export default function SectorMenu({ active, children, label, navProps, crashYear }) {
-    const prefix = '#xlv-';
-    const hints = { ...defaultHints, compare: 'SPY · VHT · IYH · Custom', fundamentals: 'Forward P/E · P/B · EPS growth' };
+export default function SectorMenu({ fund, active, children, label, navProps, crashYear }) {
+    const prefix = '#'+fund.key+'-';
+    const hints = { ...defaultHints, compare: ['SPY',...fund.peers,'Custom'].join(' · '), fundamentals: 'Forward P/E · P/B · EPS growth' };
     const root = useRef(null);
     const button = useRef(null);
     const [compact, setCompact] = useState(() => window.innerWidth <= 760);
@@ -252,5 +252,5 @@ export default function SectorMenu({ active, children, label, navProps, crashYea
       </div>
     </div>
  </nav>
- {compact && group(active) === 'trading-lab' ? <TradeShortcuts prefix={prefix}/> : compact && group(active) === 'strategy-lab' ? null : <StudyBar prefix={prefix} active={active} compact={compact} shown={shown} caption={captions[shown]} hint={description}/>}</>;
+ {compact && group(active) === 'trading-lab' ? <TradeShortcuts prefix={prefix}/> : compact && group(active) === 'strategy-lab' ? null : <StudyBar slug={fund.slug} prefix={prefix} active={active} compact={compact} shown={shown} caption={captions[shown]} hint={description}/>}</>;
 }

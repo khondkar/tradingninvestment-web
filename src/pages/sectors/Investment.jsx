@@ -1,3 +1,4 @@
+import {hasStudy} from './study/registry'
 import {useState,useId} from 'react'
 import {bases,investmentOutcome,initialInvestment,comparisonMetrics} from './investment.mjs'
 import InvestmentShare from './InvestmentShare.jsx'
@@ -66,7 +67,7 @@ export function createInvestment({symbol,name,slug},history){
      <svg width="19" height="22" viewBox="0 0 20 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><rect x="1" y="1" width="18" height="22" rx="3"/><path d="M5 6h10M5 11h1m4 0h.1m4 0h1M5 15h1m4 0h.1m4 0h1M5 19h1m4 0h5"/></svg>
      {symbol} investment calculator
     </div>
-    <div className="ti-basis" role="radiogroup" aria-label={symbol==="XLV"&&!embedded?"Return type for the calculator, statistics, yearly chart and table":"Calculator return type"}>
+    <div className="ti-basis" role="radiogroup" aria-label={hasStudy(symbol)&&!embedded?"Return type for the calculator, statistics, yearly chart and table":"Calculator return type"}>
      {bases.map(({id:key,name,detail},i)=><label key={key} title={detail}>
       <input type="radio" name={id+'-basis'} value={key} checked={basis===i} onChange={()=>onMethod?onMethod(key):patch({basis:i})}/>
       <span>{name}</span>
@@ -98,7 +99,7 @@ export function createInvestment({symbol,name,slug},history){
     {result.begin<spyFrom?<span>Daily risk and SPY tools start with {Number(spyFrom.slice(0,4))+1} returns.</span>:<a {...link('compare')}>Compare with SPY <span aria-hidden="true">→</span></a>}
     {result.begin>=spyFrom&&<a {...link('risk')}>View investment risk <span aria-hidden="true">→</span></a>}
    </div>}
-   {['PG','QQQ','IWM','XLV'].includes(symbol)&&<InvestmentShare {...{symbol,name,slug,embedded,history,amount,start,end,basis,result,basisNote,metrics,spyHistory}}
+   {(hasStudy(symbol)||['PG','QQQ','IWM'].includes(symbol))&&<InvestmentShare {...{symbol,name,slug,embedded,history,amount,start,end,basis,result,basisNote,metrics,spyHistory}}
     amountText={money(amount)} balanceText={money(result.balance)} gainText={money(Math.abs(result.gain))}
     returnText={percent(result.change)} annualText={result.annual===null?'Under 1 year':percent(result.annual)}
     dates={date(result.begin)+' – '+date(result.through)}/>}

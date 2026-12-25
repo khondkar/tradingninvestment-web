@@ -3,11 +3,12 @@ import {readFileSync, mkdirSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 
 export function generateEmbeds(out='dist') {
+  const studies=JSON.parse(readFileSync('src/pages/sectors/study/funds.json','utf8'))
   const catalog=JSON.parse(readFileSync('src/research/embedCatalog.json','utf8'))
   for(const {symbol,slug} of [...sectorPublications,...dowStocks,...indexFunds]){
     const key=symbol.toLowerCase()
     catalog.pages[slug]=key
-    catalog[key]=(key==='qqq'||key==='xlv')?[...catalog.xlf,'annual','compare']:catalog.xlf
+    catalog[key]=(key==='qqq'||Object.hasOwn(studies,key))?[...catalog.xlf,'annual','compare']:catalog.xlf
   }
   const manifest=JSON.parse(readFileSync(join(out,'.vite/manifest.json'),'utf8'))
   const entry='src/chart-embed.tsx'

@@ -1,3 +1,4 @@
+import {hasStudy} from '../../pages/sectors/study/registry'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { Close } from '../../research/annual-returns/quoteSeries'
 import { crossovers, cupBreakouts, outcomes, simulateTrades, tradingRanges, type Stop, type Target } from '../../research/annual-returns/tradingLab'
@@ -248,8 +249,8 @@ export default function TradingLab({symbol,rows,source,rangeCsv,indexName,execut
   const [index,setIndex]=useState(0)
 useEffect(()=>{
 function direct(){
-   if(symbol!=="XLV")return
-const key=location.hash.replace(/^#xlv-/,'')
+   if(!hasStudy(symbol))return
+const key=location.hash.replace('#'+symbol.toLowerCase()+'-','')
 if(!['trade-plan','crossovers','cup-handle','trade-simulation'].includes(key))return
 showPlan(key==='trade-plan')
 setSimulation(key==='trade-simulation')

@@ -2,10 +2,13 @@ import {useMemo,useState} from 'react'
 import {requestPage} from '../../components/home/homeLinks'
 import {createInvestment} from './Investment.jsx'
 import {pairedYears} from './pairedYears.mjs'
-import volume from './study/xlv-volume.json'
+import {studyFor} from './study/registry'
+import {createChartGuide} from './study/ChartGuide.jsx'
+import {overview} from './study/overview.mjs'
+import {Holdings as FundHoldings} from './IndexPanels.jsx'
 import cpi from '../../data/market/stock-cpi.json'
 import {FirstLook} from './study/FirstLook.jsx'
-import Menu from './study/Menu.jsx'
+import SectorMenu from './study/Menu.jsx'
 import {StudyLinks} from './study/Flyout.jsx'
 import {CompareEmbed} from './CompareShare.jsx'
 import makeCompare from './FundCompare.jsx'
@@ -25,13 +28,17 @@ import './IndexFund.css'
 import './IndexResearch.css'
 import './study/Article.css'
 
-export function dashboard({data,publication,series,rows,rangeCsv,treasury,prices,Curve,fmt,cash,startYear}){
+export function dashboard({data,volume,publication,series,rows,rangeCsv,treasury,prices,Curve,fmt,cash,points,daily}){
  const {symbol,key,study,peers,sector,fee,inception,nav,aum,source}=data.profile
  const {name,slug,publishedAt}=publication
  const fund=data[symbol]
  const history=pairedYears(data,cpi)
+ const summary=overview(data,history,studyFor(symbol).peaks)
+ const ChartGuide=createChartGuide({data,summary,points,spyPoints:riskSeries(daily,'spy',treasury),date,fmt,cash})
+ const profile={...data.profile,count:data.stocks.length,holdDate:series.through,source:data.profile.holdings,issuer:source}
+ function Menu(props){return <SectorMenu {...props} fund={data.profile}/>}
  const spy=new Map(data.SPY.map(([d,close])=>[d,close]))
- if(volume.start!==fund[0][0]||volume.through!==fund.at(-1)[0]||volume.values.length!==fund.length)throw Error('XLV price and volume histories must align')
+ if(volume.start!==fund[0][0]||volume.through!==fund.at(-1)[0]||volume.values.length!==fund.length)throw Error(symbol+' price and volume histories must align')
  const planner={volume:volume.values,spy:fund.map(([d])=>spy.get(d))}
  const Investment=createInvestment(data.profile,history)
  const Compare=makeCompare(data),useFundList=createFundList(data)
@@ -49,8 +56,8 @@ export function dashboard({data,publication,series,rows,rangeCsv,treasury,prices
     </div>
    </details>
   return <section className="sf-start">
-    <div className="fast-heading"><h1 className="tni-sp500-research-title">{symbol} Returns Since {startYear}</h1>{details}</div>
-    <FirstLook data={{...data,history}}/>
+    <div className="fast-heading"><h1 className="tni-sp500-research-title">{publication.title}</h1>{details}</div>
+    <FirstLook data={data} summary={summary}/>
     <div id="intro" className="tq-intro" data-no-chart-share="">{children}</div>
    </section>
  }
@@ -83,12 +90,19 @@ function Board({panels:base,videos}){
 
  const panels={
    ...base,
+   holdings:<>
+    <FundHoldings profile={profile} stocks={data.stocks}/>
+    <details className="sector-breakdown">
+      <summary>All {data.stocks.length} stocks, industries and price charts</summary>
+      {base.holdings}
+    </details>
+   </>,
    'trading-lab':<TradingLab planner={props=><Plan {...props} study={planner}/>} execution symbol={symbol} rows={rows} source={prices} rangeCsv={rangeCsv}/>,
    compare:<Compare list={visits.compare&&!tools.custom?tools.risk:tools.compare} key={visits.compare?.visit} period={visits.compare} Curve={Curve} palette={palette} FromCalculator={FromCalculator}/>,
    risk:<Metrics list={tools.risk} key={visits.risk?.visit} period={visits.risk}/>,
    calculator:<PurchaseCalculator data={tools.risk.rows} keys={tools.risk.tickers} controls={<FundTickers list={tools.risk} palette={palette} label="Risk calculator"/>} renderResults={result=><PurchaseBars result={result} palette={palette}/>} link={'#'+key+'-compare'} action={'Compare '+symbol+' with peers →'}/>
  }
- const signup=<aside className="sf-signup" aria-label="TNI research tools and free trial">
+ const signup=<aside id={key+'-market-tools'} className="sf-signup" aria-label="TNI research tools and free trial">
      <MarketTools detailed ticker={symbol}/>
      <div className="sf-trial">
       <a href={requestPage} target="_blank" rel="noopener" aria-label="Start a free 15-day Prediction Lab trial in a new tab">Start free trial <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></a>
@@ -98,10 +112,10 @@ function Board({panels:base,videos}){
 
  return <>
    <div className="sf-next"><div className="sf-inline"><a className="xstudy" href={'#'+key+'-recovery-study'}><strong>{study.peak.slice(0,4)} peak</strong> {symbol} recovered {fmt(study.lag,0)} days sooner with dividends reinvested. <span>See chart →</span></a></div></div>
-   <ResearchBoard signup={signup} crashYear={study.peak.slice(0,4)} showHints
+   <ResearchBoard signup={signup} signupBelowTabs crashYear={study.peak.slice(0,4)} showHints
     Investment={(tab,onMethod)=><Investment method={tab} onMethod={onMethod} spyFrom={fund[0][0]} explore={(destination,selection)=>explore(tab,destination,selection)}/>}
     Menu={Menu} symbol={symbol} compare={['SPY',...peers].join(', ')} panels={panels} videoCount={0} videos={videos}/>
   </>
 }
-return {Header,Board,links:<StudyLinks ticker={symbol} slug={slug}/>,compare:<CompareEmbed data={data} Curve={Curve}/>}
+return {Header,Board,summary,ChartGuide,links:<StudyLinks ticker={symbol} slug={slug}/>,compare:<CompareEmbed data={data} Curve={Curve}/>}
 }

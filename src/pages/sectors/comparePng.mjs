@@ -1,5 +1,5 @@
 // Draw the plotted observations, independent of hover position and viewport size.
-export async function saveComparison({chosen,sample,amount,loss,palette,title,period}){
+export async function saveComparison({slug,chosen,sample,amount,loss,palette,title,period}){
  const canvas=document.createElement('canvas')
  canvas.width=2400
  canvas.height=1440
@@ -59,7 +59,7 @@ export async function saveComparison({chosen,sample,amount,loss,palette,title,pe
  await logo.decode()
  ctx.drawImage(logo,36,659,36,36)
  text('TradingNInvestment',83,686,22,green,750)
- text((loss?'Drawdown within the period':'Ending values')+'  ·  Dividends reinvested  ·  tradingninvestment.com/qqq-returns/',1164,685,17,muted,550,'right')
+ text((loss?'Drawdown within the period':'Ending values')+'  ·  Dividends reinvested  ·  tradingninvestment.com/'+slug+'/',1164,685,17,muted,550,'right',820)
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
  if(!blob)throw Error('PNG unavailable')
  const link=document.createElement('a')

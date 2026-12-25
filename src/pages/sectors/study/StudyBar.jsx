@@ -16,7 +16,7 @@ const destinations={
  'inflation-adjusted-return':[['.dow-adjust-chart','Yearly chart','real-chart'],['.dow-adjust-chart ~ h3','Yearly table','real-table']],
  'price-return':[['.tp-chart','Price by year','price-chart'],['.tp-metrics','Statistics','price-stats']]
 }
-export function StudyBar({prefix,active,shown,caption,hint,compact}) {
+export function StudyBar({slug,prefix,active,shown,caption,hint,compact}) {
  useLayoutEffect(()=>{
   const p=prefix.slice(1)
   for(const [tab,items] of Object.entries(destinations)){
@@ -28,6 +28,12 @@ export function StudyBar({prefix,active,shown,caption,hint,compact}) {
     el.classList.add('nm-target')
     el.tabIndex=-1
    }
+  }
+  // The anchor only exists after the interactive board mounts.
+  const target=document.getElementById(location.hash.slice(1))
+  if(target?.classList.contains('nm-target')&&target.id.startsWith(p)){
+   const frame=requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}))
+   return ()=>cancelAnimationFrame(frame)
   }
  },[prefix])
  const current=destinations[active]
@@ -45,6 +51,6 @@ export function StudyBar({prefix,active,shown,caption,hint,compact}) {
  return <nav className="nm-way" aria-label="Jump within returns">
     <b>Returns</b>
     <a href={prefix+active} data-start="true" onClick={visit}>Calculator</a>
-    {current.map(([sel,name,id])=><a key={name} href={prefix+(id==='price-stats'?'stock-price-return-holdings-and-backtests-period-returns':id)} onClick={visit}>{name}</a>)}
+    {current.map(([sel,name,id])=><a key={name} href={id==='price-stats'?'#'+slug+'-period-returns':prefix+id} onClick={visit}>{name}</a>)}
  </nav>
 }

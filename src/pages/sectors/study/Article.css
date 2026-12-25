@@ -62,7 +62,7 @@ html body main.ix-fund #article[data-sector-study] .sf-start .fast-heading .sf-f
 }
 @media(max-width:670px){
  #article[data-sector-study] .sf-start .fast-heading{gap:7px;padding:0 0 12px}
- html body main.ix-fund #article[data-sector-study] .sf-start .fast-heading h1.tni-sp500-research-title{font-size:clamp(24px,7vw,30px)!important;text-align:center!important}
+ html body main.ix-fund #article[data-sector-study] .sf-start .fast-heading h1.tni-sp500-research-title{font-size:clamp(22px,6.25vw,30px)!important;text-align:center!important}
  html body main.ix-fund #article[data-sector-study] .sf-start .fast-heading .sf-facts summary{font-size:clamp(13px,3.6vw,15px)!important}
  #article[data-sector-study] .fast-fee{display:none}
  #article[data-sector-study] .fast-lead{margin:0 0 12px}
@@ -322,11 +322,67 @@ html body main.ix-fund #article[data-sector-study] #board .tn-reading a,html bod
  min-height:44px;gap:5px;font:inherit;color:#004e49;text-decoration:none;letter-spacing:-.02em;padding:0 9px;white-space:nowrap;border-radius:8px}
 html body main.ix-fund #article[data-sector-study] #board .tn-reading a.tn-up{margin-right:auto}
 html body main.ix-fund #article[data-sector-study] #board .tn-reading a:hover,html body main.ix-fund #article[data-sector-study] #board .tn-trade-links a:hover{background:#e4f4ee}
-html body main.ix-fund #article[data-sector-study] #board :is(#xlv-recovery-study,#xlv-chart-data,[id$="-faq-heading"]){scroll-margin-top:62px!important}
+html body main.ix-fund #article[data-sector-study] #board :is([id$="-recovery-study"],[id$="-chart-data"],[id$="-faq-heading"]){scroll-margin-top:62px!important}
 @media(max-width:500px){
  html body main.ix-fund #article[data-sector-study] #board .tn-reading,html body main.ix-fund #article[data-sector-study] #board .tn-trade-links{gap:3px;font-size:clamp(13px,3.76vw,15px)}
  html body main.ix-fund #article[data-sector-study] #board .tn-reading a,html body main.ix-fund #article[data-sector-study] #board .tn-trade-links a{padding:0 clamp(4px,1.65vw,8px)}
 }
 @media(max-width:760px){
  html body main.ix-fund #article[data-sector-study] #board .tq-board [data-tqqq-panel="strategy-lab"]{padding-top:15px}
+}
+
+.annual-png-tools{display:flex;align-items:center;gap:8px}
+#article[data-sector-study] .sf-signup[id$="-market-tools"]{scroll-margin-top:calc(var(--tq-top,0px) + 140px)}
+#article[data-sector-study] .fast-heading h1{text-wrap:balance}
+@media(max-width:540px){
+  .annual-png-tools{width:100%}
+  .annual-png-tools button{flex:1 0 auto;min-height:44px;white-space:nowrap}
+}
+
+#article[data-sector-study] .sector-breakdown{margin:20px 0 0;border-top:1px solid #cfdddf}
+#article[data-sector-study] .sector-breakdown>summary{color:#005f51;font-weight:650;cursor:pointer;padding:15px 0;line-height:1.4}
+#article[data-sector-study] .sector-breakdown>summary:hover{text-decoration:underline}
+@media(max-width:560px){
+ html body main.ix-fund #article[data-sector-study] #board .tq-board .sf-signup{margin:9px 0 13px}
+ #article[data-sector-study] #board .tq-board .tp-caption{color:#244455;font-size:14px;line-height:1.5}
+ #article[data-sector-study] #board .tq-board .tp-chart :is(td,th){font-variant-numeric:tabular-nums}
+ #article[data-sector-study] #board .tq-board .tp-chart thead th{font-size:13px}
+ #article[data-sector-study] #board .tq-board .tp-chart tbody td{font-size:14px}
+}
+
+#article[data-sector-study] #board .sf-guide,
+#article[data-sector-study] #board .sf-guide section{scroll-margin-top:calc(var(--tq-top,0px) + 110px)}
+#article[data-sector-study] #board .sf-guide nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 16px}
+#article[data-sector-study] #board .sf-guide nav a{font-size:15px;padding:6px 0}
+#article[data-sector-study] #board .sf-guide section{margin:0 0 24px}
+#article[data-sector-study] #board .sf-guide h3{font-size:clamp(20px,2.3vw,25px);line-height:1.22;letter-spacing:-.025em;color:#0a2135;margin:16px 0 10px}
+#article[data-sector-study] #board .sf-guide p{font-size:17px;line-height:1.55;margin:12px 0;color:#142f43}
+#article[data-sector-study] #board .sf-values{width:100%;border-collapse:collapse;background:#fcf7ea;font-size:16px;line-height:1.3;color:#0c293d;font-variant-numeric:tabular-nums;margin:16px 0}
+#article[data-sector-study] #board .sf-values caption{padding:12px 10px;text-align:left;color:#102b40;font-weight:700;background:#fcf7ea;border-radius:10px 10px 0 0}
+#article[data-sector-study] #board .sf-values :is(th,td){padding:10px;border-top:1px solid #dedacc;white-space:normal;text-align:right;vertical-align:middle}
+#article[data-sector-study] #board .sf-values th:first-child{text-align:left;width:40%}
+#article[data-sector-study] #board .sf-values tbody th{font-weight:550}
+#article[data-sector-study] #board .sf-values td{width:30%;font-weight:650}
+#article[data-sector-study] #board .sf-values small{display:block;color:#385468;font-size:13px;line-height:1.35}
+@media(max-width:540px){
+ #article[data-sector-study] #board .sf-values{font-size:14px}
+ #article[data-sector-study] #board .sf-values :is(th,td){padding:9px 4px}
+ #article[data-sector-study] #board .sf-guide p{font-size:16px}
+ #article[data-sector-study] #board .sf-guide section{scroll-margin-top:calc(var(--tq-top,0px) + 160px)}
+}
+
+
+#article[data-sector-study] .sf-price-tools{display:contents}
+#article[data-sector-study] .sf-price-tools button{white-space:nowrap}
+@container quote (max-width:455px){
+  #article[data-sector-study] .sf-price-tools .sf-download-word{display:none}
+}
+@container quote (max-width:401px){
+  main.ix-fund #article .sf-price-foot:has(.sf-price-tools) [data-embed-chart]>div:first-child a{font-size:0!important;gap:0!important}
+  main.ix-fund #article .sf-price-foot:has(.sf-price-tools) [data-embed-chart]>div:first-child a:after{content:"TNI";font-size:12px;margin-left:4px}
+}
+
+@container quote (max-width:315px){
+  #article[data-sector-study] .sf-quote-word{display:none}
+  #article[data-sector-study] .sf-price-foot .sf-stats>span:first-child::first-letter{text-transform:uppercase}
 }

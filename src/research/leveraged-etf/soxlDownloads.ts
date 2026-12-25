@@ -27,7 +27,7 @@ const rowHeight = 60
 const percent = (n:number) => n.toLocaleString('en-US',{maximumFractionDigits:2}) + '%'
 
 // Draw directly from the selected data, independent of the browser's screen size.
-export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport, page = 'soxl-etf') {
+export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport, page = 'soxl-etf', logo?: HTMLImageElement) {
   const {table, chart, bars} = report
   const tableTop = 170 + (chart ? chartHeight : 0)
   const bottom = tableTop + rowHeight * table.length
@@ -47,10 +47,15 @@ export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport, 
   }
   box(0,0,width,ctx.canvas.height,page.endsWith('-stock-price-return-holdings-and-backtests')?'#fbf6ea':'#ffffff')
   box(0,0,width,9,'#16796a')
-  text(report.title,margin,66,46,700,ink,'left',inner-215)
-  text(report.subtitle,margin,123,26,400,muted,'left',inner-180)
-  text('TNI',width-margin,75,69,900,'#114a79','right')
-  text('RESEARCH',width-margin,123,21,700,green,'right')
+  text(report.title,margin,66,46,700,ink,'left',inner-(logo?380:215))
+  text(report.subtitle,margin,123,26,400,muted,'left',inner-(logo?380:180))
+  if(logo){
+    ctx.drawImage(logo,width-margin-341,57,64,64)
+    text('TradingNInvestment',width-margin,90,28,700,ink,'right',265)
+  }else{
+    text('TNI',width-margin,75,69,900,'#114a79','right')
+    text('RESEARCH',width-margin,123,21,700,green,'right')
+  }
 
   if (chart) {
     const {dates,lines} = chart

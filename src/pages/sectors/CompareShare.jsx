@@ -22,7 +22,7 @@ export function CompareShare({slug,amount,chosen,sample,palette,first,last,loss,
   setBusy(true);warn('')
   try{
    const {saveComparison}=await import('./comparePng.mjs')
-   await saveComparison({chosen,sample,amount,loss,palette,title:titleFor(loss,amount),period:date(first)+' – '+date(last)})
+   await saveComparison({slug,chosen,sample,amount,loss,palette,title:titleFor(loss,amount),period:date(first)+' – '+date(last)})
   }catch{warn('Could not save the chart. Please try again.')}
   finally{setBusy(false)}
  }

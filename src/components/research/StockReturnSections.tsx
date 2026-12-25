@@ -1,3 +1,4 @@
+import {hasStudy} from '../../pages/sectors/study/registry'
 import ChartEmbedAction from './ChartEmbedAction'
 import { lazy, Suspense, useState, type ReactNode } from 'react'
 import type { StockStudy } from '../../research/annual-returns/stockDataRegistry'
@@ -74,6 +75,7 @@ export function AdjustedSection({ config, methods, study, method, downloads, chi
   const prefix = config.symbol.toLowerCase()
   const id = sectionIds(prefix)[method]
   const real = method === 'real'
+  const exportTotal = hasStudy(config.symbol) && !real && !!downloads
   const history = real ? [...study.real].reverse() : methods.slice().reverse().map(row => ({
     year: row.year, partial: row.is_ytd, price: row.price_return, total: row.total_return,
   }))
@@ -98,9 +100,13 @@ export function AdjustedSection({ config, methods, study, method, downloads, chi
       that day, still below $247.92. The <a href="#gs-recovery">price alone</a> first cleared that peak
       on February 14, 2017, at $249.46.
     </p>}
-    <ReturnStatistics compact={config.symbol==='XLV'&&!!downloads} method={method} rows={history} through={through} />
-    <ReturnChart method={method} history={history} showYearOptions />
-    <ChartEmbedAction asset={prefix} chart={real?'real':'dividends'}/>
+    <ReturnStatistics compact={hasStudy(config.symbol)&&!!downloads} method={method} rows={history} through={through} />
+    <ReturnChart method={method} history={history} showYearOptions
+      exportActions={exportTotal?(rows,limit)=><ChartEmbedAction asset={prefix} chart="dividends" png={{
+        symbol:config.symbol,slug:config.slug,kind:'total',limits:[-limit,limit],
+        rows:rows.map(r=>({year:r.year,value:r.total!}))
+      }}/>:undefined}/>
+    {!exportTotal&&<ChartEmbedAction asset={prefix} chart={real?'real':'dividends'}/>}
     {downloads}
     {children}
     <h3>{real ? 'Purchasing power by year' : 'Price and total returns by year'}</h3>

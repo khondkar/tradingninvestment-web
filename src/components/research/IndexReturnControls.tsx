@@ -136,8 +136,9 @@ export function ReturnStatistics({ method, rows, through, note, compact=false }:
   </section>
 }
 
-export function ReturnChart({ method, history, showYearOptions = false }: {
+export function ReturnChart({ method, history, showYearOptions = false, exportActions }: {
   method: Method; history: Row[]; showYearOptions?: boolean
+  exportActions?: (rows: Row[], limit: number) => ReactNode
 }) {
   const full = history.filter(row => !row.partial && row[method] != null)
   const decades = [...new Set(full.map(row => Math.floor(row.year / 10) * 10))]
@@ -150,8 +151,9 @@ export function ReturnChart({ method, history, showYearOptions = false }: {
   })
   const limit = Math.max(10, Math.ceil(Math.max(...selected.map(row => Math.abs(row[method]!))) / 10) * 10)
 
-  return (
-    <figure className="dow-adjust-chart">
+  const displayRows = selected.slice().reverse()
+  return (<>
+    <figure className="dow-adjust-chart" data-no-chart-share={exportActions?'':undefined}>
       <figcaption>
         <strong>{method === 'total' ? 'Returns with dividends reinvested' : 'Returns after dividends and inflation'}</strong>
         <label>Chart period <select value={range} onChange={event => setRange(event.target.value)}>
@@ -165,7 +167,7 @@ export function ReturnChart({ method, history, showYearOptions = false }: {
       </figcaption>
       <div className="dow-adjust-scale" aria-hidden="true"><span>−{limit}%</span><span>0%</span><span>+{limit}%</span></div>
       <ol aria-label="Annual returns, oldest first">
-        {selected.slice().reverse().map(row => {
+        {displayRows.map(row => {
           const value = row[method]!
           return <li key={row.year}>
             <span>{row.year}{row.estimated ? '*' : ''}</span>
@@ -178,7 +180,8 @@ export function ReturnChart({ method, history, showYearOptions = false }: {
       </ol>
       {selected.some(row => row.estimated) && <small>* Estimated using year-end dividend reinvestment.</small>}
     </figure>
-  )
+    {exportActions?.(displayRows,limit)}
+  </>)
 }
 
 export function ReturnTable({ method, history, caption }: { method: Method; history: Row[]; caption: string }) {

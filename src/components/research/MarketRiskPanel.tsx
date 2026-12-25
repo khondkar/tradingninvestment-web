@@ -1,3 +1,4 @@
+import {hasStudy} from '../../pages/sectors/study/registry'
 import { useMemo, useState, type ReactNode } from 'react'
 import { annualRisk, riskMetrics, type RiskPoint, riskValue, rollingVolatility, type RiskMetrics } from '../../research/leveraged-etf/fundRisk'
 import { selectPairRange } from '../../research/leveraged-etf/uproTqqqComparison'
@@ -97,7 +98,7 @@ export default function MarketRiskPanel({investment,points,range,setRange,ranges
         <p className="dow-adjust-note">Too few shared closes for a {window}-day chart. Choose a shorter window or remove a ticker.</p>}
       <p className="dow-adjust-note">Each point uses the previous {window} trading days through that close. {sinceListing&&points.length<254?'Longer windows become available as trading history grows.':'Higher values mean larger swings in either direction.'}</p>
     </div>
-    <SoxlDownloads page={page} filename={(items?.map(i=>i.ticker).join('-')??asset)+(page ? '-'+basis : '')+'-risk-'+start+'-'+end+'-'+window+'d'} report={()=>({
+    <SoxlDownloads logo={hasStudy(asset)} page={page} filename={(items?.map(i=>i.ticker).join('-')??asset)+(page ? '-'+basis : '')+'-risk-'+start+'-'+end+'-'+window+'d'} report={()=>({
       title:items?'Risk and rolling volatility':asset+'   /   Risk and rolling volatility',
       subtitle:date(start)+' – '+date(end)+'   /   '+window+' trading days per point   /   '+(price ? 'Price returns' : 'Distributions reinvested'),
       chart:rolling.length>=2?{dates:rolling.map(p=>p.date), lines:series}:undefined,
