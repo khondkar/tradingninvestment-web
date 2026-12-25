@@ -139,7 +139,7 @@ test('archived WordPress citations return readers to the right Dow research sect
   const path='/100-years-dow-jones-industrial-average-djia-events-history-chart/'
   assert.equal(dowQueryTarget('/','?p=249'),path)
   assert.equal(dowQueryTarget('/','?p=249&page=3'),path+'#original-page-3')
-  assert.equal(dowQueryTarget('/','?attachment_id=692'),path+'#original-page-2')
+  assert.equal(dowQueryTarget('/','?attachment_id=692'),path+'#dow-1920')
   assert.equal(dowQueryTarget('/other/','?p=249'),undefined)
   assert.equal(dowQueryTarget('/','?p=2490'),undefined)
   assert.equal(dowRedirect('not-a-chart'),undefined)
@@ -149,7 +149,11 @@ test('archived WordPress citations return readers to the right Dow research sect
   }
   for(const [,link] of template.matchAll(/href="(\/wp-content\/uploads\/[^"]+)"/g))
     assert.ok(readFileSync(new URL('../../public'+link,import.meta.url)).length>100)
-  const pages={'dow-jones-history-1920-to-1940-r43':2,2:2,3:3,4:4}
+  assert.ok(dowRedirect('dow-jones-history-1920-to-1940-r43').includes('url='+path+'#dow-1920"'))
+  for (const [,id] of template.matchAll(/data-chart-anchor="([^"]+)"/g)) {
+    assert.equal(template.split('id="'+id+'"').length,2)
+  }
+  const pages={2:2,3:3,4:4}
   for (const [legacy,page] of Object.entries(pages)){
     const redirect=dowRedirect(legacy)
     const target=path+'#original-page-'+page
