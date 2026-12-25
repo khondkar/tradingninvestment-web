@@ -1,9 +1,12 @@
+import indexFunds from '../../pages/sectors/index-funds.json'
 import type { AnnualReturnsAssetConfig } from "./types"
 import { kamalResearchAuthor } from "../author"
 
 // ============================================================================
 // TNI QQQ ANNUAL RETURNS — ASSET CONFIGURATION
 // ============================================================================
+
+const publication=indexFunds.find(p=>p.symbol==='QQQ')!
 
 export const qqqAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   symbol: "QQQ",
@@ -48,16 +51,10 @@ export const qqqAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   },
 
   seo: {
-    title:
-      "QQQ Returns by Year Since 2000 | QQQ vs. SPY",
-
-    description:
-      "Look up QQQ returns by year since 2000. Compare annual price returns with SPY, identify winning and losing years and see how returns compounded over 20 years.",
-
-    socialTitle:
-      "QQQ Historical Returns by Year",
-
-    socialDescription:
-      "Explore QQQ historical annual returns, performance by year, positive and negative years, major gains and declines, and current-year performance.",
+    title: publication.seoTitle,
+    description: publication.description,
+    socialTitle: publication.socialTitle,
+    socialDescription: publication.description,
+    socialImage: publication.image,
   },
 }

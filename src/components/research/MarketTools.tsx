@@ -2,7 +2,8 @@ import SoxlDownloads from './SoxlDownloads'
 import { date } from './IndexRiskSections'
 import type { markets } from '../home/homeLinks'
 
-export function MarketTools({ticker, miniLabTicker, miniLabLabel = 'Mini Prediction Lab', publicMiniLab = false, showMiniLab = Boolean(miniLabTicker), label = 'TNI market tools'}:{
+export function MarketTools({ticker,detailed=false, miniLabTicker, miniLabLabel = 'Mini Prediction Lab', publicMiniLab = false, showMiniLab = Boolean(miniLabTicker), label = 'TNI market tools'}:{
+  detailed?: boolean
   ticker?: string
   miniLabTicker?: (typeof markets)[number]['ticker']
   miniLabLabel?: string
@@ -20,14 +21,12 @@ export function MarketTools({ticker, miniLabTicker, miniLabLabel = 'Mini Predict
           {miniLabLabel}{miniLabTicker && ' · ' + miniLabTicker}
         </a>
       )}
-      <a href={'https://app.tradingninvestment.com/prediction-lab' + (ticker ? '?ticker='+encodeURIComponent(ticker) : '')}>
+      <a target={detailed?"_blank":undefined} rel={detailed?"noopener":undefined} href={'https://app.tradingninvestment.com/prediction-lab' + (ticker ? '?ticker='+encodeURIComponent(ticker) : '')}>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l5-6 4 3 6-8m-5 0h5v5" /></svg>
-        Prediction Lab
-      </a>
-      <a href="https://app.tradingninvestment.com/live/news">
+{detailed?<span className="sf-product"><strong>Prediction Lab<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></strong><small>See the {ticker} outlook</small></span>:'Prediction Lab'}      </a>
+      <a target={detailed?"_blank":undefined} rel={detailed?"noopener":undefined} href="https://app.tradingninvestment.com/live/news">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20h14a2 2 0 0 0 2-2V8h-4M5 20a2 2 0 0 1-2-2V4h14v14a2 2 0 0 0 2 2M7 8h6M7 12h6M7 16h3" /></svg>
-        News Agent
-      </a>
+{detailed?<span className="sf-product"><strong>News Agent<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></strong><small>Track market news</small></span>:'News Agent'}      </a>
     </nav>
   )
 }

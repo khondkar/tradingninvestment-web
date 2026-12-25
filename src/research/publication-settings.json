@@ -142,7 +142,10 @@
     "socialImageAlt": "A $10,000 investment in QQQM at the end of 2021 fell to $6,697 at the end of 2022 and recovered to $10,305 at the end of 2023, a 3.05% price gain excluding dividends."
   },
   "/qqq-returns/": {
-    "homepagePlacement": "regular"
+    "homepagePlacement": "regular",
+    "image": "/images/social/qqq-recovery.png",
+    "socialImage": "/images/social/qqq-recovery.png",
+    "socialImageAlt": "QQQ recovered the Feb 19, 2020 high on Jun 3, 2020 with distributions reinvested. The share price returned to its high on Jun 5, 2020."
   },
   "/tqqq-returns/": {
     "homepagePlacement": "featured",

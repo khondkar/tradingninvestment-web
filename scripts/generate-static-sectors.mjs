@@ -1,4 +1,4 @@
-import {sectorEntries,dowStocks} from './sector-catalog.mjs'
+import {sectorEntries,dowStocks,indexFunds} from './sector-catalog.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -19,7 +19,10 @@ try {
  const stockEntries=dowStocks.map(publication=>({
    publication,stock:true,charts:read('dow/'+publication.symbol.toLowerCase()+'.json').charts
  }))
- for(const {publication,charts:{mc},stock} of [...sectorEntries,...stockEntries]){
+ const indexEntries=indexFunds.map(publication=>({
+   publication,indexFund:true,charts:read('indexdata/'+publication.symbol.toLowerCase()+'.json').charts
+ }))
+ for(const {publication,charts:{mc},stock,indexFund} of [...sectorEntries,...stockEntries,...indexEntries]){
   const {title,seoTitle=title,seoDescription:description=publication.description,path:route,image:cover,publishedAt,symbol,name,imageAlt}=publication
   const key=symbol.toLowerCase(),image=origin+cover
   await prepareApp(route)
@@ -27,7 +30,7 @@ try {
   const anchor=key+'-fundamentals'
   const fund=funds[symbol]
   const table=markup.split('<section id="'+anchor+'"')[1]?.split('</section>')[0]??''
-  for(const required of stock?['<table','Forward P/E','Price / book','Trailing P/E','EPS growth forecast','https://stockanalysis.com/stocks/'+key+'/statistics/']:['<table','<th scope="row">Forward P/E','Price / book (P/B)','<th scope="row">P/E','Est. EPS growth',
+  for(const required of indexFund?['<table','Forward P/E','Trailing P/E','Expense ratio',publication.issuer]:stock?['<table','Forward P/E','Price / book','Trailing P/E','EPS growth forecast','https://stockanalysis.com/stocks/'+key+'/statistics/']:['<table','<th scope="row">Forward P/E','Price / book (P/B)','<th scope="row">P/E','Est. EPS growth',
       fund.forwardPE.toFixed(2)+'×',fund.pb.toFixed(2)+'×',fund.pe.toFixed(2)+'×',fund.growth.toFixed(2)+'%',
       issuerDate,peObserved,fund.source,'https://stockanalysis.com/etf/'+key+'/']) {
     if (!table.includes(required)) throw Error(symbol+' missing HTML fundamentals: '+required)
@@ -38,9 +41,9 @@ try {
   const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
   let html = template.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escape(seoTitle)}</title>`)
   for (const [attribute, name, content] of [
-    ['name', 'description', description], ['property', 'og:title', seoTitle], ['property', 'og:description', description],
+    ['name', 'description', description], ['property', 'og:title', publication.socialTitle ?? seoTitle], ['property', 'og:description', description],
     ['property', 'og:url', origin + route], ['property', 'og:type', 'article'], ['property', 'og:image', image], ['property', 'og:image:alt', imageAlt],
-    ['name', 'twitter:title', seoTitle], ['name', 'twitter:description', description], ['name', 'twitter:image', image],
+    ['name', 'twitter:title', publication.socialTitle ?? seoTitle], ['name', 'twitter:description', description], ['name', 'twitter:image', image],
   ]) {
     const pattern = new RegExp(`<meta\\s+${attribute}="${name}"\\s+content="[^"]*"\\s*/?>`)
     if (!pattern.test(html)) throw new Error(`Missing metadata ${name}`)
@@ -59,9 +62,9 @@ try {
     image,hasPart:[researchChartImage(publisher,cover,symbol+' price and total return recovery',imageAlt,1200,630),
            researchChartImage(publisher,mc.src,symbol+' 10-year Monte Carlo simulation',mc.alt,2160,1398),
            {'@type':'WebPageElement','@id':origin+route+'#'+anchor,name:symbol+' fundamentals',
-            description:stock?'Forward and trailing P/E, price to book, EPS and three-year estimated EPS growth.':'Forward P/E, price to book, P/E and estimated 3–5 year EPS growth compared with SPY.',
-            citation:stock?['https://stockanalysis.com/stocks/'+key+'/statistics/']:[fund.source,'https://stockanalysis.com/etf/'+key+'/']}],
-    about:stock?{'@type':'Corporation',name,tickerSymbol:symbol}:{'@type':'InvestmentFund',name:'State Street '+name,alternateName:symbol}
+            description:indexFund?'Benchmark, expense ratio, assets, portfolio size, trailing and forward P/E.':stock?'Forward and trailing P/E, price to book, EPS and three-year estimated EPS growth.':'Forward P/E, price to book, P/E and estimated 3–5 year EPS growth compared with SPY.',
+            citation:indexFund?[publication.issuer,'https://stockanalysis.com/etf/'+key+'/']:stock?['https://stockanalysis.com/stocks/'+key+'/statistics/']:[fund.source,'https://stockanalysis.com/etf/'+key+'/']}],
+    about:stock?{'@type':'Corporation',name,tickerSymbol:symbol}:{'@type':'InvestmentFund',name:indexFund?name:'State Street '+name,alternateName:symbol}
   }
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'dist/.vite/manifest.json'), 'utf8'))
   const assets = new Set()
@@ -74,7 +77,7 @@ try {
     for (const css of chunk.css ?? []) assets.add(css)
     for (const dependency of chunk.imports ?? []) visit(dependency)
   }
-  visit(stock?'src/pages/sectors/DowPage.jsx':'src/pages/sectors/Page.jsx')
+  visit(indexFund?'src/pages/sectors/IndexPage.jsx':stock?'src/pages/sectors/DowPage.jsx':'src/pages/sectors/Page.jsx')
   const cssLinks = [...assets].filter(asset => !html.includes(`href="/${asset}"`)).map(asset => `<link rel="stylesheet" href="/${asset}" />`).join('\n')
   html = html.replace('</head>', `${cssLinks}\n<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>`)
   const destination = path.join(root, 'dist', route.slice(1), 'index.html')

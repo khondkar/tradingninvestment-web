@@ -60,3 +60,24 @@ export function investmentOutcome(history,amount,start,end){
  })
  return results.every(r=>Number.isFinite(r.balance)&&Number.isFinite(r.change))?results:null
 }
+
+// Each metric has its own scale. Both funds share zero, including in mixed-sign years.
+export function comparisonMetrics(symbol,result,spy,basis,money,percent){
+ const funds=[{ticker:symbol,color:'#00715b',result},{ticker:'SPY',color:'#3769a5',result:spy}]
+ return [
+  ['balance',basis===2?'Real ending value':'Ending value',money],
+  ['gain',result.gain<0||spy.gain<0?'Gain / loss':'Gain',money],
+  ['change','Return',percent],
+  ['annual','Annualized',percent]
+ ].map(([key,label,format])=>{
+  const values=funds.map(f=>f.result[key])
+  if(values.includes(null))return {key,label,rows:[]}
+  const min=Math.min(0,...values),max=Math.max(0,...values)
+  const position=n=>100*((n-min)/(max-min||1))
+  const zero=position(0)
+  return {key,label,zero,rows:funds.map(({ticker,color},i)=>{
+   const value=values[i],end=position(value)
+   return {ticker,color,value,text:format(value),left:Math.min(zero,end),width:Math.abs(end-zero)}
+  })}
+ })
+}

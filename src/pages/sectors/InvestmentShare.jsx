@@ -12,9 +12,10 @@ export default function InvestmentShare(props){
  const article=origin+'/'+slug+'/#'+symbol.toLowerCase()+'-dividend-adjusted-return'
  const query=new URLSearchParams({amount:amount.toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:2}),start,end,basis:bases[basis].id})
  const url=origin+'/embed/'+slug+'/investment/?'+query
- const title=symbol+' investment calculator'
+ const title=symbol+(props.metrics?' vs. SPY':'')+' investment calculator'
+ const height=props.metrics?'clamp(448px, 2300px - 265cqw, 740px)':'clamp(360px, 1110px - 110cqw, 575px)'
  const code='<div style="container-type:inline-size;max-width:720px;margin:auto">\n'+
-  '  <iframe src="'+url.replaceAll('&','&amp;')+'" title="'+title+'" width="100%" height="575" loading="lazy" style="display:block;border:0;height:clamp(360px, 1110px - 110cqw, 575px)"></iframe>\n'+
+  '  <iframe src="'+url.replaceAll('&','&amp;')+'" title="'+title+'" width="100%" height="'+(props.metrics?740:575)+'" loading="lazy" style="display:block;border:0;height:'+height+'"></iframe>\n'+
   '  <a href="'+article+'" rel="nofollow noopener" target="_blank">'+title+' by TradingNInvestment</a>\n</div>'
  async function copy(){
   try{

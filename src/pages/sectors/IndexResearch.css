@@ -1,0 +1,1006 @@
+@media(max-width:600px){
+ html body main.ix-fund #article{width:100%;padding-inline:0}
+ main.ix-fund.tni-annual-page{padding-top:5px}
+ html body main.ix-fund .tni-annual-page:has(.ap) h1.tni-sp500-research-title{font-size:clamp(22px,5.9vw,26px)!important;letter-spacing:-.03em!important;line-height:1.15!important;margin:2px auto 8px!important}
+ main.ix-fund .xlf-dates{line-height:1.48!important;text-wrap:balance;font-size:12px!important}
+ main.ix-fund .xlf-dates time{white-space:nowrap}
+ main.ix-fund .ap{margin:12px 0}
+ main.ix-fund .ap .ap-periods{grid-template-columns:repeat(3,minmax(0,1fr));padding:0 10px;gap:5px}
+ main.ix-fund .ap .ap-periods button{min-height:48px;font-size:13px;line-height:1.25}
+ main.ix-fund .ap-top{padding:9px 12px;gap:4px}
+ main.ix-fund .ap-top>div{gap:4px 7px;align-items:baseline}
+ main.ix-fund .ap-top strong{font-size:23px}
+ main.ix-fund .ap-top b,main.ix-fund .ap-top span{font-size:13px}
+ main.ix-fund .ap-top a{font-size:12px}
+ main.ix-fund .ap-chart{padding:10px 12px 12px}
+ main.ix-fund .ap .ap-caption{font-size:12px}
+ main.ix-fund .ap .ap-plot{height:118px;margin-right:53px}
+ main.ix-fund .ap .ap-plot>span{right:-53px}
+ main.ix-fund .ap .ap-axis{margin-right:53px}
+ main.ix-fund .ap .ap-stats{padding:5px 12px 0}
+ main.ix-fund .ap-stats dt{font-size:12px}
+ main.ix-fund .ap-stats dd{font-size:14px}
+ main.ix-fund .tq-board{margin-inline:0}
+ .ix-fund #board .x-tabs .tq-nav a .tq-tab-label small{display:block!important;font-size:10.5px!important;line-height:1.16}
+ .ix-fund #board .x-tabs .tq-nav a .tq-tab-label{max-width:none;display:block}
+ .ix-fund #board .x-tabs .tq-nav a{font-size:13px;min-height:60px;scroll-snap-align:center}
+ .ix-fund #board .x-tabs>button{min-height:48px}
+ main.ix-fund .td-planner{display:flex;flex-direction:column;align-items:stretch!important}
+ main.ix-fund .td-planner>*{min-width:0}
+ main.ix-fund .td-planner .td-upper{order:1}
+ main.ix-fund .td-planner .td-lower{display:contents}
+ main.ix-fund .td-planner .td-final{order:2;border-block:1px solid var(--rule);padding:11px 0;margin-bottom:12px;row-gap:10px}
+ main.ix-fund .td-planner .td-final>div{font-size:13px}
+ main.ix-fund .td-planner .td-final b{font-size:21px}
+ main.ix-fund .td-planner .td-lower>[role=alert],main.ix-fund .td-planner .td-lower>.td-note{order:3}
+ main.ix-fund .td-planner .td-editor{order:4}
+ main.ix-fund .td-planner .td-history{order:5}
+ main.ix-fund .td-planner .td-method{order:6}
+ main.ix-fund .td-planner .tni-trade-header{order:0;gap:3px;margin:0 0 4px}
+ main.ix-fund .td-planner .td-status{font-size:12px;line-height:1.35;margin-top:3px}
+ main.ix-fund .td-planner .tni-trade-title .td-status b{font-weight:650}
+ main.ix-fund .td-planner .tni-trade-quote span{font-size:12px}
+ main.ix-fund .td-planner .tni-trade-title h2{font-size:20px!important}
+ main.ix-fund .td-planner .td-readings{margin:12px 0 13px;grid-template-columns:.82fr .95fr 1fr 1.13fr}
+ main.ix-fund .td-planner .td-readings>div{font-size:clamp(10.5px,3.05vw,13px);white-space:nowrap}
+ main.ix-fund .td-planner .td-readings b{font-size:clamp(14px,4.16vw,19px)}
+ main.ix-fund .td-planner .td-cream{padding:7px 10px 9px}
+ main.ix-fund .td-planner .td-cream .td-charthead{flex-wrap:nowrap}
+ main.ix-fund .td-planner .td-cream .td-charthead strong{font-size:clamp(13px,3.75vw,17px)}
+ main.ix-fund .td-planner .td-leg{margin:7px 0 8px;gap:4px 10px;font-size:12px}
+ main.ix-fund .td-planner .td-ohlc{font-size:12px;gap:3px 9px}
+ main.ix-fund .td-planner .td-plot text{font-size:11px}
+ main.ix-fund .td-planner .td-inputs label,main.ix-fund .td-planner .td-budget>span{font-size:13px}
+ main.ix-fund .td-planner .td-editor .td-inputs input{min-height:44px;font-size:16px}
+ main.ix-fund .td-planner .td-editor .td-note{font-size:12px}
+ main.ix-fund .td-planner .td-editor .td-blue{padding-block:4px}
+ main.ix-fund .td-planner .td-editor .td-blue button{min-height:36px;padding-inline:13px}
+ main.ix-fund .td-planner .tni-trade-horizon button{min-height:40px;font-size:13px;padding-inline:9px}
+ main.ix-fund .td-planner .td-history .tni-trade-horizon button{min-height:44px}
+ main.ix-fund .td-planner .td-history .td-charthead{margin-top:6px}
+ main.ix-fund .td-planner .td-history .td-charthead strong{font-size:18px}
+ main.ix-fund .td-planner .td-history .td-note{font-size:13px}
+ main.ix-fund .td-planner .td-split{display:grid;grid-template-columns:repeat(2,1fr);font-size:13px;gap:5px 12px}
+ main.ix-fund .td-planner .td-split strong{grid-column:1/-1}
+ main.ix-fund .td-planner .td-split span{display:flex;justify-content:space-between;gap:5px}
+ main.ix-fund .td-planner .td-band{font-size:12px;gap:8px}
+ main.ix-fund :is(.td-planner,.td-backtest) .tni-trade-views button{min-height:44px;font-size:clamp(12px,3.47vw,15px)}
+ main.ix-fund .td-planner .tni-trade-views button:enabled:hover{background:none}
+ main.ix-fund .td-planner .td-cream .td-leg>span{white-space:nowrap}
+ main.ix-fund .td-planner .td-leg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+ main.ix-fund .td-planner .td-leg>span{display:flex;flex-wrap:wrap;justify-content:flex-start;line-height:1.1;gap:3px 5px;padding-left:5px;border-left:1px solid #ded6c4}
+ main.ix-fund .td-planner .td-leg>span:first-child{padding:0;border:0}
+ main.ix-fund .td-planner .td-leg>span b{flex-basis:100%;font-size:13px}
+ main.ix-fund .td-planner .td-ohlc{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+ main.ix-fund .td-planner .td-ohlc>b{grid-area:1/1/2/3}
+ main.ix-fund .td-planner .td-ohlc>span:last-of-type:not(:nth-of-type(6)),main.ix-fund .td-planner .td-ohlc>span:nth-of-type(5){grid-area:1/3/2/5;text-align:right}
+ main.ix-fund .td-planner .td-ohlc>span:nth-of-type(6){grid-column:1/-1}
+ main.ix-fund .td-planner .td-ohlc>span{white-space:nowrap}
+ main.ix-fund .td-planner .td-ohlc>span:nth-of-type(4){text-align:right}
+ main.ix-fund .td-planner .td-cream .td-plot svg{touch-action:pan-y pinch-zoom}
+ main.ix-fund .td-planner .td-editor .td-inputs{gap:9px 10px}
+ main.ix-fund .td-planner .td-history .td-comparison{margin:14px 0}
+ main.ix-fund .td-planner .td-charthead .tni-trade-horizon{margin:0}
+ main.ix-fund .td-planner .td-history .td-events>div{font-size:11.5px}
+}
+@media(max-width:360px){
+ main.ix-fund .td-planner .td-readings b{font-size:13px}
+ main.ix-fund .td-planner .td-readings>div{font-size:10px}
+ main.ix-fund .td-planner .td-ohlc{font-size:11px}
+ main.ix-fund .td-planner .td-editor .td-inputs label,main.ix-fund .td-planner .td-budget>span{font-size:12px}
+ main.ix-fund .td-planner .td-cream .tni-trade-horizon button{font-size:12px;padding-inline:5px}
+ main.ix-fund .td-planner .td-cream .td-charthead strong{font-size:12px}
+ main.ix-fund .td-planner .td-leg>span{font-size:11px}
+ main.ix-fund .td-planner .td-status,main.ix-fund .td-planner .tni-trade-quote span{font-size:11px}
+ main.ix-fund .td-planner .td-history .td-events>div{font-size:10px}
+}
+main.ix-fund {
+ --tni-face:-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",LabSans,system-ui,sans-serif;
+ --tni-title:clamp(1.82rem,1.17rem + 2.15vw,2.86rem);
+ --tni-section:clamp(1.65rem,1.16rem + 1.35vw,2.2rem);
+ --tni-module:clamp(1.35rem,1.06rem + 1.03vw,2rem);
+ --tni-text:clamp(1.0625rem,.98rem + .25vw,1.08rem);
+ --tni-intro:clamp(1.125rem,1.015rem + .42vw,1.2rem);
+ --tni-note:clamp(.875rem,.78rem + .2vw,.875rem);
+ --tni-label:clamp(.8125rem,.74rem + .13vw,.825rem);
+ --tni-micro:clamp(.75rem,.69rem + .12vw,.756rem);
+ --tni-heading:#102940;
+ --tni-ink:#25394d;
+ --tni-faint:#516478;
+ --tni-strong:#006953;
+}
+html body main.ix-fund #article{
+ font-family:var(--tni-face);font-kerning:normal;letter-spacing:normal;
+ font-synthesis:none;-webkit-font-smoothing:antialiased;
+}
+html body main.ix-fund #article h1.tni-sp500-research-title{
+ max-width:1020px;margin:5px auto 16px!important;
+ font:620 var(--tni-title)/1.075 var(--tni-face)!important;
+ letter-spacing:-.032em!important;color:var(--tni-heading)!important;
+ text-wrap:balance;
+}
+html body main.ix-fund #article .xlf-dates{
+ font:450 var(--tni-label)/1.55 var(--tni-face)!important;color:var(--tni-faint)!important;
+ letter-spacing:0!important;text-wrap:balance;margin:0 auto 21px
+}
+main.ix-fund .xlf-dates time{font-weight:550;white-space:nowrap}
+html body main.ix-fund #article .xlf-author{
+ font:440 var(--tni-label)/1.55 var(--tni-face)!important;color:var(--tni-faint)!important;
+ letter-spacing:0!important;text-wrap:pretty
+}
+main.ix-fund #article .xlf-author a{font-weight:650}
+main.ix-fund #article :is(.ap,.tq-lab-intro,.tq-facts,.tq-actions,.tni-invest,.tq-library,.tq-content,.tni-trade-lab,.tq-nav,.tq-return-tabs){font-family:var(--tni-face);letter-spacing:normal}
+main.ix-fund #article :is(.ap,.tni-invest,.tni-trade-lab,.tq-table){font-variant-numeric:tabular-nums lining-nums}
+main.ix-fund #article .ap-top strong{font-size:clamp(1.65rem,1.32rem + 1.1vw,2.25rem);letter-spacing:-.027em;font-weight:650}
+main.ix-fund #article .ap-top b{font-size:clamp(.875rem,.77rem + .41vw,1.125rem);font-weight:580;letter-spacing:-.012em}
+main.ix-fund #article .ap-top span{font-size:var(--tni-label);font-weight:570}
+main.ix-fund #article .ap-top a{font-weight:450;font-size:var(--tni-micro)}
+main.ix-fund #article .ap-stats dt{font-size:var(--tni-label);font-weight:440;letter-spacing:0}
+main.ix-fund #article .ap-stats dd{font-size:var(--tni-note);font-weight:620;letter-spacing:-.013em}
+main.ix-fund #article .ap-periods button{font:550 var(--tni-label)/1.24 var(--tni-face);letter-spacing:0}
+main.ix-fund #article .ap-periods button b{font-weight:650}
+main.ix-fund #article .ap-caption,main.ix-fund #article .ap-axis,main.ix-fund #article .ap>small{font-size:var(--tni-micro);letter-spacing:0;font-weight:440}
+main.ix-fund #article .ap-caption b{font-size:var(--tni-label);font-weight:630}
+main.ix-fund #article .tq-nav a{font-family:var(--tni-face);font-weight:610;letter-spacing:-.012em}
+main.ix-fund #article .tq-nav b.tq-tab-label{font-weight:630}
+main.ix-fund #article .x-tabs .tq-nav .tq-tab-label small{font-family:var(--tni-face);font-weight:470;letter-spacing:0;line-height:1.17}
+main.ix-fund #board .tq-return-tabs a,main.ix-fund #board .tq-lab-intro a{font-weight:580;letter-spacing:0}
+html body main.ix-fund #board .analysis{font:400 var(--tni-text)/1.55 var(--tni-face);color:var(--tni-ink);letter-spacing:0}
+html body main.ix-fund #board .analysis .kicker{
+ font:650 var(--tni-label)/1.3 var(--tni-face);letter-spacing:.08em;
+ color:var(--tni-strong);margin:0 0 12px
+}
+html body main.ix-fund #board .analysis h2,
+html body main.ix-fund #board .tq-library:not(.analysis) h2{
+ font:610 var(--tni-section)/1.12 var(--tni-face)!important;letter-spacing:-.027em!important;
+ color:var(--tni-heading)!important;text-wrap:balance;margin:clamp(36px,4vw,64px) 0 17px!important;
+ max-width:35ch;
+}
+html body main.ix-fund #board .analysis .kicker + h2,
+html body main.ix-fund #board .tq-library:not(.analysis) h2:first-child{margin-top:0!important}
+html body main.ix-fund #board .analysis :is(h3,h4),html body main.ix-fund #board .tq-content h3{
+ font:620 clamp(1.23rem,1.05rem + .65vw,1.6rem)/1.19 var(--tni-face)!important;
+ letter-spacing:-.022em!important;color:var(--tni-heading)!important;text-wrap:balance
+}
+html body main.ix-fund #board .analysis p,html body main.ix-fund #board .tq-library:not(.analysis) p{
+ font:400 var(--tni-text)/1.57 var(--tni-face)!important;color:var(--tni-ink)!important;
+ letter-spacing:-.003em!important;max-width:68ch;text-wrap:pretty;margin:0 0 1.08em!important;
+}
+html body main.ix-fund #board .analysis>.kicker + h2 + p{
+ font-size:var(--tni-intro)!important;line-height:1.47!important;letter-spacing:-.012em!important;
+ max-width:68ch;margin-bottom:1.22em!important;
+}
+html body main.ix-fund #board .analysis p :is(b,strong){
+ font-weight:660!important;color:var(--tni-strong)!important;
+ font-variant-numeric:lining-nums;white-space:normal;
+}
+html body main.ix-fund #board .analysis figure{margin:23px 0 14px}
+html body main.ix-fund #board .analysis figcaption{
+ font:440 var(--tni-note)/1.47 var(--tni-face)!important;letter-spacing:0!important;
+ color:var(--tni-faint)!important;margin-top:11px;text-wrap:pretty;
+}
+html body main.ix-fund #board .analysis details summary{
+ font:560 var(--tni-text)/1.36 var(--tni-face)!important;letter-spacing:-.013em!important;
+ color:var(--tni-heading)!important;text-wrap:pretty;
+}
+html body main.ix-fund #board .analysis details[open]>summary{font-weight:620!important;color:var(--tni-strong)!important}
+html body main.ix-fund #board .analysis :is(.tq-table,.tq-scroll){font-size:var(--tni-label);letter-spacing:0}
+html body main.ix-fund #board .analysis .tq-table caption{font:580 var(--tni-note)/1.38 var(--tni-face);letter-spacing:-.012em}
+html body main.ix-fund #board .analysis :is(td,th){font-family:var(--tni-face)}
+html body main.ix-fund #board .tq-panels .tq-content h2{
+ font:620 var(--tni-module)/1.16 var(--tni-face)!important;letter-spacing:-.028em!important;text-wrap:balance
+}
+html body main.ix-fund #board .tq-panels .tq-content p{
+ font:430 clamp(1rem,.95rem + .2vw,1.125rem)/1.52 var(--tni-face)!important;
+ color:var(--tni-ink)!important;max-width:73ch;text-wrap:pretty;letter-spacing:0!important
+}
+main.ix-fund #board .tni-invest .ti-heading{
+ font:630 clamp(1.125rem,.972rem + .58vw,1.5rem)/1.15 var(--tni-face);letter-spacing:-.025em;
+}
+main.ix-fund #board .tni-invest :is(input,button,select){font-family:var(--tni-face)}
+main.ix-fund #board .ti-fields label,main.ix-fund #board .ti-caption{font-size:var(--tni-label);font-weight:540;letter-spacing:-.006em}
+main.ix-fund #board .ti-figures b{font-weight:580}
+main.ix-fund #board .ti-figures strong{font-size:clamp(.98rem,.91rem + .33vw,1.18rem);font-weight:640;letter-spacing:-.02em}
+main.ix-fund #board .ti-note{font-size:var(--tni-micro);font-weight:430;line-height:1.48}
+main.ix-fund #board .tni-trade-lab{font-weight:450}
+html body main.ix-fund #board .tni-trade-lab .tni-trade-title h2{
+ font:640 var(--tni-module)/1.12 var(--tni-face)!important;letter-spacing:-.032em!important
+}
+main.ix-fund #board .tni-trade-quote strong{font-weight:640;letter-spacing:-.029em}
+main.ix-fund #board .td-status,main.ix-fund #board .tni-trade-quote span{font-size:var(--tni-micro);font-weight:450}
+main.ix-fund #board .td-status b{font-weight:600}
+main.ix-fund #board .tni-trade-views button{font-weight:560;letter-spacing:-.008em}
+main.ix-fund #board .tni-trade-views button[aria-pressed=true]{font-weight:650}
+main.ix-fund #board :is(.td-readings,.td-comparison,.td-final)>div{font-size:var(--tni-label);font-weight:480;letter-spacing:-.005em}
+main.ix-fund #board :is(.td-readings,.td-final,.td-comparison) b{
+ font-weight:635;letter-spacing:-.026em;line-height:1.16;font-size:clamp(1.2rem,1rem + .96vw,1.8rem)
+}
+main.ix-fund #board .td-comparison b{font-size:clamp(1.13rem,.96rem + .67vw,1.52rem)}
+main.ix-fund #board .td-charthead strong{font-size:clamp(1rem,.9rem + .39vw,1.25rem);font-weight:620;letter-spacing:-.021em}
+main.ix-fund #board .td-history .td-charthead strong{font-size:clamp(1.19rem,1.08rem + .47vw,1.5rem);font-weight:630}
+main.ix-fund #board .td-plot text{font-family:var(--tni-face);font-size:12px;font-weight:480;letter-spacing:0}
+main.ix-fund #board :is(.td-leg,.td-ohlc,.td-band,.td-budget,.td-note,.td-split){font-size:var(--tni-label);letter-spacing:0}
+main.ix-fund #board .td-leg>span{font-weight:490}
+main.ix-fund #board .td-ohlc b,main.ix-fund #board .td-budget b{font-weight:610}
+main.ix-fund #board .td-inputs label{font-size:var(--tni-label);font-weight:510}
+main.ix-fund #board .td-inputs input{font-weight:580}
+main.ix-fund #board .td-editor .td-note{font-size:var(--tni-micro)}
+@media(max-width:960px){
+ main.ix-fund #board :is(.td-leg,.td-ohlc,.td-split,.td-band,.td-budget){font-size:var(--tni-micro)}
+ main.ix-fund #board .td-plot text{font-size:11.5px}
+ main.ix-fund #board .td-readings>div b{font-size:clamp(1.07rem,3.3vw,1.38rem)}
+}
+@media(max-width:600px){
+ html body main.ix-fund #article h1.tni-sp500-research-title{line-height:1.105!important;margin:4px auto 12px!important;letter-spacing:-.035em!important}
+ html body main.ix-fund #article .xlf-dates{font-size:.8rem!important;line-height:1.4!important;margin-bottom:16px}
+ html body main.ix-fund #board .analysis h2{margin:34px 0 14px!important;line-height:1.13!important}
+ html body main.ix-fund #board .analysis .kicker{margin-bottom:10px;font-size:12px}
+ html body main.ix-fund #board .analysis figure{margin:19px 0 12px}
+ main.ix-fund #article .ap-top>div{gap:4px 7px}
+ main.ix-fund #article .ap .ap-stats dd{font-size:13.5px}
+ main.ix-fund #article .ap-caption b{font-size:13px}
+ main.ix-fund #board .td-readings>div{font-size:clamp(11px,3.05vw,13px)}
+ main.ix-fund #board .td-readings>div b{font-size:clamp(.85rem,4.18vw,1.18rem)}
+ main.ix-fund #board .td-final>div b{font-size:1.35rem}
+ main.ix-fund #board .td-planner .td-cream .td-charthead strong{font-size:clamp(13px,3.85vw,16px)}
+ main.ix-fund #board .td-leg>span{font-size:12px}
+ main.ix-fund #board .td-ohlc,main.ix-fund #board .td-plot text{font-size:11.5px}
+ main.ix-fund #board .td-inputs label,main.ix-fund #board .td-split{font-size:13px}
+ main.ix-fund #board .td-budget{font-size:12.5px}
+ main.ix-fund #board .td-editor .td-note{font-size:12px}
+ main.ix-fund #board .ti-caption{font-size:13.5px}
+}
+@media(max-width:359px){
+ main.ix-fund{--tni-title:1.58rem;--tni-section:1.5rem;--tni-module:1.2rem}
+ main.ix-fund #board .td-leg>span,main.ix-fund #board .td-ohlc,main.ix-fund #board .td-readings>div{font-size:10.8px}
+ main.ix-fund #article .ap-top strong{font-size:23px}
+ main.ix-fund #article .ap-top b{font-size:12px}
+ main.ix-fund #board .tni-trade-quote span,main.ix-fund #board .td-status{font-size:11px}
+ main.ix-fund #board .tni-invest .ti-heading{font-size:16px}
+ main.ix-fund #board .td-cream .td-leg>span b{font-size:12px}
+ main.ix-fund #board .td-budget{font-size:11px}
+}
+
+/* Return tabs have their own stylesheet, loaded on demand. */
+html body main.ix-fund #article #board .tq-panels [data-tqqq-panel]>section>h2:not(.sr-only),
+html body main.ix-fund #article #board .tq-panels .dow-adjust-panel>h2{
+ font:615 var(--tni-module)/1.18 var(--tni-face)!important;
+ letter-spacing:-.024em!important;color:var(--tni-heading)!important;
+ max-width:54ch;text-wrap:balance;margin-block:20px 13px!important;
+}
+html body main.ix-fund #article #board .tq-panels [data-tqqq-panel]>section>p,
+html body main.ix-fund #article #board .tq-panels .dow-adjust-panel>p{
+ font:400 var(--tni-text)/1.53 var(--tni-face)!important;letter-spacing:-.003em!important;
+ max-width:72ch;color:var(--tni-ink)!important;text-wrap:pretty
+}
+html body main.ix-fund #article #board .tq-panels .dow-adjust-panel>p :is(b,strong){font-weight:640;color:var(--tni-strong)}
+html body main.ix-fund #article #board .analysis figcaption{text-wrap:balance}
+html body main.ix-fund #board .analysis>.kicker+h2+p{line-height:1.49!important;max-width:65ch}
+html body main.ix-fund #article .analysis .kicker{font-weight:610}
+main.ix-fund #board .tni-invest .ti-fields label,main.ix-fund #board .tni-invest .ti-caption{font-weight:510}
+main.ix-fund #board .td-leg>span b{font-weight:600!important}
+main.ix-fund #board .tni-trade-lab .tni-trade-views button,main.ix-fund #board .td-planner .tni-trade-horizon button{font-weight:550}
+main.ix-fund #board .tni-trade-lab .tni-trade-views button[aria-pressed=true]{font-weight:630}
+@media(max-width:600px){
+ main.ix-fund #board .td-status{font-size:12px}
+ main.ix-fund #board .tni-trade-lab .td-readings b{font-size:clamp(14px,4.37vw,19px);font-weight:640}
+ main.ix-fund #board .tni-trade-lab .td-ohlc{font-size:12px}
+ main.ix-fund #board .td-planner .td-leg>span b{font-size:13px}
+ main.ix-fund #board .td-editor .td-inputs input{font-family:var(--tni-face)}
+}
+@media(max-width:360px){
+ main.ix-fund #board .td-planner .td-leg>span b,main.ix-fund #board .tni-trade-lab .td-ohlc{font-size:11px}
+}
+
+html body main.ix-fund #article #board .tq-panels .dow-adjust-panel :is(h3,h4){
+ font-family:var(--tni-face)!important;letter-spacing:-.015em!important;font-weight:615!important;line-height:1.3!important
+}
+html body main.ix-fund #article #board .tq-panels .dow-adjust-panel :is(section,div)>p{
+ font-family:var(--tni-face)!important;font-size:clamp(1rem,.93rem + .23vw,1.08rem)!important;
+ color:var(--tni-ink)!important;font-weight:400!important;line-height:1.53!important;letter-spacing:0!important
+}
+
+/* QQQ reading contrast. Preserve the type scale, spacing, and chart colors. */
+main.ix-fund{
+ --tni-heading:#081a2d;
+ --tni-ink:#101e2b;
+ --tni-faint:#2a4053;
+ --tni-strong:#005141;
+ --tni-support:#263e53;
+ --tni-positive:#005540;
+ --tni-negative:#952036;
+ --tni-link:#084d81;
+ --tni-reading:540;
+ --tni-label-weight:590;
+}
+html body main.ix-fund #article{-webkit-font-smoothing:auto;color:var(--tni-ink)}
+html body main.ix-fund #article h1.tni-sp500-research-title,
+html body main.ix-fund #article #board :is(.analysis,.tq-library,.tq-content,.tni-trade-title,.dow-adjust-panel) :is(h2,h3,h4),
+html body main.ix-fund #article #board .tq-panels [data-tqqq-panel]>section>h2:not(.sr-only){
+ color:var(--tni-heading)!important;font-weight:690!important
+}
+html body main.ix-fund #article #board :is(.analysis,.tq-library,.tq-content) p,html body main.ix-fund #article #board .tq-panels [data-tqqq-panel]>section>p,html body main.ix-fund #article #board .tq-panels .dow-adjust-panel>p,html body main.ix-fund #article #board .tq-panels .dow-adjust-panel :is(section,div)>p,html body main.ix-fund #article #board .tni-trade-lab details p{
+ color:var(--tni-ink)!important;font-weight:var(--tni-reading)!important
+}
+html body main.ix-fund #article #board .analysis p :is(b,strong){font-weight:730!important}
+html body main.ix-fund #article #board .analysis :is(.kicker,summary){font-weight:660!important}
+html body main.ix-fund #article #board .analysis :is(figcaption,caption),html body main.ix-fund #article :is(.xlf-dates,.xlf-author){
+ font-weight:var(--tni-label-weight)!important;color:var(--tni-faint)!important
+}
+html body main.ix-fund #article .xlf-dates time{font-weight:630}
+main.ix-fund #article :is(.ap-stats dt,.ap-caption,.ap-axis,.ap-plot>span,.ap>small){
+ color:var(--tni-support)!important;font-weight:var(--tni-label-weight)!important
+}
+main.ix-fund #article :is(.ap-stats dd,.ap-caption b,.ap-periods button b){
+ color:var(--tni-heading);font-weight:690
+}
+main.ix-fund #article .ap-stats a{color:var(--tni-link);font-weight:610}
+main.ix-fund #article .ap-periods button{font-weight:640}
+main.ix-fund #article .ap :is(.ap-periods,.ap-caption) .ap-gain{color:var(--tni-positive)!important}
+main.ix-fund #article .ap :is(.ap-periods,.ap-caption) .ap-loss{color:var(--tni-negative)!important}
+main.ix-fund #article .ap .ap-top a{color:#f4f9ff;font-weight:580}
+main.ix-fund #article .ap .ap-top span{font-weight:630}
+main.ix-fund #article .ap .ap-top b{font-weight:650}
+main.ix-fund #article .ap .ap-top strong{font-weight:710}
+main.ix-fund #article #board .x-tabs .tq-nav a:not([aria-current]){color:#122e47}
+main.ix-fund #article #board .x-tabs .tq-nav a .tq-tab-label small{color:#233d57;font-weight:590}
+main.ix-fund #article #board .x-tabs .tq-nav a[aria-current] .tq-tab-label small{color:#e2fff6}
+main.ix-fund #article #board .tq-nav :is(a,b.tq-tab-label){font-weight:650}
+main.ix-fund #board .tq-lab-intro a{color:var(--tni-link);font-weight:620}
+main.ix-fund #board .xstudy strong{color:var(--tni-strong)}
+main.ix-fund #board .tni-invest :is(.ti-fields label,.ti-caption,.ti-note,.ti-note span){color:#203448;font-weight:var(--tni-label-weight)}
+main.ix-fund #board .tni-invest :is(.ti-figures strong,.ti-heading){font-weight:690}
+main.ix-fund #board .tni-invest .ti-figures b{font-weight:660}
+main.ix-fund #board .tni-invest .ti-fund:first-of-type .ti-figures b,
+main.ix-fund #board .tni-invest .ti-caption+.ti-fund .ti-figures b{color:var(--tni-positive)}
+main.ix-fund #board .tni-invest .ti-fund+.ti-fund .ti-figures b{color:#174d80}
+main.ix-fund #board .tni-invest .ti-links a,main.ix-fund #board .tni-invest .ti-cash>span{color:var(--tni-positive)}
+main.ix-fund #board .dow-adjust-stats>div>div:first-child{color:#2f4458!important;font-weight:700!important}
+main.ix-fund #board .dow-adjust-stats>div>div:nth-child(3){color:var(--tni-support)!important;font-weight:var(--tni-label-weight)!important}
+main.ix-fund #board .dow-adjust-stats>div>div:nth-child(2)[style*="21, 128, 61"]{color:var(--tni-positive)!important}
+main.ix-fund #board :is(.tq-table,.dow-adjust-table) caption{color:var(--tni-support)!important;font-weight:600!important}
+main.ix-fund #board :is(.tq-table,.dow-adjust-table) td{font-weight:var(--tni-reading)}
+main.ix-fund #board .tni-trade-lab{--ink:var(--tni-heading);--muted:var(--tni-support);--blue:#104f9b;font-weight:var(--tni-reading)}
+main.ix-fund #board .tni-trade-lab :is(.td-status,.td-ohlc,.td-leg>span,.td-band,.td-note,.td-budget,.td-inputs label,.tni-trade-quote span,.tni-trade-note,.tni-trade-versus,.td-split,.td-events){
+ font-weight:var(--tni-label-weight)
+}
+main.ix-fund #board .tni-trade-lab :is(.td-final,.td-comparison,.td-readings)>div{font-weight:var(--tni-label-weight)}
+main.ix-fund #board .tni-trade-lab :is(.td-final,.td-comparison,.td-readings,.td-charthead,.td-ohlc,.td-budget,.td-band,.td-status) :is(b,strong),main.ix-fund #board .tni-trade-lab .tni-trade-quote strong{font-weight:685}
+main.ix-fund #board .tni-trade-lab .td-plot text:not([style]){fill:#263d52;font-weight:590}
+main.ix-fund #board .tni-trade-lab .td-cream .td-leg>span b{font-weight:660!important}
+main.ix-fund #board .tni-trade-lab :is(.tni-trade-gain,.td-inputs label:nth-child(5) input){color:var(--tni-positive)}
+main.ix-fund #board .tni-trade-lab :is(.tni-trade-loss,.td-inputs label:nth-child(4) input){color:var(--tni-negative)}
+main.ix-fund #board .tni-trade-lab .tni-trade-views button:not([aria-pressed=true]){color:var(--tni-support)}
+main.ix-fund #board .tni-trade-lab :is(.tni-trade-views,.tni-trade-horizon) button{font-weight:620}
+main.ix-fund #board .tni-trade-lab .td-method a{color:var(--tni-link)}
+main.ix-fund #board .tni-trade-lab .td-inputs input{font-weight:620}
+main.ix-fund #board .dow-adjust-panel :is(.dow-adjust-scale,.dow-adjust-scale span,.dow-adjust-track+span){color:var(--tni-support);font-weight:590}
+main.ix-fund #board .dow-adjust-panel :is(.dow-adjust-back a,.xbuttons a,.dow-adjust-note a){color:var(--tni-link);font-weight:580}
+main.ix-fund #board .tni-invest .ti-basis input:checked+span,main.ix-fund #board .tni-invest .ti-basis [aria-checked=true]{background-color:#005842;color:#fff}
+main.ix-fund #board .td-plot rect[fill="#007960"]{fill:#005842}
+main.ix-fund #board .td-plot rect[fill="#155caa"]{fill:#114a87}
+main.ix-fund #board .td-plot rect[fill="#bd3e49"]{fill:#952036}
+html body main.ix-fund #article h1.tni-sp500-research-title{margin-bottom:4px!important}
+main.ix-fund #article .sf-start{margin-bottom:0!important}
+main.ix-fund #article :is(#qqq-chart-data,#qqq-recovery-study,#related-research){scroll-margin-top:22px!important}
+main.ix-fund #article .sf-facts,main.ix-fund #board .sf-more{margin:0;border:0;padding:0;background:transparent;color:var(--tni-ink);font-family:var(--tni-face)}
+main.ix-fund #article :is(.sf-facts,.sf-more)>summary{
+ display:flex;align-items:center;cursor:pointer;min-height:44px;list-style:none;
+ padding:0;border:0;background:none;line-height:1.25;letter-spacing:normal;
+ font-size:var(--tni-label);font-weight:580;color:var(--tni-support)
+}
+main.ix-fund #article :is(.sf-facts,.sf-more)>summary::-webkit-details-marker{display:none}
+main.ix-fund #article :is(.sf-facts,.sf-more)>summary:after{
+ content:"";display:inline-block;width:6px;height:6px;border:solid var(--tni-link);
+ margin:-3px 3px 0 9px;border-width:0 1.7px 1.7px 0;transform:rotate(45deg)
+}
+main.ix-fund #article :is(.sf-facts,.sf-more)[open]>summary:after{transform:rotate(225deg);margin-top:3px}
+main.ix-fund #article .sf-facts>summary{justify-content:center;width:max-content;max-width:100%;margin:0 auto}
+main.ix-fund #article .sf-facts summary>span:after{content:"·";margin-inline:10px}
+main.ix-fund #article .sf-facts summary b,main.ix-fund #board .sf-more>summary{font-weight:640;color:var(--tni-link)}
+main.ix-fund #article .sf-facts-body,main.ix-fund #board .sf-links{
+ padding:14px 18px;background:#f5f8fb;border:1px solid #d7e2eb;border-radius:12px;
+ line-height:1.48;color:var(--tni-ink);font-size:var(--tni-label)
+}
+main.ix-fund #article .sf-facts-body{max-width:750px;margin:2px auto 14px;text-align:left}
+html body main.ix-fund #article .sf-facts-body :is(p,.xlf-author,.xlf-dates){font:530 var(--tni-label)/1.52 var(--tni-face)!important;margin:7px 0 0!important;text-align:left!important}
+main.ix-fund #article .sf-facts-body a{color:var(--tni-link);font-weight:650}
+main.ix-fund .sf-start #intro{margin:6px 0 0!important}
+main.ix-fund .sf-start #intro .ap{margin:0}
+main.ix-fund .sf-start .ap .ap-caption{font-size:var(--tni-label)}
+main.ix-fund .sf-start .ap .ap-caption b{font-size:var(--tni-note);font-weight:680}
+main.ix-fund .sf-start .ap .ap-caption b span{margin-left:5px}
+main.ix-fund #article .ap .sf-price-foot{
+ display:flex;gap:0 16px;align-items:center;flex-wrap:wrap;padding:4px 16px 5px;
+ color:var(--tni-support);font-size:var(--tni-micro);font-weight:560;order:3
+}
+main.ix-fund .sf-price-foot [data-embed-chart],main.ix-fund .sf-price-foot [data-embed-chart]>div:first-child{display:contents!important}
+main.ix-fund .sf-price-foot [data-embed-chart]>:not(:first-child){order:5;width:100%;flex:1 0 100%;min-width:0}
+main.ix-fund .sf-price-foot [data-embed-chart]>div:first-child a{font:600 12px var(--tni-face)!important;color:var(--tni-support)!important;min-height:40px;order:0}
+main.ix-fund .sf-price-foot [data-embed-chart]>div:first-child a img{width:20px;height:20px}
+main.ix-fund .sf-price-foot [data-embed-chart]>div:first-child button,
+main.ix-fund .sf-price-foot .sf-stats{
+ order:2;background:transparent!important;color:var(--tni-link)!important;min-height:40px;
+ font:630 13px var(--tni-face)!important;padding:0 4px!important;cursor:pointer;border:0!important;border-radius:6px
+}
+main.ix-fund .sf-price-foot .sf-stats{display:none;align-items:center;justify-content:center;gap:4px}
+main.ix-fund .sf-price-foot .sf-stats[aria-expanded=true] svg{transform:rotate(180deg)}
+main.ix-fund .sf-price-foot .sf-basis{order:1;margin-right:auto;border-left:1px solid #d6cebd;padding-left:15px}
+main.ix-fund #article summary:hover b,main.ix-fund #article :is(.sf-more>summary,.sf-jump a,.sf-price-foot button,.sf-inline a):hover{text-decoration:underline;text-underline-offset:3px}
+main.ix-fund #board .sf-next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center;margin:6px 0 0;font-family:var(--tni-face)}
+main.ix-fund #board .sf-more{display:contents}
+main.ix-fund #board .sf-more::details-content{grid-column:1/-1;min-width:0}
+main.ix-fund #board .sf-more:not([open])>.sf-links{display:none}
+main.ix-fund #board .sf-more>summary{grid-area:1/2;justify-content:flex-end;white-space:nowrap;min-width:76px}
+main.ix-fund #board .sf-more>summary span{margin-left:.24em}
+main.ix-fund #board .sf-links{grid-column:1/-1;margin:2px 0 10px}
+main.ix-fund #board .sf-links nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 21px}
+main.ix-fund #board .sf-links nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--tni-link);font-weight:610;text-decoration:none}
+main.ix-fund #board .sf-links nav a:hover{text-decoration:underline}
+main.ix-fund #board .sf-next .xstudy{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:0;padding:6px 0;line-height:1.42;min-height:44px;font-size:var(--tni-label);font-weight:540;text-align:left;text-decoration:none;letter-spacing:0;color:var(--tni-support);background:transparent;border:0}
+main.ix-fund #board .sf-next .xstudy span{color:var(--tni-link);font-weight:640}
+main.ix-fund #board .sf-next .xstudy strong{color:var(--tni-strong);font-weight:670}
+main.ix-fund #board .sf-jump,main.ix-fund #board .sf-mobile-story{display:none}
+main.ix-fund #board .sf-signup+.tq-board{margin-top:0;padding-top:12px}
+main.ix-fund #board .sf-signup+.tq-board .x-tabs{margin-top:0}
+main.ix-fund #article :is(.sf-next,.sf-start) :is(a,button,summary):focus-visible{outline:3px solid #167bbc;outline-offset:1px}
+@container quote (max-width:815px){
+ main.ix-fund .sf-price-foot .sf-stats{display:inline-flex;order:1}
+ main.ix-fund .sf-price-foot .sf-basis{display:none}
+ main.ix-fund #article .ap .sf-price-foot{order:2;justify-content:space-between;padding:1px 11px 2px;gap:0 4px}
+ main.ix-fund #article .ap .sf-price-foot button{min-height:44px}
+ main.ix-fund #article .ap .ap-stats{order:3;padding:0 12px 12px}
+ main.ix-fund #article .ap .ap-stats[data-expanded="false"]{display:none}
+ main.ix-fund .sf-price-foot [data-embed-chart]>div:first-child a{font-size:11px!important;gap:4px!important}
+ main.ix-fund .sf-price-foot [data-embed-chart]>div:first-child a img{width:18px;height:18px}
+ main.ix-fund .sf-price-foot [data-embed-chart]>div:first-child button,main.ix-fund .sf-price-foot .sf-stats{font-size:12.5px!important}
+}
+@container quote (max-width:337px){
+ main.ix-fund .sf-price-foot [data-embed-chart]>div:first-child a{font-size:0!important;gap:0!important}
+ main.ix-fund .sf-price-foot [data-embed-chart]>div:first-child a:after{content:"TNI";font-size:12px;margin-left:4px}
+ main.ix-fund #article .ap .ap-caption{font-size:12px}
+}
+@media(max-width:760px){
+ main.ix-fund #board .sf-inline{display:none}
+ main.ix-fund #board .sf-mobile-story{display:block}
+ main.ix-fund #board .sf-next{gap:0 8px;margin-top:3px}
+ main.ix-fund #board .sf-jump{display:flex;align-items:center;justify-content:space-between}
+ main.ix-fund #board .sf-jump a,main.ix-fund #board .sf-more>summary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:0;color:var(--tni-link);font-weight:640;font-size:clamp(12px,3.48vw,15px);letter-spacing:-.01em;text-decoration:none}
+ main.ix-fund #board .sf-more>summary{padding:0 3px 0 clamp(4px,2vw,10px)}
+ main.ix-fund #board .sf-more>summary span{display:none}
+ main.ix-fund #board .sf-signup+.tq-board{padding-top:10px}
+ main.ix-fund #board .sf-links{padding:11px 14px}
+ main.ix-fund #board .sf-links nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;margin-top:4px;padding-top:4px;border-top:1px solid #dbe6ed}
+ main.ix-fund #board .sf-links nav a[href$="-trading-lab"],main.ix-fund #board .sf-links nav a[href$="-dividend-adjusted-return"]{display:none}
+ main.ix-fund #board .sf-links nav a[href="#related-research"]{order:2}
+ main.ix-fund #board .sf-links .xstudy{display:block}
+ main.ix-fund #board .sf-links .xstudy strong{margin-right:7px}
+ main.ix-fund #article .sf-facts summary{font-size:clamp(12px,3.4vw,14px)}
+ main.ix-fund #article .sf-facts summary>span:after{margin-inline:7px}
+ main.ix-fund .sf-start #intro{margin-top:0!important}
+ html body main.ix-fund #article h1.tni-sp500-research-title{margin-bottom:1px!important}
+}
+@media(max-width:370px){
+ main.ix-fund #article .sf-start .ap .ap-top>div{column-gap:5px}
+ main.ix-fund #article .sf-start .ap .ap-top>div strong{font-size:22px}
+ main.ix-fund #article .sf-start .ap .ap-top>div b{font-size:12px}
+}
+main.ix-fund #article .sf-signup{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,25%);align-items:center;
+ margin:6px 0 0;padding:12px 16px;border-radius:14px;background:linear-gradient(106deg,#0d3262 0%,#0a294c 42%,#034947 110%);
+ color:white;font-family:var(--tni-face);text-align:left
+}
+main.ix-fund #article .sf-signup .soxl-tools{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;padding:0;
+ border:0;background:none;width:100%;max-width:none
+}
+main.ix-fund #article .sf-signup a{
+ display:flex;min-width:0;min-height:44px;align-items:center;gap:14px;
+ margin:0;padding:9px clamp(12px,2.3vw,32px);border:0;border-radius:9px;
+ text-decoration:none;background:transparent;color:white;box-shadow:none;
+ font-family:var(--tni-face);transition:background-color .14s ease
+}
+main.ix-fund #article .sf-signup .soxl-tools a{position:relative;justify-content:flex-start;width:auto;white-space:normal;box-sizing:border-box}
+main.ix-fund #article .sf-signup .soxl-tools a+a:before{content:"";position:absolute;left:0;inset-block:14%;width:1px;background:#ffffff45}
+main.ix-fund #article .sf-signup .soxl-tools a:hover{background:#ffffff17}
+main.ix-fund #article .sf-signup .soxl-tools a:hover strong{text-decoration:underline;text-underline-offset:3px}
+main.ix-fund #article .sf-signup a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main.ix-fund #article .sf-signup a svg{
+ display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round
+}
+main.ix-fund #article .sf-signup .soxl-tools a>svg{
+ width:42px;height:42px;padding:8px;border-radius:12px;background:#5cb4ff2b;color:#98d9ff;box-sizing:border-box
+}
+main.ix-fund #article .sf-signup .soxl-tools a+a>svg{color:#86f5dc;background:#54e2c52b}
+main.ix-fund #article .sf-signup .sf-product{display:grid;gap:4px;text-align:left}
+main.ix-fund #article .sf-signup .sf-product strong{
+ display:flex;align-items:center;gap:8px;font:730 clamp(17px,1.58vw,21px)/1.16 var(--tni-face);
+ color:#fff;letter-spacing:-.025em
+}
+main.ix-fund #article .sf-signup .sf-product strong svg{width:13px;height:13px;color:#c7eaff}
+main.ix-fund #article .sf-signup .sf-product small{font:540 15px/1.25 var(--tni-face);color:#e1effe;letter-spacing:0}
+main.ix-fund #article .sf-signup .sf-trial{display:grid;justify-items:center;align-items:center;gap:5px}
+main.ix-fund #article .sf-signup .sf-trial a{
+ background:#94f6d7;color:#082e35;gap:14px;width:min(100%,215px);justify-content:center;padding:8px 14px;
+ font:730 16px/1.2 var(--tni-face);letter-spacing:-.01em;box-sizing:border-box
+}
+main.ix-fund #article .sf-signup .sf-trial a:hover{background:#c7ffed}
+main.ix-fund #article .sf-signup .sf-trial a svg{width:17px;height:17px}
+main.ix-fund #article .sf-signup .sf-trial span{color:#e4f7f5;font:570 13px/1.25 var(--tni-face)}
+@media(max-width:960px){
+ main.ix-fund #article .sf-signup{grid-template-columns:minmax(0,1fr) 185px;padding:10px}
+ main.ix-fund #article .sf-signup .soxl-tools a{gap:9px;padding:8px 12px}
+ main.ix-fund #article .sf-signup .soxl-tools a>svg{width:32px;height:32px;padding:6px;border-radius:8px}
+ main.ix-fund #article .sf-signup .sf-product small{font-size:13px}
+}
+@media(max-width:760px){
+ main.ix-fund #article .sf-signup{grid-template-columns:1fr;row-gap:6px;margin:3px 0 0;padding:8px 10px 10px}
+ main.ix-fund #article .sf-signup .sf-trial{display:flex;justify-content:space-evenly;gap:12px}
+ main.ix-fund #article .sf-signup .sf-trial a{font-size:15px;width:47%;gap:8px;padding-inline:5px}
+ main.ix-fund #article .sf-signup .sf-trial span{font-size:clamp(12px,3.35vw,14px)}
+ main.ix-fund #article .sf-signup .soxl-tools a{justify-content:center;gap:7px;padding:5px 0;min-height:52px}
+ main.ix-fund #article .sf-signup .sf-product{gap:3px}
+ main.ix-fund #article .sf-signup .sf-product strong{gap:5px;font-size:clamp(14px,4.15vw,17px)}
+ main.ix-fund #article .sf-signup .sf-product strong svg{width:11px;height:11px}
+ main.ix-fund #article .sf-signup .sf-product small{font-size:clamp(12px,3.25vw,14px)}
+}
+@media(max-width:419px){
+ main.ix-fund #article .sf-signup .soxl-tools a>svg{width:21px;height:21px;padding:0;background:none!important;border-radius:0}
+ main.ix-fund #article .sf-signup .soxl-tools a{gap:5px}
+ main.ix-fund #article .sf-signup .soxl-tools a:first-child{justify-content:flex-start}
+ main.ix-fund #article .sf-signup .sf-product strong svg{color:#94f6d7;stroke-width:2.2}
+}
+@media(max-width:354px){
+ main.ix-fund #article .sf-signup .soxl-tools a>svg{display:none}
+ main.ix-fund #article .sf-signup .soxl-tools a:first-child{justify-content:center}
+ main.ix-fund #article .sf-signup .sf-trial{gap:6px}
+ main.ix-fund #article .sf-signup .sf-trial a{font-size:13px;gap:4px}
+ main.ix-fund #article .sf-signup .sf-trial a svg{width:14px;height:14px}
+}
+
+/* A single measure for the QQQ article, matched to the recovery figure. */
+main.ix-fund #article{--chart-width:900px}
+html[data-returns="wide"] main.ix-fund #article{--chart-width:100%}
+main.ix-fund #article .sf-start #intro{width:100%;max-width:none;box-sizing:border-box;margin-inline:0!important}
+main.ix-fund #article #board :is(.sf-next,.sf-signup,.tq-board,.tq-panels,.tq-library.analysis){
+ width:100%;max-width:var(--chart-width);box-sizing:border-box;margin-inline:auto!important
+}
+main.ix-fund #article #board .tq-panels [data-tqqq-panel]>.dow-adjust-panel{
+ width:100%;max-width:100%;box-sizing:border-box;margin-inline:0
+}
+main.ix-fund #article #board .tni-trade-lab .tni-mc-panel:has(.tni-mc-chart){
+ padding:0;background:transparent;border:0
+}
+@container xlf-tabs (min-width:884px) and (max-width:955px){
+ main.ix-fund #board .x-tabs .tq-nav{
+  display:grid;grid-template-columns: .83fr 1.08fr 1.14fr 1.16fr .9fr 1.03fr .9fr 1.09fr .98fr .92fr;
+  gap:0;padding:4px;min-width:0;width:100%;box-sizing:border-box;scroll-snap-type:none
+ }
+ main.ix-fund #board .x-tabs .tq-nav a{padding-inline:1px;min-width:0;font-size:13px}
+ main.ix-fund #board .x-tabs .tq-nav .tq-tab-label small{font-size:10.5px;line-height:1.17}
+}
+@container dow-article (min-width:800px) and (max-width:970px){
+ main.ix-fund #board .td-editor .td-blue{padding-inline:7px;gap:4px;font-size:14px}
+ main.ix-fund #board .td-editor .td-blue button{padding-inline:6px}
+}
+main.ix-fund #board .tq-panels :is(.tni-return-tool,.tni-invest),main.ix-fund #board .tq-panels [data-tqqq-panel$="-return"]>section,main.ix-fund #board .tq-panels [data-tqqq-panel$="-return"] :is(.dow-adjust-chart,.dow-adjust-stats,.dow-adjust-table,.tp-chart){
+ min-width:0;width:100%;max-width:100%;box-sizing:border-box;margin-inline:0
+}
+main.ix-fund #board .tq-panels .tni-return-tool+.tq-return-tabs{box-sizing:border-box;width:100%;max-width:100%;margin-inline:0}
+/* Use the same columns for fields, captions, amounts and both rows of bars.
+   Put separators in the gap instead of reducing three of the bar tracks. */
+main.ix-fund #board .tni-invest{--cols:4;--gutter:24px}
+main.ix-fund #board .tni-invest :is(.ti-fields,.ti-results.ti-pairs){
+ grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gutter)
+}
+main.ix-fund #board .tni-invest .ti-results.ti-pairs>.ti-metric{
+ position:relative;align-self:stretch;padding-inline:0;border:0
+}
+main.ix-fund #board .tni-invest .ti-metric+.ti-metric::before{
+ content:"";position:absolute;inset-block:0;left:calc(var(--gutter) / -2);
+ width:1px;background:var(--ti-line)
+}
+main.ix-fund #board .tni-invest .ti-figures{font-variant-numeric:tabular-nums}
+main.ix-fund #board .tni-invest .ti-fund{display:flex;flex-direction:column;justify-content:flex-end}
+@container invest (max-width:680px){
+ main.ix-fund #board .tni-invest{--cols:2;--gutter:16px}
+ main.ix-fund #board .tni-invest .ti-metric:nth-child(odd)::before{display:none}
+}
+@container invest (max-width:365px){
+ main.ix-fund #board .tni-invest{--gutter:12px}
+}
+@supports(grid-template-rows:subgrid){
+ main.ix-fund #board .tni-invest .ti-results.ti-pairs{row-gap:16px}
+ main.ix-fund #board .tni-invest .ti-metric,
+ main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-stats>div{
+  display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;min-width:0
+ }
+}
+/* Four statistics per row on desktop and two on narrow screens. */
+main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-stats{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px
+}
+main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-stats>div{
+ box-sizing:border-box;padding:clamp(12px,1.9cqi,18px)!important
+}
+main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-stats>div>div{
+ line-height:1.34;font-variant-numeric:tabular-nums;overflow-wrap:break-word
+}
+main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-stats>div>div:nth-child(2){
+ font-size:clamp(18px,3cqi,23px)!important;letter-spacing:-.025em
+}
+main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-stats>div>div:last-child{font-size:12px!important}
+@container dow-article (max-width:759px){
+ main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+}
+@container dow-article (max-width:320px){
+ main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-stats>div{padding:10px!important}
+}
+/* The scale and the bar rows share fixed end columns, regardless of font size. */
+main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-chart{
+ --year-col:3.25rem;--pct-col:4.9rem;--row-gap:.56rem
+}
+main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-chart li{
+ grid-template-columns:var(--year-col) minmax(0,1fr) var(--pct-col);
+ column-gap:var(--row-gap)
+}
+main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-scale{
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+ margin-inline:calc(var(--year-col) + var(--row-gap)) calc(var(--pct-col) + var(--row-gap));
+ font-variant-numeric:tabular-nums
+}
+main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-scale span:first-child{justify-self:start}
+main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-scale span:last-child{justify-self:end}
+@container dow-article (max-width:520px){
+ main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-chart{
+  --year-col:2.55rem;--pct-col:4.1rem;--row-gap:.36rem
+ }
+ main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-chart label{display:grid;grid-template-columns:max-content minmax(0,1fr)}
+ main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-chart select{width:100%}
+}
+@container dow-article (max-width:335px){
+ main.ix-fund #board [data-tqqq-panel$="-return"] .dow-adjust-chart label{grid-template-columns:1fr;gap:4px}
+}
+html:root main.ix-fund {
+ --tni-heading:#020d18;
+ --tni-ink:#06121e;
+ --tni-faint:#0c2031;
+ --tni-strong:#00382f;
+ --tni-support:#0b1e2e;
+ --tni-positive:#003f30;
+ --tni-negative:#79142a;
+ --tni-link:#003966;
+}
+main.ix-fund #article #board .tni-invest{--ti-ink:#051422}
+main.ix-fund #article #board .tni-invest :is(.ti-fields label,.ti-caption,.ti-note,.ti-note span,.ti-basis input:not(:checked)+span){color:#061524}
+main.ix-fund #article #board .tni-invest .ti-basis input:checked+span{color:white;background-color:#003e33}
+main.ix-fund #article #board .tni-invest :is(.ti-reset,.ti-share button,.ti-share .ti-credit,.ti-code .ti-help){color:#0a2840}
+main.ix-fund #article #board .tni-invest .ti-fund+.ti-fund .ti-figures b{color:#06376c}
+main.ix-fund #article #board .tni-invest .ti-figures strong[data-loss=true]{color:var(--tni-negative)}
+main.ix-fund #article #board .x-tabs .tq-nav a:not([aria-current]),
+main.ix-fund #article #board .x-tabs .tq-nav a:not([aria-current]) .tq-tab-label small,
+main.ix-fund #article #board .tq-return-tabs a:not([aria-current]){color:#08192a}
+main.ix-fund #article #board :is(.tq-return-tabs,.x-tabs .tq-nav) a[aria-current]{background-color:#093653;color:#fff}
+main.ix-fund #article #board .x-tabs .tq-nav a[aria-current] .tq-tab-label small{color:white}
+main.ix-fund #article #board .dow-adjust-stats>div>div:first-child,
+main.ix-fund #article #board .dow-adjust-stats>div>div:nth-child(3){color:#0a1d2c!important}
+main.ix-fund #article #board :is(.dow-adjust-scale,.dow-adjust-scale span,.dow-adjust-note,.tp-metrics span,.tp-summary,.tp-caption,.tp-gap,.tp-rank,.tp-ytd,.tq-table thead th,.tq-table th small,.dow-adjust-table thead th,.ix-split span,.ix-measures small,.ix-status,.cmp-dates span,.dow-income small,.dow-income label,.ti-links>span,.tni-trade-latest b){color:#0d2538!important}
+main.ix-fund #article #board :is(.tq-table,.dow-adjust-table) td:not([class]){color:var(--tni-ink)}
+main.ix-fund #article #board :is(td.tq-down,.tni-trade-loss){color:var(--tni-negative)!important}
+main.ix-fund #article #board :is(td.tq-up,.cb-head output,.tni-trade-gain,.dow-income b,.de-controls button,.de-input span){color:var(--tni-positive)!important}
+main.ix-fund #article #board .tq-switch button[aria-pressed=false]{color:var(--tni-ink)}
+main.ix-fund #article #board .tl :is(.tl-fields label,.tl-sub,.tl-metrics dt,.cb-row label,.tl-figure figcaption b,.tl-graph>div>span,.tl-dates span,.tl-table thead th){color:var(--tni-support)}
+main.ix-fund #article #board .tl :is(.tl-plot-actions button,.cb-import summary){color:var(--tni-link)}
+main.ix-fund #article #board .tni-trade-strategy span{color:white}
+main.ix-fund #article #board .tni-trade-lab .td-plot text:not([style]){fill:#102539}
+main.ix-fund #article #board .tni-trade-fast{color:#683703}
+main.ix-fund #article #board .tni-trade-long{color:#4d287d}
+main.ix-fund #article #board .ix-token button{color:var(--tni-support)}
+/* Keep each legend associated with its series. Only deepen the label ink. */
+main.ix-fund #article #board :is(.readout span,.ix-token):nth-of-type(1){--legend:#004536}
+main.ix-fund #article #board :is(.readout span,.ix-token):nth-of-type(2){--legend:#0a3c77}
+main.ix-fund #article #board :is(.readout span,.ix-token):nth-of-type(3){--legend:#69320b}
+main.ix-fund #article #board :is(.readout span,.ix-token):nth-of-type(4){--legend:#512671}
+main.ix-fund #article #board :is(.readout span,.ix-token):nth-of-type(5){--legend:#7b1535}
+main.ix-fund #article #board :is(.readout>span,.ix-token>b,.ix-token select){color:var(--legend)!important}
+main.ix-fund #article .sf-signup :is(.sf-product small,.sf-trial span){color:white}
+main.ix-fund #article .sf-signup .sf-trial a{color:#001c23}
+main.ix-fund #article .ap .ap-top a{color:white}
+main.ix-fund #article #board [data-embed-chart]>div:first-child a{color:#103353!important}
+main.ix-fund #article #board :is(.ix-split div b,.dow-values td b,.tl-metrics>div:first-child dd,.tl-mode button[aria-pressed=true]){color:var(--tni-positive)}
+main.ix-fund #article #board :is(.tl-figure figcaption div span,.tni-close,.tni-mc-chart>div>span,.tni-mc-plot aside span,.soxl-axis span,.dow-risk-axis span,.dow-risk-dates span){color:var(--tni-support)}
+main.ix-fund #article #board .tq-note a{color:var(--tni-link)}
+main.ix-fund #article #board .ix-search button.ix-add:enabled{background-color:#004c40}
+main.ix-fund #article #board :is(.curve svg text,.tni-trade-chart svg text:not(.tni-trade-label,.tni-trade-point)){fill:var(--tni-support)}
+main.ix-fund #article #board .tl-table{--accent:var(--tni-positive);--sub:var(--tni-support)}
+main.ix-fund #article #board :is(.ix-row b,.soxl-series figcaption span,.tq-table th)[style*="6, 120, 103"]{color:#004536!important}
+main.ix-fund #article #board :is(.ix-row b,.soxl-series figcaption span,.tq-table th)[style*="48, 102, 166"]{color:#0a3c77!important}
+main.ix-fund #article #board :is(.ix-row b,.soxl-series figcaption span,.tq-table th)[style*="151, 83, 25"]{color:#69320b!important}
+main.ix-fund #article #board :is(.ix-row b,.soxl-series figcaption span,.tq-table th)[style*="115, 72, 153"]{color:#512671!important}
+main.ix-fund #article #board :is(.ix-row b,.soxl-series figcaption span,.tq-table th)[style*="177, 47, 80"]{color:#7b1535!important}
+/* Reinforce thin antialiased edges without changing text measurements. */
+main.ix-fund #article :is(.ti-caption,.ti-note,.ti-fields label,.ti-figures b,.ti-share,.ti-reset,.ti-links a,.tq-tab-label small,.ap-axis,.ap-caption,.ap-plot>span,.sf-price-foot,.tp-caption,.tp-gap,.tp-summary,.td-ohlc,.td-band,.td-note,.td-status,.dow-adjust-stats>div>div:last-child){
+ text-shadow:0 0 0 color-mix(in srgb,currentColor 45%,transparent)
+}
+
+/* Aligned research toolbar. */
+main.ix-fund #article #board .sf-next{grid-template-columns:1fr}
+main.ix-fund #article #board .sf-inline .xstudy{justify-content:center}
+main.ix-fund #article #board .sf-signup+.tq-board{padding-top:12px}
+main.ix-fund #article #board .qn-tools+.tq-panels .tni-return-tool .tni-invest{margin-top:0}
+main.ix-fund #article #board .qn-tools+.tq-panels .tni-return-tool{margin-top:0;padding-top:0}
+main.ix-fund #board .x-tabs.qn-tools .qn-strip .qn-more:enabled:hover{background:#e0f1e9;color:#004f40}
+main.ix-fund #board .x-tabs.qn-tools{
+  --qn-ink:#071b2c;--qn-accent:#004f40;--qn-selected:#e0f1e9;
+  display:block;isolation:isolate;width:100%;box-sizing:border-box;
+  position:sticky;top:var(--tq-top,0px);z-index:11;
+  padding:4px;margin:0 0 12px;
+  background:#fbf6ea;color:var(--qn-ink);border:1px solid #dfd6c3;
+  border-radius:12px;box-shadow:0 -5px 0 white,0 5px 0 white;
+  font:700 15px/1.2 var(--tni-face);text-align:left
+}
+main.ix-fund #board .qn-tools *{box-sizing:border-box}
+main.ix-fund #board .qn-tools .qn-strip{display:flex;align-items:stretch;gap:2px}
+main.ix-fund #board .qn-tools :is(a,button){
+  display:flex;align-items:center;justify-content:center;
+  font:inherit;font-weight:700;letter-spacing:-.015em;color:var(--qn-ink);
+  border:none;text-decoration:none;cursor:pointer;background:transparent;
+  min-height:44px;border-radius:8px;text-transform:none;text-align:center
+}
+main.ix-fund #board .qn-tools .qn-strip :is(a,button){
+  flex:1 0 auto;position:relative;gap:5px;white-space:nowrap;
+  min-width:0;width:auto;height:auto;margin:0;padding:0 6px
+}
+main.ix-fund #board .qn-tools .qn-more svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+main.ix-fund #board .qn-tools .qn-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+main.ix-fund #board .qn-tools :is(a[aria-current],.qn-more[aria-expanded="true"],button.qn-in-more){
+  color:var(--qn-accent);background:var(--qn-selected);font-weight:760
+}
+main.ix-fund #board .qn-strip :is(a[aria-current],.qn-in-more)::after{
+  content:"";position:absolute;left:20%;right:20%;bottom:0;
+  background:#005747;height:3px;border-radius:6px
+}
+main.ix-fund #board .qn-tools .qn-choices[hidden]{display:none}
+main.ix-fund #board .qn-tools .qn-choices{
+  padding:8px 3px 3px;border-top:1px solid #ded6c6;margin-top:4px;
+  max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain
+}
+main.ix-fund #board .qn-tools .qn-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+main.ix-fund #board .qn-tools .qn-grid.qn-sub{grid-template-columns:repeat(3,minmax(0,1fr))}
+main.ix-fund #board .qn-tools .qn-grid a{
+  background:white;padding:6px 12px;justify-content:space-between;text-align:left;
+  min-width:0;line-height:1.3;gap:5px
+}
+main.ix-fund #board .qn-tools .qn-grid a[aria-current]{background:#dceee6;color:#00473b}
+main.ix-fund #board .qn-tools .qn-extra{
+  font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:720;
+  padding:0;margin:16px 11px 4px;color:#354958
+}
+main.ix-fund #board .qn-tools .qn-grid.qn-sub a{background:transparent;color:#005343;font-weight:650}
+@media(hover:hover){
+  main.ix-fund #article #board .qn-tools :is(a,button):hover{color:#004938;background:#e7f2ec}
+  main.ix-fund #article #board .qn-tools .qn-grid.qn-sub a:hover{text-decoration:underline;text-underline-offset:3px}
+}
+main.ix-fund #article #board .qn-tools :is(a,button):focus-visible{outline:3px solid #146397;outline-offset:-3px}
+@media(max-width:880px){
+ main.ix-fund #board .x-tabs.qn-tools{font-size:14px}
+ main.ix-fund #board .qn-tools .qn-strip :is(a,button){padding-inline:4px}
+}
+@media(max-width:760px){
+ main.ix-fund #article #board .sf-next{display:none}
+ main.ix-fund #article #board .sf-signup{margin-top:14px}
+ main.ix-fund #board .x-tabs.qn-tools{font-size:clamp(13px,3.75vw,15.5px)}
+ main.ix-fund #board .qn-tools .qn-grid,main.ix-fund #board .qn-tools .qn-grid.qn-sub{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main.ix-fund #board .qn-tools .qn-grid a{padding:6px 9px;font-size:clamp(13px,3.7vw,15px)}
+ main.ix-fund #board .qn-tools .qn-strip :is(a,button){gap:3px;padding-inline:3px}
+ main.ix-fund #article #board .qn-tools .qn-more svg{width:14px;height:14px}
+}
+@media(max-width:353px){
+ main.ix-fund #board .qn-tools .qn-strip{gap:1px}
+ main.ix-fund #board .qn-tools .qn-strip :is(a,button){padding-inline:2px;letter-spacing:-.025em;gap:2px}
+ main.ix-fund #board .qn-tools .qn-grid a{padding-inline:7px}
+}
+@media(forced-colors:active){
+ main.ix-fund #board .qn-tools :is(a[aria-current],button.qn-in-more){outline:2px solid Highlight;outline-offset:-2px}
+}
+
+/* One line for the active section or the hovered tab. */
+main.ix-fund #article #board .qn-tools .qn-hint{
+  margin:4px -4px -4px;
+  background:#fefbf5;border-radius:0 0 11px 11px;
+  border-top:1px solid #dfd7c5;min-height:39px;
+  display:flex;justify-content:center;align-items:center;gap:12px;
+  padding:8px 12px;box-sizing:border-box;color:#233d53;
+  font:600 14.5px/1.42 var(--tni-face);letter-spacing:0;
+}
+main.ix-fund #article #board .qn-tools .qn-hint b{
+  font-weight:735;color:#005245;border-right:1px solid #d8cfba;
+  padding-right:12px;white-space:nowrap
+}
+main.ix-fund #article #board .qn-tools[data-expanded=true]{z-index:170}
+main.ix-fund #article #board .qn-tools .qn-choices{
+  position:absolute;z-index:4;top:52px;left:-1px;right:-1px;
+  max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain;
+  margin:0;padding:7px;background:#fbf7ee;border:1px solid #d9cfba;
+  border-radius:0 0 13px 13px;box-shadow:0 14px 28px #0b25331c,0 2px 6px #0b25330d;
+  scrollbar-width:thin;scrollbar-color:#8ca49e transparent
+}
+main.ix-fund #article #board .qn-tools .qn-directory{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:5px
+}
+main.ix-fund #article #board .qn-tools .qn-directory a{
+  display:grid;align-items:center;justify-content:normal;
+  grid-template-columns:minmax(0,1fr) auto;column-gap:9px;row-gap:2px;
+  font-family:var(--tni-face);background:#fff;color:#071b2c;
+  border:1px solid #eee9df;padding:9px 14px;min-height:60px;
+  scroll-margin:6px;overflow-wrap:anywhere;text-decoration:none;letter-spacing:0
+}
+main.ix-fund #article #board .qn-tools .qn-directory a[aria-current]{
+  color:#004f40;background:#def1e8;border-color:#cde6da
+}
+main.ix-fund #article #board .qn-tools .qn-item-name{
+  font-size:15.5px;font-weight:740;line-height:1.25;letter-spacing:-.012em
+}
+main.ix-fund #article #board .qn-tools .qn-item-hint{
+  grid-column:1;color:#294458;font-size:14px;font-weight:560;line-height:1.32
+}
+main.ix-fund #article #board .qn-tools .qn-tick{
+  grid-column:2;grid-row:1/3;align-self:center;font-weight:700;
+  font-size:20px;line-height:1;color:#00574b
+}
+main.ix-fund #article #board .qn-tools [aria-current] .qn-tick{font-size:16px}
+main.ix-fund #article #board .qn-tools .qn-extra{
+  margin:10px 12px 0;border-top:1px solid #dfd7c5;padding-top:10px
+}
+main.ix-fund #article #board .qn-tools .qn-sub{gap:0 6px}
+main.ix-fund #article #board .qn-tools .qn-sub a{font-size:14px;font-weight:680}
+main.ix-fund #article #board .qn-tools .qn-strip .qn-more[aria-expanded=true]{
+ background:#def1e8;color:#005346
+}
+main.ix-fund #article #board .qn-tools .qn-choices a:focus-visible{outline-offset:-3px}
+main.ix-fund #article #board .qn-tools+.tq-panels [data-tqqq-panel] [id]{
+  scroll-margin-top:calc(var(--tq-offset,12px) + 97px)!important
+}
+@media(hover:hover){
+ main.ix-fund #article #board .qn-tools .qn-directory a:hover{
+   color:#004f40;border-color:#a2cfc1;background:#eff9f4
+ }
+ main.ix-fund #article #board .qn-tools .qn-strip a:hover{
+   color:#004e44;background:#e7f2ec
+ }
+}
+@media(max-width:760px){
+ main.ix-fund #article #board .qn-tools .qn-hint{
+   gap:7px;padding:8px 5px;text-align:center;font-size:clamp(13px,3.66vw,14.5px);line-height:1.35
+ }
+ main.ix-fund #article #board .qn-tools .qn-hint b{padding-right:7px}
+ main.ix-fund #article #board .qn-tools .qn-directory a{padding:8px 10px;min-height:56px}
+ main.ix-fund #article #board .qn-tools .qn-directory .qn-item-name{font-size:15px}
+ main.ix-fund #article #board .qn-tools .qn-directory .qn-item-hint{font-size:13.5px}
+ main.ix-fund #article #board .qn-tools .qn-sub a{font-size:13.5px}
+ main.ix-fund #article #board .qn-tools .qn-strip :is(a,button){gap:2px;padding-inline:2px}
+}
+@media(max-width:650px){
+ main.ix-fund #article #board .qn-tools .qn-choices{padding:5px;background:#fff}
+ main.ix-fund #article #board .qn-tools .qn-directory{grid-template-columns:minmax(0,1fr);gap:0}
+ main.ix-fund #article #board .qn-tools .qn-directory a{border:0;border-radius:7px;line-height:1.25;gap:1px 7px}
+ main.ix-fund #article #board .qn-tools .qn-directory a:not([aria-current])+a:not([aria-current]){
+   box-shadow:0 -1px 0 #e5dfd4
+ }
+ main.ix-fund #article #board .qn-tools .qn-sub a{padding-inline:9px}
+}
+@media(max-width:355px){
+ main.ix-fund #article #board .qn-tools .qn-hint{font-size:13px}
+ main.ix-fund #article #board .qn-tools .qn-strip :is(a,button){font-size:13px;padding-inline:1px}
+ main.ix-fund #article #board .qn-tools .qn-strip .qn-more svg{width:12px}
+ main.ix-fund #article #board .qn-tools .qn-directory .qn-item-hint{font-size:13px}
+}
+main.ix-fund #article #board #qqq-fundamentals.fq-panel {
+  --fq-ink:#081c2d;--fq-teal:#004e42;--fq-green:#007766;--fq-blue:#376da2;
+  --fq-line:#ded7c7;--fq-paper:#fffefa;
+  border:1px solid var(--fq-line);border-radius:14px;background:#fbf6ea;
+  width:100%;max-width:none;padding:20px;margin:0;
+  color:var(--fq-ink);font:550 15px/1.4 var(--tni-face);
+  text-align:left;font-variant-numeric:tabular-nums;
+}
+main.ix-fund #article #board #qqq-fundamentals *, main.ix-fund #article #board #qqq-fundamentals *::before {box-sizing:border-box}
+main.ix-fund #article #board #qqq-fundamentals :is(h2,h3,dl,dt,dd,header,footer) {margin:0;padding:0;background:transparent;border:0;color:inherit;max-width:none;font:inherit;letter-spacing:normal;text-transform:none}
+main.ix-fund #article #board #qqq-fundamentals a {font:650 14px/1.4 var(--tni-face);color:#074674;text-decoration:none;white-space:nowrap}
+main.ix-fund #article #board #qqq-fundamentals a:hover {text-decoration:underline;text-underline-offset:3px}
+main.ix-fund #article #board #qqq-fundamentals a:focus-visible {outline:3px solid #12649c;outline-offset:3px;border-radius:2px}
+main.ix-fund #article #board #qqq-fundamentals .fq-head {display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 6px}
+main.ix-fund #article #board #qqq-fundamentals .fq-head h2 {display:flex;align-items:center;gap:9px;font:750 27px/1.2 var(--tni-face);letter-spacing:-.035em}
+main.ix-fund #article #board #qqq-fundamentals .fq-head h2 svg {flex:none;color:var(--fq-green)}
+main.ix-fund #article #board #qqq-fundamentals .fq-external {vertical-align:-1px;width:12px;height:12px}
+main.ix-fund #article #board #qqq-fundamentals .fq-sub {grid-column:1/-1;color:#304657;font-size:15px;margin-left:34px}
+main.ix-fund #article #board #qqq-fundamentals .fq-sub span {padding:0 4px}
+main.ix-fund #article #board #qqq-fundamentals .fq-stats {display:grid;grid-template-columns:1fr 1.14fr .85fr 1fr;margin:19px 0 18px;padding:17px 0 0;border-top:1px solid var(--fq-line)}
+main.ix-fund #article #board #qqq-fundamentals .fq-stats>div+div {border-left:1px solid var(--fq-line);padding-left:22px}
+main.ix-fund #article #board #qqq-fundamentals .fq-stats dt {font:600 15px/1.3 var(--tni-face);color:#263e51}
+main.ix-fund #article #board #qqq-fundamentals .fq-stats dd {font:740 22px/1.35 var(--tni-face);letter-spacing:-.025em;margin-top:2px}
+main.ix-fund #article #board #qqq-fundamentals .fq-stats dd span {font-size:.85em;letter-spacing:-.015em}
+main.ix-fund #article #board #qqq-fundamentals .fq-breakdown {display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--fq-paper);border:1px solid var(--fq-line);border-radius:11px;padding:18px 0}
+main.ix-fund #article #board #qqq-fundamentals .fq-breakdown>div {padding:0 20px;min-width:0}
+main.ix-fund #article #board #qqq-fundamentals .fq-breakdown h3 {font:730 20px/1.22 var(--tni-face);letter-spacing:-.025em;margin:0 0 16px}
+main.ix-fund #article #board #qqq-fundamentals .fq-split {display:grid;align-items:center;grid-template-columns:112px 1fr;gap:22px}
+main.ix-fund #article #board #qqq-fundamentals .fq-donut {position:relative;width:100%;display:grid;place-items:center;line-height:1.25;color:var(--fq-ink)}
+main.ix-fund #article #board #qqq-fundamentals .fq-donut svg {display:block;width:100%;height:auto}
+main.ix-fund #article #board #qqq-fundamentals .fq-donut>div {position:absolute;display:grid;text-align:center}
+main.ix-fund #article #board #qqq-fundamentals .fq-donut b {font-size:19px;letter-spacing:-.03em;font-weight:750}
+main.ix-fund #article #board #qqq-fundamentals .fq-donut span {color:var(--fq-teal);font-size:14px;font-weight:700}
+main.ix-fund #article #board #qqq-fundamentals .fq-parts>div {display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:16px;line-height:1.3}
+main.ix-fund #article #board #qqq-fundamentals .fq-parts>div+div {margin:10px 0 13px}
+main.ix-fund #article #board #qqq-fundamentals .fq-parts>div span {display:flex;align-items:center;gap:8px}
+main.ix-fund #article #board #qqq-fundamentals .fq-parts>div span::before {content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--fq-green)}
+main.ix-fund #article #board #qqq-fundamentals .fq-parts>div+div span::before {background:var(--fq-blue)}
+main.ix-fund #article #board #qqq-fundamentals .fq-parts b {font-size:20px;letter-spacing:-.02em}
+main.ix-fund #article #board #qqq-fundamentals .fq-ratios {border-left:1px solid var(--fq-line)}
+main.ix-fund #article #board #qqq-fundamentals .fq-pe>div:first-child {display:flex;align-items:baseline;gap:10px;line-height:1.25}
+main.ix-fund #article #board #qqq-fundamentals .fq-pe b {font-size:16px;letter-spacing:-.01em}
+main.ix-fund #article #board #qqq-fundamentals .fq-pe span {color:#354b5c;font-size:14px}
+main.ix-fund #article #board #qqq-fundamentals .fq-pe strong {font-size:20px;margin-left:auto;letter-spacing:-.025em}
+main.ix-fund #article #board #qqq-fundamentals .fq-track {height:10px;background:#e8e6dc;border-radius:4px;margin-top:6px}
+main.ix-fund #article #board #qqq-fundamentals .fq-track i {display:block;height:100%;background:#174368;border-radius:inherit}
+main.ix-fund #article #board #qqq-fundamentals .fq-pe+.fq-pe {margin-top:17px}
+main.ix-fund #article #board #qqq-fundamentals .fq-pe+.fq-pe i {background:repeating-linear-gradient(120deg,#285a85 0 4px,#5885a9 4px 6px)}
+main.ix-fund #article #board #qqq-fundamentals .fq-fee {display:flex;align-items:center;gap:18px;background:#e2f1e9;border-radius:10px;padding:13px 20px;margin:14px 0 0}
+main.ix-fund #article #board #qqq-fundamentals .fq-fee div {color:#004d40;font-size:17px;font-weight:660;line-height:1.2;letter-spacing:-.02em}
+main.ix-fund #article #board #qqq-fundamentals .fq-fee b {font:750 25px/1 var(--tni-face);letter-spacing:-.035em}
+main.ix-fund #article #board #qqq-fundamentals .fq-fee span {font-size:16px;border-left:1px solid #a5c9b9;padding-left:18px}
+main.ix-fund #article #board #qqq-fundamentals .fq-notes {display:flex;align-items:center;justify-content:space-between;gap:24px;margin:15px 0 0;color:#31495a;font:540 14px/1.5 var(--tni-face)}
+@media(max-width:900px){
+ main.ix-fund #article #board #qqq-fundamentals .fq-split {grid-template-columns:96px 1fr;gap:12px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-breakdown>div {padding:0 13px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-parts>div, main.ix-fund #article #board #qqq-fundamentals .fq-pe b {font-size:15px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-pe>div:first-child {gap:6px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-stats dd, main.ix-fund #article #board #qqq-fundamentals .fq-parts b, main.ix-fund #article #board #qqq-fundamentals .fq-pe strong {font-size:18px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-donut b {font-size:17px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-stats>div+div {padding-left:12px}
+}
+@media(max-width:760px){
+ main.ix-fund #article #board #qqq-fundamentals.fq-panel {padding:14px 13px;border-radius:13px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-head h2 {font-size:22px;gap:6px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-head h2 svg {display:none}
+ main.ix-fund #article #board #qqq-fundamentals .fq-head a {font-size:14px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-sub {margin-left:0;font-size:14px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-stats {grid-template-columns:1fr 1fr;padding:12px 0 0;margin:13px 0 14px;row-gap:12px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-stats>div:nth-child(odd) {border:0;padding-left:0}
+ main.ix-fund #article #board #qqq-fundamentals .fq-stats dt {font-size:14px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-stats dd {font-size:18px;margin-top:2px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-breakdown {grid-template-columns:1fr;padding:0 12px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-breakdown>div {padding:14px 0}
+ main.ix-fund #article #board #qqq-fundamentals .fq-breakdown h3 {font-size:18px;margin-bottom:12px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-ratios {border-left:none;border-top:1px solid var(--fq-line)}
+ main.ix-fund #article #board #qqq-fundamentals .fq-pe+.fq-pe {margin-top:13px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-track {height:8px;margin-top:5px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-pe span {font-size:13px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-parts>div+div {margin:8px 0 10px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-parts>div span {gap:6px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-parts a {font-size:13px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-fee {display:block;margin-top:12px;padding:11px 13px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-fee div {font-size:16px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-fee b {font-size:22px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-fee span {border:0;font-size:15px;padding-left:0;display:block;margin-top:4px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-notes {margin-top:11px;gap:6px;align-items:flex-start;flex-direction:column;font-size:14px}
+}
+@media(max-width:374px){
+ main.ix-fund #article #board #qqq-fundamentals.fq-panel {padding:12px 10px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-head h2 {font-size:20px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-head a {font-size:13px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-stats dd {font-size:16px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-split {grid-template-columns:82px 1fr;gap:9px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-donut b {font-size:15px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-donut span {font-size:13px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-parts>div, main.ix-fund #article #board #qqq-fundamentals .fq-pe b {font-size:14px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-parts b {font-size:17px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-pe>div:first-child {display:grid;grid-template-columns:1fr auto;gap:2px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-pe strong {grid-column:2;grid-row:1/3;align-self:center}
+}
+@media(max-width:349px){
+ main.ix-fund #article #board #qqq-fundamentals .fq-breakdown h3 {font-size:17px}
+ main.ix-fund #article #board #qqq-fundamentals .fq-head {grid-template-columns:1fr}
+ main.ix-fund #article #board #qqq-fundamentals .fq-head a {grid-row:3;justify-self:start}
+ main.ix-fund #article #board #qqq-fundamentals .fq-split {grid-template-columns:1fr}
+ main.ix-fund #article #board #qqq-fundamentals .fq-donut {width:102px;justify-self:center}
+ main.ix-fund #article #board #qqq-fundamentals .fq-stats dd {font-size:15px}
+}
