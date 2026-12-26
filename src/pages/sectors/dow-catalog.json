@@ -11,5 +11,18 @@
     "publishedAt": "2026-12-24",
     "image": "/images/social/pg-512-days.png",
     "imageAlt": "PG recovered its 2000-01-11 high on 2004-05-06 with distributions reinvested, 512 days before the price recovered on 2005-09-30."
+  },
+  {
+    "symbol": "AXP",
+    "name": "American Express",
+    "slug": "axp-stock-price-returns-risk-backtests",
+    "path": "/axp-stock-price-returns-risk-backtests/",
+    "title": "American Express (AXP) Stock Price, Returns & Backtests",
+    "description": "With dividends reinvested, $10,000 in AXP grew to $61,412 from 2016 through 2025. Compare your dates with SPY and test the 2020 crash.",
+    "publishedAt": "2026-12-26",
+    "image": "/images/social/axp-1-days.png",
+    "imageAlt": "AXP recovered its 2020-02-19 high on 2021-02-22 with distributions reinvested, 1 day before the price recovered on 2021-02-23.",
+    "seoTitle": "American Express (AXP) Returns, Risk & $10,000 Backtest",
+    "seoDescription": "With dividends reinvested, $10,000 in AXP grew to $61,412 from 2016 through 2025. Compare your dates with SPY and test the 2020 crash."
   }
 ]

@@ -60,7 +60,7 @@ for(const publication of read(path+'dow-catalog.json')){
  await sharp(Buffer.from(chart)).png({compressionLevel:9}).toFile('public'+mc.src)
  const {image,imageAlt}=publication
  fs.writeFileSync(out+key+'.json',JSON.stringify({...data,image,imageAlt,charts}))
- if(symbol==='PG'){
+ if(symbol==='PG'||symbol==='AXP'){
   const rows=data[symbol],methods=annualReturns(rows)
   const history=investorYears(methods,inflationAdjusted(methods,rows,cpi),rows)
   assert(history.every(r=>r.rates.every(Number.isFinite)))
