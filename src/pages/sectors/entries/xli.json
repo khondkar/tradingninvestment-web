@@ -1,0 +1,109 @@
+{
+  "publication": {
+    "symbol": "XLI",
+    "name": "Industrial Select Sector SPDR ETF",
+    "slug": "xli-stock-price-return-holdings-and-backtests",
+    "title": "XLI Returns by Year Since 1999, Holdings, Risk & Recovery",
+    "path": "/xli-stock-price-return-holdings-and-backtests/",
+    "publishedAt": "2026-12-26",
+    "description": "From 2016 to 2025, $10,000 grew to $34,943 in XLI and $39,466 in SPY with dividends reinvested. Compare industrial holdings, risk and recovery since 1999.",
+    "image": "/images/social/xli-682-days.png",
+    "imageAlt": "XLI regained its Oct 9, 2007 peak on Apr 29, 2011 with payouts reinvested, 682 days before its price recovered on Mar 11, 2013.",
+    "seoTitle": "XLI Returns by Year Since 1999, Holdings, Risk & Recovery | TNI",
+    "socialTitle": "Reinvesting dividends cut XLI’s recovery time by 682 days"
+  },
+  "notes": {
+    "hook": "How much of XLI is invested in aerospace and defense?",
+    "allocation": "Aerospace and defense accounted for 26.49% of XLI on December 22, 2026. Machinery and electrical equipment together made up 31.64%. A $10,000 investment gave you about $2,649 in the first group and $3,164 in the other two combined.",
+    "question": "How did XLI compare with a fund focused on aerospace and defense?",
+    "answer": "With dividends reinvested from 2016 through 2025, $10,000 grew to $40,296 in ITA, $34,943 in XLI and $34,444 in VIS. ITA concentrates on aerospace and defense. XLI and VIS also own companies in machinery, transportation and other industrial businesses.",
+    "recovery": "Reinvesting distributions shortened the wait by 682 calendar days. The extra shares bought during the decline contributed to the rebound.",
+    "links": [
+      "CAT",
+      "BA",
+      "XLE",
+      "XLK",
+      "XLV",
+      "XLF"
+    ]
+  },
+  "charts": {
+    "mc": {
+      "src": "/images/research/xli-monte-carlo-simulation-10-year.png",
+      "alt": "100% XLI Monte Carlo simulation over 10 years with $10,000 initially and $0 monthly. Median $27,430, middle 80% from $12,292 to $55,126."
+    },
+    "checkpoints": {
+      "count": 2000,
+      "below": 114,
+      "steps": [
+        [
+          0,
+          10000,
+          10000,
+          10000
+        ],
+        [
+          1,
+          8877.981212916202,
+          11306.797288216143,
+          13654.206808602363
+        ],
+        [
+          2,
+          8471.940290323659,
+          12507.191596263565,
+          16639.509506993192
+        ],
+        [
+          3,
+          8781.81065351301,
+          13848.384566118852,
+          19938.009846206405
+        ],
+        [
+          4,
+          9146.687817688093,
+          15289.43288317561,
+          23247.976043706956
+        ],
+        [
+          5,
+          9708.997979097086,
+          16975.54329572069,
+          27027.96761523817
+        ],
+        [
+          6,
+          10033.381065189138,
+          18667.217044102545,
+          31310.163085792887
+        ],
+        [
+          7,
+          10540.020507217154,
+          20768.453162618545,
+          36493.54061785334
+        ],
+        [
+          8,
+          11192.358618641703,
+          23062.225522434725,
+          41621.517519362234
+        ],
+        [
+          9,
+          11470.834795616332,
+          25191.680882503882,
+          48308.39180964643
+        ],
+        [
+          10,
+          12291.910035733195,
+          27430.415888012296,
+          55126.19190541352
+        ]
+      ]
+    },
+    "sample": "Jun 2006 – Nov 2026"
+  }
+}

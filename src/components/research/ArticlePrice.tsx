@@ -115,10 +115,10 @@ function PricePanel({series,children,showAll,detailed}:{detailed:boolean,series:
       </button>)}
     </div>
     {detailed?<div className="sf-price-foot">
-       <button className="sf-stats" type="button" aria-controls={statsId} aria-expanded={showStats} onClick={()=>toggleStats(!showStats)}>{symbol==='XLV'?<span><span className="sf-quote-word">Quote </span>details</span>:'Quote details'}<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.7" fill="none"/></svg></button>
+       <button className="sf-stats" type="button" aria-controls={statsId} aria-expanded={showStats} onClick={()=>toggleStats(!showStats)}>{hasStudy(symbol)?<span><span className="sf-quote-word">Quote </span>details</span>:'Quote details'}<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.7" fill="none"/></svg></button>
        <span className="sf-basis">Price returns exclude dividends.</span>
     <ChartEmbedAction asset={symbol==='^IXIC'?'nasdaq':symbol==='^GSPC'?'sp500':symbol} chart="price"
-      png={symbol==='XLV'?{symbol,points,line,min,max}:undefined}/></div>:<>
+      png={hasStudy(symbol)?{symbol,points,line,min,max}:undefined}/></div>:<>
     <small>Closing prices · Cumulative price returns exclude distributions. Move across the chart or use the arrow keys to inspect a close.</small>
     <ChartEmbedAction asset={symbol==='^IXIC'?'nasdaq':symbol==='^GSPC'?'sp500':symbol} chart="price"/>
     </>}
