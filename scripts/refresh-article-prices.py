@@ -1,4 +1,5 @@
 """Refresh the dated quote strip without changing the historical study periods."""
+import argparse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode, quote
@@ -90,8 +91,25 @@ def fetch(symbol, days, cutoff, *, adjusted=False):
             time.sleep(0.5)
 
 
+def verify_index_pair(expected):
+    """Only accept the two completed snapshots already produced by the normal refresh."""
+    for symbol in ("QQQ", "IWM"):
+        data = json.loads((ROOT / f"{symbol}.json").read_text())
+        if (data["symbol"] != symbol or data["through"] != expected
+                or data["rows"][-1][0] != expected):
+            raise ValueError(f"{symbol} is not verified through {expected}")
+    print(f"Verified QQQ and IWM through {expected}", flush=True)
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verify-index-pair", action="store_true",
+                        help="Check both index ETFs against the latest completed session without fetching.")
+    args = parser.parse_args()
     days, cutoff = completed(datetime.now(timezone.utc))
+    if args.verify_index_pair:
+        verify_index_pair(days[-1])
+        return
     if days[0] > "2026-11-19":
         # Preserve the IPO anchor when the rolling five-year window moves forward.
         sessions = calendars.get_calendar("NYSE").schedule("2026-11-19", days[0])
