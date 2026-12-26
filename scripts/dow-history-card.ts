@@ -6,7 +6,7 @@ const shade = { bull: '#cbead8', bear: '#f6cad0', correction: '#ffe2b0' }
 type Phase = [string, string, keyof typeof shade, string]
 
 /** The article's All / Index level view, sized for research cards and link previews. */
-export function dowHistoryCard(csv: string, template: string) {
+export function dowHistoryCard(csv: string, template: string, evergreen = false) {
   const { points, years } = historyData(csv)
   const sessions = points.slice(1) // The 1919 close is only a return baseline.
   const last = years.at(-1)!
@@ -62,9 +62,9 @@ export function dowHistoryCard(csv: string, template: string) {
     ${text(36, 65, 'Dow Jones', 57, '#fff')}
     ${text(403, 65, '1920–' + last.year, 57, mint)}
     ${legend(40, 'Bull market', shade.bull)}${legend(236, 'Bear market', shade.bear)}${legend(445, 'Correction', shade.correction)}
-    ${text(1162, 61, level(last.close), 47, '#fff', 'end')}
-    ${text(930, 104, stamp, 24, '#c8dbea', 'end', 500)}
-    ${text(1162, 104, change + (last.partial ? ' YTD' : ' FY'), 26, last.pct < 0 ? '#ffa69e' : mint, 'end')}
+    ${text(1162, 61, evergreen ? 'Market history' : level(last.close), evergreen ? 37 : 47, '#fff', 'end')}
+    ${text(evergreen ? 1162 : 930, 104, evergreen ? 'Daily closing prices' : stamp, 24, '#c8dbea', 'end', 500)}
+    ${evergreen ? '' : text(1162, 104, change + (last.partial ? ' YTD' : ' FY'), 26, last.pct < 0 ? '#ffa69e' : mint, 'end')}
     <rect y="125" width="1200" height="438" fill="#fff"/>
     <rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}" fill="#f6f9fc"/>
     ${bands}${grid}${ticks}

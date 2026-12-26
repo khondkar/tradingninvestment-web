@@ -1,5 +1,3 @@
-import type { RollingChart } from './rollingChart'
-
 // Use dark lettering on light charts. Outlines keep the tight
 // letter spacing intact in embeds and PNGs without loading a font or image.
 export const tniMark = {
@@ -12,7 +10,7 @@ export const tniMark = {
 
 // Use the clearer corner when tall early bars would run into the logo.
 // Keep it fixed as the user pans through the years or selects a different bar.
-export function markOnRight({ bars }: RollingChart) {
+export function markOnRight({ bars }: { bars: ReadonlyArray<{left:number; width:number; top:number}> }) {
   const early = bars.filter(bar => bar.left < 0.08)
   const late = bars.filter(bar => bar.left + bar.width > 0.92)
   const left = Math.min(...early.map(bar => bar.top))

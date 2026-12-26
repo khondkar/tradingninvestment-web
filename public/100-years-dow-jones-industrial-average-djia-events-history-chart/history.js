@@ -649,32 +649,9 @@
     select(active)
   }
 
-  // A date is attached to the original paragraph, never inferred from numbers
-  // in its text. A slash denotes an interval that may cross a range boundary.
+  // Use the same verified dates for the chart and each story.
   function timelineEntries() {
-    const entries = new Map(events.map(event => [event.date, {
-      start:event.date, end:event.date, title:event.title, description:event.description, notes:[]
-    }]))
-    const clean = text => text.replace(/\s+/g, ' ').trim()
-    for (const source of root.querySelectorAll('#original-research [data-dow-when]')) {
-      const when = source.dataset.dowWhen
-      const [start, end = start] = when.split('/')
-      const copy = source.cloneNode(true)
-      const inline = copy.querySelector('strong')
-      const heading = inline || source.previousElementSibling
-      const title = source.dataset.dowLabel ||
-        clean(heading.textContent).replace(/^\d*\.|:$/g, '').trim()
-      if (inline) inline.remove()
-      // Acknowledge the 2008/2009 typo only in the excerpt. The archive stays verbatim.
-      const corrections = copy.querySelectorAll('[data-dow-year-fix]')
-      for (const fix of corrections) {
-        fix.textContent = '[' + fix.dataset.dowYearFix + ']'
-      }
-      const text = clean(copy.textContent).replace(/^(?:\d\.?:?|:)\s*(?=[A-Za-z])/, '')
-      if (!entries.has(when)) entries.set(when, {start,end,title,notes:[]})
-      entries.get(when).notes.push({title,text,corrected:corrections.length > 0})
-    }
-    return [...entries.values()].sort((a,b) => a.start.localeCompare(b.start))
+    return events.map(({date,title,description})=>({start:date,end:date,title,description}))
   }
 
   function inRange(entries, from, to) {
@@ -694,11 +671,11 @@
     const slides = [
       {period:'1920-1940', node:byId('story-1920'), nav:byId('archive-era-links'),
         heading:'The 1929 stock market crash and the Great Depression'},
-      {period:'1941-1960', interval:'1940–1960', node:byId('story-1941'), nav:byId('postwar-links'),
+      {period:'1941-1960', interval:'1941–1960', node:byId('story-1941'), nav:byId('postwar-links'),
         heading:'World War II, the postwar boom and the return to the 1929 high'},
-      {period:'1961-1980', interval:'1960–1980', node:byId('story-1961'), nav:byId('inflation-links'),
+      {period:'1961-1980', interval:'1961–1980', node:byId('story-1961'), nav:byId('inflation-links'),
         heading:'The 1973–74 stock market crash and the Great Inflation'},
-      {period:'1981-2000', interval:'1980–2000', node:byId('story-1981'), nav:byId('bull-links'),
+      {period:'1981-2000', interval:'1981–2000', node:byId('story-1981'), nav:byId('bull-links'),
         heading:'The 1987 stock market crash and the rise to Dow 10,000'},
       {period:'2001-2010', node:story, nav:byId('story-nav'), heading:'Dot-com crash and 2008 stock market crash'},
       {period:'2011-2020', interval:'2011–2020', node:byId('story-2011'), nav:byId('pandemic-links'),
@@ -800,7 +777,6 @@
     })
     const setRecords = visible => {
       list.hidden = !visible
-      byId('range-note').hidden = !visible || !matches.some(item => item.notes.length)
       records.setAttribute('aria-expanded',String(visible))
     }
     records.onclick = () => setRecords(list.hidden)
@@ -832,14 +808,6 @@
       const content = add(li,'div',null,'range-text')
       add(content,'h3',item.title)
       if (item.description) add(content,'p',item.description)
-      if (item.notes.length) {
-        const archive = add(content,item.description ? 'details' : 'div',null,'range-archive')
-        add(archive,item.description ? 'summary' : 'span','2016 archive')
-        for (const note of item.notes) {
-          if (note.title !== item.title && !item.description) add(archive,'strong',note.title)
-          add(archive,'p',note.text)
-        }
-      }
       return li
     }
 
@@ -1290,19 +1258,8 @@
       slide.nav.hidden=false
       section.append(slide.node)
       const items=inRange(entries,startYear,endYear)
-      const hasNotes=items.some(item=>item.notes.length)
       const notes=add(slide.node,'details',null,'story-notes period-records')
-      add(notes,'summary','All '+items.length+' events'+(hasNotes?' and original notes':''))
-      if(hasNotes){
-        const note=byId('range-note').cloneNode(true)
-        note.removeAttribute('id')
-        note.className='record-note'
-        note.hidden=false
-        const correction=note.querySelector('span')
-        correction.removeAttribute('id')
-        correction.hidden=!items.some(item=>item.notes.some(n=>n.corrected))
-        notes.append(note)
-      }
+      add(notes,'summary','All '+items.length+' events')
       add(notes,'ol',null,'record-list').replaceChildren(...items.map(row))
       section.append(slide.nav)
       const up=add(section,'a','Back to the chart ↑','range-return')
@@ -1349,9 +1306,8 @@
       byId('market-events-link').setAttribute('href',illustrated?'#decade':'#range-events')
       panel.classList.toggle('full-span',!illustrated)
       byId('range-status').hidden = illustrated
-      records.textContent = 'All ' + count + (matches.some(item=>item.notes.length) ? ' and original notes' : '')
+      records.textContent = 'All ' + count
       setRecords(!illustrated)
-      byId('range-correction').hidden = !matches.some(item => item.notes.some(note => note.corrected))
       toggle.hidden = !matches.length
       expand(false)
     }

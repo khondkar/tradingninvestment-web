@@ -1,6 +1,7 @@
 import { kamalResearchAuthor } from '../src/research/author.ts'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { guides, sourceBlock } from '../src/research/dow-history/records.mjs'
 import { renderStudy } from '../src/research/dow-history/edition.mjs'
 import type { Plugin } from 'vite'
 import { dowArchiveLinks, dowPath } from '../src/dowArchive.ts'
@@ -55,6 +56,12 @@ export function historyData(csv: string) {
     const end = ends.get(year)
     if (end !== undefined) points[end][1] = close
   }
+  const extremes = new Map<number, {high:number, low:number}>()
+  for(const [time,v] of points) {
+    const year = new Date(time*day).getUTCFullYear()
+    const row = extremes.get(year) ?? {high:v,low:v}
+    extremes.set(year, {high:Math.max(row.high,v), low:Math.min(row.low,v)})
+  }
   const years = []
   for (let year = 1920; year <= lastYear; year++) {
     const end = ends.get(year)
@@ -67,7 +74,7 @@ export function historyData(csv: string) {
     const weekday = new Date(lastDay).getUTCDay()
     const lastSession = lastDay / day - (weekday === 0 ? 2 : weekday === 6 ? 1 : 0)
     const partial = year === lastYear && time < lastSession
-    years.push({year, date, close, previous, pct: (close / previous - 1) * 100, partial})
+    years.push({year, date, close, previous, pct: (close / previous - 1) * 100, partial, ...extremes.get(year)!})
   }
   return {points: points.slice(ends.get(1919)!), years}
 }
@@ -76,9 +83,9 @@ export function renderHistory(html: string, csv: string) {
   const {points, years} = historyData(csv)
   const last = years.at(-1)!
   const stamp = new Date(last.date).toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
-  const table = years.slice().reverse().map(({year, date, previous, close, pct, partial}) =>
+  const table = years.slice().reverse().map(({year, date, previous, close, pct, partial, high, low}) =>
     `<tr data-year="${year}"${partial ? ' data-ytd' : ''}><th scope="row"><button type="button" aria-label="Show ${year} on chart">${year}${partial ? ' YTD' : ''}</button></th>` +
-    `<td>${date}</td><td>${number(previous)}</td><td>${number(close)}</td>` +
+    `<td>${date}</td><td>${number(previous)}</td><td>${number(close)}</td><td>${number(high)}</td><td>${number(low)}</td>` +
     `<td class="${pct >= 0 ? 'gain' : 'loss'}">${pct > 0 ? '+' : ''}${number(pct)}%</td></tr>`
   ).join('\n')
   return html.replaceAll('{{year}}', String(last.year)).replaceAll('{{stamp}}', stamp)
@@ -87,7 +94,7 @@ export function renderHistory(html: string, csv: string) {
     .replace('{{pandemicRecovery}}', () => pandemicRecoveryChart(points))
     .replace(/{{decline:(\d{4}-\d{2}-\d{2}):(\d{4}-\d{2}-\d{2})}}/g,
       (_,start,end) => recentDecline(points,start,end))
-    .replace('{{series}}', JSON.stringify(points)).replace('{{rows}}', table)
+    .replace('{{sources}}',sourceBlock).replace('{{series}}', JSON.stringify(points)).replace('{{rows}}', table)
 }
 
 // Separate iframe document so the site's search, analytics, email prompts and
@@ -123,13 +130,16 @@ export function dowHistory(): Plugin {
   let root = ''
   let production = false
   function files() {
-    return [resolve(root,'src/research/dow-history/article.html'),resolve(root,'src/data/market/dow/daily.csv')]
+    return [resolve(root,'src/research/dow-history/article.html'),resolve(root,'src/data/market/dow/daily.csv'),resolve(root,'src/data/market/sp500/daily.csv'),resolve(root,'src/research/dow-history/snapshot-2016.html'),resolve(root,'src/research/dow-history/study.css')]
+  }
+  function companionPages() {
+    return guides(historyData(readFileSync(files()[1],'utf8')).points, readFileSync(files()[3],'utf8'))
   }
   function studyFiles() {
     return decadeImages(historyData(readFileSync(files()[1],'utf8')).points, readFileSync(resolve(root,'public/favicon.svg'),'utf8'))
   }
   function article() {
-    const [source, data] = files().map(path => readFileSync(path,'utf8'))
+    const [source, data] = files().slice(0,2).map(path => readFileSync(path,'utf8'))
     const last = data.trim().split('\n').at(-1)!.slice(0,10)
     const stamp = new Date(last).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric', timeZone:'UTC'})
     return {markup:renderHistory(source,data), last, stamp, year:last.slice(0,4)}
@@ -145,17 +155,29 @@ export function dowHistory(): Plugin {
       if (id !== moduleId) return
       for (const file of files()) this.addWatchFile(file)
       const {markup: base, ...dates} = article()
-      const {markup, jump} = renderStudy(base)
-      // Production hydrates the server-rendered table and daily series already
-      // in the article. Avoid shipping the archive again in a JavaScript chunk.
+      const {markup: full, jump, answer} = renderStudy(base,readFileSync(files()[2],'utf8'))
+      // Keep the HTML tables and chart fallback. Load the daily observations once
+      // in the browser instead of embedding the full series in the document.
+      const markup = production || options?.ssr ? full.replace(/id="sessions">[^<]+/, 'id="sessions">') : full
       const body = production && !options?.ssr
         ? "document.getElementById('dow-content').innerHTML"
         : JSON.stringify(markup)
-      return `export default {...${JSON.stringify({...dates, jump, description: summary})}, markup:${body}}`
+      return `export default {...${JSON.stringify({...dates, jump, answer, description: summary})}, markup:${body}}`
     },
     configureServer(server) {
       server.middlewares.use((req,res,next) => {
         const pathname = (req.url || '').split('?')[0]
+        if(pathname.startsWith(dowPath)) {
+          const slug = pathname.slice(dowPath.length).replace(/\/$/, '')
+          if(slug==='study.css'){
+            res.setHeader('Content-Type','text/css; charset=utf-8')
+            return res.end(readFileSync(files()[4]))
+          }
+          if(['original-2016','methodology','milestones','corrections'].includes(slug)){
+            res.setHeader('Content-Type','text/html; charset=utf-8')
+            return res.end(companionPages().get(slug))
+          }
+        }
         if (pathname.startsWith(dowPath+'dow-') && /\.svg$/.test(pathname)) {
           const file = studyFiles().get(pathname.slice(dowPath.length))
           if (file) {
@@ -177,9 +199,19 @@ export function dowHistory(): Plugin {
     async writeBundle({dir}) {
       if (!dir || this.environment.name !== 'client') return
       await writeDowImageSizes(root, dir)
-      const {markup,year} = article()
+      const {markup,year,last} = article()
       const base = resolve(dir, '.' + route)
       mkdirSync(base, {recursive:true})
+      writeFileSync(resolve(base,'daily-'+last+'.json'),JSON.stringify(historyData(readFileSync(files()[1],'utf8')).points))
+      const { dowHistoryCard } = await import('./dow-history-card.ts')
+      const { default: sharp } = await import('sharp')
+      const cover = dowHistoryCard(readFileSync(files()[1],'utf8'),readFileSync(files()[0],'utf8'),true)
+      await sharp(Buffer.from(cover)).png().toFile(resolve(base,'dow-price-history.png'))
+      writeFileSync(resolve(base,'study.css'),readFileSync(files()[4]))
+      for(const [slug,body] of companionPages()){
+        mkdirSync(resolve(base,slug),{recursive:true})
+        writeFileSync(resolve(base,slug,'index.html'),body)
+      }
       for (const [name, body] of studyFiles()) writeFileSync(resolve(base,name),body)
       for (const [slug, anchor] of dowArchiveLinks) {
         if (!markup.includes(`id="${anchor}"`)) throw Error('Missing Dow archive destination ' + anchor)
@@ -205,6 +237,7 @@ export function dowHistory(): Plugin {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/favicon.svg">
+  <link rel="preload" as="fetch" crossorigin href="${route}/daily-${last}.json">
   <title>${title}</title>
   <meta name="description" content="${description}">
   <link rel="canonical" href="${canonical}">
@@ -216,11 +249,11 @@ export function dowHistory(): Plugin {
   <meta property="og:title" content="${title}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:description" content="${description}">
-  <meta property="og:image" content="https://tradingninvestment.com/images/social/dow-jones-full-history.png">
-  <meta property="og:image:alt" content="Dow Jones Industrial Average chart with market events from 1920 to 2026">
+  <meta property="og:image" content="https://tradingninvestment.com/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-price-history.png">
+  <meta property="og:image:alt" content="Dow Jones Industrial Average chart with historical market events">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://tradingninvestment.com/images/social/dow-jones-full-history.png">
-  <meta name="twitter:image:alt" content="Dow Jones Industrial Average closing levels and major market events, 1920–2026">
+  <meta name="twitter:image" content="https://tradingninvestment.com/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-price-history.png">
+  <meta name="twitter:image:alt" content="Dow Jones Industrial Average closing levels and major market events">
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
   ${assets.join('\n  ')}

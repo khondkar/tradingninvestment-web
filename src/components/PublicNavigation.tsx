@@ -145,6 +145,8 @@ export default function PublicNavigation({pathname}:{pathname:string}) {
   const header=useRef<HTMLElement>(null)
   const dialog=useRef<HTMLDialogElement>(null)
   const [shareStatus,setShareStatus]=useState('')
+  const [searchReady,setSearchReady]=useState(!path.startsWith('/100-years-dow-jones-'))
+  const pendingSearch=useRef(false)
   const prefix=home?'':'/'
   function closeMenus(target?:EventTarget|null) {
     header.current?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(menu=>{
@@ -153,9 +155,17 @@ export default function PublicNavigation({pathname}:{pathname:string}) {
   }
   function search() {
     closeMenus()
+    if(!searchReady) { pendingSearch.current=true; setSearchReady(true); return }
     dialog.current?.showModal()
     dialog.current?.querySelector('input')?.focus({preventScroll:true})
   }
+  useEffect(()=>{
+    if(searchReady && pendingSearch.current) {
+      pendingSearch.current=false
+      dialog.current?.showModal()
+      dialog.current?.querySelector('input')?.focus({preventScroll:true})
+    }
+  },[searchReady])
   useEffect(()=>{
     function outside(event:Event){closeMenus(event.target)}
     function key(event:KeyboardEvent){
@@ -240,8 +250,8 @@ export default function PublicNavigation({pathname}:{pathname:string}) {
       {shareStatus&&<button className="pub-notice" type="button" onClick={()=>setShareStatus('')} aria-live="polite">{shareStatus} ×</button>}
     </header>
     <dialog id="tni-search-dialog" className="pub-search" ref={dialog} aria-label="Search TradingNInvestment" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
-      <div className="searchhead"><h2>Search TNI</h2><button type="button" aria-label="Close search" onClick={()=>dialog.current?.close()}>×</button></div>
-      <HomeSearch mode="dialog"/>
+      {searchReady && <><div className="searchhead"><h2>Search TNI</h2><button type="button" aria-label="Close search" onClick={()=>dialog.current?.close()}>×</button></div>
+      <HomeSearch mode="dialog"/></>}
     </dialog>
   </>
 }

@@ -132,9 +132,9 @@ export function tradingDays(data,doc){
         </div>
       </div>
       <div class="play-period">
-        <select id="bd-period" aria-label="Last 12 months or single year"><option value="latest">Last 12 months</option>${yearOptions()}</select>
+        <select id="bd-period" aria-label="Last 12 months or single year"><option value="latest">Last 12 months</option></select>
         <div id="bd-years" hidden>
-          <select id="bd-from" aria-label="First year">${yearOptions(state.lo)}</select><span>–</span><select id="bd-to" aria-label="Last year">${yearOptions(state.hi)}</select>
+          <select id="bd-from" aria-label="First year"></select><span>–</span><select id="bd-to" aria-label="Last year"></select>
         </div>
         <button id="bd-range" type="button" aria-controls="bd-years" aria-expanded="false">Year range</button>
       </div>
@@ -169,6 +169,9 @@ export function tradingDays(data,doc){
   if(!doc)return {markup:make(),pair:[total-1,result-1].map(v=>'<b class="'+tone(v)+'">'+pct(v)+'</b>')}
   const box=doc.getElementById('best-days')
   const id=x=>doc.getElementById('bd-'+x)
+  id('period').insertAdjacentHTML('beforeend',yearOptions())
+  id('from').innerHTML=yearOptions(state.lo)
+  id('to').innerHTML=yearOptions(state.hi)
   const trace=id('trace')
   // Move the existing controls, keeping form state, keyboard order and handlers on rotation.
   const phone=doc.defaultView.matchMedia('(max-width:730px)')

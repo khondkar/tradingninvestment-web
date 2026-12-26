@@ -226,7 +226,7 @@ function readingFlow(startReadingNav){
   eventBox.append(id('decade'))
   fold(id('dow-records'),'Records & milestones')
   fold(id('dow-years'),'Selected years & comparisons')
-  const archive=fold(id('original-research'),'Original charts & notes · 2016','lb-archive')
+  const archive=fold(id('original-research'),'Original 2016 snapshot and charts','lb-archive')
   const further=content.querySelector(':scope>p')
   const after=root.querySelector('.dow-after')
   if(after){if(further)after.prepend(further);fold(after,'Author & related research')}

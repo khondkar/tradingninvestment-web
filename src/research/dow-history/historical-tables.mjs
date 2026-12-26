@@ -42,18 +42,18 @@ export function historicalTables(data){
   // Early year-end levels from S&P Dow Jones Indices, The Dow Turns 120, p. 13.
   const early=[40.45,49.41,60.52,66.08,70.71,64.56,64.29,49.11,69.61,96.20,94.35,58.75,86.15,99.05,81.36,81.68,87.87,78.78,54.58,99.15,95.00,74.38,82.20].map((v,i)=>({d:Date.UTC(1896+i,11,31)/86400000,v}))
   const whole=early.concat(Array.from(years.values()))
-  const milestones=[1000,5000,10000,20000,30000,40000,50000].map(level=>({level,row:rows.find(r=>r.v>level)})).filter(m=>m.row)
+  const milestones=[1000,2000,3000,4000,5000,10000,15000,20000,25000,30000,35000,40000,45000,50000].map(level=>({level,row:rows.find(r=>r.v>level)})).filter(m=>m.row)
   const records=`<section class="hx-panel hx-records" id="dow-records" aria-labelledby="hx-record-title">
     <div class="hx-eyebrow">Dow Jones Industrial Average · Milestones</div>
     <h2 id="hx-record-title">What was the Dow’s all-time high?</h2>
     <div class="hx-pair"><div><strong>${num(high.v)}</strong><b>Highest close · ${date(high.d)}</b></div><div><strong>${num(low.v)}</strong><b>Lowest close since 1920 · ${date(low.d)}</b></div></div>
-    <p>The Dow’s highest close through ${date(last.d)} was <strong>${num(high.v)} on ${date(high.d)}</strong>.${high.key==='2026-08-05'?' It traded as high as <a href="https://www.statmuse.com/money/ask/dow-jones-record-high">54,744.33</a> during that session.':''} The chart tracks closes, so it leaves out intraday peaks.</p>
+    <p>The Dow’s highest close through ${date(last.d)} was <strong>${num(high.v)} on ${date(high.d)}</strong>. This is a closing record. For intraday quotes, see <a href="https://www.spglobal.com/spdji/en/indices/equity/dow-jones-industrial-average/">S&amp;P Dow Jones Indices</a>.</p>
     <h3>What was the lowest Dow ever?</h3>
     <p>The Dow fell to <a href="https://s.wsj.net/public/resources/documents/Dow1000.WSJ.article.1972.pdf#page=1">28.48 on August 8, 1896</a>, less than three months after its launch. The low of ${num(low.v)} in <a href="#range-1932-1932">1932</a> belongs to the shorter history in the daily chart.</p>
     <h3>When did the Dow first reach 1,000?</h3>
     <p>It first <strong>closed above 1,000 on ${date(thousand.d)}</strong>, at ${num(thousand.v)}. The index took 76 years to pass that mark and less than 27 more to close above 10,000.</p>
-    <details class="hx-details" id="dow-milestones"><summary>Dow Jones milestones from 1,000 to 50,000</summary>
-    <table aria-label="First closing levels above Dow milestones"><thead><tr><th scope="col">First above</th><th scope="col">Date</th><th scope="col">Close</th></tr></thead><tbody>${milestones.map(({level,row})=>`<tr><th scope="row">${level.toLocaleString('en-US')}</th><td><a href="#range-${row.key.slice(0,4)}-${row.key.slice(0,4)}">${date(row.d)}</a></td><td>${num(row.v)}</td></tr>`).join('')}</tbody></table></details>
+    <details class="hx-details" id="dow-milestones"><summary>Dow Jones closing milestones</summary>
+    <table aria-label="First closing levels above Dow milestones"><thead><tr><th scope="col">First above</th><th scope="col">Date</th><th scope="col">Close</th></tr></thead><tbody>${milestones.map(({level,row})=>`<tr><th scope="row">${level.toLocaleString('en-US')}</th><td><a href="#range-${row.key.slice(0,4)}-${row.key.slice(0,4)}">${date(row.d)}</a></td><td>${num(row.v)}</td></tr>`).join('')}</tbody></table><a href="/100-years-dow-jones-industrial-average-djia-events-history-chart/milestones/">Every 1,000-point milestone and the time between them →</a></details>
     <details class="hx-details" id="dow-since-1900"><summary>Dow Jones chart since 1900 and its first four years</summary>
       <p>The Dow ended 1900 at <strong>70.71</strong> and 1919 at <strong>107.23</strong>. The annual chart starts in 1896. Each equal vertical step represents the same percentage change.</p>
       ${t.line(whole,true,true)}

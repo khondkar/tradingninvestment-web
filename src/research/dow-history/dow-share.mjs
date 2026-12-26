@@ -257,8 +257,8 @@ export function attachDowExports(drawDowCard){
   const cover=q('#dow-history-card button')
   if(cover){
     cover.hidden=false
-    cover.onclick=()=>embed({anchor:'dow-history-card',period:'1920–2026',title:'Original Dow Jones chart through December 23, 2026'},
-      document.querySelector('meta[property="og:image"]').content)
+    cover.onclick=()=>embed({anchor:'dow-history-card',period:'1920–2026',title:'Dow Jones historical chart and major market events'},
+      document.querySelector('#dow-history-card img').src)
   }
   byId('dow-images')?.addEventListener('click',e=>{
     const button=e.target.closest('[data-embed-png]')
