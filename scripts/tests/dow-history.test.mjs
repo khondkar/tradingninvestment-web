@@ -34,6 +34,11 @@ const daily = new Map(points.map(([time, value]) => [new Date(time * 86400000).t
 test('the public article contains the charts, reading tables and tools before hydration', async () => {
   const {renderStudy}=await import('../../src/research/dow-history/edition.mjs')
   const {markup}=renderStudy(renderHistory(template,csv))
+  // The replay icon is decorative. The brand name is already in adjacent text.
+  const replayLogo = /<img\b[^>]*src="\/favicon\.svg"[^>]*>TradingNInvestment/.exec(markup)?.[0]
+  assert.ok(replayLogo, 'Expected a branded replay header')
+  assert.match(replayLogo, /alt=""/)
+  assert.match(replayLogo, /aria-hidden="true"/)
   const chart=markup.indexOf('id="interactive-dow"')
   const tools=markup.indexOf('id="dow-tools"')
   const comparison=markup.indexOf('id="best-days"')
