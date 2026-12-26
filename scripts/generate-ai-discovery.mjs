@@ -87,6 +87,7 @@ const llms = [
   '- [S&P 500 Research](https://tradingninvestment.com/research/indexes/sp-500/)',
   '- [Nasdaq Research](https://tradingninvestment.com/research/indexes/nasdaq/)',
   '- [Dow Jones Research](https://tradingninvestment.com/research/indexes/dow/)',
+  '- [Dow Jones historical data and 100-year chart](https://tradingninvestment.com/100-years-dow-jones-industrial-average-djia-events-history-chart/) — Dow closes by date, yearly price returns, crashes, recoveries, methods and original charts since 1920.',
   '- [ETF Research](https://tradingninvestment.com/research/etfs/)',
   '- [Market History](https://tradingninvestment.com/research/market-history/)',
   '- [Market Risk](https://tradingninvestment.com/research/market-risk/)',

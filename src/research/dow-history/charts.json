@@ -1,0 +1,740 @@
+[
+  {
+    "slug": "100-year-chart",
+    "title": "Dow Jones 100-year chart",
+    "period": "1920–2026",
+    "anchor": "interactive-dow",
+    "kind": "hero",
+    "width": 2400,
+    "height": 1504
+  },
+  {
+    "slug": "yearly-returns-since-1920",
+    "title": "Dow Jones yearly price returns",
+    "period": "1920–2026",
+    "anchor": "interactive-dow",
+    "kind": "hero",
+    "width": 2400,
+    "height": 1504
+  },
+  {
+    "slug": "roaring-twenties",
+    "title": "The Roaring Twenties in the Dow",
+    "period": "1920–1929",
+    "anchor": "chapter-roaring-twenties",
+    "kind": "chapter-line",
+    "width": 2000,
+    "height": 1556
+  },
+  {
+    "slug": "october-1929-daily",
+    "title": "The October 1929 stock market crash",
+    "period": "October 1929",
+    "anchor": "chapter-october-1929-daily",
+    "kind": "chapter-line",
+    "width": 2000,
+    "height": 1556
+  },
+  {
+    "slug": "1930-rally-and-crash",
+    "title": "The rally before the 1932 low",
+    "period": "1929–1932",
+    "anchor": "chapter-1930-rally-and-crash",
+    "kind": "chapter-line",
+    "width": 2000,
+    "height": 1556
+  },
+  {
+    "slug": "1932-1940-recovery",
+    "title": "How far did the Dow recover?",
+    "period": "1932–1940",
+    "anchor": "chapter-1932-1940-recovery",
+    "kind": "chapter-line",
+    "width": 2000,
+    "height": 1556
+  },
+  {
+    "slug": "crash-1929",
+    "title": "The 1929 crash turned $10,000 into $1,081",
+    "period": "1929–1932",
+    "anchor": "dow-crash-1929",
+    "kind": "depression",
+    "width": 2000,
+    "height": 1796
+  },
+  {
+    "slug": "recovery-1929",
+    "title": "The Dow took 25 years to regain its 1929 high",
+    "period": "1929–1954",
+    "anchor": "dow-recovery-1929",
+    "kind": "depression",
+    "width": 2000,
+    "height": 1796
+  },
+  {
+    "slug": "history-2021-2026",
+    "title": "Dow Jones 2021–2026. Growth of $10,000 and four market declines",
+    "period": "2021–2026",
+    "anchor": "period-2021",
+    "kind": "era",
+    "width": 2120,
+    "height": 1376
+  },
+  {
+    "slug": "volatility-2021-2026",
+    "title": "A 5.50% fall. Three sessions later, a 7.87% jump.",
+    "period": "2021–2026",
+    "anchor": "volatility-2021",
+    "kind": "vs",
+    "width": 2000,
+    "height": 1616
+  },
+  {
+    "slug": "records-2021",
+    "title": "Nine days out of ten, the Dow closed below its record",
+    "period": "2021–2026",
+    "anchor": "records-2021",
+    "kind": "record-years",
+    "width": 2000,
+    "height": 1520
+  },
+  {
+    "slug": "bear-2022",
+    "title": "The bear market erased all of 2021’s gains",
+    "period": "2021–2026",
+    "anchor": "bear-2022",
+    "kind": "decline-plot",
+    "width": 2000,
+    "height": 1678
+  },
+  {
+    "slug": "spring-2025",
+    "title": "The 2025 low beat the 2022 high",
+    "period": "2021–2026",
+    "anchor": "spring-2025",
+    "kind": "decline-plot",
+    "width": 2000,
+    "height": 1678
+  },
+  {
+    "slug": "fifty-2026",
+    "title": "100 days between records",
+    "period": "2021–2026",
+    "anchor": "fifty-2026",
+    "kind": "decline-plot",
+    "width": 2000,
+    "height": 1678
+  },
+  {
+    "slug": "late-2026",
+    "title": "Back above 50,000, still below the peak",
+    "period": "2021–2026",
+    "anchor": "late-2026",
+    "kind": "decline-plot",
+    "width": 2000,
+    "height": 1678
+  },
+  {
+    "slug": "recovered-2026",
+    "title": "How much of the last drop did the Dow regain?",
+    "period": "2021–2026",
+    "anchor": "recovered-2026",
+    "kind": "rebound-meter",
+    "width": 2000,
+    "height": 1084
+  },
+  {
+    "slug": "history-2011-2020",
+    "title": "Dow Jones 2011–2020. The COVID-19 crash, recovery and Dow 30,000",
+    "period": "2011–2020",
+    "anchor": "period-2011",
+    "kind": "era",
+    "width": 2120,
+    "height": 1036
+  },
+  {
+    "slug": "volatility-2011-2020",
+    "title": "Eighteen of 20 days moved at least 2%.",
+    "period": "2011–2020",
+    "anchor": "volatility-2011",
+    "kind": "vs",
+    "width": 2000,
+    "height": 1616
+  },
+  {
+    "slug": "two-declines",
+    "title": "Almost twice the drop. Just five more days.",
+    "period": "2011–2020",
+    "anchor": "two-declines",
+    "kind": "year-focus",
+    "width": 2000,
+    "height": 1646
+  },
+  {
+    "slug": "record-2013",
+    "title": "The Dow finally cleared its 2007 peak",
+    "period": "2011–2020",
+    "anchor": "record-2013",
+    "kind": "story-rebound",
+    "width": 2000,
+    "height": 1330
+  },
+  {
+    "slug": "double-2017",
+    "title": "When did the original $10,000 double?",
+    "period": "2011–2020",
+    "anchor": "double-2017",
+    "kind": "story-rebound",
+    "width": 2000,
+    "height": 1384
+  },
+  {
+    "slug": "christmas-2018",
+    "title": "An 82-day slide into Christmas Eve",
+    "period": "2011–2020",
+    "anchor": "christmas-2018",
+    "kind": "story-pair",
+    "width": 2000,
+    "height": 1154
+  },
+  {
+    "slug": "covid-2020",
+    "title": "A 37% loss needed a 59% gain",
+    "period": "2011–2020",
+    "anchor": "covid-2020",
+    "kind": "story-rebound",
+    "width": 2000,
+    "height": 1384
+  },
+  {
+    "slug": "purchasing-power-2011-2020",
+    "title": "What did dividends add over the decade?",
+    "period": "2011–2020",
+    "anchor": "purchasing-power-2011-2020",
+    "kind": "entry-results",
+    "width": 2000,
+    "height": 1142
+  },
+  {
+    "slug": "history-2001-2010",
+    "title": "Dow Jones 2001–2010. The path of $10,000, excluding dividends",
+    "period": "2001–2010",
+    "anchor": "period-2001",
+    "kind": "era",
+    "width": 2120,
+    "height": 1036
+  },
+  {
+    "slug": "volatility-2001-2010",
+    "title": "Two different days set the loss records.",
+    "period": "2001–2010",
+    "anchor": "volatility-2001",
+    "kind": "vs",
+    "width": 2000,
+    "height": 1616
+  },
+  {
+    "slug": "dividend-effect",
+    "title": "What did dividends add?",
+    "period": "2001–2010",
+    "anchor": "dividend-effect",
+    "kind": "story-balances",
+    "width": 2000,
+    "height": 986
+  },
+  {
+    "slug": "shock-2001",
+    "title": "The selling continued after markets reopened",
+    "period": "2001–2010",
+    "anchor": "shock-2001",
+    "kind": "story-pair",
+    "width": 2000,
+    "height": 1154
+  },
+  {
+    "slug": "climb-2003",
+    "title": "The next 1,000 points took less than half the time",
+    "period": "2001–2010",
+    "anchor": "climb-2003",
+    "kind": "story-steps",
+    "width": 2000,
+    "height": 1246
+  },
+  {
+    "slug": "whiplash-2008",
+    "title": "An 11% rally didn’t end the crash",
+    "period": "2001–2010",
+    "anchor": "whiplash-2008",
+    "kind": "story-swings",
+    "width": 2000,
+    "height": 1336
+  },
+  {
+    "slug": "rebound-2009",
+    "title": "A 77% rebound still fell short",
+    "period": "2001–2010",
+    "anchor": "rebound-2009",
+    "kind": "story-rebound",
+    "width": 2000,
+    "height": 1158
+  },
+  {
+    "slug": "history-1981-2000",
+    "title": "Dow Jones 1980–2000. Black Monday, the 1987 crash and Dow 10,000",
+    "period": "1981–2000",
+    "anchor": "period-1981",
+    "kind": "era",
+    "width": 2120,
+    "height": 1036
+  },
+  {
+    "slug": "volatility-1981-2000",
+    "title": "Black Monday erased 22.61% in one day.",
+    "period": "1981–2000",
+    "anchor": "volatility-1981",
+    "kind": "vs",
+    "width": 2000,
+    "height": 1616
+  },
+  {
+    "slug": "black-monday-year",
+    "title": "How did the Dow finish 1987 ahead?",
+    "period": "1981–2000",
+    "anchor": "black-monday-year",
+    "kind": "year-focus",
+    "width": 2000,
+    "height": 1648
+  },
+  {
+    "slug": "rally-1982",
+    "title": "From the 1982 low to the first close above 2,000",
+    "period": "1981–2000",
+    "anchor": "rally-1982",
+    "kind": "story-rebound",
+    "width": 2000,
+    "height": 1330
+  },
+  {
+    "slug": "recovery-1989",
+    "title": "How long did it take to recover from Black Monday?",
+    "period": "1981–2000",
+    "anchor": "recovery-1989",
+    "kind": "story-steps",
+    "width": 2000,
+    "height": 1332
+  },
+  {
+    "slug": "dow-10000",
+    "title": "From 10,000 to 11,000 in 35 days",
+    "period": "1981–2000",
+    "anchor": "dow-10000",
+    "kind": "story-steps",
+    "width": 2000,
+    "height": 1608
+  },
+  {
+    "slug": "decline-1998",
+    "title": "Why did a smaller fall cost more in 1998?",
+    "period": "1981–2000",
+    "anchor": "decline-1998",
+    "kind": "story-rebound",
+    "width": 2000,
+    "height": 1384
+  },
+  {
+    "slug": "purchasing-power-1981-2000",
+    "title": "What was $10,000 worth after inflation?",
+    "period": "1981–2000",
+    "anchor": "purchasing-power-1981-2000",
+    "kind": "entry-results",
+    "width": 2000,
+    "height": 1142
+  },
+  {
+    "slug": "history-1961-1980",
+    "title": "Dow Jones 1960–1980. The rise to 1,000 and the 1973–74 stock market crash",
+    "period": "1961–1980",
+    "anchor": "period-1961",
+    "kind": "era",
+    "width": 2120,
+    "height": 1036
+  },
+  {
+    "slug": "volatility-1961-1980",
+    "title": "The biggest swings came during a rally.",
+    "period": "1961–1980",
+    "anchor": "volatility-1961",
+    "kind": "vs",
+    "width": 2000,
+    "height": 1616
+  },
+  {
+    "slug": "income-1974",
+    "title": "What did dividends add?",
+    "period": "1961–1980",
+    "anchor": "income-1974",
+    "kind": "entry-results",
+    "width": 2000,
+    "height": 1040
+  },
+  {
+    "slug": "slide-1962",
+    "title": "The 1962 crash and the climb back",
+    "period": "1961–1980",
+    "anchor": "slide-1962",
+    "kind": "story-rebound",
+    "width": 2000,
+    "height": 1212
+  },
+  {
+    "slug": "thousand-1972",
+    "title": "4.85 points from 1,000. A 2,470-day wait.",
+    "period": "1961–1980",
+    "anchor": "thousand-1972",
+    "kind": "story-pair",
+    "width": 2000,
+    "height": 1100
+  },
+  {
+    "slug": "crash-1974",
+    "title": "The Dow peaked nine months before the oil embargo",
+    "period": "1961–1980",
+    "anchor": "crash-1974",
+    "kind": "story-rebound",
+    "width": 2000,
+    "height": 1480
+  },
+  {
+    "slug": "ceiling-1980",
+    "title": "Just one close above 1,000 in 1980",
+    "period": "1961–1980",
+    "anchor": "ceiling-1980",
+    "kind": "thousand-chart",
+    "width": 2000,
+    "height": 1410
+  },
+  {
+    "slug": "purchasing-power-1961-1980",
+    "title": "Did the Dow beat inflation over 20 years?",
+    "period": "1961–1980",
+    "anchor": "purchasing-power-1961-1980",
+    "kind": "entry-results",
+    "width": 2000,
+    "height": 1142
+  },
+  {
+    "slug": "history-1941-1960",
+    "title": "Dow Jones 1940–1960. The wartime low, postwar boom and recovery of the 1929 high",
+    "period": "1941–1960",
+    "anchor": "period-1941",
+    "kind": "era",
+    "width": 2120,
+    "height": 1036
+  },
+  {
+    "slug": "volatility-1941-1960",
+    "title": "The wildest stretch came nine years before the worst day.",
+    "period": "1941–1960",
+    "anchor": "volatility-1941",
+    "kind": "vs",
+    "width": 2000,
+    "height": 1712
+  },
+  {
+    "slug": "recovery-buyers",
+    "title": "Who was breaking even in 1954?",
+    "period": "1941–1960",
+    "anchor": "recovery-buyers",
+    "kind": "entry-results",
+    "width": 2000,
+    "height": 1040
+  },
+  {
+    "slug": "war-1942",
+    "title": "The Dow more than doubled from its wartime low",
+    "period": "1941–1960",
+    "anchor": "war-1942",
+    "kind": "story-rebound",
+    "width": 2000,
+    "height": 1308
+  },
+  {
+    "slug": "decline-1949",
+    "title": "The 1946 high stood for 1,410 days",
+    "period": "1941–1960",
+    "anchor": "decline-1949",
+    "kind": "story-pair",
+    "width": 2000,
+    "height": 1100
+  },
+  {
+    "slug": "record-1954",
+    "title": "How fast did the Dow reach 400, 500 and 600?",
+    "period": "1941–1960",
+    "anchor": "record-1954",
+    "kind": "story-steps",
+    "width": 2000,
+    "height": 1380
+  },
+  {
+    "slug": "rebound-1957",
+    "title": "A 19% decline, then a 63% rebound",
+    "period": "1941–1960",
+    "anchor": "rebound-1957",
+    "kind": "story-rebound",
+    "width": 2000,
+    "height": 1384
+  },
+  {
+    "slug": "history-1920-1940",
+    "title": "Dow Jones 1920–1940. The 1929 crash and Great Depression through the path of $10,000",
+    "period": "1920–1940",
+    "anchor": "period-1920",
+    "kind": "era",
+    "width": 2120,
+    "height": 1036
+  },
+  {
+    "slug": "volatility-1920-1940",
+    "title": "Sixteen of 20 days moved at least 2%.",
+    "period": "1920–1940",
+    "anchor": "volatility-1920",
+    "kind": "vs",
+    "width": 2000,
+    "height": 1616
+  },
+  {
+    "slug": "entry-question",
+    "title": "What if you bought at the peak?",
+    "period": "1920–1940",
+    "anchor": "entry-question",
+    "kind": "entry-results",
+    "width": 2000,
+    "height": 986
+  },
+  {
+    "slug": "boom-1921",
+    "title": "The Roaring Twenties began with a 40% loss",
+    "period": "1920–1940",
+    "anchor": "boom-1921",
+    "kind": "story-rebound",
+    "width": 2000,
+    "height": 1158
+  },
+  {
+    "slug": "october-1929",
+    "title": "Two days erased 23% of the Dow",
+    "period": "1920–1940",
+    "anchor": "october-1929",
+    "kind": "story-swings",
+    "width": 2000,
+    "height": 1336
+  },
+  {
+    "slug": "rally-1930",
+    "title": "A 48% rally came before the deepest fall",
+    "period": "1920–1940",
+    "anchor": "rally-1930",
+    "kind": "story-pair",
+    "width": 2000,
+    "height": 1154
+  },
+  {
+    "slug": "rally-1937",
+    "title": "A 372% gain still left the Dow 49% below its peak",
+    "period": "1920–1940",
+    "anchor": "rally-1937",
+    "kind": "story-rebound",
+    "width": 2000,
+    "height": 1384
+  },
+  {
+    "slug": "missed-two-best-days",
+    "title": "What if you missed the two best days?",
+    "period": "Dec 24, 2025 – Dec 24, 2026",
+    "anchor": "best-days",
+    "kind": "days",
+    "width": 2000,
+    "height": 2238
+  },
+  {
+    "slug": "missed-two-worst-days",
+    "title": "What if you missed the two worst days?",
+    "period": "Dec 24, 2025 – Dec 24, 2026",
+    "anchor": "best-days",
+    "kind": "days",
+    "width": 2000,
+    "height": 2238
+  },
+  {
+    "slug": "black-monday-vs-covid",
+    "title": "508 points hurt more than 2,997.",
+    "period": "Worst days",
+    "anchor": "dow-replay",
+    "kind": "replay",
+    "width": 2000,
+    "height": 1634
+  },
+  {
+    "slug": "20-day-crash-replay",
+    "title": "Two eras. Twenty trading days.",
+    "period": "20-day replay · 20 / 20",
+    "anchor": "dow-replay",
+    "kind": "replay",
+    "width": 2000,
+    "height": 2066
+  },
+  {
+    "slug": "annual-returns",
+    "title": "Dow Jones annual returns",
+    "period": "2006–2025",
+    "anchor": "dow-returns",
+    "kind": "annual",
+    "width": 2000,
+    "height": 1896
+  },
+  {
+    "slug": "year-end-closes-since-1896",
+    "title": "Dow Jones closing levels since 1896",
+    "period": "1896–2026",
+    "anchor": "dow-since-1900",
+    "kind": "long",
+    "width": 2000,
+    "height": 1348
+  },
+  {
+    "slug": "financial-crisis-start-year",
+    "title": "What difference did one year make?",
+    "period": "2008–2017",
+    "anchor": "dow-years",
+    "kind": "compare",
+    "width": 2000,
+    "height": 1094
+  },
+  {
+    "slug": "historical-prices",
+    "title": "Dow Jones historical prices",
+    "period": "Dec 24, 2025 – Dec 24, 2026",
+    "anchor": "historical-data",
+    "kind": "history",
+    "width": 2000,
+    "height": 1576
+  },
+  {
+    "slug": "trading-days-heatmap",
+    "title": "Two days turned a loss into a gain.",
+    "period": "Dec 24, 2025 – Dec 24, 2026",
+    "anchor": "hx-explore",
+    "kind": "tiles",
+    "width": 2000,
+    "height": 1650
+  },
+  {
+    "slug": "archive-annotated-timeline",
+    "title": "Original annotated Dow Jones timeline, 1920–2026",
+    "period": "Archive",
+    "anchor": "artwork",
+    "kind": "archive",
+    "width": 3200,
+    "height": 2599
+  },
+  {
+    "slug": "archive-100-years",
+    "title": "Dow Jones history from 1920 to 2016",
+    "period": "Archive",
+    "anchor": "attachment_1297",
+    "kind": "archive",
+    "width": 3200,
+    "height": 4680
+  },
+  {
+    "slug": "archive-dow-1920",
+    "title": "Dow Jones history from 1920 to 1940",
+    "period": "Archive",
+    "anchor": "dow-1920",
+    "kind": "archive",
+    "width": 2060,
+    "height": 1856
+  },
+  {
+    "slug": "archive-dow-1941",
+    "title": "Dow Jones history from 1941 to 1960",
+    "period": "Archive",
+    "anchor": "dow-1941",
+    "kind": "archive",
+    "width": 1707,
+    "height": 971
+  },
+  {
+    "slug": "archive-dow-1961",
+    "title": "Dow Jones history from 1961 to 1980",
+    "period": "Archive",
+    "anchor": "dow-1961",
+    "kind": "archive",
+    "width": 2084,
+    "height": 1857
+  },
+  {
+    "slug": "archive-dow-1981",
+    "title": "Dow Jones history from 1981 to 1990",
+    "period": "Archive",
+    "anchor": "dow-1981",
+    "kind": "archive",
+    "width": 2084,
+    "height": 1857
+  },
+  {
+    "slug": "archive-dow-1991",
+    "title": "Dow Jones history from 1991 to 2000",
+    "period": "Archive",
+    "anchor": "dow-1991",
+    "kind": "archive",
+    "width": 1808,
+    "height": 1594
+  },
+  {
+    "slug": "archive-dow-2001",
+    "title": "Dow Jones history from 2001 to 2010",
+    "period": "Archive",
+    "anchor": "dow-2001",
+    "kind": "archive",
+    "width": 1808,
+    "height": 1594
+  },
+  {
+    "slug": "archive-2011-2016",
+    "title": "Dow Jones history from 2011 to 2016",
+    "period": "Archive",
+    "anchor": "dow-original-2011-2016",
+    "kind": "archive",
+    "width": 1400,
+    "height": 1225
+  },
+  {
+    "slug": "archive-2015",
+    "title": "Original 2015 Dow Jones chart",
+    "period": "Archive",
+    "anchor": "attachment_266",
+    "kind": "archive",
+    "width": 2606,
+    "height": 4426
+  },
+  {
+    "slug": "archive-1920-1940-r43",
+    "title": "Dow Jones history 1920–1940, original edition",
+    "period": "Archive",
+    "anchor": "dow-1920",
+    "kind": "archive",
+    "width": 1400,
+    "height": 1261
+  },
+  {
+    "slug": "archive-2011-2015",
+    "title": "Dow Jones history 2011–2015",
+    "period": "Archive",
+    "anchor": "dow-2011",
+    "kind": "archive",
+    "width": 1808,
+    "height": 1594
+  }
+]
