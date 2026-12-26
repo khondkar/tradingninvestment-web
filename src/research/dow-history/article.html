@@ -1,38 +1,49 @@
 <section class="explorer" id="interactive-dow" aria-label="Interactive Dow Jones chart">
-    <div id="periods" role="group" aria-label="Explore a historical period">
-      <button data-period="1920-1940">1920–1940</button>
-      <button data-period="1941-1960">1941–1960</button>
-      <button data-period="1961-1980">1961–1980</button>
-      <button data-period="1981-2000">1981–2000</button>
-      <button data-period="2001-2010">2001–2010</button>
-      <button data-period="2011-2015">2011–2015</button>
-      <button data-period="2016-{{year}}" aria-pressed="true">2016–{{year}}</button>
-    </div>
-    <div class="topline">
-      <div class="switch" role="group" aria-label="Chart view">
-        <button data-mode="level" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 15l6-7 5 4 7-9"/></svg>Index level</button>
-        <button data-mode="annual" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path stroke-width="3.5" d="M3 16v-6m7 6V3m7 13V7"/></svg>Yearly returns</button>
+    <div class="topline chart-controls">
+      <div id="figure-head">
+        <h2 id="figure-title">Dow Jones Industrial Average</h2>
+        <details class="dow-menu period-menu">
+          <summary aria-label="Change chart period"><span id="current-period">1920–{{year}}</span></summary>
+          <div class="dow-popover">
+            <div class="period-label">Chart period</div>
+            <div id="quick-ranges"></div>
+            <div id="periods" role="group" aria-label="Explore a historical period">
+              <button data-period="1920-1940">1920–1940</button>
+              <button data-period="1941-1960">1941–1960</button>
+              <button data-period="1961-1980">1961–1980</button>
+              <button data-period="1981-2000">1981–2000</button>
+              <button data-period="2001-2010">2001–2010</button>
+              <button data-period="2011-2015">2011–2015</button>
+              <button data-period="2011-2020">2011–2020</button>
+              <button data-period="2016-{{year}}">2016–{{year}}</button>
+              <button data-period="2021-2026" aria-pressed="false">2021–2026</button>
+            </div>
+            <div class="period-label">Custom range</div>
+            <div class="limits">
+              <select id="from" aria-label="First year"></select><span>–</span><select id="to" aria-label="Last year"></select>
+              <button type="button" id="period-done">Done</button>
+            </div>
+            <div class="asof">Through {{stamp}}</div>
+          </div>
+        </details>
       </div>
-      <div class="asof">Through {{stamp}}</div>
-    </div>
-    <div class="toolbar">
       <div role="group" aria-label="Calendar year range" id="presets">
-        <button data-span="10">10Y</button><button data-span="25">25Y</button><button data-span="50">50Y</button><button data-span="all">All</button>
+        <div id="short-ranges"><button data-span="10">10Y</button><button data-span="25">25Y</button><button data-span="50">50Y</button></div>
+        <button data-span="all" aria-label="Show all years">All</button>
       </div>
-      <div class="limits">
-        <select id="from" aria-label="First year"></select><span>–</span><select id="to" aria-label="Last year"></select>
+      <div class="switch" role="group" aria-label="Chart view">
+        <button aria-label="Index level" data-mode="level" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 15l6-7 5 4 7-9"/></svg><span>Index<span class="mode-extra"> level</span></span></button>
+        <button aria-label="Yearly returns" data-mode="annual" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path stroke-width="3.5" d="M3 16v-6m7 6V3m7 13V7"/></svg><span><span class="mode-extra">Yearly </span>Returns</span></button>
       </div>
-      <label id="scale-label"><input type="checkbox" id="log"> Log scale</label>
+    </div>
+    <div class="quote-line">
+      <div id="readout">
+        <div><span id="price-label">DJIA close</span><strong id="close"></strong></div>
+        <div><span id="change-label">Price return</span><strong id="change"></strong></div>
+        <div><span id="date-label"><a id="hx-from-chart" href="#historical-data" aria-label="Look up historical data for this closing date">By date ↓</a></span><strong id="active-date"></strong></div>
+        <div><span id="base-label">Prior year close</span><strong id="prior"></strong></div>
+      </div>
       <span id="legend" hidden><i></i>Gain<i></i>Loss</span>
-    </div>
-    <div id="readout">
-      <div><span id="date-label">Closing date</span><strong id="active-date"></strong></div>
-      <div><span id="price-label">DJIA close</span><strong id="close"></strong></div>
-      <div><span id="change-label">Price return</span><strong id="change"></strong></div>
-      <div><span id="base-label">Prior year close</span><strong id="prior"></strong></div>
-    </div>
-    <div id="figure-head">
-      <h2 id="figure-title">Dow Jones Industrial Average</h2>
       <div id="phase-key" aria-label="Selected market moves">
         <span class="bull">Bull market</span><span class="bear">Bear market</span><span class="correction">Correction</span>
       </div>
@@ -45,59 +56,733 @@
     <div id="phase-info">
       <label><input type="checkbox" checked id="shading"> Market shading</label>
       <span id="phase-text"></span>
+      <label id="scale-label"><input type="checkbox" id="log" checked> Log scale</label>
     </div>
     <div id="stats" aria-label="Completed years in range" hidden></div>
     <div id="context" hidden></div>
     <div class="footline">
       <div class="step"><button id="prev" aria-label="Previous year">‹</button><select id="pick" aria-label="Selected year"></select><button id="next" aria-label="Next year">›</button></div>
-      <span id="hint">Hover or tap a date. Use arrow keys for finer steps.</span>
+      <a id="jump-1929" href="#crash-1929">1929 crash ↓</a><span id="hint">Hover or tap a date. Use arrow keys for finer steps.</span>
       <a href="#annual" id="table-link">Yearly table ↓</a>
       <div id="history-actions" class="chart-actions"></div>
     </div>
   </section>
-  <div class="scope"><span id="units">Daily closing levels</span><span>Price returns exclude dividends</span><a href="#pullback">2026 sell-off ↓</a><a href="#method">Methodology</a></div>
-  <section id="range-events" aria-labelledby="range-heading" hidden>
+  <div class="dow-guide">
+    <p class="dow-credit"><span>By <a href="{{authorUrl}}" rel="author">{{authorName}}</a></span><span>Data through <time datetime="{{last}}">{{stamp}}</time></span></p>
+    <nav class="dow-links" aria-label="Explore the Dow article">
+      <a class="full-history" href="#all-years">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3v14h16M5 12l4-5 3 3 5-7"/></svg>
+        <span class="hx-long">100-year chart</span><span class="hx-short">Chart</span>
+      </a>
+      <a class="hx-shortcut" href="#historical-data"><span>Historical </span>data</a><details class="dow-menu story-menu">
+        <summary>7 stories</summary>
+        <div class="dow-popover">
+          <a class="read-all" href="#all-stories">Read all seven stories ↓</a><a href="#story-2021" id="decade-link"><b>2021–2026</b>Four sell-offs and Dow 50,000</a>
+          <a href="#story-2011"><b>2011–2020</b>The COVID crash and recovery</a>
+          <a href="#story-2001"><b>2001–2010</b>Dot-com bust and financial crisis</a>
+          <a href="#story-1981"><b>1980–2000</b>Black Monday and Dow 10,000</a>
+          <a href="#story-1961"><b>1960–1980</b>Inflation and the 1973–74 crash</a>
+          <a href="#story-1941"><b>1940–1960</b>War and the postwar boom</a>
+          <a href="#story-1920"><b>1920–1940</b>The 1929 crash and Depression</a>
+        </div>
+      </details>
+      <details class="dow-menu more-menu">
+        <summary>More</summary>
+        <div class="dow-popover">
+          <a href="#dow-replay">Compare two crashes</a><a href="#dow-periods">Compare periods</a><a href="#dow-records">Record highs and lows</a><a href="#dow-returns">Average returns</a><a href="#dow-selected-years">Charts by year</a><a href="#annual">Yearly returns table</a>
+          <a id="market-events-link" href="#decade">Market events</a>
+          <a href="#original-research">Original charts</a>
+          <a href="#method">Sources and methodology</a>
+        </div>
+      </details>
+    </nav>
+    <p class="dow-insight">The Dow fell <strong>89.19%</strong> after its 1929 high and took <strong>25 years</strong> to recover. In 2022 it fell <strong>21.94%</strong> and took <strong>708 days</strong> to regain its high.</p>
+  </div>
+  <div class="scope"><span id="units">Daily closing levels</span><span>Price returns exclude dividends</span><a id="story-return" href="#story-2021">2021–2026 story ↓</a></div>
+  <div id="all-stories"></div>
+  <section id="range-events" class="has-story" aria-labelledby="range-heading">
     <div class="range-head">
       <div>
         <div class="kicker">On this chart</div>
-        <h2 id="range-heading">Market events</h2>
+        <h2 id="range-heading"><span id="range-years">Dow Jones, 2021–2026</span> <span id="story-crashes">The 2022 bear market and the climb to Dow 50,000</span></h2>
       </div>
-      <button type="button" aria-controls="range-body" id="range-toggle" aria-expanded="false">Show events</button>
+      <button type="button" aria-controls="range-body" id="range-toggle" aria-expanded="true" hidden>Hide events</button>
     </div>
     <p id="range-status" role="status" aria-atomic="true"></p>
-    <div id="range-body" hidden>
+    <nav id="story-strip" aria-label="Jump to a chapter in the 2001–2010 story" hidden>
+      <button type="button" data-chapter="shock-2001"><span>2001–02</span>Sell-off</button>
+      <button type="button" data-chapter="climb-2003"><span>2003–07</span>New highs</button>
+      <button type="button" data-chapter="whiplash-2008"><span>2008</span>Banking crisis</button>
+      <button type="button" data-chapter="rebound-2009"><span>2009–10</span>Rebound</button>
+    </nav>
+    <div id="range-body">
+      <div id="story-2021" class="dow-story">
+        <h3>Four sell-offs. <span>A 65.13% gain.</span></h3>
+        <p class="story-intro">The Dow recovered from three of four sell-offs. A $10,000 start at year-end 2020 became <strong>$16,513</strong> by <span data-dow-session="2026-12-24">December 24, 2026</span>.</p>
+        <figure class="story-figure">
+          <picture>
+            <source media="(max-width: 710px)" width="422" height="612" srcset="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-2021-2026-mobile.svg">
+            <img width="1060" height="688" decoding="async" data-chart-anchor="story-2021" data-title="Dow Jones 2021–2026. Growth of $10,000 and four market declines" src="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-2021-2026.svg" alt="The original $10,000 reached $16,513 by December 24, 2026. The lower chart shows declines from closing highs of 21.94% in 2022, 16.37% in 2025, then 10.01% and 12.21% in 2026. Excludes dividends.">
+          </picture>
+        </figure>
+        <div class="story-caption"><span>Select a date for the Dow close.</span><a href="#story-method-2021">Methodology</a></div>
+        <section class="entry-comparison" aria-labelledby="records-2021">
+          <div><h4 id="records-2021">Nine days out of ten, the Dow closed below its record</h4>
+          <p>Only <strong>145 of 1,502</strong> sessions set records. Nearly a third came in 2024.</p></div>
+          <figure class="record-years">
+            <figcaption>New closing highs by year</figcaption>
+            <div><div style="--n:45"><b>45</b><i></i><span>2021</span></div><div style="--n:2"><b>2</b><i></i><span>2022</span></div><div style="--n:7"><b>7</b><i></i><span>2023</span></div><div style="--n:48"><b>48</b><i></i><span>2024</span></div><div style="--n:19"><b>19</b><i></i><span>2025</span></div><div style="--n:24"><b>24</b><i></i><span>2026</span></div></div>
+            <small>2026 YTD through December 24</small>
+          </figure>
+        </section>
+        <section class="story-chapter" aria-labelledby="bear-2022" data-short="2021–23|Bear market">
+          <div>
+            <div class="story-era">01 <span>2021–2023</span></div>
+            <h4 id="bear-2022">The bear market erased all of 2021’s gains</h4>
+            <p>The Dow first cleared 35,000 on <span data-dow-session="2021-07-23">July 23, 2021</span>. By September 2022, the original $10,000 had fallen to <strong>$9,385</strong>.</p>
+          </div>
+          <figure class="decline-plot">
+            <figcaption><strong>708 days to recover</strong><span>269 down · 439 back</span></figcaption>
+            {{decline:2022-01-04:2023-12-13}}
+            <div><div><span>Peak</span><b>$12,023</b><span data-dow-session="2022-01-04">Jan 4, 2022</span></div><div><span>Low</span><b>$9,385</b><span data-dow-session="2022-09-30">Sep 30, 2022</span></div><div><span>New high</span><b>$12,118</b><span data-dow-session="2023-12-13">Dec 13, 2023</span></div></div>
+          </figure>
+        </section>
+        <section class="story-chapter" aria-labelledby="spring-2025" data-short="2024–25|Spring low">
+          <div>
+            <div class="story-era">02 <span>2024–2025</span></div>
+            <h4 id="spring-2025">The 2025 low beat the 2022 high</h4>
+            <p>The Dow passed 40,000 on <span data-dow-session="2024-05-17">May 17, 2024</span>. Even after a 16.37% fall, it stood <strong>845.94 points</strong> above its January 2022 high.</p>
+          </div>
+          <figure class="decline-plot">
+            <figcaption><strong>261 days to recover</strong><span>125 down · 136 back</span></figcaption>
+            {{decline:2024-12-04:2025-08-22}}
+            <div><div><span>Peak</span><b>$14,707</b><span data-dow-session="2024-12-04">Dec 4, 2024</span></div><div><span>Low</span><b>$12,300</b><span data-dow-session="2025-04-08">Apr 8, 2025</span></div><div><span>New high</span><b>$14,909</b><span data-dow-session="2025-08-22">Aug 22, 2025</span></div></div>
+          </figure>
+        </section>
+        <section class="story-chapter" aria-labelledby="fifty-2026" data-short="Spring 2026|Dow 50,000">
+          <div>
+            <div class="story-era">03 <span>February–May 2026</span></div>
+            <h4 id="fifty-2026">100 days between records</h4>
+            <p>The Dow first closed above 50,000 on <span data-dow-session="2026-02-06">February 6</span>. After the February peak, it took <strong>45 days</strong> to fall and <strong>55</strong> to recover.</p>
+          </div>
+          <figure class="decline-plot">
+            <figcaption><strong>100 days to recover</strong><span>45 down · 55 back</span></figcaption>
+            {{decline:2026-02-10:2026-05-21}}
+            <div><div><span>Peak</span><b>$16,398</b><span data-dow-session="2026-02-10">Feb 10, 2026</span></div><div><span>Low</span><b>$14,757</b><span data-dow-session="2026-03-27">Mar 27, 2026</span></div><div><span>New high</span><b>$16,430</b><span data-dow-session="2026-05-21">May 21, 2026</span></div></div>
+          </figure>
+        </section>
+        <section class="story-chapter" aria-labelledby="late-2026" data-short="Late 2026|Rebound">
+          <div>
+            <div class="story-era">04 <span>August–December 2026</span></div>
+            <h4 id="late-2026">Back above 50,000, still below the peak</h4>
+            <p>The August–December slide erased <strong>$2,168</strong>. A 5.92% rebound left the Dow <strong>7.01%</strong> below its high.</p>
+          </div>
+          <figure class="decline-plot">
+            <figcaption><strong>141 days since the peak</strong><span>132 down · 9 since low</span></figcaption>
+            {{decline:2026-08-05:2026-12-24}}
+            <div><div><span>Peak</span><b>$17,757</b><span data-dow-session="2026-08-05">Aug 5, 2026</span></div><div><span>Low</span><b>$15,589</b><span data-dow-session="2026-12-15">Dec 15, 2026</span></div><div><span>Latest</span><b>$16,513</b><span data-dow-session="2026-12-24">Dec 24, 2026</span></div></div>
+          </figure>
+        </section>
+        <section class="entry-comparison story-takeaway" aria-labelledby="recovered-2026">
+          <div><h4 id="recovered-2026">How much of the last drop did the Dow regain?</h4>
+          <p>By December 24, the Dow had recovered <strong>42.58%</strong> of the lost points. It needed another <strong>7.54%</strong> to reach its peak.</p></div>
+          <figure class="rebound-meter">
+            <figcaption><strong>42.58%</strong> of lost points regained</figcaption>
+            <div aria-hidden="true"><i style="width:42.58%"></i></div>
+            <div><span>2,825.64 back</span><span>3,809.97 to go</span></div>
+          </figure>
+          <a href="#all-years">Compare with declines on the 100-year chart ↑</a>
+        </section>
+        <details id="story-method-2021" class="story-notes">
+          <summary>Sources and calculations</summary>
+          <div id="detail-2021"><h4>Behind the numbers</h4>
+            <p>$10,000 tracking the Dow at the end of 2020 grew to $16,513 by December 24, 2026, excluding dividends. Of four declines of 10% or more, the Dow had recovered from three.</p>
+            <p>The Dow first closed above 35,000 on July 23, 2021. By January 2022, the original $10,000 was worth $12,023. The bear market erased that gain and another $615. It took 708 days from the January high to set a new record.</p>
+            <p>The Dow first closed above 50,000 on February 6. Four days later it reached 50,188.14. The March low crossed the 10% correction threshold by just 2.69 points. The Dow took 45 days to fall and 55 days to climb back.</p>
+          </div>
+          <p>We used <a href="https://fred.stlouisfed.org/data/DJIA">daily Dow Jones Industrial Average closes from the St. Louis Fed</a>. Each balance equals $10,000 times the daily close divided by 30,606.48, the December 31, 2020 close. We stop at 50,539.15 on December 24, 2026. All 2026 figures are year to date. Balances exclude dividends, fees, taxes and inflation. We round values after calculation.</p>
+          <p>A new record is a close above every earlier close. We count a decline once from the record through the first close back at or above it, even if the Dow crosses the 10% line several times. The lower chart measures the percentage below the highest close to date. Each of the four smaller charts uses the same vertical scale and spans its own calendar dates. We count calendar days from peak to low and from low to recovery or the cutoff.</p>
+          <p>The 42.58% measures points regained divided by points lost. The 7.54% measures the gain needed from the December 24 close to match the August high. See <a href="https://www.spglobal.com/spdji/en/landing/investment-themes/the-dow-milestones/">S&amp;P Dow Jones Indices’ Dow milestones</a> and <a href="/stock-market-historical-returns/#dow-dividend-adjusted-return">historical returns including dividends</a>.</p>
+        </details>
+      </div>
+      <div id="story-1920" class="dow-story" hidden>
+        <h3>From $35,547 <span>to $3,844.</span></h3>
+        <p class="story-intro">A $10,000 start in 1920 grew to <strong>$35,547</strong> at the 1929 peak, fell to <strong>$3,844</strong> in 1932 and ended 1940 at <strong>$12,229</strong>.</p>
+        <figure class="story-figure">
+          <picture>
+            <source media="(max-width: 710px)" width="422" height="486" srcset="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-1920-1940-mobile.svg">
+            <img width="1060" height="518" loading="lazy" decoding="async" data-chart-anchor="story-1920" data-title="Dow Jones 1920–1940. The 1929 crash and Great Depression through the path of $10,000" src="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-1920-1940.svg" alt="Dow Jones price chart for 1920–1940. A hypothetical $10,000 rose to $35,547 in 1929, fell to $3,844 in 1932 and ended at $12,229. Dividends excluded.">
+          </picture>
+        </figure>
+        <div class="story-caption"><span>Select a date for the Dow close.</span><a href="#story-method-1920">Methodology</a></div>
+        <section class="entry-comparison" aria-labelledby="entry-question">
+          <div><h4 id="entry-question">What if you bought at the peak?</h4>
+          <p>By year-end 1940, the earlier $10,000 investment was worth <strong>$8,789 more</strong>.</p></div>
+          <div class="entry-results">
+            <div><span>Start of 1920</span><strong>$12,229</strong><b>+22.29%</b><i style="--bar:100%"></i></div>
+            <div><span>Sept. 1929 peak</span><strong>$3,440</strong><b>−65.60%</b><i style="--bar:28.13%"></i></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="boom-1921" data-short="1920–29|The boom">
+          <div>
+            <div class="story-era">01 <span>1920–1929</span></div>
+            <h4 id="boom-1921">The Roaring Twenties began with a 40% loss</h4>
+            <p>From the August 1921 low, the Dow rose almost sixfold to <strong>381.17</strong> in September 1929.</p>
+          </div>
+          <div class="story-rebound era-bars">
+            <div><div><span data-dow-session="1920-01-02">Jan 2, 1920</span><b>$10,000</b></div><i style="--bar:28.13%;--tone:#285791"></i></div>
+            <div><div><span data-dow-session="1921-08-24">Aug 24, 1921</span><b>$5,959</b></div><i style="--bar:16.76%;--tone:#bd3d54"></i></div>
+            <div><div><span data-dow-session="1929-09-03">Sep 3, 1929</span><b>$35,547</b></div><i style="--bar:100%;--tone:#007967"></i></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="october-1929" data-short="Oct 1929|The crash">
+          <div>
+            <div class="story-era">02 <span>October 1929</span></div>
+            <h4 id="october-1929">Two days erased 23% of the Dow</h4>
+            <p>Black Monday and Tuesday took the Dow from <strong>298.97 to 230.07</strong>. Wednesday’s <strong>12.34%</strong> rebound recovered only part of the loss.</p>
+          </div>
+          <div class="story-swings">
+            <div class="ds-head"><span>1929</span><span>Daily move</span><span>Return</span><span>Points</span></div>
+            <div class="ds-down"><span data-dow-session="1929-10-24">Oct 24</span><span aria-hidden="true"><i style="--bar:8.15%"></i></span><b>−2.09%</b><strong>−6.38</strong></div>
+            <div class="ds-down"><span data-dow-session="1929-10-28">Oct 28</span><span aria-hidden="true"><i style="--bar:50%"></i></span><b>−12.82%</b><strong>−38.33</strong></div>
+            <div class="ds-down"><span data-dow-session="1929-10-29">Oct 29</span><span aria-hidden="true"><i style="--bar:45.75%"></i></span><b>−11.73%</b><strong>−30.57</strong></div>
+            <div class="ds-up"><span data-dow-session="1929-10-30">Oct 30</span><span aria-hidden="true"><i style="--bar:48.13%"></i></span><b>+12.34%</b><strong>+28.40</strong></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="rally-1930" data-short="1929–32|The low">
+          <div>
+            <div class="story-era">03 <span>November 1929 – July 1932</span></div>
+            <h4 id="rally-1930">A 48% rally came before the deepest fall</h4>
+            <p>From its April 1930 rebound high, the Dow lost <strong>85.98%</strong> in 27 months, closing at <strong>41.22</strong> in July 1932.</p>
+          </div>
+          <div class="story-pair">
+            <div><span data-dow-session="1930-04-17">Apr 17, 1930</span><b class="ds-red era-rebound">+48.00%</b><span>From <span data-dow-session="1929-11-13">Nov 13, 1929</span></span><small>Balance <strong>$27,424</strong></small></div>
+            <div><span data-dow-session="1932-07-08">Jul 8, 1932</span><b class="ds-red">−85.98%</b><span>From Apr 17, 1930</span><small>Balance <strong>$3,844</strong></small></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="rally-1937" data-short="1932–40|Recovery">
+          <div>
+            <div class="story-era">04 <span>1932–1940</span></div>
+            <h4 id="rally-1937">A 372% gain still left the Dow 49% below its peak</h4>
+            <p>The 1937–38 recession pushed the Dow below 100 again. It ended 1940 at <strong>34%</strong> of its 1929 high.</p>
+          </div>
+          <div class="story-rebound era-bars">
+            <div><div><span data-dow-session="1929-09-03">Sep 3, 1929</span><b>381.17</b></div><i style="--bar:100%;--tone:#285791"></i></div>
+            <div><div><span data-dow-session="1937-03-10">Mar 10, 1937</span><b>194.40</b></div><i style="--bar:51%;--tone:#007967"></i></div>
+            <div><div><span data-dow-session="1938-03-31">Mar 31, 1938</span><b>98.95</b></div><i style="--bar:25.96%;--tone:#bd3d54"></i></div>
+            <div><div><span data-dow-session="1940-12-31">Dec 31, 1940</span><b>131.13</b></div><i style="--bar:34.4%;--tone:#007967"></i></div>
+          </div>
+        </section>
+        <div class="story-takeaway">
+          <strong>When did the Dow finally regain its 1929 high?</strong>
+          <p>On November 23, 1954, the Dow closed at <strong>382.74</strong> after <strong>9,212 days</strong> below its peak. <a href="#all-years">See the 25-year recovery on the full chart ↑</a></p>
+        </div>
+        <details id="story-method-1920" class="story-notes">
+          <summary>Sources and calculations</summary>
+          <div id="detail-1920"><h4>Behind the numbers</h4>
+            <p>A hypothetical $10,000 tracking the Dow from the start of 1920 grew to $35,547 by September 1929. By July 1932, it had lost 89.19% of that peak value. It ended 1940 at $12,229, excluding dividends.</p>
+          </div>
+          <p>Each balance equals $10,000 times the daily Dow close divided by 107.23, the December 31, 1919 close. The first session of 1920 closed at the same level. The 21 calendar years end on December 31, 1940 at 131.13. The second example starts at 381.17 on September 3, 1929.</p>
+          <p>These illustrations track the price index. They exclude dividends, inflation, fees and taxes. The 89.19% loss measures the decline from the September 1929 high to the July 1932 low. Daily changes use the preceding session, including Saturday, October 26, 1929. Returns use unrounded values.</p>
+          <p>Prices come from <a href="#method">TNI’s daily Dow history</a>. Federal Reserve History documents the <a href="https://www.federalreservehistory.org/essays/stock-market-crash-of-1929">1929 crash and recovery</a> and the <a href="https://www.federalreservehistory.org/essays/recession-of-1937-38">1937–38 recession</a>.</p>
+        </details>
+      </div>
+      <div id="story-1941" class="dow-story" hidden>
+        <h3>25 years to a new high. <span>36 days to 400.</span></h3>
+        <p class="story-intro">The Dow finally passed its 1929 high on <span data-dow-session="1954-11-23">November 23, 1954</span>. A $10,000 start at year-end 1940 became <strong>$46,968</strong> by 1960.</p>
+        <figure class="story-figure">
+          <picture>
+            <source media="(max-width: 710px)" width="422" height="486" srcset="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-1940-1960-mobile.svg">
+            <img width="1060" height="518" loading="lazy" decoding="async" data-chart-anchor="story-1941" data-title="Dow Jones 1940–1960. The wartime low, postwar boom and recovery of the 1929 high" src="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-1940-1960.svg" alt="Dow Jones price chart from the end of 1940 to the end of 1960. A hypothetical $10,000 fell to $7,086 in April 1942, reached $29,188 in November 1954 and ended at $46,968. Dividends excluded.">
+          </picture>
+        </figure>
+        <div class="story-caption"><span>Select a date for the Dow close.</span><a href="#story-method-1941">Methodology</a></div>
+        <section class="entry-comparison" aria-labelledby="recovery-buyers">
+          <div><h4 id="recovery-buyers">Who was breaking even in 1954?</h4>
+          <p>By 1954, a $10,000 investment at the 1929 peak had gained just <strong>$41</strong>. A late-1940 investment had nearly tripled.</p></div>
+          <div class="entry-results" aria-label="Value of $10,000 on November 23, 1954, by starting date">
+            <div><span>Dec 1940</span><strong>$29,188</strong><b>+191.88%</b><i style="--bar:100%"></i></div>
+            <div><span>Sep 1929</span><strong>$10,041</strong><b>+0.41%</b><i style="--bar:34.4%"></i></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="war-1942" data-short="1941–46|Wartime low">
+          <div>
+            <div class="story-era">01 <span>1941–1946</span></div>
+            <h4 id="war-1942">The Dow more than doubled from its wartime low</h4>
+            <p>The balance fell to <strong>$7,086</strong>, then regained $10,000 on <span data-dow-session="1943-03-25">March 25, 1943</span>. By May 1946 the Dow had gained <strong>128.69%</strong> from its low.</p>
+          </div>
+          <div class="story-rebound era-bars" aria-label="Hypothetical balance excluding dividends">
+            <div><div><span>Dec 31, 1940</span><b>$10,000</b></div><i style="--bar:61.71%;--tone:#285791"></i></div>
+            <div><div><span data-dow-session="1942-04-28">Apr 28, 1942</span><b>$7,086</b></div><i style="--bar:43.73%;--tone:#bd3d54"></i></div>
+            <div><div><span data-dow-session="1946-05-29">May 29, 1946</span><b>$16,205</b></div><i style="--bar:100%;--tone:#007967"></i></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="decline-1949" data-short="1946–50|Setback">
+          <div>
+            <div class="story-era">02 <span>1946–1950</span></div>
+            <h4 id="decline-1949">The 1946 high stood for 1,410 days</h4>
+            <p>The Dow took <strong>1,111 days</strong> to fall from 212.50 to 161.60 and <strong>299 days</strong> to recover.</p>
+          </div>
+          <div class="story-pair">
+            <div><span data-dow-session="1949-06-13">Jun 13, 1949</span><b class="ds-red">−23.95%</b><span>From May 29, 1946</span><small>Dow close <strong>161.60</strong></small></div>
+            <div><span data-dow-session="1950-04-08">Apr 8, 1950</span><b class="ds-red era-rebound">+31.53%</b><span>From Jun 13, 1949</span><small>Dow close <strong>212.55</strong></small></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="record-1954" data-short="1954–59|New highs">
+          <div>
+            <div class="story-era">03 <span>1954–1959</span></div>
+            <h4 id="record-1954">How fast did the Dow reach 400, 500 and 600?</h4>
+            <p>After breaking the 1929 record on <span data-dow-session="1954-11-23">November 23, 1954</span>, the Dow cleared 400 in <strong>36 days</strong>. Reaching 600 took another four years.</p>
+          </div>
+          <div class="story-steps">
+            <div class="milestone"><div><strong>New high to 400</strong><b>36 days</b></div><i style="--bar:3.35%"></i><div><span data-dow-session="1954-12-29">Dec 29, 1954</span><small>Close 401.97</small></div></div>
+            <div class="milestone"><div><strong>400 to 500</strong><b>439 days</b></div><i style="--bar:40.84%"></i><div><span data-dow-session="1956-03-12">Mar 12, 1956</span><small>Close 500.24</small></div></div>
+            <div class="milestone"><div><strong>500 to 600</strong><b>1,075 days</b></div><i style="--bar:100%"></i><div><span data-dow-session="1959-02-20">Feb 20, 1959</span><small>Close 602.21</small></div></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="rebound-1957" data-short="1956–60|Rebound">
+          <div>
+            <div class="story-era">04 <span>1956–1960</span></div>
+            <h4 id="rebound-1957">A 19% decline, then a 63% rebound</h4>
+            <p>The balance lost more than <strong>$7,700</strong> by October 1957, then crossed <strong>$50,000</strong> for the first time on <span data-dow-session="1959-07-06">July 6, 1959</span>.</p>
+          </div>
+          <div class="story-rebound era-bars">
+            <div><div><span data-dow-session="1956-04-06">Apr 6, 1956</span><b>$39,735</b></div><i style="--bar:76.01%;--tone:#285791"></i></div>
+            <div><div><span data-dow-session="1957-10-22">Oct 22, 1957</span><b>$32,013</b></div><i style="--bar:61.24%;--tone:#bd3d54"></i></div>
+            <div><div><span data-dow-session="1960-01-05">Jan 5, 1960</span><b>$52,274</b></div><i style="--bar:100%;--tone:#007967"></i></div>
+            <div><div><span data-dow-session="1960-12-30">Dec 30, 1960</span><b>$46,968</b></div><i style="--bar:89.85%;--tone:#007967"></i></div>
+          </div>
+        </section>
+        <div class="story-takeaway">
+          <strong>When did most of the gain happen?</strong>
+          <p>The decade after <span data-dow-session="1950-12-30">December 30, 1950</span> accounted for <strong>78.49%</strong> of the 20-year dollar gain. <a href="#all-years">See the recovery on the 100-year chart ↑</a></p>
+        </div>
+        <details id="story-method-1941" class="story-notes">
+          <summary>Sources and calculations</summary>
+          <div id="detail-1941"><h4>Behind the numbers</h4>
+            <p>From April 1956 to October 1957, the balance fell by more than $7,700. It crossed $50,000 for the first time on July 6, 1959. By January 1960 the Dow had risen 63.29% from its 1957 low.</p>
+            <p>By December 30, 1950, the balance was $17,952. The next ten years accounted for 78.49% of the entire 20-year dollar gain. See the recovery on the 100-year chart ↑</p>
+          </div>
+          <p>The chart starts at the December 31, 1940 close of 131.13, where the preceding chart ends. It covers 20 calendar years from 1941 through the December 30, 1960 close of 615.89. Each hypothetical balance equals $10,000 times the daily Dow close divided by 131.13. The 1929 comparison starts on September 3 at 381.17. Both comparison balances end on November 23, 1954.</p>
+          <p>These are nominal price changes. Dividends, inflation, fees and taxes are excluded. Values are rounded after calculation. Milestones use the first close above each level. The 36 days run from the November 1954 recovery to the first close above 400. All durations use calendar days. The share of the gain since 1950 is (615.89 − 235.41) ÷ (615.89 − 131.13).</p>
+          <p>Prices come from <a href="#method">TNI’s daily Dow history</a>. See <a href="https://www.federalreservehistory.org/essays/stock-market-crash-of-1929">Federal Reserve History on the 1929 peak and 1954 recovery</a> and contemporary market reports in the <a href="https://oregonnews.uoregon.edu/lccn/sn97071090/1950-04-09/ed-1/seq-13/">April 9, 1950</a> and <a href="https://oregonnews.uoregon.edu/lccn/sn97071090/1954-12-29/ed-1/seq-1/">December 29, 1954</a> editions of the Medford Mail Tribune.</p>
+        </details>
+      </div>
+      <div id="story-1961" class="dow-story" hidden>
+        <h3>14 years. <span>A $5.68 price gain.</span></h3>
+        <p class="story-intro">The $10,000 balance at year-end 1960 reached <strong>$17,076</strong> in 1973, fell back to <strong>$10,005.68</strong> in 1974 and ended 1980 at <strong>$15,652</strong>.</p>
+        <figure class="story-figure">
+          <picture>
+            <source media="(max-width: 710px)" width="422" height="486" srcset="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-1960-1980-mobile.svg">
+            <img width="1060" height="518" loading="lazy" decoding="async" data-chart-anchor="story-1961" data-title="Dow Jones 1960–1980. The rise to 1,000 and the 1973–74 stock market crash" src="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-1960-1980.svg" alt="Dow price return from December 1960 to December 1980. A hypothetical $10,000 fell to $8,699 in 1962, reached $16,158 in 1966 and $17,076 in 1973, then ended 1974 at $10,005.68 and 1980 at $15,652. Dividends excluded.">
+          </picture>
+        </figure>
+        <div class="story-caption"><span>Select a date for the Dow close.</span><a href="#story-method-1961">Methodology</a></div>
+        <section class="entry-comparison" aria-labelledby="income-1974">
+          <div><h4 id="income-1974">What did dividends add?</h4>
+          <p>Dividends added an estimated <strong>$6,554</strong>. After inflation, the original $10,000 was worth <strong>$9,508</strong> in 1960 dollars.</p></div>
+          <div class="entry-results" aria-label="Estimated balance and cumulative return at the end of 1974, before inflation">
+            <div><span>Reinvested</span><strong>$16,560</strong><b>+65.60%</b><i style="--bar:100%"></i></div>
+            <div><span>Price only</span><strong>$10,006</strong><b>+0.06%</b><i style="--bar:60.42%"></i></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="slide-1962" data-short="1961–66|1962 crash">
+          <div>
+            <div class="story-era">01 <span>1961–1966</span></div>
+            <h4 id="slide-1962">The 1962 crash and the climb back</h4>
+            <p>The Dow lost <strong>27.10%</strong> in 195 days. An <strong>85.75%</strong> rally lifted the balance to $16,158 by February 1966.</p>
+          </div>
+          <div class="story-rebound era-bars" aria-label="Value of the original $10,000 excluding dividends">
+            <div><div><span data-dow-session="1961-12-13">Dec 13, 1961</span><b>$11,932</b></div><i style="--bar:73.85%;--tone:#285791"></i></div>
+            <div><div><span data-dow-session="1962-06-26">Jun 26, 1962</span><b>$8,699</b></div><i style="--bar:53.84%;--tone:#bd3d54"></i></div>
+            <div><div><span data-dow-session="1966-02-09">Feb 9, 1966</span><b>$16,158</b></div><i style="--bar:100%;--tone:#007967"></i></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="thousand-1972" data-short="1966–72|Dow 1,000">
+          <div>
+            <div class="story-era">02 <span>1966–1972</span></div>
+            <h4 id="thousand-1972">4.85 points from 1,000. A 2,470-day wait.</h4>
+            <p>The Dow slipped from 995.15 to 631.16 before a <strong>58.94%</strong> rally finally carried it above 1,000.</p>
+          </div>
+          <div class="story-pair">
+            <div><span data-dow-session="1970-05-26">May 26, 1970</span><b class="ds-red">−36.58%</b><span>From Feb 9, 1966</span><small>Dow close <strong>631.16</strong></small></div>
+            <div><span data-dow-session="1972-11-14">Nov 14, 1972</span><b class="ds-red era-rebound">+58.94%</b><span>From May 26, 1970</span><small>Dow close <strong>1,003.16</strong></small></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="crash-1974" data-short="1973–74|Oil shock">
+          <div>
+            <div class="story-era">03 <span>1973–1974</span></div>
+            <h4 id="crash-1974">The Dow peaked nine months before the oil embargo</h4>
+            <p>The Dow was down <strong>8.36%</strong> when the embargo began. By December 1974, the decline had reached <strong>45.08%</strong>.</p>
+          </div>
+          <div class="story-rebound era-bars" aria-label="Price balance through the 1973–74 crash">
+            <div><div><span data-dow-session="1973-01-11">Jan 11, 1973</span><b>$17,076</b></div><i style="--bar:100%;--tone:#007967"></i></div>
+            <div><div><span data-dow-session="1973-10-19">Oct 19, 1973</span><b>$15,648</b></div><i style="--bar:91.64%;--tone:#285791"></i></div>
+            <div><div><span data-dow-session="1974-12-06">Dec 6, 1974</span><b>$9,378</b></div><i style="--bar:54.92%;--tone:#bd3d54"></i></div>
+            <div><div><span data-dow-session="1974-12-31">Dec 31, 1974</span><b>$10,005.68</b></div><i style="--bar:58.59%;--tone:#285791"></i></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="ceiling-1980" data-short="1975–80|Rebound">
+          <div>
+            <div class="story-era">04 <span>1975–1980</span></div>
+            <h4 id="ceiling-1980">Just one close above 1,000 in 1980</h4>
+            <p>Starting on <span data-dow-session="1976-03-11">March 11, 1976</span>, the Dow closed above 1,000 <strong>34 times</strong> that year. On <span data-dow-session="1980-11-20">November 20, 1980</span>, it cleared 1,000 by <strong>0.17 points</strong>.</p>
+          </div>
+          <figure class="thousand-chart">
+            <figcaption>Days the Dow closed above 1,000</figcaption>
+            <div class="thousand-bars">
+              <div style="--count:29"><b>29</b><i></i><span>1972</span></div>
+              <div style="--count:18"><b>18</b><i></i><span>1973</span></div>
+              <div style="--count:0"><b>0</b><i></i><span>1974</span></div>
+              <div style="--count:0"><b>0</b><i></i><span>1975</span></div>
+              <div style="--count:34"><b>34</b><i></i><span>1976</span></div>
+              <div style="--count:0"><b>0</b><i></i><span>1977</span></div>
+              <div style="--count:0"><b>0</b><i></i><span>1978</span></div>
+              <div style="--count:0"><b>0</b><i></i><span>1979</span></div>
+              <div style="--count:1"><b>1</b><i></i><span>1980</span></div>
+            </div>
+          </figure>
+        </section>
+        <div class="story-takeaway entry-comparison">
+          <div><h4>Did the Dow beat inflation over 20 years?</h4>
+          <p>By <span data-dow-session="1980-12-31">December 31, 1980</span>, prices had risen <strong>189.60%</strong> against the Dow’s <strong>56.52%</strong> gain. Reinvested dividends lifted the estimated balance to <strong>$12,301</strong> in 1960 dollars.</p></div>
+          <div class="entry-results" aria-label="Estimated purchasing power in 1960 dollars and cumulative real return">
+            <h5>1980 balance in 1960 dollars</h5>
+            <div><span>Reinvested</span><strong>$12,301</strong><b>+23.01%</b><i style="--bar:100%"></i></div>
+            <div><span>Price only</span><strong>$5,405</strong><b>−45.95%</b><i style="--bar:43.94%"></i></div>
+          </div>
+          <a href="#all-years">See the crash on the 100-year chart ↑</a>
+        </div>
+        <details id="story-method-1961" class="story-notes">
+          <summary>Sources and calculations</summary>
+          <div id="detail-1961"><h4>Behind the numbers</h4>
+            <p>A hypothetical $10,000 tracking the Dow from the end of 1960 climbed to $17,076 in January 1973. By December 31, 1974, it was back to $10,005.68. It ended 1980 at $15,652, excluding dividends.</p>
+            <p>By December 31, 1980, the Dow had gained 56.52% in price. U.S. consumer prices rose 189.60%. Reinvesting dividends brought the estimated balance to $35,623, worth $12,301 in 1960 dollars.</p>
+          </div>
+          <p>The chart follows $10,000 from the December 30, 1960 close of 615.89 to the December 31, 1980 close of 963.99. Each balance equals $10,000 multiplied by the daily Dow close and divided by 615.89. The 14-year comparison ends on December 31, 1974, at 616.24. The chart excludes dividends, inflation, fees and taxes. Figures are rounded after calculation.</p>
+          <p>For the dividend estimates, we reinvest annual cash dividends at year-end through 1971 using data from the <a href="https://www.sec.gov/Archives/edgar/data/1041130/000119312526067870/d35140d497.htm">State Street DIA prospectus</a>. From 1972 we compound the annual Dow returns in the <a href="https://www.sec.gov/Archives/edgar/data/2150638/000144554626008580/s487.htm">First Trust prospectus</a>, which assume monthly reinvestment. See <a href="/stock-market-historical-returns/#dow-dividend-adjusted-return">Dow returns with dividends</a>.</p>
+          <p>Purchasing power uses the unadjusted U.S. <a href="https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202312.pdf">CPI-U for all items</a>. We multiply each balance by 29.8, the December 1960 index, and divide by the December index for the end year (51.9 in 1974 and 86.3 in 1980).</p>
+          <p>Day counts between dates use calendar days. The annual bars count trading sessions in <a href="#method">TNI’s daily Dow history</a> with a close strictly above 1,000. The Dow closed at exactly 1,000 on <span data-dow-session="1972-12-21">December 21, 1972</span>, so that session is excluded. See <a href="https://www.spglobal.com/spdji/en/landing/investment-themes/the-dow-milestones/">S&amp;P Dow Jones Indices on Dow milestones</a> and Federal Reserve History on <a href="https://www.federalreservehistory.org/essays/oil-shock-of-1973-74">the 1973 oil shock</a> and <a href="https://www.federalreservehistory.org/essays/great-inflation">the Great Inflation</a>.</p>
+        </details>
+      </div>
+      <div id="story-1981" class="dow-story" hidden>
+        <h3><em>−22.61%</em> in a day. <span>+2.26% for 1987.</span></h3>
+        <p class="story-intro">The investment lost <strong>$5,270</strong> on <span data-dow-session="1987-10-19">Black Monday</span> and ended 2000 at <strong>$111,910</strong>.</p>
+        <figure class="story-figure">
+          <picture>
+            <source media="(max-width: 710px)" width="422" height="486" srcset="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-1980-2000-mobile.svg">
+            <img width="1060" height="518" loading="lazy" decoding="async" data-chart-anchor="story-1981" data-title="Dow Jones 1980–2000. Black Monday, the 1987 crash and Dow 10,000" src="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-1980-2000.svg" alt="Dow price return from December 1980 to December 2000. A hypothetical $10,000 fell to $8,059 in 1982, reached $28,241 in August 1987, dropped to $18,037 on Black Monday and ended 2000 at $111,910. Dividends excluded.">
+          </picture>
+        </figure>
+        <div class="story-caption"><span>Select a date for the Dow close.</span><a href="#story-method-1981">Methodology</a></div>
+        <section class="entry-comparison" aria-labelledby="black-monday-year">
+          <div><h4 id="black-monday-year">How did the Dow finish 1987 ahead?</h4>
+          <p>The Dow rebounded <strong>11.51%</strong> after Black Monday. On <span data-dow-session="1987-12-31">December 31</span>, it was up <strong>2.26%</strong> for the year but <strong>28.78%</strong> below its August peak.</p></div>
+          <figure class="year-focus">
+            <figcaption>Dow in 1987 · Year-to-date price return</figcaption>
+            {{blackMonday}}
+          </figure>
+        </section>
+        <section class="story-chapter" aria-labelledby="rally-1982" data-short="1981–87|Bull market">
+          <div>
+            <div class="story-era">01 <span>1981–1987</span></div>
+            <h4 id="rally-1982">From the 1982 low to the first close above 2,000</h4>
+            <p>From <strong>776.92</strong> in August 1982, the Dow gained <strong>250.41%</strong> in five years.</p>
+          </div>
+          <div class="story-rebound era-bars" aria-label="Value of the original $10,000 excluding dividends">
+            <div><div><span>Dec 31, 1980</span><b>$10,000</b></div><i style="--bar:35.41%;--tone:#285791"></i></div>
+            <div><div><span data-dow-session="1982-08-12">Aug 12, 1982</span><b>$8,059</b></div><i style="--bar:28.54%;--tone:#bd3d54"></i></div>
+            <div><div><span data-dow-session="1987-01-08">Jan 8, 1987</span><b>$20,770</b></div><i style="--bar:73.55%;--tone:#007967"></i></div>
+            <div><div><span data-dow-session="1987-08-25">Aug 25, 1987</span><b>$28,241</b></div><i style="--bar:100%;--tone:#007967"></i></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="recovery-1989" data-short="1987–89|Recovery">
+          <div>
+            <div class="story-era">02 <span>1987–1989</span></div>
+            <h4 id="recovery-1989">How long did it take to recover from Black Monday?</h4>
+            <p>The Dow took <strong>463 days</strong> to regain its <span data-dow-session="1987-10-16">Friday, October 16</span> close and <strong>212 more</strong> to recover its August peak.</p>
+          </div>
+          <div class="story-steps" aria-label="Calendar days since October 19, 1987">
+            <p class="recovery-target">Calendar days from Black Monday</p>
+            <div class="milestone"><div><strong>Friday’s close</strong><b>463 days</b></div><i style="--bar:68.59%"></i><div><span data-dow-session="1989-01-24">Jan 24, 1989</span><small>Close 2,256.43</small></div></div>
+            <div class="milestone"><div><strong>August peak</strong><b>675 days</b></div><i style="--bar:100%"></i><div><span data-dow-session="1989-08-24">Aug 24, 1989</span><small>Close 2,734.64</small></div></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="dow-10000" data-short="1990–99|Dow 10,000">
+          <div>
+            <div class="story-era">03 <span>1990–1999</span></div>
+            <h4 id="dow-10000">From 10,000 to 11,000 in 35 days</h4>
+            <p>From <strong>2,365.10</strong> at the <span data-dow-session="1990-10-11">October 1990 low</span>, the Dow more than quadrupled. At 10,000, the original investment was worth <strong>$103,806</strong>.</p>
+          </div>
+          <div class="story-steps" aria-label="Calendar days between the first closes above selected Dow milestones">
+            <div class="milestone"><div><strong>3,000 to 4,000</strong><b>1,408 days</b></div><i style="--bar:100%"></i><div><span data-dow-session="1995-02-23">Feb 23, 1995</span><small>Close 4,003.33</small></div></div>
+            <div class="milestone"><div><strong>4,000 to 5,000</strong><b>271 days</b></div><i style="--bar:19.25%"></i><div><span data-dow-session="1995-11-21">Nov 21, 1995</span><small>Close 5,023.55</small></div></div>
+            <div class="milestone"><div><strong>9,000 to 10,000</strong><b>357 days</b></div><i style="--bar:25.36%"></i><div><span data-dow-session="1999-03-29">Mar 29, 1999</span><small>Close 10,006.78</small></div></div>
+            <div class="milestone"><div><strong>10,000 to 11,000</strong><b>35 days</b></div><i style="--bar:2.49%"></i><div><span data-dow-session="1999-05-03">May 3, 1999</span><small>Close 11,014.69</small></div></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="decline-1998" data-short="1998–00|Sell-off">
+          <div>
+            <div class="story-era">04 <span>1998–2000</span></div>
+            <h4 id="decline-1998">Why did a smaller fall cost more in 1998?</h4>
+            <p>With a larger balance, a <strong>19.26%</strong> drop in 1998 erased <strong>$18,661</strong>. The steeper 1987 slide cost $10,204.</p>
+          </div>
+          <div class="story-rebound era-bars" aria-label="Price balance during the 1998 sell-off and the dot-com boom">
+            <div><div><span data-dow-session="1998-07-17">Jul 17, 1998</span><b>$96,868</b></div><i style="--bar:79.66%;--tone:#285791"></i></div>
+            <div><div><span data-dow-session="1998-08-31">Aug 31, 1998</span><b>$78,207</b></div><i style="--bar:64.31%;--tone:#bd3d54"></i></div>
+            <div><div><span data-dow-session="2000-01-14">Jan 14, 2000</span><b>$121,609</b></div><i style="--bar:100%;--tone:#007967"></i></div>
+            <div><div><span data-dow-session="2000-12-29">Dec 29, 2000</span><b>$111,910</b></div><i style="--bar:92.02%;--tone:#007967"></i></div>
+          </div>
+        </section>
+        <div class="story-takeaway entry-comparison">
+          <div><h4>What was $10,000 worth after inflation?</h4>
+          <p>In 1980 dollars, reinvesting dividends nearly doubled the estimated ending value from <strong>$55,505</strong> to <strong>$109,646</strong>.</p></div>
+          <div class="entry-results" aria-label="Estimated purchasing power in 1980 dollars and cumulative real return">
+            <h5>2000 balance in 1980 dollars</h5>
+            <div><span>Reinvested</span><strong>$109,646</strong><b>+996.46%</b><i style="--bar:100%"></i></div>
+            <div><span>Price only</span><strong>$55,505</strong><b>+455.05%</b><i style="--bar:50.62%"></i></div>
+          </div>
+          <a href="#all-years">See Black Monday on the 100-year chart ↑</a>
+        </div>
+        <details id="story-method-1981" class="story-notes">
+          <summary>Sources and calculations</summary>
+          <div id="detail-1981"><h4>Behind the numbers</h4>
+            <p>A hypothetical $10,000 tracking the Dow from the end of 1980 lost $5,270 on Black Monday, October 19, 1987. By the end of 2000, it had grown to $111,910, excluding dividends.</p>
+            <p>The Dow was up 43.59% by August 25. Black Monday left it 8.29% below the previous year’s close. It rallied 11.51% from there to December 31, enough to finish the year ahead but still 28.78% below its August peak.</p>
+            <p>The balance fell from $23,307 on Friday, October 16 to $18,037 on Monday. The Dow regained Friday’s close in January 1989. Recovering the August 1987 peak took 212 more days.</p>
+            <p>At the October 1990 low, the Dow closed at 2,365.10. The original $10,000 was worth $52,112 when the Dow first closed above 5,000 and $103,806 when it passed 10,000.</p>
+            <p>In 1987, the 36.13% slide from the August peak to Black Monday erased $10,204. By July 1998 the balance had grown to $96,868. A 19.26% drop over the next 45 days erased $18,661.</p>
+            <p>With dividends reinvested, the estimated balance reached $221,071 by the end of 2000. Consumer prices more than doubled over those 20 years. In 1980 dollars, the balance was worth $109,646, nearly twice the $55,505 from price changes alone.</p>
+          </div>
+          <p>Each price balance equals $10,000 times the <a href="#method">daily Dow close</a> divided by 963.99, the December 31, 1980 close. The series ends on December 29, 2000 at 10,787.99. The main chart excludes dividends, inflation, trading costs and taxes. Figures are rounded after calculation.</p>
+          <p>The one-day loss compares October 19 with October 16. The 1987 chart compares each trading day with the December 31, 1986 close of 1,895.95. Both recovery periods start on Black Monday and end at the first close at or above the reference level. Durations are in calendar days. See <a href="https://www.federalreservehistory.org/essays/stock-market-crash-of-1987">Federal Reserve History on Black Monday</a> and the <a href="https://www.latimes.com/archives/la-xpm-1989-08-25-fi-824-story.html">August 1989 report of the new record</a>.</p>
+          <p>Milestones use the first close above each level. The Dow first closed above 3,000 on <span data-dow-session="1991-04-17">April 17, 1991</span> and above 9,000 on <span data-dow-session="1998-04-06">April 6, 1998</span>. See the <a href="https://www.spglobal.com/spdji/en/landing/investment-themes/the-dow-milestones/">S&amp;P Dow Jones Indices milestone table</a>.</p>
+          <p>For the reinvestment estimate, we compound the Dow’s annual index returns for 1981 through 2000 from the <a href="https://www.sec.gov/Archives/edgar/data/2150638/000144554626008580/s487.htm">First Trust prospectus</a>, which assumes monthly dividend reinvestment. We convert both balances to 1980 dollars using December <a href="https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202312.pdf">U.S. CPI-U for all items</a>, multiplying by 86.3 and dividing by 174.0. See <a href="/stock-market-historical-returns/#dow-dividend-adjusted-return">Dow returns with dividends</a>.</p>
+        </details>
+      </div>
+      <div id="story-2011" class="dow-story" hidden>
+        <h3><em>40 days</em> down. <span>238 days back.</span></h3>
+        <p class="story-intro">From <span data-dow-session="2020-02-12">February 12</span> to <span data-dow-session="2020-03-23">March 23, 2020</span>, the balance fell from <strong>$25,525</strong> to <strong>$16,059</strong>. By November 16 it had recovered.</p>
+        <figure class="story-figure">
+          <picture>
+            <source media="(max-width: 710px)" width="422" height="486" srcset="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-2011-2020-mobile.svg">
+            <img width="1060" height="518" loading="lazy" decoding="async" data-chart-anchor="story-2011" data-title="Dow Jones 2011–2020. The COVID-19 crash, recovery and Dow 30,000" src="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-2011-2020.svg" alt="Dow price return from 2011 to 2020. A hypothetical $10,000 reached $25,525 in February 2020, fell to $16,059 in March and ended the decade at $26,436. Dividends excluded.">
+          </picture>
+        </figure>
+        <div class="story-caption"><span>Select a date for the Dow close.</span><a href="#story-method-2011">Methodology</a></div>
+        <section class="entry-comparison" aria-labelledby="two-declines">
+          <div><h4 id="two-declines">Almost twice the drop. Just five more days.</h4>
+          <p>The 2020 decline took <strong>42 fewer days</strong> than the 2018 slide. The recovery took <strong>47 days longer</strong>.</p></div>
+          <figure class="year-focus">
+            <figcaption><span>2018 · 273 days</span><span>2020 · 278 days</span></figcaption>
+            {{pandemicRecovery}}
+          </figure>
+        </section>
+        <section class="story-chapter" aria-labelledby="record-2013" data-short="2011–13|New high">
+          <div>
+            <div class="story-era">01 <span>2011–2013</span></div>
+            <h4 id="record-2013">The Dow finally cleared its 2007 peak</h4>
+            <p>From its October 2011 low, the Dow climbed <strong>33.77%</strong> to a new high in March 2013.</p>
+          </div>
+          <div class="story-rebound era-bars" aria-label="Value of the original $10,000 excluding dividends">
+            <div><div><span data-dow-session="2011-04-29">Apr 29, 2011</span><b>$11,065</b></div><i style="--bar:89.87%;--tone:#285791"></i></div>
+            <div><div><span data-dow-session="2011-10-03">Oct 3, 2011</span><b>$9,203</b></div><i style="--bar:74.75%;--tone:#bd3d54"></i></div>
+            <div><div><span data-dow-session="2012-02-03">Feb 3, 2012</span><b>$11,110</b></div><i style="--bar:90.24%;--tone:#285791"></i></div>
+            <div><div><span data-dow-session="2013-03-05">Mar 5, 2013</span><b>$12,312</b></div><i style="--bar:100%;--tone:#007967"></i></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="double-2017" data-short="2015–17|Doubling">
+          <div>
+            <div class="story-era">02 <span>2015–2017</span></div>
+            <h4 id="double-2017">When did the original $10,000 double?</h4>
+            <p>The balance reached <strong>$20,002</strong> when the Dow first closed above 23,000, just 266 days after clearing 20,000.</p>
+          </div>
+          <div class="story-rebound era-bars" aria-label="Value of the original $10,000 through the first doubling">
+            <div><div><span data-dow-session="2015-05-19">May 19, 2015</span><b>$15,817</b></div><i style="--bar:79.08%;--tone:#285791"></i></div>
+            <div><div><span data-dow-session="2016-02-11">Feb 11, 2016</span><b>$13,526</b></div><i style="--bar:67.62%;--tone:#bd3d54"></i></div>
+            <div><div><span data-dow-session="2017-01-25">Jan 25, 2017</span><b>$17,334</b></div><i style="--bar:86.66%;--tone:#285791"></i></div>
+            <div><div><span data-dow-session="2017-10-18">Oct 18, 2017</span><b>$20,002</b></div><i style="--bar:100%;--tone:#007967"></i></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="christmas-2018" data-short="2018–19|Sell-off">
+          <div>
+            <div class="story-era">03 <span>2018–2019</span></div>
+            <h4 id="christmas-2018">An 82-day slide into Christmas Eve</h4>
+            <p>From <span data-dow-session="2018-10-03">October 3, 2018</span> to Christmas Eve, the investment lost <strong>$4,350</strong>. It took <strong>191 days</strong> to recover.</p>
+          </div>
+          <div class="story-pair">
+            <div><span data-dow-session="2018-12-24">Dec 24, 2018</span><b class="ds-red">−18.77%</b><span>From Oct 3, 2018</span><small>Dow close <strong>21,792.20</strong></small></div>
+            <div><span data-dow-session="2019-07-03">Jul 3, 2019</span><b class="ds-red era-rebound">+23.74%</b><span>From Dec 24, 2018</span><small>Dow close <strong>26,966.00</strong></small></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="covid-2020" data-short="2020|COVID-19">
+          <div>
+            <div class="story-era">04 <span>2020</span></div>
+            <h4 id="covid-2020">A 37% loss needed a 59% gain</h4>
+            <p>The Dow rallied <strong>61.09%</strong> from the March low to November 16. Eight days later, it first closed above 30,000.</p>
+          </div>
+          <div class="story-rebound era-bars" aria-label="Value of the original $10,000 during the 2020 crash and recovery">
+            <div><div><span data-dow-session="2020-03-23">Mar 23, 2020</span><b>$16,059</b></div><i style="--bar:60.75%;--tone:#bd3d54"></i></div>
+            <div><div><span data-dow-session="2020-11-16">Nov 16, 2020</span><b>$25,870</b></div><i style="--bar:97.86%;--tone:#285791"></i></div>
+            <div><div><span data-dow-session="2020-11-24">Nov 24, 2020</span><b>$25,952</b></div><i style="--bar:98.17%;--tone:#007967"></i></div>
+            <div><div><span data-dow-session="2020-12-31">Dec 31, 2020</span><b>$26,436</b></div><i style="--bar:100%;--tone:#007967"></i></div>
+          </div>
+        </section>
+        <div class="story-takeaway entry-comparison">
+          <div><h4>What did dividends add over the decade?</h4>
+          <p>Dividends added an estimated <strong>$7,347</strong>. After inflation, reinvesting them lifted the balance from <strong>$22,245</strong> to <strong>$28,428</strong> in 2010 dollars.</p></div>
+          <div class="entry-results" aria-label="Estimated purchasing power in 2010 dollars and cumulative real return">
+            <h5>2020 balance in 2010 dollars</h5>
+            <div><span>Reinvested</span><strong>$28,428</strong><b>+184.28%</b><i style="--bar:100%"></i></div>
+            <div><span>Price only</span><strong>$22,245</strong><b>+122.45%</b><i style="--bar:78.25%"></i></div>
+          </div>
+          <a href="#all-years">See the 2020 crash on the 100-year chart ↑</a>
+        </div>
+        <details id="story-method-2011" class="story-notes">
+          <summary>Sources and calculations</summary>
+          <div id="detail-2011"><h4>Behind the numbers</h4>
+            <p>The Dow fell 37.09% between February 12 and March 23, 2020. It regained its peak on November 16. A hypothetical $10,000 tracking the Dow from year-end 2010 fell from $25,525 to $16,059 in the crash and ended 2020 at $26,436, excluding dividends.</p>
+            <p>Both lines start at the peak. In 2018, the Dow took 82 days to fall and 191 days to recover. In 2020, the decline took just 40 days, but the climb back took 238.</p>
+            <p>The Dow fell 16.82% from April to October 2011, leaving the original $10,000 worth $9,203. From that low it climbed 33.77% to close at 14,253.77 in March 2013, above the October 2007 record of 14,164.53.</p>
+            <p>After a 14.48% setback from May 2015 to February 2016, the Dow passed 20,000 in January 2017. The balance was then $17,334. The original $10,000 doubled 266 days later, when the Dow first closed above 23,000.</p>
+            <p>From the October 3, 2018 peak to Christmas Eve, the balance fell from $23,173 to $18,823. It took 191 days to recover that $4,350 loss and set a new high.</p>
+            <p>At the March low, the Dow needed a 58.95% rally to regain its February high of 29,551.42. On November 16, it closed at 29,950.44, up 61.09% from the low. Eight days later it closed above 30,000 for the first time.</p>
+            <p>Reinvesting dividends added an estimated $7,347, bringing the ending balance to $33,784. After inflation, that was worth $28,428 in 2010 dollars, compared with $22,245 from price changes alone.</p>
+          </div>
+          <p>Each price balance equals $10,000 multiplied by the <a href="#method">daily Dow close</a> and divided by the December 31, 2010 close of 11,577.51. The final close was 30,606.48 on December 31, 2020. The main chart excludes dividends, inflation, taxes and fees. We round balances and differences independently after calculation.</p>
+          <p>Each comparison line starts at 0% on its own peak date and tracks the percentage change in daily closes until the first close at or above that peak. The 2018 peak was 26,828.39 on October 3. The 2020 peak was 29,551.42 on February 12. We count calendar days. The 40-day decline spanned 27 trading sessions after the peak, and the 238-day recovery spanned 166 sessions after the low.</p>
+          <p>For the 2020 break-even gain we divide 29,551.42 by the March 23 low of 18,591.93 and subtract one. Compare the <a href="https://fred.stlouisfed.org/data/DJIA">daily Dow series at the St. Louis Fed</a>, <a href="https://www.spglobal.com/spdji/en/landing/investment-themes/the-dow-milestones/">S&amp;P Dow Jones Indices’ milestone dates</a> and <a href="https://www.latimes.com/business/la-xpm-2013-mar-05-la-fi-mo-dow-closes-at-new-all-time-high-20130305-story.html">coverage of the March 2013 record</a>.</p>
+          <p>For the dividend estimate, we compound the annual Dow index returns for 2011 through 2020 in the <a href="https://www.sec.gov/Archives/edgar/data/2150638/000144554626008580/s487.htm">First Trust prospectus</a>, which assumes monthly dividend reinvestment. We convert both balances to 2010 dollars by multiplying by the ratio of December <a href="https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202312.pdf">U.S. CPI-U</a> values, 219.179 divided by 260.474. See <a href="/stock-market-historical-returns/#dow-dividend-adjusted-return">Dow returns with dividends</a>.</p>
+        </details>
+      </div>
+      <!-- visual story -->
+      <div id="story-2001" class="dow-story" hidden>
+        <h3>Two crashes. <span>A 7.32% gain.</span></h3>
+        <p class="story-intro">The original $10,000 rose to <strong>$13,130</strong> in 2007, sank to <strong>$6,069</strong> in 2009 and ended 2010 at <strong>$10,732</strong>.</p>
+        <figure class="story-figure">
+          <picture>
+            <source media="(max-width: 710px)" width="422" height="486" srcset="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-2001-2010-mobile.svg">
+            <img width="1060" height="518" loading="lazy" decoding="async" data-chart-anchor="story-2001" data-title="Dow Jones 2001–2010. The path of $10,000, excluding dividends" alt="Dow Jones 2001–2010, $10,000 fell to $6,754 in 2002, rose to $13,130 in 2007 and fell to $6,069 in 2009 before finishing at $10,732" src="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-2001-2010.svg">
+          </picture>
+        </figure>
+        <div class="story-caption"><span id="story-instructions" hidden>Select an underlined date to see it on the Dow chart.</span><a href="#story-method">Methodology</a></div>
+        <section class="story-dividends" aria-labelledby="dividend-effect">
+          <div>
+            <h4 id="dividend-effect">What did dividends add?</h4>
+            <p>Reinvested dividends added about <strong>$2,910</strong>.</p>
+            <a href="/stock-market-historical-returns/#dow-dividend-adjusted-return">See Dow total returns by year →</a>
+          </div>
+          <div class="story-balances" aria-label="Value at the end of 2010 and cumulative return">
+            <div><span>Price only</span><b>+7.32%</b><strong>$10,732</strong></div>
+            <div><span>Dividends reinvested</span><b>+36.42%</b><strong>$13,642</strong></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="shock-2001">
+          <div>
+            <div class="story-era">01 <span>2001–2002</span></div>
+            <h4 id="shock-2001">The selling continued after markets reopened</h4>
+            <p>The Dow lost <strong>684.81 points</strong> when markets reopened after 9/11. The dot-com low came nearly 13 months later.</p>
+          </div>
+          <div class="story-pair">
+            <div><span data-dow-session="2001-09-17">Sep 17, 2001</span><b class="ds-red">−7.13%</b><span>Reopening day</span><small>Dow close <strong>8,920.70</strong></small></div>
+            <div><span data-dow-session="2002-10-09">Oct 9, 2002</span><b class="ds-red">−32.46%</b><span>Since Dec 29, 2000</span><small>Dow close <strong>7,286.27</strong></small></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="climb-2003">
+          <div>
+            <div class="story-era">02 <span>2003–2007</span></div>
+            <h4 id="climb-2003">The next 1,000 points took less than half the time</h4>
+            <p>The Dow gained <strong>88.26%</strong> from <span data-dow-session="2003-03-11">March 11, 2003</span> to its 2007 peak. It first cleared 12,000 on <span data-dow-session="2006-10-19">October 19, 2006</span>.</p>
+          </div>
+          <div class="story-steps">
+            <div><div><strong>12,000 to 13,000</strong><b>188 days</b></div><i style="--bar:100%"></i><span data-dow-session="2007-04-25">Apr 25, 2007</span></div>
+            <div><div><strong>13,000 to 14,000</strong><b>85 days</b></div><i style="--bar:45.21%"></i><span data-dow-session="2007-07-19">Jul 19, 2007</span></div>
+            <div class="story-peak"><span data-dow-session="2007-10-09">Oct 9, 2007</span><span>Peak close</span><b>14,164.53</b></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="whiplash-2008">
+          <div>
+            <div class="story-era">03 <span>September–October 2008</span></div>
+            <h4 id="whiplash-2008">An 11% rally didn’t end the crash</h4>
+            <p>Two weeks after losing <strong>777.68 points</strong>, the Dow gained <strong>936.42</strong> in one day. The low was still nearly five months away.</p>
+          </div>
+          <div class="story-swings">
+            <div class="ds-head"><span>2008</span><span>Daily move</span><span>Return</span><span>Points</span></div>
+            <div class="ds-down"><span data-dow-session="2008-09-29">Sep 29</span><span aria-hidden="true"><i style="--bar:31.5%"></i></span><b>−6.98%</b><strong>−777.68</strong></div>
+            <div class="ds-up"><span data-dow-session="2008-10-13">Oct 13</span><span aria-hidden="true"><i style="--bar:50%"></i></span><b>+11.08%</b><strong>+936.42</strong></div>
+            <div class="ds-down"><span data-dow-session="2008-10-15">Oct 15</span><span aria-hidden="true"><i style="--bar:35.5%"></i></span><b>−7.87%</b><strong>−733.08</strong></div>
+            <div class="ds-up"><span data-dow-session="2008-10-28">Oct 28</span><span aria-hidden="true"><i style="--bar:49%"></i></span><b>+10.88%</b><strong>+889.35</strong></div>
+          </div>
+        </section>
+        <section class="story-chapter" aria-labelledby="rebound-2009">
+          <div>
+            <div class="story-era">04 <span>2009–2010</span></div>
+            <h4 id="rebound-2009">A 77% rebound still fell short</h4>
+            <p>After a <strong>53.78%</strong> loss, even a <strong>76.84%</strong> rally left the Dow <strong>18.26%</strong> below its 2007 high.</p>
+          </div>
+          <div class="story-rebound">
+            <div><div><span data-dow-session="2007-10-09">Oct 9, 2007</span><b>14,164.53</b></div><i style="--bar:100%;--tone:#24558b"></i></div>
+            <div><div><span data-dow-session="2009-03-09">Mar 9, 2009</span><b>6,547.05</b></div><i style="--bar:46.22%;--tone:#b6434b"></i></div>
+            <div><div><span data-dow-session="2010-12-31">Dec 31, 2010</span><b>11,577.51</b></div><i style="--bar:81.74%;--tone:#007967"></i></div>
+          </div>
+        </section>
+        <div class="story-takeaway">
+          <strong>When did the Dow regain its 2007 high?</strong>
+          <p>On March 5, 2013, <strong>1,974 days</strong> after the October 2007 peak. <a href="#era-2011">See the recovery on the chart ↑</a></p>
+        </div>
+        <details id="story-method" class="story-notes">
+          <summary>Sources and calculations</summary>
+          <p>The price chart divides each Dow close by 10,787.99, the December 29, 2000 close, then multiplies by $10,000. The index closed at 11,577.51 on December 31, 2010. The 7.32% is the ten-year price gain before dividends.</p>
+          <p>For total return, we compounded the ten annual DJIA index returns for 2001–2010 in the <a href="https://www.sec.gov/Archives/edgar/data/2150638/000144554626008580/s487.htm">First Trust prospectus filed with the SEC</a>. The index assumes monthly dividend reinvestment. The reported rates are rounded, so the ending balance is approximate. Both illustrations exclude inflation, taxes and trading costs.</p>
+          <p>The chart uses TNI’s <a href="#method">historical Dow series</a>. Point and percentage moves compare consecutive trading sessions. The four sessions shown in 2008 are selected examples. Recovery is the first close at or above the prior peak.</p>
+          <p>Event sources include the <a href="https://www.sec.gov/investor/mktrecovery.shtml">SEC on the September 2001 reopening</a>, <a href="https://www.spglobal.com/spdji/en/landing/investment-themes/the-dow-milestones/">S&amp;P Dow Jones Indices on milestones</a> and <a href="https://www.cbsnews.com/news/us-stocks-slide-dow-plunges-777-points-as-bailout-bill-fails/">CBS News on the September 2008 vote</a>.</p>
+        </details>
+        <button type="button" id="story-records" aria-controls="range-note range-list" aria-expanded="false" hidden>All 14 events and original notes</button>
+        <noscript><a href="#dow-2001">Read the original market events for 2001–2010</a></noscript>
+      </div>
+      <!-- end visual story -->
       <p id="range-note" hidden>Notes marked “2016 archive” use the wording and record rankings of that edition.<span id="range-correction" hidden> The original dates the 777-point drop to 2009. The chart shows it on September 29, 2008.</span></p>
       <ol id="range-list"></ol>
+      <nav id="archive-era-links" aria-label="More Dow history" hidden>
+        <a href="#dow-1920">Original 1920–1940 chart ↓</a>
+        <a href="#era-1941">Next period 1941–1960 →</a>
+      </nav>
+      <nav id="postwar-links" aria-label="Explore adjacent Dow periods" hidden>
+        <a href="#story-1920">← 1920–1940 story</a>
+        <a href="#dow-1941">Original 1941–1960 chart ↓</a>
+        <a href="#era-1961">Next period 1961–1980 →</a>
+      </nav>
+      <nav id="inflation-links" aria-label="Explore adjacent Dow periods" hidden>
+        <a href="#story-1941">← 1940–1960 story</a>
+        <a href="#dow-1961">Original 1961–1980 chart ↓</a>
+        <a href="#era-1981">Next period 1981–2000 →</a>
+      </nav>
+      <nav id="bull-links" aria-label="Explore adjacent Dow periods" hidden>
+        <a href="#story-1961">← 1960–1980 story</a>
+        <span class="original-periods"><a href="#dow-1981">Original 1981–1990 chart ↓</a><a href="#dow-1991">Original 1991–2000 chart ↓</a></span>
+        <a href="#story-2001">2001–2010 story →</a>
+      </nav>
+      <nav id="pandemic-links" aria-label="Explore adjacent Dow periods" hidden>
+        <a href="#story-2001">← 2001–2010 story</a>
+        <a href="#dow-2011">Original 2011–2015 chart ↓</a>
+        <a href="#era-2016">2016–{{year}} chart</a>
+        <a href="#story-2021">2021–2026 story →</a>
+      </nav>
+      <nav id="recent-links" aria-label="Explore more Dow history">
+        <a href="#story-2011">← 2011–2020 story</a>
+        <a href="#all-years">100-year chart ↑</a>
+      </nav>
+      <nav id="story-nav" aria-label="Explore more Dow history" hidden>
+        <a href="#dow-1991" data-decade="1991-2000"><span>← Previous decade</span>1991–2000</a>
+        <a href="/stock-market-historical-returns/"><span>Dow Jones</span>Returns &amp; risk →</a>
+        <a href="#story-2011" data-decade="2011-2020"><span>Next decade →</span>2011–2020</a>
+      </nav>
       <a class="range-return" href="#interactive-dow">Back to the chart ↑</a>
     </div>
   </section>
-  <section id="pullback" aria-labelledby="pullback-title" data-through="2026-12-15">
-    <div class="kicker">August–December 2026</div>
-    <h2 id="pullback-title">Did the Dow enter a correction?</h2>
-    <p>Yes. On December 15, 2026, the Dow closed at <strong>47,713.51</strong>, its lowest close since April 7. That put it <strong>12.21% below</strong> the August 5 record of 54,349.12 and 433.82 points below the November 20 closing low. The Dow traded as low as 47,706.92 during the session.</p>
-    <p>The Dow finished just above the 10% correction threshold of 48,914.21 on December 11. It fell back below that level on December 14, then lost another 786.04 points (1.62%) on December 15. From the November 4 high, the decline reached 10.58%. From the December 2 high, it was 6.91%.</p>
-    <div class="comparison">
-      <div>
-        <h3>Choose a starting high</h3>
-        <div id="bases" role="group" aria-label="Measure the decline from a closing high">
-          <button data-base="2026-08-05" aria-pressed="true">Aug 5 <span>Record high</span></button>
-          <button data-base="2026-11-04" aria-pressed="false">Nov 4 <span>November high</span></button>
-          <button data-base="2026-12-02" aria-pressed="false">Dec 2 <span>December high</span></button>
-        </div>
-        <div id="threshold"></div>
-      </div>
-      <div class="comparison-body" aria-live="polite">
-        <div id="moves"></div>
-        <svg id="decline" role="img"></svg>
-        <p id="finding"></p>
-      </div>
-    </div>
-    <div id="decline-actions" class="chart-actions"></div>
-    <div class="compare-note">Daily closes through December 15, 2026. The dashed line marks a 10% decline from the selected high. <a href="https://finance.yahoo.com/quote/%5EDJI/history/">Dow daily prices</a> · <a href="https://www.marketwatch.com/story/dow-s-p-500-enter-correction-as-nasdaq-suffers-worst-week-since-2020-bd74dadf">November market report</a> · <a href="https://apnews.com/article/4f089a26e21e8fa2b92123be84a96381">December 15 market report</a></div>
-  </section>
   <section id="decade" aria-labelledby="event-title">
     <div class="event-head">
-      <h2 id="event-title">Market turning points</h2>
+      <h2 id="event-title">Stock market timeline</h2>
       <div class="filters">
         <input type="search" id="search" aria-label="Search events" placeholder="Search events">
         <select id="filter" aria-label="Filter events"><option value="">All events</option><option value="recent">2016–2026</option></select>
@@ -123,19 +808,36 @@
     <p>The chart uses TNI historical daily closes and <a href="https://finance.yahoo.com/quote/%5EDJI/history/">Yahoo Finance (^DJI)</a>. For 1921, 1922, 1925 and 1927, this chart uses year-end levels from <a href="https://www.spglobal.com/spdji/zh/documents/research/spdji-the-dow-turns-120.pdf#page=14">S&amp;P Dow Jones Indices</a> where the archive repeated the prior session. Some early figures differ from the legacy annual series.</p>
     <p>Annual bars measure the full calendar year even when an event occurred earlier in the year. Select an event to see the close and return as of that day.</p>
   </details>
+  <figure id="dow-history-card">
+    <a href="https://tradingninvestment.com/images/social/dow-jones-full-history.png" target="_blank" rel="noopener" aria-label="Open the original Dow Jones chart at full size"><img src="https://tradingninvestment.com/images/social/dow-jones-full-history.png" width="1200" height="630" alt="Dow Jones Industrial Average daily closes from 1920 to December 23, 2026, on a logarithmic scale. The chart marks the 1929 peak, 1932 low, first close above 1,000, 1987 crash and the 2009 and 2020 lows." loading="lazy" decoding="async"></a>
+    <figcaption>
+      <strong>Dow Jones, <span style="white-space:nowrap">1920–2026</span></strong>
+      <span>Original chart through December 23, 2026</span>
+      <div><a download="dow-jones-full-history.png" href="https://tradingninvestment.com/images/social/dow-jones-full-history.png">Download PNG</a><button type="button" hidden>Embed</button></div>
+    </figcaption>
+  </figure>
   <details class="fold" id="artwork">
     <summary>Original annotated chart <span>1920–2026</span></summary>
     <p>The original illustration connects selected milestones through October 13, 2026. Open it for a full-size view.</p>
     <a href="/100-years-dow-jones-industrial-average-djia-events-history-chart/annotated-timeline.png"><img alt="Original annotated Dow Jones timeline, 1920–2026" width="5780" height="4250" loading="lazy" src="/100-years-dow-jones-industrial-average-djia-events-history-chart/annotated-timeline.png"></a>
   </details>
+<p>How long did it take an S&amp;P 500 investor to break even after the 2020 crash? See <a href="/spy-return-drawdown-recovery/">SPY’s recovery with dividends reinvested</a>.</p>
 <section class="original-research" id="original-research"><section class="archive-preserved"><h2>Original Dow Jones research (2016 archive)</h2>
 <p class="archive-note">This is the original 2016 commentary. Its dates and estimates reflect that edition. Use the interactive chart above for closing prices and calendar-year returns.</p>
-<h2><span style="color: #00ccff;"><strong><a href="https://web.archive.org/web/20170820092727/http://tradingninvestment.com/100-years-dow-jones-industrial-average-djia-events-history-chart/" style="color: #00ccff;">Overview</a> </strong>     <strong><a href="https://web.archive.org/web/20170820092727/http://tradingninvestment.com/100-years-dow-jones-industrial-average-djia-events-history-chart/2/" style="color: #00ccff;">Dow Jones Chart  1920 -1980 </a></strong>        </span></h2>
-<h2><span style="color: #00ccff;"><strong><a href="https://web.archive.org/web/20170820092727/http://tradingninvestment.com/100-years-dow-jones-industrial-average-djia-events-history-chart/3/" style="color: #00ccff;">Dow Jones Chart 1981-2000     </a></strong></span></h2>
-<h2><span style="color: #3366ff;"><strong><a href="https://web.archive.org/web/20170820092727/http://tradingninvestment.com/100-years-dow-jones-industrial-average-djia-events-history-chart/4/" style="color: #3366ff;"><span style="color: #00ffff;"><span style="color: #00ccff;">Dow Jones Chart 2011 to 2016</span>    </span>  </a> </strong></span></h2>
+<nav class="dow-archive-links" aria-label="Original Dow charts by period">
+  <a href="#dow-1920">1920–1940</a>
+  <a href="#dow-1941">1941–1960</a>
+  <a href="#dow-1961">1961–1980</a>
+  <a href="#dow-1981">1981–1990</a>
+  <a href="#dow-1991">1991–2000</a>
+  <a href="#dow-2001">2001–2010</a>
+  <a href="#dow-2011">2011–2015</a>
+  <a href="#dow-original-2011-2016">2011–2016</a>
+</nav>
 <p>Dow Jones Industrial Average (DJIA)  is most reliable  Index of USA stock market and represents overall USA stock market. That’s why Dow Jones Industrial average performance is considered  US stock market performance and Dow Jones Index average return is generally regard as  Market return.</p>
 <p>Dow Jones chart shows all the major Dow Jones Industrial Average history  from 1920 to present including all bull  and bear market and   major peaks and crashes of US stock market .</p>
-<figure class="wp-caption aligncenter" id="attachment_1297" style="width:100%;max-width:720px;margin:24px auto 34px;display:block;"><a href="/wp-content/uploads/2016/12/Dow-Jones-Inustrial-Average-Chart-100-Years.png"><img alt="Dow Jones history from 1920 to 2016" src="/wp-content/uploads/2016/12/Dow-Jones-Inustrial-Average-Chart-100-Years.png" loading="lazy" decoding="async"></a><figcaption class="wp-caption-text">Dow Jones Inustrial Average Chart</figcaption></figure><p><strong> Data source:Yahoo Finance</strong></p>
+<figure class="wp-caption aligncenter" id="attachment_1297" style="width:100%;max-width:720px;margin:24px auto 34px;display:block;"><a href="/wp-content/uploads/2016/12/Dow-Jones-Inustrial-Average-Chart-100-Years.png"><img width="5326" height="7380" alt="Dow Jones history from 1920 to 2016" src="/wp-content/uploads/2016/12/Dow-Jones-Inustrial-Average-Chart-100-Years.png" loading="lazy" decoding="async"></a><figcaption class="wp-caption-text">Dow Jones Industrial Average chart</figcaption></figure><p><strong> Data source:Yahoo Finance</strong></p>
+<p id="attachment_266"><a href="/wp-content/uploads/2015/12/Dow-Jones-Industrial-Average-History-Chart.png">View the original 2015 Dow Jones chart</a></p>
 <p><span id="more-249"></span></p>
 <h2>Key facts of Dow Jones Industrial Average:</h2>
 <p data-dow-when="2009-03/2016-12" data-dow-label="Post-crisis bull market">Dow Jones industrial average current bull market is the second largest bull market of Dow Jones history. This bull market starts from march 9,2009 and is still running. Dow jones index gained 203.53% (December 11,2016) during this time.</p>
@@ -154,24 +856,29 @@
 </ol><ol start="7">
 <li>Dow Jones maximum point gain was 936 points in a single day. Dow Gained this points in October 13, 2008.</li>
 </ol><ol start="8">
-<li>Dow Jones index  maximum point loss was  777 point is a day. Dow lost this point in September29, 2008</li>
+<li>On September 29, 2008, the Dow fell 777 points, its largest one-day point loss at the time.</li>
 </ol><section class="archive-page" id="original-page-2"><p class="archive-note">Original archived article — page 2 of 4</p>
-<h2>Original Dow Jones History Chart, 1920–1940</h2>
+<h2 id="dow-1920">Dow Jones history chart, 1920–1940</h2>
 <p><a href="#era-1920">Explore 1920–1940 on the interactive chart ↑</a></p>
-<img alt="Dow Jones history from 1920 to 1940" src="/wp-content/uploads/2016/03/Dow-Jones-History-1920-to-1940.jpg" loading="lazy" decoding="async"><h2>Dow Jones History Chart from 1941 to 1960:</h2>
+<a href="/wp-content/uploads/2016/03/Dow-Jones-History-1920-to-1940.jpg"><img data-chart-anchor="dow-1920" width="2060" height="1697" alt="Dow Jones history from 1920 to 1940" src="/wp-content/uploads/2016/03/Dow-Jones-History-1920-to-1940.jpg" loading="lazy" decoding="async"></a>
+<p><a href="/wp-content/uploads/2015/12/Dow-Jones-History-1920-to-1940-r43.jpg">Open the original 2015 image of this chart</a></p>
+<aside class="dow-chart-reading" aria-label="Related research"><strong>Related research</strong> The Dow lost 89% from its 1929 high to its 1932 low. <a href="/stock-market-crash-of-1929/">Follow the 1929 crash from the first sell-off to recovery.</a></aside>
+<h2 id="dow-1941">Dow Jones history chart, 1941–1960</h2>
 <div class="td-g-rec td-g-rec-id-content_inline">
 
 </div><p>Dow Jones industrial average (Djia) graph from 1941 to 1960 shows, Dow Jones chart shows 2 strong bull market and moderate bull market. In one bull market Dow Jones index gained 128 percent and another bull market Dow jones index gained 354.74 percent. Even though this 20 years are characterized by Korean War, Chinese civil war, cold war, Dow Jones climbed up almost 500 percent.</p>
-<p><a href="/wp-content/uploads/2016/03/Dow-Jones-History-1941-to-1960-...png"><img alt="Dow Jones history from 1941 to 1960" src="/wp-content/uploads/2016/03/Dow-Jones-History-1941-to-1960-...png" loading="lazy" decoding="async"></a></p>
+<p><a href="/wp-content/uploads/2016/03/Dow-Jones-History-1941-to-1960-...png"><img data-chart-anchor="dow-1941" width="1707" height="840" alt="Dow Jones history from 1941 to 1960" src="/wp-content/uploads/2016/03/Dow-Jones-History-1941-to-1960-...png" loading="lazy" decoding="async"></a></p>
+<aside class="dow-chart-reading" aria-label="Related research"><strong>Related research</strong> On November 23, 1954, the Dow finally closed above its 1929 high. <a href="/sp-500-returns/">See how 1954 ranks in the historical S&amp;P 500 return series.</a></aside>
 <p><strong>                           Data source:Yahoo Finance</strong></p>
 <p data-dow-when="1942/1946"><strong>1.Bull market from 1942 to 1946 :</strong>Dow jones chart show its first strong bull market from 1942 to 1946. This bull market was 1492 days old that makes it one of the longest bull market in Dow jones’s history. During this period Dow Jones industrial average made 128 percent bullish upward start from 92.7 point.</p>
 <p data-dow-when="1949/1956-08">2<strong>.Bull market from 1949 to august 1956:</strong>  Bull market from 1949 to 56 is 2nd largest bull market of US stock market history. During this period, Dow Jones industrial average chart moved 160 to 524 points. That was over 200 percent move during this period.</p>
 <p data-dow-when="1956-03">3.<strong>Cross 500 points March 1956</strong>: Dow Jones index achieved a milestone by crossing historic 500 points in March 1956 and closed above that point.</p>
 <p data-dow-when="1960-01">4<strong>.Highest point:</strong> Dow Jones reached its peak point 688.2 in January 1960 among this two decades duration.</p>
 <p data-dow-when="1958/1959">5.<strong>Bull market 1958-59</strong>: Dow Jones chart moved 63 percent during the 3<sup>rd</sup> bull market and market moved from 416 to 679 point during this phras<strong>e.</strong></p>
-<h2><strong>Dow Jones History Chart from 1961 to 1980</strong></h2>
+<h2 id="dow-1961">Dow Jones history chart, 1961–1980</h2>
 <p>Dow Jones index chart went through flash crash 1962 and 1973-74 bear market during this time. During this twenty years, Dow Jones industrial average chart also hits milestone of 1000 points and closes above 1000 points.  During flash crash, Dow was down 5.7 percent in a single day and in 1973-74 bear market, DJIA was down 45 percent. Dow Jones chart shows lot of peak and bottom during this time means market did not have extended  bull market.</p>
-<p><a href="/wp-content/uploads/2016/03/Dow-Jones-Industrial-Average-History-Chart-1961-to-1980.jpg"><img alt="Dow Jones history from 1961 to 1980" src="/wp-content/uploads/2016/03/Dow-Jones-Industrial-Average-History-Chart-1961-to-1980.jpg" loading="lazy" decoding="async"></a></p>
+<p><a href="/wp-content/uploads/2016/03/Dow-Jones-Industrial-Average-History-Chart-1961-to-1980.jpg"><img data-chart-anchor="dow-1961" width="2084" height="1697" alt="Dow Jones history from 1961 to 1980" src="/wp-content/uploads/2016/03/Dow-Jones-Industrial-Average-History-Chart-1961-to-1980.jpg" loading="lazy" decoding="async"></a></p>
+<aside class="dow-chart-reading" aria-label="Related research"><strong>Related research</strong> The Dow rose 4.19% in 1979. Even with dividends reinvested, investors lost purchasing power. <a href="/stock-market-historical-returns/">See how inflation turned a gain into a loss.</a></aside>
 <p><strong>Data source:Yahoo Finance</strong></p>
 <p data-dow-when="1962-05-28"><strong>Flash crash 1962: </strong>  In May 28 1962, market went Dow Jones industrial average went down 5.7 percent in a single day. Market was down 34.95 point that day, the second-largest point decline then on record. This is known as flash crash in Dow jones’s history. The market was anemic for year after the flash crash.</p>
 <p data-dow-when="1973-01-11/1974-12-06"><strong>1973-1974 bear market:</strong> 11 January 1973 to 6 December 1974, DOW Jones dropped 45% from its peak. This was the seventh-worst bear market in the history of the index. This recession happens because of 1973 oil crisis and fall of the Bretton woods system.</p>
@@ -179,19 +886,20 @@
 <p data-dow-when="1972-11-24"><strong>Dow Jones highest Point:</strong> Dow Jones industrial average chart hits 1025.21, highest point of the decades in November 24 1972.</p>
 <p data-dow-when="1974-12-06"><strong>Dow Jones lowest point:</strong>  Dec. 06, 1974 Dow Jones index Closed at a 12-year low of 577.60.This is the ending day of the worst bear market since the ’30’s and Dow Jones chart hit the bottom for decades.</p>
 </section><section class="archive-page" id="original-page-3"><p class="archive-note">Original archived article — page 3 of 4</p>
-<h2><strong>Dow Jones History Chart from 1980 to 1990:</strong></h2>
+<h2 id="dow-1981">Dow Jones history chart, 1981–1990</h2>
 <div class="td-g-rec td-g-rec-id-content_inline">
 
 </div><p>Dow Jones Industrial average chart has a one strong bull market from 1982 to 1987 and one crash in 1987.Dow jones also passed 2000 point and 2500point mark during this period. For the decade, the Dow jones gained   a 228%   from the 838 level to 2,753.</p>
-<p><a href="/wp-content/uploads/2016/03/Dow-Jones-Industrial-Average-History-Chart-1981-to-1990.jpg"><img alt="Dow Jones history from 1981 to 1990" src="/wp-content/uploads/2016/03/Dow-Jones-Industrial-Average-History-Chart-1981-to-1990.jpg" loading="lazy" decoding="async"></a></p>
+<p><a href="/wp-content/uploads/2016/03/Dow-Jones-Industrial-Average-History-Chart-1981-to-1990.jpg"><img data-chart-anchor="dow-1981" width="2084" height="1697" alt="Dow Jones history from 1981 to 1990" src="/wp-content/uploads/2016/03/Dow-Jones-Industrial-Average-History-Chart-1981-to-1990.jpg" loading="lazy" decoding="async"></a></p>
+<aside class="dow-chart-reading" aria-label="Related research"><strong>Related research</strong> The Dow fell 22.61% on Black Monday and still ended 1987 up 2.26%. <a href="/stock-market-correction-myth-and-reality/">How long have S&amp;P 500 corrections and recoveries lasted?</a></aside>
 <p><strong> Data source:Yahoo Finance</strong></p>
 <p data-dow-when="1987-10-19"><strong>Black Monday October 19, 1987:</strong>  Dow Jones fell 22.61 percent in October 1987.This is the largest one day down in Dow Jones history. The <a href="https://web.archive.org/web/20160929040324/https://en.wikipedia.org/wiki/List_of_largest_daily_changes_in_the_Dow_Jones_Industrial_Average">largest one-day percentage drop</a> occurred on Black Monday; October 19, 1987, when the average fell 22.61%. Dow was down 508 points and market lost $500 billion in a single day.</p>
 <p data-dow-when="1982-08/1987-08"><strong>Bull market from august 1982 to august 1987:</strong> Dow jones was up 250 percent from 1982 to 1987. Stock market moved from 777 points to its peak 2722 points. Total number of trading days is 1,274.  This bull market was fueled by merger, Leveraged buyout, hostile takeout and use of personal computer for the first time. Some companies grew at an exponential rate simply by acquiring other companies without considering the economic consequence of the acquisition.</p>
 <p data-dow-when="1987-01"><strong>Dow Jones index chart closed above 2000 points:</strong> January 1987, Dow Jones index hit 2000 points and closed in 2002 points, first closed above 2000 points.</p>
 <p data-dow-when="1987-07"><strong>Dow hit 2500 :</strong> July 1987 Dow Jones industrial average crossed the historical 2500 points and closed in 2511 points.</p>
-<h2><strong>Dow Jones History Chart from 1991 to 2000:  </strong></h2>
+<h2 id="dow-1991">Dow Jones history chart, 1991–2000</h2>
 <p>This is the decade of bull market in the Dow Jones industrial average history. Original bull market started in 1987 and ended at 2000 and still longest bull market in the Dow Jones history. This   bull market is also known as dot com bubble because of internet technology Company’s incredible growth. Dow Jones chart crossed 5000 points, 10000 points and 11000 points mark during this time.</p>
-<p><a href="/wp-content/uploads/2016/03/Dow-Jones-Industrial-Average-History-Chart-1991-to-2000.jpg"><img alt="Dow Jones history from 1991 to 2000" src="/wp-content/uploads/2016/03/Dow-Jones-Industrial-Average-History-Chart-1991-to-2000.jpg" loading="lazy" decoding="async"></a></p>
+<p><a href="/wp-content/uploads/2016/03/Dow-Jones-Industrial-Average-History-Chart-1991-to-2000.jpg"><img data-chart-anchor="dow-1991" width="1808" height="1455" alt="Dow Jones history from 1991 to 2000" src="/wp-content/uploads/2016/03/Dow-Jones-Industrial-Average-History-Chart-1991-to-2000.jpg" loading="lazy" decoding="async"></a></p>
 <p><strong>Data source:Yahoo Finance</strong></p>
 <p data-dow-when="1991-01/2000-01"><strong>Dow Gained 386 percent:</strong> Dow jones index moved from bottom of 2470.30 points to 11722 points from January 1991 to January 2000 and index gained 386 percent during this time.</p>
 <p data-dow-when="1991-04-17"><strong>Dow reached 3000 level</strong>: April 17 1991, Dow jones industrial first closed above 3000 points.</p>
@@ -201,9 +909,9 @@
 <p data-dow-when="2000-03"><strong>5<sup>th</sup> largest points gain:</strong> On March 2000, Dow jones gained 499 points or 4.93 percentage points in a single day. This is 5th largest point gain in Dow jones history</p>
 <p data-dow-when="1999-05-03"><strong>Dow crossed 11000 level:</strong>  May 3, 1999, the Dow Jones crossed above the 11,000 mark</p>
 <p data-dow-when="2000-04"><strong>7<sup>th</sup> largest points drop:</strong> On April 2000, Dow   was dropped 617.77 points, 5.66 percentage point. This was the 7th largest point drop in Dow Jones history and Dow lost 7.18 percentage point.</p>
-<h2><strong>Dow Jones Chart History from 2001 to 2010:</strong></h2>
+<h2 id="dow-2001">Dow Jones history chart, 2001–2010</h2>
 <p>This 10 years Dow Jones industrial average chart are characterized by great recession of 2008-09 and bull market of 2003-2007<strong>. </strong>During this decade Dow Jones index experienced maximum one day point gain and losing days. Among the top 10 one day point gain in Dow Jones history, Dow has 4 one day point gain during this decade. However,  Dow Jones also has 4  one day  losing days among the largest 10 one day point  losing days in  djia chart. Return from Dow Jones investment on average was 2.27 %.</p>
-<p><a href="/wp-content/uploads/2016/03/Dow-Jones-Chart-2001-2010.jpg"><img alt="Dow Jones history from 2001 to 2010" src="/wp-content/uploads/2016/03/Dow-Jones-Chart-2001-2010.jpg" loading="lazy" decoding="async"></a></p>
+<p><a href="/wp-content/uploads/2016/03/Dow-Jones-Chart-2001-2010.jpg"><img data-chart-anchor="dow-2001" width="1808" height="1455" alt="Dow Jones history from 2001 to 2010" src="/wp-content/uploads/2016/03/Dow-Jones-Chart-2001-2010.jpg" loading="lazy" decoding="async"></a></p>
 <p><strong>Data source:Yahoo Finance</strong></p>
 <h2>Bull market of 2003-2007:</h2>
 <p data-dow-when="2003-03/2007-10">During this 5 years, Dow grew at 10.11% rate that is 2.25 % more than the average return of Dow Jones. This bull market started on March 2003 and topped October 2007. Low and high of points of this bull market are 7524 and 14164. Some major events of this bull markets are:</p>
@@ -222,15 +930,17 @@
 <h2>Great recession of 2008-09:</h2>
 <p data-dow-when="2008/2009">Dow Jones index chart lost 54 % of its total value from 2007 peak to 2009 bottom. Dow lost 34 % of its value in 2008 only. This is the second largest yearly value lose in Dow Jones index and largest yearly loss after 1931.</p>
 <h3>September, 2001:</h3>
-<p data-dow-when="2001-09-17">Dow jones industrial average chart lost 684.81 points or 7 .1 percent in September 17, 2001. This is the third largest one day point drop in Dow Jones history. This was the first trading day after September 11 2001 attack which is known as <a href="https://web.archive.org/web/20160929040324/http://(https//en.wikipedia.org/wiki/September_11)">9/11</a>. Index lost 14.3 % in one week because of that event.</p>
+<p data-dow-when="2001-09-17">Dow jones industrial average chart lost 684.81 points or 7 .1 percent in September 17, 2001. This is the third largest one day point drop in Dow Jones history. This was the first trading day after September 11 2001 attack which is known as 9/11. Index lost 14.3 % in one week because of that event.</p>
 <h3>Dow Jones largest one day point loss (777 point):</h3>
+<aside class="dow-chart-reading"><strong>Correction</strong> The 777-point fall was on September 29, 2008. The archived text below gives the year as 2009.</aside>
 <p data-dow-when="2008-09-29">Dow Jones industrial average lost 777 points in September 29, <span data-dow-year-fix="2008">2009</span>.  Dow jones index came down from 11143 to 10365 points that day. This is the largest point loss in a single day in stock market history. Dow jones chart lost its 6.98 % value that day.  Dow Jones index plunged  as a $700 billion financial rescue plan  was rejected by US House of Representatives.</p>
 <h3>Dow Jones 2<sup>nd</sup> largest one day point loss (733 points):</h3>
 <p data-dow-when="2008-10-15">Dow jones index suffered its 2<sup>nd</sup> largest one day point loss in October 15 2008 and lost 733 points in a single day.  Index lost 2254 points or 21 % of its value   just 15 day from October 1 to October 10.</p>
 <h3><strong>Dow Jones index chart  Bottom point</strong>:</h3>
 <p data-dow-when="2009-03-09">On March 9, 2009 Dow Jones index chart closed at a 6,547.05 (a new twelve-year low) and Index had lost 20% of its value in only six weeks. Investors were scared and tried to get out of the market. As a result , we see  huge volume in the monthly Dow Jones chart because of large  selling and buying  in the market. Volume on   Dow Jones industrial  chart was extremely high from September 2008 to march 2009. In march 2009, Dow Jones monthly Volume was over 10 billion. This is also the largest volume in single month in Dow Jones history.</p>
 </section><section class="archive-page" id="original-page-4"><p class="archive-note">Original archived article — page 4 of 4</p>
-<h2><strong>Dow Jones Chart History from 2011 to 2015:</strong></h2>
+<h2 id="dow-2011">Dow Jones history chart, 2011–2015</h2>
+<p><a href="/wp-content/uploads/2016/03/Dow-jones-Chart-2011-to-2015.jpg">View the original 2011–2015 chart</a></p>
 <p>Dow Jones industrial average chart during this 5 year period is characterized by strong bull market and one market correction. This is the second longest bull market in  Dow Jones history. Dow Jones index last 5 year average return was 8.91 %. In 2013 Dow Jones  return was 26.49 %. This was the best return after 2000 in a single year. Dow Jones also faced  one correction during this period and Dow  was down 14.45% during this correction.</p>
 <div class="td-g-rec td-g-rec-id-content_inline">
 
@@ -257,7 +967,7 @@
 <h3><strong> </strong>Fed Interest rate increase:</h3>
 <p data-dow-when="2015-12">Fed increased the interest rate to .25%, first rate increase after 7 years.</p>
 <h2><strong>Dow Jones Index Chart History 2016:</strong></h2>
-<figure class="aligncenter tni-original-2016 wp-caption" id="dow-original-2011-2016" style="display:block;box-sizing:border-box;width:100%;max-width:760px;margin:28px auto;overflow:visible;"><img alt="Dow Jones history from 2011 to 2016" src="/wp-content/uploads/2016/11/Dow-Jones-Inustrial-Average-Chart-2011-2016.com_.png" loading="lazy" decoding="async"><figcaption class="wp-caption-text">Original updated Dow Jones history chart, 2011–2016</figcaption></figure><br/><h3>2<sup>nd</sup> time correction Zone:</h3>
+<figure class="aligncenter tni-original-2016 wp-caption" id="dow-original-2011-2016" style="display:block;box-sizing:border-box;width:100%;max-width:760px;margin:28px auto;overflow:visible;"><img width="736" height="587" alt="Dow Jones history from 2011 to 2016" src="/wp-content/uploads/2016/11/Dow-Jones-Inustrial-Average-Chart-2011-2016.com_.png" loading="lazy" decoding="async"><figcaption class="wp-caption-text">Original updated Dow Jones history chart, 2011–2016</figcaption></figure><br/><h3>2<sup>nd</sup> time correction Zone:</h3>
 <p data-dow-when="2016-01/2016-02">Dow Jones entered into correction zone second time after Dow closed at 16346 at January 8 2016. Dow Jones chart reached its lowest point at 15660 points and lost 14.48% index value from its 52 week high. Even though market experts was assuming that Dow jones may enter into bear market from the correction territory. However, Dow avoid the bear market   through short rally leaded by s&amp;p 500 index.</p>
 <h3>Dow Jones recent rally:</h3>
 <p data-dow-when="2016-02-11/2016-04-20">Dow Jones index rallied 15.55% from February 11, 2016 to April 20 2016. This is one of the quickest rally in Dow Jones history.  Dow Jones not only overcome the correction zone, but also crossed last peak of November 2015. Dow Jones highest closed was 18096 at April 20 2016 before pull back.</p>
@@ -313,7 +1023,9 @@
   ["2022-01-04", "2022-09-30", "bear", "2022 sell-off"],
   ["2022-09-30", "2024-12-04", "bull", "2022–24 rally"],
   ["2024-12-04", "2025-04-08", "correction", "Spring correction"],
-  ["2025-04-08", "2026-08-05", "bull", "Road to 50,000"],
+  ["2025-04-08", "2026-02-10", "bull", "Road to 50,000"],
+  ["2026-02-10", "2026-03-27", "correction", "2026 spring correction"],
+  ["2026-03-27", "2026-08-05", "bull", "Rally to the August record"],
   ["2026-08-05", "2026-12-15", "correction", "2026 correction"]
 ]
 </script>
@@ -554,6 +1266,12 @@
     "description": "Positive vaccine trial news accelerated the rotation toward reopening-sensitive sectors."
   },
   {
+    "date": "2021-07-23",
+    "title": "Dow 35,000",
+    "category": "Market milestone",
+    "description": "The first close above 35,000 came at 35,061.55."
+  },
+  {
     "date": "2021-11-08",
     "title": "Reopening and inflation",
     "category": "Expansion",
@@ -602,6 +1320,12 @@
     "description": "The Federal Reserve began easing after a prolonged tightening cycle."
   },
   {
+    "date": "2024-12-04",
+    "title": "Dow 45,000",
+    "category": "Market peak",
+    "description": "The Dow closed at 45,014.04, its last record before the 2025 spring sell-off."
+  },
+  {
     "date": "2025-04-03",
     "title": "Tariff-driven volatility",
     "category": "Trade policy",
@@ -614,10 +1338,34 @@
     "description": "The Dow closed at 37,645.59, more than 16% below its December 2024 record."
   },
   {
+    "date": "2025-08-22",
+    "title": "The Dow regains its December high",
+    "category": "Market milestone",
+    "description": "The Dow closed at 45,631.74, ending a 261-day wait for a record."
+  },
+  {
     "date": "2026-02-06",
     "title": "Dow closes above 50,000",
     "category": "Market milestone",
     "description": "The Dow recorded its first close above 50,000."
+  },
+  {
+    "date": "2026-02-10",
+    "title": "February record",
+    "category": "Market peak",
+    "description": "The Dow closed at 50,188.14, its peak before the March correction."
+  },
+  {
+    "date": "2026-03-27",
+    "title": "Spring correction",
+    "category": "Market correction",
+    "description": "At 45,166.64, the Dow was 10.01% below its February high."
+  },
+  {
+    "date": "2026-05-21",
+    "title": "Back above the February peak",
+    "category": "Market milestone",
+    "description": "The Dow closed at 50,285.66, 100 calendar days after its previous record."
   },
   {
     "date": "2026-08-05",
@@ -648,6 +1396,12 @@
     "title": "Lowest close since April 7",
     "category": "Market correction",
     "description": "The Dow fell 786.04 points (1.62%) to 47,713.51, a new closing low for the correction. It finished 12.21% below the August 5 record and down 0.73% for the year."
+  },
+  {
+    "date": "2026-12-24",
+    "title": "A partial recovery",
+    "category": "Market milestone",
+    "description": "The Dow closed at 50,539.15, regaining 42.58% of the points lost between August 5 and December 15."
   }
 ]
 </script>

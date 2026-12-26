@@ -4,14 +4,21 @@ import { kamalResearchAuthor } from '../research/author'
 import article from 'virtual:dow-history'
 import '../components/home/SiteSearch.css'
 import './DowHistoricalArticle.css'
+import './DowStory.css'
 
 const path = '/100-years-dow-jones-industrial-average-djia-events-history-chart/'
-const title = 'Dow Jones 100-Year Chart & Yearly Returns, 1920–' + article.year
+const title = 'Dow Jones Historical Data & 100-Year Chart (1920–' + article.year + ')'
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: title,
+  description: article.description,
+  inLanguage: 'en-US',
+  isAccessibleForFree: true,
+  about: { '@type':'Thing', name:'Dow Jones Industrial Average' },
   mainEntityOfPage: 'https://tradingninvestment.com' + path,
+  image: ['https://tradingninvestment.com/images/social/dow-jones-full-history.png', 'https://tradingninvestment.com' + path + 'annotated-timeline.png',
+    'https://tradingninvestment.com/wp-content/uploads/2016/03/Dow-Jones-History-1920-to-1940.jpg'],
   datePublished: '2026-10-14',
   dateModified: article.last,
   author: { '@type':'Person', name:kamalResearchAuthor.name, url:'https://tradingninvestment.com' + kamalResearchAuthor.url },
@@ -36,6 +43,8 @@ export default function DowHistoricalArticle() {
     const start = requestAnimationFrame(() => {
       loadChartScript('chart-sharing.js')
         .then(() => loadChartScript('history.js'))
+        .then(() => import('../research/dow-history/controls.mjs'))
+        .then(({startStudy}) => startStudy())
         .catch(error => {
           console.error('Dow chart initialization failed',error)
           setFailed(true)
@@ -48,21 +57,9 @@ export default function DowHistoricalArticle() {
       <link rel="stylesheet" href={path + 'history.css'} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}} />
       <article>
-        <header className="intro">
-          <div className="kicker">Market history <span>/</span> DJIA</div>
-          <h1>Dow Jones history chart <span>1920–{article.year}</span></h1>
-          <p className="dow-byline">
-            By <a href={kamalResearchAuthor.url} rel="author">{kamalResearchAuthor.name}</a>
-            <span>Market data through <time dateTime={article.last}>{article.stamp}</time></span>
-          </p>
-          <p className="dow-intro">The Dow lost 22.61% on Black Monday and still finished 1987 up 2.26%. Choose a period to see the daily path, then switch to yearly returns to see how the year ended.</p>
-          <nav className="dow-links" aria-label="Dow Jones research">
-            <a href="#interactive-dow">Interactive chart</a>
-            <a href="#annual">Yearly returns</a>
-            <a href="#pullback">2026 correction</a>
-            <a href="#decade">Market events</a>
-            <a href="#original-research">2016 archive</a>
-          </nav>
+        <header className="intro dow-opening">
+          <h1>Dow Jones 100-year chart <span>1920–{article.year}</span></h1>
+          <div className="dow-jump" dangerouslySetInnerHTML={{__html:article.jump}} />
         </header>
         {failed && <p role="alert">The interactive chart could not load. <a href="#annual">View the yearly table</a> or <button onClick={() => location.reload()}>reload the page</button>.</p>}
         {/* Audited local article markup, closing data and accessible annual table. */}

@@ -1,8 +1,30 @@
+import { kamalResearchAuthor } from '../src/research/author.ts'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { renderStudy } from '../src/research/dow-history/edition.mjs'
 import type { Plugin } from 'vite'
+import { dowArchiveLinks, dowPath } from '../src/dowArchive.ts'
+import { writeDowImageSizes } from './dow-archive-images.ts'
+import { blackMondayChart, decadeImages, pandemicRecoveryChart, recentDecline } from './dow-story.ts'
 
-const route = '/100-years-dow-jones-industrial-average-djia-events-history-chart'
+const summary = 'The Dow fell 89% after the 1929 crash. Explore 100 years of interactive charts, historical prices, yearly returns, market crashes and recovery times.'
+const route = dowPath.slice(0,-1)
+
+// The static host serves directory indexes. The instant refresh also works
+// without JavaScript. Keep the published article as the single canonical URL.
+export function dowRedirect(slug: string) {
+  const anchor = dowArchiveLinks.get(slug)
+  if (!anchor) return
+  const target = dowPath + '#' + anchor
+  return `<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dow Jones history chart archive | TradingNInvestment</title>
+  <link rel="canonical" href="https://tradingninvestment.com${dowPath}">
+  <meta http-equiv="refresh" content="0; url=${target}">
+</head><body><a href="${target}">View the original Dow Jones chart</a></body></html>`
+}
 const day = 86_400_000
 const number = (n: number) => n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})
 
@@ -60,6 +82,11 @@ export function renderHistory(html: string, csv: string) {
     `<td class="${pct >= 0 ? 'gain' : 'loss'}">${pct > 0 ? '+' : ''}${number(pct)}%</td></tr>`
   ).join('\n')
   return html.replaceAll('{{year}}', String(last.year)).replaceAll('{{stamp}}', stamp)
+    .replace('{{last}}',last.date).replace('{{authorUrl}}',kamalResearchAuthor.url).replace('{{authorName}}',kamalResearchAuthor.name)
+    .replace('{{blackMonday}}', () => blackMondayChart(points))
+    .replace('{{pandemicRecovery}}', () => pandemicRecoveryChart(points))
+    .replace(/{{decline:(\d{4}-\d{2}-\d{2}):(\d{4}-\d{2}-\d{2})}}/g,
+      (_,start,end) => recentDecline(points,start,end))
     .replace('{{series}}', JSON.stringify(points)).replace('{{rows}}', table)
 }
 
@@ -67,6 +94,8 @@ export function renderHistory(html: string, csv: string) {
 // archived illustrations are never loaded by a third-party chart embed.
 export function embedHistory(page: string) {
   const main = page.slice(page.indexOf('<section class="explorer"'),page.indexOf('  <details class="fold" id="method">'))
+    .replace(/<div class="dow-guide">[\s\S]*?(?=<div class="scope">)/, '')
+    .replace(/<section id="range-events"[\s\S]*?<!-- end visual story -->[\s\S]*?<\/section>/, '')
   const data = page.slice(page.indexOf('<script type="application/json" id="sessions">'),page.length)
   return `<!doctype html>
 <html lang="en" data-chart-only>
@@ -96,6 +125,9 @@ export function dowHistory(): Plugin {
   function files() {
     return [resolve(root,'src/research/dow-history/article.html'),resolve(root,'src/data/market/dow/daily.csv')]
   }
+  function studyFiles() {
+    return decadeImages(historyData(readFileSync(files()[1],'utf8')).points, readFileSync(resolve(root,'public/favicon.svg'),'utf8'))
+  }
   function article() {
     const [source, data] = files().map(path => readFileSync(path,'utf8'))
     const last = data.trim().split('\n').at(-1)!.slice(0,10)
@@ -112,25 +144,49 @@ export function dowHistory(): Plugin {
     load(id, options) {
       if (id !== moduleId) return
       for (const file of files()) this.addWatchFile(file)
-      const {markup, ...dates} = article()
+      const {markup: base, ...dates} = article()
+      const {markup, jump} = renderStudy(base)
       // Production hydrates the server-rendered table and daily series already
       // in the article. Avoid shipping the archive again in a JavaScript chunk.
       const body = production && !options?.ssr
         ? "document.getElementById('dow-content').innerHTML"
         : JSON.stringify(markup)
-      return `export default {...${JSON.stringify(dates)}, markup:${body}}`
+      return `export default {...${JSON.stringify({...dates, jump, description: summary})}, markup:${body}}`
     },
     configureServer(server) {
       server.middlewares.use((req,res,next) => {
+        const pathname = (req.url || '').split('?')[0]
+        if (pathname.startsWith(dowPath+'dow-') && /\.svg$/.test(pathname)) {
+          const file = studyFiles().get(pathname.slice(dowPath.length))
+          if (file) {
+            res.setHeader('Content-Type','image/svg+xml')
+            res.end(file)
+            return
+          }
+        }
+        const redirect = pathname.startsWith(dowPath) && dowRedirect(pathname.slice(dowPath.length).replace(/\/$/, ''))
+        if (redirect) {
+          res.setHeader('Content-Type','text/html; charset=utf-8')
+          return res.end(redirect)
+        }
         if ((req.url || '').split('?')[0] !== route + '/embed/chart.html') return next()
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
         res.end(embedHistory(article().markup))
       })
     },
-    writeBundle({dir}) {
+    async writeBundle({dir}) {
       if (!dir || this.environment.name !== 'client') return
+      await writeDowImageSizes(root, dir)
       const {markup,year} = article()
       const base = resolve(dir, '.' + route)
+      mkdirSync(base, {recursive:true})
+      for (const [name, body] of studyFiles()) writeFileSync(resolve(base,name),body)
+      for (const [slug, anchor] of dowArchiveLinks) {
+        if (!markup.includes(`id="${anchor}"`)) throw Error('Missing Dow archive destination ' + anchor)
+        const folder = resolve(base, slug)
+        mkdirSync(folder, { recursive: true })
+        writeFileSync(resolve(folder, 'index.html'), dowRedirect(slug)!)
+      }
       mkdirSync(resolve(base,'embed'), {recursive:true})
       writeFileSync(resolve(base,'embed/chart.html'), embedHistory(markup))
       // Supply metadata and the Vite application entry. The standard research
@@ -140,8 +196,8 @@ export function dowHistory(): Plugin {
       if (!assets?.some(tag => tag.includes('type="module"'))) throw Error('Missing TNI application entry')
       const tracking = home.match(/<script id="tni-analytics">[^]*?<\/script>/)?.[0]
       if (!tracking) throw Error('Missing production-only analytics snippet')
-      const title = `Dow Jones 100-Year Chart &amp; Yearly Returns, 1920–${year}`
-      const description = 'Explore more than 100 years of Dow Jones history since 1920. Switch between the daily chart and yearly returns to trace stock market crashes and recoveries.'
+      const title = `Dow Jones Historical Data &amp; 100-Year Chart (1920–${year})`
+      const description = summary
       const canonical = 'https://tradingninvestment.com' + route + '/'
       const head = `<!doctype html>
 <html lang="en">
@@ -152,10 +208,19 @@ export function dowHistory(): Plugin {
   <title>${title}</title>
   <meta name="description" content="${description}">
   <link rel="canonical" href="${canonical}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="TradingNInvestment">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:type" content="article">
   <meta property="og:title" content="${title}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:description" content="${description}">
+  <meta property="og:image" content="https://tradingninvestment.com/images/social/dow-jones-full-history.png">
+  <meta property="og:image:alt" content="Dow Jones Industrial Average chart with market events from 1920 to 2026">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tradingninvestment.com/images/social/dow-jones-full-history.png">
+  <meta name="twitter:image:alt" content="Dow Jones Industrial Average closing levels and major market events, 1920–2026">
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
   ${assets.join('\n  ')}

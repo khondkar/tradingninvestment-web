@@ -19,10 +19,9 @@ try {
   const { rollingSocial } = await vite.ssrLoadModule('/src/research/market-returns/rollingSocial.ts')
   await renderCard('/average-stock-market-return/', rollingSocial())
 
-  const { dowHistoryCard } = await vite.ssrLoadModule('/scripts/dow-history-card.ts')
-  const csv = fs.readFileSync(path.join(root, 'src/data/market/dow/daily.csv'), 'utf8')
-  const template = fs.readFileSync(path.join(root, 'src/research/dow-history/article.html'), 'utf8')
-  await renderCard('/100-years-dow-jones-industrial-average-djia-events-history-chart/', dowHistoryCard(csv, template))
+  // Keep the established Dow image byte-for-byte at its historical URL.
+  const dowImage = localImage(path.join(root,'public'), settings['/100-years-dow-jones-industrial-average-djia-events-history-chart/'].image)
+  fs.copyFileSync(path.join(root,'src/research/dow-history/dow-jones-full-history.png'), dowImage)
 
   const { nasdaqDistributionCard } = await vite.ssrLoadModule('/scripts/nasdaq-distribution-card.ts')
   const nasdaq = JSON.parse(fs.readFileSync(path.join(root, 'src/data/charts/nasdaqAnnualReturns.json'), 'utf8'))
