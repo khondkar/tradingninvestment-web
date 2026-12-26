@@ -139,7 +139,7 @@ export function dowStress(raw){
   function replay(){
     const L=eras[3],R=eras[5]
     return `<section class="vr" id="dow-replay" aria-labelledby="vr-title">
-      <div class="vr-header"><div class="vs-overline"><img alt="" width="25" height="25" src="/favicon.svg">TradingNInvestment <i></i> Dow replay</div><div class="vr-tabs"><button type="button" data-view-mode="single" aria-pressed="true">Worst day</button><button type="button" data-view-mode="replay" aria-pressed="false">20-day replay</button></div></div>
+      <div class="vr-header"><div class="vs-overline"><img alt="" aria-hidden="true" width="25" height="25" src="/favicon.svg">TradingNInvestment <i></i> Dow replay</div><div class="vr-tabs"><button type="button" data-view-mode="single" aria-pressed="true">Worst day</button><button type="button" data-view-mode="replay" aria-pressed="false">20-day replay</button></div></div>
       <h2 id="vr-title">508 points hurt more than 2,997.</h2>
       <div id="vr-deck">Start with $10,000 at the close before each period’s worst day by percentage.</div>
       <div class="vr-compare">${[L,R].map((p,i)=>`<div class="vr-side"><label><span>Period ${i+1}</span><select aria-label="Period ${i+1}" id="vr-${i}">${options(i?5:3)}</select></label><div class="vr-content">${side(p,i,true,20)}</div></div>`).join('')}</div>
