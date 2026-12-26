@@ -123,8 +123,10 @@ export default function CustomBacktest({symbol,active,indexSeries}:Props){
     {info&&<>
       <div className="cb-work">
         <div className="cb-holdings">
+          <div style={symbol==='MMM'?undefined:{display:'contents'}} data-tni-chart={symbol==='MMM'?'Custom allocation · '+positions.map(p=>p.ticker+' '+p.weight+'%').join(' · '):undefined}>
           <div className="cb-head"><b>Holdings</b><output className={validSum?'':'cb-invalid'}>{Number(weights.toFixed(4))}% allocated</output></div>
           <div className="cb-bar" aria-hidden="true">{positions.map((p,i)=><i key={i} style={{width:Math.max(0,+p.weight)+'%'}}/>)}</div>
+          </div>
           {positions.map(({ticker,weight},i)=>
             <div className="cb-row" key={i}>
               <select aria-label={'Holding '+(i+1)} value={ticker} onChange={e=>edit(i,{ticker:e.target.value})}>

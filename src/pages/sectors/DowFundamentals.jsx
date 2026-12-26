@@ -20,7 +20,7 @@ function ValuationSnapshot({profile, valuation, csv}){
    </a>
   </div>
   <div className="dv-time">Dec 24, 2026 · {time} ET <span>Intraday</span></div>
-  <div className="dv-sheet">
+  <div className="dv-sheet" data-tni-chart={symbol==='MMM'?'3M earnings and valuation · Dec 24, 2026 · '+time+' ET':undefined}>
    <div className="dv-multiples">
     <h3>Price to earnings</h3>
     <div className="dv-bars">
@@ -43,8 +43,8 @@ function ValuationSnapshot({profile, valuation, csv}){
   </div>
   <details className="dv-guide">
    <summary>How to read these numbers<svg aria-hidden="true" viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m3 6 5 5 5-5"/></svg></summary>
-   <table className="dv-explain" aria-label="AXP valuation definitions"><tbody>
-    <tr><th scope="row">Price to earnings (P/E)</th><td>At the same share price, AXP costs ${trailing.toFixed(2)} per $1 of earnings over the past year and ${forward.toFixed(2)} per $1 of expected earnings. The lower forward multiple reflects higher expected earnings.</td></tr>
+   <table className="dv-explain" aria-label={symbol+' valuation definitions'}><tbody>
+    <tr><th scope="row">Price to earnings (P/E)</th><td>At the same share price, {symbol} costs ${trailing.toFixed(2)} per $1 of earnings over the past year and ${forward.toFixed(2)} per $1 of expected earnings. The lower forward multiple reflects higher expected earnings.</td></tr>
     <tr><th scope="row">Earnings per share (EPS)</th><td>{valuation[4][1]} is the amount earned per share over the last four quarters. The three-year growth rate is an annual forecast and can change.</td></tr>
     <tr><th scope="row">Price / book (P/B)</th><td>At {valuation[1][1]}, investors paid ${values[1]} per $1 of shareholders’ equity.</td></tr>
    </tbody></table>
@@ -64,7 +64,7 @@ const valuation=[
 ].map(([label,definition],i)=>[label,values[i]==='n/a'?'N/A':values[i]+(i<3?'×':''),definition])
 
 const csv='data:text/csv;charset=utf-8,'+encodeURIComponent('Metric,Value,Definition\n'+valuation.map(row=>row.map(v=>'"'+v+'"').join(',')).join('\n'))
-if(symbol==='AXP' && Number(values[0])>0 && Number(values[2])>0 && values[1]!=='n/a'){
+if(['AXP','MMM'].includes(symbol) && Number(values[0])>0 && Number(values[2])>0 && values[1]!=='n/a'){
  return <ValuationSnapshot profile={profile} valuation={valuation} csv={csv}/>
 }
 return <section id={key+'-fundamentals'} className="tq-content">

@@ -1,4 +1,4 @@
-import {sectors,dowStocks} from '../pages/sectors/catalog'
+import {sectors,dowCards} from '../pages/sectors/catalog'
 import xlf from '../pages/xlf/publication.json'
 import { isArticlePublic } from './articleVisibility'
 import { getHomepagePlacement, getPublicationImage, type HomepagePlacement } from './publication'
@@ -34,7 +34,7 @@ export const researchItems: ResearchItem[] = ([
     categories: ['etf', 'sp500', 'comparison', 'drawdowns'], kind: 'article',
     topics: ['risk', 'comparisons'],
   },
-  ...dowStocks.map((stock):ResearchItem=>({
+  ...dowCards.map((stock):ResearchItem=>({
     ...stock, categories:['stock','djia','sp500','comparison','drawdowns'], kind:'article',topics:['risk','comparisons']
   })),
   ...sectors.map((fund):ResearchItem=>({

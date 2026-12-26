@@ -65,7 +65,7 @@ function PricePanel({series,children,showAll,detailed}:{detailed:boolean,series:
       </a>
     </div>
     <div className="ap-grid">
-      <div className="ap-chart">
+      <div className="ap-chart" data-tni-chart={symbol==='MMM'?'3M closing prices · '+day(points[0][0])+' to '+day(points[points.length-1][0]):undefined}>
         <div className="ap-caption">
           {detailed?<span>{cursor===null?(selected.label==='All'?'Price return since '+day(points[0][0]):selected.label+' price return'):day(date)}</span>:<span>{day(points[0][0])} – {day(date)}</span>}
           <b>{(!detailed||cursor!==null)&&value(price)} <span className={hue(delta)}>{percent(delta)}</span></b>

@@ -26,7 +26,7 @@ try {
  }))
  for(const {publication,charts:{mc},stock,indexFund} of [...sectorEntries,...stockEntries,...indexEntries]){
   const {title,seoTitle=title,seoDescription:description=publication.description,path:route,image:cover,publishedAt,symbol,name,imageAlt}=publication
-  const key=symbol.toLowerCase(),image=origin+cover
+  const key=symbol.toLowerCase(),card=publication.card,image=origin+(card?.image??cover)
   await prepareApp(route)
   const markup = renderToString(React.createElement(App, { pathname: route }))
   const anchor=key+'-fundamentals'
@@ -43,9 +43,9 @@ try {
   const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
   let html = template.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escape(seoTitle)}</title>`)
   for (const [attribute, name, content] of [
-    ['name', 'description', description], ['property', 'og:title', publication.socialTitle ?? seoTitle], ['property', 'og:description', description],
-    ['property', 'og:url', origin + route], ['property', 'og:type', 'article'], ['property', 'og:image', image], ['property', 'og:image:alt', imageAlt],
-    ['name', 'twitter:title', publication.socialTitle ?? seoTitle], ['name', 'twitter:description', description], ['name', 'twitter:image', image],
+    ['name', 'description', description], ['property', 'og:title', card?.title ?? publication.socialTitle ?? seoTitle], ['property', 'og:description', card?.description ?? description],
+    ['property', 'og:url', origin + route], ['property', 'og:type', 'article'], ['property', 'og:image', image], ['property', 'og:image:alt', card?.imageAlt ?? imageAlt],
+    ['name', 'twitter:title', card?.title ?? publication.socialTitle ?? seoTitle], ['name', 'twitter:description', card?.description ?? description], ['name', 'twitter:image', image],
   ]) {
     const pattern = new RegExp(`<meta\\s+${attribute}="${name}"\\s+content="[^"]*"\\s*/?>`)
     if (!pattern.test(html)) throw new Error(`Missing metadata ${name}`)
@@ -67,6 +67,10 @@ try {
             description:indexFund?'Benchmark, expense ratio, assets, portfolio size, trailing and forward P/E.':stock?'Forward and trailing P/E, price to book, EPS and three-year estimated EPS growth.':'Forward P/E, price to book, P/E and estimated 3–5 year EPS growth compared with SPY.',
             citation:indexFund?[publication.issuer,'https://stockanalysis.com/etf/'+key+'/']:stock?['https://stockanalysis.com/stocks/'+key+'/statistics/']:[fund.source,'https://stockanalysis.com/etf/'+key+'/']}],
     about:stock?{'@type':'Corporation',name,tickerSymbol:symbol}:{'@type':'InvestmentFund',name:indexFund?name:'State Street '+name,alternateName:symbol}
+  }
+  if(symbol==='MMM'){
+    for (const id of ['mmm-spinoff','mmm-methodology']) if(!markup.includes('id="'+id+'"')) throw Error('Missing 3M research section '+id)
+    schema.hasPart.push(researchChartImage(publisher,'/images/research/mmm-dividend-cut.png','3M dividends after the Solventum spinoff',card.imageAlt,1200,710))
   }
   if(Object.hasOwn(studyFunds,key)){
     for(const {id,title,description} of chartSections(symbol)){

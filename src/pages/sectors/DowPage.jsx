@@ -1,4 +1,6 @@
 import './dow.css'
+import MmmDividendStory from './MmmDividendStory.jsx'
+import MmmMethodology from './MmmMethodology.jsx'
 import {createInvestment} from './Investment.jsx'
 import {annualReturns, inflationAdjusted, investorYears} from './investment.mjs'
 import sp500 from '../../data/charts/sp500AnnualReturns.json'
@@ -107,7 +109,7 @@ function Curve({records,keys,labels,loss=false,amount=10000}){
  const W=compact?445:875,L=compact?76:88,R=W-15,B=compact?219:276
  const x=i=>L+i*(R-L)/(records.length-1),y=n=>18+(B-18)*(max-n)/(max-min),label=v=>loss?fmt(v,1)+'%':cash(v,amount%1||amount<100?2:0)
  const paths=useMemo(()=>lines.map(row=>row.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')),[lines,compact])
- return <div className="curve"><div className="readout"><strong>{date(records[idx].date)}</strong>{keys.map((k,i)=><span style={{color:palette[i]}} key={k}>{labels[i]} <b>{label(lines[i][idx])}</b></span>)}</div>
+ return <div className="curve" data-tni-chart={symbol==='MMM'?labels.join(' vs. ')+(loss?' · Drawdowns':' · Growth of '+cash(amount,amount%1?2:0))+' · '+records[0].date+' to '+records.at(-1).date:undefined}><div className="readout"><strong>{date(records[idx].date)}</strong>{keys.map((k,i)=><span style={{color:palette[i]}} key={k}>{labels[i]} <b>{label(lines[i][idx])}</b></span>)}</div>
  <svg role="img" aria-label={labels.join(' and ')+(loss?' daily drawdowns':' growth of '+cash(amount,amount%1?2:0))} viewBox={'0 0 '+W+' '+(B+40)} onPointerLeave={e=>{if(e.pointerType==='mouse')pick(null)}} onPointerMove={e=>{let b=e.currentTarget.getBoundingClientRect();pick(Math.round(Math.max(0,Math.min(1,((e.clientX-b.left)/b.width*W-L)/(R-L)))*(records.length-1)))}}>
  {[0,.25,.5,.75,1].map(f=>{let n=min+(max-min)*f;return <g key={f}><text x={L-9} y={y(n)+5} fontSize="15" textAnchor="end" fill="#425969">{!loss&&Math.abs(n)>99999?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:1}).format(n):label(n)}</text><line x1={L} x2={R} y1={y(n)} y2={y(n)} stroke="#dfd8c7"/></g>})}
  {!loss&&<line x1={L} x2={R} y1={y(amount)} y2={y(amount)} stroke="#507281" strokeDasharray="4 5"/>}
@@ -174,7 +176,7 @@ function Research({plain}){
  <ChartEmbedAction asset={symbol} chart="study"/>
   <p>On {date(study.total)}, reinvesting distributions brought the position back to <strong>{cash(study.totalAtBreakEven)}</strong>. The original shares alone were worth {cash(study.priceBalance)}. The share price first regained its previous high on {date(study.price)}, {fmt(study.lag,0)} {unit} later.</p>
   <p>This was the deepest completed decline from a total-return high in the sample for which the share price also recovered on a later date. The price line excludes cash dividends. Both series use adjusted historical share units and omit taxes and trading costs.</p>
- <div className="xbuttons">{!plain&&<a className="xb" href={'#'+key+'-crisis-test'} onClick={()=>window.dispatchEvent(new Event('show-crisis'))}>Test your purchase date →</a>}<a download={symbol+'-recovery.png'} href={crisisImage}>Download chart ↓</a></div>
+ <div className="xbuttons">{!plain&&<a className="xb" href={'#'+key+'-crisis-test'} onClick={()=>window.dispatchEvent(new Event('show-crisis'))}>Test your purchase date →</a>}<a download={symbol+'-recovery.png'} href={crisisImage}>{symbol==='MMM'?'Download PNG ↓':'Download chart ↓'}</a></div>
  <h2>How often did {symbol} beat SPY over {windowYears} years?</h2>
  <p>{symbol} beat SPY in {wins} of {sorted.length} complete calendar years from {firstComparison} through 2025. Across {windowYears}-year periods ending each December from {firstComparison+windowYears-1} through 2025, {symbol} finished ahead in <b>{maxGap} of {windowWins.length}</b>.</p>
  <p>With dividends reinvested, $10,000 at the end of {firstComparison-1} became <strong>{cash(end)} in {symbol}</strong> versus <strong>{cash(spyEnd)} in SPY</strong> at the end of 2025. In December {firstComparison-1} purchasing power, the {symbol} balance was worth {cash(end*cpi[(firstComparison-1)+'-12']/cpi['2025-12'])}.</p>
@@ -184,11 +186,11 @@ function Research({plain}){
  <h2>{symbol} questions and data</h2>
   <details><summary>How much exposure to {symbol} does {peers[1]} provide?</summary><p>On {date(sectorHolding.date)}, {symbol} accounted for {fmt(sectorHolding.weight)}% of <a href={sectorHolding.source}>{sectorHolding.ticker}</a>. That corresponds to {cash(100*sectorHolding.weight,2)} for every $10,000 held in the ETF. <a href={'#'+key+'-holdings'}>Try another investment amount →</a></p></details>
  <details><summary>Why do the risk and drawdown tabs give different losses?</summary><p>Risk uses reinvested distributions over your chosen interval. Drawdown follows split-adjusted prices from their prior closing highs, even when that high was before the selected chart window.</p></details>
- <details><summary>What does the investment calculator assume?</summary><p>The calculator follows {symbol} and SPY on shared dates with distributions reinvested. The crisis test also shows what the original shares were worth without dividend cash. Both omit personal taxes and transaction costs.</p></details>
- <details><summary>What period and data sources are used?</summary>
+ <details><summary>What does the investment calculator assume?</summary><p>{symbol==='MMM'?'Choose price, reinvested dividends or inflation-adjusted total return for a single investment. The SPY comparison uses reinvested distributions on shared dates.':<>The calculator follows {symbol} and SPY on shared dates with distributions reinvested.</>} The crisis test also shows what the original shares were worth without dividend cash. Both omit personal taxes and transaction costs.</p></details>
+ {symbol==='MMM'?<MmmMethodology {...{data,methods,real,date,annualCsv}}/>:<details><summary>What period and data sources are used?</summary>
  <p>Daily {symbol} closes begin {date(fund[0][0])}. Full years start in {startYear}. The final 2026 period ends on December 23, except for real returns, which stop at November 30. Annual returns compare the final trading closes of successive years. Calculations use unrounded returns before display.</p>
   <p>Daily prices come from <a href={prices}>Yahoo Finance</a>, including the <a href="https://github.com/jiaren19/market-data/tree/c19e6875396284f60e4b46f85a9772eea94d6fcd">daily market data archive</a>. We checked the closing price against <a href={'https://stockanalysis.com/stocks/'+key+'/history/'}>Stock Analysis</a>. Price history reflects vendor adjustments for corporate actions. Adjusted closes approximate total returns. They do not track any spun-off shares held separately.</p>
- <p>Other sources include <a href="https://fred.stlouisfed.org/series/CPIAUCNS">CPI-U, unadjusted</a> and <a href="https://fred.stlouisfed.org/series/DGS3MO">three-month Treasury yields</a> via FRED. Past performance does not predict future results.</p></details>
+ <p>Other sources include <a href="https://fred.stlouisfed.org/series/CPIAUCNS">CPI-U, unadjusted</a> and <a href="https://fred.stlouisfed.org/series/DGS3MO">three-month Treasury yields</a> via FRED. Past performance does not predict future results.</p></details>}
   <nav><a href={annualCsv} download={symbol+'-annual-returns.csv'}>Annual data ↓</a><a href={source}>{peers[1]} holdings ↗</a><a href="/spy-return-drawdown-recovery/">SPY research ↗</a><a href={'#'+key+'-return-measures'}>Back to tools ↑</a></nav>
  </section>
 }
@@ -209,7 +211,7 @@ function Board(){
   compare:<Compare key={visits.compare?.visit} period={visits.compare} Curve={Curve} palette={palette} FromCalculator={FromCalculator}/>,risk:<Metrics key={visits.risk?.visit} period={visits.risk}/>,fundamentals:<Fundamentals profile={data.profile}/>,calculator:<PurchaseCalculator data={daily.filter(r=>r.spy)} keys={[key,'spy']} link={'#'+key+'-compare'} action={'Compare '+symbol+' with peers →'}/>,
   drawdown:<IndexDrawdown {...common}/>,recovery:<IndexRecovery {...common}/>
  }
- return <><div className="tq-lab-intro linkbar"><a className="xstudy" href={'#'+key+'-recovery-study'}><strong>{study.peak.slice(0,4)} peak study</strong> Reinvesting dividends brought the recovery forward by {fmt(study.lag,0)} {unit} <span>See chart →</span></a><div><a href={'#'+key+'-custom-backtest'} onClick={()=>window.dispatchEvent(new Event('show-backtest'))}>Backtest a portfolio</a> · <a href={'#'+key+'-trading-lab'}>Trading Lab</a> · <a href="#related-research">Related research</a> · <a href={'#'+key+'-monte-carlo'}>Monte Carlo</a> · <a href={'#'+key+'-calculator'}>Investment calculator</a> · <a href={'#'+key+'-drawdown'}>Drawdowns</a> · <a href={'#'+key+'-chart-data'}>Chart data</a></div></div>
+ return <><div className="tq-lab-intro linkbar">{symbol==='MMM'?<a className="xstudy" href="#mmm-spinoff"><strong>After Solventum</strong> 3M restored just 9.9% of its dividend cut. <span>Check your shares →</span></a>:<a className="xstudy" href={'#'+key+'-recovery-study'}><strong>{study.peak.slice(0,4)} peak study</strong> Reinvesting dividends brought the recovery forward by {fmt(study.lag,0)} {unit} <span>See chart →</span></a>}<div><a href={'#'+key+'-custom-backtest'} onClick={()=>window.dispatchEvent(new Event('show-backtest'))}>Backtest a portfolio</a> · <a href={'#'+key+'-trading-lab'}>Trading Lab</a> · <a href="#related-research">Related research</a> · <a href={'#'+key+'-monte-carlo'}>Monte Carlo</a> · <a href={'#'+key+'-calculator'}>Investment calculator</a> · <a href={'#'+key+'-drawdown'}>Drawdowns</a> · <a href={'#'+key+'-chart-data'}>Chart data</a>{symbol==='MMM'&&<> · <a href="#mmm-methodology">Sources and methodology</a></>}</div></div>
  <ResearchBoard Investment={tab=><Investment spyFrom={SPY[0][0]} explore={(destination,selection)=>explore(tab,destination,selection)}/>} Menu={Menu} symbol={symbol} compare="Add up to four stocks or ETFs" panels={panels} videoCount={0} videos={()=><Payouts dist={data.dist} profile={data.profile}/>}/>
  </>
 }
@@ -239,7 +241,12 @@ function Page(){
  // The initial render keeps the tables, chart images and anchors available without JavaScript.
  const [plain,setPlain]=useState(true)
  useEffect(()=>setPlain(false),[])
- return <main className="tni-annual-page xlf-page dow-board">
+ useEffect(()=>{
+  if(plain||symbol!=='MMM'||location.hash!=='#mmm-methodology')return
+  const id=requestAnimationFrame(()=>document.getElementById('mmm-methodology')?.scrollIntoView({block:'start'}))
+  return ()=>cancelAnimationFrame(id)
+ },[plain])
+ return <main className={'tni-annual-page xlf-page dow-board'+(symbol==='MMM'?' mmm-charts':'')} data-chart-route={symbol==='MMM'?'/'+slug+'/':undefined}>
   <div><article id="article">
    <section style={{marginBottom:30}}>
     <h1 className="tni-sp500-research-title">{title}</h1>
@@ -250,11 +257,13 @@ function Page(){
    </section>
    <div id="board">
     {plain?<nav id={key+'-return-measures'} className="linkbar" aria-label={symbol+' research contents'}>
+      {symbol==='MMM'&&<><a href="#mmm-spinoff">Solventum and the dividend cut</a><a href="#mmm-methodology">Sources and methodology</a></>}
       <a href={'#'+key+'-recovery-study'}>{study.peak.slice(0,4)} recovery</a><a href={'#'+key+'-chart-data'}>Chart data</a>
       <a href={'#'+key+'-holdings'}>Holdings</a><a href={'#'+key+'-price-return'}>Annual returns</a>
       <a href={'#'+key+'-fundamentals'}>Fundamentals</a>
       <a href={'#'+key+'-monte-carlo'}>Monte Carlo</a><a href="#related-research">Related research</a>
     </nav>:<Board/>}
+    {symbol==='MMM'&&<MmmDividendStory data={data}/>}
     <Research plain={plain}/>
     <RelatedResearch/>
     <ResearchShareButtons title={title} symbol={symbol} researchType="annual"/>

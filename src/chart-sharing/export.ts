@@ -1,4 +1,5 @@
 import type { ChartInfo } from './targets'
+import {tniChartLogo} from '../components/research/tniChartLogo'
 
 const excluded = '.tni-chart-tools,button,select,input,textarea,iframe,dialog,video,[role="tooltip"],.tl-plot-actions,[data-no-chart-share]'
 
@@ -11,16 +12,40 @@ async function capture(el: Element, paper: string) {
   if (el instanceof HTMLCanvasElement) return { source: el, w: el.width, h: el.height }
   const bounds = el.getBoundingClientRect()
   if (!bounds.width || !bounds.height) throw Error('Chart hidden')
-  const w = Math.ceil(Math.max(bounds.width, el.scrollWidth))
-  const h = Math.ceil(Math.max(bounds.height, el.scrollHeight))
+  const mmm=!!el.closest('.mmm-charts')
+  const prices=mmm&&el.matches('.tp-chart')
+  const w = Math.ceil(Math.max(bounds.width, el.scrollWidth, prices?740:0))
+  const table=el.matches('.mmm-charts .tq-scroll')
+  const h = Math.ceil(Math.max(bounds.height, el.scrollHeight))+(table?54:0)
   const { domToCanvas } = await import('modern-screenshot')
-  const night=el.matches('.tni-trade-chart,.tni-mc-chart')
+  const night=!mmm&&el.matches('.tni-trade-chart,.tni-mc-chart,.tni-mc-panel,.tni-trade-summary')
   const source = await domToCanvas(el, {
     width:w, height:h, scale:Math.min(3, 1650/w, 7000/h, Math.sqrt(10500000/(w*h))),
     backgroundColor:night?'#0e1c30':paper, font:false, timeout:8000, maximumCanvasSize:7400,
     style:{ maxHeight:'none', maxWidth:'none', overflow:'visible', margin:'0', transform:'none',
-      ...(el.matches('.tni-trade-chart')?{background:'#0e1c30'}:{}) },
-    filter:node => !(node instanceof Element && node.matches(excluded)),
+      ...(el.matches('.tni-trade-chart')?{background:night?'#0e1c30':paper}:{}),
+      ...(prices?{width:w+'px',minWidth:w+'px',tableLayout:'fixed'}:{}) },
+    filter:node => !(node instanceof Element && node.matches(excluded+',.mmm-charts .de-controls,.mmm-charts .dow-adjust-chart figcaption label')),
+    // Restore relative bar positions when the narrow mobile table is exported wider.
+    onCloneNode:copy=>{
+      if(!prices || !(copy instanceof HTMLElement))return
+      copy.querySelectorAll<HTMLElement>('th,td').forEach(cell=>{
+        const pct=[15,42,14,15,14][(cell as HTMLTableCellElement).cellIndex]
+        cell.style.setProperty('width',pct+'%','important')
+      })
+      const marks='.tp-track i,.tp-track b,.tp-axis'
+      const original=el.querySelectorAll<HTMLElement>(marks)
+      copy.querySelectorAll<HTMLElement>('.tp-track').forEach(track=>{
+        track.style.width='100%'
+        track.style.left='0'
+      })
+      copy.querySelectorAll<HTMLElement>(marks).forEach((mark,i)=>{
+        const pos=original[i]?.style
+        if(!pos)return
+        mark.style.setProperty('left',pos.left,'important')
+        if(pos.width)mark.style.setProperty('width',pos.width,'important')
+      })
+    },
     onCloneEachNode:node => {
       if (!(node instanceof HTMLElement)) return
       if (node.style.position==='sticky') node.style.position='static'
@@ -76,7 +101,7 @@ export async function chartFile(el:Element, info:ChartInfo) {
   ctx.drawImage(source,inset,top,width-inset*2,height)
   // The watermark stays with the plotted data even if the source strip gets cropped.
   ctx.save()
-  ctx.fillStyle=el.matches('.tni-trade-chart,.tni-mc-chart')?'rgba(235,250,255,.12)':'rgba(16,57,81,.085)'
+  ctx.fillStyle=!el.closest('.mmm-charts')&&el.matches('.tni-trade-chart,.tni-mc-chart,.tni-mc-panel,.tni-trade-summary')?'rgba(235,250,255,.12)':'rgba(16,57,81,.085)'
   ctx.textAlign='center'
   ctx.textBaseline='middle'
   ctx.font='900 '+Math.min(100*u,height*.28)+'px Arial,sans-serif'
@@ -89,9 +114,13 @@ export async function chartFile(el:Element, info:ChartInfo) {
   }
   ctx.fillStyle='#0e2937'
   ctx.fillRect(0,foot,width,canvas.height-foot)
-  ctx.fillStyle='#67e5bc'
-  ctx.font='900 '+(32*u)+'px Arial,sans-serif'
-  ctx.fillText('TNI',36*u,foot+46*u)
+  if(el.closest('.mmm-charts')){
+    ctx.drawImage(await tniChartLogo(),36*u,foot+9*u,52*u,52*u)
+  }else{
+    ctx.fillStyle='#67e5bc'
+    ctx.font='900 '+(32*u)+'px Arial,sans-serif'
+    ctx.fillText('TNI',36*u,foot+46*u)
+  }
   ctx.fillStyle='#fff'
   ctx.font='bold '+(24*u)+'px Arial,sans-serif'
   ctx.fillText('TradingNInvestment.com',110*u,foot+44*u)

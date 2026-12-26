@@ -29,7 +29,7 @@ export default function SoxlDownloads({filename, report, data, tableCsv, page, l
       const canvas=document.createElement('canvas')
       const context=canvas.getContext('2d')
       if (!context) throw Error('Canvas unavailable')
-      const mark=logo?await (await import('./tniChartLogo')).tniChartLogo():undefined
+      const mark=(logo||page==='mmm-stock-price-returns-risk-backtests')?await (await import('./tniChartLogo')).tniChartLogo():undefined
       drawReport(context,report(),page,mark)
       canvas.toBlob(blob => {
         if (blob) save(blob,filename+'.png')

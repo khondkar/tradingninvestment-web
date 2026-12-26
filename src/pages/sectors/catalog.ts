@@ -2,6 +2,7 @@ import indexPages from './index-funds.json'
 export const indexFunds=indexPages
 import stockPages from './dow-catalog.json'
 export const dowStocks=stockPages
+export const dowCards=dowStocks.map(stock=>({...stock,...stock.card}))
 // A sector becomes routable when its own entry is present.
 type Publication={symbol:string,name:string,slug:string,path:string,title:string,publishedAt:string,description:string,image:string,imageAlt:string}
 type Entry={publication:Publication,notes:unknown,charts:unknown}
