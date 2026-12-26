@@ -630,7 +630,7 @@ html[data-chart-only] #history #date-label:after{content:"Closing date"}
 :is(#history .hx-panel,#hx-print-sheet) .hx-down{color:#a12538}
 :is(#history,#hx-print-sheet) .hx-line{display:flex;gap:13px;align-items:stretch;height:clamp(185px,18vw,234px);margin:15px 0 0}
 :is(#history,#hx-print-sheet) .hx-plot{flex:1;position:relative;min-width:0}
-:is(#history,#hx-print-sheet) .hx-plot svg{display:block;width:100%;max-width:none;height:100%;overflow:visible}
+:is(#history,#hx-print-sheet) .hx-plot > svg{display:block;width:100%;max-width:none;height:100%;overflow:visible}
 :is(#history,#hx-print-sheet) .hx-plot i{width:11px;height:11px;position:absolute;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;box-sizing:content-box}
 :is(#history,#hx-print-sheet) :is(.hx-axis,.hx-dates){display:flex;justify-content:space-between;font-size:14px;color:#27445b;font-weight:630}
 :is(#history,#hx-print-sheet) .hx-axis{flex-direction:column;align-items:end;padding:6px 0}
@@ -1349,7 +1349,6 @@ html[data-chart-only] #history #best-days,html[data-chart-only] #history .bd-jum
   #history.flow-ready .flow-notes>summary{font-size:14px;line-height:1.35;padding:7px 0;gap:4px}
   #history.flow-ready .flow-story-foot>.chart-actions{gap:4px}
   #history.flow-ready .flow-story-foot>.chart-actions button{padding:6px 8px;font-size:0;gap:0;border-radius:8px;width:42px;justify-content:center}
-  #history.flow-ready .flow-story-foot>.chart-actions svg{width:18px;height:18px}
 }
 @media(max-width:359px){
   #history.flow-ready .bd-jump .bd-jump-text{font-size:13px}
@@ -1972,7 +1971,10 @@ html[data-chart-only] #history #best-days,html[data-chart-only] #history .bd-jum
 #history.flow-ready #dow-content button.print-trigger:is(:hover,[aria-expanded=true]),.print-menu button:hover{background:#eaf3f7;color:#005445}
 #history.flow-ready #dow-content button.print-trigger:focus-visible,.print-menu button:focus-visible{outline:2px solid #17618c;outline-offset:-2px}
 #history.flow-ready #dow-content button.print-trigger[aria-busy]{cursor:progress}
-#history.flow-ready #dow-content .print-trigger svg,.print-menu button svg{width:18px;height:18px;flex:none;margin:0;display:block}
+/* Half-size artwork, full-size tap targets. Keep the strokes clear at 9px. */
+#history #dow-content :is(.print-trigger,.chart-actions button) > svg,
+body:has(#history.tni-dow-react-root) dialog.tni-chart-preview button > svg,
+#dow-print-menu button > svg{width:9px;height:9px;flex:none;margin:0;stroke-width:3.2}
 .print-menu,.print-notice{position:fixed;z-index:10000;padding:5px;background:#fff;border:1px solid #ccdae5;border-radius:14px;box-shadow:0 8px 32px #082a4826}
 .print-menu button{width:100%;justify-content:flex-start;font-size:15px;min-height:46px;padding-inline:14px;gap:12px}
 .print-notice{bottom:18px;left:50%;transform:translateX(-50%);padding:14px;width:max-content;max-width:92vw;color:#942042}
@@ -2207,7 +2209,7 @@ html[data-chart-only] #history #best-days,html[data-chart-only] #history .bd-jum
 #history #crash-1929 .crash-explain{margin:0 0 21px;color:#2c4760;font:550 16px/1.38 var(--reading-font);letter-spacing:-.015em;text-align:left}
 #history #crash-1929 .crash-plot {margin-top:auto;position:relative;touch-action:pan-y pinch-zoom;cursor:crosshair;border-radius:4px}
 #history #crash-1929 .crash-plot:focus-visible{outline:3px solid #337cb0;outline-offset:3px}
-#history #crash-1929 svg:not(.print-trigger svg){display:block;width:100%;height:auto;margin:0;overflow:visible;letter-spacing:-.3px}
+#history #crash-1929 .crash-plot > svg{display:block;width:100%;height:auto;margin:0;overflow:visible;letter-spacing:-.3px}
 #history #crash-1929 .crash-readout{background:#eff5f8;border-radius:10px;padding:12px 14px;margin-top:13px;font:625 16px/1.25 var(--reading-font);font-variant-numeric:tabular-nums;white-space:nowrap}
 #history #crash-1929 .crash-readout strong {color:#aa1f40;font-weight:680}
 #history #crash-1929 .crash-caption {margin:0;padding:17px 3px;gap:5px 14px;flex-wrap:wrap;color:#25445a;border-bottom:1px solid #dae4ea}

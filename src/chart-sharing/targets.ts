@@ -12,7 +12,7 @@ const charts = [
   '.mh-graph', '.tni-etf-visual', '.tni-mini-chart', '.pc-plot', '.upro-pair-chart', '.tni-heatmap-flat', '[data-tni-chart]',
 ].join(',')
 const media = '.tni-r-share-study img,svg,canvas,figure img,article img,main img,[role="img"]'
-const skip = 'a,button,header.site-header,footer,aside[role="dialog"],dialog,.tni-chart-tools,.tni-r-study,.tni-r-hub-card,.tq-film,.video-figure,.tower-video,.bt-video,.tni-r-company-list,[data-no-chart-share]'
+const skip = 'a,button,header.site-header,footer,aside[role="dialog"],dialog,.tni-chart-tools,.tni-r-study,.tni-r-hub-card,.tq-film,.video-figure,.tower-video,.bt-video,.tni-r-company-list'
 const chartImage = /chart|graph|history|returns|drawdown|recovery|price|growth|crash|forecast|backtest|comparison|balance|candlestick|performance|market.cap|bear market|nasdaq|index|portfolio|annual|dividend|earnings|recession|study-og|rebound-og/i
 const ignoreImage = /headshot|portrait|avatar|logo|youtube|ytimg|thumbnail|kamal|profile|flag-|\/icons?\/|\.gif($|\?)/i
 
@@ -20,6 +20,8 @@ export type Chart = { visual: Element; anchor: Element }
 export const candidates = charts + ',' + media
 
 export function target(node: Element): Chart | undefined {
+  // Articles with their own export controls also own their linked chart images.
+  if (node.closest('[data-no-chart-share]')) return
   const study = node.closest('.tni-r-share-study > a')
   if (study && node instanceof HTMLImageElement) return {visual:node,anchor:study}
   if (node instanceof HTMLImageElement) {

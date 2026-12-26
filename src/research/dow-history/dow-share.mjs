@@ -45,7 +45,12 @@ export function attachDowExports(drawDowCard){
   const menu=make('div','print-menu')
   menu.hidden=true;menu.id='dow-print-menu';menu.setAttribute('role','group');menu.setAttribute('aria-label','Share this chart')
   const png=q('#history-actions .download').cloneNode(true),html=q('#history-actions .embed').cloneNode(true)
-  menu.append(png,html);document.body.append(menu)
+  // Keep the image preview and link sharing in the chart's own menu.
+  const share=make('button','share')
+  share.type='button'
+  share.innerHTML=icon+'Share image'
+  const actions=[png,html,share]
+  menu.append(...actions);document.body.append(menu)
   const notice=make('div','print-notice')
   notice.setAttribute('role','status');notice.hidden=true;document.body.append(notice)
   let active=null,errorTime
@@ -90,8 +95,14 @@ export function attachDowExports(drawDowCard){
           if(response.ok&&response.headers.get('content-type')?.startsWith('image/png'))blob=await response.blob()
         }
         if(!blob)blob=await drawDowCard(item)
+        const filename='dow-'+item.slug+(item.custom?'-selection':'')+'.png'
+        if(mode==='share'){
+          const {sharePreview}=await import('../../chart-sharing/mount')
+          sharePreview({title:item.title,url:url+'#'+item.anchor},new File([blob],filename,{type:'image/png'}))
+          return
+        }
         const href=URL.createObjectURL(blob)
-        download(href,'dow-'+item.slug+(item.custom?'-selection':'')+'.png')
+        download(href,filename)
         setTimeout(()=>URL.revokeObjectURL(href),60000)
       }
     }catch(error){
@@ -102,15 +113,20 @@ export function attachDowExports(drawDowCard){
   }
   png.onclick=()=>perform(active,'png')
   html.onclick=()=>perform(active,'embed')
+  share.onclick=()=>perform(active,'share')
   function outside(e){if(active&&!menu.contains(e.target)&&!active.button.contains(e.target))close()}
   document.addEventListener('pointerdown',outside,true)
   document.addEventListener('focusin',outside)
   document.addEventListener('keydown',e=>{
     if(!active)return
     if(e.key==='Escape'){const b=active.button;close();b.focus({preventScroll:true})}
-    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();(document.activeElement===png?html:png).focus({preventScroll:true})}
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault()
+      const step=e.key==='ArrowDown'?1:-1
+      actions[(actions.indexOf(document.activeElement)+step+actions.length)%actions.length].focus({preventScroll:true})
+    }
     else if(e.key==='Tab'){
-      if((e.shiftKey&&document.activeElement===png)||(!e.shiftKey&&document.activeElement===html)){
+      if((e.shiftKey&&document.activeElement===png)||(!e.shiftKey&&document.activeElement===share)){
         const b=active.button;close();b.focus({preventScroll:true})
       }
     }
@@ -138,7 +154,7 @@ export function attachDowExports(drawDowCard){
       b.innerHTML=icon+'<span>Share</span>'
       b.setAttribute('aria-label','Share chart — '+item.title)
       b.setAttribute('aria-controls',menu.id);b.setAttribute('aria-expanded','false')
-      b.title='Download PNG or embed'
+      b.title='Download PNG, embed or share image'
       b.onclick=()=>show(entry)
       if(before)host.before(b)
       else host.append(b)
