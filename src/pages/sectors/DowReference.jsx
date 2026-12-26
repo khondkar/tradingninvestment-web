@@ -44,6 +44,7 @@ export default function Reference({plain,methods,real,stocks,rows,data,compare,d
  <p>The simulation draws six-month blocks of {symbol} total returns from {sample} with replacement. It reinvests dividends and assumes no additional deposits. The results are hypothetical and depend on the historical sample.</p>
  <details open={plain||undefined}><summary>Monte Carlo chart and annual percentiles</summary>
  <figure><img width="2160" height="1398" loading="lazy" className="storyimage" src={mc.src} alt={mc.alt}/><figcaption>{symbol} ten-year Monte Carlo simulation. Each band shows the distribution of balances at that point in time. The dashed line marks the original $10,000.</figcaption></figure>
+ {symbol==='MMM'&&<a download="TNI-MMM-Monte-Carlo.png" href={mc.src}>Download PNG ↓</a>}
  <DataTable caption={'Hypothetical '+symbol+' balances by year in US dollars'} labels={['Year','10th percentile','Median','90th percentile']} rows={checkpoints.steps.map(([year,...v])=>[year,...v.map(money)])}/></details>
  {!plain&&<p><a href={'#'+prefix+'-monte-carlo'}>Change the investment or download the simulation →</a></p>}</section>
  </section>

@@ -10,7 +10,8 @@ export function Holdings({stocks,profile:{key,symbol}}){
  return <section className="tq-content" id={key+'-holdings'}>
   <div className="tq-heading"><h2>How much {symbol} do you already own?</h2></div>
   <p>Compare how much of the same investment would go to {symbol} through each ETF. Each row uses the full amount you enter.</p>
-  <div className="dow-exposure">
+  {symbol==='MMM'&&<a href="#mmm-spinoff">What did 100 shares of 3M become after the Solventum spinoff? →</a>}
+  <div className="dow-exposure" data-tni-chart={symbol==='MMM'?'3M exposure by ETF'+(valid?' · '+money(dollars)+' invested per ETF':''):undefined}>
    <div className="de-controls">
     <label htmlFor={key+'-etf-amount'}>Investment per ETF</label>
     <div className="de-input"><span aria-hidden="true">$</span>
@@ -47,6 +48,7 @@ export function Payouts({dist,profile:{key,symbol},fund=false}){
  const annual=[2026,2025,2024,2023].map(y=>[y,dist.filter(([d])=>Number(d.slice(0,4))===y).reduce((v,[,a])=>v+a,0)])
  return <section className="tq-content" id={key+'-video'}><div className="tq-heading"><h2>{symbol} dividends</h2><a href={'https://stockanalysis.com/'+(fund?'etf':'stocks')+'/'+key+'/dividend/'}>Dividend history ↗</a></div>
  <p>Dividends with a 2026 ex-date totaled <b>${annual[0][1].toFixed(4)} per share</b>. The most recent quarterly dividend was ${latest.toFixed(4)}. Amounts use the provider’s split-adjusted share counts.</p>
+ {symbol==='MMM'&&<a href="#mmm-spinoff">See how the 2024 dividend cut changed your income →</a>}
  <div className="dow-income"><label>Shares held<input type="number" value={shares} min="0" max="100000000" onChange={e=>set(e.target.value)}/></label>
  <div><small>2026 dividends</small><b>{money(annual[0][1]*n)}</b></div><div><small>At the latest quarterly rate</small><b>{money(n*latest)}</b></div><div><small>{fund?'Four times the last payout':'Annualized at that rate'}</small><b>{money(n*latest*4)}</b></div></div>
  <div className="tq-scroll"><table className="tq-table"><caption>2026 dividends at a constant share count, before tax</caption><thead><tr><th>Ex-dividend date</th><th>Per share</th><th>Your cash</th></tr></thead><tbody>{dist.slice(-4).map(([d,a])=><tr key={d}><th>{fmt(d)}</th><td>${a.toFixed(4)}</td><td>{money(n*a)}</td></tr>)}</tbody></table></div>

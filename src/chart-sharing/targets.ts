@@ -1,5 +1,6 @@
 // Chart boundaries include the plot, its scales and its legend, but no account or form areas.
 const charts = [
+  '.mmm-charts .tni-trade-summary', '.mmm-charts .tni-mc-panel',
   '.ap-chart', '.tp-chart', '.dow-adjust-chart', '.soxl-series', '.tr-bars', '.tl-figure',
   '.tni-trade-chart', '.tni-mc-chart', '.tni-comparison-figure', '.ac-plot', '.tni-nasdaq-chart', '.tni-monthly-chart-card',
   '.tni-monthly-heatmap', '.tni-leveraged-drawdown__chart', '.tni-dividend-explorer__chart',
@@ -22,6 +23,8 @@ export const candidates = charts + ',' + media
 export function target(node: Element): Chart | undefined {
   // Articles with their own export controls also own their linked chart images.
   if (node.closest('[data-no-chart-share]')) return
+  // These MMM graphics have native, full-resolution PNGs with the logo already in place.
+  if (node.closest('.mmm-charts :is(.mc-figure,.storyimage,.mmm-story,.soxl-chart-box,.dow-risk-chart,.ti-results)')) return
   const study = node.closest('.tni-r-share-study > a')
   if (study && node instanceof HTMLImageElement) return {visual:node,anchor:study}
   if (node instanceof HTMLImageElement) {
@@ -73,17 +76,24 @@ export function chartInfo(el: Element) {
   const prefix = document.querySelector('.ap[data-symbol]')?.getAttribute('data-symbol') || subject.match(/\(([A-Z.]{1,6})\)/)?.[1]
   const strategy=el.closest('.tni-trade-lab')?.getAttribute('data-strategy')
   const simulation = chartLabel?.replace('Simulated cumulative return. ','').replace(', 10th to 90th percentile ', ' · 10th–90th percentile ')
-  const titleForSimulation=el.matches('.tni-mc-chart') && strategy && simulation && 'Monte Carlo · '+strategy+'\n'+simulation
-  const label = titleForSimulation || card?.querySelector('h3')?.textContent || el.getAttribute('data-tni-chart') || (el.matches('.tr-bars,.dow-adjust-chart') && caption) ||
+  const titleForSimulation=el.matches('.tni-mc-chart,.tni-mc-panel') && strategy && simulation && 'Monte Carlo · '+strategy+'\n'+simulation
+  const titleForStats=el.matches('.tni-trade-summary') && strategy && strategy+' · Trading results'
+  const label = titleForSimulation || titleForStats || card?.querySelector('h3')?.textContent || el.getAttribute('data-tni-chart') || (el.matches('.tr-bars,.dow-adjust-chart') && caption) ||
     chartLabel?.split(', use arrow keys')[0] || heading?.textContent || (el instanceof HTMLImageElement && el.alt) || subject
   const title = titleForSimulation || clean(label).replace(/[.]$/,'')
   const titleText = prefix && !title.includes(prefix) ? prefix+' · '+title : title
-  const note = el.matches('.tni-mc-chart') ? 'Simulated outcomes from past trades. Results depend on the selected settings and exclude fees and taxes.'
-    : el.matches('.tl-figure') ? 'Historical or simulated portfolio outcomes depend on the selected assumptions.' : ''
+  const mmmSource = el.closest('.mmm-charts') && (
+    el.matches('.dow-exposure') ? 'ETF weights as dated · Stock Alarm and Stock Analysis' :
+    el.matches('.dv-sheet') ? 'Source · Stock Analysis · Forward earnings are estimates.' :
+    el.matches('.ap-chart,.tp-chart,.tni-trade-chart,.tni-trade-summary') ? 'Source · Yahoo Finance · Prices exclude cash dividends.' :
+    el.matches('.dow-adjust-chart') ? 'Source · Yahoo Finance · Dividends reinvested'+(el.closest('#mmm-inflation-adjusted-return')?' · CPI-U via FRED':'') :
+    el.matches('.curve,.tq-scroll') ? 'Source · TNI calculations from historical prices and adjusted closes' : '')
+  const note = mmmSource || (el.matches('.tni-mc-chart,.tni-mc-panel') ? 'Simulated outcomes from past trades. Results depend on the selected settings and exclude fees and taxes.'
+    : el.matches('.tl-figure') ? 'Historical or simulated portfolio outcomes depend on the selected assumptions.' : '')
   const fragment = el.closest('[data-tqqq-panel]')?.querySelector(':scope > section[id]')?.id ||
     el.closest('section[id],article[id],figure[id]')?.id
   const url = new URL('https://tradingninvestment.com')
-  url.pathname = card?.pathname || location.pathname
+  url.pathname = card?.pathname || el.closest('[data-chart-route]')?.getAttribute('data-chart-route') || location.pathname
   if (!card && fragment && /^[a-z][a-z0-9_-]{1,95}$/i.test(fragment)) url.hash = fragment
   const slug = titleText.replace(/[^\w]+/g,'-').slice(0,82).replace(/^-|-$/g,'') || 'Research'
   return { title:titleText, note, url:url.href, fileName:'TNI-'+slug+'.png' }

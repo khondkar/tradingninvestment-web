@@ -39,7 +39,7 @@ export default function PurchaseCalculator<K extends string>({data,keys,link,act
       return <button type="button" key={range} aria-pressed={start===from&&end===through} onClick={()=>{if(controls)choose(range);setStart(from);setEnd(through)}}>{range==='ALL'?'All':range}</button>
     })}</div>
     {result&&primary?<div aria-live="polite">
-      {renderResults?renderResults(result):<div className="tq-scroll"><table className="tq-table">
+      {renderResults?renderResults(result):<div className="tq-scroll" data-tni-chart={symbol==='MMM'?'3M investment · '+dollars(Number(amount))+' from '+result.start+' to '+result.end:undefined}><table className="tq-table">
         <caption>From {date(result.start)} through {date(result.end)} · {priceOnly?'Price indexes, excluding dividends':'Distributions reinvested'}</caption>
         <thead><tr><th>Asset</th><th>Ending value</th><th>{priceOnly?'Price return':'Total return'}</th><th>Max drawdown</th></tr></thead>
         <tbody>{result.funds.map(f=><tr key={f.symbol}><th scope="row">{f.symbol}</th><td>{dollars(f.value)}

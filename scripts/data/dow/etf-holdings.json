@@ -58,5 +58,35 @@
       "date": "2026-12-21",
       "source": "https://stockanalysis.com/etf/ipay/holdings/"
     }
+  ],
+  "MMM": [
+    {
+      "ticker": "SPY",
+      "name": "S&P 500",
+      "weight": 0.15,
+      "date": "2026-12-23",
+      "source": "https://pro.stockalarm.io/quote/SPY/holdings"
+    },
+    {
+      "ticker": "DIA",
+      "name": "Dow Jones Industrial Average",
+      "weight": 2.2,
+      "date": "2026-12-23",
+      "source": "https://stockanalysis.com/etf/dia/holdings/"
+    },
+    {
+      "ticker": "XLI",
+      "name": "Industrials",
+      "weight": 1.81,
+      "date": "2026-12-22",
+      "source": "https://stockanalysis.com/etf/xli/holdings/"
+    },
+    {
+      "ticker": "IYJ",
+      "name": "U.S. Industrials",
+      "weight": 1.16,
+      "date": "2026-12-23",
+      "source": "https://stockanalysis.com/etf/iyj/holdings/"
+    }
   ]
 }

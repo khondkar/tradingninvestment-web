@@ -43,6 +43,7 @@ export default defineConfig({
       qqqInvestment: 'embed/qqq-returns/investment/index.html',
       pgInvestment: 'embed/pg-stock-price-returns-risk-backtests/investment/index.html',
       axpInvestment: 'embed/axp-stock-price-returns-risk-backtests/investment/index.html',
+      mmmInvestment: 'embed/mmm-stock-price-returns-risk-backtests/investment/index.html',
       siteSearch: 'src/site-search-entry.tsx',
       returnsEmbed: 'average-stock-market-return/embed/chart.html',
       gsAnnualEmbed: 'embed/gs-stock-returns/index.html',

@@ -1,3 +1,7 @@
+.mmm-charts{--chart-export-paper:#fbf6ea}
+.mmm-charts .cb-holdings .tni-chart-tools{margin:3px 0 8px}
+.mmm-charts .tni-chart-tools{margin-block:9px 13px}
+.mmm-charts .tni-chart-tools button{min-height:40px}
 #board .dv {
   --ink:#102c43;
   --muted:#425869;

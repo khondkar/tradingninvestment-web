@@ -24,5 +24,24 @@
     "imageAlt": "AXP recovered its 2020-02-19 high on 2021-02-22 with distributions reinvested, 1 day before the price recovered on 2021-02-23.",
     "seoTitle": "American Express (AXP) Returns, Risk & $10,000 Backtest",
     "seoDescription": "With dividends reinvested, $10,000 in AXP grew to $61,412 from 2016 through 2025. Compare your dates with SPY and test the 2020 crash."
+  },
+  {
+    "symbol": "MMM",
+    "name": "3M",
+    "slug": "mmm-stock-price-returns-risk-backtests",
+    "path": "/mmm-stock-price-returns-risk-backtests/",
+    "title": "3M (MMM) Stock Price, Dividends, Risk & Backtests",
+    "description": "With dividends reinvested, $10,000 in MMM grew to $17,677 from 2016 through 2025. Change the dates to compare 3M with SPY and measure the worst loss.",
+    "publishedAt": "2026-12-24",
+    "image": "/images/social/mmm-71-days.png",
+    "card": {
+      "title": "What Did 3M’s Dividend Cut Cost Shareholders?",
+      "description": "After the Solventum spinoff, 100 shares paid $847 less over 11 quarters than at 3M’s old rate. Check your shares and compare MMM with SPY.",
+      "image": "/images/social/mmm-dividend-cut-2026.png",
+      "imageAlt": "3M cut its quarterly dividend from $1.51 to $0.70 after the Solventum spinoff. By December 2026 it paid $0.78, restoring 9.9% of the cut."
+    },
+    "imageAlt": "MMM recovered its 2015-03-02 high on 2016-03-28 with distributions reinvested, 71 days before the price recovered on 2016-06-07.",
+    "seoTitle": "3M (MMM) Stock Returns, Drawdowns & Dividend Backtests",
+    "seoDescription": "With dividends reinvested, $10,000 in MMM grew to $17,677 from 2016 through 2025. Change the dates to compare 3M with SPY and measure the worst loss."
   }
 ]

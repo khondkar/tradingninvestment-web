@@ -163,10 +163,12 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
         </select></label>
       </div>
       {result&&held?<>
+        <div data-tni-chart={names[0]==='MMM'?'Optimized allocation · Fit through '+year+' · '+cap+'% drawdown limit':undefined} style={names[0]==='MMM'?undefined:{display:'contents'}}>
         <div className="tl-kicker">Historical fit · {result.eligible} of {result.count} mixes qualified</div>
         <h3>{mixLabel(result.winner.mix)}</h3>
         <div className="tl-strip" aria-label="Allocation">{names.map((name,k)=><span key={name} style={{width:result.winner.mix[k]+'%'}}/>)}</div>
         <Summary items={[['Fit return / yr',fmt(result.winner.cagr)],['Fit max drop',fmt(result.winner.worst)],['Later max drop',fmt(held.worst)]]}/>
+        </div>
         <Note>After {year}, the selected mix <b>{-100*held.worst>cap?'exceeded':'stayed within'} the {cap}% limit</b>. A historical limit cannot guarantee future protection.</Note>
         <div className="tl-sub">Later test · {date(result.split)} – {date(data.through)} · $10,000, no deposits</div>
         <Results report={result} first="Fitted mix"/>

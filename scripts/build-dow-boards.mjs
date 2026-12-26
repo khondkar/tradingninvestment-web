@@ -23,6 +23,11 @@ fs.mkdirSync(out,{recursive:true})
 for(const dir of ['public/images/social','public/images/research'])fs.mkdirSync(dir,{recursive:true})
 for(const publication of read(path+'dow-catalog.json')){
  const {profile,dist,arr}=snapshot(publication.symbol)
+ if(profile.symbol==='MMM'){
+  const {renderDividendChart,renderDividendCover}=await import('./mmm-dividend-art.mjs')
+  await renderDividendChart(dist,logo)
+  await renderDividendCover(dist,logo,'public'+publication.card.image)
+ }
  const {symbol,key,sector,slug,title,study,peers}=profile
  const stocks=etfHoldings[symbol]
  assert(stocks?.some(f=>f.ticker===peers[1]),symbol+' missing sector ETF weight')
@@ -60,7 +65,7 @@ for(const publication of read(path+'dow-catalog.json')){
  await sharp(Buffer.from(chart)).png({compressionLevel:9}).toFile('public'+mc.src)
  const {image,imageAlt}=publication
  fs.writeFileSync(out+key+'.json',JSON.stringify({...data,image,imageAlt,charts}))
- if(symbol==='PG'||symbol==='AXP'){
+ if(symbol==='PG'||symbol==='AXP'||symbol==='MMM'){
   const rows=data[symbol],methods=annualReturns(rows)
   const history=investorYears(methods,inflationAdjusted(methods,rows,cpi),rows)
   assert(history.every(r=>r.rates.every(Number.isFinite)))
@@ -80,6 +85,7 @@ for(const publication of read(path+'dow-catalog.json')){
  function line(x,y,b,c,color=sand,dash='none',width=1.4){svg+='<path d="M'+x+' '+y+'L'+b+' '+c+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
  txt(54,48,symbol+'    /    '+sector.toUpperCase(),23,green)
  txt(1146,48,'TradingNInvestment',24,navy,'end')
+ if(symbol==='MMM')svg+='<g transform="translate(866 13) scale(.7)">'+logo+'</g>'
  line(54,67,1146,67)
  txt(54,124,'Dividends cut '+symbol+'’s wait by '+lag.toLocaleString('en-US')+(lag===1?' day':' days'),47,navy,'start',700,'Georgia, serif')
  txt(55,164,'When did $10,000 invested at the '+pretty(peak)+' peak break even?',27,muted,'start',400)
