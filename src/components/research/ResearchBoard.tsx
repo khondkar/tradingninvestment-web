@@ -54,7 +54,7 @@ export default function ResearchBoard({signup,signupBelowTabs=false,symbol,compa
   }
   const prefix=symbol.toLowerCase()+'-'
   const initialReturn=Investment?'dividend-adjusted-return':'price-return'
-  const defaultPanel=symbol==='PG'||symbol==='QQQ'||signup?initialReturn:'holdings'
+  const defaultPanel=symbol==='PG'||symbol==='AXP'||symbol==='QQQ'||signup?initialReturn:'holdings'
   const [active,select]=useState(defaultPanel)
   const [returnKey,selectReturn]=useState(initialReturn)
   const [riskKey,selectRisk]=useState('risk')
