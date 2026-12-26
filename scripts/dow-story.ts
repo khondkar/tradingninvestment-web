@@ -80,7 +80,7 @@ function draw(points:number[][], layout:typeof story, mobile:boolean, logo:strin
   const isPandemic = start===2011
   const priorDecember = start===1941 || start===1961 || isBull
   const wideHeader = priorDecember || isPandemic
-  const captionStart = priorDecember ? start-1 : start
+  const captionStart = start
   const begin = points.findIndex(v=>iso(v[0]).slice(0,4)===String(start))-1
   const last = points.findLastIndex(v=>iso(v[0]).slice(0,4)===String(end))
   if(begin<0||last<=begin) throw Error('Missing historical Dow chart data')

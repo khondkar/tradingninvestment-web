@@ -372,7 +372,7 @@ test('1920–1940 starts before the first calendar year and compares two entry d
   assert.ok(!embedHistory(template).includes('id="story-1920"'))
 })
 
-test('1940–1960 begins at the previous slide’s close and tracks the 1954 recovery',()=>{
+test('1941–1960 begins at the previous slide’s close and tracks the 1954 recovery',()=>{
   const study=template.split('id="story-1941"')[1].split('id="story-1961"')[0]
   const start='1940-12-31', end='1960-12-30', high='1929-09-03'
   const firstAfter=(d,n)=>[...daily].find(([date,price])=>date>d&&price>n)[0]
@@ -420,7 +420,7 @@ test('1940–1960 begins at the previous slide’s close and tracks the 1954 rec
     for(const d of ['1942-04-28','1946-05-29',recovered,'1957-10-22',end]){
       assert.ok(study.includes(usd(d))&&svg.includes(usd(d)),d)
     }
-    for(const s of [start,end,'1940–1960',pct(start,end),'TradingNInvestment'])assert.ok(svg.includes(s),s)
+    for(const s of [start,end,'1941–1960',pct(start,end),'TradingNInvestment'])assert.ok(svg.includes(s),s)
     assert.doesNotMatch(svg,/NaN|undefined|2007 peak/)
   }
   assert.ok(!embedHistory(template).includes('id="story-1941"'))
@@ -428,7 +428,7 @@ test('1940–1960 begins at the previous slide’s close and tracks the 1954 rec
 
 const inflationSlide=template.split('id="story-1961"')[1].split('id="story-1981"')[0]
 
-test('1960–1980 matches the daily Dow including the 14-year price change and sessions above 1,000',()=>{
+test('1961–1980 matches the daily Dow including the 14-year price change and sessions above 1,000',()=>{
   const start='1960-12-30', checkpoint='1974-12-31', end='1980-12-31'
   const study=inflationSlide
   const balance=date=>10000*daily.get(date)/daily.get(start)
@@ -472,7 +472,7 @@ test('1960–1980 matches the daily Dow including the 14-year price change and s
     for(const text of [currency(balance(checkpoint)-10000,2),(balance(end)/100-100).toFixed(2)+'%']){
       assert.ok(study.includes(text)&&svg.includes(text),text)
     }
-    for(const text of [start,end,'1960–1980','TradingNInvestment'])assert.ok(svg.includes(text))
+    for(const text of [start,end,'1961–1980','TradingNInvestment'])assert.ok(svg.includes(text))
     assert.doesNotMatch(svg,/NaN|undefined|1929 high/)
   }
   assert.ok(!embedHistory(template).includes('id="story-1961"'))
@@ -500,7 +500,7 @@ test('the 1974 and 1980 purchasing power examples use December CPI and the annua
 
 const bullStory=renderHistory(template,csv).split('id="story-1981"')[1].split('id="story-2011"')[0]
 
-test('1980–2000 shows daily balances, 1987 calendar returns and both crash recoveries',()=>{
+test('1981–2000 shows daily balances, 1987 calendar returns and both crash recoveries',()=>{
   const start='1980-12-31',end='2000-12-29',peak='1987-08-25',friday='1987-10-16',crash='1987-10-19'
   const days=(a,b)=>(Date.parse(b)-Date.parse(a))/86400000
   const balance=d=>10000*daily.get(d)/daily.get(start)
@@ -535,7 +535,7 @@ test('1980–2000 shows daily balances, 1987 calendar returns and both crash rec
       const n=usd(balance(date))
       assert.ok(bullStory.includes(n)&&chart.includes(n),date+' '+n)
     }
-    for(const v of [start,end,'1980–2000','+1,019.10%','Black Monday','TradingNInvestment'])assert.ok(chart.includes(v),v)
+    for(const v of [start,end,'1981–2000','+1,019.10%','Black Monday','TradingNInvestment'])assert.ok(chart.includes(v),v)
     assert.doesNotMatch(chart,/NaN|undefined/)
   }
   for(const chart of [1981,1991])assert.ok(template.includes('href="#dow-'+chart+'">Original'))
@@ -705,4 +705,48 @@ test('2021–2026 counts each 10% decline once and leaves the December recovery 
   assert.equal((100*(now-low[1])/(peak[1]-low[1])).toFixed(2),'42.58')
   assert.equal((100*(peak[1]/now-1)).toFixed(2),'7.54')
   assert.equal((peak[1]-now).toFixed(2),'3809.97')
+})
+
+test('the summary and daily records come from the same sessions as the main chart', async () => {
+  const { records } = await import('../../src/research/dow-history/records.mjs')
+  const { answer, dates, periods } = records(points)
+  assert.ok(answer.includes(years.at(-1).date))
+  assert.ok(answer.includes('89.19%') && answer.includes('1954-11-23'))
+  for(const text of ['2,997.10','2,962.86','2020-03-16','2025-04-09','1933-03-15','1987-10-19'])assert.ok(dates.includes(text),text)
+  for (const [i,period] of periods.entries()){
+    assert.ok(period.loss<=-.10+1e-9)
+    if(i)assert.ok(periods[i-1].recovered.d<=period.peak.d)
+    if(period.recovered)assert.ok(period.recovered.v>=period.peak.v)
+  }
+  const revised=records([...points,[points.at(-1)[0]+1,90000]])
+  assert.ok(revised.dates.includes('90,000.00'))
+})
+test('daily ranges, annual prices and purchasing power use the correct observation dates', async () => {
+  const { annualSeries,milestones,observations } = await import('../../src/research/dow-history/records.mjs')
+  const {real,compare}=annualSeries(points,read('src/data/market/sp500/daily.csv'))
+  for (const [plot,initial] of [[real,1920],[compare,1957]]){
+    assert.deepEqual(plot[0],{year:initial,a:10000,b:10000})
+    assert.ok(plot.every(({year,a,b},i)=>year===initial+i&&a>0&&b>0))
+    assert.ok(plot.at(-1).year<=years.at(-1).year-Number(years.at(-1).partial))
+  }
+  assert.ok(Math.abs(real[1].b/real[1].a-19.4/17.3)<1e-9)
+  assert.equal(years.find(y=>y.year===1973).high,1051.70)
+  assert.ok(years.every(row=>row.low<=row.close && row.close<=row.high))
+  const levels=milestones(observations(points).slice(1))
+  for(const n of [2000,3000,25000,35000]){
+    const mark=levels.find(r=>r.threshold===n)
+    assert.equal(mark.first.date,[...daily].find(([,v])=>v>n)[0])
+  }
+})
+test('archived commentary stays in its own snapshot with every original chart available on the main page',async()=>{
+  const {guides}=await import('../../src/research/dow-history/records.mjs')
+  const archive=read('src/research/dow-history/snapshot-2016.html')
+  const pages=guides(points,archive)
+  assert.ok(pages.get('original-2016').includes(archive))
+  assert.ok(archive.includes('Octobe.r') && !template.includes('Octobe.r'))
+  assert.ok(pages.get('methodology').includes('2016') && pages.get('methodology').includes('Yahoo Finance'))
+  assert.ok(template.includes('With dividends reinvested') && template.includes('$9,508'))
+  for(const [,url] of archive.matchAll(/(?:href|src)="(\/wp-content\/uploads\/[^"]+)"/g)) assert.ok(template.includes(url))
+  const card=dowHistoryCard(csv,template,true)
+  assert.doesNotMatch(card,/ YTD| FY|Dec \d+, 2026/)
 })

@@ -1,3 +1,4 @@
+import {records,analysis} from './records.mjs'
 import {marketTools} from './tools.mjs'
 import {historicalTables} from './historical-tables.mjs'
 import {tradingDays} from './trading-days.mjs'
@@ -17,7 +18,7 @@ function gallery() {
 }
 
 // The price series drives the initial HTML as well as the interactive controls.
-export function renderStudy(source){
+export function renderStudy(source,spCsv){
   const data=JSON.parse(source.match(/id="sessions">([^<]+)/)[1])
   const stress=dowStress(data)
   const {markup,pair}=tradingDays(data)
@@ -42,7 +43,9 @@ export function renderStudy(source){
   replace('<h3>From $35,547 <span>to $3,844.</span></h3>',depressionStory(data)+'<h3>What if you started in 1920?</h3>')
   source=addChapterPlots(source,data)
   const annual='<details class="fold" id="annual">'
-  replace(annual,historicalTables(data)+annual)
+  replace('YTD uses the latest available session.', 'YTD uses the latest available session. <a href="/stock-market-historical-returns/">Explore annual returns and dividend comparisons →</a>')
+  const {answer,dates}=records(data)
+  replace(annual,historicalTables(data)+(spCsv?analysis(data,spCsv):dates)+annual)
   replace('<dialog id="embed-dialog"',gallery()+'<dialog id="embed-dialog"')
   replace('<summary>Data and methodology</summary>','<summary>Data and methodology</summary>'+tables(source,data,stress.eras))
   // The interactive timeline creates its own headings when it initializes.
@@ -50,16 +53,16 @@ export function renderStudy(source){
     (_,key)=>'<div id="story-'+key+'" class="dow-story"><h2 class="static-era">'+eras.get(+key)+'</h2>')
   const [d,v]=data.at(-1)
   const day=iso(d*86400000)
-  const snapshot='<figure class="dow-fallback"><img width="1200" height="630" src="/images/social/dow-jones-full-history.png" alt="Dow Jones Industrial Average price history from 1920 through 2026, showing the 1929 peak, Depression low and later recoveries"><figcaption>Dow Jones Industrial Average · '+fmt(v)+' points on <time datetime="'+day+'">'+day+'</time>. <a href="#annual">Yearly returns</a> · <a href="#story-1920">1929 crash</a> · <a href="#method">Sources and tables</a></figcaption></figure>'
-  return {markup:snapshot+source,jump}
+  const snapshot='<figure class="dow-fallback"><img width="1200" height="630" src="/100-years-dow-jones-industrial-average-djia-events-history-chart/dow-price-history.png" alt="Dow Jones Industrial Average price history since 1920, showing the 1929 peak, Depression low and later recoveries"><figcaption>Dow Jones Industrial Average · '+fmt(v)+' points on <time datetime="'+day+'">'+day+'</time>. <a href="#annual">Yearly returns</a> · <a href="#story-1920">1929 crash</a> · <a href="#method">Sources and tables</a></figcaption></figure>'
+  return {markup:snapshot+source,jump,answer}
 }
 
 // Visible, server-rendered alternatives for readers who do not use the chart controls.
 const eras = new Map([
   [1920, '1920–1940 · The 1929 crash and Great Depression'],
-  [1941, '1940–1960 · Wartime low and the 1954 recovery'],
-  [1961, '1960–1980 · Inflation and the 1973–74 bear market'],
-  [1981, '1980–2000 · Black Monday and Dow 10,000'],
+  [1941, '1941–1960 · Wartime low and the 1954 recovery'],
+  [1961, '1961–1980 · Inflation and the 1973–74 bear market'],
+  [1981, '1981–2000 · Black Monday and Dow 10,000'],
   [2001, '2001–2010 · Dot-com bust and financial crisis'],
   [2011, '2011–2020 · The COVID-19 crash and recovery'],
   [2021, '2021–2026 · The 2022 bear market and Dow 50,000']
@@ -83,7 +86,7 @@ function tables(source,data,profiles){
   }).join('')
   return `<details class="dow-data-index" id="dow-market-records">
     <summary>Daily Dow records by era</summary>
-    <p>Compare the largest daily declines in percent and points with the biggest one-day rallies. Each change is measured from the previous trading close. The first three shared boundary years count only in the preceding period.</p>
+    <p>Compare the largest daily declines in percent and points with the biggest one-day rallies. Each change is measured from the previous trading close. Each period starts with the prior December close.</p>
     <div tabindex="0" role="region" aria-label="Daily moves by era"><table>
       <caption>Dow Jones Industrial Average · Single-day price changes</caption>
       <thead><tr><th scope="col">Read the story</th><th scope="col">Largest loss (%)</th><th scope="col">Largest loss (points)</th><th scope="col">Largest gain (%)</th></tr></thead>
