@@ -1,40 +1,31 @@
-.tni-hm-map{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:7px;border-radius:11px;background:#111}.tni-hm-sector{min-width:0;background:#1b1b1b;border:1px solid #303030;border-radius:5px;padding:6px}.tni-hm-sector h3{display:flex;align-items:center;justify-content:space-between;gap:5px;color:white;font-size:12px;margin:0 0 7px;min-height:22px;line-height:1.3}.tni-hm-sector h3 b{white-space:nowrap;font-size:11px}.tni-hm-sector h3 .positive{color:#54dba2}.tni-hm-sector h3 .negative{color:#ff858d}.tni-hm-sector svg{display:block;overflow:hidden}.tni-hm-tile{cursor:pointer;outline:none}.tni-hm-tile:hover rect,.tni-hm-tile:focus-visible rect{filter:brightness(1.18);stroke:white;stroke-width:2}.tni-hm-tile text{fill:white;font-size:11px;font-weight:800;pointer-events:none}.tni-hm-tile .tni-hm-tile-return{font-size:10px;font-weight:600}.tni-hm-legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px;color:#63778b;font-size:12px;margin:13px 0;line-height:1.5}.tni-hm-gradient{width:160px;height:12px;border-radius:30px;background:linear-gradient(90deg,#df3341,#87323b,#536477,#176848,#00a85a)}.tni-hm-empty{color:white;padding:20px}.tni-hm-tooltip{position:fixed;z-index:150;pointer-events:none;background:#fff;color:#17283d;border:1px solid #d8e2eb;box-shadow:0 12px 40px #091b3040;border-radius:12px;padding:15px;width:286px}.tni-hm-tooltip h3,.tni-hm-dialog h3{margin:0 0 5px;font-size:17px;line-height:1.4}.tni-hm-detail-sector{color:#6b7e91;font-size:12px;margin:4px 0}.tni-hm-detail-return{font-size:23px;font-weight:800;margin:10px 0}.tni-hm-detail-grid{display:grid;grid-template-columns:90px minmax(0,1fr);gap:9px;margin:0;font-size:12px;line-height:1.5}.tni-hm-detail-grid dt{color:#66778b}.tni-hm-detail-grid dd{margin:0;font-weight:650;text-align:right;overflow-wrap:anywhere}
-@media(min-width:480px){.tni-hm-map{grid-template-columns:repeat(2,minmax(0,1fr))}.tni-hm-map>.tni-hm-sector:first-child{grid-column:span 2}}
-@media(min-width:1100px){.tni-hm-map{grid-template-columns:repeat(3,minmax(0,1fr))}.tni-hm-map>.tni-hm-sector:first-child{grid-column:auto}}
-.tni-hm-map.is-focused{grid-template-columns:minmax(0,1fr)}.tni-hm-map.is-focused>.tni-hm-sector:first-child{grid-column:auto}
+.tni-hm-map-section{min-width:0}
+.tni-hm-map{color:#102535;min-width:0}
+.tni-hm-map>svg{display:block;overflow:visible}
+.tni-hm-map text{font-family:"Instrument Sans","Segoe UI",sans-serif;letter-spacing:-.018em;pointer-events:none}
+.tni-hm-map .tni-hm-tile{cursor:pointer;outline:none}
+.tni-hm-map .tni-hm-tile text{
+  font-weight:700;text-anchor:middle;dominant-baseline:central;
+  letter-spacing:-.027em
+}
+.tni-hm-map .tni-hm-tile .tni-hm-tile-return{font-weight:635;letter-spacing:-.01em}
+.tni-hm-map .tni-hm-tile circle{pointer-events:none}
+.tni-hm-tile:is(:hover,:focus-visible) rect{stroke:#09263e;stroke-width:2px}
+.tni-hm-map-section .tni-chart-tools{margin:12px 0 7px}
+.tni-hm-map-section .tni-chart-tools>button{font:650 14px/1.25 "Instrument Sans",sans-serif}
+.tni-hm-legend{font-size:14px;line-height:1.48;color:var(--secondary);margin-top:10px}
+.tni-hm-empty{padding:32px;background:var(--wash);border-radius:16px;text-align:center}
+.tni-hm-dialog,.tni-hm-tooltip{
+  position:fixed;z-index:160;box-sizing:border-box;background:white;color:var(--ink);border:1px solid var(--line);
+  padding:22px;border-radius:17px;width:min(406px,calc(100% - 28px));box-shadow:0 12px 52px #0b203436
+}
+.tni-hm-dialog{max-height:86dvh;margin:auto}
+.tni-hm-dialog::backdrop{background:#0c253d59}
+.tni-hm-dialog .tni-hm-close{float:right;margin:-6px -6px 7px 7px;min-width:44px;min-height:44px;background:var(--wash);border-radius:50%;font-size:17px}
+.tni-hm-tooltip{width:min(285px,calc(100% - 16px));pointer-events:none;padding:16px}
+.tni-hm-layout :is(.tni-hm-dialog,.tni-hm-tooltip) h3{font-size:21px;line-height:1.2;overflow-wrap:anywhere}
+.tni-hm-detail-sector{font-size:14px;color:var(--secondary);margin-top:6px}
+.tni-hm-detail-return{font-size:28px;line-height:1.2;font-weight:700;margin:10px 0}
+.tni-hm-detail-grid{margin:0;display:grid;grid-template-columns:78px minmax(0,1fr);font-size:14px;line-height:1.35;gap:10px 8px}
+.tni-hm-detail-grid dt{font-weight:570;color:var(--secondary)}
+.tni-hm-detail-grid dd{margin:0;text-align:right;font-weight:680;overflow-wrap:anywhere}
 @media(hover:none){.tni-hm-tooltip{display:none}}
-
-
-/* TNI heatmap readability v2 */
-.tni-hm-sector h3 {
-  font-size: 16px;
-  font-weight: 850;
-  line-height: 1.35;
-  min-height: 32px;
-}
-
-.tni-hm-sector h3 b {
-  font-size: 15px;
-  font-weight: 850;
-}
-
-.tni-hm-tile text {
-  fill: #FFFFFF;
-  font-size: 15px;
-  font-weight: 900;
-  paint-order: stroke fill;
-  stroke: #101923;
-  stroke-width: 2.5px;
-  stroke-linejoin: round;
-}
-
-.tni-hm-tile .tni-hm-tile-return {
-  font-size: 13px;
-  font-weight: 850;
-}
-
-.tni-hm-legend {
-  color: #1C2B3D;
-  font-size: 14px;
-  font-weight: 750;
-}

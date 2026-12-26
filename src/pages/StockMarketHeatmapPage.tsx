@@ -36,62 +36,83 @@ export default function StockMarketHeatmapPage() {
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [])
+  const up = visibleStocks.filter(stock => stock.change_pct > 0).length
+  const down = visibleStocks.filter(stock => stock.change_pct < 0).length
+  const flat = visibleStocks.length - up - down
+  const stamp = snapshot.generated_at_et ? new Date(snapshot.generated_at_et).toLocaleString('en-US', {
+    timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'
+  }) + ' ET' : 'Time unavailable'
+  const briefName = (s: string) => s.replace('Information Technology', 'Technology').replace('Communication Services', 'Communication')
   function movers(title: string, rows: MarketRecord[], loss = false) {
     const maximum = Math.max(1, ...rows.map(s => Math.abs(s.change_pct)))
-    return <section className={`tni-hm-mover${loss ? ' is-loss' : ''}`}>
-      <h2><i />{sector === 'all' ? 'S&P 500' :
-      sector.replace('Information Technology', 'Technology')
-        .replace('Communication Services', 'Communication')
-    } {title}</h2>
-      <div className="tni-hm-stocks">{rows.map(s => <button type="button" className="tni-hm-stock" key={s.ticker} onClick={() => setSelected(s)} aria-label={`${s.company}, ${formatReturn(s.change_pct)}, view details`}>
-        <strong>{s.ticker}</strong><span className="tni-hm-bar"><span style={{width: `${Math.abs(s.change_pct) / maximum * 100}%`}} /></span><b>{formatReturn(s.change_pct)}</b>
+    return <section className={loss ? 'tni-hm-mover is-loss' : 'tni-hm-mover'}>
+      <h3><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m2 14 6-6 4 4 6-8m-6 0h6v6"/></svg>{title}</h3>
+      <div className="tni-hm-stocks">{rows.map(s => <button type="button" className="tni-hm-stock" key={s.ticker} onClick={() => setSelected(s)} aria-label={`${s.company} (${s.ticker}), ${formatReturn(s.change_pct)}, view details`}>
+        <span><strong>{s.ticker}</strong><small title={s.company}>{s.company}</small></span>
+        <span className="tni-hm-result"><b>{formatReturn(s.change_pct)}</b><span className="tni-hm-bar"><span style={{width: `${Math.abs(s.change_pct) / maximum * 100}%`}} /></span></span>
       </button>)}{!rows.length && <p>No {loss ? 'declining' : 'advancing'} stocks in this snapshot.</p>}</div>
     </section>
   }
   return <div className={`tni-hm-layout${expanded ? ' is-expanded' : ''}`}>
     <MarketSectionNavigation active="/stock-market-today/heatmap/" />
     <main className="tni-hm-main">
-      <div className="tni-hm-crumb"><a href="/stock-market-today/">Stock Market Today</a> › S&amp;P 500 Heatmap</div>
+      <header className="hm-heading">
+        <div><h1>S&amp;P 500 Heatmap</h1>
+          <p className="tni-hm-status"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg><time dateTime={snapshot.generated_at_et || undefined}>{stamp}</time><span className="hm-asof">{visibleStocks.length} stocks · Data may be delayed</span></p>
+        </div>
+        <div className="hm-breadth" aria-live="polite" aria-label="Breadth of selected stocks">
+          <div><span><b>{up}</b> advancing</span><span><b>{flat}</b> flat</span><span><b>{down}</b> declining</span></div>
+          <div className="hm-meter" aria-hidden="true">{!!up && <i style={{flex: up}}/>}{!!flat && <i className="hm-flat" style={{flex: flat}}/>}{!!down && <i className="hm-red" style={{flex: down}}/>}</div>
+        </div>
+      </header>
       <MarketBenchmarkStrip benchmarks={snapshot.benchmarks} />
-      <h1>S&amp;P 500 Heatmap</h1>
-      <p className="tni-hm-subtitle">Find the market’s biggest winners and losers in 10 seconds, then explore stocks by sector.</p>
-      <p className="tni-hm-status">Snapshot: {snapshot.generated_at_et ? new Date(snapshot.generated_at_et).toLocaleString('en-US', {timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'}) + ' ET' : 'Unavailable'} · {stocks.length} stocks · Data may be delayed</p>
+      <div className="tni-hm-controls" id="heatmap-view">
+        <label><span>Sector</span><select value={sector} onChange={e => setSector(e.target.value)}><option value="all">All {sectors.length} sectors</option>{sectors.map(s => <option key={s} value={s}>{briefName(s).replace('Consumer Discretionary', 'Discretionary')}</option>)}</select>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </label>
+        <span className="tni-hm-period" aria-label="Timeframe, one day">1D</span>
+        <div className="hm-scale" aria-label="Daily percentage change from minus five percent to plus five percent">
+          <span>−5%</span><i aria-hidden="true"/><span>0%</span><i aria-hidden="true"/><span>+5%</span>
+        </div>
+        <span className="hm-key"><i aria-hidden="true"/>Top moves</span>
+        <button type="button" className="hm-jump" onClick={()=>document.getElementById('top-movers')?.scrollIntoView()}>Movers ↓</button>
+        <button type="button" className="hm-expand" aria-label={expanded ? 'Exit expanded view' : 'Expand heatmap'} aria-pressed={expanded} onClick={() => setExpanded(!expanded)}>
+          <svg width="18" height="18" viewBox="0 0 20 20" strokeWidth="1.9" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true"><path d={expanded ? 'M7 2v5H2m16 0h-5V2M2 13h5v5m6 0v-5h5':'M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5'}/></svg>
+          <span>{expanded ? 'Exit expanded view' : 'Expand'}</span>
+        </button>
+      </div>
+      <div className="hm-workspace">
+        <SP500DailyHeatmap stocks={stocks} sector={sector} onSelect={setSelected} />
+        <section className="tni-hm-movers-in-view" id="top-movers" aria-label="Top ten movers in selected sector">
+          <header><h2>Top movers</h2><span>{sector==='all'?'S&P 500':briefName(sector)}</span></header>
+          <div className="tni-hm-movers">{movers('Gainers', gainers)}{movers('Losers', losers, true)}</div>
+          <button type="button" className="hm-return" onClick={()=>document.getElementById('heatmap-view')?.scrollIntoView()}>Back to heatmap ↑</button>
+        </section>
+      </div>
       <section className="tni-hm-sector-preview" aria-labelledby="tni-hm-sector-title">
-        <h2 id="tni-hm-sector-title">Sector Leaders &amp; Laggards</h2>
-        <p>Sector snapshot · Average daily stock change</p>
+        <div><h2 id="tni-hm-sector-title">Sector leaders &amp; laggards</h2><p>Average daily stock change across the S&amp;P 500</p></div>
         <div className="tni-hm-sector-groups">
           {(['gainers', 'decliners'] as const).map(direction => {
-            const rows = (snapshot.sectors ?? []).filter(s => Number.isFinite(s.average_change_pct) && (direction === 'gainers' ? s.average_change_pct > 0 : s.average_change_pct < 0)).sort((a,b) => direction === 'gainers' ? b.average_change_pct - a.average_change_pct : a.average_change_pct - b.average_change_pct).slice(0,3)
-            return <section className="tni-hm-sector-group" key={direction}>
-              <h3>{direction === 'gainers' ? 'Top 3 Gaining Sectors' : 'Worst 3 Declining Sectors'}</h3>
-              <div className="tni-hm-sector-tiles">{rows.map(item => <div key={item.sector} className={`tni-hm-sector-tile ${item.average_change_pct > 0 ? 'is-up' : 'is-down'}`}>
-                <span>{item.sector.replace('Information Technology', 'Technology').replace('Communication Services', 'Communication')}</span>
-                <b>{formatReturn(item.average_change_pct)}</b>
-              </div>)}</div>
-              {rows.length < 3 && <p>{rows.length === 0 ? `No ${direction === 'gainers' ? 'gaining' : 'declining'} sectors in this snapshot.` : `Only ${rows.length} ${direction === 'gainers' ? 'gaining' : 'declining'} sectors in this snapshot.`}</p>}
+            const rising = direction === 'gainers'
+            const rows = (snapshot.sectors ?? []).filter(s => Number.isFinite(s.average_change_pct) && (rising ? s.average_change_pct > 0 : s.average_change_pct < 0)).sort((a,b) => rising ? b.average_change_pct - a.average_change_pct : a.average_change_pct - b.average_change_pct).slice(0,3)
+            return <section className={rising?'hm-up':'hm-down'} key={direction}>
+              <h3>{rising?'Leading sectors':'Lagging sectors'}</h3>
+              {rows.map(item => <button key={item.sector} type="button" onClick={() => {
+                setSector(item.sector)
+                document.getElementById('heatmap-view')?.scrollIntoView()
+              }} className="tni-hm-sector-tile" aria-label={'Show '+item.sector+' on heatmap'}>
+                <span>{briefName(item.sector)}</span><b>{formatReturn(item.average_change_pct)}</b>
+              </button>)}
+              {!rows.length && <p>No {rising?'gaining':'declining'} sectors in this snapshot.</p>}
             </section>
           })}
         </div>
       </section>
-
       <section className="tni-hm-promotion tni-hm-tradingview-cta" aria-labelledby="tni-tradingview-title">
-        <div className="tni-tv-copy"><span className="tni-tv-eyebrow">GO DEEPER WITH ADVANCED CHARTS</span><h2 id="tni-tradingview-title">See the move. Explore the chart.</h2><p>Explore technical indicators and advanced charts on TradingView.</p></div>
+        <div className="tni-tv-copy"><span className="tni-tv-eyebrow">Advanced charts</span><h2 id="tni-tradingview-title">Explore technical indicators on TradingView</h2></div>
         <a href="https://www.tradingview.com/?aff_id=1172820" target="_blank" rel="sponsored noopener noreferrer">Analyze on TradingView <span aria-hidden="true">↗</span></a>
-        <small className="tni-tv-disclosure">Affiliate link—we may earn a commission if you purchase.</small>
+        <small className="tni-tv-disclosure">We may earn a commission if you buy through this link.</small>
       </section>
-      <div className="tni-hm-section-head"><h2>Explore the Heatmap</h2><span>Sectors ranked by largest stock move · 1D</span></div>
-      <div className="tni-hm-controls"><label>Sector<select value={sector} onChange={e => setSector(e.target.value)}><option value="all">All {sectors.length} sectors</option>{sectors.map(s => <option key={s}>{s}</option>)}</select></label><span className="tni-hm-period" aria-label="Timeframe: one day">1D</span><button type="button" aria-pressed={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? '↙ Exit expanded view' : '⛶ Expand heatmap'}</button></div>
-      <section className="tni-hm-movers-in-view" aria-label="Top ten movers in selected sector">
-        <h2>{sector === 'all' ? 'S&P 500' :
-      sector.replace('Information Technology', 'Technology')
-        .replace('Communication Services', 'Communication')
-    } Top 10 Movers</h2>
-        <div className="tni-hm-movers">
-          {movers('Top 5 Gainers', gainers)}
-          {movers('Top 5 Losers', losers, true)}
-        </div>
-      </section>
-      <SP500DailyHeatmap stocks={stocks} sector={sector} onSelect={setSelected} />
       <details className="tni-hm-walkthrough">
         <summary>Watch how to use the S&amp;P 500 heatmap</summary>
         <iframe
@@ -109,7 +130,7 @@ export default function StockMarketHeatmapPage() {
         sector={sector}
         timestamp={snapshot.generated_at_et}
       />
-      <section className="tni-hm-guide"><h2>How to Read the S&amp;P 500 Heatmap</h2><p>Green indicates a gain versus the previous close; red indicates a decline. Stronger colors represent larger moves. Tile size reflects absolute daily price movement within each sector, not company market value.</p><p>Choose a sector to inspect its stocks. Hover on desktop or tap a tile to view the latest available price, daily change, sector and industry. Sector percentages are equal-weight averages of available stock returns.</p><p>Market data may be delayed. Price movements do not constitute investment recommendations.</p></section>
+      <section className="tni-hm-guide"><h2>How to Read the S&amp;P 500 Heatmap</h2><p>Green shows a gain since the previous close. Red shows a decline. Larger tiles indicate bigger percentage moves in either direction. Gold dots mark the ten biggest moves in view and any move of at least 10%.</p><p>Choose a sector to inspect its stocks. Hover or tap a tile for the stock price, daily change and industry. Sector percentages are equal-weight averages of available stock returns.</p><p>Market data may be delayed. Price movements do not constitute investment recommendations.</p></section>
     </main>
     <dialog ref={dialog} className="tni-hm-dialog" aria-labelledby="tni-hm-detail-title" onClose={() => setSelected(null)} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }}>
       <button type="button" className="tni-hm-close" onClick={() => dialog.current?.close()} aria-label="Close stock details">✕</button>
