@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2026-12-26T03:05:42.845Z",
-  "as_of": "2026-12-25",
+  "generated_at_utc": "2026-12-26T16:53:13.812Z",
+  "as_of": "2026-12-26",
   "history_start": "2026-11-11",
-  "through": "2027-01-29",
+  "through": "2027-01-30",
   "earnings": [
     {
       "ticker": "JPM",
@@ -2805,7 +2805,7 @@
       "eps_estimate": 0.71,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 7
+      "analysts": 6
     },
     {
       "ticker": "GE",
