@@ -53,7 +53,7 @@ export default function DowHistoricalArticle() {
     return () => cancelAnimationFrame(start)
   }, [])
   return (
-    <main id="history" className="container tni-dow-react-root">
+    <main id="history" className="container tni-dow-react-root" data-no-chart-share="">
       <link rel="stylesheet" href={path + 'history.css'} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}} />
       <article>

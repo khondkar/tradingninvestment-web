@@ -281,7 +281,7 @@
 #history :is(#story-1981,#story-2011,#story-2021) h3 em {color:#ae2444;font-style:normal}
 #history :is(#story-1981,#story-2011,#story-2021) .year-focus {margin:0;min-width:0}
 #history :is(#story-1981,#story-2011,#story-2021) .year-focus figcaption {color:#19364d;font-size:16px;line-height:1.25;font-weight:670;text-align:center;margin-bottom:10px}
-#history :is(#story-1981,#story-2011,#story-2021) .year-focus svg {display:block;width:100%;height:auto;max-width:490px;margin:auto;letter-spacing:-.02em;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+#history :is(#story-1981,#story-2011,#story-2021) .year-focus > svg {display:block;width:100%;height:auto;max-width:490px;margin:auto;letter-spacing:-.02em;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 #history #story-1981 .story-steps .recovery-target {color:#1e466a;font-size:16px;font-weight:600;line-height:1.35;margin:0}
 #history #story-1981 .story-steps .milestone:first-child {margin-top:0}
 #history #bull-links .original-periods {display:flex;flex-wrap:wrap;gap:9px 18px}
@@ -289,7 +289,7 @@
 #history :is(#story-1981,#story-2011,#story-2021) .story-takeaway .entry-results>div+div i {--entry:#326798}
 @media(max-width:600px){
   #history :is(#story-1981,#story-2011,#story-2021) .year-focus figcaption {font-size:15px}
-  #history :is(#story-1981,#story-2011,#story-2021) .year-focus svg {width:calc(100% + 14px);margin-inline:-7px}
+  #history :is(#story-1981,#story-2011,#story-2021) .year-focus > svg {width:calc(100% + 14px);margin-inline:-7px}
   #history #story-1981 .story-steps .recovery-target {font-size:15px}
 }
 #history #story-2011 .year-focus figcaption {display:flex;justify-content:space-around;align-items:center;column-gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
@@ -320,7 +320,7 @@
 #history .decline-plot {padding:17px 20px 15px;background:#f5f8fb;border-radius:16px;min-width:0}
 #history .decline-plot figcaption {display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
 #history .decline-plot figcaption span {color:#344f66;font-size:15px;font-weight:600}
-#history .decline-plot svg {display:block;width:100%;height:auto;margin:6px auto}
+#history .decline-plot > svg {display:block;width:100%;height:auto;margin:6px auto}
 #history .decline-plot>div {display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;gap:3px}
 #history .decline-plot>div>div {display:flex;flex-direction:column;align-items:center;gap:2px}
 #history .decline-plot>div>div:first-child {align-items:start}
