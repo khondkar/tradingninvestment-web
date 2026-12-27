@@ -97,7 +97,8 @@ export default function SectorHealthBoard({snapshot}:{snapshot:MarketTodaySnapsh
     return found>=0?found:Math.max(0,data.groups.findIndex(g=>g.rows.length>0))
   })
   const [picked,setPicked]=useState('')
-  const [ring,show]=useState(()=>typeof location!=='undefined'&&location.hash==='#sector-health')
+  // Shared Matrix links target #all-periods. All other visits open on the ring.
+  const [ring,show]=useState(()=>typeof location==='undefined'||location.hash!=='#all-periods')
   const selection={data,period,setPeriod,picked,setPicked}
   function jump(id:string){requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'}))}
   function inspect(sector:string,i:number){setPeriod(i);setPicked(sector);jump('daily-moves')}
@@ -105,8 +106,8 @@ export default function SectorHealthBoard({snapshot}:{snapshot:MarketTodaySnapsh
   return <div className="mb-health" data-period={data.groups[period].key}>
     <nav className="mb-nav" aria-label="Sector views">
       <div className="sh-periods">
-        <button type="button" aria-pressed={!ring} onClick={()=>show(false)}>Matrix</button>
         <button type="button" aria-pressed={ring} onClick={()=>show(true)}>Ring</button>
+        <button type="button" aria-pressed={!ring} onClick={()=>show(false)}>Matrix</button>
       </div>
       {data.complete.length>1&&<button type="button" onClick={()=>jump('sector-rotation')}>Leadership ↓</button>}
       <button type="button" onClick={()=>jump('daily-moves')}>Stock moves ↓</button>

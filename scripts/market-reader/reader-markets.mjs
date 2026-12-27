@@ -1,11 +1,39 @@
 import {createServer} from 'vite'
+import {createElement} from 'react'
+import {renderToStaticMarkup} from 'react-dom/server'
 import {historyLibrary,historyCss,breadthDownloads} from '../market-breadth-charts.mjs'
 
-import {esc,para,table,heading,fold,reference,head,nav,date,sign,pct,num} from './reader-shared.mjs'
-export async function dataForPages(root){
-  const server=await createServer({root,configFile:false,logLevel:'error',server:{middlewareMode:true,watch:null,hmr:false},optimizeDeps:{noDiscovery:true}})
-  try{return (await server.ssrLoadModule('/scripts/market-reader/reader-data.ts')).readerInput}
-  finally{await server.close()}
+import {esc,para,table,heading,fold,reference,head,date,sign,pct,num} from './reader-shared.mjs'
+
+// Render the actual dashboard before the first paint. The client reads the
+// same dated snapshot, then refreshes quotes after the controls are mounted.
+export async function renderMarketPages(root, routes) {
+  const server = await createServer({
+    root, configFile: false, logLevel: 'error',
+    server: {middlewareMode: true, watch: null, hmr: false, ws: false},
+    optimizeDeps: {noDiscovery: true},
+  })
+  try {
+    const {readerInput} = await server.ssrLoadModule('/scripts/market-reader/reader-data.ts')
+    const {default: App, prepareApp} = await server.ssrLoadModule('/src/App.tsx')
+    const pages = new Map()
+    for (const [pathname, name] of Object.entries(routes)) {
+      await prepareApp(pathname)
+      const dashboard = renderToStaticMarkup(createElement(App, {pathname}))
+      const {article, meta} = marketHtml(readerInput, name)
+      if (!dashboard.includes('class="sh-page') || !dashboard.includes('class="sh-tools') ||
+          dashboard.split('</main>').length !== 2 || dashboard.split('<h1>').length !== 2) {
+        throw new Error('Incomplete market dashboard for ' + pathname)
+      }
+      // Match MarketPageLayout. MarketReference reuses this exact DOM node,
+      // including the tables and original chart links, when React starts.
+      const html = dashboard.replace('</main>', () => '</main><div>' + article + '</div>')
+      pages.set(pathname, {html, meta})
+    }
+    return pages
+  } finally {
+    await server.close()
+  }
 }
 const byMove=(a,b)=>Math.abs(b.delta)-Math.abs(a.delta)||a.ticker.localeCompare(b.ticker)
 const clock=t=>new Date(t).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})+' ET'
@@ -61,7 +89,7 @@ function sector(d){
   }
   return {text,html}
 }
-export function marketHtml(d,name){
+function marketHtml(d,name){
   const ov=name==='Overview',sh=name==='Sector-Health',pre=name.includes('Premarket'),updates=name.startsWith('Since-')
   const current=pre?d.early:d.daily,day=date(current.time)
   const title=ov?'Stock Market Today':sh?'S&P 500 Sector Health':updates?(pre?'Premarket':'Regular session')+' moves since the last update':pre?'S&P 500 Premarket Heatmap':'S&P 500 Heatmap & Scanner'
@@ -83,6 +111,5 @@ export function marketHtml(d,name){
     .replace('</aside>',()=> (ov?historyLibrary():'')+'</aside>')
   const path=ov?'':sh?'sector-health/':'heatmap/'
   const meta=head({path,title,desc:day+' · '+info.text,dateFrom:current.time.slice(0,10),dateTo:current.time.slice(0,10),fields:ov?['Price change','Advancers','Decliners','Unchanged']:sh?['Average return','Median return','Sector rank','Breadth']:updates?['Price since update','Percentage change since update']:['Session price changes','Stock returns','Reversals'],topics:['S&P 500',label]})
-  const html=`<main class="ref-main"><header class="ref-intro"><h1>${esc(title)}</h1><small>${esc(current.stamp)} · ${esc(d.source)}</small></header>${article}</main>`
-  return {html,meta:meta+(ov?'<style>'+historyCss+'</style>':''),nav:nav(ov?'Overview':sh?'Sector-Health':'Heatmap')}
+  return {article,meta:meta+(ov?'<style>'+historyCss+'</style>':'')}
 }
