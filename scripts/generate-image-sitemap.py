@@ -16,6 +16,13 @@ ROOTS = (
 CHARTS = {"/images/msft-annual-stock-returns.png", "/images/sp500-annual-returns-preview.svg",
           "/images/sp500-returns-linkedin.png", "/images/sp500-returns-linkedin.svg"}
 EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".svg", ".avif", ".gif"}
+CHART_PAGES = {
+    "/stock-market-correction-myth-and-reality/",
+    "/stock-market-today/",
+    "/stock-market-today/heatmap/",
+    "/stock-market-today/sector-health/",
+    "/stock-market-today/market-sentiment/",
+}
 
 
 class ArticleImages(HTMLParser):
@@ -53,8 +60,8 @@ def chart_urls(page, dist):
     parsed = ArticleImages()
     parsed.feed(html)
     parsed.close()
-    # These two chart pages use og:type=website. Keep other website pages excluded.
-    if not parsed.article and path not in {"/stock-market-correction-myth-and-reality/", "/stock-market-today/"}:
+    # These pages have original charts but use og:type=website.
+    if not parsed.article and path not in CHART_PAGES:
         return set()
     # Only the initial range is rendered to HTML. The other buttons swap in these files.
     if "/images/research/soxl-three-way-history.svg" in parsed.urls:
