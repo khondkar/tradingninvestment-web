@@ -19,7 +19,7 @@ def number(x):
         return None
 
 
-def snapshot(root, metadata=False):
+def snapshot(root, metadata=False, chart_closes=None):
     import yfinance as yf
     import pandas as pd
     src = root / 'src/pages/leveraged-etf-candidates.json'
@@ -32,6 +32,7 @@ def snapshot(root, metadata=False):
     now = started.isoformat(timespec='seconds')
     started_et = started.astimezone(ZoneInfo('America/New_York'))
     refreshed = set()
+    histories = {}
     for offset in range(0, len(tickers), 20):
         batch = tickers[offset:offset+20]
         try:
@@ -73,6 +74,14 @@ def snapshot(root, metadata=False):
                         row.update(price=price, changePct=change,
                                    volume=int(vol) if vol is not None and vol >= 0 else None,
                                    sessionDate=session)
+                        # Reuse the same completed, split-adjusted Close observations
+                        # for the long charts. The intermediate file stays out of git.
+                        if chart_closes is not None:
+                            histories[ticker] = {
+                                pd.Timestamp(index).date().isoformat(): close
+                                for index, value in frame['Close'].items()
+                                if (close := number(value)) is not None and close > 0
+                            }
                         refreshed.add(ticker)
                     elif old_session and session < old_session:
                         print('Older response retained prior snapshot:', ticker, session, old_session)
@@ -105,6 +114,8 @@ def snapshot(root, metadata=False):
     payload = {'updatedAt': completed_at, 'source': 'Yahoo Finance via yfinance (research only)',
                'refreshSummary': summary, 'funds': result}
     content = json.dumps(payload, indent=2, allow_nan=False) + '\n'
+    if chart_closes is not None:
+        chart_closes.write_text(json.dumps(histories, allow_nan=False), encoding='utf-8')
     # Replace only a completely written snapshot. A failed refresh leaves the
     # previous file, including its update timestamp, intact.
     temporary = None
@@ -127,5 +138,6 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--project', type=Path, default=Path.cwd())
     p.add_argument('--metadata', action='store_true', help='Fetch slow per-fund AUM and expense ratio too')
+    p.add_argument('--chart-closes', type=Path, help='Save completed daily closes for the scanner chart refresh')
     args = p.parse_args()
-    snapshot(args.project.resolve(), args.metadata)
+    snapshot(args.project.resolve(), args.metadata, args.chart_closes)
