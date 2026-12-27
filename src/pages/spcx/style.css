@@ -86,14 +86,12 @@
 .s-ticket b{width:94px;text-align:right}
 .s-gap{font-size:15px;line-height:1.5}
 .sx #board .tni-invest .s-duo{grid-template-columns:1fr 1fr;margin:0 0 15px}
-.s-related{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
-.s-related a{padding:13px 0;border-top:1px solid #dce4e9;font-size:15px}
 .sx #board .s-content .tni-invest{margin:14px auto}
 .sx #board .s-content details .s-scroll{max-height:520px}
 .sx #board .tq-panels .s-content>h2:first-child{margin-top:8px}
 .sx [id]{scroll-margin-top:70px}
 .sx #spcx-board{scroll-margin-top:5px}
-@media(max-width:870px){.sx #intro .ap-periods{grid-template-columns:repeat(3,minmax(0,1fr));padding:0 12px}.sx #board .s-content{margin-block:19px}.s-related{grid-template-columns:1fr 1fr}}
+@media(max-width:870px){.sx #intro .ap-periods{grid-template-columns:repeat(3,minmax(0,1fr));padding:0 12px}.sx #board .s-content{margin-block:19px}}
 @media(max-width:650px){
  .sx #article .xlf-dates{font-size:12px;line-height:1.45;text-wrap:balance}
  .sx #article .xlf-author{font-size:12px;line-height:1.45;margin:10px auto}
