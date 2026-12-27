@@ -1,3 +1,5 @@
+import {dataForPages,marketHtml} from './market-reader/reader-markets.mjs'
+import {refCss} from './market-reader/reader-shared.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -7,6 +9,8 @@ const dist = path.join(root, 'dist')
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const origin = 'https://tradingninvestment.com'
 
+const briefing=await dataForPages(root)
+const names={'/stock-market-today/':'Overview','/stock-market-today/heatmap/':'Heatmap','/stock-market-today/sector-health/':'Sector-Health'}
 const pages = [
   {
     path: '/stock-market-today/',
@@ -199,6 +203,20 @@ for (const page of pages) {
     '</div>' +
     html.slice(rootClose + '</div>'.length)
 
+  const readerName=names[page.path]
+  if(readerName){
+    const rendered=marketHtml(briefing,readerName)
+    const headEnd=html.indexOf('</head>')
+    const head=html.slice(0,headEnd)
+      .replace(/<title>[^<]*<\/title>|<meta\b[^>]*(?:name|property)=["'](?:description|twitter:[^"']*|og:[^"']*)["'][^>]*>|<link\b[^>]*rel="canonical"[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/gi,'')
+    html=head+rendered.meta+'<style>'+refCss+'</style>'+html.slice(headEnd)
+    html=html.replace(staticBody,()=>rendered.html)
+    if(!html.includes('id="market-reference"'))throw Error('Missing static market data '+page.path)
+    const file=path.join(dist,page.path.slice(1),'index.html')
+    fs.mkdirSync(path.dirname(file),{recursive:true})
+    fs.writeFileSync(file,html)
+    continue
+  }
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',

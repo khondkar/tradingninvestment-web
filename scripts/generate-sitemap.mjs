@@ -11,6 +11,7 @@ const marketTodayPaths = [
   '/stock-market-today/',
   '/stock-market-today/heatmap/',
   '/stock-market-today/sector-health/',
+  '/stock-market-today/market-sentiment/',
   '/stock-market-today/earnings-calendar/',
 ]
 

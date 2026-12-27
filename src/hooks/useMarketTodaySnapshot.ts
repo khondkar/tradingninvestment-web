@@ -49,9 +49,28 @@ export type SectorHorizon = {
   refresh: string
   updated_at_et: string
   sectors: SectorRecord[]
+  /** Percent returns keyed by sector and ticker, captured at updated_at_et. */
+  returns_by_sector?: Record<string, Record<string, number>>
+}
+
+export type PreviousUpdate = {
+  updated_at_et: string
+  quotes: Array<{ticker:string; price:number; bar:string|null}>
+  replay?: boolean
+}
+
+export type PremarketBreadth = {
+  previous_update?: PreviousUpdate
+  updated_at_et: string
+  previous_session: string
+  source: string
+  constituents?: Array<Pick<MarketRecord,'ticker'|'sector'|'company'|'price'|'previous_close'|'change_pct'> & {bar_start_et:string}>
+  sectors: Array<Pick<SectorRecord,'sector'|'advancing'|'declining'|'unchanged'> & {expected:number}>
 }
 
 export type MarketTodaySnapshot = {
+  previous_update?: PreviousUpdate
+  premarket?: PremarketBreadth
   schema_version: number
   index: string
   generated_at_utc: string
@@ -145,7 +164,8 @@ export function useMarketTodaySnapshot() {
       fetchSnapshot().then((data) => {
         if (active) {
           setSnapshot((current) =>
-            current.generated_at_utc === data.generated_at_utc
+            current.generated_at_utc === data.generated_at_utc &&
+            current.premarket?.updated_at_et === data.premarket?.updated_at_et
               ? current
               : data,
           )

@@ -2,12 +2,19 @@ import "./MarketSnapshotSharingPanel.css"
 import { useState } from 'react'
 import * as d3 from 'd3'
 import { makeHeatmapLayout } from './marketHeatmapLayout'
-import type { MarketRecord } from '../../hooks/useMarketTodaySnapshot'
+import { heatStyle, type HeatRow as MarketRecord, type Interval } from './heatData'
+import { percent as pct } from './overviewData'
+import { brief } from './sectorData'
+import { embedMarketImage } from './marketEmbed'
+import { drawMarketLogo } from './downloadSectorPng'
 
 type SectorSummary = { sector: string; average_change_pct: number }
 type Kind = 'leaders' | 'top5' | 'heatmap'
 
 type Props = {
+  period:Interval
+  periodLabel:string
+  shareUrl:string
   stocks: MarketRecord[]
   sectors: SectorSummary[]
   sector: string
@@ -20,8 +27,6 @@ const formats: { key: Kind; label: string }[] = [
   { key: 'heatmap', label: 'Heat Map' },
 ]
 
-const pct = (n: number) =>
-  `${n > 0 ? '+' : ''}${n.toFixed(2)}%`
 
 const shortSector = (name: string) =>
   name.replace('Information Technology', 'Technology')
@@ -51,14 +56,6 @@ function write(
   c.textAlign = 'left'
 }
 
-function tileColor(value: number) {
-  if (Math.abs(value) < .05) return '#536477'
-  const intensity = .28 + Math.min(Math.abs(value) / 5, 1) * .72
-  return d3.interpolateRgb(
-    value > 0 ? '#174b3a' : '#5b2a30',
-    value > 0 ? '#00a85a' : '#df3341'
-  )(intensity)
-}
 
 
 function sectorSummaries(stocks: MarketRecord[]) {
@@ -71,7 +68,7 @@ function sectorSummaries(stocks: MarketRecord[]) {
 }
 
 function createImage({
-  stocks, sectors, sector, timestamp, kind
+  stocks, sectors, sector, timestamp, kind, periodLabel, period
 }: Props & { kind: Kind }) {
   const filtered = sector === 'all'
     ? stocks
@@ -105,41 +102,9 @@ function createImage({
   c.fillStyle = '#FFFFFF'
   c.fillRect(0, 0, width, height)
 
-  box(c, 0, 0, width, 218, '#14263C', 0)
-
-  // Reuse the visible header logo when it is a loaded image.
-  const logo = document.querySelector<HTMLImageElement>(
-    'header img[alt*="logo" i], header a[href="/"] img'
-  )
-
-  let logoDrawn = false
-  if (logo?.complete && logo.naturalWidth) {
-    try {
-      const source = new URL(logo.currentSrc || logo.src, location.href)
-      if (source.origin === location.origin) {
-        box(c, 55, 27, 105, 95, '#FFFFFF', 10)
-        const scale = Math.min(
-          91 / logo.naturalWidth, 81 / logo.naturalHeight)
-        const iw = logo.naturalWidth * scale
-        const ih = logo.naturalHeight * scale
-        c.drawImage(logo, 55 + (105 - iw) / 2,
-          27 + (95 - ih) / 2, iw, ih)
-        logoDrawn = true
-      }
-    } catch {
-      logoDrawn = false
-    }
-  }
-
-  if (!logoDrawn) {
-    box(c, 55, 27, 105, 95, '#FFFFFF', 10)
-    write(c, 'TNI', 107, 86, 35, '#14263C', 'center')
-  }
-
-  write(c, 'TradingNInvestment', 55, 168, 34, '#FFFFFF')
-  write(c, 'STOCK MARKET TODAY',
-    width - 55, 80, 23, '#E2EAF4', 'right')
-
+  box(c, 0, 0, width, 218, '#0c293c', 0)
+  write(c, 'S&P 500', 55, 82, 36, '#c0f1e2')
+  write(c, periodLabel + ' · Price returns', 55, 159, 46, '#FFFFFF')
   const date = timestamp && !Number.isNaN(Date.parse(timestamp))
     ? new Date(timestamp).toLocaleString('en-US', {
         timeZone: 'America/New_York',
@@ -149,7 +114,7 @@ function createImage({
     : 'Snapshot time unavailable'
 
   write(c, title, 55, 290, kind === 'heatmap' ? 44 : 47)
-  write(c, `Market snapshot: ${date}`, 55, 331, 22, '#39495B')
+  write(c, `Snapshot · ${date}`, 55, 331, 22, '#39495B')
 
   if (kind === 'leaders') {
     const rows = all
@@ -175,7 +140,7 @@ function createImage({
 
     leaders.forEach(({ data, label }, i) => {
       const x = i === 0 ? 55 : 610
-      box(c, x, 380, 535, 290, i === 0 ? '#087544' : '#B42332', 15)
+      box(c, x, 380, 535, 290, data.value>=0 ? '#006552' : '#ab2148', 15)
       write(c, label, x + 25, 431, 23, '#FFFFFF')
       write(c, data.name.slice(0, 30), x + 25, 495, 29, '#FFFFFF')
       if (!all) write(c, data.ticker, x + 25, 541, 24, '#FFFFFF')
@@ -235,14 +200,6 @@ function createImage({
 
 
   if (kind === 'heatmap' || kind === 'top5' || kind === 'leaders') {
-    const highlightedTickers = new Set(
-      [...filtered]
-        .sort((a, b) =>
-          Math.abs(b.change_pct) - Math.abs(a.change_pct))
-        .slice(0, 10)
-        .map(stock => stock.ticker)
-    )
-
     const x0 = 55
     const y0 = kind === 'top5' ? 1110 : kind === 'leaders' ? 760 : 365
     const mapWidth = width - 110
@@ -274,17 +231,15 @@ function createImage({
       const w = group.x1 - group.x0
       const h = group.y1 - group.y0
 
-      box(c, x, y, w, h, '#1B1B1B', 7)
+      box(c, x, y, w, h, '#f1f6f7', 7)
 
       if (w >= 95 && h >= 38) {
         write(
           c,
-          shortSector(group.data.name).slice(
-            0, w < 190 ? 12 : 25
-          ),
+          brief(group.data.name),
           x + 10, y + 26,
-          w < 190 ? 13 : 20,
-          '#FFFFFF'
+          Math.min(20, (w-18)/(.62*brief(group.data.name).length)),
+          '#092437'
         )
       }
 
@@ -297,21 +252,19 @@ function createImage({
 
         if (lw <= 0 || lh <= 0) continue
 
-        box(c, lx, ly, lw, lh,
-          tileColor(stock.change_pct), 2)
+        const {color,background}=heatStyle(stock.change_pct,period)
+        box(c, lx, ly, lw, lh,background, 2)
 
-        const highlighted =
-          highlightedTickers.has(stock.ticker) ||
-          Math.abs(stock.change_pct) >= 10
+        const highlighted = group.children?.[0]===leaf
 
-        if (highlighted && lw > 6 && lh > 6) {
+        if (highlighted && lw > 26 && lh > 26) {
           c.save()
-          c.strokeStyle = '#FFD740'
-          c.lineWidth = 4
-          c.strokeRect(
-            lx + 2, ly + 2,
-            lw - 4, lh - 4
-          )
+          c.beginPath()
+          c.arc(lx+lw-10,ly+10,5,0,Math.PI*2)
+          c.fillStyle='#ffd05a'
+          c.fill()
+          c.strokeStyle='#705008'
+          c.stroke()
           c.restore()
         }
 
@@ -321,13 +274,15 @@ function createImage({
           const cy = ly + lh / 2
           const hasReturn = lw >= 92 && lh >= 56
 
+          const size=Math.floor(Math.min(40,(lw-12)/(.82*stock.ticker.length),lh*(hasReturn?.34:.55)))
           write(c, stock.ticker, cx,
-            cy + (hasReturn ? -5 : 6),
-            16, '#FFFFFF', 'center')
+            cy + (hasReturn ? -3 : size*.35),
+            size, color, 'center')
 
           if (hasReturn) {
+            const amount=Math.min(24,size*.8,(lw-8)/(.62*pct(stock.change_pct).length))
             write(c, pct(stock.change_pct), cx,
-              cy + 19, 14, '#FFFFFF', 'center')
+              cy + amount+3, amount, color, 'center')
           }
         }
       }
@@ -336,28 +291,40 @@ function createImage({
 
   c.fillStyle = '#14263C'
   c.fillRect(0, height - 78, width, 78)
-  write(c, 'tradingninvestment.com', 55, height - 28,
+  write(c, 'TradingNInvestment', 111, height - 28,
     25, '#FFFFFF')
-  write(c, 'Daily price change · Data may be delayed',
+  write(c, 'Data may be delayed · Price returns',
     width - 55, height - 28, 20, '#E2EAF4', 'right')
 
-  const filename = `TNI-${kind}-${sector === 'all'
+  const filename = `TNI-${periodLabel.replaceAll(" ","-")}-${kind}-${sector === 'all'
     ? 'sp500' : sector.toLowerCase().replace(/[^a-z0-9]+/g, '-')
   }.png`
 
   return { canvas, title, filename }
 }
 
+export async function fullHeatmapPng(props:Props){
+  const {canvas,filename}=createImage({...props,kind:'heatmap'})
+  await drawMarketLogo(canvas.getContext('2d')!,55,canvas.height-61)
+  const blob=await new Promise<Blob>((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(new Error('PNG unavailable')),'image/png'))
+  return new File([blob],filename,{type:'image/png'})
+}
+
 export default function MarketSnapshotSharing(props: Props) {
   const [status, setStatus] = useState('')
 
-  async function exportCard(kind: Kind, share: boolean) {
+  async function exportCard(kind: Kind, share: boolean, embed=false) {
     try {
       setStatus('')
       const { canvas, title, filename } =
         createImage({ ...props, kind })
 
-      // Synchronous PNG generation preserves share-button activation.
+      await drawMarketLogo(canvas.getContext('2d')!,55,canvas.height-61)
+      if(embed){
+        const image=await new Promise<Blob>((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(new Error('PNG unavailable')),'image/png'))
+        await embedMarketImage(image, title+' · '+props.periodLabel)
+        return
+      }
       const dataURL = canvas.toDataURL('image/png')
       const binary = atob(dataURL.split(',')[1])
       const bytes = new Uint8Array(binary.length)
@@ -410,9 +377,8 @@ export default function MarketSnapshotSharing(props: Props) {
         ? 'Top 5 Gainers & Losers + Heatmap'
         : 'Heatmap'
 
-    const title = `${sectorName} ${description} | TradingNInvestment`
-    const pageUrl =
-      'https://tradingninvestment.com/stock-market-today/heatmap/'
+    const title = `${sectorName} ${props.periodLabel} ${description} | TradingNInvestment`
+    const pageUrl = props.shareUrl
 
     const destination = platform === 'linkedin'
       ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`
@@ -464,6 +430,8 @@ export default function MarketSnapshotSharing(props: Props) {
                 onClick={() => shareSocial(format.key, 'x')}>
                 Post to X ↗
               </button>
+              <button type="button" data-market-embed={format.key} disabled={!props.stocks.length}
+                onClick={()=>void exportCard(format.key,false,true)}>Embed</button>
             </div>
           </div>
         ))}

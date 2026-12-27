@@ -5,6 +5,7 @@ import { equityScanners } from './market/ScannerLinks'
 import './PublicNavigation.css'
 
 const paths = {
+  pulse:'M2 12h5l3-8 4 16 3-8h5',
   search:'M20 20l-5-5M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0',
   down:'M6 9l6 6 6-6', menu:'M3 5h18M3 12h18M3 19h18',
   grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -27,6 +28,7 @@ const groups = {
     ['/stock-market-today/','Overview','grid'],
     ['/stock-market-today/heatmap/','Heatmap & scanner','bars'],
     ['/stock-market-today/sector-health/','Sector health','stock'],
+    ['/stock-market-today/market-sentiment/','Market Sentiment','pulse'],
     ['/stock-market-today/earnings-calendar/','Earnings calendar','calendar'],
     ['/research/scanners/leveraged-etf/','ETF scanner','stack'],
   ],

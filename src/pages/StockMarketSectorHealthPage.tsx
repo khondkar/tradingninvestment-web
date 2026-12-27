@@ -1,72 +1,41 @@
-import { useMarketTodaySnapshot } from '../hooks/useMarketTodaySnapshot'
+import { useBriefingSnapshot } from '../hooks/useBriefingSnapshot'
 import MarketBenchmarkStrip from '../components/market/MarketBenchmarkStrip'
 import { MarketPageLayout } from '../components/market/MarketSectionNavigation'
 import SectorHealthBoard from '../components/market/SectorHealthBoard'
-
-import '../components/market/StockMarketToday.css'
+import { stamp } from '../components/market/sectorData'
 
 export default function StockMarketSectorHealthPage() {
-  const marketSnapshot = useMarketTodaySnapshot()
-  return (
-    <MarketPageLayout active="/stock-market-today/sector-health/"><main className="market-today-page">
-      <MarketBenchmarkStrip benchmarks={marketSnapshot.benchmarks} />
-
-
-      <section className="market-today-hero">
-        <span className="market-today-eyebrow">
-          STOCK MARKET TODAY
-        </span>
-
-        <h1 className="heatmap-page-title">
-          S&amp;P 500 Sector Health Today
-        </h1>
+  const snapshot = useBriefingSnapshot()
+  const time = snapshot.generated_at_et
+  return <MarketPageLayout active="/stock-market-today/sector-health/">
+    <main className="sh-page" data-no-chart-share="" data-source={snapshot.source}>
+      <header className="sh-title">
+        <h1>S&amp;P 500 Sector Health</h1>
+        {time&&<div><span>Market snapshot</span><time dateTime={time}>{stamp(time)}</time></div>}
+      </header>
+      <MarketBenchmarkStrip benchmarks={snapshot.benchmarks} />
+      <SectorHealthBoard snapshot={snapshot} />
+      <section className="sh-guide" aria-labelledby="sector-guide-title">
+        <h2 id="sector-guide-title">How to read sector health</h2>
+        <details>
+          <summary>How are sector returns calculated?</summary>
+          <p>Each stock with a reported return has the same weight within its sector. The average measures how that group performed. An official S&amp;P sector index can give its largest companies more influence.</p>
+          <p>The median is the middle return when the stocks in a sector are ranked. If the average is positive while the median is negative, a few larger gains may be pulling up the average.</p>
+        </details>
+        <details>
+          <summary>What does market breadth tell me?</summary>
+          <p>Breadth measures how many stocks participated in a move. Each dot represents one security with data for the selected period. The outer arcs show the direction of each sector’s average return. A sector can rise even when most of its stocks fall.</p>
+        </details>
+        <details>
+          <summary>How do the four periods compare?</summary>
+          <p>Daily uses the previous trading close. Weekly uses the most recent close on or before seven calendar days ago. Monthly measures the change since the prior month’s final close. Year to date uses the previous year’s final close. Each stock chart uses the selected period’s timestamp and coverage.</p>
+        </details>
+        <details>
+          <summary>Data sources and timing</summary>
+          <p>Source · {snapshot.source || 'Market data feed'}. The benchmarks show daily moves. Sector charts use available S&amp;P 500 constituents in each GICS sector. Periods can update at different times and cover different numbers of securities. Prices may be delayed.</p>
+          <p>Returns and rankings reflect the data shown. Past performance does not guarantee future results.</p>
+        </details>
       </section>
-
-      <SectorHealthBoard />
-
-      <section className="market-guide" aria-labelledby="sector-guide-title">
-        <h2 id="sector-guide-title">How to Interpret Sector Health</h2>
-        <p>
-          Compare S&amp;P 500 sector leadership across four time horizons
-          to understand daily performance and longer-term market rotation.
-        </p>
-
-        <h3>What's Happening Today — Daily Performance</h3>
-        <p>
-          Identify which sectors are leading and lagging during today's
-          trading session.
-        </p>
-
-        <h3>Short-Term Sector Leadership — Weekly Performance</h3>
-        <p>
-          Compare sector returns for the week to identify short-term
-          leaders and laggards.
-        </p>
-
-        <h3>Medium-Term Sector Leadership — Monthly Performance</h3>
-        <p>
-          Examine monthly returns to identify sustained sector strength,
-          weakness, and potential rotation.
-        </p>
-
-        <h3>Long-Term Sector Leadership — Year-to-Date Performance</h3>
-        <p>
-          Compare returns since the beginning of the calendar year to
-          identify longer-term sector leaders and laggards.
-        </p>
-
-        <h3>Compare the Four Horizons</h3>
-        <p>
-          Leadership across multiple periods may indicate more persistent
-          momentum than strength limited to a single trading session.
-        </p>
-
-        <p className="market-guide-note">
-          Sector rankings depend on the selected performance period.
-          Past performance does not guarantee future results.
-        </p>
-      </section>
-
-    </main></MarketPageLayout>
-  )
+    </main>
+  </MarketPageLayout>
 }

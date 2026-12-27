@@ -53,8 +53,8 @@ def chart_urls(page, dist):
     parsed = ArticleImages()
     parsed.feed(html)
     parsed.close()
-    # The standalone correction study uses og:type=website.
-    if not parsed.article and path != "/stock-market-correction-myth-and-reality/":
+    # These two chart pages use og:type=website. Keep other website pages excluded.
+    if not parsed.article and path not in {"/stock-market-correction-myth-and-reality/", "/stock-market-today/"}:
         return set()
     # Only the initial range is rendered to HTML. The other buttons swap in these files.
     if "/images/research/soxl-three-way-history.svg" in parsed.urls:
