@@ -1,4 +1,4 @@
-import {dataForPages,marketHtml} from './market-reader/reader-markets.mjs'
+import {renderMarketPages} from './market-reader/reader-markets.mjs'
 import {refCss} from './market-reader/reader-shared.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -9,8 +9,11 @@ const dist = path.join(root, 'dist')
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const origin = 'https://tradingninvestment.com'
 
-const briefing=await dataForPages(root)
-const names={'/stock-market-today/':'Overview','/stock-market-today/heatmap/':'Heatmap','/stock-market-today/sector-health/':'Sector-Health'}
+const dashboards = await renderMarketPages(root, {
+  '/stock-market-today/': 'Overview',
+  '/stock-market-today/heatmap/': 'Heatmap',
+  '/stock-market-today/sector-health/': 'Sector-Health',
+})
 const pages = [
   {
     path: '/stock-market-today/',
@@ -203,9 +206,8 @@ for (const page of pages) {
     '</div>' +
     html.slice(rootClose + '</div>'.length)
 
-  const readerName=names[page.path]
-  if(readerName){
-    const rendered=marketHtml(briefing,readerName)
+  const rendered = dashboards.get(page.path)
+  if (rendered) {
     const headEnd=html.indexOf('</head>')
     const head=html.slice(0,headEnd)
       .replace(/<title>[^<]*<\/title>|<meta\b[^>]*(?:name|property)=["'](?:description|twitter:[^"']*|og:[^"']*)["'][^>]*>|<link\b[^>]*rel="canonical"[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/gi,'')
