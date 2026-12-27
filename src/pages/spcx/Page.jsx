@@ -13,6 +13,7 @@ import Quote from '../../components/research/ArticlePrice'
 import publication from './publication.json'
 import {MarketTools} from '../../components/research/MarketTools'
 import Menu from '../../pages/xlf/Menu'
+import RelatedMarkets from '../RelatedMarkets'
 import {ArticleAuthorBio} from '../../components/research/AuthorBiography'
 import {Returns,Holdings,Dividends,Fundamentals,Risk,Strategy,Compare,Recovery,Trading,sec,etf,valUrl} from './Panels'
 import {Cash,Table,Tools,Tone} from './Tools'
@@ -95,9 +96,24 @@ function Article(){
  <p>Real returns multiply the total growth factor by the starting month’s CPI divided by the ending month’s CPI, then subtract one. Each date uses its month’s unadjusted <a href="https://fred.stlouisfed.org/series/CPIAUCNS">U.S. CPI-U</a>, available through November. Fractional shares are allowed. The calculator omits fees and taxes.</p></details>
  <details><summary>Filings, valuation and fund exposure</summary><p>The <a href={sec}>September 2026 Form 10-Q</a> provides GAAP results and business segment data. The <a href={valUrl}>valuation ratios</a> reflect the December 24 quote. The <a href={etf}>QQQ holdings snapshot</a> is dated December 25. Fund exposure uses its reported weight.</p></details>
  <details><summary>Drawdown, trading signals and simulations</summary><p>Each drawdown compares the current value with its highest prior or current close in the selected window. Recovery measures the first return to the entry value after the lowest close. Trading Lab uses daily highs and lows for exits and applies the selected slippage. Strategy Lab samples historical five-session blocks with replacement. A simulated outcome is hypothetical. The sample covers less than one year and cannot establish long-term performance.</p></details>
- <h2>Related research</h2>
- <div className="s-related" id="related-research">{[['mmm-stock-price-returns-risk-backtests','3M · MMM'],['tsla-stock-returns','Tesla · TSLA'],['nvda-returns','NVIDIA · NVDA'],['spy-return-drawdown-recovery','S&P 500 · SPY'],['qqq-returns','Nasdaq-100 · QQQ'],['average-stock-market-return','U.S. market history']].map(([path,name])=><a key={name} href={'https://tradingninvestment.com/'+path+'/'}>{name} →</a>)}</div>
- <ArticleAuthorBio/></section>
+ </section>
+}
+function RelatedResearch(){
+ return <section className="tq-library" id="related-research" aria-label="Related SPCX research">
+   <h2>Related stocks, ETFs and indexes</h2>
+   <div className="industry-links">
+     <nav aria-label="Related stocks and sectors">
+       <h3>Stocks and sectors</h3>
+       <a href="/tsla-stock-returns/">TSLA · Tesla</a>
+       <a href="/nvda-returns/">NVDA · NVIDIA</a>
+       <a href="/ba-stock-price-returns-risk-backtests/">BA · Boeing</a>
+       <a href="/mmm-stock-price-returns-risk-backtests/">MMM · 3M</a>
+       <a href="/xli-stock-price-return-holdings-and-backtests/">XLI · Industrials</a>
+       <a href="/xlk-stock-price-return-holdings-and-backtests/">XLK · Technology</a>
+     </nav>
+     <RelatedMarkets/>
+   </div>
+ </section>
 }
 export default function Page(){
  return <main data-no-chart-share="" className="tni-annual-page xlf-page dow-board mmm-charts sx"><div><article id="article">
@@ -113,6 +129,8 @@ export default function Page(){
  <p className="xlf-author">Research &amp; Analysis by <a href="https://tradingninvestment.com/about/#kamal-khondkar" rel="author">Kamal Khondkar</a> · Quantitative Researcher · TradingNInvestment</p></section>
  <div id="board"><div className="tq-lab-intro linkbar">
  <a href="#spcx-ipo" className="xstudy"><strong>SpaceX’s first day</strong> By Dec 24, $10,000 grew to $11,493 for an IPO buyer and fell to $9,640 for a first-close buyer. <span>Test your entry →</span></a>
- <div><a href="#spcx-strategy-lab">Backtest a portfolio</a> · <a href="#spcx-trading-lab">Trading Lab</a> · <a href="#spcx-monte-carlo">Monte Carlo</a> · <a href="#spcx-returns">Investment calculator</a> · <a href="#spcx-drawdown">Drawdowns</a> · <a href="#spcx-data">Chart data</a> · <a href="#spcx-sources">Sources and methodology</a></div></div>
- <Board/><Entry/><Article/></div></article></div></main>
+ <div><a href="#spcx-strategy-lab">Backtest a portfolio</a> · <a href="#spcx-trading-lab">Trading Lab</a> · <a href="#related-research">Related research</a> · <a href="#spcx-monte-carlo">Monte Carlo</a> · <a href="#spcx-returns">Investment calculator</a> · <a href="#spcx-drawdown">Drawdowns</a> · <a href="#spcx-data">Chart data</a> · <a href="#spcx-sources">Sources and methodology</a></div></div>
+ <Board/><Entry/><Article/>
+ <RelatedResearch/>
+ <ArticleAuthorBio/></div></article></div></main>
 }
