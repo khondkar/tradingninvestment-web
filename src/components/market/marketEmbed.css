@@ -1,0 +1,25 @@
+.market-embed-sheet{width:min(620px,94vw);max-height:92dvh;box-sizing:border-box;border:none;border-radius:18px;margin:auto;padding:clamp(16px,3vw,24px);background:#fff;color:#102b42;font:600 15px/1.45 system-ui,sans-serif}
+.market-embed-sheet::backdrop{background:#0a213653}
+.market-embed-sheet :is(form,footer){display:flex;align-items:center;justify-content:space-between;gap:8px}
+.market-embed-sheet p{margin:10px 0;color:#40576a}
+.market-embed-sheet div img{max-height:43dvh;object-fit:contain}
+.market-embed-sheet strong{font-size:20px}
+.market-embed-sheet textarea{box-sizing:border-box;margin:6px 0 12px;width:100%;border:1px solid #c8d9df;border-radius:8px;padding:8px;word-break:break-all}
+.market-embed-sheet button{border:0;background:#006b5a;color:white;padding:10px 16px;border-radius:10px;cursor:pointer;font:inherit;min-height:42px}
+.market-embed-sheet form button{color:#15334b;background:#ecf3f5;font-size:22px;padding-block:4px}
+.sh-tools>div{flex-shrink:0}
+.sh-paper,.sh-paper *{transition:none!important;animation:none!important}
+@media(max-width:700px){
+ .sh-page .sh-tools>div{gap:5px}
+ .sh-page .sh-tools button{font-size:14px;gap:4px;white-space:nowrap}
+ .sh-page .sh-tools button:first-child{flex:1}
+ .sh-tools .sh-download-word{display:none}
+}
+@media(max-width:360px){.sh-tools button svg{display:none}}
+.tni-snapshot-share-actions button[data-market-embed]{grid-column:1/-1}
+.archive-item{display:flex;min-width:0;flex-direction:column}
+.archive-actions{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.tni-breadth-files .archive-actions{justify-content:center}
+.archive-actions button{font:650 14px/1.2 system-ui,sans-serif;cursor:pointer;border:1px solid #d1e3e0;border-radius:8px;background:#f4faf9;color:#005d51;padding:8px 13px;min-height:38px}
+.archive-actions button:hover{background:#e1f3ee}
+.archive-item small:empty{display:none}

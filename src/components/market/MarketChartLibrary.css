@@ -1,0 +1,30 @@
+.tni-breadth-files > summary { cursor:pointer; font-weight:700; color:#07594f }
+.tni-breadth-files > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:16px }
+.tni-breadth-files > div a { display:block; color:#005d50; font-weight:700; text-align:center }
+.tni-breadth-files > div img { display:block; width:100%; height:auto }
+.tni-history { box-sizing:border-box; max-width:1120px; width:93%; margin:0 auto; padding:42px 0 52px; border-top:1px solid #cfdfe4; color:#0a2135; text-align:left; font:550 16px/1.4 "Instrument Sans",Instrument,"Segoe UI",sans-serif }
+.ref-section > .tni-history { width:100%; margin-top:30px; padding-bottom:0 }
+.tni-history .tni-history-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 20px; margin-bottom:22px }
+.tni-history .tni-history-heading h2, section.tni-history > h2 { color:#091f33; margin:0; padding:0; font:800 clamp(28px,3.4vw,42px)/1.09 "Bricolage Grotesque",Bricolage,"Segoe UI",sans-serif; letter-spacing:-.045em; text-align:left }
+section.tni-history > h2 { margin:44px 0 22px }
+.tni-history .tni-history-eras,.tni-history .tni-history-studies { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:20px 14px }
+.tni-history .tni-history-studies { grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px }
+.tni-history .tni-history-eras a,.tni-history .tni-history-studies a { display:block; color:#314a60; font:inherit; font-size:15px; text-decoration:none; text-align:left }
+.tni-history .tni-history-heading a,.tni-history .tni-history-studies strong span { font-weight:750; color:#006655; text-underline-offset:4px }
+.tni-history .tni-history-art { box-sizing:border-box; display:grid; padding:5px; background:white; aspect-ratio:1.22; border:1px solid #cadce1; border-radius:12px; overflow:hidden; margin-bottom:12px }
+.tni-history .tni-history-studies .tni-history-art { aspect-ratio:1.63; padding:0 }
+.tni-history .tni-history-art img { display:block; width:100%; height:100%; min-height:0; min-width:0; object-fit:contain }
+.tni-history a strong { display:block; color:#0a2238; font:750 21px/1.18 "Bricolage Grotesque",Bricolage,"Segoe UI",sans-serif; letter-spacing:-.035em; margin:0 0 4px }
+.tni-history a:is(:hover,:focus-visible) strong { color:#006655; text-decoration:underline; text-underline-offset:4px }
+.tni-history a:is(:hover,:focus-visible) .tni-history-art { border-color:#007967 }
+@media(max-width:820px) {
+  .tni-history .tni-history-eras { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 20px }
+  .tni-history .tni-history-eras a { display:grid; grid-template-columns:36% 1fr; gap:14px; align-items:center }
+  .tni-history .tni-history-eras .tni-history-art { margin:0; padding:3px }
+}
+@media(max-width:640px) {
+  .tni-history { padding:28px 0 }
+  .tni-history .tni-history-eras,.tni-history .tni-history-studies { grid-template-columns:minmax(0,1fr) }
+  .tni-history .tni-history-eras a { grid-template-columns:min(34%,124px) 1fr }
+  section.tni-history > h2 { margin:32px 0 16px }
+}

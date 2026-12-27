@@ -1,0 +1,45 @@
+.sh-page .mb-coverage{padding:19px 0 21px;margin:0 0 22px;border-block:1px solid var(--line);color:var(--body);font-size:15px;line-height:1.5}
+.mb-coverage strong,.mb-coverage b{color:var(--ink)}
+.mb-coverage>div{display:flex;max-width:740px;justify-content:space-between;gap:12px;margin:10px 0;font-weight:610}
+.mb-coverage b{font-size:18px;letter-spacing:-.025em;margin-left:3px}
+.mb-coverage small{font-size:14px}
+.sh-page .mb-coverage small{display:block}
+.hm-page .hm-tiles button:first-child .hm-gold,.hm-caption i{background:#ffd04f;border:1px solid #754e04;width:11px;height:11px;box-shadow:0 0 0 1.6px white}
+.sh-page .hm-visual .hm-gold{background:#ffd04f;border:1px solid #754e04;width:11px;height:11px;box-shadow:0 0 0 1.6px white}
+.hm-flow-plot{position:relative}
+.sh-page .mb-pop.sh-control{position:absolute;pointer-events:none;display:block;top:28%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:95%;z-index:5;border-radius:10px;padding:10px 15px;text-align:center;background:#0b2739;color:#fff;font-size:15px;font-weight:630;box-shadow:0 6px 19px #0a253033}
+.sh-page .sh-cloud .mb-pop.sh-control{top:0;max-width:min(36%,315px);font-size:14px}
+.sh-cloud button:disabled{pointer-events:none}
+.mb-range{display:none}
+.mb-nav,.mb-links{display:flex;align-items:center;gap:24px;margin:0 0 18px}
+.mb-nav .sh-periods{margin-right:auto}
+.sh-page .mb-nav>button,.mb-links a{font-weight:680;letter-spacing:-.015em;min-height:42px;color:var(--teal);text-decoration:none}
+.mb-nav>button:hover,.mb-links a:hover{text-decoration:underline}
+.mb-links{justify-content:space-between;margin-bottom:22px}
+.mb-health .sh-figure{margin-bottom:30px}
+.mb-health #all-periods .sh-arthead{align-items:flex-start}
+.mb-health .sh-matrix tbody td{padding:0}
+.sh-page .sh-matrix button.mb-cell{display:block;width:100%;min-height:40px;padding:4px 0;font-weight:680;color:inherit;font-size:inherit;border-radius:6px}
+.sh-matrix .mb-cell:is(:hover,:focus-visible){box-shadow:inset 0 0 0 2px #072337}
+.sh-page .sh-matrix+.sh-footnote{justify-content:flex-start;flex-wrap:wrap;gap:3px 9px}
+.sh-page .sh-footnote .sh-control{display:inline;color:var(--teal);font-weight:620}
+@media(max-width:750px){
+ .sh-page .mb-coverage{font-size:14px}
+ .mb-coverage>div{gap:6px;font-size:14px}
+ .mb-coverage b{display:block;margin:0}
+ .mb-coverage small{font-size:13px}
+ .mb-nav,.mb-links{gap:10px;font-size:14px}
+ .mb-nav .sh-periods{flex:0 auto}
+ .sh-page .mb-nav>button{font-size:14px;white-space:nowrap}
+ .sh-page .mb-nav .sh-periods button{font-size:14px;padding:0 9px}
+ .sh-page .sh-cloud .mb-pop.sh-control{display:none}
+ .sh-page .mb-range{display:block;margin-top:15px}
+ .sh-page .mb-range select{width:100%;max-width:100%;height:44px;font-size:15px;padding:0 10px;font-weight:650;border:1px solid var(--line);border-radius:10px;background:#f4f8f9}
+ .sh-page .sh-matrix button.mb-cell{min-height:36px;letter-spacing:-.03em}
+}
+@media(max-width:380px){
+ .mb-nav,.mb-links{gap:5px}
+ .sh-page .mb-nav>button,.sh-page .mb-nav .sh-periods button,.mb-links a,.mb-coverage>div{font-size:12px}
+ .sh-page .mb-nav .sh-periods button{padding:0 6px}
+ .sh-page .mb-nav .sh-periods{margin-right:auto}
+}

@@ -1,62 +1,44 @@
-import type { SectorRecord } from '../../hooks/useMarketTodaySnapshot'
+import logo from '../../../public/favicon.svg?raw'
 
-export function downloadSectorPng(period: string, updated: string, sectors: SectorRecord[]) {
-  const canvas = document.createElement('canvas')
-  canvas.width = 1200
-  canvas.height = 224 + sectors.length * 62
-  const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('Canvas unavailable')
+export async function drawMarketLogo(c:CanvasRenderingContext2D,x:number,y:number){
+  const img=new Image()
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(logo)
+  await img.decode()
+  c.drawImage(img,x,y,44,44)
+}
 
-  const ink = '#102b42'
-  const zero = 780
-  const max = Math.max(1, ...sectors.map(s => Math.abs(s.average_change_pct)))
-  const stamp = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York', year: 'numeric', month: 'short', day: 'numeric',
-    hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
-  }).format(new Date(updated))
-
-  ctx.fillStyle = '#fff'
-  ctx.fillRect(0, 0, canvas.width, canvas.height)
-  ctx.fillStyle = ink
-  ctx.fillRect(0, 0, canvas.width, 110)
-  ctx.fillStyle = '#fff'
-  ctx.font = 'bold 25px Arial'
-  ctx.fillText('TradingNInvestment  /  S&P 500 Sector Health', 32, 38)
-  ctx.font = 'bold 40px Arial'
-  ctx.fillText(period, 32, 88)
-  ctx.textAlign = 'right'
-  ctx.font = 'bold 24px Arial'
-  ctx.fillText(stamp, 1168, 84)
-  ctx.textAlign = 'left'
-  ctx.fillStyle = ink
-  ctx.fillText('Sector', 32, 147)
-  ctx.fillText('Equal-weight average return', 496, 147)
-
-  sectors.forEach((sector, i) => {
-    const y = 163 + i * 62
-    const value = sector.average_change_pct
-    const size = Math.abs(value) / max * 224
-    const color = value < 0 ? '#a12b36' : value > 0 ? '#00684f' : ink
-    ctx.fillStyle = i % 2 ? '#fff' : '#edf3f6'
-    ctx.fillRect(0, y, 1200, 62)
-    ctx.fillStyle = ink
-    ctx.font = 'bold 29px Arial'
-    ctx.fillText(sector.sector, 32, y + 40, 460)
-    ctx.fillRect(zero - 1, y, 2, 62)
-    ctx.fillStyle = color
-    ctx.fillRect(value < 0 ? zero - size : zero, y + 18, size, 26)
-    ctx.textAlign = 'right'
-    ctx.fillText((value > 0 ? '+' : '') + value.toFixed(2) + '%', 1168, y + 40)
-    ctx.textAlign = 'left'
-  })
-
-  ctx.font = 'bold 23px Arial'
-  ctx.fillStyle = ink
-  ctx.fillText('tradingninvestment.com/stock-market-today/sector-health/', 32, canvas.height - 19)
-  const link = document.createElement('a')
-  link.href = canvas.toDataURL('image/png')
-  link.download = ('TNI-sector-health-' + period + '-' + stamp).replace(/[^a-z0-9-]+/gi, '-') + '.png'
-  document.body.appendChild(link)
-  link.click()
-  link.remove()
+// Render the same chart at newsletter width, independent of the reader's screen.
+// Clone it before loading the renderer so a subsequent selection can't alter the PNG.
+export async function sectorPng(figure:HTMLElement,title:string,slug:string,note:string) {
+  const host=document.createElement('div')
+  host.className='sh-page sh-paper'
+  host.setAttribute('aria-hidden','true')
+  const chart=figure.querySelector<HTMLElement>('.sh-visual')!.cloneNode(true) as HTMLElement
+  chart.querySelectorAll('.sh-control,.sh-clear,.sh-prompt').forEach(el=>el.remove())
+  host.append(chart)
+  document.body.append(host)
+  try{
+    const {domToCanvas}=await import('modern-screenshot')
+    await document.fonts.ready
+    const plot=await domToCanvas(chart,{backgroundColor:'#fff',scale:2,font:false,timeout:7500})
+    const canvas=document.createElement('canvas')
+    canvas.width=plot.width+144; canvas.height=plot.height+248
+    const c=canvas.getContext('2d')
+    if(!c)throw Error('Canvas unavailable')
+    c.fillStyle='white';c.fillRect(0,0,canvas.width,canvas.height)
+    c.font='bold 32px Arial';c.fillStyle='#006958';c.fillText(title.toUpperCase(),72,85)
+    c.fillStyle='#385066';c.textAlign='right';c.font='bold 27px Arial'
+    c.fillText(note,canvas.width-72,85,canvas.width/2-80)
+    c.drawImage(plot,72,117)
+    c.fillStyle='#d3e1e6';c.fillRect(72,canvas.height-102,canvas.width-144,2)
+    c.font='bold 26px Arial';c.fillStyle='#40576a'
+    const source=figure.closest<HTMLElement>('.sh-page')?.dataset.source
+    const metric=figure.dataset.metric || (slug==='premarket'?'Premarket vs. prior close':slug.includes('-distribution')?'Individual stock price returns':'Equal-weight sector returns')
+    c.fillText((source?'Source · '+source+'   /   ':'')+metric,canvas.width-72,canvas.height-43,canvas.width*.65)
+    c.textAlign='left'
+    c.fillStyle='#0d263b';c.font='bold 26px Arial';c.fillText('TradingNInvestment',157,canvas.height-43)
+    await drawMarketLogo(c,82,canvas.height-78)
+    const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG unavailable')),'image/png'))
+    return new File([blob],(figure.dataset.shareBase?'TNI-market-':'TNI-sector-health-')+slug+'.png',{type:'image/png'})
+  }finally{host.remove()}
 }

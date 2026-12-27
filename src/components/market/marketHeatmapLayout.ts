@@ -1,5 +1,5 @@
 import * as d3 from 'd3'
-import type { MarketRecord } from '../../hooks/useMarketTodaySnapshot'
+import type { HeatRow as MarketRecord } from './heatData'
 
 export type HeatNode = {
   name: string
