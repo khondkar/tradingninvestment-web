@@ -10,7 +10,7 @@ const date=d=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{timeZone:'UTC',m
 const percent=n=>(n>0?'+':'')+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%'
 const parse=s=>/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(s)?Number(s):NaN
 
-function PairedResults({metrics}){
+export function PairedResults({metrics}){
  return <div className="ti-results ti-pairs" aria-live="polite" aria-atomic="true">
   {metrics.map(({key,label,zero,rows})=><div key={key} className="ti-metric" data-metric={key} role="group" aria-label={label}>
    <div className="ti-caption">{label}</div>

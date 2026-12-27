@@ -14,23 +14,26 @@ const percent=(n:number)=>sign(n)+num(Math.abs(n))+'%'
 const hue=(n:number)=>n>0?'ap-gain':n<0?'ap-loss':''
 const label:Record<string,string>={'^IXIC':'Nasdaq Composite','^GSPC':'S&P 500','^DJI':'Dow Jones'}
 
-export default function ArticlePrice({symbol,series=savedQuote(symbol),children,detailed=false,showAll=false}:{
+type QuoteExtras = { source?: { url: string; label: string }; footer?: (from:string,through:string)=>ReactNode }
+
+export default function ArticlePrice({source,footer,symbol,series=savedQuote(symbol),children,detailed=false,showAll=false}:QuoteExtras & {
   symbol:string,series?:QuoteSeries,children?:ReactNode,showAll?:boolean,detailed?:boolean
 }){
-  return series?<PricePanel series={series} detailed={detailed} showAll={showAll}>{children}</PricePanel>:null
+  return series?<PricePanel source={source} footer={footer} series={series} detailed={detailed} showAll={showAll}>{children}</PricePanel>:null
 }
 
-function PricePanel({series,children,showAll,detailed}:{detailed:boolean,series:QuoteSeries,children?:ReactNode,showAll:boolean}){
+function PricePanel({source,footer,series,children,showAll,detailed}:QuoteExtras & {detailed:boolean,series:QuoteSeries,children?:ReactNode,showAll:boolean}){
   const {rows,open,high,low,volume,through,symbol}=series
-  const [range,setRange]=useState<WindowName|'All'>(showAll?'All':'1M')
+  const [range,setRange]=useState<WindowName|'All'|'1D'>(showAll?'All':'1M')
   const [showStats,toggleStats]=useState(false)
   const statsId=useId()
   const [cursor,setCursor]=useState<number|null>(null)
   const gradient=useId().replace(/[^a-z0-9]/gi,'')+'price'
   const ranges=useMemo(()=>{
     const periods=priceWindows(rows)
-    return showAll?[...periods,{label:'All' as const,start:0,percent:100*(rows.at(-1)![1]/rows[0][1]-1)}]:periods
-  },[rows,showAll])
+    const initial=symbol==='SPCX'&&rows.length>1?[{label:'1D' as const,start:rows.length-2,percent:100*(rows.at(-1)![1]/rows.at(-2)![1]-1)}]:[]
+    return showAll?[...initial,...periods,{label:'All' as const,start:0,percent:100*(rows.at(-1)![1]/rows[0][1]-1)}]:periods
+  },[rows,showAll,symbol])
   const selected=ranges.find(r=>r.label===range)??ranges[0]
   const view=useMemo(()=>{
     const points=rows.slice(selected.start)
@@ -60,8 +63,8 @@ function PricePanel({series,children,showAll,detailed}:{detailed:boolean,series:
       <div><span>{name} · Close</span><strong>{value(close)}</strong>
         <b className={hue(change)}>{sign(change)}{value(Math.abs(change))} ({percent(100*change/previous)})</b>
       </div>
-      <a href={isSectorFund(symbol)?'https://stockanalysis.com/etf/'+symbol.toLowerCase()+'/history/':'https://finance.yahoo.com/quote/'+encodeURIComponent(symbol.replace('.','-'))+'/history/'}>
-        <time dateTime={through}>{day(through)}</time> · {isSectorFund(symbol)?'Stock Analysis':'Yahoo Finance'} ↗
+      <a href={source?.url??(isSectorFund(symbol)?'https://stockanalysis.com/etf/'+symbol.toLowerCase()+'/history/':'https://finance.yahoo.com/quote/'+encodeURIComponent(symbol.replace('.','-'))+'/history/')}>
+        <time dateTime={through}>{day(through)}</time> · {source?.label??(isSectorFund(symbol)?'Stock Analysis':'Yahoo Finance')} ↗
       </a>
     </div>
     <div className="ap-grid">
@@ -103,7 +106,7 @@ function PricePanel({series,children,showAll,detailed}:{detailed:boolean,series:
         <div><dt>Previous close</dt><dd>{value(previous)}</dd></div>
         <div><dt>Open</dt><dd>{value(open)}</dd></div>
         <div><dt>Day range</dt><dd>{value(low)} – {value(high)}</dd></div>
-        {!symbol.startsWith('^')&&<div><dt>Volume{!detailed&&!isSectorFund(symbol)&&' (Yahoo)'}</dt><dd>{volume.toLocaleString('en-US')}</dd></div>}
+        {!symbol.startsWith('^')&&<div><dt>Volume{!source&&!detailed&&!isSectorFund(symbol)&&' (Yahoo)'}</dt><dd>{volume.toLocaleString('en-US')}</dd></div>}
         {children}
       </dl>
     </div>
@@ -111,10 +114,10 @@ function PricePanel({series,children,showAll,detailed}:{detailed:boolean,series:
     <div className="ap-periods" role="group" aria-label="Cumulative price returns">
       {ranges.map(item=><button type="button" key={item.label} aria-pressed={selected.label===item.label}
         onClick={()=>{setRange(item.label);setCursor(null)}}>
-        <b>{item.label==="All"&&hasStudy(symbol)&&detailed?"Since "+rows[0][0].slice(0,4):item.label}</b><span className={hue(item.percent)}>{percent(item.percent)}</span>
+        <b>{item.label==="All"&&symbol==="SPCX"?"Debut":item.label==="All"&&hasStudy(symbol)&&detailed?"Since "+rows[0][0].slice(0,4):item.label}</b><span className={hue(item.percent)}>{percent(item.percent)}</span>
       </button>)}
     </div>
-    {detailed?<div className="sf-price-foot">
+    {footer?footer(day(points[0][0]),day(through)):detailed?<div className="sf-price-foot">
        <button className="sf-stats" type="button" aria-controls={statsId} aria-expanded={showStats} onClick={()=>toggleStats(!showStats)}>{hasStudy(symbol)?<span><span className="sf-quote-word">Quote </span>details</span>:'Quote details'}<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.7" fill="none"/></svg></button>
        <span className="sf-basis">Price returns exclude dividends.</span>
     <ChartEmbedAction asset={symbol==='^IXIC'?'nasdaq':symbol==='^GSPC'?'sp500':symbol} chart="price"

@@ -10,7 +10,8 @@ const priceLabel=(p:number)=>'$'+p.toFixed(p<1?4:2)
 const pointLabel=(p:number)=>p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
 const percent=(n:number|null,places=1)=>n===null?'—':(n>0?'+':'')+n.toFixed(places)+'%'
 const hue=(n:number|null)=>n===null||n===0?'':n>0?'tni-trade-gain':'tni-trade-loss'
-const pairs=[[10,20],[20,50],[50,200]]
+const standardPairs=[[10,20],[20,50],[50,200]]
+const debutPairs=[[5,10],[10,20],[20,50]]
 const strategies=[
   {id:'crossover',label:'Moving average crossover',compact:'SMA crossover'},
   {id:'cup',label:'Cup with handle',compact:'Cup with handle'},
@@ -224,6 +225,7 @@ export default function TradingLab({symbol,rows,source,rangeCsv,indexName,execut
   const [slippageBps,setSlippageBps]=useState(0)
   const [strategy,setStrategy]=useState<StrategyId>('crossover')
   const cup=strategy==='cup'
+  const pairs=symbol==='SPCX'?debutPairs:standardPairs
   const [pair,setPair]=useState(1)
   const [above,setAbove]=useState(true)
   const [minCup,setMinCup]=useState(35)

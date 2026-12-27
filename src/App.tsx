@@ -29,6 +29,8 @@ import {loadSector} from './pages/sectors/loader'
 import {sectorByPath} from './pages/sectors/catalog'
 let SectorPage:typeof import('./pages/xlf/Page.jsx')['default']
 let XlfPage: typeof import('./pages/xlf/Page.jsx')['default']
+import spacex from './pages/spcx/publication.json'
+let SpaceXPage: typeof import('./pages/spcx/Page.jsx')['default']
 let AntStockPage: typeof import('./pages/AntStockPage')['default']
 let AnthropicIpoResearch: typeof import('./pages/AnthropicIpoResearch')['default']
 let IBMEarningsResearchPage: typeof import('./pages/IBMEarningsResearchPage')['default']
@@ -137,6 +139,7 @@ async function prepareRoute(pathname: string) {
   const sector=sectorByPath.get(path)
   if (sector) { SectorPage=(await loadSector(sector)).Page; return }
   if (path === '/xlf-stock-price-return-holdings-and-backtests') { XlfPage = (await import('./pages/xlf/Page.jsx')).default; return }
+  if (path === spacex.path.slice(0,-1)) { SpaceXPage = (await import('./pages/spcx/Page.jsx')).default; return }
   if (path === '/ant-stock') { AntStockPage = (await import('./pages/AntStockPage')).default; return }
   if (path === '/research/anthropic-ipo-debut-performance') { AnthropicIpoResearch = (await import('./pages/AnthropicIpoResearch')).default; return }
   if (path === '/research/amd-nvidia-stock-forecast-november-2026') { AmdNvidiaForecast = (await import('./pages/AmdNvidiaForecast')).default; return }
@@ -386,6 +389,9 @@ function App({ pathname = currentPathname() }: { pathname?: string } = {}) {
   }
   if (normalizedPath === '/xlf-stock-price-return-holdings-and-backtests') {
     return <div className="site"><XlfPage /><Footer setPage={setPage} /></div>
+  }
+  if (normalizedPath === spacex.path.slice(0,-1)) {
+    return <div className="site"><SpaceXPage /><Footer setPage={setPage} /></div>
   }
   if (normalizedPath === '/ant-stock') {
     return <div className="site"><AntStockPage /><Footer setPage={setPage} /></div>

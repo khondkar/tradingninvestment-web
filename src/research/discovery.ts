@@ -1,3 +1,4 @@
+import spacex from '../pages/spcx/publication.json'
 import {sectors,dowCards} from '../pages/sectors/catalog'
 import xlf from '../pages/xlf/publication.json'
 import { isArticlePublic } from './articleVisibility'
@@ -34,6 +35,7 @@ export const researchItems: ResearchItem[] = ([
     categories: ['etf', 'sp500', 'comparison', 'drawdowns'], kind: 'article',
     topics: ['risk', 'comparisons'],
   },
+  { ...spacex, title:spacex.socialTitle, categories:['stock','comparison','drawdowns'], kind:'article', topics:['risk','comparisons'] },
   ...dowCards.map((stock):ResearchItem=>({
     ...stock, categories:['stock','djia','sp500','comparison','drawdowns'], kind:'article',topics:['risk','comparisons']
   })),

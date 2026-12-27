@@ -1,3 +1,4 @@
+import spacex from '../pages/spcx/publication.json'
 import {sectors,dowCards} from '../pages/sectors/catalog'
 import { chartAlt, nasdaqOpenPublication } from './nasdaq-dec7/publication'
 import { paydayPublication, paydaySocial } from './tqqq-payday/publication'
@@ -7,7 +8,7 @@ import generatedImages from './generated/publication-images.json'
 export type HomepagePlacement = 'none' | 'regular' | 'featured'
 export type PublicationOptions = { homepagePlacement?: HomepagePlacement; image?: string; socialImage?: string; socialImageAlt?: string }
 export const publicationSettings = {
-  ...Object.fromEntries([...sectors,...dowCards].map(f=>[f.path,{homepagePlacement:'regular',image:f.image,socialImageAlt:f.imageAlt}])),
+  ...Object.fromEntries([...sectors,...dowCards,spacex].map(f=>[f.path,{homepagePlacement:'regular',image:f.image,socialImageAlt:f.imageAlt}])),
   ...settings,
 } as Record<string, PublicationOptions>
 export const publicationImages = generatedImages as Record<string, string>
