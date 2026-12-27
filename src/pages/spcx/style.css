@@ -1,0 +1,171 @@
+
+.sx{--ink:#102c45;--up:#006958;--blue:#085d80;--paper:#fbf6ea;--rule:#ded7c7;--chart-export-bg:#fbf6ea}
+.sx #article,.sx #article *{box-sizing:border-box}
+.sx #article a{cursor:pointer}
+.sx #article>.s-content,.sx #article>section{text-align:center}
+.sx #article #intro{margin:16px auto 10px}
+.sx #intro .ap{background:var(--paper);border-color:#ddd6c6}
+.sx #intro .ap-top{background:#112d49}
+.sx #intro .ap-stats div{border-color:#ded8cc}
+.sx #intro .ap-stats dt,.sx #intro .ap-axis{color:#244256}
+.sx #intro .ap-periods{grid-template-columns:repeat(6,minmax(0,1fr))}
+.sx #intro .ap-periods button{background:#fffdf6;border:1px solid #e2dccc}
+.sx #intro .ap-periods button[aria-pressed=true]{border-color:#006d5a;background:#dcefe9;box-shadow:inset 0 -2px #006d5a}
+.sx #intro .ap-periods button:hover{border-color:#178675}
+.sx .ap .s-tools{order:5;padding:0 16px 10px}
+.sx #article .xlf-author{color:#435c71;font-size:14px;text-align:center;margin:8px auto 20px}
+.sx #article .xlf-dates{text-align:center;font-size:14px;color:#39546b}
+.sx #article #board .linkbar{display:flex;justify-content:center;align-items:center;gap:10px;text-align:center;font-size:14px;line-height:1.55;margin:15px auto 8px}
+.sx #article #board .linkbar a{color:var(--blue);font-weight:600}
+.sx #article #board .linkbar .xstudy{font-weight:500;color:var(--ink);font-size:16px;padding:13px;margin:0;border-radius:0 8px 8px 0}
+.sx #board .x-tabs .tq-nav a{display:flex;align-items:center;justify-content:center;color:#153a51;text-decoration:none;font-weight:680}
+.sx #board .x-tabs .tq-nav a[aria-current]{background:#073954;color:white;border-radius:8px}
+.sx #board .tq-panels [hidden]{display:none!important}
+#article .s-up{color:var(--up)}
+#article .s-down{color:#a33627}
+.sx #board .tni-return-tool,.sx #board .tni-invest,.sx #board .s-content{width:100%;max-width:870px;margin-inline:auto;text-align:left}
+.sx #board .tni-invest select{font-size:15px}
+.sx #board .s-content{font:500 17px/1.57 "Instrument Sans","Segoe UI",Arial,sans-serif;color:#112c41;margin-block:26px}
+.sx #board .s-content h2,.sx #board .s-content h3{color:#0a2339;line-height:1.18;letter-spacing:-.035em;text-align:left;text-wrap:balance;font-weight:740;margin:32px 0 12px;font-size:clamp(24px,2.25vw,33px)}
+.sx #board .s-content h3{font-size:22px;letter-spacing:-.02em}
+.sx #board .s-content p{font:inherit;color:inherit;margin:10px 0 18px;text-align:left;max-width:77ch}
+.sx #board .s-content p.s-fine{font-size:14px;line-height:1.52;color:#39536a}
+.sx #board .s-content a{color:#075e82;font-weight:650}
+.sx #board .s-story{border-top:1px solid #cdd9e2;margin-top:40px;padding-top:30px;scroll-margin-top:20px}
+.sx #board .s-story>h2:first-child,.sx #board .s-tag+h2{margin-top:8px}
+.sx #board .s-tag{font-size:12px;color:var(--up);font-weight:760;letter-spacing:.13em}
+.sx #board .s-content details{border-top:1px solid #dae2e7}
+.sx #board .s-content summary{cursor:pointer;font-size:16px;font-weight:690;padding:13px 0;text-align:left}
+.sx .s-tools{margin:10px auto 0;color:#193c54;font:600 13px/1.35 "Segoe UI",sans-serif;max-width:100%;width:100%;text-align:left}
+.sx .s-tools>div,.sx .s-tools span,.sx .s-tools button{display:flex;align-items:center;gap:6px}
+.sx .s-tools>div{flex-wrap:wrap}
+.sx .s-tools span{font-size:12px;letter-spacing:-.2px;margin-right:auto}
+.sx .s-tools span img{border-radius:5px;margin:0}
+.sx .s-tools button,.sx .s-toggle button,.sx .s-button{font:inherit;font-weight:650;cursor:pointer;padding:7px 12px;border:1px solid #c8d2d5;background:#fffefa;color:#123450;border-radius:7px;min-height:36px;white-space:nowrap}
+.sx .s-tools button:hover,.sx .s-toggle button:hover{background:#edf6f1}
+.sx .s-tools textarea{font:13px monospace;width:100%;display:block;border:1px solid #92a7b4;padding:10px;margin:8px 0}
+.sx .s-tools label{display:block;margin-top:10px}
+.sx #board .s-plot{margin:20px auto 0;padding:22px 24px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;font-variant-numeric:tabular-nums}
+.s-plot-label{font-size:16px;font-weight:700;line-height:1.3;color:var(--ink);margin-bottom:16px}
+.s-row{display:grid;grid-template-columns:105px 1fr 90px;align-items:center;gap:8px;font-size:15px;min-height:37px}
+.s-row b{text-align:right}
+.s-row>div{height:100%;position:relative;background:linear-gradient(to right,transparent calc(50% - .5px),#75878c calc(50% - .5px),#75878c calc(50% + .5px),transparent calc(50% + .5px))}
+.s-row i{position:absolute;top:26%;height:48%;border-radius:1px}
+.s-scroll{width:100%;overflow-x:auto;margin:20px 0 12px}
+.sx #board .s-scroll table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums;font-size:15px;background:white}
+.sx #board .s-scroll :is(th,td){padding:11px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid #dfe6e9;color:var(--ink)}
+.sx #board .s-scroll tbody th{font-weight:650}
+.sx #board .s-scroll th:first-child{text-align:left}
+.sx #board .s-scroll thead th{background:#eef4f6}
+.sx .s-toggle,.s-field{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.sx .s-toggle button[aria-pressed=true],.sx .s-button{background:var(--up);color:white}
+.sx .s-field,.sx .s-select{display:flex;font-size:15px;font-weight:650;gap:12px;flex-wrap:wrap;align-items:center}
+.sx .s-field label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sx .s-field input{accent-color:var(--up)}
+.sx .s-field select,.sx .s-select select{padding:8px;border-radius:6px;border:1px solid #becaca;background:#fff;color:var(--ink);font:inherit}
+.s-area{display:grid;grid-template-columns:75px minmax(0,1fr);gap:10px;height:230px}
+.s-area svg{width:100%;height:100%;overflow:visible;touch-action:pan-y;cursor:crosshair}
+.s-scale{display:flex;justify-content:space-between;flex-direction:column;text-align:right}
+.s-scale,.s-horizontal{font-size:13px;color:#3a5363}
+.s-horizontal{display:flex;justify-content:space-between;margin:5px 0 0 85px}
+.s-key{display:flex;flex-wrap:wrap;align-items:center;gap:5px 17px;font-size:14px;margin:0 0 16px}
+.s-bar{margin:15px 0 4px;font-size:15px}
+.s-bar>div,.s-ticket>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.s-bar span,.s-ticket>div:nth-child(2){background:#e6e3d8;display:block;height:13px;border-radius:3px;margin-top:5px}
+.s-bar i,.s-ticket i{display:block;height:100%;border-radius:3px}
+.s-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(156px,1fr));gap:10px;font-size:14px;color:#345066}
+.s-facts>div{background:#fbf6ea;padding:15px 14px;border-radius:10px;border:1px solid #e3dccb}
+.s-facts b{display:block;color:var(--ink);font-size:22px}
+.sx #board .s-entries{padding:20px 4px 10px;border-block:1px solid var(--rule)}
+.sx #board .s-entries h3{font:700 clamp(23px,2.3vw,32px)/1.15 Georgia,serif;margin:7px 0 10px;letter-spacing:-.03em}
+.sx #board .s-entries .s-plot-label{font-weight:500;color:#435867}
+.s-ticket{margin:15px 0 20px}
+.s-ticket span{flex:1;font-weight:640}
+.s-ticket small{font-size:14px;color:#456177}
+.s-ticket strong,.s-ticket b{font-size:18px}
+.s-ticket b{width:94px;text-align:right}
+.s-gap{font-size:15px;line-height:1.5}
+.sx #board .tni-invest .s-duo{grid-template-columns:1fr 1fr;margin:0 0 15px}
+.s-related{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
+.s-related a{padding:13px 0;border-top:1px solid #dce4e9;font-size:15px}
+.sx #board .s-content .tni-invest{margin:14px auto}
+.sx #board .s-content details .s-scroll{max-height:520px}
+.sx #board .tq-panels .s-content>h2:first-child{margin-top:8px}
+.sx [id]{scroll-margin-top:70px}
+.sx #spcx-board{scroll-margin-top:5px}
+@media(max-width:870px){.sx #intro .ap-periods{grid-template-columns:repeat(3,minmax(0,1fr));padding:0 12px}.sx #board .s-content{margin-block:19px}.s-related{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){
+ .sx #article .xlf-dates{font-size:12px;line-height:1.45;text-wrap:balance}
+ .sx #article .xlf-author{font-size:12px;line-height:1.45;margin:10px auto}
+ .sx #article #board .linkbar{font-size:13px}
+ .sx #article #board .linkbar .xstudy{font-size:14px;line-height:1.4;text-align:left;padding:11px}
+ .sx #board .s-plot{padding:15px 11px}
+ .sx #board .s-content{font-size:16px}
+ .sx #board .s-scroll :is(th,td){font-size:13px;padding:10px 6px}
+ .sx #board .s-scroll th{white-space:normal;line-height:1.3}
+ .s-row{grid-template-columns:79px 1fr 67px;gap:5px;font-size:13px}
+ .sx .s-tools{margin-top:9px}
+ .sx .ap .s-tools{padding:0 12px 10px}
+ .sx .s-tools>div{gap:6px}
+ .sx .s-tools>div>span{flex-basis:100%}
+ .sx .s-tools button{flex:1;min-height:40px;padding:6px 4px;justify-content:center}
+ .s-area{height:175px;grid-template-columns:56px 1fr;gap:6px}
+ .s-horizontal{margin-left:62px}.s-key{font-size:13px;gap:6px 10px}
+ .s-scale,.s-horizontal{font-size:11px}
+ .s-ticket small{display:block;font-size:12px}
+ .s-ticket strong,.s-ticket b{font-size:15px}
+ .s-ticket b{width:69px}
+ .s-ticket>div:first-child{gap:4px;font-size:14px}
+ .s-facts{grid-template-columns:repeat(2,1fr)}
+ .s-facts>div{padding:10px 7px}
+ .s-facts b{font-size:17px}
+ .sx #board .tni-invest select{font-size:14px}
+ .sx #board .s-entries{padding-inline:0}
+ .sx .s-field input{max-width:126px}
+}
+
+.sx{--chart-export-paper:#fbf6ea}
+.sx #article .xlf-dates span+span:before{content:" · ";padding:0 .24em}
+.sx #article .xlf-dates span{white-space:nowrap}
+.sx #board .s-content p{font-size:17px!important;line-height:1.58!important;margin-bottom:18px!important}
+.sx #board .s-content p.s-fine{font-size:14px!important;line-height:1.5!important}
+.sx #board .s-content p.s-fine a{white-space:nowrap}
+.sx #board .s-content .s-plot{background-color:#fbf6ea}
+.sx #board .tni-trade-stats strong{font-size:clamp(16px,2.4cqi,22px)}
+.sx #board .s-content .ti-fields:has(>label:only-child){grid-template-columns:1fr;max-width:260px}
+.sx #board [data-tqqq-panel="trading-lab"]:not(:has(.tni-trade-chart,.tni-mc-panel)) .s-tools{display:none}
+.sx #board .tni-invest .s-match .ti-metric strong{font-variant-numeric:tabular-nums}
+.sx #board .s-content .s-gap{font-size:15px}
+@media(max-width:760px){
+ .sx #board .s-content .ti-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sx #article .xlf-dates{font-size:12px}
+ .sx #board .s-content p{font-size:16px!important}
+ .sx #board .s-content .s-toggle{gap:5px}
+ .sx #board .s-content .s-toggle button{font-size:13px;padding:8px}
+ .sx #board .tni-trade-stats strong{font-size:17px}
+ .sx #board .tni-trade-stats>div:nth-child(2) strong{font-size:14px}
+}
+@media(max-width:600px){
+ .site main.sx>div:first-child{width:100%!important}
+ .site .sx #article{width:calc(100% - 26px)!important;margin-inline:auto!important}
+ .site .sx #article>section:first-child,.site .sx #board{margin-inline:auto!important;width:100%!important;padding-inline:0!important}
+ .site .sx #article #intro,.site .sx #article #intro .ap{width:100%;margin-inline:0;padding-inline:0}
+ .sx #board .s-content .tni-invest{padding:13px 11px}
+ .sx #board .tni-invest .ti-fields select{padding-inline:6px;font-size:14px}
+ .sx #board .s-content .s-toggle{justify-content:space-between}
+ .sx #article .ap-stats dd{font-variant-numeric:tabular-nums}
+ .sx #board .tni-invest .ti-links{flex-wrap:wrap}
+}
+@media(max-width:365px){
+ .sx #article .ap-stats dd{font-size:12px}
+ .sx #article .xlf-dates{font-size:11px}
+ .sx #article .s-content .s-toggle button{padding:6px 5px}
+ .sx #board .tni-invest .ti-fields select{font-size:13px}
+}
+
+.sx #board .tq-board{margin-inline:0;width:100%;max-width:100%}
+.sx #article .s-tools>div>span{line-height:1.25}
+.sx #board .s-content .s-ticket small{font-variant-numeric:tabular-nums}
+
+@media (hover:hover) and (pointer:fine){.sx #board .x-tabs .tq-nav a:not([aria-current]):hover{background:#d8ebe6;color:#005b4a;border-radius:8px}}
+.sx #board .x-tabs .tq-nav a:focus-visible{outline:2px solid #007567;outline-offset:-2px}

@@ -18,27 +18,34 @@ const template = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8')
 const vite = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
 try {
  const { default: App, prepareApp } = await vite.ssrLoadModule('/src/App.tsx')
+ const spacex=read('../spcx/publication.json')
  const stockEntries=dowStocks.map(publication=>({
    publication,stock:true,charts:read('dow/'+publication.symbol.toLowerCase()+'.json').charts
  }))
  const indexEntries=indexFunds.map(publication=>({
    publication,indexFund:true,charts:read('indexdata/'+publication.symbol.toLowerCase()+'.json').charts
  }))
- for(const {publication,charts:{mc},stock,indexFund} of [...sectorEntries,...stockEntries,...indexEntries]){
+ for(const {publication,charts:{mc}={},stock,indexFund,debut} of [...sectorEntries,...stockEntries,...indexEntries,{publication:spacex,stock:true,debut:true}]){
   const {title,seoTitle=title,seoDescription:description=publication.description,path:route,image:cover,publishedAt,symbol,name,imageAlt}=publication
   const key=symbol.toLowerCase(),card=publication.card,image=origin+(card?.image??cover)
   await prepareApp(route)
   const markup = renderToString(React.createElement(App, { pathname: route }))
   const anchor=key+'-fundamentals'
   const fund=funds[symbol]
-  const table=markup.split('<section id="'+anchor+'"')[1]?.split('</section>')[0]??''
-  for(const required of indexFund?['<table','Forward P/E','Trailing P/E','Expense ratio',publication.issuer]:stock?['<table','Forward P/E','Price / book','Trailing P/E','EPS growth forecast','https://stockanalysis.com/stocks/'+key+'/statistics/']:['<table','<th scope="row">Forward P/E','Price / book (P/B)','<th scope="row">P/E','Est. EPS growth',
-      fund.forwardPE.toFixed(2)+'×',fund.pb.toFixed(2)+'×',fund.pe.toFixed(2)+'×',fund.growth.toFixed(2)+'%',
-      issuerDate,peObserved,fund.source,'https://stockanalysis.com/etf/'+key+'/']) {
-    if (!table.includes(required)) throw Error(symbol+' missing HTML fundamentals: '+required)
-  }
-  for (const token of ['href="#'+anchor+'"','id="'+key+'-holdings"','id="'+key+'-chart-data"',mc.src,cover,'id="related-research"','href="/iwm-returns/"','href="/sp-500-returns/"']) {
-    if(!markup.includes(token))throw Error('Missing sector research content '+token)
+  if(debut){
+    for (const id of ['spcx-ipo','spcx-fundamentals','spcx-data','spcx-sources','spcx-returns']){
+      if(!markup.includes('id="'+id+'"')) throw Error('Missing SpaceX article section '+id)
+    }
+  }else{
+    const table=markup.split('<section id="'+anchor+'"')[1]?.split('</section>')[0]??''
+    for(const required of indexFund?['<table','Forward P/E','Trailing P/E','Expense ratio',publication.issuer]:stock?['<table','Forward P/E','Price / book','Trailing P/E','EPS growth forecast','https://stockanalysis.com/stocks/'+key+'/statistics/']:['<table','<th scope="row">Forward P/E','Price / book (P/B)','<th scope="row">P/E','Est. EPS growth',
+        fund.forwardPE.toFixed(2)+'×',fund.pb.toFixed(2)+'×',fund.pe.toFixed(2)+'×',fund.growth.toFixed(2)+'%',
+        issuerDate,peObserved,fund.source,'https://stockanalysis.com/etf/'+key+'/']) {
+      if (!table.includes(required)) throw Error(symbol+' missing HTML fundamentals: '+required)
+    }
+    for (const token of ['href="#'+anchor+'"','id="'+key+'-holdings"','id="'+key+'-chart-data"',mc.src,cover,'id="related-research"','href="/iwm-returns/"','href="/sp-500-returns/"']) {
+      if(!markup.includes(token))throw Error('Missing sector research content '+token)
+    }
   }
   const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
   let html = template.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escape(seoTitle)}</title>`)
@@ -61,7 +68,11 @@ try {
     author:{'@type':'Person',name:'Kamal Khondkar',url:origin+'/about/#kamal-khondkar'},
     publisher,datePublished:publishedAt,dateModified:publishedAt,inLanguage:'en-US',
     // Publication processing reserves image for the verified social card.
-    image,hasPart:[researchChartImage(publisher,cover,symbol+' price and total return recovery',imageAlt,1200,630),
+    image,hasPart:debut?[
+      researchChartImage(publisher,cover,'SpaceX returns by entry price',imageAlt,1200,630),
+      {'@type':'WebPageElement','@id':origin+route+'#spcx-ipo',name:'SpaceX IPO price, first trade and first close',description},
+      {'@type':'WebPageElement','@id':origin+route+'#spcx-fundamentals',name:'SpaceX quarterly results',citation:'https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm'}
+    ]:[researchChartImage(publisher,cover,symbol+' price and total return recovery',imageAlt,1200,630),
            researchChartImage(publisher,mc.src,symbol+' 10-year Monte Carlo simulation',mc.alt,2160,1398),
            {'@type':'WebPageElement','@id':origin+route+'#'+anchor,name:symbol+' fundamentals',
             description:indexFund?'Benchmark, expense ratio, assets, portfolio size, trailing and forward P/E.':stock?'Forward and trailing P/E, price to book, EPS and three-year estimated EPS growth.':'Forward P/E, price to book, P/E and estimated 3–5 year EPS growth compared with SPY.',
@@ -89,7 +100,7 @@ try {
     for (const css of chunk.css ?? []) assets.add(css)
     for (const dependency of chunk.imports ?? []) visit(dependency)
   }
-  visit(indexFund?'src/pages/sectors/IndexPage.jsx':stock?'src/pages/sectors/DowPage.jsx':'src/pages/sectors/Page.jsx')
+  visit(debut?'src/pages/spcx/Page.jsx':indexFund?'src/pages/sectors/IndexPage.jsx':stock?'src/pages/sectors/DowPage.jsx':'src/pages/sectors/Page.jsx')
   if(Object.hasOwn(studyFunds,key)) visit('src/pages/sectors/SectorDashboard.jsx')
   const cssLinks = [...assets].filter(asset => !html.includes(`href="/${asset}"`)).map(asset => `<link rel="stylesheet" href="/${asset}" />`).join('\n')
   html = html.replace('</head>', `${cssLinks}\n<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>`)
