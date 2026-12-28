@@ -1,3 +1,4 @@
+import { amountLabel, defaultAmount } from './amount'
 import { dividendPath, median, type Measure, type rolling } from './math'
 import { complete, date, latest, money, pct, priceYtd, quote, start } from './report'
 
@@ -7,9 +8,9 @@ export type Selection = Shortcut | number
 export const shortcuts: Shortcut[] = ['Worst', 'Best', 'Latest']
 export type Mode = 'all' | Measure
 export const metrics = [
-  { key: 'price_return', title: 'Price return', detail: 'No dividends', color: '#a35a09' },
-  { key: 'total_return', title: 'Total return', detail: 'Dividends reinvested', color: '#00735e' },
-  { key: 'real_total_return', title: 'Real return', detail: 'After inflation', color: '#465fa4' },
+  { key: 'price_return', title: 'Price return', detail: 'No dividends', color: '#a65a05' },
+  { key: 'total_return', title: 'Total return', detail: 'Dividends reinvested', color: '#007661' },
+  { key: 'real_total_return', title: 'Real return', detail: 'After inflation', color: '#385ec2' },
 ] as const
 
 // Individual dates matter when CPI or the total return index lags the price.
@@ -24,12 +25,14 @@ export const ytd = metrics.map(metric => {
 })
 
 export function compactMoney(value: number) {
+  if (Math.abs(value) >= 1e15) return '$' + (value / 1e15).toFixed(2) + 'Q'
+  if (Math.abs(value) >= 1e12) return '$' + (value / 1e12).toFixed(2) + 'T'
   if (Math.abs(value) >= 1e9) return '$' + (value / 1e9).toFixed(2) + 'B'
   if (Math.abs(value) >= 1e6) return '$' + (value / 1e6).toFixed(2) + 'M'
-  return money(value)
+  return value < 100 ? amountLabel(value) : money(value)
 }
 
-export function rollingChart(series: ReturnType<typeof rolling>, mode: Mode, selection: Selection, full = false, barsView = false) {
+export function rollingChart(series: ReturnType<typeof rolling>, mode: Mode, selection: Selection, full = false, barsView = false, amount = defaultAmount) {
   const yearAt = (i: number) => full ? series[i].end : series[i].start
   const shown = metrics.filter(m => mode === 'all' || mode === m.key)
   const focus = mode === 'all' ? metrics[1] : shown[0]
@@ -65,23 +68,26 @@ export function rollingChart(series: ReturnType<typeof rolling>, mode: Mode, sel
   const lines = barsView ? [] : shown.map(metric => ({
     ...metric,
     selectedY: y(current[metric.key]),
+    vertices: series.map((row, i):[number,number] => [1000*x(i),100*y(row[metric.key])]),
     points: series.map((row, i) => (1000*x(i)).toFixed(2) + ',' + (100*y(row[metric.key])).toFixed(3)).join(' '),
   })).sort((a, b) => Number(a.key === focus.key) - Number(b.key === focus.key))
   const lossCount = values.filter(v => v < 0).length
-  const question = full ? 'What if you invested $10,000 in ' + start + '?' :
+  const question = full ? 'What if you invested ' + amountLabel(amount) + ' in ' + start + '?' :
     'How often did stocks lose ' + (mode === 'real_total_return' ? 'purchasing power' : 'money') +
       (length === 1 ? ' in one year?' : ' over ' + length + ' years?')
+  // Compound the annual observations directly to keep full dollar values in sync with the dividend and inflation charts.
+  const offset = current.start - start
+  const heldRows = complete.slice(offset, offset + length)
   const comparison = metrics.map(metric => {
-    const wealth = 10000 * (1 + current[metric.key] / 100) ** length
-    return { ...metric, rate: pct(current[metric.key]), exact: money(wealth),
+    const wealth = heldRows.reduce((balance,row) => balance * (1 + row[metric.key] / 100), amount)
+    return { ...metric, wealth, rate: pct(current[metric.key]), exact: wealth < 100 ? amountLabel(wealth) : money(wealth),
       balance: compactMoney(wealth) }
   })
-  const offset = current.start - start
-  const dividends = dividendPath(complete.slice(offset, offset + length))
+  const dividends = dividendPath(heldRows, amount)
   const largest = Math.max(1, ...dividends.map(p => p.gap))
   const gapY = (v: number) => 1 - v / largest
   const path = 'M0,100 ' + dividends.map((r, i) => 'L' + (i+1)*100/length + ',' + gapY(r.gap)*100).join(' ')
-  return { full, barsView, lines, current, yearAt, length, mode, question, focus, values, last, positions, index, active, highlight, bars,
+  return { amount, full, barsView, lines, current, yearAt, length, mode, question, focus, values, last, positions, index, active, highlight, bars,
     label, x, y, ticks, lossCount, comparison, dividends, path, gapY, median: median(values) }
 }
 

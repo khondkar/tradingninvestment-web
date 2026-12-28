@@ -1,4 +1,5 @@
 @import '../../research/market-returns/RollingReturns.css';
+@import '../../research/market-returns/Dashboard.css';
 .mr-page {
   --ink:#102942; --sea:#006859; --muted:#486076; --edge:#cfdae3;
   width:100%; max-width:1176px; min-width:0; margin:0 auto; padding:38px 34px 70px;

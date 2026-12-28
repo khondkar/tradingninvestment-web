@@ -27,7 +27,8 @@ for (const [day, level] of csv(market + 'stock-sp500-tail.csv')) {
   if (day > lastDaily) sp.set(day, +level)
 }
 const quote = chart('sp500').latest_close
-sp.set(quote.date, quote.close)
+if (sp.has(quote.date)) close(quote.close, sp.get(quote.date), 0.005)
+else sp.set(quote.date, quote.close)
 const indexes = [sp,
   new Map(csv(market + 'dow/daily.csv').map(r => [r[0], +r[1]])),
   new Map(csv(market + 'nasdaq/daily.csv').map(r => [r[0], +r[4]]))]

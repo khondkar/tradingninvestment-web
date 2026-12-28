@@ -1,5 +1,6 @@
 import {isSectorFund,isDowBoard} from '../../research/sectorSymbol'
 import {useEffect,useMemo,useState} from 'react'
+import TableDisclosure from './TableDisclosure'
 import {
   equalWeights,importSeries,inputIssue,matchCloses,maxPositions,runCustom,
   type CustomPlan,type HistorySeries,type Library,type Position,
@@ -176,11 +177,13 @@ export default function CustomBacktest({symbol,active,indexSeries}:Props){
         {(from<first||to>last||(range.to===''&&last<info.through))&&<NoteRange first={from<first?first:''} last={to>last||(!range.to&&last<info.through)?last:''} selected={selected} dates={dates}/>}
         <Summary items={[['Ending value',money(result.results[0].balance)],['Invested',money(result.results[0].paid)],['Max drawdown',fmt(result.results[0].worst)]]}/>
         <StrategyChart symbol={symbol} key={key+result.first+result.last} points={result.points} labels={names} file="custom-backtest" notes={notes} log={result.points.length>1500}/>
-        <table className="tl-table"><thead><tr><th>Portfolio</th><th>Ending value</th><th>Annualized</th><th>Max drop</th></tr></thead>
-          <tbody>{result.results.map((r,i)=><tr key={i}><th scope="row">{names[i]}</th>
-            <td data-col="Ending value">{money(r.balance)}</td><td data-col="Annualized">{fmt(r.cagr)}</td><td data-col="Max drop">{fmt(r.worst)}</td>
-          </tr>)}</tbody>
-        </table>
+        <TableDisclosure label="Portfolio results">
+          <table className="tl-table"><thead><tr><th>Portfolio</th><th>Ending value</th><th>Annualized</th><th>Max drop</th></tr></thead>
+            <tbody>{result.results.map((r,i)=><tr key={i}><th scope="row">{names[i]}</th>
+              <td data-col="Ending value">{money(r.balance)}</td><td data-col="Annualized">{fmt(r.cagr)}</td><td data-col="Max drop">{fmt(r.worst)}</td>
+            </tr>)}</tbody>
+          </table>
+        </TableDisclosure>
       </>:<p role="status">Matching trading dates…</p>)}
       <Sources>
         <p>Choose up to 10 holdings totaling 100%. Only dates shared by the holdings and optional benchmark count. The benchmark receives the same contributions. Missing prices are never filled.</p>

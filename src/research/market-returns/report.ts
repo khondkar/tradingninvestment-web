@@ -29,14 +29,20 @@ export const coverage = `${start}–present`
 export const headline = `Average Stock Market Return (${coverage})`
 export const hook = `What ${pct(nominal.mean)} Hides`
 export const reportMetadata = {
-  updated: marketDate > '2026-12-14' ? marketDate : '2026-12-14',
+  updated: marketDate > '2026-12-27' ? marketDate : '2026-12-27',
   title: `${headline} — ${hook}`,
   description: `${pct(nominal.cagr)} a year, or ${pct(real.cagr)} after inflation. See U.S. stock returns with dividends reinvested over the last 150+ years (${coverage}). Why was the average ${pct(nominal.mean)}?`,
 }
 
 // Use the same full-year windows in the visible table and the downloadable data.
 const windows = holdingPeriods.map(years => ({ years, periods: years === 10 ? decadeSeries : rolling(complete, years) }))
-export const holdingResults = windows.map(({ years, periods }) => ({
+// The calculator keeps its six original presets. The loss chart fills every
+// intermediate horizon using the same validated series and calculations.
+export const holdingResults = Array.from({length:30}, (_, i) => {
+  const years = i + 1
+  return windows.find(w => w.years === years) ?? { years, periods: rolling(complete, years) }
+}).map(({ years, periods }) => ({
+  periods,
   years, count: periods.length,
   medianTotal: median(periods.map(p => p.total_return)),
   nominalLosses: periods.filter(p => p.total_return < 0).length,
@@ -88,12 +94,16 @@ export function rollingCsv() {
   return lines.join('\n') + '\n'
 }
 
-export function historyCsv() {
+export function historyCsv(amount = 10000) {
   const lines = ['start_year,end_year,years_held,price_cagr_pct,total_cagr_pct,real_total_cagr_pct,price_usd,total_usd,real_start_year_usd,dividend_contribution_usd']
+  const balances = [amount, amount, amount]
   for (const r of fullSeries) {
     const held = r.end - r.start + 1
     const rates = [r.price_return, r.total_return, r.real_total_return]
-    const balances = rates.map(rate => 10000 * (1 + rate / 100) ** held)
+    const observation = complete[held-1]
+    balances[0] *= 1 + observation.price_return / 100
+    balances[1] *= 1 + observation.total_return / 100
+    balances[2] *= 1 + observation.real_total_return / 100
     lines.push([r.start, r.end, held, ...rates.map(v => v.toFixed(6)),
       ...balances.map(v => v.toFixed(2)), (balances[1] - balances[0]).toFixed(2)].join(','))
   }

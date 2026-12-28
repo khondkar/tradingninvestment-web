@@ -1,0 +1,108 @@
+.mr-page .ya-section{container:annual / inline-size;min-width:0;font-variant-numeric:tabular-nums}
+.mr-page .ya-section :is(.ya-mast,.ya-tools,.ya-actions,.ya-files,.ya-caption,.ya-seg,.ya-target,.ya-options,.ya-presets,.ya-ending){display:flex;align-items:center;gap:12px}
+.mr-page .ya-section :is(.ya-mast,.ya-caption,.ya-tools,.ya-actions,.ya-options){justify-content:space-between}
+.mr-page .ya-section .ya-mast{color:#304a62;font:640 16px/1.3 var(--face)}
+.mr-page .ya-section .ya-mast .mr-tag{font-size:14px;color:#006454}
+.mr-page .ya-section #ya-title{color:#071b30;max-width:none;font:725 clamp(36px,4.45cqw,52px)/1.12 var(--face);letter-spacing:-.049em;margin:9px 0 22px;text-wrap:balance}
+.mr-page .ya-section #ya-title span{white-space:nowrap}
+.mr-page .ya-section .ya-tools{margin:0 0 17px}
+.mr-page .ya-section .ya-seg{border-radius:13px;background:#edf3f5;padding:4px;gap:3px}
+.mr-page .ya-section :is(.ya-seg,.ya-presets) button,.mr-page .ya-section .ya-empty button{
+  min-height:40px;border:0;outline-offset:3px;font:660 16px/1.14 var(--face);letter-spacing:-.017em;background:transparent;
+  color:#213e57;padding:6px clamp(10px,1.55cqw,18px);border-radius:10px;white-space:nowrap;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.mr-page .ya-section :is(.ya-seg,.ya-presets) button:hover{background:#dce9ed}
+.mr-page .ya-section .ya-seg button[aria-pressed=true]{background:white;color:#0c293e;box-shadow:0 1px 4px #0c2a461a,0 0 0 1px #12394e16}
+.mr-page .ya-section .ya-view button[aria-pressed=true],.mr-page .ya-section .ya-presets button[aria-pressed=true]{background:#006659;color:white}
+.mr-page .ya-section .ya-target{font:610 16px/1.2 var(--face);gap:7px;color:#17334b}
+.mr-page .ya-section .ya-target select{border:1px solid #b7c9d4;border-radius:11px;background:white;color:#0b3347;font:680 16px/1.1 var(--face);padding:8px 10px;min-height:45px;cursor:pointer}
+.mr-page .ya-section :is(a,button,input,select,[tabindex]):focus-visible{outline:3px solid #2367ae;outline-offset:2px}
+.mr-page .ya-section .ya-figure {margin:0;padding:15px 0 0;border-top:1px solid #d3e0e7}
+.ya-speak{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.ya-print,.ya-email{display:none!important}
+.ya-interactive{position:relative;user-select:none;touch-action:pan-y;cursor:crosshair}
+.ya-interactive svg{width:100%;height:auto;display:block}
+.ya-pop{position:absolute;pointer-events:none;top:30%;background:#fffffff7;color:#112c44;
+  font:570 15px/1.5 var(--face);padding:12px 15px;min-width:183px;box-shadow:0 5px 22px #0b2b401c;border:1px solid #b5c9d3;border-radius:12px}
+.ya-pop strong{display:block;font-size:17px;border-bottom:1px solid #ccdedf;margin-bottom:5px;padding-bottom:5px}
+.ya-pop div{display:flex;gap:12px;justify-content:space-between}
+.mr-page .ya-section .ya-caption{margin:15px 0 12px;font:565 15px/1.35 var(--face);color:#384f66;flex-wrap:wrap}
+.ya-caption b{display:flex;gap:9px;align-items:center;color:#194c84}
+.ya-caption i{display:inline-block;width:13px;height:13px;border-radius:3px;background:repeating-linear-gradient(135deg,#28589a,#28589a 3px,#98bce3 3px,#98bce3 4px)}
+.mr-page .ya-section .ya-actions{border-top:1px solid #d4e0e7;padding:9px 0;margin-bottom:10px;flex-wrap:wrap}
+.mr-page .ya-section .ya-actions a,.mr-page .ya-section .ya-files>button,.mr-page .ya-section .ya-empty button{border:0;background:none;color:#07574e;font:660 15px/1.25 var(--face);cursor:pointer;min-height:40px;display:inline-flex;align-items:center;padding:0;text-decoration:none}
+.mr-page .ya-section .ya-actions a:hover,.mr-page .ya-section .ya-files>button:hover{text-decoration:underline}
+.mr-page .ya-section .ya-files{gap:20px}
+.mr-page .ya-section .mr-writer{margin:0;flex-wrap:nowrap}
+.mr-page .ya-section .mr-writer button{font:650 15px/1.1 var(--face);min-height:42px;white-space:nowrap}
+.mr-page .ya-section .ya-settings{border-radius:16px;background:#f4f8f9;padding:15px 16px}
+.mr-page .ya-section .ya-presets{gap:3px}
+.mr-page .ya-section .ya-presets button{font-size:15px;min-width:clamp(44px,5.2cqw,63px);padding:0 7px}
+.mr-page .ya-section .ya-sign{background:#e3edf0}
+.mr-page .ya-section .ya-sign button{font-size:15px}
+.mr-page .ya-section .ya-settings .tni-period-slider{display:flex;align-items:center;gap:20px;background:transparent;border:none;border-radius:0;border-top:1px solid #d4e1e6;margin:12px 0 0;padding:10px 0 0}
+.ya-settings .tni-period-slider__heading,.ya-settings .tni-period-slider__bounds{display:none!important}
+.mr-page .ya-section .ya-settings .tni-period-slider__control{flex:auto;margin:0 6px;min-width:105px}
+.mr-page .ya-section .ya-settings .tni-period-slider__selects{margin:0;gap:12px;display:flex;align-items:center}
+.mr-page .ya-section .ya-settings .tni-period-slider__selects label{flex-direction:row;align-items:center;gap:7px}
+.mr-page .ya-section .ya-settings .tni-period-slider__selects .tni-period-slider__arrow{padding-bottom:0}
+.mr-page .ya-section .ya-settings .tni-period-slider__selects select{padding:7px;min-width:92px;min-height:42px}
+.mr-page .ya-section .ya-facts{display:grid;grid-template-columns:repeat(5,1fr);margin:25px 0 20px;gap:16px;font:590 16px/1.3 var(--face);color:#365168}
+.ya-facts>div+div{padding-left:18px;border-left:1px solid #d0dee5}
+.ya-facts b{display:block;color:#0a2237;font-size:clamp(21px,2.75cqw,31px);letter-spacing:-.035em}
+.ya-facts .mr-minus{color:#a12544}
+.mr-page .ya-section .ya-ending{gap:18px;border:1px solid #bcd9d3;border-radius:13px;padding:14px}
+.ya-ending .mr-invest-field{width:200px}
+.ya-ending .mr-field-label{position:absolute;clip-path:inset(100%);height:1px;width:1px}
+.ya-ending>div+div{font:600 15px/1.4 var(--face);color:#354f65}
+.ya-ending>div+div b{display:block;font-size:20px;color:#004f43;font-weight:680;letter-spacing:-.02em}
+.mr-page .ya-section .ya-source{margin:12px 0 28px;max-width:none}
+@container annual (max-width:820px){
+  .mr-page .ya-section .ya-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .mr-page .ya-section .ya-tools .ya-measure{grid-column:1/-1;grid-row:2}
+  .mr-page .ya-section .ya-seg button{flex:1;padding-inline:6px}
+  .mr-page .ya-section .ya-options{flex-direction:column;gap:8px}
+  .mr-page .ya-section :is(.ya-presets,.ya-sign){width:100%}
+  .mr-page .ya-section .ya-presets button{flex:auto;min-width:0}
+  .mr-page .ya-section .ya-facts{gap:8px;font-size:14px}
+  .ya-facts>div+div{padding-left:10px}
+}
+@container annual (max-width:620px){
+  .mr-page .ya-section #ya-title{font-size:clamp(26px,8.85cqw,38px);margin:8px 0 15px;text-wrap:balance}
+  .mr-page .ya-section .ya-mast,.mr-page .ya-section .ya-mast .mr-tag{font-size:13px;letter-spacing:0;gap:3px}
+  .mr-page .ya-section .ya-target{font-size:14px;gap:4px}
+  .mr-page .ya-section .ya-target select{padding:6px 4px;font-size:15px}
+  .mr-page .ya-section .ya-tools{margin-bottom:11px;gap:7px}
+  .mr-page .ya-section .ya-tools .ya-seg button{font-size:clamp(13px,3.92cqw,16px);gap:5px;min-height:37px;padding:4px}
+  .mr-page .ya-section .ya-view svg{width:16px;height:16px;flex:none}
+  .mr-page .ya-section .ya-figure{padding-top:10px}
+  .mr-page .ya-section .ya-caption{font-size:13px;gap:4px;margin:11px 0}
+  .mr-page .ya-section .ya-actions{flex-direction:column-reverse;align-items:flex-start;gap:0;margin:0}
+  .mr-page .ya-section .ya-files{gap:8px;width:100%;justify-content:space-between}
+  .mr-page .ya-section .mr-writer{gap:6px}
+  .mr-page .ya-section .mr-writer button{font-size:14px;padding:8px}
+  .mr-page .ya-section .ya-files>button,.mr-page .ya-section .ya-actions a{font-size:14px}
+  .mr-page .ya-section .ya-settings{padding:10px}
+  .mr-page .ya-section .ya-presets{display:grid;grid-template-columns:repeat(4,1fr)}
+  .mr-page .ya-section .ya-settings .tni-period-slider{flex-direction:column;align-items:stretch;gap:4px;padding:0}
+  .mr-page .ya-section .ya-settings .tni-period-slider__selects{gap:5px;justify-content:space-between}
+  .mr-page .ya-section .ya-settings .tni-period-slider__selects label{flex:auto}
+  .mr-page .ya-section .ya-settings .tni-period-slider__selects select{min-width:0;flex:auto}
+  .mr-page .ya-section .ya-settings .tni-period-slider__selects label span{font-size:12px}
+  .mr-page .ya-section .ya-facts{grid-template-columns:repeat(6,1fr);margin:20px 0 15px;gap:14px 5px}
+  .ya-facts>div{grid-column:span 2}
+  .ya-facts>div:nth-child(n+4){grid-column:span 3}
+  .ya-facts>div:nth-child(4){border:none;padding:0}
+  .mr-page .ya-section .ya-ending{flex-direction:column;align-items:stretch;gap:8px;padding:12px}
+  .ya-ending .mr-invest-field{width:100%}
+  .ya-ending>div+div b{font-size:18px}
+  .ya-pop{font-size:13px;min-width:141px;padding:8px}
+  .ya-pop strong{font-size:14px}
+}
+@container annual (max-width:370px){
+  .mr-page .ya-section .ya-mast,.mr-page .ya-section .ya-mast .mr-tag{font-size:12px}
+  .mr-page .ya-section .ya-files svg,.mr-page .ya-section .ya-view svg{display:none}
+  .mr-page .ya-section .ya-files button,.mr-page .ya-section .ya-files a{font-size:13px}
+  .mr-page .ya-section .mr-writer button{padding-inline:7px}
+  .mr-page .ya-section .ya-settings .tni-period-slider__arrow{display:none}
+  .mr-page .ya-section .ya-target{font-size:13px}
+}

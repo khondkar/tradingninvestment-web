@@ -1,6 +1,9 @@
+import { InvestmentField, useInvestment } from './Investment'
+import { amountLabel } from './amount'
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import ResearchBoard from '../../components/research/ResearchBoard'
-import Menu from '../../pages/xlf/Menu'
+import TableDisclosure from '../../components/research/TableDisclosure'
+import Menu from '../../pages/sectors/ResearchMenu'
 import Fundamentals from '../../pages/sectors/Fundamentals'
 import Holdings from './MarketHoldings'
 import { complete, end, money, pct, annualFile } from './report'
@@ -8,6 +11,7 @@ import { summarize, type Measure } from './math'
 import '../../components/research/TqqqSections.css'
 import '../../pages/xlf/xlf.css'
 import './MarketBoard.css'
+import './MarketMenu.css'
 
 const Chart = lazy(() => import('../../components/charts/SP500ReturnMethodChart'))
 const Compare = lazy(() => import('../../components/research/Sp500IndexComparisons'))
@@ -47,6 +51,7 @@ const methods = {
   real_total_return: ['inflation-adjusted-return', 'Real return', 'Dividends are reinvested. Ending values are in starting-year dollars.'],
 }
 function Returns({ mode }: { mode: Measure }) {
+  const {amount} = useInvestment()
   const [years, setYears] = useState(30)
   const [slug, title, note] = methods[mode]
   const selected = complete.slice(-years)
@@ -59,30 +64,32 @@ function Returns({ mode }: { mode: Measure }) {
       {[5, 10, 20, 30, 50, 100, complete.length].map(n =>
         <button key={n} type="button" aria-pressed={n === years} onClick={() => setYears(n)}>{n === complete.length ? 'All' : n + 'Y'}</button>)}
     </div>
-    <p aria-live="polite"><b>{period}</b> · Average {pct(summary.mean)} · Annualized {pct(summary.cagr)} · $10,000 grew to <b>{money(10000 * summary.multiple)}</b></p>
+    <p aria-live="polite"><b>{period}</b> · Average {pct(summary.mean)} · Annualized {pct(summary.cagr)} · {amountLabel(amount)} ended at <b>{money(amount * summary.multiple)}</b></p>
     <OnOpen><Chart mode={mode} data={selected} rangeLabel={period}/></OnOpen>
     <a href="#stock-market-returns-by-year">Compare all three measures by year ↓</a>
   </section>
 }
 
 function Dividends() {
-  const [amount, setAmount] = useState('10000')
-  const principal = Number(amount)
+  const investment = useInvestment()
+  const principal = investment.amount
   return <section className="tq-content mr-paper" id="sp500-video">
     <div className="tq-heading"><h2>What did reinvested dividends add?</h2>
-      <label>Investment ($) <input type="number" min="1" max="1000000000" step="0.01" value={amount} onChange={e => setAmount(e.target.value)}/></label>
+      <InvestmentField {...investment} />
     </div>
     <p className="tq-muted">The gap includes the growth of shares purchased with earlier dividends. All periods end in {end}.</p>
-    {principal >= 1 && principal <= 1e9 ? <div className="tq-scroll"><table className="tq-table">
-      <thead><tr><th>Years</th><th>Price only</th><th>Reinvested</th><th>Added value</th></tr></thead>
-      <tbody>{[1, 3, 5, 10, 15, 20, 30, 50].map(n => {
-        const period = complete.slice(-n)
-        const price = principal * summarize(period, 'price_return').multiple
-        const total = principal * summarize(period, 'total_return').multiple
-        return <tr key={n}><th scope="row">{n}</th><td>{money(price)}</td><td>{money(total)}</td><td className="tq-up">{money(total - price)}</td></tr>
-      })}</tbody>
-    </table></div> : <p role="alert">Enter a starting investment from $1 to $1 billion.</p>}
-    <p className="tq-muted">Added value uses unrounded balances. Rounding to whole dollars can create a $1 difference.</p>
+    <TableDisclosure label="Dividend impact by holding period">
+      <div className="tq-scroll"><table className="tq-table">
+        <thead><tr><th>Years</th><th>Price only</th><th>Reinvested</th><th>Added value</th></tr></thead>
+        <tbody>{[1, 3, 5, 10, 15, 20, 30, 50].map(n => {
+          const period = complete.slice(-n)
+          const price = principal * summarize(period, 'price_return').multiple
+          const total = principal * summarize(period, 'total_return').multiple
+          return <tr key={n}><th scope="row">{n}</th><td>{money(price)}</td><td>{money(total)}</td><td className="tq-up">{money(total - price)}</td></tr>
+        })}</tbody>
+      </table></div>
+      <p className="tq-muted">Added value uses unrounded balances. Rounding to whole dollars can create a $1 difference.</p>
+    </TableDisclosure>
     <a href="#dividends-and-compounding">Explore the full compounding chart ↓</a>
   </section>
 }

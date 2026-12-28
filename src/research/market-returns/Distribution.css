@@ -1,0 +1,118 @@
+.mr-page .nas-dist {
+  --plot-height:580px;
+  border:0; border-top:1px solid var(--edge); border-radius:0;
+  padding:32px 0 0; margin:clamp(52px,5vw,76px) 0 0;
+  color:var(--ink); font-family:var(--face); text-align:left;
+}
+.mr-page .nas-dist header>div>span {
+  display:block; font:700 15px/1.3 var(--face);
+  color:var(--sea); letter-spacing:.06em;
+}
+.mr-page .nas-dist header { align-items:flex-end; gap:16px }
+.mr-page .nas-dist header h2 {
+  color:var(--ink); font:700 clamp(30px,4.22cqi,49px)/1.1 var(--face);
+  letter-spacing:-.037em; margin:8px 0 0;
+}
+.mr-page .nas-dist label { font-size:15px; color:var(--muted); font-weight:640 }
+.mr-page .nas-dist select {
+  border:1px solid #91acb7; color:var(--ink); border-radius:10px;
+  font-size:16px; min-height:44px; padding:6px 10px; background:#fff;
+}
+.mr-page .nas-dist .nas-dist-summary {
+  margin:15px 0 22px; color:#233f54; font:530 clamp(16px,1.85cqi,20px)/1.5 var(--face);
+  letter-spacing:-.01em;
+}
+.mr-page .nas-dist-summary b { color:#0b4f9e; font-weight:700 }
+.mr-page .nas-dist-key { font-size:15px; font-weight:600; color:#203e54; margin-bottom:6px }
+.mr-page .nas-dist-key b { color:var(--ink); font-size:16px }
+.mr-page .nas-dist-key span:before { width:11px; height:11px; border-radius:3px }
+.mr-page .nas-dist-plot { margin-top:42px; margin-left:36px; margin-right:23px }
+.mr-page .nas-dist-guide { border-top:1px dashed #c8d8e3 }
+.mr-page .nas-dist-plot button { padding:0 clamp(1px,.34cqi,5px); align-items:stretch }
+.mr-page .nas-dist-plot button strong {
+  font:700 16px/25px var(--face); margin-bottom:3px; letter-spacing:-.015em; flex-shrink:0;
+}
+.mr-page .nas-dist-plot button span { border-color:#ffffffc9 }
+.mr-page .nas-dist-plot button span:first-of-type { border-radius:5px 5px 0 0 }
+.mr-page .nas-dist-plot i { font:650 12px/1 var(--face); letter-spacing:.005em }
+.mr-page .nas-dist[data-dense] .nas-dist-plot i { display:none }
+.mr-page .nas-dist-plot button.chosen strong { background:#edf3fd; border-radius:6px }
+.mr-page .nas-dist-plot button.chosen:not(.mode) strong { background:#eff6f5 }
+.mr-page .nas-dist-plot button.chosen.loss strong { background:#fff0ef }
+.mr-page .nas-dist-plot button:disabled { color:#42596a }
+.mr-page .nas-dist-guide span,.mr-page .nas-dist-tick {
+  color:#334d63; font:630 14px/1.15 var(--face);
+}
+.mr-page .nas-dist-axis { font:670 16px/1.4 var(--face); color:var(--ink); margin:38px 0 18px }
+.mr-page .nas-dist-extremes { color:var(--muted); font-weight:580; font-size:16px }
+.mr-page .nas-dist-extremes span:first-child b { color:#9c302d }
+.mr-page .nas-dist-extremes span:last-child b { color:#006150 }
+.mr-page .nas-dist-years { border-radius:15px; background:#f2f6fa; padding:18px 20px }
+.mr-page .nas-dist-years strong { font-weight:700; letter-spacing:-.02em; font-size:20px }
+.mr-page .nas-dist-years>div span,.mr-page .nas-dist small {
+  font:550 15px/1.45 var(--face); color:var(--muted);
+}
+.mr-page .nas-dist small { display:block }
+.mr-page .nas-dist-years ul {
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0 21px;
+}
+.mr-page .nas-dist-years li:not([hidden]) {
+  display:flex; align-items:center; justify-content:space-between; padding:7px 0; border-top:1px solid #cfdee7;
+  font:570 16px/1.3 var(--face); color:#354f64;
+}
+.mr-page .nas-dist-years li[hidden] { display:none }
+.mr-page .nas-dist-years li b { color:var(--ink); font-weight:700 }
+.mr-page .nas-dist .mr-show-years {
+  display:block; min-height:44px; margin:8px auto -5px; padding:4px 12px;
+  color:var(--sea); border:0; font:690 16px/1.25 var(--face);
+  background:transparent; text-decoration:underline; text-underline-offset:4px;
+}
+.mr-page .nas-dist label.mr-range-choice { display:none }
+@container nas-hist (max-width:950px) {
+  .mr-page .nas-dist-years ul { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .mr-page .nas-dist-plot { --plot-height:505px }
+  .mr-page .nas-dist-plot i { font-size:11.5px }
+}
+@container nas-hist (max-width:760px) {
+  .mr-page .nas-dist-plot { --plot-height:310px }
+  .mr-page .nas-dist-plot i { display:none }
+  .mr-page .nas-dist-years ul { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .mr-page .nas-dist[data-interval="5"] .nas-dist-plot .nas-dist-tick.wide { display:none }
+  .mr-page .nas-dist[data-interval="5"] .nas-dist-plot .nas-dist-tick.small { display:block }
+  .mr-page .nas-dist[data-interval="5"] .mr-range-choice { display:flex; margin-top:10px }
+  .mr-page .nas-dist[data-interval="5"] .nas-dist-years>div span { display:none }
+}
+@container nas-hist (max-width:540px) {
+  .mr-page .nas-dist header>div>span { font-size:13px }
+  .mr-page .nas-dist header h2 { font-size:clamp(28px,8.6cqi,38px); max-width:16em; text-wrap:balance }
+  .mr-page .nas-dist header label { width:100%; justify-content:space-between }
+  .mr-page .nas-dist header select { min-width:0; max-width:74% }
+  .mr-page .nas-dist .nas-dist-summary { margin:12px 0 16px }
+  .mr-page .nas-dist-plot { --plot-height:250px; margin:36px 17px 0 23px }
+  .mr-page .nas-dist-plot button { padding:0 1px }
+  .mr-page .nas-dist-plot button strong { font-size:13px; line-height:21px }
+  .mr-page .nas-dist[data-interval="5"] button strong { font-size:clamp(10px,3cqi,13px); letter-spacing:-.04em }
+  .mr-page .nas-dist-plot button span:first-of-type { border-radius:3px 3px 0 0 }
+  .mr-page .nas-dist-guide span,.mr-page .nas-dist-tick { font-size:12px }
+  .mr-page .nas-dist-guide span { right:calc(100% + 5px) }
+  .mr-page .nas-dist-key { font-size:clamp(12px,3.65cqi,14px); gap:6px 10px }
+  .mr-page .nas-dist-key b { font-size:14px }
+  .mr-page .nas-dist-key span:before { width:9px; height:9px; margin-right:4px }
+  .mr-page .nas-dist-axis { font-size:14px; margin:30px 0 14px }
+  .mr-page .nas-dist-extremes { font-size:14px; gap:4px }
+  .mr-page .nas-dist-extremes span:last-child { text-align:right }
+  .mr-page .nas-dist-extremes b { display:block; font-size:16px }
+  .mr-page .nas-dist-years { padding:13px; margin-top:14px }
+  .mr-page .nas-dist-years>div { gap:3px }
+  .mr-page .nas-dist-years strong { font-size:17px }
+  .mr-page .nas-dist-years ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 18px }
+  .mr-page .nas-dist-years li:not([hidden]) { font-size:15px }
+  .mr-page .nas-dist small { font-size:14px }
+}
+.mr-page .nas-dist-extremes b,.mr-page .nas-dist-key b,.mr-page .nas-dist-key span { white-space:nowrap }
+@container nas-hist (min-width:541px) {
+  .mr-page .nas-dist-extremes>span { white-space:nowrap }
+}
+/* Room for the export renderer's fallback font at the edges of the chart. */
+.mr-page .nas-dist-extremes { padding-inline:clamp(9px, 3.8cqi, 18px) }
+.mr-page .nas-dist-extremes b { font-family:Arial,sans-serif; letter-spacing:-.015em }

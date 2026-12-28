@@ -1,0 +1,730 @@
+[
+  {
+    "symbol": "AAPL",
+    "name": "Apple Inc.",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/aapl-stock-yearly-return/",
+        "title": "Apple (AAPL) Returns, Drawdowns and Recovery"
+      },
+      {
+        "path": "/new-iphone-release-apple-stock-price-history/",
+        "title": "iPhone Launch & Stock Performance (2007–2026)"
+      }
+    ]
+  },
+  {
+    "symbol": "AMD",
+    "name": "Advanced Micro Devices",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/amd-stock-returns-drawdowns-and-recovery/",
+        "title": "AMD Returns, Drawdowns & Recovery vs. S&P 500"
+      },
+      {
+        "path": "/research/amd-nvidia-stock-forecast-november-2026/",
+        "title": "Are AMD and Nvidia a Buy, or Could Both Fall Again? TNI’s 15-Day Stock Forecast"
+      }
+    ]
+  },
+  {
+    "symbol": "AMDL",
+    "name": "GraniteShares 2x Long AMD Daily ETF",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/amdl-return-drawdown-and-recovery/",
+        "title": "AMDL Returns, Drawdowns & Recovery"
+      }
+    ]
+  },
+  {
+    "symbol": "AMZN",
+    "name": "Amazon.com, Inc.",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/amzn-stock-returns/",
+        "title": "Amazon (AMZN) Stock Returns"
+      }
+    ]
+  },
+  {
+    "symbol": "ANT",
+    "name": "Anthropic",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/ant-stock/",
+        "title": "Anthropic (ANT) Stock Price, Returns & Risk"
+      },
+      {
+        "path": "/research/anthropic-ipo-debut-performance/",
+        "title": "Anthropic IPO: Who Gets the First-Day Gains?"
+      }
+    ]
+  },
+  {
+    "symbol": "AVGO",
+    "name": "Broadcom",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/avgo-stock-price-returns-risk-backtests/",
+        "title": "Broadcom (AVGO) Stock Price, Returns, Risk & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "AXP",
+    "name": "American Express",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/axp-stock-price-returns-risk-backtests/",
+        "title": "American Express (AXP) Stock Price, Returns & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "BA",
+    "name": "Boeing",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/ba-stock-price-returns-risk-backtests/",
+        "title": "Boeing Stock More Than Doubled. Why Was $10,000 Still Worth $4,662?"
+      }
+    ]
+  },
+  {
+    "symbol": "BRK.B",
+    "name": "Berkshire Hathaway Inc.",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/look-berkshire-hathaway-stock-brk-b-berkshire-hathaway-performance-vs-sp-500/",
+        "title": "Is Berkshire Really Safer Than the S&P 500?"
+      }
+    ]
+  },
+  {
+    "symbol": "CAT",
+    "name": "Caterpillar",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/cat-stock-price-returns-risk-backtests/",
+        "title": "Caterpillar (CAT) Stock Price, Returns, Risk & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "CRM",
+    "name": "Salesforce, Inc.",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/crm-stock-returns/",
+        "title": "Salesforce (CRM) Stock Returns"
+      }
+    ]
+  },
+  {
+    "symbol": "CSCO",
+    "name": "Cisco",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/csco-stock-price-returns-risk-backtests/",
+        "title": "Cisco (CSCO) Stock Price, Returns, Risk & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "CVX",
+    "name": "Chevron",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/cvx-stock-price-returns-risk-backtests/",
+        "title": "How did Chevron investors break even four years sooner?"
+      }
+    ]
+  },
+  {
+    "symbol": "DIS",
+    "name": "Disney",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/dis-stock-price-returns-risk-backtests/",
+        "title": "Disney (DIS) Stock Price, Returns, Risk & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "GOOGL",
+    "name": "Alphabet Inc.",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/googl-stock-returns/",
+        "title": "Alphabet (GOOGL) Stock Returns"
+      }
+    ]
+  },
+  {
+    "symbol": "GS",
+    "name": "Goldman Sachs",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/gs-stock-returns/",
+        "title": "Goldman Sachs (GS) Stock Returns Since 2000"
+      },
+      {
+        "path": "/research/jpm-vs-gs-earnings-analysis/",
+        "title": "JPMorgan vs. Goldman Sachs Earnings: Historical EPS, Revenue and Market Reactions"
+      }
+    ]
+  },
+  {
+    "symbol": "HD",
+    "name": "Home Depot",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/hd-stock-price-returns-risk-backtests/",
+        "title": "Home Depot (HD) Stock Price, Returns, Risk & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "IBM",
+    "name": "International Business Machines Corporation",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/ibm-stock-returns/",
+        "title": "IBM Stock Returns"
+      },
+      {
+        "path": "/research/ibm-earnings-prediction-october-2026/",
+        "title": "IBM Earnings Prediction: First 30 Minutes, Hourly Returns and Full-Day Outlook"
+      }
+    ]
+  },
+  {
+    "symbol": "IQQQ",
+    "name": "ProShares Nasdaq-100 High Income ETF",
+    "type": "ETF",
+    "comparison": true,
+    "articles": [
+      {
+        "path": "/qqqm-stock/",
+        "title": "QQQM ETF Holdings, Returns and Risk vs. QQQ, IQQQ, VUG & SCHG"
+      }
+    ]
+  },
+  {
+    "symbol": "IWM",
+    "name": "iShares Russell 2000 ETF",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/iwm-returns/",
+        "title": "IWM Historical Returns by Year"
+      }
+    ]
+  },
+  {
+    "symbol": "JNJ",
+    "name": "Johnson & Johnson",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/jnj-stock-returns/",
+        "title": "Johnson & Johnson (JNJ) Stock Returns"
+      }
+    ]
+  },
+  {
+    "symbol": "JPM",
+    "name": "JPMorgan Chase & Co.",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/jpm-stock-returns/",
+        "title": "JPMorgan Chase (JPM) Stock Returns"
+      }
+    ]
+  },
+  {
+    "symbol": "KO",
+    "name": "Coca-Cola",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/ko-stock-price-returns-risk-backtests/",
+        "title": "Coca-Cola (KO) Stock Price, Returns, Risk & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "MMM",
+    "name": "3M",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/mmm-stock-price-returns-risk-backtests/",
+        "title": "What Did 3M’s Dividend Cut Cost Shareholders?"
+      }
+    ]
+  },
+  {
+    "symbol": "MS",
+    "name": "Morgan Stanley",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/ms-stock-returns/",
+        "title": "Morgan Stanley (MS) Stock Returns"
+      }
+    ]
+  },
+  {
+    "symbol": "MSFT",
+    "name": "Microsoft Corporation",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/msft-stock-returns/",
+        "title": "Microsoft (MSFT) Stock Returns"
+      }
+    ]
+  },
+  {
+    "symbol": "MU",
+    "name": "Micron Technology",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/mu-stock-price-returns-risk-backtests/",
+        "title": "Micron Technology (MU) Stock Price, Returns, Risk & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "NKE",
+    "name": "NIKE, Inc.",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/nke-stock-returns/",
+        "title": "Nike (NKE) Stock Returns"
+      }
+    ]
+  },
+  {
+    "symbol": "NVDA",
+    "name": "NVIDIA",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/nvda-returns/",
+        "title": "Why did NVIDIA investors wait 1,356 extra days to break even?"
+      },
+      {
+        "path": "/10-sec-accounting-cases-enron-nvidia-stock-recovery/",
+        "title": "Is NVDA Following the Path of Enron? (10 Landmark SEC Cases)"
+      }
+    ]
+  },
+  {
+    "symbol": "NVDL",
+    "name": "GraniteShares 2x Long NVDA Daily ETF",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/nvdl-etf/",
+        "title": "NVDL ETF: Performance, Holdings & NVDL vs NVDA"
+      }
+    ]
+  },
+  {
+    "symbol": "PG",
+    "name": "Procter & Gamble",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/pg-stock-price-returns-risk-backtests/",
+        "title": "Procter & Gamble (PG) Stock Price, Dividends & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "QLD",
+    "name": "ProShares Ultra QQQ",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/qld-return-drawdown-recovery/",
+        "title": "QLD fell 83%. How long did it take to recover?"
+      },
+      {
+        "path": "/qqq-qld-tqqq-monthly-vs-dip-vs-200-day-sma/",
+        "title": "TQQQ’s $57,567 Gap | Monthly vs 20% Dip vs 200-Day SMA"
+      },
+      {
+        "path": "/qqq-qld-tqqq-comparison/",
+        "title": "QQQ vs. QLD vs. TQQQ: Returns, Drawdowns and Recovery"
+      }
+    ]
+  },
+  {
+    "symbol": "QQQ",
+    "name": "Invesco QQQ Trust",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/qqq-returns/",
+        "title": "What If You Invested $10,000 in QQQ in 2000?"
+      },
+      {
+        "path": "/qqqm-stock/",
+        "title": "QQQM ETF Holdings, Returns and Risk vs. QQQ, IQQQ, VUG & SCHG"
+      },
+      {
+        "path": "/qqq-qld-tqqq-monthly-vs-dip-vs-200-day-sma/",
+        "title": "TQQQ’s $57,567 Gap | Monthly vs 20% Dip vs 200-Day SMA"
+      },
+      {
+        "path": "/qqq-qld-tqqq-comparison/",
+        "title": "QQQ vs. QLD vs. TQQQ: Returns, Drawdowns and Recovery"
+      },
+      {
+        "path": "/qqq-qld-tqqq-dca-vs-buy-and-hold/",
+        "title": "QQQ vs. QLD vs. TQQQ: How Did the 10-Year Winner Finish Last Over 5 Years?"
+      }
+    ]
+  },
+  {
+    "symbol": "QQQM",
+    "name": "Invesco NASDAQ 100 ETF",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/qqqm-stock/",
+        "title": "QQQM ETF Holdings, Returns and Risk vs. QQQ, IQQQ, VUG & SCHG"
+      }
+    ]
+  },
+  {
+    "symbol": "SCHG",
+    "name": "Schwab U.S. Large-Cap Growth ETF",
+    "type": "ETF",
+    "comparison": true,
+    "articles": [
+      {
+        "path": "/qqqm-stock/",
+        "title": "QQQM ETF Holdings, Returns and Risk vs. QQQ, IQQQ, VUG & SCHG"
+      }
+    ]
+  },
+  {
+    "symbol": "SNXX",
+    "name": "Tradr 2X Long SNDK Daily ETF",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/snxx-etf/",
+        "title": "SNXX Leveraged ETF: Performance, Returns & Risk vs. SNDK"
+      }
+    ]
+  },
+  {
+    "symbol": "SOXL",
+    "name": "Direxion Daily Semiconductor Bull 3X Shares",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/soxl-etf/",
+        "title": "SOXL ETF: Performance, Holdings & Historical Returns"
+      }
+    ]
+  },
+  {
+    "symbol": "SPCX",
+    "name": "SpaceX",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/spcx-stock-price-returns-risk-backtests/",
+        "title": "SpaceX IPO returns: Three entry prices, three outcomes"
+      }
+    ]
+  },
+  {
+    "symbol": "SPY",
+    "name": "SPDR S&P 500 ETF Trust",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/spy-return-drawdown-recovery/",
+        "title": "SPY Returns by Year, Historical Drawdowns and Recovery Times"
+      },
+      {
+        "path": "/research/doji-candlestick-spy-26-year-study/",
+        "title": "Does the Doji Candlestick Really Work? A 26-Year SPY Study"
+      }
+    ]
+  },
+  {
+    "symbol": "SQQQ",
+    "name": "ProShares UltraPro Short QQQ",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/sqqq-etf/",
+        "title": "SQQQ rose 82% in 2022. What was left a year later?"
+      }
+    ]
+  },
+  {
+    "symbol": "TQQQ",
+    "name": "ProShares UltraPro QQQ",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/tqqq-returns/",
+        "title": "TQQQ Returns by Year, YTD, Holdings & Backtests"
+      },
+      {
+        "path": "/qqq-qld-tqqq-monthly-vs-dip-vs-200-day-sma/",
+        "title": "TQQQ’s $57,567 Gap | Monthly vs 20% Dip vs 200-Day SMA"
+      },
+      {
+        "path": "/qqq-qld-tqqq-comparison/",
+        "title": "QQQ vs. QLD vs. TQQQ: Returns, Drawdowns and Recovery"
+      },
+      {
+        "path": "/qqq-qld-tqqq-dca-vs-buy-and-hold/",
+        "title": "QQQ vs. QLD vs. TQQQ: How Did the 10-Year Winner Finish Last Over 5 Years?"
+      },
+      {
+        "path": "/qqq-vs-tqqq-dca-vs-buy-and-hold/",
+        "title": "QQQ vs. TQQQ: How $12,000 Became $285,705—and When Buying Monthly Won"
+      }
+    ]
+  },
+  {
+    "symbol": "TSLA",
+    "name": "Tesla, Inc.",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/tsla-stock-returns/",
+        "title": "Tesla (TSLA) Stock Returns"
+      }
+    ]
+  },
+  {
+    "symbol": "TSLL",
+    "name": "Direxion Daily TSLA Bull 2X Shares",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/tsll-etf/",
+        "title": "TSLL ETF: Performance, Holdings & TSLL vs TSLA"
+      }
+    ]
+  },
+  {
+    "symbol": "UNH",
+    "name": "UnitedHealth Group",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/unh-stock-price-returns-risk-backtests/",
+        "title": "How did $10,000 become $3,861 in UNH and $8,899 in health care?"
+      }
+    ]
+  },
+  {
+    "symbol": "UPRO",
+    "name": "ProShares UltraPro S&P500",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/upro-etf/",
+        "title": "UPRO vs TQQQ vs SPY: Returns, Drawdowns and Recovery"
+      }
+    ]
+  },
+  {
+    "symbol": "V",
+    "name": "Visa",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/v-stock-price-returns-risk-backtests/",
+        "title": "Visa (V) Stock Price, Returns, Risk & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "VUG",
+    "name": "Vanguard Morningstar Growth ETF",
+    "type": "ETF",
+    "comparison": true,
+    "articles": [
+      {
+        "path": "/qqqm-stock/",
+        "title": "QQQM ETF Holdings, Returns and Risk vs. QQQ, IQQQ, VUG & SCHG"
+      }
+    ]
+  },
+  {
+    "symbol": "WMT",
+    "name": "Walmart",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/wmt-stock-price-returns-risk-backtests/",
+        "title": "Walmart Returned 20% in 2008. Could Retail Catch Up?"
+      }
+    ]
+  },
+  {
+    "symbol": "XLE",
+    "name": "Energy Select Sector SPDR ETF",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/xle-stock-price-return-holdings-and-backtests/",
+        "title": "XLE Returns by Year, YTD, Holdings & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "XLF",
+    "name": "Financial Select Sector SPDR ETF",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/xlf-stock-price-return-holdings-and-backtests/",
+        "title": "XLF Returns by Year, YTD, Holdings & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "XLI",
+    "name": "Industrial Select Sector SPDR ETF",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/xli-stock-price-return-holdings-and-backtests/",
+        "title": "XLI Returns by Year Since 1999, Holdings, Risk & Recovery"
+      }
+    ]
+  },
+  {
+    "symbol": "XLK",
+    "name": "Technology Select Sector SPDR ETF",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/xlk-stock-price-return-holdings-and-backtests/",
+        "title": "XLK Returns by Year, YTD, Holdings & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "XLP",
+    "name": "Consumer Staples Select Sector SPDR ETF",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/xlp-stock-price-return-holdings-and-backtests/",
+        "title": "XLP Returns by Year, YTD, Holdings & Backtests"
+      }
+    ]
+  },
+  {
+    "symbol": "XLV",
+    "name": "Health Care Select Sector SPDR ETF",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/xlv-stock-price-return-holdings-and-backtests/",
+        "title": "XLV Returns by Year Since 1999, Holdings, Risk & Recovery"
+      }
+    ]
+  },
+  {
+    "symbol": "XLY",
+    "name": "Consumer Discretionary Select Sector SPDR ETF",
+    "type": "ETF",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/xly-stock-price-return-holdings-and-backtests/",
+        "title": "XLY Returns by Year, YTD, Holdings & Backtests"
+      }
+    ]
+  }
+]

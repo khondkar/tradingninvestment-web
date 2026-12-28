@@ -1,0 +1,175 @@
+#sp500-holdings{container:holding / inline-size;min-width:0;text-align:left;color:#0a2033;font:570 16px/1.35 "Instrument Sans",-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em;font-variant-numeric:tabular-nums}
+.mh-study{--mh-line:#d9e4e9;--mh-secondary:#385069;--mh-sea:#006455}
+#sp500-holdings a{color:#005f53;text-underline-offset:3px;font-weight:680;text-decoration:none}
+#sp500-holdings a:hover{text-decoration:underline}
+#sp500-holdings button:where(:not(.mr-writer button)){font:inherit;letter-spacing:inherit;padding:0;border:none;background:transparent;color:inherit;cursor:pointer}
+#sp500-holdings :focus-visible{outline:3px solid #116b9c;outline-offset:1px}
+#sp500-holdings .mh-heading{display:flex;align-items:center;justify-content:space-between;gap:5px 14px;flex-wrap:wrap}
+#sp500-holdings .mh-heading a{font-size:15px;color:var(--mh-secondary);font-weight:620}
+#sp500-holdings #mh-title{font:730 clamp(30px,4.55cqw,52px)/1.1 "Instrument Sans",-apple-system,"Segoe UI",sans-serif;letter-spacing:-.052em;margin:0;color:#081c2f}
+#sp500-holdings .mh-insight{min-width:0}
+#sp500-holdings .mh-idea{font-size:clamp(18px,2.25cqw,26px);line-height:1.2;font-weight:660;letter-spacing:-.025em;text-wrap:pretty}
+#sp500-holdings .mh-idea strong{display:block;font-size:clamp(52px,6.9cqw,76px);line-height:1.05;letter-spacing:-.055em;color:#006455;margin-bottom:6px}
+#sp500-holdings .mh-leaders{display:flex;flex-wrap:wrap;gap:0 4%;margin:9px 0 12px}
+#sp500-holdings .mh-leaders button{display:flex;align-items:center;gap:7px;font-size:clamp(15px,1.55cqw,18px);min-height:44px;font-weight:670}
+#sp500-holdings .mh-leaders i{width:.72em;height:.72em;border-radius:50%}
+#sp500-holdings .mh-leaders button:is(:hover,[aria-pressed=true]){color:#006455;text-decoration:underline;text-underline-offset:4px}
+#sp500-holdings .mh-figure{margin:20px 0 0;padding:11px 0;border-block:1px solid var(--mh-line);display:grid;grid-template-columns:42fr 55fr;gap:3%;align-items:center}
+.mh-wheel{width:100%;justify-self:center;min-width:0;max-width:345px}
+#sp500-holdings .mh-ring{display:block;margin:0 auto;width:100%;height:auto;max-width:100%;overflow:visible;letter-spacing:normal}
+.mh-ring [data-sector]{cursor:pointer;transition:opacity .14s ease}
+.mh-ring [data-sector] path:last-child{pointer-events:stroke}
+.mh-ring text{user-select:none}
+#sp500-holdings .mh-wheel .mh-caption{font-size:15px;font-weight:650;margin:5px 0 0;color:var(--mh-secondary);text-align:center}
+#sp500-holdings .mh-list{min-width:0;--mh-count:14%;--mh-ratio:16%;--mh-etf:17%;font-size:clamp(15px,1.61cqw,18px);letter-spacing:-.015em}
+#sp500-holdings .mh-cols,#sp500-holdings .mh-key{display:grid;grid-template-columns:minmax(0,1fr) var(--mh-count) var(--mh-ratio) var(--mh-etf);align-items:center;text-align:right;padding:0 8px}
+#sp500-holdings .mh-cols{font-size:.88em;color:var(--mh-secondary);font-weight:650;padding-bottom:7px}
+.mh-cols span:first-child{text-align:left}
+#sp500-holdings .mh-key{border-top:1px solid #e3eaee}
+#sp500-holdings .mh-key button{display:grid;grid-column:1/4;grid-template-columns:subgrid;align-items:center;text-align:right;min-height:clamp(37px,3.95cqw,44px);font-weight:650}
+.mh-key button span{display:flex;align-items:center;gap:10px;min-width:0;text-align:left}
+.mh-key button i{flex:none;height:.74em;width:.74em;border-radius:50%}
+.mh-key button strong{color:#006458;font-weight:680}
+.mh-key button b{font-weight:740}
+#sp500-holdings .mh-key[data-hot=true],#sp500-holdings .mh-key[data-selected=true]{background:#ebf6f4}
+#sp500-holdings .mh-key[data-selected=true]{box-shadow:inset 3px 0 #006355}
+#sp500-holdings .mh-fund{font-size:.9em;color:#3e5369;font-weight:640;white-space:nowrap}
+#sp500-holdings a.mh-fund{color:#075782;padding:7px 0}
+#sp500-holdings .mh-actions,#sp500-holdings .mh-controls,#sp500-holdings .mh-tabs,#sp500-holdings .mh-search{display:flex;align-items:center;gap:12px}
+#sp500-holdings .mh-actions{padding:11px 0;gap:18px;font-size:15px;font-weight:660;letter-spacing:-.015em;color:#005f51}
+#sp500-holdings .mh-actions>span{color:var(--mh-secondary);font-weight:590}
+#sp500-holdings .mh-share{margin-left:auto}
+#sp500-holdings .mh-actions .mr-writer{margin:0;grid-column:auto}
+#sp500-holdings .mh-controls{padding:15px 0 13px;border-top:1px solid var(--mh-line);font-size:15px;letter-spacing:-.013em}
+#sp500-holdings .mh-tabs{background:#ecf2f5;gap:3px;border-radius:12px;padding:4px;flex:none}
+#sp500-holdings .mh-tabs button{white-space:nowrap;min-height:38px;padding:5px clamp(9px,1.3cqw,18px);font-weight:680;border-radius:9px}
+#sp500-holdings .mh-tabs button:hover{background:#e0ebef}
+#sp500-holdings .mh-tabs button[aria-pressed=true]{background:var(--mh-sea);color:white}
+#sp500-holdings .mh-search,#sp500-holdings .mh-controls select{background:white;height:45px;border:1px solid #a9c1ca;border-radius:10px;color:#14344d;min-width:0;max-width:100%;font:inherit}
+#sp500-holdings .mh-controls select{padding:0 9px;width:24%;font-size:16px;cursor:pointer;font-weight:620}
+#sp500-holdings .mh-search{flex:1;gap:8px;padding:0 10px}
+#sp500-holdings .mh-search svg{width:18px;height:18px;flex-shrink:0}
+#sp500-holdings .mh-search input{background:none;border:0;font:590 16px/1.25 "Instrument Sans",sans-serif;color:#0c2539;padding:0;min-width:0;width:100%;height:100%;outline:0}
+.mh-search input::placeholder{color:#40596d;opacity:1}
+#sp500-holdings .mh-search:focus-within{outline:2px solid #007968}
+#sp500-holdings .mh-csv{margin-left:auto;white-space:nowrap;padding:9px 3px}
+#sp500-holdings .mh-scroll{overflow:auto;max-height:412px;border:1px solid var(--mh-line);border-radius:13px}
+#sp500-holdings .mh-table{font:inherit;font-size:16px;width:100%;table-layout:fixed;border-spacing:0;border-collapse:separate;margin:0;color:inherit;background:white}
+#sp500-holdings .mh-table :is(th,td){font:inherit;padding:13px 15px;line-height:1.34;text-align:left;vertical-align:middle;white-space:normal;border:0;border-bottom:1px solid var(--mh-line);overflow-wrap:anywhere}
+#sp500-holdings .mh-table thead th{background:#eff5f7;position:sticky;top:0;z-index:1;font-size:15px;font-weight:660;color:#304a61;padding-block:11px}
+#sp500-holdings .mh-stocks thead th:first-child{width:37%}
+#sp500-holdings .mh-stocks thead th:nth-child(2){width:26%}
+#sp500-holdings .mh-table tr:last-child td,#sp500-holdings .mh-table tbody tr:last-child th{border-bottom:0}
+#sp500-holdings .mh-table tbody tr:hover{background:#f5faf9}
+#sp500-holdings .mh-symbol{display:flex;align-items:baseline;gap:5px 12px;color:#112d44;font-size:16px}
+#sp500-holdings .mh-symbol strong{font-size:17px;min-width:78px;font-weight:740;color:#071f32;white-space:nowrap}
+#sp500-holdings a.mh-symbol strong,#sp500-holdings a.mh-related{color:#006355}
+#sp500-holdings a.mh-related{display:block;font-size:14px;line-height:1.4;margin:5px 0 0}
+#sp500-holdings .mh-sectors th:first-child{width:41%}
+#sp500-holdings .mh-sectors :is(td,th):not(:first-child){text-align:right}
+#sp500-holdings .mh-table button,#sp500-holdings .mh-empty button{font-weight:680;text-align:left;color:#005e4e}
+.mh-empty{padding:20px}
+#sp500-holdings .mh-full{display:inline-block;padding-top:10px;font-size:14px}
+@container holding (max-width:855px){
+ #sp500-holdings .mh-figure{grid-template-columns:37fr 63fr;gap:2%}
+ #sp500-holdings .mh-key button span{gap:7px}
+ #sp500-holdings .mh-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:9px}
+ #sp500-holdings .mh-tabs{grid-column:1/3;width:fit-content}
+ #sp500-holdings .mh-csv{grid-column:3;grid-row:1}
+ #sp500-holdings .mh-controls select{width:100%;grid-column:2/4}
+ #sp500-holdings .mh-symbol{display:block}
+ #sp500-holdings .mh-symbol strong{display:block}
+}
+@container holding (max-width:690px){
+ #sp500-holdings .mh-heading{flex-direction:column-reverse;align-items:flex-start}
+ #sp500-holdings .mh-heading a{font-size:13px}
+ #sp500-holdings #mh-title{font-size:clamp(29px,8.9cqw,39px)}
+ #sp500-holdings .mh-insight{display:contents}
+ #sp500-holdings .mh-idea{grid-row:1;font-size:clamp(15px,4.39cqw,18px);margin:0 0 6px}
+ #sp500-holdings .mh-idea strong{display:inline;font-size:inherit;letter-spacing:inherit}
+ #sp500-holdings .mh-leaders{margin:1px 0 2px;gap:0 2%;justify-content:space-evenly}
+ #sp500-holdings .mh-leaders button{font-size:clamp(12px,3.75cqw,16px);gap:5px}
+ #sp500-holdings .mh-figure{margin-top:6px;grid-template-columns:1fr;gap:0;padding:0 0 4px;border:0}
+ #sp500-holdings .mh-wheel{max-width:279px;width:76%}
+ #sp500-holdings .mh-wheel .mh-caption{font-size:13px;margin-top:0}
+ #sp500-holdings .mh-key button{min-height:42px;font-size:clamp(13.5px,4cqw,16px)}
+ #sp500-holdings .mh-key,#sp500-holdings .mh-cols{padding:0 2px}
+ #sp500-holdings .mh-cols{font-size:13px}
+ #sp500-holdings .mh-actions{font-size:14px;gap:10px;justify-content:space-between}
+ #sp500-holdings .mh-actions>span{display:none}
+ #sp500-holdings .mh-share{margin-left:0}
+ #sp500-holdings .mh-actions .mr-writer{gap:6px}
+ #sp500-holdings .mh-actions .mr-writer button{font-size:14px;padding:7px;min-height:41px}
+ #sp500-holdings .mh-table :is(td,th){padding:10px 8px;font-size:14px}
+ #sp500-holdings .mh-table thead th{font-size:14px}
+ #sp500-holdings .mh-tabs{width:100%;gap:1px}
+ #sp500-holdings .mh-tabs button{font-size:clamp(12px,3.9cqw,16px);flex:auto;padding:4px}
+ #sp500-holdings .mh-controls{gap:8px;font-size:14px;padding:10px 0}
+ #sp500-holdings .mh-controls select{padding-left:5px}
+ #sp500-holdings .mh-symbol{font-size:14px}
+}
+@container holding (max-width:510px){
+ #sp500-holdings .mh-actions .mr-writer button svg{display:none}
+ #sp500-holdings .mh-actions{flex-wrap:wrap;gap:5px}
+ #sp500-holdings .mh-stocks,#sp500-holdings .mh-stocks :is(thead,tbody){display:block}
+ #sp500-holdings .mh-stocks thead{position:sticky;top:0;z-index:1;background:#eff5f7}
+ #sp500-holdings .mh-stocks tr{display:grid;grid-template-columns:44% 56%;align-items:center;border-bottom:1px solid var(--mh-line)}
+ #sp500-holdings .mh-stocks tr:last-child{border:0}
+ #sp500-holdings .mh-stocks :is(td,th){border:0;min-width:0}
+ #sp500-holdings .mh-stocks thead th:first-child,#sp500-holdings .mh-stocks thead th:nth-child(2){width:auto}
+ #sp500-holdings .mh-stocks thead th:last-child{display:none}
+ #sp500-holdings .mh-stocks thead th:nth-child(2)::after{content:" / Industry"}
+ #sp500-holdings .mh-stocks tbody th{grid-row:1/3}
+ #sp500-holdings .mh-stocks tbody td:nth-child(2){align-self:end;font-weight:680;padding:9px 8px 1px}
+ #sp500-holdings .mh-stocks tbody td:last-child{align-self:start;color:#384f64;padding:1px 8px 9px}
+ #sp500-holdings .mh-sectors :is(th,td){font-size:13px;padding-inline:4px}
+ #sp500-holdings .mh-controls{grid-template-columns:minmax(108px,37%) 1fr auto}
+ #sp500-holdings .mh-search{gap:5px;padding:0 7px}
+ #sp500-holdings .mh-search svg{display:none}
+}
+@container holding (max-width:350px){
+ #sp500-holdings .mh-key button span{gap:5px;letter-spacing:-.03em}
+ #sp500-holdings .mh-fund{font-size:12px}
+ #sp500-holdings .mh-actions .mr-writer button{font-size:12px;padding:6px}
+ #sp500-holdings .mh-actions{font-size:13px}
+ #sp500-holdings .mh-controls{gap:5px}
+ #sp500-holdings .mh-csv{font-size:13px}
+ #sp500-holdings .mh-key button{letter-spacing:-.015em}
+}
+@media(prefers-reduced-motion:reduce){.mh-ring [data-sector]{transition:none}}
+
+.mr-page #board #sp500-holdings{scroll-margin-top:max(169px,calc(var(--tq-offset,85px) + 106px))!important}
+#sp500-holdings .mh-ring [data-sector] text{pointer-events:none}
+#sp500-holdings .mh-ring[data-filtered=true] g[text-anchor=middle]{cursor:pointer}
+#sp500-holdings .mh-key button{padding-right:0}
+#sp500-holdings .mh-share:hover,#sp500-holdings .mh-clear:hover{ text-decoration:underline }
+@container holding (max-width:510px){
+ #sp500-holdings .mh-controls select{font-size:15px}
+ #sp500-holdings .mh-list{--mh-count:12%;--mh-ratio:16%;--mh-etf:17%}
+ #sp500-holdings .mh-key button i{width:9px;height:9px}
+ #sp500-holdings .mh-key button span{gap:6px}
+}
+
+#sp500-holdings .mh-controls select{text-overflow:ellipsis}
+.mr-page #board #sp500-holdings #tni-research{scroll-margin-top:max(156px,calc(var(--tq-offset,52px) + 110px))!important}
+#sp500-holdings .mh-research thead th:first-child{width:66%}
+#sp500-holdings .mh-research td b{font-weight:710}
+#sp500-holdings .mh-research td span{color:var(--mh-secondary);font-size:15px;margin-left:12px}
+#sp500-holdings .mh-related-studies{margin:3px 0 0 90px;padding:0;border:0;color:#005f53;font-size:14px}
+#sp500-holdings .mh-related-studies summary{cursor:pointer;font:inherit;font-weight:660;width:fit-content;margin:0;padding:3px 0}
+#sp500-holdings .mh-related-studies a{padding:4px 0}
+@container holding (max-width:855px){
+ #sp500-holdings .mh-related-studies{margin-left:0}
+ #sp500-holdings .mh-research td span{display:block;margin:3px 0 0}
+}
+@container holding (max-width:510px){
+ #sp500-holdings .mh-controls[data-research=true]{grid-template-columns:minmax(0,1fr) minmax(0,.62fr) auto}
+ #sp500-holdings .mh-research thead th:first-child{width:63%}
+ #sp500-holdings .mh-research td span{font-size:14px}
+ #sp500-holdings .mh-research .mh-symbol{font-size:15px}
+ #sp500-holdings .mh-related-studies summary{padding:6px 0}
+}
+@container holding (max-width:360px){
+ #sp500-holdings .mh-controls select{font-size:14px;padding-inline:4px}
+ #sp500-holdings .mh-search input{font-size:16px;letter-spacing:-.025em}
+}

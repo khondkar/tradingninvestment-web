@@ -1,0 +1,104 @@
+/* Overlay labels never take pointer events from a year or intercept a swipe. */
+.mr-roll .mr-grid,.mr-roll .mr-turn,.mr-roll .mr-probe,.mr-roll .mr-column-label,.mr-roll .mr-negative {
+  pointer-events:none; position:absolute;
+}
+.mr-page:not(.mr-frame) .mr-roll .mr-compare { margin:24px 0 0; padding-top:17px; border-top:1px solid #d8e4eb }
+.mr-page:not(.mr-frame) .mr-roll .mr-guide { font:700 clamp(21px,2.1vw,27px)/1.15 var(--face); letter-spacing:-.034em }
+.mr-plot-key { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; color:#354f62; font-size:14px; font-weight:580; line-height:1.27; margin:3px 0 28px }
+.mr-plot-key span:first-child { font-weight:700; display:inline-flex; gap:7px; align-items:center }
+.mr-plot-key span+span { border-left:1px solid #c4d4df; padding-left:12px }
+.mr-plot-key i { width:18px; height:3px; background:currentColor; border-radius:4px }
+.mr-frame .mr-plot-key { display:none }
+.mr-page:not(.mr-frame) .mr-roll .mr-plot {
+  height:clamp(242px,22vw,298px); margin:0 9px 46px 49px;
+  background:linear-gradient(180deg,#f7fbfd 0%,#fff 56%);
+  font-variant-numeric:tabular-nums; isolation:isolate;
+}
+.mr-roll .mr-negative { inset:0 0 0; background:linear-gradient(#fff4f4bf,#fff8f6ac) }
+.mr-page:not(.mr-frame) .mr-roll .mr-tick { height:0; border-top:1px dashed #cddbe4; background:none }
+.mr-page:not(.mr-frame) .mr-roll .mr-tick[data-zero=true] { border-top:1px solid #758c9c }
+.mr-page:not(.mr-frame) .mr-roll :is(.mr-axis,.mr-tick span) { color:#344d61; font-size:13px; font-weight:610 }
+.mr-roll .mr-tick[data-zero=true] span { font-weight:710; color:#122c3f }
+.mr-roll .mr-grid { inset:0; background:linear-gradient(90deg,#cadce85c 1px,transparent 1px) var(--first) 0 / var(--stride) 100% repeat-x }
+.mr-roll .mr-strip > svg { position:relative; touch-action:pan-y }
+.mr-roll .mr-lead-stroke { stroke-width:3.2px }
+.mr-roll .mr-other-stroke { stroke-width:1.85px; opacity:.88 }
+.mr-roll[data-bars=true] .mr-strip > svg { touch-action:auto }
+.mr-page .mr-roll[data-bars=true] .mr-strip { min-width:calc(var(--groups) * var(--width)) }
+.mr-page .mr-roll[data-bars=true] .mr-window { scrollbar-width:none }
+.mr-page .mr-roll[data-bars=true] .mr-window::-webkit-scrollbar { display:none }
+.mr-roll .mr-cross { border-color:#274b6d95; z-index:1 }
+.mr-roll[data-bars=true] .mr-cross { width:0; border-color:#0a273d82 }
+.mr-roll[data-bars=true] .mr-cross::before {
+  content:""; position:absolute; top:0; bottom:0; left:-10px; width:19px; border-radius:5px; background:#153a5112;
+}
+.mr-roll .mr-cross i { height:12px; width:12px; border-color:white; box-shadow:0 0 0 1px #00193136 }
+.mr-roll .mr-cross i:last-child { height:14px; width:14px; box-shadow:0 0 0 4px color-mix(in srgb,currentColor 17%,transparent) }
+.mr-roll .mr-strip .mr-cross i { margin-left:0 }
+.mr-roll[data-bars=true] .mr-cross i:last-child { width:11px; height:11px; margin-left:0 }
+.mr-roll .mr-turn { inset:0; --half:57px; font-size:13px; font-weight:650; color:var(--tone) }
+.mr-roll .mr-turn i {
+  position:absolute; left:var(--mark-x); height:max(0px,calc(var(--edge) - 21px)); border-left:1.5px dashed currentColor;
+}
+.mr-roll .mr-turn i::before {
+  content:""; position:absolute; box-sizing:border-box; width:11px; height:11px; border:2px solid white;
+  border-radius:50%; background:currentColor; left:-6px; box-shadow:0 0 0 3px color-mix(in srgb,currentColor 17%,transparent)
+}
+.mr-turn-high i { bottom:calc(100% - var(--edge)) }
+.mr-turn-low i { top:calc(100% - var(--edge)) }
+.mr-turn-high i::before { bottom:-5px }
+.mr-turn-low i::before { top:-5px }
+.mr-roll .mr-turn span,.mr-roll .mr-column-label {
+  position:absolute; display:inline-flex; gap:5px; align-items:baseline; justify-content:center; min-height:25px; white-space:nowrap;
+  padding:4px 9px; border-radius:7px; font-variant-numeric:tabular-nums; line-height:1.22; transform:translateX(-50%);
+}
+.mr-roll .mr-turn span {
+  left:clamp(var(--half),var(--mark-x),100% - var(--half)); border:1px solid color-mix(in srgb,currentColor 27%,white);
+  background:color-mix(in srgb,currentColor 7%,white); box-shadow:0 1px 3px #092c450f;
+}
+.mr-roll .mr-turn b { font-size:14px }
+.mr-roll .mr-turn-high span { top:min(-4px,calc(var(--edge) - 36px)) }
+.mr-roll .mr-turn-low span { bottom:min(-3px,calc(var(--edge) - 36px)) }
+.mr-roll .mr-column-label { color:white; font-size:13px; font-weight:700; transform:translate(-50%,-100%); box-shadow:0 2px 5px #19324220 }
+.mr-page:not(.mr-frame) .mr-roll .mr-plot[data-near-low=true] { margin-bottom:74px }
+.mr-roll .mr-plot[data-near-low=true] .mr-axis { margin-top:27px }
+.mr-roll .mr-plot[data-near-low=true] .mr-dates { margin-top:27px }
+.mr-page:not(.mr-frame) .mr-roll .mr-plot[data-near-high=true] { margin-top:43px }
+.mr-frame .mr-roll .mr-turn { display:none }
+.mr-page .mr-roll[data-bars=true] .mr-plot-key i {
+  width:13px; height:13px; border-radius:0; background:currentColor;
+  clip-path:polygon(0 100%,0 46%,23% 46%,23% 100%,38% 100%,38% 0,62% 0,62% 100%,77% 100%,77% 25%,100% 25%,100% 100%);
+}
+.mr-roll .mr-probe {
+  z-index:3; width:194px; left:clamp(0px,calc(var(--probe) + 19px),100% - 194px); top:10px;
+  padding:11px 13px 10px; border-radius:13px; background:#0b2539f7; border:1px solid #19364a; color:#fff;
+  line-height:1.3; font-size:14px; font-weight:550; box-shadow:0 6px 18px #091f3729;
+}
+.mr-roll .mr-plot[data-point-side=right] .mr-probe { left:clamp(0px,calc(var(--probe) - 213px),100% - 194px) }
+.mr-roll .mr-probe strong { display:block; font-size:16px; padding-bottom:6px; border-bottom:1px solid #ffffff38 }
+.mr-roll .mr-probe div { display:flex; align-items:center; gap:6px; margin-top:6px; font-variant-numeric:tabular-nums }
+.mr-roll .mr-probe i { width:9px; height:9px; border-radius:50%; filter:brightness(1.6) }
+.mr-roll .mr-probe b { margin-left:auto }
+.mr-page .mr-roll .mr-dates { background:#0c2d44; font-weight:700; font-size:13px; padding:4px 8px; border-radius:6px }
+.mr-page .mr-scrub input { appearance:none; background:linear-gradient(to right,#006a5b var(--progress),#dce6ec var(--progress)) center / 100% 5px no-repeat }
+.mr-page .mr-scrub input::-webkit-slider-thumb { appearance:none; border-radius:50%; width:19px; height:19px; border:3px solid white; background:#006858; box-shadow:0 0 0 1px #228477,0 2px 4px #20423a33 }
+.mr-page .mr-scrub input::-moz-range-thumb { border-radius:50%; width:15px; height:15px; border:3px solid white; background:#006858; box-shadow:0 0 0 1px #228477,0 2px 4px #20423a33 }
+@media (max-width:760px) {
+  .mr-page:not(.mr-frame) .mr-roll .mr-compare { margin-top:18px; padding-top:14px }
+  .mr-page:not(.mr-frame) .mr-roll .mr-guide { font-size:clamp(16px,4.7vw,22px); letter-spacing:-.028em }
+  .mr-page:not(.mr-frame) .mr-plot-key { font-size:13px; gap:4px 8px; margin:10px 0 24px }
+  .mr-roll .mr-plot-key span+span { padding-left:8px }
+  .mr-plot-key i { width:12px }
+  .mr-page:not(.mr-frame) .mr-roll .mr-plot { margin:0 4px 43px 36px; height:clamp(202px,52vw,249px) }
+  .mr-page:not(.mr-frame) .mr-roll :is(.mr-tick span,.mr-axis) { font-size:12px }
+  .mr-roll .mr-lead-stroke { stroke-width:2.5px }
+  .mr-roll .mr-other-stroke { stroke-width:1.5px; opacity:.87 }
+  .mr-roll .mr-turn { --half:49px; font-size:12px }
+  .mr-roll .mr-turn b,.mr-page .mr-roll .mr-dates { font-size:12px }
+  .mr-roll .mr-turn span { padding-inline:6px; gap:4px }
+  .mr-roll .mr-probe { width:155px; left:clamp(0px,calc(var(--probe) + 12px),100% - 155px); padding:9px; font-size:12px }
+  .mr-roll .mr-plot[data-point-side=right] .mr-probe { left:clamp(0px,calc(var(--probe) - 167px),100% - 155px) }
+  .mr-roll .mr-probe strong { font-size:14px }
+  .mr-roll .mr-probe div { gap:4px; margin-top:4px }
+  .mr-roll .mr-probe i { width:7px; height:7px }
+}
