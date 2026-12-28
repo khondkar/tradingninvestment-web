@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2026-12-28T02:53:04.300Z",
-  "as_of": "2026-12-27",
+  "generated_at_utc": "2026-12-28T21:33:23.530Z",
+  "as_of": "2026-12-28",
   "history_start": "2026-11-11",
-  "through": "2027-01-31",
+  "through": "2027-02-01",
   "earnings": [
     {
       "ticker": "JPM",
@@ -3058,6 +3058,138 @@
       "actual_eps": null,
       "surprise": null,
       "analysts": 7
+    },
+    {
+      "ticker": "APTV",
+      "company": "Aptiv",
+      "sector": "Consumer Discretionary",
+      "report_date": "2027-02-01",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.38,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "DIS",
+      "company": "Walt Disney Company (The)",
+      "sector": "Communication Services",
+      "report_date": "2027-02-01",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.06,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 8
+    },
+    {
+      "ticker": "DOC",
+      "company": "Healthpeak Properties",
+      "sector": "Real Estate",
+      "report_date": "2027-02-01",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.42,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 5
+    },
+    {
+      "ticker": "DVA",
+      "company": "DaVita",
+      "sector": "Health Care",
+      "report_date": "2027-02-01",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 4.27,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 2
+    },
+    {
+      "ticker": "IDXX",
+      "company": "Idexx Laboratories",
+      "sector": "Health Care",
+      "report_date": "2027-02-01",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 3.3,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "NXPI",
+      "company": "NXP Semiconductors",
+      "sector": "Information Technology",
+      "report_date": "2027-02-01",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 3.99,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
+    },
+    {
+      "ticker": "PLTR",
+      "company": "Palantir Technologies",
+      "sector": "Information Technology",
+      "report_date": "2027-02-01",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.41,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 12
+    },
+    {
+      "ticker": "RVTY",
+      "company": "Revvity",
+      "sector": "Health Care",
+      "report_date": "2027-02-01",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.6,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 7
+    },
+    {
+      "ticker": "SPG",
+      "company": "Simon Property Group",
+      "sector": "Real Estate",
+      "report_date": "2027-02-01",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 3.61,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "TER",
+      "company": "Teradyne",
+      "sector": "Information Technology",
+      "report_date": "2027-02-01",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.12,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "TSN",
+      "company": "Tyson Foods",
+      "sector": "Consumer Staples",
+      "report_date": "2027-02-01",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 0.91,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 4
     }
   ]
 }
