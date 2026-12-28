@@ -1,9 +1,9 @@
 import type { ChartInfo } from './targets'
 import {tniChartLogo} from '../components/research/tniChartLogo'
 
-const excluded = '.tni-chart-tools,button,select,input,textarea,iframe,dialog,video,[role="tooltip"],.tl-plot-actions,[data-no-chart-share]'
+const excluded = '.tni-chart-tools,button:not(.mr-distribution-figure .nas-dist-plot > button),select,input,textarea,iframe,dialog,video,[role="tooltip"],.tl-plot-actions,[data-no-chart-share]'
 
-async function capture(el: Element, paper: string) {
+export async function capture(el: Element, paper: string) {
   if (el instanceof HTMLImageElement) {
     await el.decode()
     if (!el.naturalWidth || !el.naturalHeight) throw Error('Image unavailable')
@@ -25,7 +25,8 @@ async function capture(el: Element, paper: string) {
     style:{ maxHeight:'none', maxWidth:'none', overflow:'visible', margin:'0', transform:'none',
       ...(el.matches('.tni-trade-chart')?{background:night?'#0e1c30':paper}:{}),
       ...(prices?{width:w+'px',minWidth:w+'px',tableLayout:'fixed'}:{}) },
-    filter:node => !(node instanceof Element && node.matches(excluded+',.mmm-charts .de-controls,.mmm-charts .dow-adjust-chart figcaption label')),
+    filter:node => node===el || !(node instanceof Element) || node.matches('.vq-matrix > button') ||
+      !node.matches(excluded+',.mr-writer,.vq-switch,.vq-observed,.mmm-charts .de-controls,.mmm-charts .dow-adjust-chart figcaption label'),
     // Restore relative bar positions when the narrow mobile table is exported wider.
     onCloneNode:copy=>{
       if(!prices || !(copy instanceof HTMLElement))return

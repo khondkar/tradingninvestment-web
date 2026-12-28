@@ -1,0 +1,114 @@
+/* The calendar and ending values share the investment controls above. */
+.mr-roll .mr-story {
+  display:grid; grid-template-columns:36% 1fr; gap:16px 4%;
+  margin:22px 0 0; align-items:center; padding:20px 0 0; border-top:1px solid #d8e4eb;
+  color:#0a2033; line-height:1.22; font-family:var(--face);
+}
+.mr-story .mr-calendar { grid-row:1/3; text-align:center; align-self:center; min-width:0 }
+.mr-roll .mr-year-dial {
+  width:100%; height:auto; max-width:291px; aspect-ratio:1; display:block; margin:0 auto 11px;
+  cursor:crosshair; touch-action:pan-y; outline-offset:2px;
+}
+.mr-roll .mr-year-dial:focus-visible { outline:2px solid #1365ae; border-radius:50% }
+.mr-counts { display:flex; justify-content:center; align-items:center; gap:15px; font-weight:700; font-size:16px }
+.mr-counts span { display:flex; align-items:center; gap:5px; white-space:nowrap }
+.mr-counts span::before,.mr-results button span::before {
+  content:''; display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--tone,#465e74)
+}
+.mr-counts span:first-child { --tone:#007868 }
+.mr-counts span:nth-child(2) { --tone:#bd4054 }
+.mr-calendar-label { color:#384f63; font-weight:600; font-size:14px; margin-top:6px }
+.mr-finding { display:flex; align-self:end; gap:22px; align-items:center }
+.mr-finding strong { color:#006456; font-size:clamp(52px,6vw,84px); line-height:1; letter-spacing:-.065em; white-space:nowrap }
+.mr-finding div { font-size:clamp(18px,1.85vw,26px); line-height:1.18; font-weight:700; letter-spacing:-.032em; text-wrap:balance }
+.mr-finding div span { display:block; color:#314d61; font-size:.79em; font-weight:600; margin-top:4px; letter-spacing:-.018em }
+.mr-outcomes { align-self:start; min-width:0 }
+.mr-outcome-labels,.mr-roll .mr-results button {
+  display:grid; grid-template-columns:1.28fr 1.12fr .65fr; align-items:center; gap:6px;
+  width:100%; padding:9px 14px; text-align:right;
+}
+.mr-outcome-labels { color:#354e62; font-size:14px; font-weight:600 }
+.mr-outcome-labels span:first-child { text-align:left }
+.mr-results { border-block:1px solid #ccdde5 }
+.mr-roll .mr-results button {
+  cursor:pointer; border:0; background:white; border-radius:0; line-height:1.16; min-height:57px;
+  font-family:inherit; color:inherit; outline-offset:-3px; transition:background-color .15s;
+}
+.mr-roll .mr-results button+button { border-top:1px solid #deeaee }
+.mr-roll .mr-results button:nth-child(2) { background:#eef9f6 }
+.mr-roll .mr-results button:is(:hover,[aria-pressed=true]) { background:color-mix(in srgb,var(--tone) 9%,white) }
+.mr-roll .mr-results button[aria-pressed=true] { box-shadow:inset 3px 0 var(--tone) }
+.mr-roll .mr-results:has([aria-pressed=true]) button[aria-pressed=false]:not(:hover) { background:white }
+.mr-results button span { text-align:left; font-size:17px; font-weight:700; letter-spacing:-.016em; color:var(--tone) }
+.mr-results button span::before { margin-right:7px }
+.mr-results small { display:block; font-weight:550; font-size:14px; margin:3px 0 0 17px; color:#30485b }
+.mr-results strong { font-size:clamp(20px,2.13vw,30px); font-weight:700; letter-spacing:-.035em; white-space:nowrap }
+.mr-results strong em { font-style:normal; font-size:.68em; font-weight:650; letter-spacing:-.02em; margin-left:.06em }
+.mr-results button:nth-child(2) strong { color:#005e50 }
+.mr-results b { font-size:clamp(17px,1.6vw,21px); color:var(--tone); white-space:nowrap }
+.mr-result-hint { min-height:32px; display:flex; align-items:center; padding-top:5px; color:#354e62; font-size:14px; font-weight:550 }
+.mr-roll .mr-result-hint button { padding:3px 0; background:none; border:0; color:#005e50; font-weight:700; text-decoration:underline; text-underline-offset:3px }
+.mr-page:not(.mr-frame) .mr-roll .mr-plot[data-direct=true] { margin-top:23px; margin-right:78px }
+.mr-end-labels { position:absolute; inset:0; pointer-events:none }
+.mr-end-labels span {
+  position:absolute; left:calc(100% + 14px); transform:translateY(-50%); font-size:16px; font-weight:700;
+  line-height:1.1; letter-spacing:-.02em;
+}
+.mr-roll .mr-plot-key .mr-legend-item { display:inline-flex; gap:6px; align-items:center; font-weight:700; padding-left:0; border:none }
+.mr-roll .mr-plot-key .mr-legend-item:not(:first-child) { margin-left:3px }
+@media(max-width:1129px) {
+  .mr-roll .mr-story { grid-template-columns:34% 1fr; column-gap:3%; row-gap:10px }
+  .mr-finding { gap:14px }
+  .mr-outcome-labels,.mr-roll .mr-results button { padding-inline:9px; gap:4px }
+  .mr-results small { margin-left:0; font-size:13px }
+  .mr-results button span { font-size:16px }
+}
+@media(max-width:760px) {
+  .mr-roll .mr-story { grid-template-columns:49% 1fr; gap:12px 3%; margin-top:16px; padding-top:12px }
+  .mr-story .mr-calendar { grid-row:1 }
+  .mr-roll .mr-year-dial { max-width:213px; margin:0 auto 7px }
+  .mr-counts { font-size:clamp(11.5px,3.25vw,15px); gap:8px; flex-wrap:wrap }
+  .mr-counts span { gap:3px }
+  .mr-counts span::before { width:7px; height:7px }
+  .mr-calendar-label { margin-top:4px; font-size:clamp(11.5px,3.12vw,14px) }
+  .mr-finding { display:block; align-self:center; margin-top:-16px }
+  .mr-finding strong { font-size:clamp(40px,13.4vw,70px) }
+  .mr-finding div { font-size:clamp(16px,4.6vw,23px); margin-top:6px; text-wrap:pretty }
+  .mr-finding div span { font-size:.84em; line-height:1.23; margin-top:6px }
+  .mr-outcomes { grid-column:1/-1 }
+  .mr-outcome-labels,.mr-roll .mr-results button { grid-template-columns:1.3fr 1.18fr .75fr; padding:7px 6px }
+  .mr-outcome-labels { font-size:13px }
+  .mr-roll .mr-results button { min-height:54px }
+  .mr-results button span { font-size:clamp(14px,4vw,17px) }
+  .mr-results button span::before { width:8px; height:8px; margin-right:4px }
+  .mr-results small { font-size:clamp(11.5px,3.16vw,14px); margin-top:3px; letter-spacing:-.018em }
+  .mr-results strong { font-size:clamp(17px,5.3vw,23px) }
+  .mr-results strong em { display:block; font-size:13px; letter-spacing:0 }
+  .mr-results b { font-size:clamp(14px,4.2vw,17px) }
+  .mr-result-hint { display:none }
+  .mr-result-hint:has(button) { display:flex; padding:0; min-height:44px }
+  .mr-roll .mr-result-hint button { min-height:44px }
+  .mr-page:not(.mr-frame) .mr-roll .mr-plot[data-direct=true] { margin:19px 43px 43px 34px; height:clamp(223px,53vw,265px) }
+  .mr-end-labels span { left:calc(100% + 10px); font-size:13px }
+  .mr-roll .mr-plot-key span:last-child:not(.mr-legend-item) { padding:0; border:0 }
+}
+@media(max-width:550px) {
+  .mr-year-dial [data-inspect=false] text:first-child { display:none }
+  .mr-year-dial [data-inspect=false] text:nth-child(2) { transform:translateY(-18px) }
+  .mr-year-dial [data-inspect=false] text:last-child { font-size:31px; transform:translateY(-5px) }
+  .mr-year-dial [data-inspect=true] text:first-child { font-size:30px; transform:translateY(20px) }
+  .mr-year-dial [data-inspect=true] text:nth-child(2) { transform:translateY(11px) }
+  .mr-year-dial [data-inspect=true] text:last-child { display:none }
+}
+/* Retain a bold system face on WebKit ports without variable font support. */
+@supports (background: -webkit-named-image(i)) {
+  .mr-page:not(.mr-frame) .mr-roll { --face:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif }
+  .mr-page:not(.mr-frame) .mr-roll :is(.mr-field-label,.mr-amount-box) { font-family:var(--face) }
+}
+@media(max-width:365px) {
+  .mr-roll .mr-results button,.mr-outcome-labels { padding-inline:3px }
+  .mr-results strong { font-size:16px }
+  .mr-counts { gap:4px }
+  .mr-counts span { gap:2px }
+  .mr-roll .mr-brand b { font-size:11px }
+}

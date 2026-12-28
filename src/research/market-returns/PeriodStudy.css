@@ -1,0 +1,57 @@
+.mr-page .tp-study{container:tp / inline-size;min-width:0;font-variant-numeric:tabular-nums}
+.mr-page .tp-study :is(.tp-head,.tp-tools,.tp-modes,.tp-year,.tp-actions,.tp-files){display:flex;align-items:center;gap:12px}
+.mr-page .tp-study :is(.tp-head,.tp-actions){justify-content:space-between}
+.mr-page .tp-study :is(.tp-head a,.tp-head .mr-tag){font:660 15px/1.2 var(--face);text-decoration:none;color:#006557}
+.mr-page .tp-study .tp-head a{color:#345168}
+.mr-page .tp-study #tp-title{font:735 clamp(36px,4.5cqw,52px)/1.07 var(--face);letter-spacing:-.049em;margin:10px 0 20px;max-width:none}
+.mr-page .tp-study #tp-title span{display:block;color:#27445b;font-size:.64em;font-weight:635;letter-spacing:-.031em;margin-top:6px}
+.tp-study .tp-tools{margin:18px 0 0}
+.mr-page .tp-study .tp-modes{border-radius:13px;background:#ecf3f5;gap:3px;padding:4px}
+.mr-page .tp-study .tp-modes button{color:#11364c;background:none;font:660 16px/1.2 var(--face);letter-spacing:-.015em;padding:8px clamp(10px,1.54cqw,20px);border:0;min-height:40px;border-radius:10px;white-space:nowrap}
+.mr-page .tp-study .tp-modes button:hover{background:#dae9ed}
+.mr-page .tp-study .tp-modes button[aria-pressed=true]{color:white;background:#006556}
+.mr-page .tp-study .mr-invest-field{margin-left:auto;width:193px}
+.mr-page .tp-study .mr-field-label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.mr-page .tp-study .mr-amount-box,.mr-page .tp-study .tp-year{border:1px solid #97b6c0;height:46px;border-radius:11px}
+.mr-page .tp-study .tp-year{gap:4px;padding:0 10px 0 14px;color:#324e64;font:600 15px/1 var(--face);white-space:nowrap}
+.tp-year select{background:white;padding:1px 0 1px 3px;font:700 17px/1.3 var(--face);color:#0d263c;cursor:pointer;border:0;min-width:0;height:100%}
+.tp-study .tp-answer{margin:22px 0 6px;color:#006151;font:685 clamp(18px,2.2cqw,25px)/1.23 var(--face);letter-spacing:-.025em;text-wrap:balance}
+.mr-page .tp-study .tp-figure{margin:0;padding:0;border-bottom:1px solid #cfdee6}
+.tp-screen{touch-action:pan-y;user-select:none;cursor:crosshair}
+.tp-screen svg{display:block;width:100%;height:auto;max-width:100%}
+.mr-page .tp-study .tp-actions{padding:10px 0;color:#385168;font:600 15px/1.4 var(--face)}
+.mr-page .tp-study .tp-files{gap:18px;flex-shrink:0}
+.mr-page .tp-study .tp-files>a,.mr-page .tp-study .tp-files>button{border:none;color:#005e50;background:none;font:670 15px/1.25 var(--face);padding:8px 0;text-decoration:none}
+.mr-page .tp-study .mr-writer{margin:0}
+.mr-page .tp-study .tp-details{margin:3px 0 0;border-block:1px solid #d6e3e9}
+.mr-page .tp-study .tp-details summary{color:#103750;font:660 17px/1.35 var(--face);letter-spacing:-.012em;padding:15px 0}
+.mr-page .tp-study .mr-note{max-width:none}
+.mr-page .tp-study .mr-amount-box[data-wide=true] input{font-size:16px}
+@container tp (max-width:850px){
+ .mr-page .tp-study .tp-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .mr-page .tp-study .tp-modes{grid-column:1/-1}
+ .mr-page .tp-study .tp-modes button{padding:6px 3px;flex:auto;font-size:clamp(12px,3.98cqw,16px)}
+ .mr-page .tp-study .mr-invest-field{width:100%}
+ .mr-page .tp-study .tp-year{justify-content:space-between}
+ .mr-page .tp-study .tp-actions{flex-direction:column;align-items:flex-start;font-size:14px;gap:8px}
+ .mr-page .tp-study .tp-files{width:100%;justify-content:space-between;gap:8px}
+}
+@container tp (max-width:620px){
+ .mr-page .tp-study #tp-title{font-size:clamp(29px,8.7cqw,40px);margin-bottom:13px}
+ .mr-page .tp-study #tp-title span{font-size:clamp(15px,4.85cqw,23px);margin-top:7px}
+ .mr-page .tp-study :is(.tp-head a,.tp-head .mr-tag){font-size:13px}
+ .mr-page .tp-study .tp-tools{margin:13px 0 0;gap:7px}
+ .mr-page .tp-study .tp-answer{font-size:clamp(16px,4.7cqw,20px);margin-top:14px}
+ .mr-page .tp-study .mr-amount-box,.mr-page .tp-study .tp-year{height:43px;padding:0 8px}
+ .mr-page .tp-study .tp-year{font-size:14px}
+ .mr-page .tp-study .tp-year select{font-size:16px}
+ .mr-page .tp-study .tp-actions,.mr-page .tp-study .tp-files>a,.mr-page .tp-study .tp-files>button{font-size:14px}
+ .mr-page .tp-study .tp-details summary{font-size:15px}
+ .mr-page .tp-study .mr-writer{gap:6px}
+ .mr-page .tp-study .mr-writer button{font-size:14px;padding:8px}
+}
+@container tp (max-width:370px){
+ .mr-page .tp-study .mr-writer svg{display:none}
+ .mr-page .tp-study .mr-writer button,.mr-page .tp-study .tp-year{font-size:13px}
+ .mr-page .tp-study .tp-year{padding:0 5px}
+}

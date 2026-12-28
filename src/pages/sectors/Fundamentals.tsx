@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import TableDisclosure from '../../components/research/TableDisclosure'
 import snapshot from './fundamentals.json'
 import './fundamentals.css'
 
@@ -39,23 +40,25 @@ export default function Fundamentals({symbol,plain=false}:{symbol:SymbolKey,plai
         <a href={'data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+csv)} download={symbol+'-vs-'+peer+'-fundamentals.csv'}>↓ CSV</a>
       </div>
     </div>
-    <div className="sf-sheet">
-      <div className="sf-brand"><span>Valuation &amp; earnings</span><span><img src="/favicon.svg" width="21" height="21" alt="" aria-hidden="true"/>TradingNInvestment</span></div>
-      <table aria-label={symbol+' and '+peer+' fund fundamentals'}>
-        <thead><tr><th scope="col">Metric</th><th scope="col"><i/>{symbol}</th><th scope="col"><i/>{peer}</th></tr></thead>
-        <tbody>{rows.map(({field,label,hint,a,b,display})=>{
-          const peak=Math.max(a,b)
-          return <tr key={field}>
-            <th scope="row">{label} <small>{hint}</small></th>
-            {[a,b].map((v,i)=><td key={i}>{display(v)}<span aria-hidden="true"><i style={{width:100*v/peak+'%'}}/></span></td>)}
-          </tr>
-        })}</tbody>
-      </table>
-      <div className="sf-reading" aria-live="polite">
-        <strong>{symbol} vs. {peer}</strong>
-        <span>{symbol}’s forward P/E is {gap(100*(primary.forwardPE/secondary.forwardPE-1),'%',1)} {peer}’s. Estimated EPS growth is {gap(primary.growth-secondary.growth,' percentage points',2)} {peer}’s.</span>
+    <TableDisclosure label={symbol+' vs. '+peer+' · Valuation and earnings'}>
+      <div className="sf-sheet">
+        <div className="sf-brand"><span>Valuation &amp; earnings</span><span><img src="/favicon.svg" width="21" height="21" alt="" aria-hidden="true"/>TradingNInvestment</span></div>
+        <table aria-label={symbol+' and '+peer+' fund fundamentals'}>
+          <thead><tr><th scope="col">Metric</th><th scope="col"><i/>{symbol}</th><th scope="col"><i/>{peer}</th></tr></thead>
+          <tbody>{rows.map(({field,label,hint,a,b,display})=>{
+            const peak=Math.max(a,b)
+            return <tr key={field}>
+              <th scope="row">{label} <small>{hint}</small></th>
+              {[a,b].map((v,i)=><td key={i}>{display(v)}<span aria-hidden="true"><i style={{width:100*v/peak+'%'}}/></span></td>)}
+            </tr>
+          })}</tbody>
+        </table>
+        <div className="sf-reading" aria-live="polite">
+          <strong>{symbol} vs. {peer}</strong>
+          <span>{symbol}’s forward P/E is {gap(100*(primary.forwardPE/secondary.forwardPE-1),'%',1)} {peer}’s. Estimated EPS growth is {gap(primary.growth-secondary.growth,' percentage points',2)} {peer}’s.</span>
+        </div>
       </div>
-    </div>
+    </TableDisclosure>
     <div className="sf-sources">
       <div>Forward P/E, P/B and estimated EPS growth · State Street, <time dateTime={snapshot.issuerDate}>{period}</time> · <a href={primary.source}>{symbol} ↗</a> · <a href={secondary.source}>{peer} ↗</a></div>
       <div>P/E · Stock Analysis, observed <time dateTime={snapshot.peObserved}>{quoteDate}</time> · <a href={quote(symbol)}>{symbol} ↗</a> · <a href={quote(peer)}>{peer} ↗</a></div>

@@ -93,7 +93,13 @@ function toolbar(visual:Element) {
   bar.setAttribute('aria-label','Chart actions · '+chartInfo(visual).title)
   const status=document.createElement('span')
   status.role='status'
+  // The returns article owns both quick downloads and customized embeds.
+  const market=visual.closest('.mr-page')
+  function marketExport(quick:boolean,share=false){
+    document.dispatchEvent(new CustomEvent('tni:market-figure',{detail:{node:visual,quick,share}}))
+  }
   async function run(share:boolean) {
+    if(market){marketExport(!share,share);return}
     if (bar.hasAttribute('aria-busy')) return
     const info=chartInfo(visual)
     bar.setAttribute('aria-label','Chart actions · '+info.title)
@@ -115,6 +121,11 @@ function toolbar(visual:Element) {
     }
   }
   bar.append(status,button('Download PNG',()=>void run(false),'save'),button('Share',()=>void run(true),'share'))
+  if(market){
+    const extra=button('Customize & embed',()=>marketExport(false))
+    extra.classList.add('mp-trigger')
+    bar.append(extra)
+  }
   return bar
 }
 

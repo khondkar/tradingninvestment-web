@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import TableDisclosure from './TableDisclosure'
 import {compareAssets} from '../../research/leveraged-etf/tqqqHub'
 import {selectPairRange} from '../../research/leveraged-etf/uproTqqqComparison'
 import {pct} from './IndexReturnControls'
@@ -39,13 +40,14 @@ export default function PurchaseCalculator<K extends string>({data,keys,link,act
       return <button type="button" key={range} aria-pressed={start===from&&end===through} onClick={()=>{if(controls)choose(range);setStart(from);setEnd(through)}}>{range==='ALL'?'All':range}</button>
     })}</div>
     {result&&primary?<div aria-live="polite">
-      {renderResults?renderResults(result):<div className="tq-scroll" data-tni-chart={symbol==='MMM'?'3M investment · '+dollars(Number(amount))+' from '+result.start+' to '+result.end:undefined}><table className="tq-table">
+      {renderResults?renderResults(result):<TableDisclosure label={symbol+' ending value · '+dollars(primary.value)}>
+      <div className="tq-scroll" data-tni-chart={symbol==='MMM'?'3M investment · '+dollars(Number(amount))+' from '+result.start+' to '+result.end:undefined}><table className="tq-table">
         <caption>From {date(result.start)} through {date(result.end)} · {priceOnly?'Price indexes, excluding dividends':'Distributions reinvested'}</caption>
         <thead><tr><th>Asset</th><th>Ending value</th><th>{priceOnly?'Price return':'Total return'}</th><th>Max drawdown</th></tr></thead>
         <tbody>{result.funds.map(f=><tr key={f.symbol}><th scope="row">{f.symbol}</th><td>{dollars(f.value)}
           <i style={{width:(100*f.value/Math.max(...result.funds.map(v=>v.value)))+'%'}}/></td>
           <td className={tone(f.change)}>{pct(f.change)}</td><td className={tone(f.loss)}>{pct(f.loss)}</td></tr>)}</tbody>
-      </table></div>}
+      </table></div></TableDisclosure>}
       <p className="tq-note">{primary.loss<0?<>At its deepest drawdown in this period, the {symbol} position lost <strong>{dollars(primary.lost)} ({pct(primary.loss)})</strong> from {date(primary.peak)} to {date(primary.low)}. {primary.recovery?'It regained that peak on '+date(primary.recovery)+'.':'It was still below that peak at the end of the period.'}</>:symbol+' had no closing decline over this period.'}</p>
     </div>:<p role="alert">Enter a positive amount and a range with at least two trading days between {date(first)} and {date(through)}.</p>}
     <p className="tq-muted">This calculation uses the first and last available closes inside your date range. {priceOnly?'The indexes exclude dividends, costs and taxes.':'It assumes fractional shares, reinvested distributions and no trading costs or taxes.'} Drawdown measures the largest percentage fall from a closing high within the period.</p>

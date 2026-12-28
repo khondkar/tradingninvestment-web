@@ -1,0 +1,80 @@
+.mr-page .ls-study{container:loss / inline-size;font-variant-numeric:tabular-nums;min-width:0}
+.mr-page .ls-study :is(.ls-meta,.ls-controls,.ls-presets,.ls-select,.ls-actions,.ls-files,.ls-guide,.ls-links){display:flex;align-items:center;gap:12px}
+.mr-page .ls-study :is(.ls-meta,.ls-actions,.ls-links){justify-content:space-between}
+.mr-page .ls-study .ls-meta,.mr-page .ls-study .mr-tag{font:650 15px/1.3 var(--face);color:#365065}
+.mr-page .ls-study .mr-tag{color:#006355;letter-spacing:.02em}
+.mr-page .ls-study #holding-title{font:730 clamp(33px,4.6cqw,52px)/1.1 var(--face);color:#091f32;letter-spacing:-.05em;max-width:none;margin:9px 0 10px}
+.mr-page .ls-study #holding-title span{display:block}
+.ls-answer{color:#005f52;font:665 clamp(18px,2.12cqw,24px)/1.29 var(--face);letter-spacing:-.026em;text-wrap:pretty}
+.mr-page .ls-study .ls-controls{margin:20px 0 16px}
+.mr-page .ls-study .ls-presets{gap:3px;background:#edf3f5;border-radius:13px;padding:4px;margin-right:auto}
+.mr-page .ls-study .ls-presets button{font:680 16px/1.25 var(--face);color:#16344a;letter-spacing:-.01em;background:none;padding:6px clamp(12px,1.8cqw,22px);min-height:39px;border:0;border-radius:10px;white-space:nowrap}
+.mr-page .ls-study .ls-presets button:hover{background:#dce9ed}
+.mr-page .ls-study .ls-presets button[aria-pressed=true]{color:white;background:#006455}
+.mr-page .ls-study .mr-field-label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.mr-page .ls-study .mr-invest-field{width:200px}
+.mr-page .ls-study .mr-amount-box,.mr-page .ls-study .ls-select{border:1px solid #98b7c2;border-radius:10px;height:46px}
+.mr-page .ls-study .ls-select{font:585 15px/1.3 var(--face);color:#375168;padding:0 10px;gap:8px;white-space:nowrap}
+.ls-study .ls-select select{cursor:pointer;border:none;background:white;font:695 16px/1.2 var(--face);height:100%;color:#0a2438;min-width:0}
+.mr-page .ls-study .mr-amount-box[data-wide=true] input{font-size:16px}
+.mr-page .ls-study .ls-figure{margin:0;padding:16px 0 8px;border-top:1px solid #d1dfe7}
+.ls-screen{user-select:none;touch-action:pan-y;cursor:crosshair}
+.ls-screen svg{display:block;width:100%;height:auto;max-width:100%}
+.mr-page .ls-study .ls-guide,.mr-page .ls-study .ls-actions,.mr-page .ls-study .ls-links{color:#375168;font:585 15px/1.35 var(--face);padding:11px 0}
+.mr-page .ls-study .ls-guide{padding-top:4px}
+.ls-guide>span{margin-right:auto}
+.mr-page .ls-study .ls-guide .ls-select{height:41px}
+.mr-page .ls-study .ls-guide .ls-worst{font:670 15px/1.2 var(--face);padding:9px 12px;background:white;color:#005f51;border:1px solid #adcac7;border-radius:9px}
+.mr-page .ls-study .ls-guide .ls-worst:disabled{cursor:default;background:#edf5f4;border-color:transparent;color:#31545d}
+.mr-page .ls-study .ls-actions{border-block:1px solid #d6e3ea}
+.mr-page .ls-study .ls-files{gap:17px;flex-shrink:0}
+.mr-page .ls-study .ls-files>a,.mr-page .ls-study .ls-files>button,.mr-page .ls-study .ls-links a,.mr-page .ls-study .ls-scroll th button{background:none;border:0;color:#005d50;text-decoration:none;font:680 15px/1.25 var(--face);padding:8px 0}
+.mr-page .ls-study .mr-writer{margin:0}
+.mr-page .ls-study .ls-data{margin:0}
+.mr-page .ls-study .ls-data summary{font:660 17px/1.4 var(--face);color:#123753;padding:16px 0;letter-spacing:-.015em}
+.ls-study .ls-scroll{max-height:440px;overflow:auto}
+.mr-page .ls-study .mr-table{margin:0;background:#fff;border-color:#cddfe1}
+.mr-page .ls-study .mr-table :is(th,td){border-color:#dae4eb;white-space:nowrap}
+.mr-page .ls-study .mr-table thead th{position:sticky;top:0;z-index:1}
+.mr-page .ls-study .mr-table tbody tr:last-child{background:white;font-weight:inherit}
+.mr-page .ls-study .mr-table tbody tr[data-selected=true]{background:#e7f7f4}
+.mr-page .ls-study .mr-table tbody td:nth-child(3){color:#1c548c;font-weight:680}
+.mr-page .ls-study .mr-table tbody td:nth-child(4){background:none;color:#972345}
+.mr-page .ls-study .ls-scroll th button{min-width:32px;text-decoration:underline;text-underline-offset:3px}
+@container loss (max-width:835px){
+ .mr-page .ls-study .ls-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mr-page .ls-study .ls-presets{grid-column:1/-1;width:100%}
+ .mr-page .ls-study .ls-presets button{flex:auto;padding:6px 3px}
+ .mr-page .ls-study .mr-invest-field{width:100%}
+ .mr-page .ls-study .ls-select{justify-content:space-between}
+ .mr-page .ls-study .ls-actions{flex-direction:column;gap:8px;align-items:flex-start}
+ .mr-page .ls-study .ls-files{width:100%;justify-content:space-between;gap:8px}
+ .mr-page .ls-study .ls-guide>span{display:none}
+ .mr-page .ls-study .ls-guide{justify-content:space-between}
+}
+@container loss (max-width:650px){
+ .mr-page .ls-study :is(.ls-meta,.mr-tag){font-size:clamp(12px,3.55cqw,14px);gap:6px;letter-spacing:0}
+ .mr-page .ls-study #holding-title{font-size:clamp(27px,8.7cqw,40px);margin:9px 0}
+ .mr-page .ls-study #holding-title span{display:inline}
+ .ls-answer{font-size:clamp(16px,4.58cqw,20px);text-wrap:balance}
+ .mr-page .ls-study .ls-controls{margin:14px 0}
+ .mr-page .ls-study .ls-presets button{font-size:clamp(13px,4.1cqw,16px)}
+ .mr-page .ls-study :is(.mr-amount-box,.ls-select){height:43px;padding:0 7px;gap:4px;font-size:14px}
+ .mr-page .ls-study .ls-figure{padding:13px 0 0}
+ .mr-page .ls-study .ls-guide{gap:5px}
+ .mr-page .ls-study .ls-guide .ls-select{flex:auto}
+ .mr-page .ls-study .ls-guide .ls-worst{font-size:14px;padding:9px 7px;min-height:41px;white-space:nowrap}
+ .mr-page .ls-study .ls-actions,.mr-page .ls-study .ls-files>a,.mr-page .ls-study .ls-files>button,.mr-page .ls-study .ls-links a{font-size:14px}
+ .mr-page .ls-study .mr-writer{gap:6px}
+ .mr-page .ls-study .mr-writer button{padding:8px;font-size:14px}
+ .mr-page .ls-study .ls-data summary{font-size:15px}
+ .mr-page .ls-study .ls-scroll .mr-table{font-size:clamp(12px,3.5cqw,15px)}
+ .mr-page .ls-study .mr-table :is(th,td){padding:7px 3px}
+ .mr-page .ls-study .mr-table thead th{font-size:clamp(12px,3.4cqw,15px)}
+}
+@container loss (max-width:355px){
+ .mr-page .ls-study .mr-writer svg,.mr-page .ls-study .ls-guide .ls-select span{display:none}
+ .mr-page .ls-study .mr-writer button{font-size:13px;padding:8px 6px}
+ .mr-page .ls-study .ls-guide select{width:100%}
+ .mr-page .ls-study .ls-guide .ls-worst,.mr-page .ls-study .ls-select{font-size:13px}
+}

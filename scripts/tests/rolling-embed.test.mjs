@@ -14,9 +14,9 @@ const load = name => vite.ssrLoadModule('/src/research/market-returns/' + name +
 const { embedView, embedInfo } = await load('rollingEmbed')
 const { rollingChart, ytd, ytdYear } = await load('rollingChart')
 const { holdingPeriods, rolling } = await load('math')
-const { complete, date, fullSeries, decadeSeries, pageUrl, quote } = await load('report')
+const { complete, start, end, date, fullSeries, decadeSeries, pageUrl, quote } = await load('report')
 const { rollingSocial } = await load('rollingSocial')
-const { rollingGraphic, defaultRollingGraphic } = await load('rollingGraphic')
+const { rollingGraphic, defaultRollingGraphic, displayDollars } = await load('rollingGraphic')
 const { tniMark, markOnRight } = await load('tniMark')
 
 test('the description leads with nominal and real compound growth while the title uses the arithmetic mean', async () => {
@@ -32,7 +32,7 @@ test('the description leads with nominal and real compound growth while the titl
 
 test('the holding table matches independently compounded full calendar years', async () => {
   const { holdingResults, returnQuestions, pct, nominal, real } = await load('report')
-  assert.deepEqual(holdingResults.map(r => r.years), [...holdingPeriods])
+  assert.deepEqual(holdingResults.map(r => r.years), Array.from({length:30}, (_, i) => i + 1))
   for (const row of holdingResults) {
     const n = row.years
     const rates = complete.slice(n - 1).map((last, i) => {
@@ -54,13 +54,18 @@ test('the holding table matches independently compounded full calendar years', a
   for (const value of [nominal.mean, nominal.cagr, real.cagr]) assert.ok(returnQuestions[0].answer.includes(pct(value)))
 })
 
-test('the chart watermark travels with social images and default and custom downloads', () => {
+test('each social image and chart export includes a single vector logo and credit', () => {
   const history = rollingChart(fullSeries, 'all', 'Latest', true)
   const custom = rollingChart(rolling(complete, 5), 'real_total_return', 'Worst')
   for (const svg of [rollingSocial(), defaultRollingGraphic(), rollingGraphic(custom), rollingGraphic(history)]) {
-    const logo = svg.match(/<g aria-label="TNI"[^>]*opacity="0\.5">(.+?)<\/g>/)
+    const logo = svg.match(/<g aria-label="TNI"[^>]*opacity="1">(.+?)<\/g>/)
     assert.ok(logo)
-    assert.ok(svg.includes(date(quote.date)))
+    assert.equal(svg.match(/aria-label="TNI"/g).length, 1)
+    assert.equal(svg.match(/TradingNInvestment/g).length, 1)
+    if (svg !== rollingSocial()) {
+      assert.ok(svg.includes(date(quote.date)))
+      for (const metric of ytd) assert.ok(svg.includes(metric.text))
+    }
     for (const path of tniMark.paths) assert.ok(logo[1].includes(path.d))
     assert.doesNotMatch(svg, /<image\b/)
   }
@@ -87,24 +92,34 @@ test('embed code opens the same years and return series for each holding period'
   }
 })
 
-test('invalid embed settings fall back to the most recent complete decade', () => {
+test('invalid embed settings fall back to the full history', () => {
   for (const query of ['', '?years=0&start=9999', '?years=12&start=-10&view=bogus']) {
-    assert.deepEqual({ ...embedView(query) }, { period: 10, pick: 'Latest', mode: 'all' })
+    assert.deepEqual({ ...embedView(query) }, { period: 'all', pick: 'Latest', mode: 'all' })
   }
   const page = readFileSync(new URL('../../average-stock-market-return/embed/chart.html', import.meta.url), 'utf8')
   assert.match(page, /content="noindex"/)
   assert.doesNotMatch(page, /sitewide-email|googletagmanager|tni-email-dialog/)
 })
 
-test('the cream social image matches all three headline rates, original paths and dated YTD values', async () => {
+test('the social chart plots one dot per complete year and all three ending balances', () => {
   const svg = rollingSocial()
-  const { coverage, nominal, real, pct } = await load('report')
   assert.match(svg, /width="1200" height="630"/)
-  const chart = rollingChart(decadeSeries, 'all', 'Latest')
-  for (const value of [ytdYear + ' YTD', coverage, '#fbf7ec', pct(nominal.mean), pct(nominal.cagr), pct(real.cagr),
-    ...ytd.flatMap(m => [m.text, m.day]), ...chart.lines.map(m => m.points)]) {
-    assert.ok(svg.includes(value), value)
+  assert.deepEqual([...svg.matchAll(/data-year="(\d+)"/g)].map(m => Number(m[1])).sort(), complete.map(r => r.year))
+  assert.ok(svg.includes(start + '–' + end))
+  assert.ok(!svg.includes(ytdYear + ' YTD'))
+  const chart = rollingChart(fullSeries, 'all', 'Latest', true)
+  assert.equal(chart.comparison.length, 3)
+  for (const metric of chart.comparison) {
+    const { figure, unit } = displayDollars(metric.wealth)
+    for (const value of [figure, unit, metric.title]) assert.ok(svg.includes(value), value)
   }
+})
+
+test('custom investment amounts survive a chart embed round trip', () => {
+  const chart = rollingChart(fullSeries, 'all', 'Latest', true, false, 25000)
+  const { href } = embedInfo(chart)
+  assert.equal(embedView(new URL(href).search).amount, 25000)
+  assert.ok(rollingGraphic(chart).includes('$25,000'))
 })
 
 test('the article card and social preview share the opening chart and its description', async () => {
@@ -113,11 +128,11 @@ test('the article card and social preview share the opening chart and its descri
   const path = new URL(pageUrl).pathname
   const { image, socialImage, socialImageAlt } = publicationSettings[path]
   const card = getPublicationImage(path, path.split('/')[1])
-  assert.equal(card, '/images/social/average-stock-market-return-cream.png')
+  assert.equal(card, '/images/social/average-stock-market-return-donut.png')
   assert.equal(image, card)
   assert.equal(socialImage ?? image, card)
   assert.equal(getPublicationImageAlt(path, card), socialImageAlt)
-  assert.match(socialImageAlt, /dividends.*inflation.*YTD/)
+  assert.match(socialImageAlt, /dot.*price returns.*dividends.*inflation/)
 })
 
 test('overview includes every original observation and shares the selected view', () => {

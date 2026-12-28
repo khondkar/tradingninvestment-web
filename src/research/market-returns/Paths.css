@@ -1,0 +1,38 @@
+.mr-page .vg-summary,.vg-switch,.vg-switch button {display:flex;align-items:center;gap:7px}
+.mr-page .vg-summary {justify-content:space-between;gap:12px;flex-wrap:wrap;margin:23px 0 16px}
+.mr-page .vg-summary .vq-result { margin:0 }
+.mr-page .vg-switch {border-radius:12px;background:#eaf0f3;padding:4px;gap:1px}
+.mr-page .vg-switch button {font:670 15px/1 var(--face);color:#233e55;padding:0 14px;min-height:40px;background:transparent;border:0;border-radius:9px;justify-content:center}
+.mr-page .vg-switch button[aria-pressed=true] {color:white;background:#005d52;box-shadow:0 2px 4px #005c5026}
+.mr-page .vg-switch button[aria-pressed=false]:hover {background:white}
+.mr-page .vq-chart-head {margin:8px 0 1px;padding:12px 0 3px;border-top:1px solid var(--edge)}
+.mr-page .vq-key span:before {border-radius:50%}
+.mr-page .vq-key span+span:before {background:#42659d}
+.vg-path {width:100%;min-width:0}
+.vg-path>svg {display:block; touch-action:pan-y;cursor:crosshair;user-select:none;overflow:visible}
+.mr-page .vg-drawing[data-view=paths] .vq-hist {height:40px;margin:4px 8px 0;border-top:none;background:#eff4f7;border-bottom:0;border-radius:5px}
+.vg-drawing[data-view=paths] .vq-hist:before,.vg-drawing[data-view=paths] :is(.vq-scale,.vq-threshold) {display:none}
+.mr-page .vg-drawing[data-view=paths] .vq-bars i {height:100%!important;box-shadow:inset -1px 0 #fff;background:#b1c7e1;border-radius:1px}
+.mr-page .vg-drawing[data-view=paths] .vq-bars i[data-hit=true]{background:#33a78c}
+.mr-page .vg-drawing[data-view=paths] .vq-cursor {width:8px;transform:translateX(-4px);border-radius:5px;top:-3px;bottom:-3px;background:#0e2c46;border:1.5px solid #fff;box-shadow:0 1px 5px #0e2c4680}
+.mr-page .vg-drawing[data-view=paths] .vq-cursor i {bottom:50%!important;border:0;background:white;box-shadow:none;left:50%;width:2px;height:13px;border-radius:2px}
+.mr-page .vg-drawing[data-view=paths] .vq-ticks {margin-left:7px;margin-top:5px;font-size:14px}
+.mr-page .vg-drawing[data-view=years] {padding-top:21px}
+.mr-page .vq-pick b {color:#102f49}
+@container questions (max-width:920px){
+  .mr-page .vg-summary {margin-top:15px;gap:13px}
+  .mr-page .vg-switch {width:100%}
+  .mr-page .vg-switch button {flex:1;padding:0 4px}
+}
+@container questions (max-width:540px) {
+ .mr-page .vg-summary {margin:15px 0 7px}
+ .mr-page .vq-chart-head {border-top:0;padding:4px 0 0;margin:3px 0}
+ .mr-page .vq-pick {padding-top:3px;gap:4px}
+ .mr-page .vg-drawing[data-view=paths] .vq-hist {height:30px}
+ .mr-page .vg-drawing[data-view=paths] .vq-bars i {box-shadow:inset -.36px 0 #fff}
+ .mr-page .vg-drawing[data-view=paths] .vq-ticks {font-size:12px}
+ .mr-page .vg-drawing[data-view=paths] .vq-cursor {width:10px;transform:translateX(-5px)}
+ .mr-page .vq-key {justify-content:space-between;font-size:13.5px}
+ .mr-page .vg-summary .vq-result {font-size:15px}
+ .mr-page .vg-summary .vq-result strong {font-size:40px}
+}

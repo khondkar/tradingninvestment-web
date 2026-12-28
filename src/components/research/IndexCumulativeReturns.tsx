@@ -64,6 +64,10 @@ export default function IndexCumulativeReturns({ market = false }: { market?: bo
       ? <a className="tni-index-png-link" href="/images/social/index-cumulative-returns-2026-11-13.png" download="TNI-index-cumulative-returns-2019-12-31-to-2026-11-13.png">Download chart PNG</a>
       : <button type="button" disabled={exporting} onClick={() => exportChart(false)}>{exporting ? 'Preparing PNG…' : 'Download chart PNG'}</button>}
       {market && <button type="button" disabled={exporting} onClick={() => exportChart(true)}>Share</button>}
+      {market&&<button type="button" className="mp-trigger" onClick={e=>{
+        const node=e.currentTarget.closest('#index-cumulative-comparison')
+        if(node)document.dispatchEvent(new CustomEvent('tni:market-figure',{detail:{node,quick:false}}))
+      }}>Customize &amp; embed</button>}
     </div>
     {downloadError && <p role="alert">The PNG could not be created. Please try again.</p>}
     <details><summary>Data and calculation</summary><p>For each month, we use the last trading date shared by all three indexes. We divide each closing level by its starting level, subtract one and express the result as a percentage.</p>

@@ -1,24 +1,29 @@
+import { defaultAmount, parseAmount } from './amount'
 import { holdingPeriods } from './math'
 import { complete, pageUrl, start } from './report'
 import { metrics, type Mode, type RollingChart, type Selection } from './rollingChart'
+
+export const defaultPeriod = 'all' as const
 
 export type ChartView = {
   period: number | 'all'
   mode: Mode
   pick: Selection
+  amount?: number
   barsView?: boolean
 }
 
 export function embedView(query: string): ChartView {
   const params = new URLSearchParams(query)
   const value = params.get('years')
-  const period = value === 'all' ? 'all' : holdingPeriods.find(n => String(n) === value) ?? 10
+  const period = holdingPeriods.find(n => String(n) === value) ?? defaultPeriod
   const mode = metrics.find(m => m.key === params.get('view'))?.key ?? 'all'
   const year = Number(params.get(period === 'all' ? 'end' : 'start'))
   const latest = complete.length - (period === 'all' ? 1 : period)
   const index = year - start
   const view = params.get('plot') === 'bars' ? { barsView: true } : {}
-  return { period, mode, ...view, pick: Number.isInteger(index) && index >= 0 && index < latest ? index : 'Latest' }
+  const amount = parseAmount(params.get('amount') ?? '')
+  return { period, mode, ...view, ...(amount === null ? {} : {amount}), pick: Number.isInteger(index) && index >= 0 && index < latest ? index : 'Latest' }
 }
 
 export function embedInfo(chart: RollingChart) {
@@ -26,6 +31,7 @@ export function embedInfo(chart: RollingChart) {
   url.searchParams.set('years', chart.full ? 'all' : String(chart.length))
   url.searchParams.set(chart.full ? 'end' : 'start', String(chart.yearAt(chart.index)))
   if (chart.mode !== 'all') url.searchParams.set('view', chart.mode)
+  if (chart.amount !== defaultAmount) url.searchParams.set('amount', String(chart.amount))
   if (chart.barsView) url.searchParams.set('plot', 'bars')
   const title = 'U.S. stock market returns, ' + chart.label(chart.index) + ' | TradingNInvestment'
   const src = url.href.replaceAll('&', '&amp;')

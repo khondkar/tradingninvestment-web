@@ -9,7 +9,7 @@ const captions:Record<string,string> = {
   compare:'Compare',risk:'Risk',video:'Dividends',fundamentals:'Fundamentals',drawdown:'Drawdown',recovery:'Recovery'
 }
 const group=(tab:string)=>tab.endsWith('-return')?'returns':tab==='calculator'?'risk':tab
-const hints:Record<string,string>={
+const defaultHints:Record<string,string>={
   holdings:'Companies · Portfolio weights',
   returns:'Calculator · Price · Total · Real',
   'strategy-lab':'Backtest · Optimizer · Monte Carlo',
@@ -21,6 +21,19 @@ const hints:Record<string,string>={
   drawdown:'Declines from previous peaks',
   recovery:'Recovery dates · Time to break even'
 }
+const paths:Record<string,string>={
+ returns:'M3 4v16h18M6 15l5-5 3 3 7-8m-5 0h5v5',
+ holdings:'M10 3a9 9 0 1 0 11 11H10zM14 3v7h7a9 9 0 0 0-7-7Z',
+ compare:'M5 19V9m0 10H3V9h4v10H5Zm7 0h-2V4h4v15h-2Zm7 0h-2v-6h4v6h-2Z',
+ risk:'m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5zM8.5 11.5l2.4 2.4 4.6-5',
+ 'strategy-lab':'M8.5 3H16M10 3v6l-6 10q-1.1 2 1.6 2h12.8q2.7 0 1.6-2L14 9V3M7.5 14H16.5',
+ 'trading-lab':'M5 3v4M5 15v4M3 7h4v8H3ZM12 6v5m0 7v3m-2-10h4v7h-4ZM19 2v3m0 8v4m-2-12h4v8h-4Z',
+ all:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
+}
+function Mark({name}:{name:string}){
+ return <svg className="nm-glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>
+}
+
 function ordinary(event:MouseEvent){
   return !event.altKey&&!event.metaKey&&!event.shiftKey&&!event.ctrlKey&&event.button===0
 }
@@ -28,9 +41,17 @@ function ordinary(event:MouseEvent){
 export default function ResearchMenu({active,children,label,navProps,crashYear}:{
  active:string,children:ReactNode,label:string,navProps:HTMLAttributes<HTMLElement>,crashYear?:string
 }){
+ const market=label==='SP500 research'
+ const hints:Record<string,string>=market?{...defaultHints,
+   holdings:'Stocks · Sector breakdown',
+   returns:'Price · Total · Real returns',
+   compare:'S&P 500 · Dow · Nasdaq',
+   video:'Reinvested dividends · Added value',
+   fundamentals:'SPY fund data · Valuation',
+ }:defaultHints
  const root=useRef<HTMLElement>(null)
  const button=useRef<HTMLButtonElement>(null)
- const [compact,setCompact]=useState(()=>window.innerWidth<=760)
+ const [compact,setCompact]=useState(()=>typeof window !== 'undefined' && window.innerWidth<=760)
  const [mode,setMode]=useState<'closed'|'hover'|'pinned'>('closed')
  const open=mode!=='closed'
  const [hovered,hover]=useState('')
@@ -63,10 +84,10 @@ export default function ResearchMenu({active,children,label,navProps,crashYear}:
  const menuId=useId()
  const items=new Map<string,any>()
  for(const child of Children.toArray(children) as ReactElement<any>[]){
-    const key=child.props.href.replace(/^#qqq-/,'')
+    const key=child.props.href.replace(market ? /^#sp500-/ : /^#qqq-/,'')
     items.set(group(key),child.props)
  }
- const visible=compact?phone:desktop
+ const visible=compact?(market?['holdings','returns','compare']:phone):desktop
  const insideMore=!visible.includes(group(active))
  useLayoutEffect(()=>{
    const media=matchMedia('(max-width:760px)')
@@ -175,7 +196,7 @@ export default function ResearchMenu({active,children,label,navProps,crashYear}:
       {secondary?<><span className="qn-item-name">{captions[id]}</span>
         <span id={menuId+'-'+id} className="qn-item-hint">{hints[id]}</span>
         <span className="qn-tick" aria-hidden="true">{selected?'✓':'›'}</span>
-      </>:captions[id]}
+      </>:market?<><Mark name={id}/>{captions[id]}</>:captions[id]}
     </a>
  }
  function jump(event:MouseEvent<HTMLAnchorElement>){
@@ -219,12 +240,21 @@ export default function ResearchMenu({active,children,label,navProps,crashYear}:
       <div className="qn-grid qn-directory">{directory.map(id=>link(id,true))}</div>
       <div className="qn-extra">Quick links</div>
       <div className="qn-grid qn-sub">
+        {market ? <>
+          <a href="#rolling-returns" onClick={jump}>Investment calculator</a>
+          <a href="#sp500-chart-data" onClick={jump}>Historical returns</a>
+          <a href="#rolling-loss-history" onClick={jump}>Risk of a loss</a>
+          <a href="#stock-market-returns-by-year" onClick={jump}>Annual data</a>
+          <a href="#dividends-and-compounding" onClick={jump}>Dividend growth</a>
+          <a href="#methodology-sources-verification" onClick={jump}>Sources and methods</a>
+        </> : <>
         <a href={items.get('returns')?.href} onClick={jump}>Investment calculator</a>
         <a href="#qqq-recovery-study" onClick={jump}>{crashYear} crash study</a>
         <a href="#qqq-custom-backtest" onClick={jump}>Portfolio backtest</a>
         <a href="#qqq-monte-carlo" onClick={jump}>Monte Carlo</a>
         <a href="#qqq-chart-data" onClick={jump}>Chart data</a>
         <a href="#related-research" onClick={jump}>Related research</a>
+        </>}
       </div>
     </div>
  </nav>

@@ -1,4 +1,5 @@
 import ChartEmbedAction from './ChartEmbedAction'
+import TableDisclosure from './TableDisclosure'
 import { useState, type ReactNode } from 'react'
 import { StatCard } from '../../research/annual-returns/pageShared'
 
@@ -80,11 +81,13 @@ export function IndexDrawdown({risk, prefix, name, shortName, basis, downloads}:
       <StatCard label="Current drawdown" value={percent(risk.currentDrawdown)} detail={'As of the ' + date(risk.through) + ' close'} />
       <StatCard label="Latest closing high" value={closingPrice(prefix, risk.peakClose)} detail={date(risk.peakDate)} />
     </div>
-    <h3>{ranked.length>=5?'Five deepest declines':'Declines of 10% or more and open declines'} since {since}</h3>
-    <div className="dow-adjust-table"><table><caption>Ranked by the percentage lost between a closing peak and its lowest subsequent close.</caption>
-      <thead><tr><th scope="col">Peak</th><th scope="col">Trough</th><th scope="col">Drawdown</th><th scope="col">Peak to trough</th></tr></thead>
-      <tbody>{ranked.slice(0, 5).map(e => <tr key={e.peak}><th scope="row">{date(e.peak)}</th><td>{date(e.trough)}</td>
-        <td>{percent(e.loss)}</td><td>{duration(days(e.peak, e.trough))}</td></tr>)}</tbody></table></div>
+    <TableDisclosure label="Drawdown dates and losses">
+      <h3>{ranked.length>=5?'Five deepest declines':'Declines of 10% or more and open declines'} since {since}</h3>
+      <div className="dow-adjust-table"><table><caption>Ranked by the percentage lost between a closing peak and its lowest subsequent close.</caption>
+        <thead><tr><th scope="col">Peak</th><th scope="col">Trough</th><th scope="col">Drawdown</th><th scope="col">Peak to trough</th></tr></thead>
+        <tbody>{ranked.slice(0, 5).map(e => <tr key={e.peak}><th scope="row">{date(e.peak)}</th><td>{date(e.trough)}</td>
+          <td>{percent(e.loss)}</td><td>{duration(days(e.peak, e.trough))}</td></tr>)}</tbody></table></div>
+    </TableDisclosure>
     {basis}
   </section>
 }
@@ -111,12 +114,14 @@ export function IndexRecovery({risk, prefix, shortName, basis, downloads}: Props
       <StatCard label={e.recovery ? 'Trough to recovery' : 'Since the trough'} value={duration(days(e.trough, end))} detail={e.recovery ? 'Recovered ' + date(end) : 'Ongoing through ' + date(end)} />
       <StatCard label={e.recovery ? 'Total time to recover' : 'Time below peak so far'} value={duration(days(e.peak, end))} detail={date(e.peak) + ' to ' + date(end)} />
     </div>
-    <div className="dow-adjust-table"><table><caption>{isIndex(prefix) ? 'Closing index levels' : 'Split-adjusted closing prices'} for the selected decline</caption>
-      <thead><tr><th scope="col">Milestone</th><th scope="col">Date</th><th scope="col">{shortName} close</th></tr></thead>
-      <tbody><tr><th scope="row">Peak</th><td>{date(e.peak)}</td><td>{closingPrice(prefix, e.peakClose)}</td></tr>
-        <tr><th scope="row">Trough</th><td>{date(e.trough)}</td><td>{closingPrice(prefix, e.troughClose)}</td></tr>
-        <tr><th scope="row">{e.recovery ? 'First recovery' : 'Latest close · ongoing'}</th><td>{date(end)}</td><td>{closingPrice(prefix, e.recoveryClose ?? risk.currentClose)}</td></tr></tbody>
-    </table></div>
+    <TableDisclosure label="Recovery dates and closing levels">
+      <div className="dow-adjust-table"><table><caption>{isIndex(prefix) ? 'Closing index levels' : 'Split-adjusted closing prices'} for the selected decline</caption>
+        <thead><tr><th scope="col">Milestone</th><th scope="col">Date</th><th scope="col">{shortName} close</th></tr></thead>
+        <tbody><tr><th scope="row">Peak</th><td>{date(e.peak)}</td><td>{closingPrice(prefix, e.peakClose)}</td></tr>
+          <tr><th scope="row">Trough</th><td>{date(e.trough)}</td><td>{closingPrice(prefix, e.troughClose)}</td></tr>
+          <tr><th scope="row">{e.recovery ? 'First recovery' : 'Latest close · ongoing'}</th><td>{date(end)}</td><td>{closingPrice(prefix, e.recoveryClose ?? risk.currentClose)}</td></tr></tbody>
+      </table></div>
+    </TableDisclosure>
     <p className="dow-adjust-note">The selector includes declines of at least 10% and any open decline. A rebound below the previous peak stays within the same episode.</p>
     {basis}
   </section>

@@ -1,4 +1,5 @@
 import { line, scaleLinear } from 'd3'
+import { chartFooterSvg } from '../../research/market-returns/tniMark'
 
 export const shareIndexes = [
   { name: 'S&P 500', color: '#ae2033' },
@@ -35,12 +36,12 @@ export function indexReturnCard(dates: string[], returns: number[][], market = f
   }).join('')
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700">
     <rect width="1200" height="630" fill="${paper}"/>
-    ${text(38, 38, 'TNI INDEX RESEARCH', 20, '#1457a1')}
+    ${text(38, 38, market ? 'U.S. STOCK INDEXES' : 'TNI INDEX RESEARCH', 20, '#1457a1')}
     ${text(1162, 38, dates[0] + ' to ' + dates[end], 18, '#10233f', 'end')}
     ${text(38, 92, 'S&P 500, Dow and Nasdaq cumulative returns', 42)}
     ${panels}<rect x="104" y="250" width="1036" height="247" fill="${market ? paper : tile}"/>${grid}${traces}${ticks}
     ${text(38, 572, 'Monthly closes · Each index starts at 0% · Dividends excluded', 19)}
-    ${text(38, 608, market ? 'tradingninvestment.com/average-stock-market-return/' : 'tradingninvestment.com/sp-500-returns/', 20, '#1457a1')}
+    ${market ? '<rect y="586" width="1200" height="44" fill="#fff"/>'+chartFooterSvg(38,1162,586,44,.76) : text(38,608,'tradingninvestment.com/sp-500-returns/',20,'#1457a1')}
   </svg>`
 }
 

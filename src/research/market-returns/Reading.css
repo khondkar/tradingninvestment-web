@@ -1,0 +1,178 @@
+.mr-page:not(.mr-frame) {
+  --face:-apple-system,BlinkMacSystemFont,"Instrument Sans","Segoe UI Variable","Segoe UI",sans-serif;
+  --ink:#081d30; --sea:#005e52; --muted:#354f65; --edge:#d2dfe6;
+  color:var(--ink); font:510 18px/1.54 var(--face); padding-top:8px;
+}
+.site:has(.mr-sections) { background:white; overflow-x:clip }
+.mr-page .mr-study [id] { scroll-margin-top:72px }
+.mr-page .mr-sections {
+  display:flex; position:sticky; top:0; z-index:25; justify-content:flex-start; align-items:center; gap:clamp(20px,3.6vw,56px);
+  background:white; box-shadow:0 -4px 0 white; margin:0 0 26px; border-bottom:1px solid var(--edge); font-size:16px;
+}
+.mr-page .mr-sections details { padding:0; border:0; margin:0 auto 0 0 }
+.mr-page .mr-sections :is(a,summary),.mr-page .mr-sections details[open] summary {
+  font-weight:690; color:var(--ink); min-height:51px; margin:0; display:flex; align-items:center; gap:7px;
+  text-decoration:none; letter-spacing:-.016em; white-space:nowrap;
+}
+.mr-page .mr-sections summary::-webkit-details-marker { display:none }
+.mr-page .mr-sections summary::marker { content:'' }
+.mr-page .mr-sections a:last-child { color:var(--sea) }
+.mr-page .mr-sections details div {
+  position:absolute; top:100%; left:0; width:min(360px,100%); background:#fff; border:1px solid var(--edge);
+  border-radius:0 0 16px 16px; box-shadow:0 16px 28px #09294322; padding:7px; max-height:76dvh; overflow:auto;
+}
+.mr-page .mr-sections details a { padding:4px 10px; min-height:44px; white-space:normal; font-size:15px; border-radius:8px }
+.mr-page .mr-sections :is(a,summary):hover { text-decoration:underline; color:var(--sea) }
+.mr-page .mr-sections details a:hover { background:#e9f6f2 }
+.mr-page .mr-market .tq-board { scroll-margin-top:60px }
+.mr-page #board .qn-tools { top:51px }
+.mr-page .mr-head h1, .mr-page .mr-section h2 {
+  color:var(--ink); font:700 clamp(38px,3.9vw,52px)/1.09 var(--face); letter-spacing:-.036em;
+  text-wrap:balance; word-spacing:.025em; max-width:1000px;
+}
+.mr-page .mr-head h1 { font-size:clamp(36px,3.7vw,50px); margin:9px 0 10px }
+.mr-page .mr-head h1 span { font-size:.88em; color:var(--sea) }
+.mr-page .mr-byline { color:var(--muted); font-size:15px; font-weight:590 }
+.mr-page .mr-head > p {
+  padding:16px 19px; max-width:none; color:#0e283c; font:530 clamp(17px,1.52vw,20px)/1.46 var(--face);
+  background:#f2f7f8; border-left:4px solid #007664; border-radius:0 14px 14px 0; margin-bottom:16px;
+}
+.mr-page .mr-head > p strong { color:var(--ink); font-weight:700 }
+.mr-page .mr-close { font-family:var(--face); background:#fff; border:1px solid var(--edge); border-radius:14px; color:var(--muted) }
+.mr-page .mr-close a { font-family:var(--face); font-weight:700; letter-spacing:-.02em }
+.mr-page .mr-section { margin-top:clamp(52px,5vw,76px); padding-top:32px }
+.mr-page .mr-section h2 { margin:8px 0 22px }
+.mr-page .mr-section h3 { font:700 clamp(23px,2.4vw,30px)/1.18 var(--face); color:var(--ink); letter-spacing:-.024em }
+.mr-page .mr-section .mr-tag { font:700 15px/1.3 var(--face); letter-spacing:.06em; color:var(--sea) }
+.mr-page .mr-section > p,.mr-page :is(.mr-example p,.mr-sources dd,.mr-section details p) {
+  font:510 18px/1.58 var(--face); color:#20384c; max-width:74ch; letter-spacing:-.006em;
+}
+.mr-page .mr-section .mr-note { color:var(--muted); font:545 15px/1.5 var(--face) }
+.mr-page .mr-section .mr-table { font-family:var(--face); font-weight:570; font-variant-numeric:tabular-nums }
+.mr-page .mr-section .mr-table th { font-weight:700 }
+.mr-page .mr-section .mr-table thead th { color:var(--ink); background:#eef5f6 }
+.mr-page .mr-section .mr-table small { color:var(--muted); font-weight:565 }
+.mr-page #board :is(.tq-heading h2,.tq-content > h2) { font:700 clamp(25px,2.6vw,36px)/1.14 var(--face); letter-spacing:-.032em }
+.mr-page #board .tq-content :is(p,.tq-muted) { font:540 16px/1.5 var(--face); color:#263f54 }
+.mr-page #board .tq-content .tq-table { font-family:var(--face); font-weight:560 }
+.mr-page #board .tq-content .tq-heading { flex-wrap:wrap; gap:8px }
+.mr-page:not(.mr-frame) .mr-roll {
+  --paper:#fff; --rule:#cfdee5; --card:white; color:var(--ink); background:white;
+  font-family:var(--face); border-radius:18px; border-color:#cddce5; box-shadow:0 4px 18px #092c4510;
+}
+.mr-page:not(.mr-frame) .mr-intro h2 {
+  font:700 clamp(30px,3.2vw,44px)/1.1 var(--face); letter-spacing:-.035em; text-wrap:pretty
+}
+.mr-page:not(.mr-frame) .mr-roll :is(.mr-segments,.mr-style) { background:#edf2f6 }
+.mr-page:not(.mr-frame) .mr-roll .mr-brand { font-size:15px; font-weight:700; color:#0b243b }
+.mr-page:not(.mr-frame) .mr-brand span { font-size:15px; letter-spacing:.01em; text-transform:none }
+.mr-page:not(.mr-frame) .mr-brand b { font-weight:700 }
+.mr-page:not(.mr-frame) .mr-roll .mr-field-label { color:#102941; font-size:15px; font-weight:700 }
+.mr-page:not(.mr-frame) .mr-roll .mr-stepper { border-color:#b6cad4 }
+.mr-page:not(.mr-frame) .mr-roll .mr-metrics strong { font:700 clamp(26px,2.5vw,35px)/1.1 var(--face); letter-spacing:-.035em }
+.mr-page:not(.mr-frame) .mr-roll .mr-metrics small { font-size:14px; color:#364e61 }
+.mr-page:not(.mr-frame) .mr-roll .mr-metrics b { font-weight:700 }
+.mr-page:not(.mr-frame) .mr-guide { font:700 20px/1.2 var(--face); letter-spacing:-.025em }
+.mr-page:not(.mr-frame) .mr-tick { background:#e0e8ee }
+.mr-page:not(.mr-frame) .mr-tick[data-zero=true] { background:#90a5b5 }
+.mr-page:not(.mr-frame) .mr-plot { color:#294258; font:600 13px/1.25 var(--face) }
+.mr-page:not(.mr-frame) .mr-dividend-path { background:#e9f6f2 }
+.mr-page:not(.mr-frame) .mr-roll .mr-highlight { color:#233e50 }
+.mr-page:not(.mr-frame) .mr-roll :is(.mr-extremes small,.mr-dividend-path small,.mr-amount-box) { font-weight:600 }
+.mr-page:not(.mr-frame) .mr-roll .mr-amount-box { font-weight:700 }
+.mr-balance-title { display:none }
+.mr-page .mr-archive-end a,.mr-page .mr-downloads a { color:var(--sea) }
+@media (max-width:760px) {
+  .mr-page:not(.mr-frame) { font-size:17px; padding-top:0 }
+  .mr-page .mr-sections { gap:0; justify-content:space-between; font-size:clamp(13px,3.78vw,16px); margin:0 0 18px }
+  .mr-page .mr-sections details { margin:0 }
+  .mr-page .mr-sections :is(a,summary),.mr-page .mr-sections details[open] summary { min-height:46px; gap:4px }
+  .mr-page .mr-sections > a[href="#return-research"] { display:none }
+  .mr-page #board .qn-tools { top:46px }
+  .mr-page .mr-study [id] { scroll-margin-top:56px }
+  .mr-page .mr-head h1 { font-size:clamp(28px,8.2vw,38px); line-height:1.085; text-wrap:pretty }
+  .mr-page .mr-head h1 span { font-size:.82em; margin-top:6px }
+  .mr-page .mr-byline { display:grid; grid-template-columns:1fr auto; gap:1px 4px; font-size:13px }
+  .mr-page .mr-byline .tni-research-share { grid-area:1/2/3/3; height:40px }
+  .mr-page .mr-head > p { font-size:16px; padding:11px 12px; letter-spacing:-.014em }
+  .mr-page .mr-close { padding:9px 11px; color:#294458; font-weight:590 }
+  .mr-page .mr-head .mr-asof { font-size:13px; color:var(--muted) }
+  .mr-page .mr-head { margin-bottom:16px }
+  .mr-page .mr-section { margin-top:46px; padding-top:25px }
+  .mr-page .mr-section h2 { font-size:clamp(28px,8.55vw,42px); line-height:1.12; margin:8px 0 14px }
+  .mr-page .mr-section .mr-tag { font-size:13px }
+  .mr-page .mr-section > p,.mr-page :is(.mr-example p,.mr-sources dd,.mr-section details p) { font-size:17px; line-height:1.49 }
+  .mr-page .mr-section .mr-note { font-size:14px }
+  .mr-page .mr-section .mr-panel .mr-segments button { min-height:43px; font-size:14px; font-weight:670 }
+  .mr-page .mr-panel .mr-presets button,.mr-page #board .mr-presets button { min-height:40px; padding-inline:6px; flex:auto; font-size:14px }
+  .mr-page #board .tq-content :is(p,.tq-muted) { font-size:15px }
+  .mr-page:not(.mr-frame) .mr-roll { border-radius:16px; padding:14px; margin-inline:-5px }
+  .mr-page:not(.mr-frame) .mr-roll .mr-brand { font-size:13px; padding-bottom:11px }
+  .mr-page:not(.mr-frame) .mr-brand span { font-size:13px; letter-spacing:-.018em }
+  .mr-page:not(.mr-frame) .mr-intro { margin:16px 0; align-items:start; position:relative; display:block }
+  .mr-page:not(.mr-frame) .mr-intro h2 { font-size:clamp(24px,7.05vw,35px); text-wrap:balance; line-height:1.13; max-width:calc(100% - 53px) }
+  .mr-page:not(.mr-frame) .mr-intro .mr-reset { position:absolute; right:0; top:0; font-size:14px; gap:3px; color:#005a50 }
+  .mr-page:not(.mr-frame) .mr-intro .mr-reset:disabled { color:#455e72 }
+  .mr-page:not(.mr-frame) .mr-roll .mr-field-label { font-size:clamp(12px,3.63vw,15px) }
+  .mr-page:not(.mr-frame) .mr-choices { gap:10px 9px }
+  .mr-page:not(.mr-frame) .mr-roll .mr-segments button { font-size:clamp(13px,3.75vw,16px); min-height:42px }
+  .mr-page:not(.mr-frame) .mr-guide { font-size:16px; text-wrap:pretty; max-width:55% }
+  .mr-page:not(.mr-frame) .mr-roll .mr-style button { min-height:40px; font-size:14px }
+  .mr-page:not(.mr-frame) .mr-roll .mr-caption { margin:0; min-height:0; justify-content:flex-start }
+  .mr-page:not(.mr-frame) .mr-caption .mr-tip { display:none }
+  .mr-page:not(.mr-frame) .mr-caption button { min-height:40px; font-size:14px }
+  .mr-page:not(.mr-frame) .mr-balance-title,.mr-page:not(.mr-frame) .mr-roll .mr-metrics button {
+    display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1.05fr) minmax(0,.86fr);
+    gap:0 3px; text-align:right; align-items:center; padding:8px 9px;
+  }
+  .mr-page:not(.mr-frame) .mr-roll .mr-balance-title { color:#304b62; font-size:13px; font-weight:650; margin-top:8px }
+  .mr-page:not(.mr-frame) .mr-balance-title span:first-child { text-align:left }
+  .mr-page:not(.mr-frame) .mr-roll .mr-metrics { display:grid; grid-template-columns:1fr; border:1px solid #cfdee5; border-radius:12px; gap:0; overflow:hidden }
+  .mr-page:not(.mr-frame) .mr-roll .mr-metrics button { grid-template-rows:auto auto; min-height:58px; border:0; border-radius:0; outline-offset:-3px }
+  .mr-page:not(.mr-frame) .mr-roll .mr-metrics button+button { border-top:1px solid #dce5eb }
+  .mr-page:not(.mr-frame) .mr-roll .mr-metrics button[aria-pressed=true] { box-shadow:inset 4px 0 var(--accent) }
+  .mr-page:not(.mr-frame) .mr-roll .mr-metrics span { grid-area:1/1; text-align:left; font-size:clamp(14px,4vw,17px); font-weight:700 }
+  .mr-page:not(.mr-frame) .mr-roll .mr-metrics span::before { width:8px; height:8px; margin-right:5px }
+  .mr-page:not(.mr-frame) .mr-roll .mr-metrics strong { grid-area:1/2/3/3; font-size:clamp(16px,4.94vw,22px); justify-self:end }
+  .mr-page:not(.mr-frame) .mr-roll .mr-metrics b { grid-area:1/3/3/4; justify-self:end; font-size:clamp(14px,4.1vw,18px); white-space:nowrap }
+  .mr-page:not(.mr-frame) .mr-roll .mr-metrics em { display:none }
+  .mr-page:not(.mr-frame) .mr-roll .mr-metrics small { grid-area:2/1; font-size:clamp(11.5px,3.25vw,14px); color:#29455a; text-align:left; display:block; min-height:0; margin-top:3px; line-height:1.2 }
+  .mr-page:not(.mr-frame) .mr-roll .mr-extremes button { padding:9px 1px; font-size:14px }
+  .mr-page:not(.mr-frame) .mr-roll .mr-extremes small { font-size:13px }
+  .mr-page:not(.mr-frame) .mr-roll .mr-export > :is(button,a) { font-size:14px; min-height:44px }
+  .mr-page:not(.mr-frame) .mr-roll .mr-help summary { font-size:14px }
+  .mr-page:not(.mr-frame) .mr-plot { font-size:12px }
+}
+@media(max-width:360px) {
+  .mr-page .mr-sections summary svg { width:14px }
+  .mr-page:not(.mr-frame) .mr-roll { padding:12px 9px }
+  .mr-page:not(.mr-frame) .mr-intro h2 { font-size:clamp(21px,6.8vw,24px) }
+  .mr-page:not(.mr-frame) .mr-roll .mr-brand,.mr-page:not(.mr-frame) .mr-brand span { font-size:12px }
+  .mr-page:not(.mr-frame) .mr-roll .mr-metrics button,.mr-page:not(.mr-frame) .mr-roll .mr-balance-title { padding-inline:6px }
+}
+.mr-page .mr-head h1 span,.mr-page:not(.mr-frame) .mr-intro h2 { word-spacing:.032em }
+.mr-page .mr-section .tni-period-slider { background:#f5f9fa; border-color:#d6e3e8; padding:14px; border-radius:13px }
+.mr-page .mr-section .tni-period-slider__heading { margin-bottom:6px }
+.mr-page .mr-section .tni-period-slider__eyebrow,
+.mr-page .mr-section .tni-period-slider__arrow { color:var(--sea) }
+.mr-page .mr-section .tni-period-slider__selection { background:#00695c; box-shadow:none }
+.mr-page .mr-section .tni-period-slider__input::-webkit-slider-thumb { background:#00695c; box-shadow:0 0 0 1px #91bcb4,0 2px 5px #062c3626 }
+.mr-page .mr-section .tni-period-slider__input::-moz-range-thumb { background:#00695c; box-shadow:0 0 0 1px #91bcb4,0 2px 5px #062c3626 }
+.mr-page .mr-section .tni-period-slider__track { height:10px; box-shadow:none }
+.mr-page .mr-section .tni-period-slider__bubble { display:none }
+.mr-page .mr-section .tni-period-slider__heading strong { color:var(--ink); font-size:20px }
+.mr-page .mr-section .tni-period-slider__bounds,.mr-page .mr-section .tni-period-slider__selects label > span,.mr-page .mr-section .tni-period-slider__hint { color:var(--muted); font-size:13px }
+.mr-page .mr-section .tni-period-slider__selects select { font-family:var(--face); font-size:16px }
+@media(max-width:760px){
+  .mr-page .mr-section .mr-panel .mr-segments { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:3px }
+  .mr-page .mr-section .mr-panel .mr-segments button { white-space:normal; line-height:1.2; padding:5px }
+  .mr-page .mr-panel .mr-presets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
+  .mr-page .mr-panel .mr-presets span { grid-column:1/-1; font-size:15px; font-weight:650 }
+  .mr-page .mr-section .mr-panel .mr-presets button { min-height:44px; padding:0; font-size:15px; font-weight:650 }
+  .mr-page .mr-section .tni-period-slider__input { height:100% }
+  .mr-page .mr-section .tni-period-slider__selects { gap:6px }
+  .mr-page .mr-section .tni-period-slider__selects select { min-width:0; padding:5px }
+  .mr-page .mr-section .mr-facts { font-size:14px; row-gap:15px }
+  .mr-page .mr-section .mr-facts b { font-size:18px }
+  .mr-page:not(.mr-frame) .mr-roll .mr-metrics button { cursor:pointer }
+}

@@ -1,3 +1,4 @@
+import { holdingStudies } from './market-holding-studies.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -64,6 +65,8 @@ try {
     .filter(item => item.categories.includes('etf') && item.symbol.startsWith('XL'))
     .map(({symbol, path, title}) => ({symbol, path, title}))
   fs.writeFileSync(path.join(path.dirname(target), 'holding-studies.json'), JSON.stringify({stocks, sectorFunds}, null, 2) + '\n')
+  const { peers } = await vite.ssrLoadModule('/src/research/annual-returns/qqqmStudy.ts')
+  fs.writeFileSync(path.join(path.dirname(target), 'market-studies.json'), JSON.stringify(holdingStudies(researchItems, peers), null, 2) + '\n')
   // The homepage needs only these links. Keep the full catalog in search and article chunks.
   const featuredPaths = new Set(JSON.parse(fs.readFileSync(
     path.join(root, 'src/components/home/featuredArticles.json'), 'utf8'

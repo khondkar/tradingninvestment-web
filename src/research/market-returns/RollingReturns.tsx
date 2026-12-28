@@ -1,12 +1,18 @@
+import { WriterButtons } from './WriterTools'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { InvestmentField, useInvestment } from './Investment'
+import { amountLabel, defaultAmount } from './amount'
 import { holdingPeriods, rolling } from './math'
 import { complete, coverage, date, decadeSeries, end, fullSeries, historyCsv, pct, quote, rollingFile, start } from './report'
 import { colors, rollingChart, ytd, ytdYear, type Mode, type Selection, type Shortcut } from './rollingChart'
 import EmbedReturns from './EmbedReturns'
-import { embedInfo, embedView, type ChartView } from './rollingEmbed'
+import { defaultPeriod, embedInfo, embedView, type ChartView } from './rollingEmbed'
 import DividendPath from './DividendPath'
+import ReturnStory from './ReturnStory'
 import { chartImage, downloadChart } from './rollingGraphic'
 import { tniMark } from './tniMark'
+import { PlotInk, PlotLabels } from './Plot'
+import './Plot.css'
 
 function placeAxisLabels(el: HTMLDivElement) {
   const box = el.getBoundingClientRect()
@@ -14,6 +20,8 @@ function placeAxisLabels(el: HTMLDivElement) {
   const badge = el.parentElement?.querySelector<HTMLElement>('.mr-dates')
   if (!marker || !badge) return
   const center = marker.getBoundingClientRect().left
+  el.parentElement?.style.setProperty('--probe', center - box.left + 'px')
+  el.parentElement?.setAttribute('data-point-side', center - box.left > box.width/2 ? 'right' : 'left')
   const visible = center >= box.left && center <= box.right
   const leftEdge = Math.min(box.right - badge.offsetWidth, Math.max(box.left, center - badge.offsetWidth / 2))
   badge.style.left = leftEdge - box.left + 'px'
@@ -32,12 +40,24 @@ function placeAxisLabels(el: HTMLDivElement) {
 export default function RollingReturns({ embed, demo = false }: { embed?: ChartView; demo?: boolean } = {}) {
   const [initial] = useState(() => embed ?? (typeof window !== 'undefined' && window.location.hash === '#rolling-returns'
     ? embedView(window.location.search) : undefined))
+  const investment = useInvestment(initial?.amount)
+  const {amount, setAmount} = investment
+  const principal = amountLabel(amount)
   const [barsView, setBarsView] = useState(initial?.barsView ?? false)
-  const [period, setPeriod] = useState<number | 'all'>(initial?.period ?? 10)
+  const [period, setPeriod] = useState<number | 'all'>(initial?.period ?? defaultPeriod)
   const [mode, setMode] = useState<Mode>(initial?.mode ?? 'all')
   const viewport = useRef<HTMLDivElement>(null)
   const [picked, setPicked] = useState<Selection>(initial?.pick ?? 'Latest')
   const [preview, setPreview] = useState<Selection | null>(null)
+  const [inspect, setInspect] = useState(false)
+  useEffect(()=>{
+    if (!inspect) return
+    const leave=(e:PointerEvent)=>{if (!viewport.current?.contains(e.target as Node)) setInspect(false)}
+    const escape=(e:KeyboardEvent)=>{if(e.key==='Escape') {setInspect(false);setPreview(null)}}
+    document.addEventListener('pointerdown',leave)
+    document.addEventListener('keydown',escape)
+    return ()=>{document.removeEventListener('pointerdown',leave);document.removeEventListener('keydown',escape)}
+  },[inspect])
   const [playing, setPlaying] = useState(false)
   const [saving, setSaving] = useState<'share' | 'download' | null>(null)
   const [failed, setFailed] = useState(false)
@@ -45,15 +65,18 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
     period === 10 ? decadeSeries : rolling(complete, period), [period])
   const options = useMemo(() => series.map(({ start: first, end: final }, i) =>
     <option key={i} value={i}>{first === final ? first : first + '–' + final}</option>).reverse(), [series])
-  const chart = rollingChart(series, mode, preview ?? picked, period === 'all', barsView)
+  const chart = useMemo(() => rollingChart(series, mode, preview ?? picked, period === 'all', barsView, amount),
+    [series,mode,preview,picked,period,barsView,amount])
   const { full, length, current, yearAt, positions, index, last, values, x, y, label, focus, highlight, active } = chart
   const axisName = full ? 'End year' : length === 1 ? 'Year' : 'Start year'
+  const gridYears = barsView ? (mode==='all'?5:10) : 20
+  const firstGrid = series.findIndex((_,i)=>yearAt(i) % gridYears === 0)
   const horizon = length === 1 ? '1 year' : length + ' years'
   const loss = mode === 'price_return' ? 'fell in price' :
     mode === 'real_total_return' ? 'lost purchasing power' : 'lost money'
-  const defaultView = period === 10 && mode === 'all' && index === last && !playing && !barsView
+  const defaultView = amount === defaultAmount && period === defaultPeriod && mode === 'all' && index === last && !playing && !barsView
   const csvUrl = useMemo(() => period === 'all'
-    ? 'data:text/csv;charset=utf-8,' + encodeURIComponent(historyCsv()) : rollingFile, [period])
+    ? 'data:text/csv;charset=utf-8,' + encodeURIComponent(historyCsv(amount)) : rollingFile, [period, amount])
   // Preserve space for all three bars on small screens. Only pan when
   // the selected group is outside the visible part of the full history.
   useEffect(() => {
@@ -63,7 +86,7 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
       if (!el) return
       const center = el.scrollWidth * (index + 0.5) / (last + 1)
       const halfGroup = el.scrollWidth / (last + 1) / 2
-      if (barsView && (center < el.scrollLeft + halfGroup - 1 || center > el.scrollLeft + el.clientWidth - halfGroup + 1)) {
+      if (barsView && !(inspect && preview !== null) && (center < el.scrollLeft + halfGroup - 1 || center > el.scrollLeft + el.clientWidth - halfGroup + 1)) {
         el.scrollLeft = center - el.clientWidth/2
       }
       placeAxisLabels(el)
@@ -72,7 +95,7 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
     const observer = new ResizeObserver(reveal)
     observer.observe(el)
     return () => observer.disconnect()
-  }, [index, last, mode, full, barsView])
+  }, [index, last, mode, full, barsView, inspect, preview])
 
   useEffect(() => {
     if (!playing) return
@@ -141,44 +164,52 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
       </b>
     </div>
     <div className="mr-intro">
-      <h2 id="mr-roll-heading">What if you invested $10,000 <span>{full && current.end !== start ? 'from ' + start + ' to ' + current.end : 'for ' + horizon}?</span></h2>
+      <h2 id="mr-roll-heading">What if you invested <span className="mr-principal">{principal}</span> <span className="mr-duration">{full && current.end !== start ? 'from ' + start + ' to ' + current.end : 'for ' + horizon}?</span></h2>
       <button className="mr-reset" type="button" disabled={defaultView}
-        onClick={() => { setBarsView(false); setPeriod(10); setMode('all'); select('Latest') }}>
+        onClick={() => { setAmount(defaultAmount); setBarsView(false); setPeriod(defaultPeriod); setMode('all'); select('Latest') }}>
         <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4v5h5M3 9a7 7 0 1 1 1.6 5" stroke="currentColor" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"/></svg>Reset
       </button>
     </div>
     <div className="mr-choices">
-      <div className="mr-segments" role="group" aria-label="How long would you stay invested?">
-        {holdingPeriods.map(n => <button type="button" key={n} aria-pressed={period === n} aria-label={n + (n === 1 ? ' year' : ' years')}
-          onClick={() => {
-            setPeriod(n)
-            select(full ? 'Latest' : typeof picked === 'number' ? Math.min(complete.length-n, picked) : picked)
-          }}>{n}<span className="mr-long"> {n === 1 ? 'year' : 'years'}</span><span className="mr-short">Y</span></button>)}
-        <button type="button" aria-pressed={full} aria-label={'All ' + complete.length + ' years'} onClick={() => {
-          setPeriod('all')
-          select('Latest')
-        }}>All<span className="mr-long"> {complete.length} years</span></button>
+      {!embed && <InvestmentField {...investment} />}
+      <div className="mr-horizon">
+        {!embed && <span className="mr-field-label">Holding period</span>}
+        <div className="mr-segments" role="group" aria-label="How long would you stay invested?">
+          {holdingPeriods.map(n => <button type="button" key={n} aria-pressed={period === n} aria-label={n + (n === 1 ? ' year' : ' years')}
+            onClick={() => {
+              setPeriod(n)
+              select(full ? 'Latest' : typeof picked === 'number' ? Math.min(complete.length-n, picked) : picked)
+            }}>{n}<span className="mr-long"> {n === 1 ? 'year' : 'years'}</span><span className="mr-short">Y</span></button>)}
+          <button type="button" aria-pressed={full} aria-label={'All ' + complete.length + ' years'} onClick={() => {
+            setPeriod('all')
+            select('Latest')
+          }}>All<span className="mr-long"> {complete.length} years</span></button>
+        </div>
       </div>
-      <div className="mr-stepper">
-        <button type="button" aria-label="Previous year" disabled={index === 0} onClick={() => select(index - 1)}>‹</button>
-        <label className="mr-period-picker">
-          <b style={{color:highlight}}>{label(index)}</b>
-          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2"/></svg>
-          <select aria-label={full ? 'Choose an end year' : 'Choose an investment period'}
-            value={index} onChange={e => select(+e.target.value === last ? 'Latest' : +e.target.value)}>
-            {options}
-          </select>
-        </label>
-        <button type="button" aria-label="Next year" disabled={index === last} onClick={() => select(index + 1)}>›</button>
+      <div className="mr-dates-field">
+        {!embed && <span className="mr-field-label">Investment dates</span>}
+        <div className="mr-stepper">
+          <button type="button" aria-label="Previous year" disabled={index === 0} onClick={() => select(index - 1)}>‹</button>
+          <label className="mr-period-picker">
+            <b style={{color:highlight}}>{label(index)}</b>
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2"/></svg>
+            <select aria-label={full ? 'Choose an end year' : 'Choose an investment period'}
+              value={index} onChange={e => select(+e.target.value === last ? 'Latest' : +e.target.value)}>
+              {options}
+            </select>
+          </label>
+          <button type="button" aria-label="Next year" disabled={index === last} onClick={() => select(index + 1)}>›</button>
+        </div>
       </div>
     </div>
     <div className="mr-announce" aria-live={playing || preview !== null ? 'off' : 'polite'}>{label(index)}. {chart.comparison.map(m => m.title + ' ' + m.exact + ', ' + m.rate + ' per year').join('. ')}</div>
+    {!embed ? <ReturnStory chart={chart} focusOn={focusOn}/> : <>
     <div className="mr-caption">
-      <span><strong>{label(index)}</strong> <i>·</i> {full ? 'Held for ' + horizon : 'Ending value of $10,000'}</span>
-      {mode === 'all' ? <span className="mr-tip">Select a return to focus the chart</span> :
+      <span><strong>{label(index)}</strong> <i>·</i> {full ? 'Held for ' + horizon : 'Ending value of ' + principal}</span>
+      {mode === 'all' ? <span className="mr-tip">Select a return to see it on its own</span> :
         <button type="button" onClick={() => focusOn('all')}>Show all three</button>}
     </div>
-    <div className="mr-metrics" role="group" aria-label="Ending value of $10,000 and compound annual return">
+    <div className="mr-metrics" role="group" aria-label={'Ending value of ' + principal + ' and compound annual return'}>
       {chart.comparison.map(m => <button type="button" key={m.key}
         aria-label={m.title} aria-description={m.exact + ', ' + m.rate + ' per year. Select to see ' + (mode === m.key ? 'all three returns.' : 'this return alone.')}
         title={m.title + ' · ' + m.exact} aria-pressed={mode === m.key}
@@ -189,8 +220,9 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
         <small>{m.detail}</small>
       </button>)}
     </div>
+    </>}
     <div className="mr-compare">
-      <p className="mr-guide" id="mr-guide">{full ? 'Annualized return since ' + start : length === 1 ? 'Return by calendar year' : 'Annualized return by start year'}</p>
+      <p className="mr-guide" id="mr-guide">{full ? 'Annualized return since ' + start : length === 1 ? 'Return by calendar year' : 'Annualized returns by start year'}</p>
       <div role="group" className="mr-style" aria-label="Chart style">
         <button type="button" aria-pressed={!barsView} onClick={() => setBarsView(false)}>
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 13 6 6 10 9 15 2" stroke="currentColor" strokeWidth="1.8" fill="none"/></svg>Lines
@@ -200,9 +232,17 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
         </button>
       </div>
     </div>
-    <div className="mr-plot">
+    {(barsView || !full || mode!=='all') && <div className="mr-plot-key">
+      {chart.comparison.filter(m=>mode==='all'||mode===m.key).map(m=>
+        <span className="mr-legend-item" key={m.key} style={{color:m.color}}><i/>{m.title.split(' ')[0]}</span>)}
+      {(barsView || !full) && <span>{barsView ? 'Scroll for more years' : series.length + ' ' + length + '-year periods'}</span>}
+    </div>}
+    <div className="mr-plot" data-inspecting={inspect} data-direct={!embed && full && mode==='all' && !barsView}
+      data-near-high={!barsView && !full && y(values[positions.Best]) < .17}
+      data-near-low={!barsView && !full && y(values[positions.Worst]) > .84}>
+      <div className="mr-negative" aria-hidden="true" style={{top:100*y(0)+'%'}}/>
       {chart.ticks.map(tick => <div className="mr-tick" data-zero={tick === 0} key={tick} style={{ top: 100*y(tick) + '%' }}><span>{tick}%</span></div>)}
-      <div className="mr-window" ref={viewport} onScroll={e => placeAxisLabels(e.currentTarget)}
+      <div className="mr-window" ref={viewport} onScroll={e => {placeAxisLabels(e.currentTarget); if (preview===null) setInspect(false)}}
         onTouchStart={() => setPlaying(false)} onScrollEnd={e => {
           if (!barsView) return
           const el = e.currentTarget
@@ -211,30 +251,35 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
             select(Math.max(0, Math.min(last, Math.floor((el.scrollLeft + el.clientWidth/2) * series.length / el.scrollWidth))))
           }
         }}>
-        <div className="mr-strip" style={{'--groups':series.length, '--width':mode === 'all' ? '6.4px' : '4px'} as React.CSSProperties}>
+        <div className="mr-strip" style={{'--groups':series.length, '--width':mode === 'all' ? '18px' : '10px'} as React.CSSProperties}>
+          <div className="mr-grid" aria-hidden="true" style={{
+            '--stride':100*gridYears/series.length+'%', '--first':100*x(firstGrid)+'%',
+          } as React.CSSProperties}/>
           <svg viewBox="0 0 1000 100" preserveAspectRatio="none" role="img"
             aria-describedby="mr-guide" aria-label={full ? `Annualized returns on one investment from ${start} through each year ending in ${end}.` : `Annualized ${mode === 'all' ? 'price, total and real returns' : focus.title.toLowerCase()} for ${series.length} periods from ${label(0)} to ${label(last)}. ${focus.title} ranged from ${pct(values[positions.Worst])} to ${pct(values[positions.Best])}.`}
             onPointerMove={e => {
               if (e.pointerType !== 'mouse') return
               setPlaying(false)
+              setInspect(true)
               setPreview(chartIndex(e))
             }}
-            onPointerLeave={() => setPreview(null)}
-            onClick={e => select(chartIndex(e))}>
-            {chart.lines.map(line => <polyline key={line.key} points={line.points} fill="none"
-              stroke={line.color} strokeLinejoin="round" strokeWidth={line.key === focus.key ? 2.5 : 1.75}
-              opacity={line.key === focus.key ? 1 : .86} vectorEffect="non-scaling-stroke" />)}
-            {barsView && chart.bars.map(bar => <rect key={bar.year + bar.key} x={1000*bar.left} width={1000*bar.width}
-              y={100*bar.top} height={100*bar.height} fill={bar.fill} />)}
+            onPointerLeave={e => { if (e.pointerType==='mouse') { setInspect(false); setPreview(null) } }}
+            onClick={e => { select(chartIndex(e)); setInspect(true) }}>
+            <PlotInk chart={chart}/>
           </svg>
-          <div className="mr-cross" style={{left:100*x(index)+'%', color:highlight}}>
-            {barsView ? <i style={{top:100*y(values[index])+'%'}} /> :
-              chart.lines.map(line => <i key={line.key} style={{top:100*line.selectedY+'%', color:line.color}} />)}
-          </div>
-          <div className="mr-axis">{series.map((_,i) => (i===0 || i===last || (i>=4 && last-i>=4 && yearAt(i)%5===0)) &&
+          <PlotLabels chart={chart} inspect={inspect} />
+          <div className="mr-axis">{series.map((_,i) => (i===0 || i===last || (i>=4 && last-i>=4 && yearAt(i)%(barsView ? gridYears : 10)===0)) &&
             <span key={i} style={{left:100*x(i)+'%'}}>{yearAt(i)}</span>)}</div>
         </div>
       </div>
+      {!embed && full && mode==='all' && !barsView && <div className="mr-end-labels" aria-hidden="true">
+        {chart.lines.map(l=><span key={l.key} style={{top:l.vertices[last][1]+'%',color:l.color}}>{l.title.split(' ')[0]}</span>)}
+      </div>}
+      {inspect && <div className="mr-probe" aria-hidden="true">
+        <strong>{label(index)}</strong>
+        {chart.comparison.filter(m=>mode==='all'||m.key===mode).map(m=>
+          <div key={m.key}><i style={{background:m.color}}/>{m.title}<b>{m.rate}</b></div>)}
+      </div>}
       <span className="mr-dates" aria-hidden="true" style={{background:highlight}}>{label(index)}</span>
     </div>
     <div className="mr-scrub">
@@ -243,18 +288,22 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
         setPlaying(!playing)
       }}><span aria-hidden="true" className={playing ? 'is-paused' : 'is-playing'} /> {playing ? 'Pause' : 'Play'}</button>
       <span>{start}</span>
-      <input type="range" aria-label={axisName}
+      <input type="range" aria-label={axisName} style={{'--progress':100*index/last+'%'} as React.CSSProperties}
         aria-valuetext={label(index) + ', ' + chart.comparison.map(m => m.title + ' ' + m.rate).join(', ')}
         min={start} max={yearAt(last)} value={yearAt(index)}
         onChange={e => select(Number(e.target.value) - start)} />
       <span>{yearAt(last)}</span>
     </div>
-    <div className="mr-shortcuts">
-      {full ? <p className="mr-highlight">One investment held since {start}</p> :
+    <div className="mr-shortcuts" id={embed ? undefined : 'dividend-effect'} data-effect={full && !embed}>
+      {full && !embed ? <div className="dp-heading">
+        <h3>Reinvesting dividends</h3>
+        <span>{principal} invested in {start}</span>
+      </div> : full ? <p className="mr-highlight">One investment held since {start}</p> :
         <p className="mr-highlight">Median {focus.title.toLowerCase()} <strong>{pct(chart.median)}</strong><br />
           <b>{chart.lossCount} of {series.length}</b> periods {loss}</p>}
       <div className="mr-extremes">
         {full ? <button type="button" {...shortcut('Latest')} style={{'--accent': colors.Latest} as React.CSSProperties}>
+          {!embed && <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4v5h5M3 9a7 7 0 1 1 1.6 5"/></svg>}
           Full {complete.length} years</button> :
           (['Worst','Best','Latest'] as const).map(name =>
             <button type="button" key={name} {...shortcut(name)} aria-label={name}
@@ -264,7 +313,8 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
             </button>)}
       </div>
     </div>
-    <DividendPath key={label(index)} chart={chart} />
+    <DividendPath key={label(index)} chart={chart} compact={!!embed}/>
+    {!embed&&<WriterButtons target=".mr-dividend-path"/>}
     <aside className="mr-current" aria-label="Year-to-date returns, separate from completed periods">
       <span className="mr-ytd-date"><b>{ytdYear} YTD</b>
         <span>Market close <time dateTime={quote.date}>{date(quote.date)}</time></span>
@@ -277,13 +327,14 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
         <summary>How it works</summary>
         <p>Choose how long to stay invested, then pick the dates. {full ? <>All {complete.length} years follow a single hypothetical investment. Play moves the end year forward. Choose Full {complete.length} years to return to {end}.</> :
           <>Each point or bar group shows a different start year for the same holding period.{length > 1 && ' Neighboring periods overlap.'} Play moves through the starting years. Worst and Best use {focus.title.toLowerCase()}.</>}</p>
-        <p>Each period runs from January through December. The large dollar amounts show what $10,000 became. Gold tracks prices only. Green reinvests dividends. Blue adjusts that total for inflation and shows what the money could buy in {current.start} dollars.</p>
-        <p>Lines show the whole history. In Bars, swipe across the chart to explore individual years. Select a return above the chart to see it on its own. The dividend line tracks how much more you had by reinvesting dividends, including the growth on those dividends. We calculate the gap before rounding.</p>
+        {!embed && <p>Each {length<26?'segment':'dot'} represents one calendar year in your selected period. The ring runs clockwise from the highest return to the lowest. Darker shades indicate larger moves. Hover, tap or use the arrow keys to read a year. The multiple compares the ending value with dividends reinvested to the price-only balance before rounding.</p>}
+        <p>Each period runs from January through December. The large dollar amounts show what {principal} became. In the comparison chart, gold tracks prices only. Green reinvests dividends. Blue adjusts that total for inflation and shows what the money could buy in {current.start} dollars.</p>
+        <p>Lines show the whole history. In Bars, swipe across the chart to explore individual years. Select a return above the chart to see it on its own. The dividend chart subtracts the price-only balance from the balance with dividends reinvested. The difference includes growth on those dividends. We calculate it before rounding.</p>
+        {!embed && <p>The ring shows that difference as a share of the reinvested balance. Each vertical stroke shows the difference at year-end. A log scale gives equal space to equal percentage changes. Dollar milestones mark the first year-end at or above each level.</p>}
         <p>Full calendar years only, {start}–{end}. YTD is separate. Early U.S. returns are reconstructed. Taxes and fees are excluded. Past returns do not predict future results.</p>
       </details>
       <div className="mr-export">
-        <a aria-label="Download chart as PNG" download="TNI-US-stocks-10y-all.png" href="/data/us-stock-market-rolling-returns.png" onClick={event => {
-          if (defaultView && !demo && import.meta.env.PROD) return
+        <a aria-label="Download chart as PNG" download="TNI-US-stocks-history-all.png" href="/data/us-stock-market-rolling-returns.png" onClick={event => {
           event.preventDefault()
           if (!saving) void save()
         }}>{saving === 'download' ? 'Saving…' : 'PNG ↓'}</a>
@@ -292,6 +343,6 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
         {!embed && <EmbedReturns chart={chart} demo={demo} pause={() => setPlaying(false)} />}
       </div>
     </footer>
-    {failed && <p role="alert">The selected chart could not be saved. Try again or <a download="TNI-US-stocks-10y-all.png" href="/data/us-stock-market-rolling-returns.png">get the default ten-year chart</a>.</p>}
+    {failed && <p role="alert">The selected chart could not be saved. Try again or <a download="TNI-US-stocks-history-all.png" href="/data/us-stock-market-rolling-returns.png">get the full-history chart</a>.</p>}
   </section>
 }

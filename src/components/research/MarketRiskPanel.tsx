@@ -1,5 +1,6 @@
 import {hasStudy} from '../../pages/sectors/study/registry'
 import { useMemo, useState, type ReactNode } from 'react'
+import TableDisclosure from './TableDisclosure'
 import { annualRisk, riskMetrics, type RiskPoint, riskValue, rollingVolatility, type RiskMetrics } from '../../research/leveraged-etf/fundRisk'
 import { selectPairRange } from '../../research/leveraged-etf/uproTqqqComparison'
 import { pct } from './IndexReturnControls'
@@ -113,17 +114,17 @@ export default function MarketRiskPanel({investment,points,range,setRange,ranges
       ...(items??[]).map(r=>[r.ticker,period,start,end,...measures.map(m=>csvValue(r.metrics[m.key])),csvValue(r.metrics.total),csvValue(r.metrics.drawdown)]),
       ...(items?summary.slice(1):summary).map(r=>[...(items?[asset]:[]),r.label,r.start,r.end,...measures.map(m=>csvValue(r.metrics[m.key])),csvValue(r.metrics.total),csvValue(r.metrics.drawdown)]),
     ]} />
-    {history.length===0?<p>Yearly risk requires a prior year-end close.</p>:<>
-    <h3>{asset} risk by year</h3>
-    <p className="dow-adjust-note">{sinceListing?<>The {history.at(-1)?.label} row covers the first close on {date(points[0].date)} through {date(history.at(-1)!.end)}. This is a partial year.</>:<>The table starts in {history.at(-1)?.label}, the first full year in this series. Each row uses the prior year’s final close as its starting point.</>} Volatility and downside deviation are annualized.</p>
-    <div className={sinceListing?'ar-year':undefined}><table aria-label={'Annual '+asset+' risk statistics'}>
-      <thead><tr><th scope="col">Year</th>{measures.map(m=><th scope="col" key={m.key} title={m.label}>{m.title}</th>)}</tr></thead>
-      <tbody>{history.map(r=><tr key={r.label}><th scope="row">{r.label}</th>
-        {values(r.metrics).map((v,i)=><td key={measures[i].key}>{v}</td>)}
-      </tr>)}</tbody>
-    </table></div>
-    <p className="dow-adjust-note">A dash marks insufficient data, a zero denominator or a partial year for Calmar.</p>
-    </>}
+    {history.length===0?<p>Yearly risk requires a prior year-end close.</p>:<TableDisclosure label="Annual risk statistics">
+      <h3>{asset} risk by year</h3>
+      <p className="dow-adjust-note">{sinceListing?<>The {history.at(-1)?.label} row covers the first close on {date(points[0].date)} through {date(history.at(-1)!.end)}. This is a partial year.</>:<>The table starts in {history.at(-1)?.label}, the first full year in this series. Each row uses the prior year’s final close as its starting point.</>} Volatility and downside deviation are annualized.</p>
+      <div className={sinceListing?'ar-year':undefined}><table aria-label={'Annual '+asset+' risk statistics'}>
+        <thead><tr><th scope="col">Year</th>{measures.map(m=><th scope="col" key={m.key} title={m.label}>{m.title}</th>)}</tr></thead>
+        <tbody>{history.map(r=><tr key={r.label}><th scope="row">{r.label}</th>
+          {values(r.metrics).map((v,i)=><td key={measures[i].key}>{v}</td>)}
+        </tr>)}</tbody>
+      </table></div>
+      <p className="dow-adjust-note">A dash marks insufficient data, a zero denominator or a partial year for Calmar.</p>
+    </TableDisclosure>}
     <details>
       <summary>How TNI calculates {asset} risk</summary>
       {source}

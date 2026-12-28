@@ -1,3 +1,5 @@
+import { drawChartFooter } from '../market-returns/canvasFooter.ts'
+
 export type CsvRows = (string | number)[][]
 type Line = { label: string, color: string, values: number[] }
 export type ExportReport = {
@@ -32,6 +34,7 @@ export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport, 
   const tableTop = 170 + (chart ? chartHeight : 0)
   const bottom = tableTop + rowHeight * table.length
   ctx.canvas.width = width
+  const market=page==='average-stock-market-return'
   ctx.canvas.height = bottom + 132
   function box(x:number, y:number, w:number, h:number, fill:string) {
     ctx.fillStyle = fill
@@ -46,13 +49,13 @@ export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport, 
     ctx.fillText(value, x, y, max)
   }
   box(0,0,width,ctx.canvas.height,page.endsWith('-stock-price-return-holdings-and-backtests')?'#fbf6ea':'#ffffff')
-  box(0,0,width,9,'#16796a')
+  if(!market)box(0,0,width,9,'#16796a')
   text(report.title,margin,66,46,700,ink,'left',inner-(logo?380:215))
   text(report.subtitle,margin,123,26,400,muted,'left',inner-(logo?380:180))
-  if(logo){
+  if(!market && logo){
     ctx.drawImage(logo,width-margin-341,57,64,64)
     text('TradingNInvestment',width-margin,90,28,700,ink,'right',265)
-  }else{
+  }else if(!market){
     text('TNI',width-margin,75,69,900,'#114a79','right')
     text('RESEARCH',width-margin,123,21,700,green,'right')
   }
@@ -115,12 +118,17 @@ export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport, 
       start+=w
     })
   })
-  ctx.save()
-  ctx.globalAlpha=0.065
-  text('TNI',width/2,chart ? 430 : tableTop+rowHeight*(table.length+1)/2,215,900,'#154873','center')
-  ctx.restore()
+  if(!market){
+    ctx.save()
+    ctx.globalAlpha=0.065
+    text('TNI',width/2,chart ? 430 : tableTop+rowHeight*(table.length+1)/2,215,900,'#154873','center')
+    ctx.restore()
+  }
   box(margin,bottom,inner,2,'#c5d6e4')
   text(report.note,margin,bottom+39,23,400,muted)
+  if(market){
+    return drawChartFooter(ctx,margin,width-margin,bottom+66,66,1.05)
+  }
   text('TradingNInvestment.com/'+page+'/',margin,bottom+91,26,700,'#114a79','left',page.endsWith('-stock-price-return-holdings-and-backtests')?inner-280:inner)
   text('TNI  /  RESEARCH',width-margin,bottom+91,22,700,green,'right')
 }

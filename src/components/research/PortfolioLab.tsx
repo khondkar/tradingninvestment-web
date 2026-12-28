@@ -6,6 +6,7 @@ import {Note,NumberInput,Sources,Summary,Warning} from './PortfolioControls'
 import CustomBacktest from './CustomBacktest'
 import type {HistorySeries} from '../../research/customPortfolio'
 import StrategyChart from './StrategyChart'
+import TableDisclosure from './TableDisclosure'
 import { date } from './IndexRiskSections'
 import css from './TqqqStrategyLab.css?raw'
 
@@ -81,10 +82,12 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
 
   const labels=['Your mix',names[0],names[2]]
   function Results({report,first='Your mix'}:{report:ReturnType<typeof backtest>,first?:string}) {
-    return <table className="tl-table"><thead><tr><th>Portfolio</th><th>Ending value</th><th>Annualized</th><th>Max drop</th></tr></thead>
-      <tbody>{report.results.map((r,k)=><tr key={k}><th scope="row">{k===0?first:labels[k]}</th>
-        <td data-col="Ending value">{money(r.balance)}</td><td data-col="Annualized">{fmt(r.cagr)}</td><td data-col="Max drop">{fmt(r.worst)}</td></tr>)}</tbody>
-    </table>
+    return <TableDisclosure label="Portfolio results">
+      <table className="tl-table"><thead><tr><th>Portfolio</th><th>Ending value</th><th>Annualized</th><th>Max drop</th></tr></thead>
+        <tbody>{report.results.map((r,k)=><tr key={k}><th scope="row">{k===0?first:labels[k]}</th>
+          <td data-col="Ending value">{money(r.balance)}</td><td data-col="Annualized">{fmt(r.cagr)}</td><td data-col="Max drop">{fmt(r.worst)}</td></tr>)}</tbody>
+      </table>
+    </TableDisclosure>
   }
 
   function Backtest({range,plan}:{range:Range,plan:Plan}) {

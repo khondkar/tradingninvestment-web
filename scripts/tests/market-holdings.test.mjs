@@ -13,7 +13,9 @@ test('each S&P 500 row links only to the published research for that security, e
   try {
     const { researchItems } = await vite.ssrLoadModule('/src/research/discovery.ts')
     const { default: Holdings } = await vite.ssrLoadModule('/src/research/market-returns/MarketHoldings.tsx')
-    const html = renderToStaticMarkup(React.createElement(Holdings))
+    const { CompactTables } = await vite.ssrLoadModule('/src/components/research/TableDisclosure.tsx')
+    const html = renderToStaticMarkup(React.createElement(CompactTables.Provider, { value: true },
+      React.createElement(Holdings)))
     const { constituents } = JSON.parse(readFileSync(new URL('../../src/data/market-today/constituents.json', import.meta.url)))
     const rows = [...html.matchAll(/<tr><th scope="row">([\s\S]*?)<\/th>/g)].map(m => m[1])
     assert.equal(rows.length, constituents.length)
@@ -30,10 +32,14 @@ test('each S&P 500 row links only to the published research for that security, e
       if (published.length) count++
     }
     assert.ok(count > 0)
-    assert.ok(html.includes('TNI research (' + count + ')'))
+    // The research tab includes ETFs and stocks outside the index. Count linked
+    // constituent rows separately from the full research directory.
+    assert.equal(rows.filter(row => row.includes('href=')).length, count)
+    assert.ok(html.includes('Search all ' + constituents.length + ' securities · TNI research'))
+    assert.match(html, /<button[^>]*>TNI research<\/button>/)
     const funds = researchItems.filter(item => item.categories.includes('etf') && item.symbol.startsWith('XL') &&
       (!item.publishedAt || Date.parse(item.publishedAt) <= Date.now()))
-    assert.equal((html.match(/class="mr-sector-link"/g) ?? []).length, funds.length)
+    assert.equal((html.match(/<a class="mh-fund"/g) ?? []).length, funds.length)
     for (const { symbol, path } of funds) {
       assert.equal(html.split('href="' + path + '"').length, 2, symbol)
       assert.ok(html.includes('aria-label="' + symbol + ' ETF research for '), symbol)
