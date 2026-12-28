@@ -13,8 +13,12 @@ ROOTS = (
     "/images/research/", "/images/social/", "/research-media/", "/wp-content/uploads/",
     "/ai-chip-stocks-vs-dot-com-crash/", "/100-years-dow-jones-industrial-average-djia-events-history-chart/",
 )
-CHARTS = {"/images/msft-annual-stock-returns.png", "/images/sp500-annual-returns-preview.svg",
-          "/images/sp500-returns-linkedin.png", "/images/sp500-returns-linkedin.svg"}
+CHARTS = {
+    "/images/msft-annual-stock-returns.png", "/images/sp500-annual-returns-preview.svg",
+    "/images/sp500-returns-linkedin.png", "/images/sp500-returns-linkedin.svg",
+    # The calculator's default PNG is built alongside its CSV, outside the image folders.
+    "/data/us-stock-market-rolling-returns.png",
+}
 EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".svg", ".avif", ".gif"}
 CHART_PAGES = {
     "/stock-market-correction-myth-and-reality/",
