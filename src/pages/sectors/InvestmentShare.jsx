@@ -1,3 +1,4 @@
+import ChartActions from '../../chart-sharing/ChartActions'
 import {useId,useState} from 'react'
 import {bases} from './investment.mjs'
 
@@ -5,11 +6,9 @@ export default function InvestmentShare(props){
  const {symbol,slug,amount,start,end,basis,embedded}=props
  const id=useId()
  const [open,toggle]=useState(false)
- const [busy,working]=useState(false)
- const [error,warn]=useState('')
  const [copied,mark]=useState('')
  const origin='https://tradingninvestment.com'
- const article=origin+'/'+slug+'/#'+symbol.toLowerCase()+'-dividend-adjusted-return'
+ const article=origin+'/'+slug+'/#'+symbol.toLowerCase()+'-'+bases[basis].id
  const query=new URLSearchParams({amount:amount.toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:2}),start,end,basis:bases[basis].id})
  const url=origin+'/embed/'+slug+'/investment/?'+query
  const title=symbol+(props.metrics?' vs. SPY':'')+' investment calculator'
@@ -26,31 +25,19 @@ export default function InvestmentShare(props){
    mark('manual')
   }
  }
- async function download(){
-  working(true)
-  warn('')
-  try{
-   const {saveInvestmentPng}=await import('./investmentPng.mjs')
-   await saveInvestmentPng(props)
-  }catch{warn('Could not create the PNG. Please try again.')}
-  finally{working(false)}
- }
+ const file=async()=> (await import('./investmentPng.mjs')).investmentPng(props)
  return <>
   <div className="ti-share">
    <a href={article} className="ti-credit" rel="noopener" target="_blank">
     <img src="/favicon.svg" width="23" height="23" alt="TradingNInvestment logo" aria-hidden="true"/>TradingNInvestment
    </a>
    <div>
-    <button type="button" disabled={busy} onClick={download}>
-     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M2 13v4h16v-4"/></svg>
-     {busy?'Saving…':'Download PNG'}
-    </button>
-    {!embedded&&<button type="button" aria-label={'Embed '+title} aria-expanded={open} onClick={()=>{toggle(!open);mark('')}}>
+    <ChartActions source={file} title={title} url={article} download embed={!props.interactive&&!embedded} share={!embedded}/>
+    {props.interactive&&!embedded&&<button type="button" aria-label={'Embed '+title} aria-expanded={open} onClick={()=>{toggle(!open);mark('')}}>
      <span aria-hidden="true">{'</>'}</span> Embed
     </button>}
    </div>
   </div>
-  {error&&<div role="alert" className="ti-error">{error}</div>}
   {open&&<div className="ti-code">
    <label htmlFor={id}>Embed the {title} on your website</label>
    <span className="ti-help">Visitors start with your amount, years and return type. They can change all three.</span>

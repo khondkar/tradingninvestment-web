@@ -18,8 +18,10 @@
 @media(max-width:360px){.sh-tools button svg{display:none}}
 .tni-snapshot-share-actions button[data-market-embed]{grid-column:1/-1}
 .archive-item{display:flex;min-width:0;flex-direction:column}
-.archive-actions{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.archive-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
 .tni-breadth-files .archive-actions{justify-content:center}
 .archive-actions button{font:650 14px/1.2 system-ui,sans-serif;cursor:pointer;border:1px solid #d1e3e0;border-radius:8px;background:#f4faf9;color:#005d51;padding:8px 13px;min-height:38px}
 .archive-actions button:hover{background:#e1f3ee}
+.tni-history .archive-actions button{flex:1;padding-inline:5px;min-height:44px}
+.archive-actions button[data-share]{background:#eaf7f2;color:#005749;min-height:44px}
 .archive-item small:empty{display:none}

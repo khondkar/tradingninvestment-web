@@ -33,11 +33,11 @@ div.tni-chart-tools>button, dialog.tni-chart-preview button {
   box-shadow:none;
   text-transform:none;
 }
-div.tni-chart-tools>button:last-child, dialog.tni-chart-preview div>button:first-child {
+div.tni-chart-tools>button:nth-of-type(2), dialog.tni-chart-preview div>button:first-child {
   background:#eaf7f2;color:#00634f;border-color:#b5ded2;
 }
 div.tni-chart-tools>button:hover, dialog.tni-chart-preview button:hover {background:#d5f2ea;border-color:#168875;color:#004937}
-.tni-chart-tools button:focus-visible, .tni-chart-preview button:focus-visible {outline:3px solid #198179;outline-offset:2px}
+.tni-chart-tools button:focus-visible, .tni-chart-preview :is(button,a):focus-visible {outline:3px solid #198179;outline-offset:2px}
 div.tni-chart-tools>button svg, dialog.tni-chart-preview button svg {
   display:block;position:static;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
 }
@@ -59,11 +59,49 @@ dialog.tni-chart-preview>button {float:right;min-width:42px;font-size:24px;line-
 .tni-chart-preview h2 {margin:0 0 14px;font:700 25px/42px Georgia,serif}
 .tni-chart-preview img {display:block;max-width:100%;max-height:51dvh;margin:auto;border:1px solid #d8e3e6;box-sizing:border-box}
 .tni-chart-preview>div {justify-content:flex-start;margin:18px 0 12px}
+dialog.tni-chart-preview>.tni-chart-social {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(44px,.6fr) minmax(0,1fr);margin:16px 0 8px;
+}
+.tni-chart-social>a {
+  display:flex;align-items:center;justify-content:center;min-height:44px;
+  background:#103049;color:#fff;border-radius:9px;text-decoration:none;
+  font:650 14px/1.2 system-ui,sans-serif;
+}
+.tni-chart-social>a:is(:hover,:focus-visible) {background:#005d51;color:#fff}
+.tni-chart-preview p.tni-chart-hint {color:#3c5868;font-size:13px;margin:0}
 .tni-chart-preview input {box-sizing:border-box;width:100%;font:14px/1.5 system-ui,sans-serif;color:#24496a;border:1px solid #c9dadd;border-radius:7px;background:#f7fafb;padding:9px}
 .tni-chart-preview p {font:500 14px/1.5 system-ui,sans-serif;color:#075844;margin:10px 0 0}
 .tni-chart-preview p:empty {margin:0}
 @media(max-width:580px) {
+  main.ix-fund #board .ix-share-row>div:has(.tni-chart-action) {
+    display:flex;flex-wrap:wrap;gap:5px;width:100%
+  }
+  main.ix-fund #board .ix-share-row>div:has(.tni-chart-action)>:is(button,a) {
+    flex:1 1 auto;justify-content:center;padding-inline:6px;min-height:44px
+  }
+  main.ix-fund #article .sf-price-foot [data-embed-chart] .sf-price-tools {
+    display:flex;flex-basis:100%;justify-content:space-between;order:3;gap:6px
+  }
+  main.ix-fund #article .sf-price-foot .sf-price-tools button {flex:1 1 auto;min-height:44px!important}
   .tni-chart-tools {justify-content:center}
   div.tni-chart-tools>button,dialog.tni-chart-preview button {min-height:44px;padding:8px 10px}
+  dialog.tni-chart-preview>div:not(.tni-chart-social)>button {flex:1 1 44%;padding-inline:4px}
 }
-@media print {div.tni-chart-tools,dialog.tni-chart-preview{display:none}}
+[data-embed-chart] :is(.annual-png-tools,.sf-price-tools) {display:flex;align-items:center;flex-wrap:wrap;gap:7px;max-width:100%}
+[data-chart-tools-slot],[data-chart-tools-slot]>.tni-chart-tools {display:contents}
+[data-embed-chart] .tni-chart-tools>button,button.tni-chart-action {
+  min-height:42px;box-sizing:border-box;font:650 14px/1.2 system-ui,sans-serif;border-radius:8px;
+  background:white;color:#12415a;border:1px solid #cadbdc;padding:8px 12px;cursor:pointer
+}
+button.tni-chart-action:hover {background:#e2f3ee;color:#005344}
+button.tni-chart-action:focus-visible {outline:3px solid #198179;outline-offset:2px}
+button.tni-chart-action:disabled {opacity:.7;cursor:progress}
+@media(max-width:580px) {
+  [data-embed-chart] :is(.annual-png-tools,.sf-price-tools),.ix-share-row>div,.tni-invest .ti-share>div {
+    flex-wrap:wrap;gap:5px;max-width:100%
+  }
+  [data-embed-chart] .tni-chart-tools>button svg,button.tni-chart-action .sf-download-word{display:none}
+  [data-embed-chart] .tni-chart-tools>button,button.tni-chart-action{min-height:44px;padding-inline:9px}
+  .tni-chart-tools>button {flex:1 1 auto}
+}
+@media print {div.tni-chart-tools,dialog.tni-chart-preview,button.tni-chart-action{display:none}}

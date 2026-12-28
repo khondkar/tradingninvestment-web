@@ -115,7 +115,7 @@ export default function GoalHistory(){
           </button>
         })}
       </div>
-      <WriterButtons/>
+      <WriterButtons includeShare/>
       <small>Periods begin one year apart. Overlapping results are historical, not forecasts.</small>
     </>}
   </div>

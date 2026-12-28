@@ -97,12 +97,5 @@ export async function annualPng({symbol,slug,kind,rows,benchmark,through,filter,
   text('tradingninvestment.com/'+slug+'/',1152,bottom+82,16,green,700,'right')
   const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,'image/png'))
   if(!blob)throw Error('PNG unavailable')
-  const link=document.createElement('a')
-  link.href=URL.createObjectURL(blob)
-  link.download=['TNI',symbol,kind+'-returns',first,last!==first?last:'',selection?filter:'',ytd?'YTD':''].filter(Boolean).join('-')+'.png'
-  document.body.append(link)
-  link.click()
-  link.remove()
-  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  return new File([blob],['TNI',symbol,kind+'-returns',first,last!==first?last:'',selection?filter:'',ytd?'YTD':''].filter(Boolean).join('-')+'.png',{type:'image/png'})
 }
-

@@ -1,4 +1,5 @@
-import { shareIndexes as indexes, downloadReturnCard } from './indexReturnShareCard'
+import ChartActions from '../../chart-sharing/ChartActions'
+import { shareIndexes as indexes, indexReturnFile } from './indexReturnShareCard'
 import { useState } from 'react'
 import { line, scaleLinear } from 'd3'
 import monthly from '../../data/charts/indexComparisonMonthlyCloses.json'
@@ -11,8 +12,6 @@ export default function IndexCumulativeReturns({ market = false }: { market?: bo
   const closes = market ? marketCloses : monthly as [string, number, number, number][]
   const last = closes.at(-1)![0]
   const years = Array.from({ length: yearOf(last) - 1971 }, (_, i) => 1972 + i)
-  const [exporting, setExporting] = useState(false)
-  const [downloadError, setDownloadError] = useState(false)
   const [start, setStart] = useState(2020)
   const [end, setEnd] = useState(yearOf(last))
   const [inspect, setInspect] = useState('')
@@ -25,17 +24,6 @@ export default function IndexCumulativeReturns({ market = false }: { market?: bo
   const ticks = y.ticks(5)
   const left = Math.max(65, ...ticks.map(n => (n.toLocaleString('en-US') + '%').length * (market ? 14 : 9) + 12))
   const x = scaleLinear([0, rows.length - 1], [left, 695])
-  async function exportChart(share: boolean) {
-    setExporting(true)
-    setDownloadError(false)
-    try {
-      await downloadReturnCard(rows.map(row => row[0]), returns, market, share)
-    } catch {
-      setDownloadError(true)
-    } finally {
-      setExporting(false)
-    }
-  }
   function pointer(event: React.PointerEvent<SVGSVGElement>) {
     const svg = event.currentTarget
     const matrix = svg.getScreenCTM()
@@ -43,7 +31,7 @@ export default function IndexCumulativeReturns({ market = false }: { market?: bo
     const local = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse())
     setInspect(rows[Math.round(x.copy().clamp(true).invert(local.x))][0])
   }
-  return <section id="index-cumulative-comparison" data-no-chart-share={market ? '' : undefined}>
+  return <section id="index-cumulative-comparison" data-no-chart-share="">
     <h2>Cumulative returns of the S&amp;P 500, Dow and Nasdaq</h2>
     <p>Each line starts at 0% on the final trading day before your selected start year. The three comparison charts track prices without dividends.</p>
     <div className="tni-index-values">
@@ -60,16 +48,14 @@ export default function IndexCumulativeReturns({ market = false }: { market?: bo
     </svg>
     <label>Inspect close <select value={rows[active][0]} onChange={e => setInspect(e.target.value)}>{rows.map(([date]) => <option key={date}>{date}</option>)}</select></label>
     <div className="tni-index-values" aria-live="polite">{indexes.map((s,i) => <strong key={s.name} style={{color:s.color}}>{s.name} {percent(returns[active][i])}</strong>)}</div>
-    <div className="tni-index-legend">{!market && base[0] === '2019-12-31' && rows.at(-1)![0] === '2026-11-13'
-      ? <a className="tni-index-png-link" href="/images/social/index-cumulative-returns-2026-11-13.png" download="TNI-index-cumulative-returns-2019-12-31-to-2026-11-13.png">Download chart PNG</a>
-      : <button type="button" disabled={exporting} onClick={() => exportChart(false)}>{exporting ? 'Preparing PNG…' : 'Download chart PNG'}</button>}
-      {market && <button type="button" disabled={exporting} onClick={() => exportChart(true)}>Share</button>}
+    <div className="tni-index-legend">
+      <ChartActions title="S&P 500, Dow and Nasdaq cumulative returns" download embed={!market}
+        source={()=>indexReturnFile(rows.map(row=>row[0]),returns,market)}/>
       {market&&<button type="button" className="mp-trigger" onClick={e=>{
         const node=e.currentTarget.closest('#index-cumulative-comparison')
         if(node)document.dispatchEvent(new CustomEvent('tni:market-figure',{detail:{node,quick:false}}))
       }}>Customize &amp; embed</button>}
     </div>
-    {downloadError && <p role="alert">The PNG could not be created. Please try again.</p>}
     <details><summary>Data and calculation</summary><p>For each month, we use the last trading date shared by all three indexes. We divide each closing level by its starting level, subtract one and express the result as a percentage.</p>
     {market && <p>The last month can be partial. The comparison and Crisis test use the same daily closes.</p>}
     <p><a href="https://finance.yahoo.com/quote/%5EGSPC/history/">S&amp;P 500</a> · <a href="https://svmiller.com/stevedata/reference/DJIA.html">Historical Dow</a> · <a href="https://finance.yahoo.com/quote/%5EDJI/history/">Dow Jones</a> · {market ? <a href="https://finance.yahoo.com/quote/%5EIXIC/history/">Nasdaq Composite</a> : <a href="https://fred.stlouisfed.org/series/NASDAQCOM">Nasdaq Composite via FRED</a>}</p></details>

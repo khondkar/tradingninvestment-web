@@ -1,3 +1,4 @@
+import ChartActions from '../chart-sharing/ChartActions'
 import { StockWindows, ReturnGuide } from '../research/market-cap-towers/StockWindows'
 import { HistoryExplorer } from '../research/market-cap-towers/HistoryExplorer'
 import { BuyingGiants } from '../research/market-cap-towers/BuyingGiants'
@@ -28,6 +29,7 @@ function TowerFigure({ snapshot }: { snapshot: Snapshot }) {
           <a href={image}>Enlarge chart</a>
           <a className="tower-download" href={downloadUrl} download={downloadName}
             aria-label={'Download the ' + year + ' chart as a PNG'}>Download PNG</a>
+          <ChartActions source={downloadUrl} title={date+" U.S. market-cap ranking"}/>
           <ChartEmbed year={year} date={date} image={image} />
         </div>
       </figcaption>

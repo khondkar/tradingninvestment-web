@@ -1,7 +1,7 @@
 import './marketEmbed.css'
 
 // Embed just the exported image. No page scripts, chart data or local URLs.
-export async function embedMarketImage(file: Blob, title: string) {
+export async function embedMarketImage(file: Blob, title: string, article?: string) {
   const img = new Image()
   img.alt = title
   img.src = await new Promise<string>((resolve,reject)=>{
@@ -20,7 +20,14 @@ export async function embedMarketImage(file: Blob, title: string) {
   box.innerHTML='<form method="dialog"><strong></strong><button aria-label="Close embed">×</button></form><p>Snapshot of your selection. The image stays fixed when prices change.</p><div></div><label>Embed code<textarea readonly rows="2" spellcheck="false"></textarea></label><footer><span role="status"></span><button type="button">Copy embed code</button></footer>'
   box.querySelector('strong')!.textContent=title
   const field=box.querySelector('textarea')!
-  field.value=img.outerHTML
+  if(article){
+    const source=document.createElement('a')
+    source.href=article
+    source.target='_blank'
+    source.rel='noopener noreferrer'
+    source.append(img.cloneNode(true))
+    field.value=source.outerHTML
+  }else field.value=img.outerHTML
   field.onclick=()=>field.select()
   box.querySelector('div')!.append(img)
   box.querySelector('footer button')!.addEventListener('click', async()=>{

@@ -1,3 +1,5 @@
+import {articleUrl} from './social'
+
 // Chart boundaries include the plot, its scales and its legend, but no account or form areas.
 const charts = [
   '.mmm-charts .tni-trade-summary', '.mmm-charts .tni-mc-panel',
@@ -23,8 +25,10 @@ export const candidates = charts + ',' + media
 export function target(node: Element): Chart | undefined {
   // Articles with their own export controls also own their linked chart images.
   if (node.closest('[data-no-chart-share]')) return
-  // These MMM graphics have native, full-resolution PNGs with the logo already in place.
-  if (node.closest('.mmm-charts :is(.mc-figure,.storyimage,.mmm-story,.soxl-chart-box,.dow-risk-chart,.ti-results)')) return
+  // Custom export rows render their own tools and use the original PNG.
+  if (node.closest('.mc-figure,.mmm-story,.tni-invest,.tower-data>figure,.tni-mini-share-panel,[data-embed-chart]')) return
+  if (node.closest('.ap')?.querySelector('[data-native-png]')) return
+  if (node.closest('.ap')?.querySelector('.s-tools')) return
   const study = node.closest('.tni-r-share-study > a')
   if (study && node instanceof HTMLImageElement) return {visual:node,anchor:study}
   if (node instanceof HTMLImageElement) {
@@ -92,8 +96,8 @@ export function chartInfo(el: Element) {
     : el.matches('.tl-figure') ? 'Historical or simulated portfolio outcomes depend on the selected assumptions.' : '')
   const fragment = el.closest('[data-tqqq-panel]')?.querySelector(':scope > section[id]')?.id ||
     el.closest('section[id],article[id],figure[id]')?.id
-  const url = new URL('https://tradingninvestment.com')
-  url.pathname = card?.pathname || el.closest('[data-chart-route]')?.getAttribute('data-chart-route') || location.pathname
+  const url = articleUrl()
+  url.pathname = card?.pathname || el.closest('[data-chart-route]')?.getAttribute('data-chart-route') || url.pathname
   if (!card && fragment && /^[a-z][a-z0-9_-]{1,95}$/i.test(fragment)) url.hash = fragment
   const slug = titleText.replace(/[^\w]+/g,'-').slice(0,82).replace(/^-|-$/g,'') || 'Research'
   return { title:titleText, note, url:url.href, fileName:'TNI-'+slug+'.png' }

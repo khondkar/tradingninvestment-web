@@ -48,12 +48,27 @@ export function attachDowExports(drawDowCard){
   // Keep the image preview and link sharing in the chart's own menu.
   const share=make('button','share')
   share.type='button'
-  share.innerHTML=icon+'Share image'
-  const actions=[png,html,share]
+  share.innerHTML=icon+'Share'
+  share.setAttribute('aria-haspopup','dialog')
+  const actions=[png,share,html]
   menu.append(...actions);document.body.append(menu)
   const notice=make('div','print-notice')
   notice.setAttribute('role','status');notice.hidden=true;document.body.append(notice)
   let active=null,errorTime
+  async function preview(info,file){
+    const {sharePreview}=await import('../../chart-sharing/mount')
+    sharePreview(info,file)
+  }
+  const primary=byId('history-actions')
+  if(primary.getChartFile){
+    const button=share.cloneNode(true)
+    button.onclick=async()=>{
+      button.disabled=true
+      try{await preview({title:'Dow Jones history',url:url+'#history'},await primary.getChartFile().catch(()=>undefined))}
+      finally{button.disabled=false}
+    }
+    primary.querySelector('.embed').before(button)
+  }
   function close(){
     active?.button.setAttribute('aria-expanded','false')
     active=null;menu.hidden=true
@@ -86,7 +101,7 @@ export function attachDowExports(drawDowCard){
       if(mode==='embed'){
         const src=item.custom ? (item.kind==='era'?item.node.src:await readData(await drawDowCard(item))) : absolute(item.slug)
         embed(item,src)
-      }else if(!item.custom&&location.protocol==='file:'&&item.kind==='archive'){
+      }else if(mode==='png'&&!item.custom&&location.protocol==='file:'&&item.kind==='archive'){
         download(direct(item.slug),'dow-'+item.slug+'.png')
       }else{
         let blob
@@ -97,8 +112,7 @@ export function attachDowExports(drawDowCard){
         if(!blob)blob=await drawDowCard(item)
         const filename='dow-'+item.slug+(item.custom?'-selection':'')+'.png'
         if(mode==='share'){
-          const {sharePreview}=await import('../../chart-sharing/mount')
-          sharePreview({title:item.title,url:url+'#'+item.anchor},new File([blob],filename,{type:'image/png'}))
+          await preview({title:item.title,url:url+'#'+item.anchor},new File([blob],filename,{type:'image/png'}))
           return
         }
         const href=URL.createObjectURL(blob)
@@ -106,6 +120,11 @@ export function attachDowExports(drawDowCard){
         setTimeout(()=>URL.revokeObjectURL(href),60000)
       }
     }catch(error){
+      if(mode==='share'){
+        const item=entry.get()
+        await preview({title:item.title,url:url+'#'+item.anchor})
+        return
+      }
       console.error(error)
       notice.textContent='The chart could not be exported. Please try again.'
       notice.hidden=false;clearTimeout(errorTime);errorTime=setTimeout(()=>notice.hidden=true,6000)
@@ -126,7 +145,7 @@ export function attachDowExports(drawDowCard){
       actions[(actions.indexOf(document.activeElement)+step+actions.length)%actions.length].focus({preventScroll:true})
     }
     else if(e.key==='Tab'){
-      if((e.shiftKey&&document.activeElement===png)||(!e.shiftKey&&document.activeElement===share)){
+      if((e.shiftKey&&document.activeElement===png)||(!e.shiftKey&&document.activeElement===html)){
         const b=active.button;close();b.focus({preventScroll:true})
       }
     }
@@ -144,6 +163,9 @@ export function attachDowExports(drawDowCard){
       let embedButton=q('.embed',host)
       if(!embedButton){embedButton=html.cloneNode(true);host.append(embedButton)}
       if(!save.textContent.includes('PNG'))save.replaceChildren(...png.cloneNode(true).childNodes)
+      const send=share.cloneNode(true)
+      send.onclick=()=>perform({...entry,button:send},'share')
+      embedButton.before(send)
       save.title='Download PNG';embedButton.title='Embed'
       save.onclick=()=>perform({...entry,button:save},'png')
       embedButton.onclick=()=>perform({...entry,button:embedButton},'embed')
@@ -261,10 +283,17 @@ export function attachDowExports(drawDowCard){
       document.querySelector('#dow-history-card img').src)
   }
   byId('dow-images')?.addEventListener('click',e=>{
+    const send=e.target.closest('[data-share-png]')
+    if(send){
+      const img=q('img',send.parentElement)
+      const item=staticItem('archive',img,send.dataset.sharePng,img.alt,send.dataset.printPeriod,send.dataset.anchor)
+      void perform({button:send,get:()=>item},'share')
+      return
+    }
     const button=e.target.closest('[data-embed-png]')
     if(!button)return
     const {anchor,printPeriod:period,embedPng}=button.dataset
-    embed({anchor,period,title:clean(button.previousElementSibling.querySelector('span'))},absolute(embedPng))
+    embed({anchor,period,title:clean(button.parentElement.querySelector('a span'))},absolute(embedPng))
   })
   // DOW_BUILD_HOOK
 }

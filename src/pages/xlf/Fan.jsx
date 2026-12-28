@@ -1,3 +1,4 @@
+import ChartActions from '../../chart-sharing/ChartActions'
 import {slug as originalSlug} from './publication.json'
 import {useMemo,useState,useRef} from 'react'
 import {altText,drawFan,money,primary} from './fan.mjs'
@@ -43,7 +44,7 @@ export default function Fan({plan,years,block,seed,result,notes,profile}){
    ...points.map(({values:v,quartiles:q},m)=>[m,...[v[1],q[0],v[0],q[1],v[2],v[3]].map(n=>+n.toFixed(6)),m?'':notes])],slug)
   return 'data:text/csv;charset=utf-8,'+encodeURIComponent(data)
  },[result,notes])
- return <figure className="mc-figure" data-no-chart-share={symbol==='QQQ'?'':undefined} data-tni-chart="Monte Carlo portfolio paths">
+ return <figure className="mc-figure" data-no-chart-share="" data-tni-chart="Monte Carlo portfolio paths">
   <div className="mc-plot">
    <img onLoad={preparePng} src={src} alt={alt} width="2160" height="1398"/>
    <div className="mc-hit" onPointerMove={e=>{
@@ -55,8 +56,9 @@ export default function Fan({plan,years,block,seed,result,notes,profile}){
   </div>
   <div className="mc-controls">
    <a className="mc-main" download={file+".png"} href={pngHref}>{pngHref?"Download PNG ↓":"Preparing PNG…"}</a>
-   <a download={file+".csv"} href={csvHref}>CSV ↓</a>
+   <ChartActions source={pngHref || (async()=>{throw Error('PNG still rendering')})} title={symbol+' · '+years+'-year Monte Carlo simulation'} url={article}/>
    <button type="button" aria-label="Embed Monte Carlo chart" aria-expanded={open} onClick={()=>{toggle(!open);setStatus('')}}>{'</> Embed'}</button>
+   <a download={file+".csv"} href={csvHref}>CSV ↓</a>
    <button type="button" onClick={()=>preview.current.showModal()}>Enlarge ↗</button>
    <button type="button" aria-pressed={log} onClick={()=>{setLog(!log);setStatus('')}}>{log?'✓ Log scale':'Log scale'}</button>
   </div>

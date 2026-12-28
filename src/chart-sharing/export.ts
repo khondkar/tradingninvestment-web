@@ -76,6 +76,19 @@ function titleLines(ctx:CanvasRenderingContext2D, text:string, max:number) {
 
 // Only the requested plot is drawn. No page screenshots or transfer to a remote service.
 export async function chartFile(el:Element, info:ChartInfo) {
+  // Published story graphics already include the headline, sources and brand.
+  if (el instanceof HTMLImageElement && el.matches('.storyimage')) {
+    const src=el.currentSrc || el.src
+    if (src.startsWith('data:image/png') || (new URL(src,location.href).origin===location.origin && /\.png(?:[?#]|$)/i.test(src))) {
+      try {
+        const response=await fetch(src)
+        if(response.ok) {
+          const original=await response.blob()
+          if(original.type==='image/png') return new File([original],info.fileName,{type:original.type})
+        }
+      } catch { /* Use the decoded image below when the network is unavailable. */ }
+    }
+  }
   const paper = getComputedStyle(el).getPropertyValue('--chart-export-paper').trim() || '#fff'
   const {source,w,h}=await capture(el, paper)
   if (!w || !h) throw Error('Empty chart')
@@ -115,13 +128,7 @@ export async function chartFile(el:Element, info:ChartInfo) {
   }
   ctx.fillStyle='#0e2937'
   ctx.fillRect(0,foot,width,canvas.height-foot)
-  if(el.closest('.mmm-charts')){
-    ctx.drawImage(await tniChartLogo(),36*u,foot+9*u,52*u,52*u)
-  }else{
-    ctx.fillStyle='#67e5bc'
-    ctx.font='900 '+(32*u)+'px Arial,sans-serif'
-    ctx.fillText('TNI',36*u,foot+46*u)
-  }
+  ctx.drawImage(await tniChartLogo(),36*u,foot+9*u,52*u,52*u)
   ctx.fillStyle='#fff'
   ctx.font='bold '+(24*u)+'px Arial,sans-serif'
   ctx.fillText('TradingNInvestment.com',110*u,foot+44*u)

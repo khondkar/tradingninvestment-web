@@ -1,3 +1,4 @@
+import ChartActions from '../../chart-sharing/ChartActions'
 import {useEffect, useState} from 'react'
 import {mmmPayments, mmmCash} from './mmmDividends.mjs'
 import './mmmDividends.css'
@@ -39,6 +40,7 @@ export default function MmmDividendStory({data}){
     </picture>
     <div className="mmm-actions">
       <a download="3M-MMM-dividend-cut-2024-2026-TNI.png" href={src}>Download PNG ↓</a>
+      <ChartActions source={src} title="3M dividend cut and recovery" url={target}/>
       <button type="button" aria-expanded={open} onClick={()=>{toggle(!open);status('')}}>{'</>'} Embed</button>
     </div>
     {open&&<div className="mmm-code">

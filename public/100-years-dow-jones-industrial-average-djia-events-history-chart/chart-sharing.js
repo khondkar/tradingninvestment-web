@@ -170,9 +170,7 @@ window.setupDowSharing = function setupDowSharing(views) {
     write(item.detail,600,height+175,18,600,ink,'center')
     const file = await new Promise(resolve => canvas.toBlob(resolve,'image/png'))
     if (!file) throw Error('PNG export failed')
-    const url = URL.createObjectURL(file)
-    download(url,item.filename+'.png')
-    setTimeout(()=>URL.revokeObjectURL(url),60000)
+    return new File([file], item.filename+'.png', {type:'image/png'})
   }
   function actions(host, getItem, format='PNG') {
     const save = button('download','Download '+format)
@@ -181,6 +179,7 @@ window.setupDowSharing = function setupDowSharing(views) {
     const title = host.id === 'history-actions' ? 'Dow Jones history' : getItem().title
     host.setAttribute('role','group')
     host.setAttribute('aria-label',title+' sharing options')
+    if (host.id === 'history-actions') host.getChartFile = () => makePng(getItem())
     save.onclick = async () => {
       save.disabled = true
       message.hidden = true
@@ -197,7 +196,12 @@ window.setupDowSharing = function setupDowSharing(views) {
           const href = canvas.toDataURL('image/png')
           download(href,item.filename.replace(/\.svg$/,'.png'))
         } else if (item.image) download(item.image.src, item.filename)
-        else await makePng(item)
+        else {
+          const file=await makePng(item)
+          const url=URL.createObjectURL(file)
+          download(url,file.name)
+          setTimeout(()=>URL.revokeObjectURL(url),60000)
+        }
       } catch {
         message.hidden = false
         message.textContent = 'Could not create the image. Open this chart in a browser and try again.'

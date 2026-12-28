@@ -1,3 +1,4 @@
+import {chartShareUrl} from '../../chart-sharing/social'
 import { drawMiniLabShareCard, type ShareSnapshot } from "./miniLabShareCard"
 import { useEffect, useRef, useState } from 'react'
 
@@ -94,9 +95,10 @@ export default function MiniLabSharing({ snapshot, onOpen }: { snapshot: ShareSn
       {shareUrl && <div className="tni-mini-social">
         <a href={'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(link())} target="_blank" rel="noopener noreferrer" onClick={()=>record('linkedin',saved.ticker)}>LinkedIn ↗</a>
         <a href={'https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(link())} target="_blank" rel="noopener noreferrer" onClick={()=>record('x',saved.ticker)}>X ↗</a>
+        <a href={chartShareUrl('Facebook',{title:text,url:link()})} target="_blank" rel="noopener noreferrer" onClick={()=>record('facebook',saved.ticker)}>Facebook ↗</a>
         <a href={'https://wa.me/?text='+encodeURIComponent(text+'\n'+link())} target="_blank" rel="noopener noreferrer" onClick={()=>record('whatsapp',saved.ticker)}>WhatsApp ↗</a>
       </div>}
-      <div className="tni-mini-share-actions"><button disabled={!shareUrl} onClick={()=>void nativeShare()}>More sharing options…</button><button disabled={!shareUrl} onClick={()=>void copy(text+'\n'+link(),'Personalized caption')}>Copy caption</button><button disabled={!shareUrl} onClick={()=>void copy(link(),'Link')}>Copy link</button><button onClick={download}>Download card</button></div>
+      <div className="tni-mini-share-actions"><button disabled={!shareUrl} onClick={()=>void nativeShare()}>More sharing options…</button><button disabled={!shareUrl} onClick={()=>void copy(text+'\n'+link(),'Personalized caption')}>Copy caption</button><button disabled={!shareUrl} onClick={()=>void copy(link(),'Link')}>Copy link</button><button onClick={download}>Download PNG</button><button disabled={!blob || !shareUrl} onClick={async()=>{if(blob){const {embedMarketImage}=await import('../market/marketEmbed');await embedMarketImage(blob,'TNI '+saved.ticker+' '+saved.kind,link())}}}>Embed</button></div>
       <p role="status">{message}</p>{manualCopy&&<textarea ref={field} readOnly value={manualCopy} aria-label="Text to copy"/>}
       <p>Your personalized link supplies the card image to social platforms—no manual upload is needed for a link preview. The platform controls whether and when the preview appears.</p>
       <p>The link opens this saved card with a button back to the Mini Lab. X and WhatsApp include your caption; LinkedIn lets you add text. Nothing posts automatically.</p>

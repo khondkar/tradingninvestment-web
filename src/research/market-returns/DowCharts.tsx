@@ -40,7 +40,7 @@ export default function DowCharts() {
         <svg viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true">
           <path d="M12 3h5v5m-5 0 5-5M8 17H3v-5m5 0-5 5"/>
         </svg>
-      </a><WriterButtons target="img"/></div>)}
+      </a><WriterButtons includeShare target="img"/></div>)}
     </div>
     <div className="mr-archive-end">
       <a href={dowPath}>Explore the 100-year Dow chart →</a>
@@ -68,7 +68,7 @@ export default function DowCharts() {
           <button type="button" aria-label="Next chart" onClick={()=>show(index+1)}>→</button>
           <button type="button" aria-pressed={zoom} onClick={()=>setZoom(!zoom)}>{zoom?'Fit chart':'Zoom in'}</button>
         </div>
-        <WriterButtons target=".mr-view-image img"/>
+        <WriterButtons includeShare target=".mr-view-image img"/>
         <div className="mr-view-links">
           <a href={dowPath+'#dow-'+current.year}>Read the {current.years} history →</a>
           <a href={current.url} target="_blank" rel="noopener">Original image ↗</a>

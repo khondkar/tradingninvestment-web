@@ -67,6 +67,22 @@ const charts = {
   },
 }
 
+// The standalone sentiment report does not load the main React application.
+function sentimentSharing(dist) {
+  const manifest = JSON.parse(readFileSync(join(dist, '.vite/manifest.json'), 'utf8'))
+  const entry = 'src/chart-sharing/sentiment.ts'
+  const styles = new Set(), visited = new Set()
+  function collect(key) {
+    if (visited.has(key)) return
+    visited.add(key)
+    manifest[key].imports?.forEach(collect)
+    manifest[key].css?.forEach(file => styles.add(file))
+  }
+  collect(entry)
+  return [...styles].map(file => `<link rel="stylesheet" href="/${file}">`).join('') +
+    `<script type="module" src="/${manifest[entry].file}"></script>`
+}
+
 export function installMarketChartArchives(dist) {
   for (const [group, entries] of Object.entries(charts)) {
     const page = join(dist, 'stock-market-today', group === 'overview' ? '' : group, 'index.html')
@@ -86,7 +102,11 @@ export function installMarketChartArchives(dist) {
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px;align-items:start">${links.join('\n')}</div></details>`
     // All four pages retain this reference section after client startup.
     const marker = '<div class="ref-source">'
-    const clean = html.replace(/<details id="market-chart-archive"[^>]*>[\s\S]*?<\/details>/, '')
+    let clean = html.replace(/<details id="market-chart-archive"[^>]*>[\s\S]*?<\/details>/, '')
+    if (group === 'market-sentiment') {
+      clean = clean.replace(/<!--chart-share-->[\s\S]*?<!--end-chart-share-->/, '')
+        .replace('</head>', () => '<!--chart-share-->' + sentimentSharing(dist) + '<!--end-chart-share--></head>')
+    }
     if (clean.split(marker).length !== 2) throw new Error('Missing or ambiguous chart archive position in ' + page)
     writeFileSync(page, clean.replace(marker, () => archive + marker))
   }

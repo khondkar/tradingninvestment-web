@@ -100,12 +100,5 @@ export async function pricePng({symbol,points,line,min,max}:PricePng,slug:string
 
   const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,'image/png'))
   if(!blob)throw Error('PNG unavailable')
-  const link=document.createElement('a')
-  link.href=URL.createObjectURL(blob)
-  link.download='TNI-'+symbol+'-price-'+first+'-to-'+last+'.png'
-  document.body.append(link)
-  link.click()
-  link.remove()
-  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  return new File([blob],'TNI-'+symbol+'-price-'+first+'-to-'+last+'.png',{type:'image/png'})
 }
-

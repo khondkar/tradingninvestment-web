@@ -1,3 +1,4 @@
+import ChartActions from '../../chart-sharing/ChartActions'
 const charts = [
   ['investment-growth', 'Growth of $10,000 in U.S. stocks'],
   ['price-return-distribution', 'Annual price return distribution'],
@@ -54,7 +55,7 @@ export default function ChartArchive() {
       return <li key={name}><a href={url} download>
         <img src={url} alt={label} loading="lazy" decoding="async"/>
         <span>{label} ↓</span>
-      </a></li>
+      </a><div className="tni-chart-tools"><ChartActions source={url} title={label} embed/></div></li>
     })}</ul>
     <a href="/images/social/average-stock-market-return-cream.png" download>Earlier article cover (PNG) ↓</a>
   </details>
