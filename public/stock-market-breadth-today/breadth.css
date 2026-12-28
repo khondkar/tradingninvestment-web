@@ -1,0 +1,63 @@
+body{margin:0;background:#fff}
+.mb{--ink:#091f34;--sub:#435e70;--line:#dae6e8;--green:#006959;max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,52px) 70px;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.mb *{box-sizing:border-box}
+.mb nav{display:flex;flex-wrap:wrap;gap:14px 30px;border-bottom:1px solid var(--line);padding:20px 0;font-weight:640}
+.mb a{color:var(--green);text-underline-offset:4px}
+.mb nav a,.mb .tools a{text-decoration:none}
+.mb nav a:hover,.mb .tools a:hover{text-decoration:underline}
+.mb section{scroll-margin-top:90px;padding:48px 0;border-bottom:1px solid var(--line)}
+.mb header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:26px}
+.mb h1,.mb h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-.051em;font-weight:760;text-wrap:balance}
+.mb h2{font-size:clamp(28px,3.35vw,41px)}
+.mb p{margin:12px 0 0;color:var(--sub);font-size:clamp(16px,1.6vw,20px)}
+.mb strong{color:var(--ink)}
+.mb .tools{display:flex;align-items:start;gap:8px;position:relative;white-space:nowrap;color:var(--green)}
+.mb button,.mb textarea{font:inherit;color:inherit}
+.mb .tools a,.mb .tools summary,.mb .tools button{cursor:pointer;list-style:none;padding:9px 16px;display:block;border:1px solid #bbd6d3;border-radius:11px;font-size:15px;font-weight:680;background:white}
+.mb .tools summary,.mb .tools button{background:#eaf7f2;border-color:#d4eee4}
+.mb .tools summary::-webkit-details-marker{display:none}
+.mb .tools details div{position:absolute;right:0;top:110%;width:min(358px,85vw);padding:18px;border:1px solid var(--line);border-radius:14px;background:white;box-shadow:0 14px 42px #0d324320;z-index:5}
+.mb .tools textarea{display:block;width:100%;resize:vertical;white-space:pre-wrap;padding:10px;font:14px/1.5 monospace;margin:12px 0;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.mb .duo{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;margin:30px 12px 18px}
+.mb .duo svg{display:block;width:100%;height:auto}
+.mb .hero svg:first-child{max-height:422px}
+.mb .take{padding:18px 22px;background:#eef7f5;color:#123c42;font-weight:580;border-radius:12px;text-align:center}
+.mb .source{margin:18px 0 0}
+.mb .source summary{cursor:pointer;color:var(--green);font-weight:650}
+.mb .ref-scroll{overflow:auto}
+.mb .caption,.mb .notes p{font-size:16px;max-width:88ch;line-height:1.65}
+.mb .notes h2{font-size:26px}
+.mb table{border-spacing:5px;width:100%;font-size:clamp(15px,1.7vw,20px)}
+.mb caption{text-align:left;font-size:16px;padding:15px 0;font-weight:670}
+.mb th,.mb td{text-align:right;white-space:nowrap;padding:7px 12px}
+.mb th:first-child{text-align:left;padding-left:0}
+.mb th span{font-weight:500;color:var(--sub);margin-left:8px}
+.mb .etfs caption{padding:0;color:var(--sub);font-size:15px}
+.mb .etfs button{border:0;padding:8px 0;background:white;font-weight:650;cursor:pointer}
+.mb [aria-sort] button{color:var(--green)}
+.mb [aria-sort=descending] button:after{content:" ↓"}
+.mb [aria-sort=ascending] button:after{content:" ↑"}
+.mb .etfs td{font-weight:650;border-radius:6px}
+.mb .gain{color:#00634f;background:#e6f6f1}
+.mb .loss{color:#a02241;background:#fcebef}
+.mb .etfs tbody tr:hover th{text-decoration:underline}
+@media(max-width:800px){
+  .mb header{flex-wrap:wrap;gap:12px;margin-bottom:20px}
+  .mb .duo{grid-template-columns:1fr;gap:26px;margin:20px auto;max-width:490px}
+  .mb .hero svg:first-child{max-height:340px}
+  .mb section{padding:32px 0}
+  .mb .tools details div{left:0;right:auto}
+  .mb .tools{width:100%}
+  .mb .tools summary,.mb .tools a{padding:8px 13px}
+  .mb nav{font-size:14px;gap:10px 20px;padding:14px 0}
+  .mb th,.mb td{padding:6px 4px}
+  .mb .take{text-align:left;padding:16px}
+}
+@media(max-width:620px){
+  .mb .etfs{border-spacing:2px;font-size:clamp(11px,3.2vw,15px);letter-spacing:-.02em}
+  .mb .etfs th span{display:block;white-space:normal;margin:0;line-height:1.12;font-size:.91em;overflow-wrap:anywhere}
+  .mb .etfs th,.mb .etfs td{padding:6px 2px}
+  .mb .etfs button{font-size:1em}
+  .mb .etfs th:first-child{max-width:25vw}
+  .mb .caption,.mb .notes p{font-size:15px}
+}

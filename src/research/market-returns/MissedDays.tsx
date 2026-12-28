@@ -1,5 +1,7 @@
 import {useMemo,useState,type CSSProperties} from 'react'
 import TableDisclosure from '../../components/research/TableDisclosure'
+import CopyChartLink from './CopyChartLink'
+import {pageUrl} from './report'
 import {InvestmentField,useInvestment} from './Investment'
 import {toolsFor,WriterButtons} from './WriterTools'
 import {dayLabel,dollar,downloadTiming,maxMissed,scenarios,signedMove,studyText,timingStudy,timingYears,type Focus,type Study} from './timing'
@@ -50,17 +52,36 @@ function Dates({study:s}:{study:Study}){
   </TableDisclosure>
 }
 
+const skipped=['held','best','worst','both']
+function initialTiming(){
+  const params=new URLSearchParams(typeof window!=='undefined' && location.hash==='#missed-market-days'?location.search:'')
+  const first=timingYears.find(y=>String(y)===params.get('start'))
+  const last=timingYears.find(y=>String(y)===params.get('end'))
+  const valid=first!==undefined && last!==undefined && first<=last
+  const days=Number(params.get('days'))
+  const focus=skipped.indexOf(params.get('skip')??'')
+  return {
+    first:valid?first:latest-19,last:valid?last:latest,
+    n:Number.isInteger(days)&&days>=1&&days<=maxMissed?days:1,
+    annual:params.get('frequency')!=='period',focus:(focus>0?focus:1) as Focus,
+    scale:params.get('scale')==='log'?true:params.get('scale')==='linear'?false:null,
+  }
+}
+
 export default function MissedDays(){
   const input=useInvestment()
   const {amount}=input
-  const [first,from]=useState(latest-19)
-  const [last,to]=useState(latest)
-  const [n,pick]=useState(1)
-  const [annual,each]=useState(true)
-  const [focus,highlight]=useState<Focus>(1)
-  const [scale,setScale]=useState<boolean|null>(null)
+  const [initial]=useState(initialTiming)
+  const [first,from]=useState(initial.first)
+  const [last,to]=useState(initial.last)
+  const [n,pick]=useState(initial.n)
+  const [annual,each]=useState(initial.annual)
+  const [focus,highlight]=useState<Focus>(initial.focus)
+  const [scale,setScale]=useState<boolean|null>(initial.scale)
   const s=useMemo(()=>timingStudy(first,last,n,annual),[first,last,n,annual])
   const log=scale??s.max/s.min>40
+  const query=new URLSearchParams({start:String(first),end:String(last),amount:String(amount),days:String(n),
+    frequency:annual?'year':'period',skip:skipped[focus],scale:log?'log':'linear'})
   const text=studyText(s,amount,focus)
   const name='TNI-SP500-'+first+'-'+last+'-'+n+'-'+(annual?'per-year':'period')+'-'+['held','best','worst','both'][focus]
   const note='S&P 500 price returns · '+(log?'Log':'Linear')+' scale. '+(n===1?'Best and worst days':n+' best and '+n+' worst days')+
@@ -128,6 +149,7 @@ export default function MissedDays(){
       <div className="md-files">
         <button type="button" onClick={()=>downloadTiming(s,amount,name)}>CSV ↓</button>
         <button type="button" onClick={e=>toolsFor(e.currentTarget.closest('.md-study')!.querySelector('.md-figure')!,false,true)}>Share</button>
+        <CopyChartLink href={pageUrl+'?'+query+'#missed-market-days'}/>
         <WriterButtons scope=".md-study" target=".md-figure"/>
       </div>
     </div>

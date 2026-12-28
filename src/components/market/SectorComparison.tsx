@@ -1,3 +1,4 @@
+import MarketTab from './MarketTab'
 import { useState } from 'react'
 import { brief, pct, share, type HealthData, type Horizon } from './sectorData'
 import { SectorTools } from './SectorTools'
@@ -117,8 +118,8 @@ export function SectorMatrix({data,initial,onChoose,onSort}:{data:HealthData;ini
           <p>{mode===0?story:mode===1?'Share of stocks that advanced in each sector.':'Ranked by average return within each period.'}</p>
         </div>
         <div className="sh-control sh-periods" role="group" aria-label="Compare sectors by">
-          {modes.map((label,i)=><button key={label} type="button" aria-pressed={mode===i}
-            onClick={()=>{changeMode(i);flip(false)}}>{label}</button>)}
+          {modes.map((label,i)=><MarketTab key={label} active={mode===i}
+            onSelect={()=>{changeMode(i);flip(false)}}>{label}</MarketTab>)}
         </div>
       </div>
       <div className="sh-matrix">

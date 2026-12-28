@@ -1,0 +1,123 @@
+{
+  "url": "https://tradingninvestment.com/stock-market-today/market-sentiment/",
+  "author": "Kamal Khondkar",
+  "publisher": "TradingNInvestment",
+  "surveyValidation": {
+    "target": "Weekly AAII bullish share minus bearish share, in percentage points",
+    "method": "Retrospective. Side accuracy excludes tied survey results. A zero estimate misses a decisive result. Mean errors use all reports. Signed error is estimate minus survey.",
+    "limitations": "Historical estimates use earlier closes. Intraday estimates have no verified prospective score. The two samples have a gap. Release times were not verified for every report.",
+    "archive": {
+      "firstWeek": "2016-01-07",
+      "lastWeek": "2026-03-26",
+      "reports": 532,
+      "decisive": 527,
+      "switches": 97,
+      "coreSwitchesCaught": 49,
+      "core": {
+        "correct": 335,
+        "meanAbsoluteErrorPoints": 13.07,
+        "meanSignedErrorPoints": 8.96
+      },
+      "repeatPrevious": {
+        "correct": 425,
+        "meanAbsoluteErrorPoints": 8.61,
+        "meanSignedErrorPoints": 0.03
+      }
+    },
+    "followUp": {
+      "firstWeek": "2026-08-05",
+      "lastWeek": "2026-12-23",
+      "reports": 21,
+      "decisive": 21,
+      "switches": 7,
+      "coreSwitchesCaught": 5,
+      "core": {
+        "correct": 7,
+        "meanAbsoluteErrorPoints": 15.26,
+        "meanSignedErrorPoints": 13.45
+      },
+      "repeatPrevious": {
+        "correct": 14,
+        "meanAbsoluteErrorPoints": 7.9,
+        "meanSignedErrorPoints": -0.92
+      }
+    }
+  },
+  "readingType": "intraday",
+  "outlook": {
+    "observedAt": "2026-12-28T10:05:00-05:00",
+    "votingEnds": "2026-12-30",
+    "estimatedBullMinusBearPoints": 7.67
+  },
+  "breadth": {
+    "observedAt": "2026-12-28T20:31:00.351Z",
+    "session": "Intraday",
+    "advancing": 259,
+    "declining": 238,
+    "flat": 1,
+    "quoted": 498
+  },
+  "study": {
+    "firstReport": "2021-02-04",
+    "lastReport": "2026-03-26",
+    "lastOutcome": "2026-09-28",
+    "measure": "Separate S&P 500 price direction study. 224 distinct report weeks scored four times. The 896 outcomes overlap. CNN rule defined by TNI. 44 neutral CNN weeks excluded.",
+    "interpretation": "Always predicting a rise was more accurate than Core in each window. Scores are retrospective and do not measure survey accuracy or establish a forecasting advantage.",
+    "overall": {
+      "trials": 896,
+      "tni": 583,
+      "aaii": 493,
+      "cnnRule": 447,
+      "alwaysUp": 633,
+      "url": "https://tradingninvestment.com/stock-market-today/market-sentiment/?horizon=overall#sentiment-results"
+    },
+    "method": "https://tradingninvestment.com/stock-market-today/market-sentiment/#match-method",
+    "csv": "https://tradingninvestment.com/stock-market-today/market-sentiment/sentiment-results.csv",
+    "windows": [
+      {
+        "key": "21d",
+        "label": "21 sessions",
+        "rule": "21 sessions, first +/-5% or closing direction",
+        "trials": 224,
+        "tni": 140,
+        "aaii": 127,
+        "cnnRule": 107,
+        "alwaysUp": 151,
+        "url": "https://tradingninvestment.com/stock-market-today/market-sentiment/?horizon=21d#sentiment-results"
+      },
+      {
+        "key": "63d",
+        "label": "63 sessions",
+        "rule": "63 sessions, first +/-5% or closing direction",
+        "trials": 224,
+        "tni": 136,
+        "aaii": 117,
+        "cnnRule": 109,
+        "alwaysUp": 151,
+        "url": "https://tradingninvestment.com/stock-market-today/market-sentiment/?horizon=63d#sentiment-results"
+      },
+      {
+        "key": "126d",
+        "label": "126 sessions",
+        "rule": "126 sessions, first +/-10% or closing direction",
+        "trials": 224,
+        "tni": 148,
+        "aaii": 125,
+        "cnnRule": 121,
+        "alwaysUp": 161,
+        "url": "https://tradingninvestment.com/stock-market-today/market-sentiment/?horizon=126d#sentiment-results"
+      },
+      {
+        "key": "6m",
+        "label": "6 months",
+        "rule": "6 months, closing direction",
+        "trials": 224,
+        "tni": 159,
+        "aaii": 124,
+        "cnnRule": 110,
+        "alwaysUp": 170,
+        "url": "https://tradingninvestment.com/stock-market-today/market-sentiment/?horizon=6m#sentiment-results"
+      }
+    ]
+  }
+}

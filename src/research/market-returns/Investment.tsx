@@ -1,12 +1,12 @@
 import { createContext, useContext, useId, useRef, useState, type ReactNode } from 'react'
 import { amountLabel, defaultAmount, parseAmount } from './amount'
-import { embedView } from './rollingEmbed'
+import { embedView, isReturnLink } from './rollingEmbed'
 
 type Investment = { amount: number; setAmount: (value: number) => void }
 const Context = createContext<Investment | null>(null)
 
 export function InvestmentProvider({ children }: { children: ReactNode }) {
-  const [amount, setAmount] = useState(() => typeof window !== 'undefined' && window.location.hash === '#rolling-returns'
+  const [amount, setAmount] = useState(() => isReturnLink() || (typeof window !== 'undefined' && location.hash === '#missed-market-days')
     ? embedView(window.location.search).amount ?? defaultAmount : defaultAmount)
   return <Context.Provider value={{amount, setAmount}}>{children}</Context.Provider>
 }

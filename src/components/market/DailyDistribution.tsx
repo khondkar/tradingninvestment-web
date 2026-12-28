@@ -1,3 +1,4 @@
+import MarketTab from './MarketTab'
 import { useState } from 'react'
 import { percent as pct } from './overviewData'
 import { direction, type HealthData, type Horizon } from './sectorData'
@@ -53,8 +54,8 @@ export function StockDistribution({data,period,setPeriod,picked,setPicked}:Selec
   return <section className="sh-figure sh-moves" id="daily-moves" aria-labelledby="sh-moves">
     <div className="sh-pickrow">
       <div className="sh-periods" role="group" aria-label="Stock return period">
-        {data.groups.map((h,i)=><button type="button" key={h.key} disabled={!h.rows.length} aria-pressed={period===i}
-          onClick={()=>setPeriod(i)}>{h.label}</button>)}
+        {data.groups.map((h,i)=><MarketTab key={h.key} disabled={!h.rows.length} active={period===i}
+          onSelect={()=>setPeriod(i)}>{h.label}</MarketTab>)}
       </div>
       <div className="sh-control">
         <select value={picked} aria-label="Filter stock moves by sector" onChange={e=>setPicked(e.target.value)}>

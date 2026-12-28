@@ -1,3 +1,5 @@
+import {installReading} from './market-reader/sentiment-reading.mjs'
+import {writeBreadthPage} from './market-reader/daily-breadth.mjs'
 import {renderMarketPages} from './market-reader/reader-markets.mjs'
 import {installMarketChartArchives} from './market-reader/chart-archive.mjs'
 import {refCss} from './market-reader/reader-shared.mjs'
@@ -110,18 +112,6 @@ for (const page of pages) {
       'S&P 500 Earnings Calendar',
   }
 
-  const links = [
-    ['/stock-market-today/', 'Stock Market Today'],
-    ['/stock-market-today/heatmap/', 'S&P 500 Heatmap'],
-    ['/stock-market-today/sector-health/', 'Sector Health'],
-    ['/stock-market-today/earnings-calendar/', 'Earnings Calendar'],
-  ]
-
-  const navigation = links.map(([href, label]) =>
-    `<a href="${href}">${escapeHtml(label)}</a>`
-  ).join(' ')
-
-
   const marketGuides = {
     '/stock-market-today/': {
       title: 'How to Use Stock Market Today',
@@ -176,7 +166,6 @@ for (const page of pages) {
   const staticBody = `
     <div class="site">
       <main class="stock-market-today-page">
-        <nav aria-label="Stock Market Today">${navigation}</nav>
         <section class="market-today-hero">
           <h1>${escapeHtml(headings[page.path])}</h1>
           <p>${escapeHtml(page.description)}</p>
@@ -247,5 +236,7 @@ for (const page of pages) {
   fs.writeFileSync(destination, html)
 }
 
+installReading(root, dist)
+await writeBreadthPage(root, dist)
 installMarketChartArchives(dist)
-console.log(`TNI static market page metadata generated: ${pages.length}`)
+console.log(`TNI static market page metadata generated: ${pages.length + 1}`)

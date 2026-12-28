@@ -24,6 +24,8 @@ const shortcuts: Destination[] = [
   {title: 'Sign in', path: 'https://app.tradingninvestment.com/sign-in', aliases: ['login', 'log in']},
   {title: 'Trading — Strategies, Patterns & Tools', path: '/trading/', aliases: ['trading']},
   {title: 'Stock Market Today', path: '/stock-market-today/', aliases: ['market', 'market today']},
+  {title: 'S&P 500 Market Breadth Today', path: '/stock-market-breadth-today/', aliases: ['stock market breadth today', 'advance decline', 'stocks above 200 day moving average', 'sector rotation', '52 week highs and lows']},
+  {title: 'Market Sentiment Today | TNI vs. AAII & CNN Fear & Greed Index', path: '/stock-market-today/market-sentiment/', aliases: ['market sentiment', 'stock market sentiment today', 'market participation', 'VIX', 'AAII sentiment survey', 'AAII investor sentiment', 'AAII bull bear spread history', 'fear & greed index', 'fear greed', 'bullish bearish sentiment', 'TNI sentiment estimate', 'CNN Fear and Greed Index', 'sentiment accuracy', 'AAII vs CNN']},
   {title: 'S&P 500 Heatmap', path: '/stock-market-today/heatmap/', aliases: ['heat map','heatmap']},
   {title: 'Sector Health', path: '/stock-market-today/sector-health/'},
   {title: 'Earnings Calendar', path: '/stock-market-today/earnings-calendar/', aliases: ['earnings', 'sp 500 earnings calendar']},

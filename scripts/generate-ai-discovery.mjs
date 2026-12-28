@@ -65,6 +65,14 @@ const sortedItems = [...researchItems].sort(
     a.title.localeCompare(b.title),
 )
 
+const interactiveResearch = [
+  '- [Stock Market Today data directory](https://tradingninvestment.com/stock-market-today/market-index.json) — Seven dated JSON feeds. Use the observation time for each metric. The survey estimate and market-direction study answer different questions.',
+  '- [Market sentiment today](https://tradingninvestment.com/stock-market-today/market-sentiment/) — Dated TNI Core outlook, AAII Investor Sentiment Survey and bull–bear spread history. The historical comparison uses a TNI-defined rule for the CNN Fear & Greed Index.',
+  '- [Six-month direction comparison](https://tradingninvestment.com/stock-market-today/market-sentiment/?horizon=6m#sentiment-results) — 224 matched weekly reports, overlapping windows and an always-up benchmark.',
+  '- [Sentiment data (JSON)](https://tradingninvestment.com/stock-market-today/market-sentiment/sentiment-summary.json) and [study counts (CSV)](https://tradingninvestment.com/stock-market-today/market-sentiment/sentiment-results.csv) — Cite the reading timestamp separately from the study period.',
+  '- [Historical stock return calculator](https://tradingninvestment.com/average-stock-market-return/?start=1970&end=1985&amount=50000#rolling-returns) — Inclusive calendar years and starting dollars. Change start, end and amount to share a calculation.',
+]
+
 const llms = [
   '# TradingNInvestment',
   '',
@@ -72,6 +80,11 @@ const llms = [
   '',
   'Canonical site: https://tradingninvestment.com/',
   'Research index: https://tradingninvestment.com/research/',
+  '',
+  '## Market Data',
+  '',
+  '- [S&P 500 market breadth today](https://tradingninvestment.com/stock-market-breadth-today/) — Closing advance/decline counts, stocks above their moving averages, 52-week highs and lows, and sector ETF returns.',
+  ...interactiveResearch,
   '',
   '## Published Research',
   '',
@@ -225,6 +238,10 @@ const full = [
   'TradingNInvestment publishes independent financial research and market intelligence.',
   '',
   'Each research item below has one canonical public URL.',
+  '',
+  '## Interactive research and data',
+  '',
+  ...interactiveResearch,
   '',
   ...sortedItems.flatMap(
     (item) => [

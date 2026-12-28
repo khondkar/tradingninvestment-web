@@ -2,7 +2,9 @@ import fs from 'node:fs'
 import {breadthImages,breadthMeta} from '../market-breadth-charts.mjs'
 export const base='https://tradingninvestment.com/stock-market-today/'
 export const links=[
- ['Overview','Overview',''],['Heatmap','Heatmap & scanner','heatmap/'],['Sector-Health','Sector health','sector-health/'],['Market-Sentiment','Market Sentiment','market-sentiment/']
+ ['Market-Sentiment','Market Sentiment','market-sentiment/'],['Overview','Overview',''],
+ ['Heatmap','Heatmap & Scanner','heatmap/'],['Sector-Health','Sector Health','sector-health/'],
+ ['Breadth','Market Breadth','/stock-market-breadth-today/']
 ]
 export const esc=value=>String(value??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 export const num=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'
@@ -17,14 +19,14 @@ export function table(title,headers,rows){
   return `<div class="ref-scroll" tabindex="0" role="region" aria-label="${esc(title)}"><table><caption>${esc(title)}</caption><thead><tr>${headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
 }
 export function nav(active){
-  return '<nav class="ref-tabs" aria-label="Stock Market Today">'+links.map(([file,label])=>`<a href="${base}${links.find(v=>v[0]===file)[2]}"${active===file?' aria-current="page"':''}>${esc(label)}</a>`).join('')+'</nav>'
+  return '<nav class="ref-tabs" aria-label="Stock Market Today">'+links.map(([file,label])=>`<a href="${new URL(links.find(v=>v[0]===file)[2],base).href}"${active===file?' aria-current="page"':''}>${esc(label)}</a>`).join('')+'</nav>'
 }
 export const refCss=fs.readFileSync(new URL('reader.css',import.meta.url),'utf8')
 export function reference(name,title,intro,body,source,extra=''){
   return `<aside class="ref-section" id="market-reference" data-report="${esc(name)}" aria-labelledby="ref-title"><h2 id="ref-title">${esc(title)}</h2>${para(intro)}${body}<div class="ref-source">${source}${extra}</div></aside>`
 }
 export function head({title,desc,path,dateFrom,dateTo,fields,topics,preview}){
-  const id=base+path,brand={ '@type':'Organization',name:'TradingNInvestment',url:'https://tradingninvestment.com/'}
+  const id=new URL(path,base).href,brand={ '@type':'Organization',name:'TradingNInvestment',url:'https://tradingninvestment.com/'}
   const page={ '@type':'WebPage',name:title,description:desc,inLanguage:'en',publisher:brand,about:topics.map(name=>({'@type':'Thing',name})),isPartOf:{'@type':'WebSite',name:brand.name,url:brand.url}}
   const crumbs=[['Home',brand.url],['Stock Market Today',base]]
   if(path)crumbs.push([title,id])

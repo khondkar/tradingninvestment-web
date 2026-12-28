@@ -7,19 +7,26 @@ import type {HeatRow} from './heatData'
 import './SinceUpdate.css'
 
 type Props={
-  comparison?:Comparison; rows:HeatRow[]; pre:boolean; sector:string; url:string
+  comparison?:Comparison; rows:HeatRow[]; pre:boolean; sector:string; url:string; observed?:string
   inspect:(filter:ChangeFilter)=>void; closed:boolean; select:(row:HeatRow)=>void
 }
 
-export function SinceUpdate({comparison,rows,pre,sector,url,inspect,closed,select}:Props){
+export function SinceUpdate({comparison,rows,pre,sector,url,observed,inspect,closed,select}:Props){
   const [tip,hover]=useState<{x:number;y:number;r:QuoteMove}>()
   const [point,highlight]=useState<string>()
   const list=rows.flatMap(r=>comparison?.moves.get(r.ticker)??[])
   const total=list.length
-  if(!comparison||!total)return <section id="since-update" className="up-wait">
-    <h2>Since the last update</h2>
-    <p>{!comparison?'The comparison starts after two updates in the same session.':'No newer quotes to compare in this selection.'}</p>
-  </section>
+  if(!comparison||!total){
+    if(!rows.length)return null
+    const up=rows.filter(r=>r.change_pct>0).length
+    const down=rows.filter(r=>r.change_pct<0).length
+    return <section id="since-update" className="up-wait">
+      <h2>Since the previous close</h2>
+      <p>{sector||'S&P 500'} · {pre?'Premarket':'Regular session'}{observed?' · '+updateClock(observed)+' ET':''}</p>
+      <p><strong className="sh-up">{up} up</strong> · {rows.length-up-down} flat · <strong className="sh-down">{down} down</strong></p>
+      <p>{comparison?'No newer prices matched this selection.':'No earlier prices are available for this session.'} {pre||!closed?'This view switches to changes between updates when new prices arrive.':''}</p>
+    </section>
+  }
   const {start,end,stale,replay}=comparison
   const from=updateClock(start),to=updateClock(end)
   const day=new Date(end).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'})
@@ -93,7 +100,7 @@ export function SinceUpdate({comparison,rows,pre,sector,url,inspect,closed,selec
         <div><h2>Since the last update</h2>
         <p>{sector?brief(sector):'S&P 500'} · {session} · {day}</p></div>
         <div className="up-time"><b>{from}{latest==='Close'?' ET':''} <span>→</span> {latest}</b>
-          <small>{replay?'Historical replay':total+' matched stocks'}</small></div>
+          <small>{replay?'Historical replay':total+' matched stocks · saved quotes'}</small></div>
       </div>
       <div className="up-score">
         {heading(down.length,'down')}{heading(flat,'flat')}{heading(up.length,'up')}

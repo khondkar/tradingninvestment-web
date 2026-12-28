@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { CompactTables } from './TableDisclosure'
+import { isReturnLink } from '../../research/market-returns/rollingEmbed'
 import { InvestmentProvider } from '../../research/market-returns/Investment'
 import MarketBoard from '../../research/market-returns/MarketBoard'
 import { ArticleAuthorBio } from './AuthorBiography'
@@ -89,7 +90,8 @@ function Methods() {
 export default function SP500ReturnMethodsResearch() {
   useEffect(() => {
     // The site mounts a fresh React tree over the static article on first load.
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    const target = location.hash.slice(1) || (isReturnLink() ? 'rolling-returns' : '')
+    if (target) document.getElementById(target)?.scrollIntoView()
   }, [])
   return <InvestmentProvider><CompactTables.Provider value={true}><article className="mr-study">
     <Sections />

@@ -43,3 +43,26 @@
  .sh-page .mb-nav .sh-periods button{padding:0 6px}
  .sh-page .mb-nav .sh-periods{margin-right:auto}
 }
+
+/* Preserve a full tap target even in compact scanner and phone layouts. */
+.sh-page:not(.sh-paper) :is(.sh-periods, .ov-actions, .hm-options, .mb-nav) :is(button, select, a){
+  min-height:44px;touch-action:manipulation
+}
+.sh-page:not(.sh-paper) .sh-periods button {cursor:pointer;min-width:44px}
+@media(min-width:956px){.ov-page .ov-actions a{display:flex;align-items:center}}
+@media(max-width:410px){
+  .sh-page .hm-scanrow{flex-wrap:wrap}
+  .sh-page .hm-scanrow .sh-periods{flex-basis:100%}
+}
+.sh-page:not(.sh-paper) .sh-periods button:disabled {cursor:default}
+.sh-page:not(.sh-paper) .sh-periods button:focus-visible {outline:3px solid #3074cb;outline-offset:1px}
+.sh-page:not(.sh-paper) .sh-periods button:active:not(:disabled) {background:#064f46;color:#fff}
+.sh-page:not(.sh-paper) .sh-periods {background:#f1f5f6;border-radius:16px}
+.sh-page:not(.sh-paper) .sh-periods button {border-radius:12px}
+.sh-page:not(.sh-paper) .sh-periods button[aria-pressed=true] {
+  color:#005a50;background:white;box-shadow:0 1px 4px #133c3a14,inset 0 0 0 1px #cfe5df;font-weight:700
+}
+@media(prefers-reduced-motion:no-preference){
+  .sh-page:not(.sh-paper) .sh-periods button {transition:color .16s,background-color .16s,box-shadow .16s}
+}
+.sh-page .ov-switch+.tni-benchmark-strip {margin-top:0}

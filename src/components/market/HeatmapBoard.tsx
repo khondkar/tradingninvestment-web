@@ -1,3 +1,4 @@
+import MarketTab from './MarketTab'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import type {MarketTodaySnapshot} from '../../hooks/useMarketTodaySnapshot'
 import {brief, direction, share, stamp} from './sectorData'
@@ -114,18 +115,17 @@ export default function HeatmapBoard({snapshot}:{snapshot:MarketTodaySnapshot}){
 
   return <main className="sh-page ov-page hm-page" data-no-chart-share="" data-source={v.source}>
     <header className="sh-title"><h1>S&amp;P 500 Heatmap</h1>
-      <div><span>{pre?'Premarket cutoff':label+' snapshot'}</span><time dateTime={d.time}>{date}</time></div>
+      <div><span>{pre?'Premarket cutoff':label+' returns as of'}</span><time dateTime={d.time}>{date}</time></div>
     </header>
-    {period==='daily'&&<MarketBenchmarkStrip benchmarks={snapshot.benchmarks}/>}
     <div className={'hm-work'+(big?' hm-wide':'')} ref={workspace} id="heatmap-view">
       <div className="ov-switch">
         <div className="sh-periods" role="group" aria-label="Session or return period">
-          {timeframes.map(p=><button type="button" key={p.key} aria-pressed={period===p.key}
-            disabled={p.key!=='daily'&&p.key!=='premarket'&&!snapshot.sector_horizons?.[p.key]?.returns_by_sector}
-            onClick={()=>setTime(p.key)}>{p.key==='ytd'?'YTD':p.label}</button>)}
+          {timeframes.map(p=><MarketTab key={p.key} active={period===p.key}
+            disabled={p.key!=='daily'&&p.key!=='premarket'&&!snapshot.sector_horizons?.[p.key]?.returns_by_sector&&!snapshot.sector_horizons?.[p.key]?.listing_snapshot}
+            onSelect={()=>setTime(p.key)}>{p.key==='ytd'?'YTD':p.label}</MarketTab>)}
         </div>
         <div className="ov-actions">
-          {d.short&&!!rows.length&&<button type="button" className="hm-jumplink" onClick={()=>{expand(false);jump('since-update')}}>Since update<span> ↓</span></button>}
+          {d.short&&!!rows.length&&<button type="button" className="hm-jumplink" onClick={()=>{expand(false);jump('since-update')}}>{comparison&&rows.some(r=>comparison.moves.has(r.ticker))?'Since update':'Vs. close'}<span> ↓</span></button>}
           {paired&&<button type="button" className="hm-jumplink" onClick={()=>{expand(false);jump('reversals')}}>Reversals<span> ↓</span></button>}
 
           <button type="button" className="hm-jumplink" onClick={()=>scan()}>Scanner<span> ↓</span></button>
@@ -134,6 +134,7 @@ export default function HeatmapBoard({snapshot}:{snapshot:MarketTodaySnapshot}){
           </button>
         </div>
       </div>
+      {!big&&period==='daily'&&<MarketBenchmarkStrip benchmarks={snapshot.benchmarks}/>}
       {rows.length?<section className="sh-figure hm-card" id="heatmap" data-share-base={url} data-metric={label+' price returns'}>
         <div className="sh-visual hm-visual">
           <div className="hm-maphead">
@@ -184,7 +185,7 @@ export default function HeatmapBoard({snapshot}:{snapshot:MarketTodaySnapshot}){
       {hover&&<div className="tni-hm-tooltip" role="tooltip" style={{left:Math.max(8,Math.min(hover.x+14,innerWidth-301)),top:Math.max(8,Math.min(hover.y+16,innerHeight-205))}}>{info(hover.r)}</div>}
     </div>
     {!!rows.length&&<>
-      {d.short&&<SinceUpdate key={key} comparison={comparison} rows={rows} pre={pre} sector={sector} url={url} closed={closed}
+      {d.short&&<SinceUpdate key={key} comparison={comparison} observed={d.time} rows={rows} pre={pre} sector={sector} url={url} closed={closed}
         select={select} inspect={match=>scan(-1,match)}/>}
       {paired&&<Rotation pairs={pairs} choose={scan} filter={filter} closed={closed} date={stamp(official)} sector={sector} url={url}/>}
       <Scanner key={key+'-'+filter+'-'+changeFilter?.title} v={{...v,label:d.short?v.label:label}} rows={filteredMoves??(matching?matching.map(r=>d.bySymbol.get(r.ticker)!):rows)}
@@ -206,7 +207,7 @@ export default function HeatmapBoard({snapshot}:{snapshot:MarketTodaySnapshot}){
         <p>Green stocks rose, red stocks fell and gray stocks were flat. Darker shades mark larger moves, up to the limit shown in the key. Sector averages give every quoted stock equal weight.</p>
         <p>Highlights show the five biggest percentage moves in each sector, with the largest first. Full map sizes tiles by the magnitude of each move. A gold dot marks the largest absolute percentage move within each sector. Ties are broken alphabetically.</p></details>
       <details><summary>How are the periods and reversals calculated?</summary>
-        <p>Since the last update compares each new price with its price at the previous update in the same session. The percentage is the price difference divided by the earlier price. The previous close is used separately to show which stocks moved against their daily direction.</p>
+        <p>Since the last update compares the two saved observations shown. The interval can vary and may skip intervening quotes. We divide the change by the earlier price. Both observations must be from the same session. If there is no matched pair, the separate comparison uses the previous trading close.</p>
         <p>Each dot represents one stock. Bigger dots show larger percentage moves in either direction. A gold ring marks the ten largest moves in the selected session and sector. The ranking uses unrounded changes, breaks ties by ticker and excludes flat prices. Select a ranked ticker to see both prices.</p>
         <p>A repeated quote is excluded. A newer quote at the same price counts as flat. Times are update times in New York. Individual quotes can be older. Sectors are sorted by the share that rose, with flat stocks in gray beneath the sector name.</p>
         <p>Daily and premarket returns use the previous regular close. Premarket uses the latest available five-minute price before the cutoff. Weekly compares with the close on or before seven days ago. Monthly and YTD use the previous month-end and year-end closes.</p>

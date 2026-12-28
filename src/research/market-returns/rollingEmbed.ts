@@ -1,6 +1,6 @@
 import { defaultAmount, parseAmount } from './amount'
 import { holdingPeriods } from './math'
-import { complete, pageUrl, start } from './report'
+import { complete, pageUrl } from './report'
 import { metrics, type Mode, type RollingChart, type Selection } from './rollingChart'
 
 export const defaultPeriod = 'all' as const
@@ -13,14 +13,26 @@ export type ChartView = {
   barsView?: boolean
 }
 
+export function isReturnLink() {
+  if (typeof window === 'undefined') return false
+  if (location.hash) return location.hash === '#rolling-returns'
+  const params = new URLSearchParams(location.search)
+  return ['start', 'end', 'years', 'amount', 'view', 'plot'].some(key => params.has(key))
+}
+
 export function embedView(query: string): ChartView {
   const params = new URLSearchParams(query)
   const value = params.get('years')
-  const period = holdingPeriods.find(n => String(n) === value) ?? defaultPeriod
+  let period: number | 'all' = holdingPeriods.find(n => String(n) === value) ?? defaultPeriod
+  // A pair of calendar years is inclusive. Retain the older years+start and all+end links.
+  const paired = params.has('start') && params.has('end')
+  const first = complete.findIndex(row => String(row.year) === params.get('start'))
+  const last = complete.findIndex(row => String(row.year) === params.get('end'))
+  const valid = first >= 0 && last >= first
+  if (paired) period = valid && last - first + 1 < complete.length ? last - first + 1 : defaultPeriod
   const mode = metrics.find(m => m.key === params.get('view'))?.key ?? 'all'
-  const year = Number(params.get(period === 'all' ? 'end' : 'start'))
   const latest = complete.length - (period === 'all' ? 1 : period)
-  const index = year - start
+  const index = paired && !valid ? -1 : period === 'all' ? last : first
   const view = params.get('plot') === 'bars' ? { barsView: true } : {}
   const amount = parseAmount(params.get('amount') ?? '')
   return { period, mode, ...view, ...(amount === null ? {} : {amount}), pick: Number.isInteger(index) && index >= 0 && index < latest ? index : 'Latest' }
@@ -30,6 +42,7 @@ export function embedInfo(chart: RollingChart) {
   const url = new URL('embed/chart.html', pageUrl)
   url.searchParams.set('years', chart.full ? 'all' : String(chart.length))
   url.searchParams.set(chart.full ? 'end' : 'start', String(chart.yearAt(chart.index)))
+  if (!chart.full) url.searchParams.set('end', String(chart.current.end))
   if (chart.mode !== 'all') url.searchParams.set('view', chart.mode)
   if (chart.amount !== defaultAmount) url.searchParams.set('amount', String(chart.amount))
   if (chart.barsView) url.searchParams.set('plot', 'bars')

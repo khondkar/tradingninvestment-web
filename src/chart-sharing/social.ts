@@ -12,18 +12,22 @@ export function articleUrl(fragment?:string) {
   return url
 }
 
+// X's web intent cannot attach a File. For PNG posts leave the URL out so
+// X won't substitute the article's social card for the selected view.
+export function xImageComposer(title: string) {
+  const destination = new URL('https://x.com/intent/tweet')
+  const text = Array.from(title.replace(/\s+/g, ' ').trim())
+  destination.searchParams.set('text', text.length > 120 ? text.slice(0, 119).join('') + '…' : text.join(''))
+  return destination
+}
+
 // Keep the full chart URL (including the chosen session, filters and section)
 // inside a single query parameter of the platform's composer.
 export function chartShareUrl(network: ChartNetwork, {title, url}: {title: string; url: string}) {
-  const destination = new URL({
+  const destination = network === 'X' ? xImageComposer(title) : new URL({
     LinkedIn: 'https://www.linkedin.com/sharing/share-offsite/',
-    X: 'https://x.com/intent/tweet',
     Facebook: 'https://www.facebook.com/sharer/sharer.php',
   }[network])
-  if (network === 'X') {
-    const text = Array.from(title.replace(/\s+/g, ' ').trim())
-    destination.searchParams.set('text', text.length > 120 ? text.slice(0, 119).join('') + '…' : text.join(''))
-  }
   destination.searchParams.set(network === 'Facebook' ? 'u' : 'url', url)
   return destination.href
 }

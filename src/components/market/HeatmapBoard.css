@@ -241,3 +241,8 @@ body:has(.hm-wide) .pub-header{visibility:hidden}
 @media(min-width:385px){.hm-page .ov-switch .hm-jumplink span{display:inline;white-space:pre}}
 @media(max-width:384px){.hm-page .ov-switch .ov-actions button:last-child{font-size:0;padding:0;width:36px}.hm-page .ov-switch .ov-actions button svg{margin:0}}
 @media(hover:none){.hm-page .tni-hm-tooltip{display:none}}
+
+/* Reserve a little more space for the longer Premarket label on phones. */
+@media(max-width:520px){
+  .hm-page .ov-switch .sh-periods button:first-child{flex-grow:1.4}
+}

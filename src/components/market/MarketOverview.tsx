@@ -1,3 +1,4 @@
+import MarketTab from './MarketTab'
 import { useMemo, useState } from 'react'
 import type { MarketTodaySnapshot } from '../../hooks/useMarketTodaySnapshot'
 import MarketBenchmarkStrip from './MarketBenchmarkStrip'
@@ -14,22 +15,20 @@ export default function MarketOverview({snapshot}:{snapshot:MarketTodaySnapshot}
   const v=useMemo(()=>overviewData(snapshot,pre),[pre,snapshot])
   const [target,open]=useState<Parameters<Inspect>[0]>()
   const inspect:Inspect=opts=>open(opts)
-  const age=Date.now()-Date.parse(snapshot.generated_at_utc)
-  const regularStatus=age>=0&&age<=1800000?(snapshot.market_status==='open'?'Market open':'Market closed'):'Saved snapshot'
+  const regularStatus=snapshot.market_status==='open'?'Intraday quotes as of':'Regular session as of'
   const source=v.source||'Market data feed'
   return <main className="sh-page ov-page" id="overview" data-no-chart-share="" data-source={source}>
     <header className="sh-title">
       <h1>Stock Market Today</h1>
-      {v.time&&<div><span>{pre?'Premarket cutoff':regularStatus}</span><time dateTime={v.time}>{v.stamp}</time></div>}
+      {v.time?<div><span>{pre?'Premarket cutoff':regularStatus}</span><time dateTime={v.time}>{v.stamp}</time></div>:<div><span>{v.label} quotes unavailable</span></div>}
     </header>
-    {!pre&&<MarketBenchmarkStrip benchmarks={snapshot.benchmarks}/>}
     <div className="ov-switch">
       <div className="sh-periods" role="group" aria-label="Market session">
-        <button type="button" onClick={()=>session(true)} aria-pressed={pre}>
+        <MarketTab onSelect={()=>session(true)} active={pre}>
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M6 21h12M6 15a6 6 0 0 1 12 0M12 2v3M3 6l2 2M21 6l-2 2M1 13h2M21 13h2"/></svg>
           Premarket
-        </button>
-        <button type="button" onClick={()=>session(false)} aria-pressed={!pre}>Regular</button>
+        </MarketTab>
+        <MarketTab onSelect={()=>session(false)} active={!pre}>Regular</MarketTab>
       </div>
       <div className="ov-actions">
         <a href={'/stock-market-today/heatmap/'+(pre?'?period=premarket':'')}>Heatmap ↗</a>
@@ -40,6 +39,7 @@ export default function MarketOverview({snapshot}:{snapshot:MarketTodaySnapshot}
         </button>
       </div>
     </div>
+    {!pre&&<MarketBenchmarkStrip benchmarks={snapshot.benchmarks}/>}
     {v.n?<div key={v.label}>
       <OverviewBreadth v={v} inspect={inspect}/>
       <OverviewMoves v={v} inspect={inspect}/>
@@ -69,7 +69,7 @@ export default function MarketOverview({snapshot}:{snapshot:MarketTodaySnapshot}
       </details>
       <details><summary>How are sectors, gainers and losers ranked?</summary>
         <p>Each sector’s return is the arithmetic mean of its quoted stocks’ percentage changes. Choose Up or Down to rank sectors by participation. The leaders by average return can differ from the sectors with the most stocks rising.</p>
-        <p>Gainers and losers rank by percentage move, with up to ten stocks on each side. The <a href={'/stock-market-today/heatmap/'+(pre?'?period=premarket':'')}>full heatmap</a> groups stocks by sector. For longer periods, open <a href="/stock-market-today/sector-health/">Sector Health</a>.</p>
+        <p>Gainers and losers rank by percentage move, with up to ten stocks on each side. The <a href={'/stock-market-today/heatmap/'+(pre?'?period=premarket':'')}>full heatmap</a> groups stocks by sector. For closing data, see <a href="/stock-market-breadth-today/">market breadth and stocks above their 200-day average</a>. For longer periods, open <a href="/stock-market-today/sector-health/">Sector Health</a>.</p>
       </details>
       <details><summary>Sources, coverage and earnings</summary>
         <p>Quotes come from {source}. Data may be delayed. Stock prices are rounded for display, and coverage varies by session. Check the time shown at the top of the page before comparing returns.</p>

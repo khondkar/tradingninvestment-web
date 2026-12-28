@@ -62,12 +62,17 @@ dialog.tni-chart-preview>button {float:right;min-width:42px;font-size:24px;line-
 dialog.tni-chart-preview>.tni-chart-social {
   display:grid;grid-template-columns:minmax(0,1fr) minmax(44px,.6fr) minmax(0,1fr);margin:16px 0 8px;
 }
-.tni-chart-social>a {
+.tni-chart-social>a,dialog.tni-chart-preview .tni-chart-social>button,.tni-x-steps>a {
   display:flex;align-items:center;justify-content:center;min-height:44px;
   background:#103049;color:#fff;border-radius:9px;text-decoration:none;
-  font:650 14px/1.2 system-ui,sans-serif;
+  font:650 14px/1.2 system-ui,sans-serif;border:0
 }
-.tni-chart-social>a:is(:hover,:focus-visible) {background:#005d51;color:#fff}
+.tni-chart-social>a:is(:hover,:focus-visible),dialog.tni-chart-preview .tni-chart-social>button:is(:hover,:focus-visible),.tni-x-steps>a:hover {background:#005d51;color:#fff}
+.tni-chart-social>button:disabled {opacity:.55;cursor:default}
+dialog.tni-chart-preview>.tni-x-steps[hidden],.tni-x-steps:not([hidden])+.tni-chart-hint {display:none}
+dialog.tni-chart-preview>.tni-x-steps {margin:8px 0;padding:10px 12px;gap:10px;background:#edf8f5;border-radius:10px}
+dialog.tni-chart-preview>.tni-x-steps p {flex:1 1 220px;margin:0;color:#123144;font-size:14px}
+.tni-x-steps>a {flex:1 0 auto;background:#00634f;padding:0 14px}
 .tni-chart-preview p.tni-chart-hint {color:#3c5868;font-size:13px;margin:0}
 .tni-chart-preview input {box-sizing:border-box;width:100%;font:14px/1.5 system-ui,sans-serif;color:#24496a;border:1px solid #c9dadd;border-radius:7px;background:#f7fafb;padding:9px}
 .tni-chart-preview p {font:500 14px/1.5 system-ui,sans-serif;color:#075844;margin:10px 0 0}

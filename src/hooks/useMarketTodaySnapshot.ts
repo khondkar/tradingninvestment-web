@@ -51,6 +51,7 @@ export type SectorHorizon = {
   sectors: SectorRecord[]
   /** Percent returns keyed by sector and ticker, captured at updated_at_et. */
   returns_by_sector?: Record<string, Record<string, number>>
+  listing_snapshot?: {updated_at_et:string;returns_by_sector:Record<string,Record<string,number>>}
 }
 
 export type PreviousUpdate = {

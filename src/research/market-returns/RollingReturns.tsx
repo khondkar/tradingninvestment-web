@@ -6,7 +6,8 @@ import { holdingPeriods, rolling } from './math'
 import { complete, coverage, date, decadeSeries, end, fullSeries, historyCsv, pct, quote, rollingFile, start } from './report'
 import { colors, rollingChart, ytd, ytdYear, type Mode, type Selection, type Shortcut } from './rollingChart'
 import EmbedReturns from './EmbedReturns'
-import { defaultPeriod, embedInfo, embedView, type ChartView } from './rollingEmbed'
+import CopyChartLink from './CopyChartLink'
+import { defaultPeriod, embedInfo, embedView, isReturnLink, type ChartView } from './rollingEmbed'
 import DividendPath from './DividendPath'
 import ReturnStory from './ReturnStory'
 import { chartImage, downloadChart } from './rollingGraphic'
@@ -38,13 +39,15 @@ function placeAxisLabels(el: HTMLDivElement) {
 }
 
 export default function RollingReturns({ embed, demo = false }: { embed?: ChartView; demo?: boolean } = {}) {
-  const [initial] = useState(() => embed ?? (typeof window !== 'undefined' && window.location.hash === '#rolling-returns'
+  const [initial] = useState(() => embed ?? (isReturnLink()
     ? embedView(window.location.search) : undefined))
   const investment = useInvestment(initial?.amount)
   const {amount, setAmount} = investment
   const principal = amountLabel(amount)
   const [barsView, setBarsView] = useState(initial?.barsView ?? false)
   const [period, setPeriod] = useState<number | 'all'>(initial?.period ?? defaultPeriod)
+  const choices = typeof period === 'number' && !holdingPeriods.some(n => n === period)
+    ? [...holdingPeriods, period].sort((a,b) => a-b) : holdingPeriods
   const [mode, setMode] = useState<Mode>(initial?.mode ?? 'all')
   const viewport = useRef<HTMLDivElement>(null)
   const [picked, setPicked] = useState<Selection>(initial?.pick ?? 'Latest')
@@ -174,8 +177,8 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
       {!embed && <InvestmentField {...investment} />}
       <div className="mr-horizon">
         {!embed && <span className="mr-field-label">Holding period</span>}
-        <div className="mr-segments" role="group" aria-label="How long would you stay invested?">
-          {holdingPeriods.map(n => <button type="button" key={n} aria-pressed={period === n} aria-label={n + (n === 1 ? ' year' : ' years')}
+        <div className="mr-segments" style={{gridTemplateColumns: `repeat(${choices.length+1}, minmax(0,1fr))`}} role="group" aria-label="How long would you stay invested?">
+          {choices.map(n => <button type="button" key={n} aria-pressed={period === n} aria-label={n + (n === 1 ? ' year' : ' years')}
             onClick={() => {
               setPeriod(n)
               select(full ? 'Latest' : typeof picked === 'number' ? Math.min(complete.length-n, picked) : picked)
@@ -325,6 +328,7 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
     <footer>
       <details className="mr-help">
         <summary>How it works</summary>
+        {!embed && <p>Try <a href="?start=1970&amp;end=1985&amp;amount=50000#rolling-returns">$50,000 invested from 1970 through 1985</a>. Choose Copy link to share your dates, starting amount and chart settings.</p>}
         <p>Choose how long to stay invested, then pick the dates. {full ? <>All {complete.length} years follow a single hypothetical investment. Play moves the end year forward. Choose Full {complete.length} years to return to {end}.</> :
           <>Each point or bar group shows a different start year for the same holding period.{length > 1 && ' Neighboring periods overlap.'} Play moves through the starting years. Worst and Best use {focus.title.toLowerCase()}.</>}</p>
         {!embed && <p>Each {length<26?'segment':'dot'} represents one calendar year in your selected period. The ring runs clockwise from the highest return to the lowest. Darker shades indicate larger moves. Hover, tap or use the arrow keys to read a year. The multiple compares the ending value with dividends reinvested to the price-only balance before rounding.</p>}
@@ -340,6 +344,7 @@ export default function RollingReturns({ embed, demo = false }: { embed?: ChartV
         }}>{saving === 'download' ? 'Saving…' : 'PNG ↓'}</a>
         <a href={csvUrl} aria-label={full ? 'Download full history as CSV' : 'Download rolling returns as CSV'} download={full ? 'TNI-US-stocks-since-' + start + '.csv' : 'TNI-US-stock-rolling-returns.csv'}>CSV ↓</a>
         {!embed && <button type="button" disabled={!!saving} onClick={() => void save(true)} aria-haspopup="dialog">{saving === 'share' ? 'Opening…' : 'Share ↗'}</button>}
+        {!embed && <CopyChartLink href={embedInfo(chart).article} />}
         {!embed && <EmbedReturns chart={chart} demo={demo} pause={() => setPlaying(false)} />}
       </div>
     </footer>
