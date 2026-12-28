@@ -27,7 +27,7 @@ function Bars({rows,limit}:{rows:Bar[];limit?:number}){
 }
 function Card({id,q,note,children}:{id:string;q:string;note:ReactNode;children:ReactNode}){
   return <section id={id} className="vq-card" aria-labelledby={id+'-q'}>
-    <h4 id={id+'-q'}>{q}</h4><div className="vq-art">{children}</div><small>{note}</small><WriterButtons/>
+    <h4 id={id+'-q'}>{q}</h4><div className="vq-art">{children}</div><small>{note}</small><WriterButtons includeShare/>
   </section>
 }
 function Line({values,other,color=green,guide,markers=[]}:{values:number[];other?:number[];color?:string;guide?:number;markers?:number[]}){

@@ -142,7 +142,7 @@ export function investmentSvg({symbol,name,history,amount,start,end,basis,result
  return svg+'</svg>'
 }
 
-export async function saveInvestmentPng(props){
+export async function investmentPng(props){
  const img=new Image()
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(investmentSvg(props))
  await img.decode()
@@ -152,9 +152,5 @@ export async function saveInvestmentPng(props){
  canvas.getContext('2d').drawImage(img,0,0)
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
  if(!blob)throw Error('PNG unavailable')
- const a=document.createElement('a')
- a.download=[props.symbol+(props.metrics?'-vs-SPY':''),bases[props.basis].name,'investment',props.start,props.end].join('-')+'.png'
- a.href=URL.createObjectURL(blob)
- a.click()
- setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  return new File([blob],[props.symbol+(props.metrics?'-vs-SPY':''),bases[props.basis].name,'investment',props.start,props.end].join('-')+'.png',{type:'image/png'})
 }

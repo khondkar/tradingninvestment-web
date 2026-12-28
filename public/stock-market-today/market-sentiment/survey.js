@@ -577,7 +577,7 @@ const sentimentArt=(()=>{
  return {draw,capture,titles,esc}
 })()
 
-;(()=>{
+const attachSentimentSharing=(()=>{
  const {draw,capture,esc,titles}=sentimentArt
  const svgIcon=(path)=>`<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${path}"/></svg>`
  const download=svgIcon('M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5')
@@ -618,8 +618,10 @@ const sentimentArt=(()=>{
    for(let i=0;i<b.length;i+=16384)s+=String.fromCharCode(...b.subarray(i,i+16384))
    return 'data:image/svg+xml;base64,'+btoa(s)
  }
- async function png(kind,button){
+ async function png(kind,button,share){
    button.disabled=true
+   const host=button.closest('.figure-controls').parentElement
+   const info={title:titles[kind],url:'https://tradingninvestment.com/stock-market-today/market-sentiment/#'+host.id}
    try{
      const snapshot=capture(kind),{svg,W,H}=draw(snapshot)
      const canvas=document.createElement('canvas')
@@ -630,8 +632,12 @@ const sentimentArt=(()=>{
      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
      if(!blob)throw Error('PNG encoding failed')
-     save(blob,snapshot.file+'.png')
-   }catch(e){console.error(e);notify('PNG export failed. Try Embed to save this chart as HTML.')}
+     if(share)share(info,new File([blob],snapshot.file+'.png',{type:'image/png'}))
+     else save(blob,snapshot.file+'.png')
+   }catch(e){
+     if(share)share(info)
+     else{console.error(e);notify('PNG export failed. Try Embed to save this chart as HTML.')}
+   }
    finally{button.disabled=false}
  }
  function renderEmbed(){
@@ -850,6 +856,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    save(new Blob([file],{type:'text/html;charset=utf-8'}),view.file+'.html')
  }
  function controls(host,kind){
+   if(!host.id)host.id='chart-'+kind
    const bar=document.createElement('div')
    bar.className='figure-controls'
    bar.setAttribute('role','group')
@@ -886,4 +893,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    controls($('leaders').querySelector('.pad'),'leaders')
    controls($('swings'),'swings')
    controls($('test'),'backtest')
+   // The standalone report can also run without the site's sharing bundle.
+   return share=>{
+     for(const download of document.querySelectorAll('.figure-controls [data-png]')){
+       const kind=download.dataset.png
+       const button=document.createElement('button')
+       button.type='button'
+       button.textContent='Share'
+       button.setAttribute('aria-label','Share '+titles[kind])
+       button.onclick=()=>png(kind,button,share)
+       download.after(button)
+     }
+   }
  })()

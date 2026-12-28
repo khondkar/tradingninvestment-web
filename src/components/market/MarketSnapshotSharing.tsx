@@ -7,6 +7,7 @@ import { percent as pct } from './overviewData'
 import { brief } from './sectorData'
 import { embedMarketImage } from './marketEmbed'
 import { drawMarketLogo } from './downloadSectorPng'
+import { sharePreview } from '../../chart-sharing/mount'
 
 type SectorSummary = { sector: string; average_change_pct: number }
 type Kind = 'leaders' | 'top5' | 'heatmap'
@@ -336,14 +337,8 @@ export default function MarketSnapshotSharing(props: Props) {
         type: 'image/png'
       })
 
-      if (share && navigator.share &&
-          navigator.canShare?.({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title,
-          text: `TradingNInvestment market snapshot: ${title}`
-        })
-        setStatus('Share action completed.')
+      if (share) {
+        sharePreview({ title: title + ' · ' + props.periodLabel, url: props.shareUrl }, file)
         return
       }
 
@@ -354,11 +349,13 @@ export default function MarketSnapshotSharing(props: Props) {
       a.click()
       a.remove()
 
-      setStatus(share
-        ? 'PNG downloaded. You can upload it to your social app.'
-        : `Downloaded ${filename}`)
+      setStatus(`Downloaded ${filename}`)
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') return
+      if (share) {
+        sharePreview({ title: snapshotTitle(kind), url: props.shareUrl })
+        return
+      }
       setStatus(error instanceof Error
         ? error.message
         : 'Unable to generate PNG.')
@@ -366,7 +363,7 @@ export default function MarketSnapshotSharing(props: Props) {
   }
 
 
-  function shareSocial(kind: Kind, platform: 'linkedin' | 'x') {
+  function snapshotTitle(kind: Kind) {
     const sectorName = props.sector === 'all'
       ? 'S&P 500'
       : shortSector(props.sector)
@@ -377,18 +374,7 @@ export default function MarketSnapshotSharing(props: Props) {
         ? 'Top 5 Gainers & Losers + Heatmap'
         : 'Heatmap'
 
-    const title = `${sectorName} ${props.periodLabel} ${description} | TradingNInvestment`
-    const pageUrl = props.shareUrl
-
-    const destination = platform === 'linkedin'
-      ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`
-      : `https://x.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(pageUrl)}`
-
-    // Open the composer directly from the user click.
-    window.open(destination, '_blank', 'noopener,noreferrer')
-
-    // Download the matching selected-sector PNG.
-    void exportCard(kind, false)
+    return `${sectorName} ${props.periodLabel} ${description} | TradingNInvestment`
   }
 
   return (
@@ -410,25 +396,17 @@ export default function MarketSnapshotSharing(props: Props) {
             <div className="tni-snapshot-share-actions">
               <button type="button"
                 className="tni-snapshot-share-primary"
+                aria-haspopup="dialog"
+                aria-label={'Share '+format.label}
                 disabled={!props.stocks.length}
                 onClick={() => void exportCard(format.key, true)}>
-                Share snapshot ↗
+                Share
               </button>
               <button type="button"
                 className="tni-snapshot-share-download"
                 disabled={!props.stocks.length}
                 onClick={() => void exportCard(format.key, false)}>
                 Download PNG ↓
-              </button>
-              <button type="button"
-                disabled={!props.stocks.length}
-                onClick={() => shareSocial(format.key, 'linkedin')}>
-                LinkedIn ↗
-              </button>
-              <button type="button"
-                disabled={!props.stocks.length}
-                onClick={() => shareSocial(format.key, 'x')}>
-                Post to X ↗
               </button>
               <button type="button" data-market-embed={format.key} disabled={!props.stocks.length}
                 onClick={()=>void exportCard(format.key,false,true)}>Embed</button>
@@ -437,10 +415,6 @@ export default function MarketSnapshotSharing(props: Props) {
         ))}
       </div>
 
-      <p className="tni-snapshot-share-help">
-        LinkedIn and X open a sharing window and download
-        the selected PNG. Attach the PNG before posting.
-      </p>
       <p role="status" className="tni-snapshot-share-status">{status}</p>
     </section>
   )

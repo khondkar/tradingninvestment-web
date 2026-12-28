@@ -1,3 +1,4 @@
+import ChartActions from '../../chart-sharing/ChartActions'
 import {useState,useRef} from 'react'
 import {chartFile} from '../../chart-sharing/export'
 import publication from './publication.json'
@@ -8,18 +9,19 @@ export function save(file){
 }
 export function Tools({name,title,note='Source · ChartExchange   /   TradingNInvestment calculations',selector}){
  const ref=useRef(),[busy,setBusy]=useState(false),[code,show]=useState(''),[error,err]=useState(false)
+ const source=()=>chartFile(selector?ref.current.parentNode.querySelector(selector):ref.current.previousElementSibling,{url:'https://tradingninvestment.com'+publication.path,fileName:'TNI-SPCX-'+name+'.png',title,note})
  async function go(embed){
    if(embed&&code){show('');return}
    err(false);setBusy(true)
    try{
-    const plot=selector?ref.current.parentNode.querySelector(selector):ref.current.previousElementSibling
-    const file=await chartFile(plot,{url:'https://tradingninvestment.com'+publication.path,fileName:'TNI-SPCX-'+name+'.png',title,note})
+    const file=await source()
     if(!embed)save(file)
     else {const r=new FileReader();r.onload=()=>show('<a href="https://tradingninvestment.com'+publication.path+'"><img alt="'+title.replaceAll('&','&amp;').replaceAll('"','&quot;')+'" style="max-width:100%;height:auto" src="'+r.result+'"></a>');r.readAsDataURL(file)}
    }catch(e){err(true);console.error(e)}finally{setBusy(false)}
  }
  return <div className="s-tools" ref={ref}><div><span><img alt="TradingNInvestment logo" src={icon} width="22" height="22"/>TradingNInvestment</span>
  <button type="button" disabled={busy} onClick={()=>go(false)} data-png={name}><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>{busy?'Preparing…':'Download PNG'}</button>
+ <ChartActions title={title} source={source}/>
  <button type="button" disabled={busy} aria-expanded={!!code} onClick={()=>go(true)}>&lt;/&gt; Embed</button></div>
  {error&&<div role="alert">Export unavailable. Try again with the chart in view.</div>}
  {code&&<label>Static chart HTML · Select and copy to embed this snapshot.<textarea readOnly rows="2" onFocus={e=>e.target.select()} value={code}/></label>}</div>

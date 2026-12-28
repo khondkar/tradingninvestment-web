@@ -1,3 +1,4 @@
+import ChartActions from '../../chart-sharing/ChartActions'
 import {Fundamentals} from './IndexPanels'
 import {useId,useState} from 'react'
 import './compareTools.css'
@@ -22,6 +23,7 @@ function SimulationShare({chart,slug,symbol}){
      <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M2 13v4h16v-4"/></svg>
      Download PNG
     </a>
+    <ChartActions source={chart.src} title={symbol+' 10-year Monte Carlo simulation'} url={article}/>
     <button type="button" aria-expanded={open} aria-label="Embed 10-year Monte Carlo simulation" onClick={()=>{toggle(!open);status('')}}>
      <span aria-hidden="true">{'</>'}</span> Embed
     </button>

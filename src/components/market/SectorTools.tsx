@@ -9,7 +9,9 @@ export function SectorTools({title,slug,note,renderFile}:{title:string;slug:stri
   const last=useRef<{key:string;file:File}|null>(null)
   async function render(e:MouseEvent<HTMLButtonElement>,action:'download'|'share'|'embed'='download'){
     const parent=e.currentTarget.closest<HTMLElement>('.sh-figure')!
-    const url=(parent.dataset.shareBase || 'https://tradingninvestment.com/stock-market-today/sector-health/')+'#'+parent.id
+    const period=parent.closest<HTMLElement>('.mb-health')?.dataset.period
+    const sectorUrl='https://tradingninvestment.com/stock-market-today/sector-health/'+(period?'?period='+encodeURIComponent(period):'')
+    const url=(parent.dataset.shareBase || sectorUrl)+'#'+parent.id
     setBusy(true)
     setError(false)
     try{
@@ -41,7 +43,7 @@ export function SectorTools({title,slug,note,renderFile}:{title:string;slug:stri
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
         <span><span className="sh-download-word">Download </span>PNG</span>
       </button>
-      <button type="button" disabled={busy} aria-label={'Share '+title} onClick={e=>render(e,'share')}>
+      <button type="button" disabled={busy} aria-haspopup="dialog" aria-label={'Share '+title} onClick={e=>render(e,'share')}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M6 11H4v10h16V11h-2"/></svg>
         Share
       </button>

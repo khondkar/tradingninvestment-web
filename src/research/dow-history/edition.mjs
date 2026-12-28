@@ -12,7 +12,7 @@ function gallery() {
   const cards=entries.map(({slug,title,period,anchor})=>{
     const titleText=escape(title)
     const link='./charts/dow-'+slug+'.png'
-    return '<div><a href="'+link+'" download><img loading="lazy" decoding="async" src="'+link+'" alt="'+escape('Dow Jones · '+period)+' · '+titleText+'"><span>'+titleText+'</span></a><button type="button" data-embed-png="'+slug+'" data-print-period="'+escape(period)+'" data-anchor="'+escape(anchor)+'" aria-label="Embed '+titleText+'">&lt;/&gt; Embed</button></div>'
+    return '<div><a href="'+link+'" download><img loading="lazy" decoding="async" src="'+link+'" alt="'+escape('Dow Jones · '+period)+' · '+titleText+'"><span>'+titleText+'</span></a><button type="button" data-share-png="'+slug+'" data-print-period="'+escape(period)+'" data-anchor="'+escape(anchor)+'" aria-label="Share '+titleText+'" aria-haspopup="dialog" style="margin-right:14px">Share</button><button type="button" data-embed-png="'+slug+'" data-print-period="'+escape(period)+'" data-anchor="'+escape(anchor)+'" aria-label="Embed '+titleText+'">&lt;/&gt; Embed</button></div>'
   }).join('')
   return '<details id="dow-images" class="lb-fold"><summary>Chart downloads · '+entries.length+' PNGs</summary><div class="print-gallery">'+cards+'</div></details>'
 }

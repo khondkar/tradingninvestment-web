@@ -7,17 +7,19 @@ type Request = {node:Element;quick:boolean;share?:boolean}
 export function toolsFor(node:Element,quick=false,share=false) {
   document.dispatchEvent(new CustomEvent('tni:market-figure',{detail:{node,quick,share}}))
 }
-export function WriterButtons({target,scope}:{target?:string;scope?:string}){
+export function WriterButtons({target,scope,includeShare=false}:{target?:string;scope?:string;includeShare?:boolean}){
+  // Some studies have a Share button of their own beside the CSV export.
+  const actions=includeShare?['PNG','Share','Embed']:['PNG','Customize & embed']
   return <div className="mr-writer" role="group" aria-label="Use this chart">
-    {[true,false].map(quick=><button key={String(quick)} type="button" onClick={e=>{
+    {actions.map(action=><button key={action} type="button" aria-haspopup={action==='PNG'?undefined:'dialog'} onClick={e=>{
       const parent=e.currentTarget.parentElement!.parentElement!
       const root=scope?parent.closest(scope):parent
       const figure=target?root?.querySelector(target):root
-      if(figure)toolsFor(figure,quick)
+      if(figure)toolsFor(figure,action==='PNG',action==='Share')
     }}>
       <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d={quick?'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5':'M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18'}/>
-      </svg>{quick?'PNG':'Customize & embed'}
+        <path d={action==='PNG'?'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5':action==='Share'?'M12 15V3M7 8l5-5 5 5M6 11H4v10h16V11h-2':'M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18'}/>
+      </svg>{action}
     </button>)}
   </div>
 }

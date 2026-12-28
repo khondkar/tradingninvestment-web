@@ -45,7 +45,7 @@ export function indexReturnCard(dates: string[], returns: number[][], market = f
   </svg>`
 }
 
-export async function downloadReturnCard(dates: string[], returns: number[][], market = false, share = false) {
+export async function indexReturnFile(dates: string[], returns: number[][], market = false) {
   const source = URL.createObjectURL(new Blob([indexReturnCard(dates, returns, market)], {type: 'image/svg+xml;charset=utf-8'}))
   try {
     const image = new Image()
@@ -59,21 +59,7 @@ export async function downloadReturnCard(dates: string[], returns: number[][], m
     context.drawImage(image, 0, 0)
     const png = await new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG unavailable')), 'image/png'))
     const name = 'TNI-index-cumulative-returns-' + dates[0] + '-to-' + dates.at(-1) + '.png'
-    if (share) {
-      const { sharePreview } = await import('../../chart-sharing/mount')
-      sharePreview({
-        title: 'S&P 500, Dow and Nasdaq cumulative returns',
-        url: 'https://tradingninvestment.com/average-stock-market-return/#sp500-compare',
-      }, new File([png], name, {type:'image/png'}))
-      return
-    }
-    const link = document.createElement('a')
-    link.href = URL.createObjectURL(png)
-    link.download = name
-    document.body.appendChild(link)
-    link.click()
-    link.remove()
-    setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+    return new File([png],name,{type:'image/png'})
   } finally {
     URL.revokeObjectURL(source)
   }

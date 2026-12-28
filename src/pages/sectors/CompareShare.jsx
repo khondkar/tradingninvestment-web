@@ -1,3 +1,4 @@
+import ChartActions from '../../chart-sharing/ChartActions'
 import {useState,useEffect,useId} from 'react'
 import './compareTools.css'
 import {date} from '../../components/research/IndexRiskSections'
@@ -8,7 +9,7 @@ import library from './indexdata/tickers.json'
 const origin='https://tradingninvestment.com'
 const titleFor=(loss,amount)=>loss?'Drawdown from peak':'Growth of '+amount.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:amount%1?2:0})
 export function CompareShare({slug,amount,chosen,sample,palette,first,last,loss,canEmbed}){
- const [open,toggle]=useState(false),[busy,setBusy]=useState(false),[error,warn]=useState(''),[copied,setCopied]=useState('')
+ const [open,toggle]=useState(false),[copied,setCopied]=useState('')
  const id=useId()
  const title=titleFor(loss,amount)+' · '+chosen.join(' vs. ')
  const query=new URLSearchParams({tickers:chosen.join(','),from:first,to:last,amount:String(amount),view:loss?'drawdown':'growth'})
@@ -18,29 +19,18 @@ export function CompareShare({slug,amount,chosen,sample,palette,first,last,loss,
   try{await navigator.clipboard.writeText(code);setCopied(code)}
   catch{document.getElementById(id).select();setCopied('manual')}
  }
- async function save(){
-  setBusy(true);warn('')
-  try{
-   const {saveComparison}=await import('./comparePng.mjs')
-   await saveComparison({slug,chosen,sample,amount,loss,palette,title:titleFor(loss,amount),period:date(first)+' – '+date(last)})
-  }catch{warn('Could not save the chart. Please try again.')}
-  finally{setBusy(false)}
- }
+ const file=async()=> (await import('./comparePng.mjs')).comparisonPng({slug,chosen,sample,amount,loss,palette,title:titleFor(loss,amount),period:date(first)+' – '+date(last)})
  return <div className="ix-share">
   <div className="ix-share-row">
    <a href={origin+'/'+slug+'/#'+chosen[0].toLowerCase()+'-compare'} target="_blank" rel="noopener">
     <img src="/favicon.svg" width="23" height="23" alt="" aria-hidden="true"/>TradingNInvestment
    </a>
    <div>
-    <button type="button" onClick={save} disabled={busy}>
-     <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M2 13v4h16v-4"/></svg>
-     {busy?'Saving…':'Download PNG'}
-    </button>
-    <button type="button" aria-label="Embed comparison chart" aria-expanded={open} onClick={()=>{toggle(!open);setCopied('')}}><span aria-hidden="true">{'</>'}</span> Embed</button>
+    <ChartActions download source={file} title={canEmbed?title:'Portfolio comparison'} embed={!canEmbed}/>
+    {canEmbed&&<button type="button" aria-label="Embed comparison chart" aria-expanded={open} onClick={()=>{toggle(!open);setCopied('')}}><span aria-hidden="true">{'</>'}</span> Embed</button>}
    </div>
   </div>
-  {error&&<div role="alert">{error}</div>}
-  {open&&(canEmbed?<div className="ix-code">
+  {open&&canEmbed&&<div className="ix-code">
    <label htmlFor={id}>Embed this comparison</label>
    <div>{chosen.join(' · ')}<br/>{titleFor(loss,amount)} · {date(first)} – {date(last)}</div>
    <textarea id={id} readOnly rows={4} value={code} onFocus={e=>e.target.select()}/>
@@ -49,7 +39,8 @@ export function CompareShare({slug,amount,chosen,sample,palette,first,last,loss,
     <a target="_blank" rel="noopener" href={url}>Preview chart ↗</a>
    </div>
    <span role="status">{copied===code?'Embed code copied.':copied==='manual'?'Copy the selected code manually.':''}</span>
-  </div>:<div className="ix-code" role="status">Imported CSV data stays in this browser. Download a PNG or remove imported tickers to embed the interactive chart.</div>)}
+  </div>}
+  {!canEmbed&&<small>Imported data stays in this browser. Embed includes only a snapshot of the visible chart.</small>}
  </div>
 }
 

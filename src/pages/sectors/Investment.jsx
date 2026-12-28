@@ -99,10 +99,10 @@ export function createInvestment({symbol,name,slug},history){
     {result.begin<spyFrom?<span>Daily risk and SPY tools start with {Number(spyFrom.slice(0,4))+1} returns.</span>:<a {...link('compare')}>Compare with SPY <span aria-hidden="true">→</span></a>}
     {result.begin>=spyFrom&&<a {...link('risk')}>View investment risk <span aria-hidden="true">→</span></a>}
    </div>}
-   {(hasStudy(symbol)||['PG','AXP','MMM','QQQ','IWM'].includes(symbol))&&<InvestmentShare {...{symbol,name,slug,embedded,history,amount,start,end,basis,result,basisNote,metrics,spyHistory}}
+   <InvestmentShare interactive={hasStudy(symbol)||['PG','AXP','MMM','QQQ','IWM'].includes(symbol)} {...{symbol,name,slug,embedded,history,amount,start,end,basis,result,basisNote,metrics,spyHistory}}
     amountText={money(amount)} balanceText={money(result.balance)} gainText={money(Math.abs(result.gain))}
     returnText={percent(result.change)} annualText={result.annual===null?'Under 1 year':percent(result.annual)}
-    dates={date(result.begin)+' – '+date(result.through)}/>}
+    dates={date(result.begin)+' – '+date(result.through)}/>
    </>
    :<div className="ti-error" role="alert">Enter a positive amount with up to two decimal places.</div>}
   </div>

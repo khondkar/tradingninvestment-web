@@ -1,4 +1,5 @@
 import { candidates, chartInfo, target, type ChartInfo } from './targets'
+import { chartNetworks, chartShareUrl } from './social'
 import './share.css'
 
 function button(label:string, action:()=>void, icon?:'save'|'share') {
@@ -19,7 +20,7 @@ function button(label:string, action:()=>void, icon?:'save'|'share') {
   return b
 }
 
-function save(file:File) {
+export function save(file:File) {
   const link=document.createElement('a')
   link.href=URL.createObjectURL(file)
   link.download=file.name
@@ -27,6 +28,11 @@ function save(file:File) {
   link.click()
   link.remove()
   window.setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+}
+
+export async function embedSnapshot(info:Pick<ChartInfo,'title'|'url'>,file:File) {
+  const {embedMarketImage}=await import('../components/market/marketEmbed')
+  await embedMarketImage(file,info.title,info.url)
 }
 
 export function sharePreview(info:Pick<ChartInfo, 'title' | 'url'>, file?:File) {
@@ -44,7 +50,7 @@ export function sharePreview(info:Pick<ChartInfo, 'title' | 'url'>, file?:File) 
   const link=document.createElement('input')
   link.value=info.url
   link.readOnly=true
-  link.setAttribute('aria-label','Article link')
+  link.setAttribute('aria-label','Chart link')
   link.addEventListener('focus',()=>link.select())
   const copyLink=button('Copy link',async()=>{
     try {
@@ -78,7 +84,27 @@ export function sharePreview(info:Pick<ChartInfo, 'title' | 'url'>, file?:File) 
       }))
     }
     actions.append(button('Download PNG',()=>save(file),'save'))
-  } else status.textContent='The image could not be prepared. You can still share the article link.'
+  } else status.textContent='The image could not be prepared. You can still share the link.'
+  const social=document.createElement('div')
+  social.className='tni-chart-social'
+  social.setAttribute('role','group')
+  social.setAttribute('aria-label','Share chart link')
+  for(const network of chartNetworks) {
+    const a=document.createElement('a')
+    a.textContent=network
+    a.href=chartShareUrl(network,info)
+    a.target='_blank'
+    a.rel='noopener noreferrer'
+    a.setAttribute('aria-label','Share on '+network+' (opens in a new tab)')
+    social.append(a)
+  }
+  dialog.append(social)
+  if(file) {
+    const hint=document.createElement('p')
+    hint.className='tni-chart-hint'
+    hint.textContent='These buttons share a link. To include the chart, attach the PNG to your post.'
+    dialog.append(hint)
+  }
   actions.append(copyLink)
   dialog.append(actions,link,status)
   dialog.addEventListener('close',()=>dialog.remove(),{once:true})
@@ -86,7 +112,20 @@ export function sharePreview(info:Pick<ChartInfo, 'title' | 'url'>, file?:File) 
   dialog.showModal()
 }
 
-function toolbar(visual:Element) {
+// Pair the original interactive embed control with its plot. Only charts without
+// a published interactive embed need a static snapshot embed.
+function controlsFor(visual:Element,anchor:Element) {
+  const price=visual.closest('.ap')?.querySelector('[data-embed-chart="price"]')
+  const next=[anchor,visual.closest('figure'),visual.closest('.tq-scroll')]
+    .map(el=>{
+      const sibling=el?.nextElementSibling
+      return sibling?.matches('.tp-caption') ? sibling.nextElementSibling : sibling
+    })
+    .find(el=>el?.matches('[data-embed-chart],.soxl-downloads'))
+  return price || next
+}
+
+function toolbar(visual:Element,hasEmbed:boolean) {
   const bar=document.createElement('div')
   bar.className='tni-chart-tools'
   bar.role='group'
@@ -98,8 +137,9 @@ function toolbar(visual:Element) {
   function marketExport(quick:boolean,share=false){
     document.dispatchEvent(new CustomEvent('tni:market-figure',{detail:{node:visual,quick,share}}))
   }
-  async function run(share:boolean) {
-    if(market){marketExport(!share,share);return}
+  async function run(action:'download'|'share'|'embed') {
+    const share=action==='share'
+    if(market){marketExport(action==='download',share);return}
     if (bar.hasAttribute('aria-busy')) return
     const info=chartInfo(visual)
     bar.setAttribute('aria-label','Chart actions · '+info.title)
@@ -110,20 +150,24 @@ function toolbar(visual:Element) {
       const file=await chartFile(visual,info)
       if (!bar.isConnected) return
       if(share) sharePreview(info,file)
+      else if(action==='embed') await embedSnapshot(info,file)
       else save(file)
       status.textContent=''
     }catch(error){
       console.warn('Chart export unavailable',error)
-      status.textContent=share?'':'Could not save. Try again.'
+      status.textContent=share?'':'Chart unavailable. Try again.'
       if(share && bar.isConnected) sharePreview(info)
     }finally{
       bar.removeAttribute('aria-busy')
     }
   }
-  bar.append(status,button('Download PNG',()=>void run(false),'save'),button('Share',()=>void run(true),'share'))
-  if(market){
-    const extra=button('Customize & embed',()=>marketExport(false))
-    extra.classList.add('mp-trigger')
+  const share=button('Share',()=>void run('share'),'share')
+  share.setAttribute('aria-haspopup','dialog')
+  bar.append(status,button('Download PNG',()=>void run('download'),'save'),share)
+  if(!hasEmbed){
+    const extra=button('Embed',()=>void run('embed'))
+    extra.setAttribute('aria-haspopup','dialog')
+    if(market) extra.classList.add('mp-trigger')
     bar.append(extra)
   }
   return bar
@@ -136,8 +180,13 @@ export function installChartSharing() {
     const chart=target(node)
     if (!chart || entries.has(chart.anchor) || !chart.anchor.parentElement) return
     const {anchor,visual}=chart
-    const bar=toolbar(visual)
-    anchor.after(bar)
+    const existing=controlsFor(visual,anchor)
+    if(existing?.matches('[data-native-png],.soxl-downloads')) return
+    const slot=existing?.querySelector('[data-chart-tools-slot]')
+    const useSlot=slot && !slot.firstElementChild
+    const bar=toolbar(visual,!!useSlot)
+    if(useSlot) slot.append(bar)
+    else anchor.after(bar)
     entries.set(anchor,{bar,visual})
   }
   function scan(host:Element) {
