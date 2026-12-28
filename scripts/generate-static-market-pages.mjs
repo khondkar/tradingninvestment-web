@@ -1,4 +1,5 @@
 import {renderMarketPages} from './market-reader/reader-markets.mjs'
+import {installMarketChartArchives} from './market-reader/chart-archive.mjs'
 import {refCss} from './market-reader/reader-shared.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -246,4 +247,5 @@ for (const page of pages) {
   fs.writeFileSync(destination, html)
 }
 
+installMarketChartArchives(dist)
 console.log(`TNI static market page metadata generated: ${pages.length}`)
