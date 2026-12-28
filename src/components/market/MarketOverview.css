@@ -213,7 +213,7 @@
  .ov-page .ov-figure{padding-top:24px;margin-bottom:24px}
  .ov-page .ov-figure:has(.ov-breadth){border:none;padding-top:0}
  .ov-switch{margin:15px 0 14px;gap:9px}
- .sh-page.ov-page .ov-switch .sh-periods button{font-size:15px;min-height:40px;padding:0 9px}
+ .sh-page.ov-page .ov-switch .sh-periods button{font-size:15px;min-height:44px;padding:0 9px}
  .ov-page .ov-actions button{font-size:14px;padding:0 11px;border-radius:10px}
  .ov-actions button span{display:none}
  .ov-actions svg{margin-right:6px}

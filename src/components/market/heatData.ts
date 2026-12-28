@@ -19,7 +19,8 @@ export function heatStyle(n:number,period:Interval) {
 export function readMap(snapshot:MarketTodaySnapshot,period:Interval){
   const pre=period==='premarket', short=pre||period==='daily'
   const v=overviewData(snapshot,pre)
-  const h=period==='premarket'?undefined:snapshot.sector_horizons?.[period]
+  const sector=period==='premarket'?undefined:snapshot.sector_horizons?.[period]
+  const h=sector?.returns_by_sector?sector:sector?.listing_snapshot
   const time=short?v.time:h?.updated_at_et
   const label=timeframes.find(p=>p.key===period)!.range
   const rows:HeatRow[]=short?v.stocks.slice():Object.entries(h?.returns_by_sector??{}).flatMap(([sector,stocks])=>

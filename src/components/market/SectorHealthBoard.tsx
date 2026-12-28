@@ -1,3 +1,4 @@
+import MarketTab from './MarketTab'
 import { useMemo, useState } from 'react'
 import type { MarketTodaySnapshot } from '../../hooks/useMarketTodaySnapshot'
 import { brief, direction, movement, pct, sectorData, share, wheel, type HealthData } from './sectorData'
@@ -22,8 +23,8 @@ function SectorFocus({data,period,setPeriod,picked,setPicked}:{
   return <section className="sh-lead sh-figure" id="sector-health" aria-labelledby="sh-pulse">
     <div className="sh-pickrow">
       <div className="sh-periods" role="group" aria-label="Sector ring period">
-        {data.groups.map((h,i)=><button type="button" key={h.key} disabled={!h.rows.length} aria-pressed={period===i}
-          onClick={()=>{setPeriod(i);setHover('')}}>{h.key==='ytd'?'YTD':h.label}</button>)}
+        {data.groups.map((h,i)=><MarketTab key={h.key} disabled={!h.rows.length} active={period===i}
+          onSelect={()=>{setPeriod(i);setHover('')}}>{h.key==='ytd'?'YTD':h.label}</MarketTab>)}
       </div>
 
     </div>
@@ -105,9 +106,9 @@ export default function SectorHealthBoard({snapshot}:{snapshot:MarketTodaySnapsh
   const link='/stock-market-today/heatmap/?period='+data.groups[period].key
   return <div className="mb-health" data-period={data.groups[period].key}>
     <nav className="mb-nav" aria-label="Sector views">
-      <div className="sh-periods">
-        <button type="button" aria-pressed={ring} onClick={()=>show(true)}>Ring</button>
-        <button type="button" aria-pressed={!ring} onClick={()=>show(false)}>Matrix</button>
+      <div className="sh-periods" role="group" aria-label="Sector view">
+        <MarketTab active={ring} onSelect={()=>show(true)}>Ring</MarketTab>
+        <MarketTab active={!ring} onSelect={()=>show(false)}>Matrix</MarketTab>
       </div>
       {data.complete.length>1&&<button type="button" onClick={()=>jump('sector-rotation')}>Leadership ↓</button>}
       <button type="button" onClick={()=>jump('daily-moves')}>Stock moves ↓</button>

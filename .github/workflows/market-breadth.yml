@@ -1,0 +1,52 @@
+name: Refresh market breadth and session quotes
+on:
+  workflow_dispatch:
+  schedule:
+    # Preserve local market time across DST. The last run retries a delayed close.
+    - cron: '15 10 * * 1-5'
+      timezone: America/New_York
+    - cron: '35 13 * * 1-5'
+      timezone: America/New_York
+    - cron: '30 16,18 * * 1-5'
+      timezone: America/New_York
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-breadth-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install "pandas>=2.2,<4" "pandas_market_calendars>=5,<6" "yfinance>=0.2.66,<2" lxml
+      - run: python -m unittest discover -s scripts/market-reader
+      - name: Check the latest completed NYSE close
+        id: close
+        continue-on-error: true
+        run: python scripts/market-reader/daily_breadth.py
+      - name: Check the intraday quote feed separately
+        id: quotes
+        continue-on-error: true
+        run: python scripts/market-reader/refresh_briefing.py
+      - name: Publish only independently validated public data
+        run: |
+          git add src/data/market-today/{briefing,breadth}.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update verified market session data"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Flag stale or incomplete providers
+        if: steps.close.outcome == 'failure' || steps.quotes.outcome == 'failure'
+        run: exit 1

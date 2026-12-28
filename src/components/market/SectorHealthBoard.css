@@ -249,7 +249,7 @@ body:has(.sh-page) .pub-header .pub-wrap{width:min(1200px,calc(100% - 56px))}
   .sh-lead{border:0;padding:0}
   .sh-pickrow{gap:8px;margin:0 0 21px}
   .sh-periods{flex:1;min-width:0;padding:3px;gap:1px;border-radius:12px}
-  .sh-page:not(.sh-paper) .sh-periods button{flex:1;padding:0 6px;font-size:clamp(12px,3.5vw,15px);min-height:38px;border-radius:9px}
+  .sh-page:not(.sh-paper) .sh-periods button{flex:1;padding:0 6px;font-size:clamp(12px,3.5vw,15px);min-height:44px;border-radius:9px}
   .sh-page .sh-jump{font-size:14px;min-height:40px}
   .sh-jump svg{display:none}
   .sh-tools{flex-direction:column;gap:10px;padding:12px 0 0}

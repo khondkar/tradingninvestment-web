@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import HomeSearch from './home/HomeSearch'
 import { publicLab, trialUrl } from './home/homeLinks'
 import { equityScanners } from './market/ScannerLinks'
+import { marketOverview, marketSections } from './market/marketSections'
 import './PublicNavigation.css'
 
 const paths = {
@@ -9,9 +10,11 @@ const paths = {
   search:'M20 20l-5-5M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0',
   down:'M6 9l6 6 6-6', menu:'M3 5h18M3 12h18M3 19h18',
   grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  tiles:'M3 3h18v18H3zM12 3v18M12 12h9M3 15h9M17 12v9',
   stock:'M3 4v16h18M6 15l5-6 4 3 6-8',
   stack:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
   bars:'M4 20V9h4v11zM10 20V4h4v16zM16 20V13h4v7z',
+  breadth:'M10 3a9 9 0 1 0 11 11h-6a4 4 0 1 1-5-5zM14 3v6a4 4 0 0 1 1 1h6a9 9 0 0 0-7-7z',
   clock:'M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0M12 6v6l4 2',
   risk:'M12 3 3 7v6c0 4 6 8 9 9 3-1 9-5 9-9V7zM8 12l3 3 5-6',
   book:'M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15',
@@ -22,16 +25,10 @@ const paths = {
 export function Icon({name, size = 17}:{name:keyof typeof paths, size?:number}) {
   return <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" fill="none"><path d={paths[name]}/></svg>
 }
-type Tab = [string, string, keyof typeof paths]
+type Guide = {hint:string, compact?:string, shortHint?:string}
+type Tab = readonly [string, string, keyof typeof paths, Guide?]
 const groups = {
-  'Stock Market Today': [
-    ['/stock-market-today/','Overview','grid'],
-    ['/stock-market-today/heatmap/','Heatmap & scanner','bars'],
-    ['/stock-market-today/sector-health/','Sector health','stock'],
-    ['/stock-market-today/market-sentiment/','Market Sentiment','pulse'],
-    ['/stock-market-today/earnings-calendar/','Earnings calendar','calendar'],
-    ['/research/scanners/leveraged-etf/','ETF scanner','stack'],
-  ],
+  'Stock Market Today': marketSections,
   Research: [
     ['/research/','Overview','grid'], ['/research/stocks/','Stocks','stock'],
     ['/research/etfs/','ETFs','stack'], ['/research/indexes/','Indexes','bars'],
@@ -49,25 +46,27 @@ const groups = {
     ['/about/','About TNI','grid'], ['/about/#kamal-khondkar','Kamal Khondkar','book'],
     ['/about/#work','Work with TNI','stock'], ['/research-license/','Research license','risk'],
   ],
-} satisfies Record<string, Tab[]>
+} satisfies Record<string, readonly Tab[]>
 type Group = keyof typeof groups
+const groupHome = (name:Group)=>name==='Stock Market Today' ? marketOverview : groups[name][0][0]
 const names = Object.keys(groups) as Group[]
 const signIn = 'https://app.tradingninvestment.com/sign-in'
 const app = 'https://app.tradingninvestment.com/'
 
 function sectionFor(path:string):Group {
-  if (path.startsWith('/stock-market-today/') || path.startsWith('/research/scanners/')) return 'Stock Market Today'
+  if (path.startsWith('/stock-market-breadth-today') || path.startsWith('/stock-market-today/') || path.startsWith('/research/scanners/')) return 'Stock Market Today'
   if (path.startsWith('/trading/') || path.includes('doji-')) return 'Trading'
   if (path === '/about/' || path === '/research-license/') return 'About'
   return 'Research'
 }
 
 function selectedTab(group:Group,path:string) {
-  const tabs:Tab[] = groups[group]
-  const found = tabs.findIndex(([href],i)=>i>0 && path.startsWith(href))
-  if (found>0) return found
+  const tabs:readonly Tab[] = groups[group]
+  const home = groupHome(group)
+  const found = tabs.findIndex(([href])=>href!==home && path.startsWith(href))
+  if (found>=0) return found
   if (group==='Trading' && path.includes('doji-')) return 2
-  if (group!=='Research' || path==='/research/') return 0
+  if (group!=='Research' || path==='/research/') return tabs.findIndex(([href])=>href===home)
   if (/^\/(research\/market-crashes|top-10-us-companies-|stock-market-crash|100-years-dow|average-stock-market)/.test(path)) return 4
   if (/^\/(research\/history-and-risk|stock-market-correction)/.test(path)) return 5
   if (/^\/(sp-500-|nasdaq-(monthly|historical)|stock-market-historical)/.test(path)) return 3
@@ -87,11 +86,77 @@ function ExtraLinks({name}:{name:Group}) {
   return null
 }
 
-function Links({name}:{name:Group}) {
-  return <>{groups[name].map(([href,title])=><a key={href} href={href}>{title}</a>)}<ExtraLinks name={name}/></>
+function TabLabel({title,guide}:{title:string,guide?:Guide}) {
+  if(!guide)return title
+  return <span className="pub-tab-copy">
+    <span className={guide.compact?'pub-tab-full':undefined}>{title}</span>
+    {guide.compact && <span className="pub-tab-short">{guide.compact}</span>}
+    <small className={guide.shortHint?'pub-tab-full':undefined}>{guide.hint}</small>
+    {guide.shortHint && <small className="pub-tab-short">{guide.shortHint}</small>}
+  </span>
+}
+
+function Links({name,selected}:{name:Group,selected?:number}) {
+  const tabs:readonly Tab[]=groups[name]
+  return <>{tabs.map(([href,title,icon,guide],i)=>
+    <a key={href} href={href} data-selected={guide && selected===i || undefined}>
+      {guide && <Icon name={icon} size={19}/>}<TabLabel title={title} guide={guide && {hint:guide.hint}}/>
+    </a>
+  )}<ExtraLinks name={name}/></>
+}
+
+// Mouse users can enter a menu from anywhere on its label. Touch screens
+// and keyboards keep the native details/summary toggle.
+function useMenuHover(header: React.RefObject<HTMLElement | null>) {
+  useEffect(()=>{
+    const root=header.current!
+    let pending=0
+    let hovered:HTMLDetailsElement | null=null
+    const stop=()=>window.clearTimeout(pending)
+    function dismiss(){
+      stop()
+      if(hovered)hovered.open=false
+      hovered=null
+    }
+    const events=new AbortController()
+    const options={signal:events.signal}
+    for(const group of root.querySelectorAll<HTMLElement>('.pub-destination, .pub-more, .pub-mobile')){
+      const menu=group.matches('details') ? group as HTMLDetailsElement : group.querySelector('details')
+      if(!menu)continue
+      group.addEventListener('pointerenter',event=>{
+        if(event.pointerType!=='mouse'||event.buttons)return
+        stop()
+        if(hovered===menu&&menu.open)return
+        pending=window.setTimeout(()=>{
+          if(!group.matches(':hover')||menu.open||menu.hidden)return
+          for(const other of root.querySelectorAll<HTMLDetailsElement>('details[open]'))other.open=false
+          hovered=menu
+          menu.open=true
+        },105)
+      },options)
+      group.addEventListener('pointerleave',event=>{
+        if(event.pointerType!=='mouse')return
+        stop()
+        if(hovered)pending=window.setTimeout(dismiss,240)
+      },options)
+      menu.querySelector('summary')!.addEventListener('click',event=>{
+        stop()
+        // The first click on a hover-open menu should keep the links available.
+        if(hovered===menu&&menu.open&&event.detail)event.preventDefault()
+        hovered=null
+      },options)
+      menu.addEventListener('toggle',()=>{
+        if(!menu.open&&hovered===menu)hovered=null
+      },options)
+    }
+    window.addEventListener('blur',dismiss,options)
+    root.addEventListener('keydown',event=>{if(event.key==='Escape')stop()},options)
+    return ()=>{stop();events.abort()}
+  },[header])
 }
 
 function SectionTabs({group,path}:{group:Group,path:string}) {
+  const tabs:readonly Tab[]=groups[group]
   const row=useRef<HTMLDivElement>(null)
   const [hash,setHash]=useState('')
   const selected=selectedTab(group,path+hash)
@@ -103,38 +168,44 @@ function SectionTabs({group,path}:{group:Group,path:string}) {
   },[])
   useEffect(()=>{
     const bar=row.current!
-    const tabs=Array.from(bar.querySelectorAll<HTMLAnchorElement>('.pub-tab'))
+    const strip=bar.querySelector<HTMLElement>('.pub-tab-strip')!
     const menu=bar.querySelector('details')!
-    // Always keep the active destination visible, even for deep links.
+    // Keep the current page in view on narrow screens without scrolling the document.
+    function updateEdge(){
+      strip.toggleAttribute('data-more',strip.scrollLeft+strip.clientWidth<strip.scrollWidth-1)
+    }
     function fit() {
       bar.dataset.fit='true'
-      tabs.forEach(tab=>tab.hidden=false)
-      menu.hidden=true
-      if(bar.scrollWidth<=bar.clientWidth) return
-      menu.hidden=false
-      const gap=parseFloat(getComputedStyle(bar).columnGap)
-      let room=bar.clientWidth-tabs[selected].offsetWidth-menu.offsetWidth-gap-2
-      const hidden=tabs.map((tab,i)=>{
-        if(i===selected)return false
-        if(tab.offsetWidth+gap>room)return true
-        room-=tab.offsetWidth+gap
-        return false
-      })
-      tabs.forEach((tab,i)=>tab.hidden=hidden[i])
+      const current=strip.querySelector<HTMLElement>('[aria-current]')!
+      menu.hidden=strip.scrollWidth<=bar.clientWidth
+      if(menu.hidden)menu.open=false
+      const gap=current.getBoundingClientRect().left-strip.getBoundingClientRect().left
+      const overflow=gap+current.offsetWidth-strip.clientWidth
+      if(gap < -1)strip.scrollLeft+=gap
+      else if(overflow>1)strip.scrollLeft+=group==='Stock Market Today' ? overflow : gap
+      updateEdge()
     }
+    strip.addEventListener('scroll',updateEdge)
     fit()
     const observer=new ResizeObserver(fit)
     observer.observe(bar)
     void document.fonts.ready.then(()=>{if(bar.isConnected)fit()})
-    return ()=>observer.disconnect()
+    return ()=>{
+      observer.disconnect()
+      strip.removeEventListener('scroll',updateEdge)
+    }
   },[group,selected])
   return <div className="pub-section">
-    <div className="pub-wrap pub-tabs" ref={row} role="navigation" aria-label={group+' sections'}>
-      {groups[group].map(([url,title,icon],i)=>
-        <a key={url} className="pub-tab" aria-current={selected===i?'page':undefined} href={url}><Icon name={icon}/>{title}</a>
-      )}
+    <div className="pub-wrap pub-tabs" data-market={group==='Stock Market Today'||undefined} ref={row} role="navigation" aria-label={group+' sections'}>
+      <div className="pub-tab-strip">
+        {tabs.map(([url,title,icon,guide],i)=>
+          <a key={url} className="pub-tab" aria-current={selected===i?'page':undefined} href={url} aria-label={guide?title:undefined}>
+            <Icon name={icon} size={guide?19:17}/><TabLabel title={title} guide={guide}/>
+          </a>
+        )}
+      </div>
       <details className="pub-more"><summary>More <Icon name="down" size={15}/></summary>
-        <div className="pub-panel"><Links name={group}/></div>
+        <div className="pub-panel"><Links name={group} selected={selected}/></div>
       </details>
     </div>
   </div>
@@ -145,6 +216,7 @@ export default function PublicNavigation({pathname}:{pathname:string}) {
   const home=path==='/'
   const group=sectionFor(path)
   const header=useRef<HTMLElement>(null)
+  useMenuHover(header)
   const dialog=useRef<HTMLDialogElement>(null)
   const [shareStatus,setShareStatus]=useState('')
   const [searchReady,setSearchReady]=useState(!path.startsWith('/100-years-dow-jones-'))
@@ -215,7 +287,7 @@ export default function PublicNavigation({pathname}:{pathname:string}) {
         </a>
         <nav className="pub-wide" aria-label="Main navigation">
           {names.map(name=><div key={name} className="pub-destination" data-active={!home&&group===name||undefined}>
-            <a href={groups[name][0][0]}>{name}</a>
+            <a href={groupHome(name)}>{name}</a>
             {name!=='About'&&<details>
               <summary aria-label={'Browse '+name}><Icon name="down" size={15}/></summary>
               <div className="pub-panel"><Links name={name}/></div>
@@ -236,7 +308,7 @@ export default function PublicNavigation({pathname}:{pathname:string}) {
             <summary aria-label="Menu"><Icon name="menu" size={23}/></summary>
             <nav aria-label="More links" className="pub-panel">
               <a href="/">Home</a>
-              {names.map(name=><a key={name} href={groups[name][0][0]}>{name}</a>)}
+              {names.map(name=><a key={name} href={groupHome(name)}>{name}</a>)}
               <a href="/research/stocks/">Stocks</a><a href="/research/etfs/">ETFs</a>
               <a href={prefix+'#work'}>Work with TNI</a>
               <a href={app}>TNI APP</a><a href={publicLab}>Prediction Lab</a><a href="https://app.tradingninvestment.com/live/news">News Agent</a>

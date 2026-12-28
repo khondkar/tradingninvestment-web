@@ -1,5 +1,5 @@
 import { candidates, chartInfo, target, type ChartInfo } from './targets'
-import { chartNetworks, chartShareUrl } from './social'
+import { chartNetworks, chartShareUrl, xImageComposer } from './social'
 import './share.css'
 
 function button(label:string, action:()=>void, icon?:'save'|'share') {
@@ -35,6 +35,66 @@ export async function embedSnapshot(info:Pick<ChartInfo,'title'|'url'>,file:File
   await embedMarketImage(file,info.title,info.url)
 }
 
+function marketPage(path:string) {
+  return /^\/(stock-market-today|stock-market-breadth-today|research\/scanners\/leveraged-etf)(\/|$)/.test(path)
+}
+
+function canCopyPng() {
+  return typeof ClipboardItem !== 'undefined' && typeof navigator.clipboard?.write === 'function'
+}
+
+function copyPng(file:File) {
+  return navigator.clipboard.write([new ClipboardItem({'image/png':file})])
+}
+
+// Keep the same captured PNG throughout, even if quotes refresh mid-share.
+function marketXAction(title:string, file:File|undefined, panel:HTMLElement) {
+  const note=document.createElement('p')
+  note.role='status'
+  const open=document.createElement('a')
+  open.href=xImageComposer(title).href
+  open.textContent='Open X ↗'
+  open.target='_blank'
+  open.rel='noopener noreferrer'
+  panel.className='tni-x-steps'
+  panel.hidden=true
+  panel.append(note,open)
+  const x=button('X', async()=>{
+    if(!file || x.disabled)return
+    x.disabled=true
+    panel.hidden=true
+    const touch=window.matchMedia('(pointer: coarse)').matches
+    try {
+      const data={files:[file]}
+      if(touch && typeof navigator.share==='function' && navigator.canShare?.(data)) {
+        try {
+          await navigator.share(data)
+          return
+        } catch(e) {
+          if(e instanceof DOMException && e.name==='AbortError')return
+        }
+      }
+      if(canCopyPng()) {
+        await copyPng(file)
+        const shortcut=/Mac/.test(navigator.platform)?'⌘V':'Ctrl+V'
+        note.textContent=touch?'Chart copied. Open X, then tap and hold to paste it.':
+          'Chart copied. Open X, then press '+shortcut+' to paste the image into your post.'
+      } else {
+        note.textContent='Download the PNG below, then open X and attach it using the media button.'
+      }
+    } catch {
+      note.textContent='Couldn’t copy the chart. Download the PNG below, then attach it in X.'
+    } finally {
+      x.disabled=false
+    }
+    panel.hidden=false
+    open.focus()
+  })
+  x.disabled=!file
+  x.setAttribute('aria-label',file?'Share chart image on X':'Chart image unavailable for X')
+  return x
+}
+
 export function sharePreview(info:Pick<ChartInfo, 'title' | 'url'>, file?:File) {
   const dialog=document.createElement('dialog')
   dialog.className='tni-chart-preview'
@@ -47,12 +107,15 @@ export function sharePreview(info:Pick<ChartInfo, 'title' | 'url'>, file?:File) 
   const actions=document.createElement('div')
   const status=document.createElement('p')
   status.role='status'
+  const market=marketPage(globalThis.location?.pathname ?? '') || marketPage(info.url.replace(/^https?:\/\/[^/]+/,''))
+  const steps=document.createElement('div')
   const link=document.createElement('input')
   link.value=info.url
   link.readOnly=true
   link.setAttribute('aria-label','Chart link')
   link.addEventListener('focus',()=>link.select())
   const copyLink=button('Copy link',async()=>{
+    steps.hidden=true
     try {
       await navigator.clipboard.writeText(info.url)
       status.textContent='Link copied.'
@@ -68,17 +131,17 @@ export function sharePreview(info:Pick<ChartInfo, 'title' | 'url'>, file?:File) 
     preview.src=URL.createObjectURL(file)
     dialog.append(preview)
     dialog.addEventListener('close',()=>URL.revokeObjectURL(preview.src),{once:true})
-    const data={files:[file],title:info.title.replace(/\s+/g,' '),text:info.title+'\n'+info.url}
+    const data=market?{files:[file]}:{files:[file],title:info.title.replace(/\s+/g,' '),text:info.title+'\n'+info.url}
     if (navigator.canShare?.(data)) actions.append(button('Share image',async()=>{
       try { await navigator.share(data) }
       catch(e) {
         if (!(e instanceof DOMException && e.name==='AbortError')) status.textContent='Download the PNG to share it manually.'
       }
     },'share'))
-    if (typeof ClipboardItem!=='undefined' && navigator.clipboard?.write) {
+    if (canCopyPng()) {
       actions.append(button('Copy image',async()=>{
         try {
-          await navigator.clipboard.write([new ClipboardItem({'image/png':file})])
+          await copyPng(file)
           status.textContent='Image copied.'
         } catch {status.textContent='Image copying is unavailable. Download the PNG instead.'}
       }))
@@ -88,8 +151,12 @@ export function sharePreview(info:Pick<ChartInfo, 'title' | 'url'>, file?:File) 
   const social=document.createElement('div')
   social.className='tni-chart-social'
   social.setAttribute('role','group')
-  social.setAttribute('aria-label','Share chart link')
+  social.setAttribute('aria-label','Share chart')
   for(const network of chartNetworks) {
+    if(market && network==='X'){
+      social.append(marketXAction(info.title,file,steps))
+      continue
+    }
     const a=document.createElement('a')
     a.textContent=network
     a.href=chartShareUrl(network,info)
@@ -99,10 +166,12 @@ export function sharePreview(info:Pick<ChartInfo, 'title' | 'url'>, file?:File) 
     social.append(a)
   }
   dialog.append(social)
+  if(market)dialog.append(steps)
   if(file) {
     const hint=document.createElement('p')
     hint.className='tni-chart-hint'
-    hint.textContent='These buttons share a link. To include the chart, attach the PNG to your post.'
+    hint.textContent=market?'X uses this chart image. LinkedIn and Facebook share a link.':
+      'These buttons share a link. To include the chart, attach the PNG to your post.'
     dialog.append(hint)
   }
   actions.append(copyLink)

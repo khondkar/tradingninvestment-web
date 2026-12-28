@@ -1,3 +1,4 @@
+import MarketTab from './MarketTab'
 import { useState } from 'react'
 import { brief, direction, share } from './sectorData'
 import { percent, type MarketView } from './overviewData'
@@ -99,7 +100,7 @@ export function Scanner({v,rows,select,filter,clear,changes}:{
         <input type="search" aria-label="Find a stock in the scanner" placeholder="Ticker or company" value={query} onChange={e=>{search(e.target.value);count(10)}}/></label></div>
     <div className="hm-scanrow">
       <div className="sh-periods" role="group" aria-label="Filter by direction">
-        {(['All','Up','Down','Flat'] as const).map(s=><button key={s} type="button" aria-pressed={scope===s} onClick={()=>{side(s);order({key:'move',asc:s==='Down'});count(10)}}>{s}</button>)}
+        {(['All','Up','Down','Flat'] as const).map(s=><MarketTab key={s} active={scope===s} onSelect={()=>{side(s);order({key:'move',asc:s==='Down'});count(10)}}>{s}</MarketTab>)}
       </div>
         <span aria-live="polite">{visible.length} stocks · {changes?(changes.replay?'Replay · ':'')+'Since '+changes.from+' ET':v.label==='Regular session'?'Daily':v.label}</span>
     </div>

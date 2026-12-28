@@ -108,6 +108,7 @@ class Element extends EventTarget {
   setAttribute(key, value) { this[key] = value }
   showModal() { this.open = true }
   remove() { this.open = false }
+  focus() { this.focused = true }
 }
 
 for (const withImage of [true, false]) {
@@ -122,7 +123,7 @@ for (const withImage of [true, false]) {
     const prior = Object.keys(globals).map(key => [key,Object.getOwnPropertyDescriptor(globalThis,key)])
     try {
       for (const [key,value] of Object.entries(globals)) Object.defineProperty(globalThis,key,{value,configurable:true})
-      const url = market + '?session=premarket#breadth'
+      const url = 'https://tradingninvestment.com/qqq-returns/#holdings'
       sharePreview({title,url},withImage ? new File(['png'],'chart.png',{type:'image/png'}) : undefined)
       const [dialog] = body.children
       assert.equal(dialog.open,true)
@@ -143,6 +144,70 @@ for (const withImage of [true, false]) {
     } finally {
       for (const [key,descriptor] of prior) {
         if (descriptor) Object.defineProperty(globalThis,key,descriptor)
+        else delete globalThis[key]
+      }
+    }
+  })
+}
+
+for (const mode of ['desktop', 'phone', 'denied', 'cancelled', 'no image']) {
+  test('Stock Market Today sends the selected chart to X without an article preview · '+mode, async()=>{
+    const body=new Element('body')
+    const file=mode==='no image'?undefined:new File(['selected premarket view'],'breadth.png',{type:'image/png'})
+    const native=[],copies=[]
+    const globals={
+      document:{body,createElement:name=>new Element(name),createElementNS:(_,name)=>new Element(name)},
+      window:{matchMedia:()=>({matches:['phone','cancelled'].includes(mode)})},
+      navigator:{
+        canShare:()=>true,
+        share:async data=>{
+          native.push(data)
+          if(mode==='cancelled')throw new DOMException('Cancel','AbortError')
+        },
+        clipboard:{write:async items=>{
+          if(mode==='denied')throw new Error('denied')
+          copies.push(items[0].data['image/png'])
+        }},
+      },
+      ClipboardItem:class {constructor(data){this.data=data}},
+    }
+    const prior=Object.keys(globals).map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)])
+    try {
+      for(const [key,value] of Object.entries(globals))Object.defineProperty(globalThis,key,{value,configurable:true})
+      const url=market+'?session=premarket#breadth'
+      sharePreview({title,url},file)
+      const [dialog]=body.children
+      const social=dialog.children.find(el=>el.className==='tni-chart-social')
+      const [linkedin,x,facebook]=social.children
+      assert.equal(linkedin.href,chartShareUrl('LinkedIn',{title,url}))
+      assert.equal(facebook.href,chartShareUrl('Facebook',{title,url}))
+      assert.equal(x.tag,'button')
+      assert.equal(x.disabled,!file)
+      const steps=dialog.children.find(el=>el.className==='tni-x-steps')
+      assert.equal(steps.hidden,true)
+      assert.equal(copies.length+native.length,0)
+      x.dispatchEvent(new Event('click'))
+      await new Promise(resolve=>setImmediate(resolve))
+      const [note,open]=steps.children
+      const composer=new URL(open.href)
+      assert.equal(composer.origin+composer.pathname,endpoints.X)
+      assert.deepEqual([...composer.searchParams],[['text',title]])
+      assert.equal(steps.hidden,!['desktop','denied'].includes(mode))
+      assert.equal(copies.length,mode==='desktop'?1:0)
+      assert.equal(native.length,['phone','cancelled'].includes(mode)?1:0)
+      if(mode==='desktop'){
+        assert.equal(copies[0],file)
+        assert.match(note.textContent,/Ctrl\+V/)
+      }
+      if(mode==='denied')assert.match(note.textContent,/Download the PNG/)
+      if(native.length){
+        assert.deepEqual(Object.keys(native[0]),['files'])
+        assert.equal(native[0].files[0],file)
+      }
+      dialog.dispatchEvent(new Event('close'))
+    } finally {
+      for(const [key,descriptor] of prior){
+        if(descriptor)Object.defineProperty(globalThis,key,descriptor)
         else delete globalThis[key]
       }
     }

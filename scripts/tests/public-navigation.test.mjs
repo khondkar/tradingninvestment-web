@@ -37,6 +37,26 @@ test('public navigation and the About page',async t=>{
       }
     }
   })
+  await t.test('market tabs lead with sentiment and highlight the requested page independently of the overview link',()=>{
+    const routes=[
+      '/stock-market-today/market-sentiment/', '/stock-market-today/',
+      '/stock-market-today/heatmap/', '/stock-market-today/sector-health/',
+      '/stock-market-breadth-today/', '/stock-market-today/earnings-calendar/', '/research/scanners/leveraged-etf/',
+    ]
+    for(const pathname of routes){
+      const html=renderToStaticMarkup(createElement(Navigation,{pathname}))
+      const strip=html.split('class="pub-tab-strip">')[1].split('</div>')[0]
+      assert.deepEqual([...strip.matchAll(/href="([^"]+)"/g)].map(match=>match[1]),routes)
+      assert.equal(strip.match(/aria-current="page" href="([^"]+)"/)?.[1],pathname)
+      assert.equal(strip.match(/class="pub-tab-copy"/g)?.length,routes.length)
+      assert.equal(html.match(/href="\/stock-market-today\/">Stock Market Today<\/a>/g)?.length,2)
+      const lists=html.split('class="pub-panel">').filter(panel=>panel.startsWith('<a href="'+routes[0]+'"'))
+      assert.equal(lists.length,2)
+      for(const list of lists){
+        assert.deepEqual([...list.matchAll(/href="([^"]+)"/g)].slice(0,routes.length).map(match=>match[1]),routes)
+      }
+    }
+  })
   await t.test('the market-cap study comes second and the separate Dow chart follows the list',()=>{
     const html=renderToStaticMarkup(createElement(About))
     const list=html.match(/<ol class="about-studies">([\s\S]+?)<\/ol>/)[1]

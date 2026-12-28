@@ -1,0 +1,97 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { fileURLToPath } from 'node:url'
+import path from 'node:path'
+import { installReading, readingCard } from '../market-reader/sentiment-reading.mjs'
+import { studyEvidence } from '../market-reader/sentiment-evidence.mjs'
+
+const root=fileURLToPath(new URL('../../', import.meta.url))
+const route='stock-market-today/market-sentiment'
+function fixture(t) {
+  const dist=mkdtempSync(path.join(tmpdir(),'tni-sentiment-'))
+  t.after(()=>rmSync(dist,{recursive:true,force:true}))
+  const dir=path.join(dist,route)
+  mkdirSync(dir,{recursive:true})
+  for(const name of ['index.html','sentiment-results.csv','report-2026-12-23.js']){
+    copyFileSync(path.join(root,'public',route,name),path.join(dir,name))
+  }
+  return {dist,dir}
+}
+
+test('the static document, schema and citation figures agree without running page scripts',t=>{
+  const {dist,dir}=fixture(t)
+  const read=name=>readFileSync(path.join(dir,name),'utf8')
+  const now=new Date()
+  installReading(root,dist,now)
+  const html=read('index.html')
+  installReading(root,dist,now)
+  assert.equal(read('index.html'),html)
+  assert.equal(html.match(/id="study-data"/g).length,1)
+  const panel=html.match(/<details id="marketCard"[\s\S]*?<\/details>/)[0]
+  assert.equal(panel.match(/<time\b/g).length,1)
+  assert.equal(panel.match(/class="breadth-bar"/g).length,1)
+  assert.doesNotMatch(panel,/class="(?:market-counts|gauge)"/)
+  assert.match(panel,/class="market-quotes"/)
+  assert.match(panel,/id="market-tools"/)
+  assert.match(html,/<title>[^<]*AAII[^<]*CNN Fear &amp; Greed Index/)
+  assert.match(html,/AAII Investor Sentiment Survey/)
+  const data=JSON.parse(read('sentiment-summary.json'))
+  const {archive,followUp}=data.surveyValidation
+  assert.deepEqual([archive.core.correct,archive.repeatPrevious.correct,archive.decisive],[335,425,527])
+  assert.deepEqual([archive.core.meanAbsoluteErrorPoints,archive.repeatPrevious.meanAbsoluteErrorPoints],[13.07,8.61])
+  assert.deepEqual([followUp.core.correct,followUp.repeatPrevious.correct,followUp.decisive],[7,14,21])
+  assert.equal(html.match(/id="survey-review"/g).length,1)
+  assert.ok(html.includes('335 of 527 (63.6%)')&&html.includes('425 of 527 (80.6%)'))
+  assert.deepEqual(Object.keys(data.outlook).sort(),['estimatedBullMinusBearPoints','observedAt','votingEnds'])
+  const b=data.breadth
+  assert.equal(b.quoted,b.advancing+b.declining+b.flat)
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+  const article=graph.find(node=>node['@type']==='Article')
+  assert.equal(Date.parse(article.dateModified),Math.max(Date.parse(b.observedAt),Date.parse(data.outlook.observedAt)))
+  const dataset=graph.find(node=>node['@type']==='Dataset'&&node.url?.endsWith('#sentiment-results'))
+  assert.deepEqual(dataset.distribution.map(d=>d.encodingFormat),['text/csv','application/json'])
+  const overall=data.study.overall
+  assert.equal(overall.url,data.url+'?horizon=overall#sentiment-results')
+  assert.equal(data.study.windows.length,4)
+  for(const metric of ['trials','tni','aaii','cnnRule','alwaysUp']){
+    assert.equal(overall[metric],data.study.windows.reduce((sum,row)=>sum+row[metric],0))
+  }
+  assert.ok(html.includes('TNI Core got '+overall.tni+' right ('+(100*overall.tni/overall.trials).toFixed(1)+'%)'))
+  assert.ok(html.includes('('+b.advancing+' up − '+b.declining+' down) ÷ '+b.quoted+' quoted stocks'))
+  assert.equal(html.match(/id="breadth-calculation"/g).length,1)
+  assert.match(html,/<meta name="robots" content="index,follow,[^"]*max-snippet:-1/)
+  const rows=Array.from(html.matchAll(/<tr id="aaii-([^"]+)"><th scope="row">([^<]+)<\/th>/g))
+  const reportJs=readFileSync(path.join(root,'public',route,'report-2026-12-23.js'),'utf8')
+  const {surveys}=JSON.parse(reportJs.slice(reportJs.indexOf('{"cards"'),reportJs.lastIndexOf('}')+1))
+  assert.equal(rows.length,surveys.length)
+  assert.deepEqual(rows.map(r=>r[1]).sort(),surveys.map(row=>row.week).sort())
+  assert.ok(rows.every(r=>r[1]===r[2]))
+  for(const row of data.study.windows) {
+    assert.equal(row.trials,224)
+    assert.ok(html.includes('<tr id="correct-'+row.key+'">'))
+    assert.equal(html.split('href="?horizon='+row.key+'#sentiment-results"').length-1,2)
+    assert.ok(html.includes('href="?horizon='+row.key+'#sentiment-results"'))
+    assert.ok(html.includes([row.tni,row.aaii,row.cnnRule,row.alwaysUp].map(n=>'<td>'+n+'</td>').join('')))
+  }
+})
+test('a stale rendered chart cannot silently disagree with the published CSV',t=>{
+  const {dir}=fixture(t)
+  const html=readFileSync(path.join(dir,'index.html'),'utf8')
+  assert.throws(()=>studyEvidence(dir,html.replace('data-up="','data-up="0,'),{},{}),/chart mismatch/)
+})
+
+test('the outlook shows a single dated estimate with an accurate marker on both sides of zero',()=>{
+  const now=new Date('2026-12-28T17:00:00Z')
+  const reading={observedAt:'2026-12-28T10:05:00-05:00',weekEnding:'2026-12-30',session:'intraday'}
+  for(const core of [-100,-23.5,0,7.67,100]){
+    const html=readingCard({...reading,core},now)
+    assert.match(html,/<details class="outlook-guide">/)
+    assert.equal(html.match(/<time /g).length,1)
+    assert.ok(html.includes(core===0?'Bulls and bears are tied':core<0?'Bears lead by':'Bulls lead by'))
+    const x=Number(html.match(/<circle cx="([\d.]+)"/)[1])
+    assert.equal(Math.sign(x-205),Math.sign(core))
+    assert.ok(html.includes('>+'+(Math.abs(core)>50?'100':'50')+'</text>'))
+  }
+})

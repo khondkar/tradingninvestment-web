@@ -11,7 +11,7 @@ export default function StockMarketSectorHealthPage() {
     <main className="sh-page" data-no-chart-share="" data-source={snapshot.source}>
       <header className="sh-title">
         <h1>S&amp;P 500 Sector Health</h1>
-        {time&&<div><span>Market snapshot</span><time dateTime={time}>{stamp(time)}</time></div>}
+        {time&&<div><span>Sector quotes as of</span><time dateTime={time}>{stamp(time)}</time></div>}
       </header>
       <MarketBenchmarkStrip benchmarks={snapshot.benchmarks} />
       <SectorHealthBoard snapshot={snapshot} />

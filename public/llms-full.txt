@@ -4,13 +4,13 @@ TradingNInvestment publishes independent financial research and market intellige
 
 Each research item below has one canonical public URL.
 
-## 100 Years of Dow Jones Industrial Average: Events, History & Charts (1920–2026)
+## Interactive research and data
 
-URL: https://tradingninvestment.com/100-years-dow-jones-industrial-average-djia-events-history-chart/
-Type: article
-Subject: Dow Jones Industrial Average
-Symbol: DJIA
-Description: Explore Dow Jones history from 1920 to 2026, including major market events, historical charts, crashes, and recoveries.
+- [Stock Market Today data directory](https://tradingninvestment.com/stock-market-today/market-index.json) — Seven dated JSON feeds. Use the observation time for each metric. The survey estimate and market-direction study answer different questions.
+- [Market sentiment today](https://tradingninvestment.com/stock-market-today/market-sentiment/) — Dated TNI Core outlook, AAII Investor Sentiment Survey and bull–bear spread history. The historical comparison uses a TNI-defined rule for the CNN Fear & Greed Index.
+- [Six-month direction comparison](https://tradingninvestment.com/stock-market-today/market-sentiment/?horizon=6m#sentiment-results) — 224 matched weekly reports, overlapping windows and an always-up benchmark.
+- [Sentiment data (JSON)](https://tradingninvestment.com/stock-market-today/market-sentiment/sentiment-summary.json) and [study counts (CSV)](https://tradingninvestment.com/stock-market-today/market-sentiment/sentiment-results.csv) — Cite the reading timestamp separately from the study period.
+- [Historical stock return calculator](https://tradingninvestment.com/average-stock-market-return/?start=1970&end=1985&amount=50000#rolling-returns) — Inclusive calendar years and starting dollars. Change start, end and amount to share a calculation.
 
 ## Alphabet (GOOGL) Stock Returns
 
@@ -43,6 +43,14 @@ Type: annual
 Subject: GraniteShares 2x Long AMD Daily ETF
 Symbol: AMDL
 Description: Independent TNI research comparing AMDL, NVDL, QLD and TQQQ, with annual returns, daily leverage objectives and recovery-risk context.
+
+## American Express (AXP) Stock Price, Returns & Backtests
+
+URL: https://tradingninvestment.com/axp-stock-price-returns-risk-backtests/
+Type: article
+Subject: American Express
+Symbol: AXP
+Description: With dividends reinvested, $10,000 in AXP grew to $61,412 from 2016 through 2025. Compare your dates with SPY and test the 2020 crash.
 
 ## Anthropic (ANT) Stock Price, Returns & Risk
 
@@ -91,7 +99,7 @@ Type: article
 Subject: U.S. Stock Market
 Symbol: SP500
 Description: 9.24% a year, or 6.96% after inflation. See U.S. stock returns with dividends reinvested over the last 150+ years (1872–present). Why was the average 10.88%?
-Market data updated 2026-12-22.
+Market data updated 2026-12-27.
 What was the average annual U.S. stock market return? With dividends reinvested, the arithmetic average was 10.88% across 154 complete calendar years. A single investment compounded at 9.24% a year, or 6.96% after inflation. The 1872–present series shows year-to-date figures separately.
 What did $10,000 grow to over the last full decade? Over the most recent ten complete calendar years, $10,000 grew to $33,492 from price changes alone and $39,506 with dividends reinvested. After inflation, the latter bought what $28,773 bought at the start.
 How often did a ten-year gain fail to keep up with inflation? In 13 of 145 overlapping ten-year periods, an investor ended with more dollars but less purchasing power. The calculation includes reinvested dividends and excludes taxes and fees.
@@ -112,16 +120,16 @@ Type: annual
 Subject: Boeing
 Symbol: BA
 Description: Follow BA from its 2019 high to its 2020 low and the 53-session rebound. See how the purchase date and dividends changed the result.
-Research updated 2026-12-22. Strategy examples use market data through 2026-12-21.
+Research updated 2026-12-22. Strategy examples use market data through 2026-12-23.
 Strategy Lab: https://tradingninvestment.com/ba-stock-price-returns-risk-backtests/#ba-strategy-lab
 The BA article uses split-adjusted closes from 1980 and annual returns from 1981. ETF comparisons use dividend-adjusted closes. The rebound study tracks closing prices before dividends, trading costs and taxes.
 Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across BA, DIA, SPY and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
 Worked examples: https://tradingninvestment.com/ba-stock-price-returns-risk-backtests/#ba-strategy-examples
 Author: Kamal Khondkar (https://tradingninvestment.com/about/#kamal-khondkar)
-BA closed at $161.18 on 2026-12-21. 2026 YTD price return -25.76%, total return -25.76%. Inflation-adjusted total return for 2026 through 2026-11-30 was -24.04%. https://tradingninvestment.com/ba-stock-price-returns-risk-backtests/#ba-data
+BA closed at $161.19 on 2026-12-23. 2026 YTD price return -25.76%, total return -25.76%. Inflation-adjusted total return for 2026 through 2026-11-30 was -24.04%. https://tradingninvestment.com/ba-stock-price-returns-risk-backtests/#ba-data
 BA dropped from $440.62 on 2019-03-01 to $95.01 on 2020-03-20. After 53 sessions BA had rebounded 116.22% to $205.43 on 2020-06-05. A $10,000 investment at the 2019 high was worth $4662 before dividends. https://tradingninvestment.com/ba-stock-price-returns-risk-backtests/#ba-rebound
 Annual returns CSV (percentages, with separate CPI close dates): https://tradingninvestment.com/data/ba-annual-returns.csv
-Daily adjusted closes CSV (USD, not returns) from 2011-09-29 to 2026-12-21: https://tradingninvestment.com/data/ba-comparison.csv
+Daily adjusted closes CSV (USD, not returns) from 2011-09-29 to 2026-12-23: https://tradingninvestment.com/data/ba-comparison.csv
 Data license: https://tradingninvestment.com/research-license/
 Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. https://tradingninvestment.com/ba-stock-price-returns-risk-backtests/#ba-trading-lab
 Compare BA with SPY, DIA, XLI, ITA, XAR and PPA on matched dates. https://tradingninvestment.com/ba-stock-price-returns-risk-backtests/#ba-compare
@@ -235,6 +243,14 @@ Type: article
 Subject: SPY Doji Candlestick Research
 Symbol: SPY
 Description: Original empirical research on Doji candlestick performance across 6,726 SPY trading sessions, including market regimes, confirmation signals, and bootstrap validation.
+
+## Dow Jones Historical Data & 100-Year Chart (1920–2026)
+
+URL: https://tradingninvestment.com/100-years-dow-jones-industrial-average-djia-events-history-chart/
+Type: article
+Subject: Dow Jones Industrial Average
+Symbol: DJIA
+Description: The Dow fell 89% after the 1929 crash. Explore 100 years of interactive charts, historical prices, yearly returns, market crashes and recovery times.
 
 ## Goldman Sachs (GS) Stock Returns Since 2000
 
@@ -484,6 +500,14 @@ Subject: GraniteShares 2x Long NVDA Daily ETF
 Symbol: NVDL
 Description: Research NVDL ETF performance, holdings, historical returns, growth of $10,000, drawdowns, and NVDL vs NVDA using independent TNI analysis.
 
+## Procter & Gamble (PG) Stock Price, Dividends & Backtests
+
+URL: https://tradingninvestment.com/pg-stock-price-returns-risk-backtests/
+Type: article
+Subject: Procter & Gamble
+Symbol: PG
+Description: Compare Procter & Gamble (PG) returns since 1962 with SPY, DIA and XLP. Explore dividends, valuation, risk, drawdowns and portfolio backtests.
+
 ## QLD fell 83%. How long did it take to recover?
 
 URL: https://tradingninvestment.com/qld-return-drawdown-recovery/
@@ -491,14 +515,6 @@ Type: annual
 Subject: ProShares Ultra QQQ
 Symbol: QLD
 Description: Trace the fall from $10,000 to $1,687, the climb back to even and the difference daily leverage made.
-
-## QQQ Historical Returns by Year
-
-URL: https://tradingninvestment.com/qqq-returns/
-Type: annual
-Subject: Invesco QQQ Trust
-Symbol: QQQ
-Description: Explore QQQ historical annual returns, performance by year, positive and negative years, major gains and declines, and current-year performance.
 
 ## QQQ vs. QLD vs. TQQQ: How Did the 10-Year Winner Finish Last Over 5 Years?
 
@@ -546,7 +562,7 @@ URL: https://tradingninvestment.com/sp-500-returns/
 Type: annual
 Subject: S&P 500
 Symbol: ^GSPC
-Description: Which index gained more, and how deep were the losses? Compare S&P 500, Dow and Nasdaq returns, then see how far the S&P and Dow fell and when they recovered.
+Description: See S&P 500 price returns by year since 1928 and the latest YTD return. Compare the index with the Dow and Nasdaq, then explore drawdowns and recoveries.
 
 ## Salesforce (CRM) Stock Returns
 
@@ -571,6 +587,14 @@ Type: annual
 Subject: Direxion Daily Semiconductor Bull 3X Shares
 Symbol: SOXL
 Description: Research SOXL ETF performance, holdings, historical returns, growth of $10,000, drawdowns, and SOXL vs SMH using independent TNI analysis.
+
+## SpaceX IPO returns: Three entry prices, three outcomes
+
+URL: https://tradingninvestment.com/spcx-stock-price-returns-risk-backtests/
+Type: article
+Subject: SpaceX
+Symbol: SPCX
+Description: A $10,000 SpaceX IPO allocation grew to $11,493. Buying at the first close left $9,640 on Dec 24, 2026. Test your entry and compare SPCX with SPY.
 
 ## SPY or QQQ in 2027? What If You Bought January’s Winner and Held It?
 
@@ -717,19 +741,35 @@ Type: annual
 Subject: Walmart
 Symbol: WMT
 Description: The XRT retail ETF lost 38% in 2008, then gained 77% in 2009 as Walmart lost 2.6%. Which $10,000 investment ended 2009 ahead?
-Research updated 2026-12-22. Strategy examples use market data through 2026-12-21.
+Research updated 2026-12-22. Strategy examples use market data through 2026-12-23.
 Strategy Lab: https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-strategy-lab
 The WMT article uses split-adjusted closes from 1980 and annual returns from 1981. The historical comparison reinvests dividends, excluding taxes and trading costs.
 Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across WMT, DIA, SPY and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
 Worked examples: https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-strategy-examples
 Author: Kamal Khondkar (https://tradingninvestment.com/about/#kamal-khondkar)
-WMT closed at $121.66 on 2026-12-21. 2026 YTD price return 9.20%, total return 10.11%. Inflation-adjusted total return for 2026 through 2026-11-30 was 13.27%. https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-data
+WMT closed at $123.35 on 2026-12-23. 2026 YTD price return 10.72%, total return 11.64%. Inflation-adjusted total return for 2026 through 2026-11-30 was 13.27%. https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-data
 Walmart and XRT each started with $10,000 on 2007-12-31. At 2009-12-31 WMT was worth $11690 and XRT $10998. https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-2008
 Annual returns CSV (percentages, with separate CPI close dates): https://tradingninvestment.com/data/wmt-annual-returns.csv
-Daily adjusted closes CSV (USD, not returns) from 2006-06-22 to 2026-12-21: https://tradingninvestment.com/data/wmt-comparison.csv
+Daily adjusted closes CSV (USD, not returns) from 2006-06-22 to 2026-12-23: https://tradingninvestment.com/data/wmt-comparison.csv
 Data license: https://tradingninvestment.com/research-license/
 Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-trading-lab
 Compare WMT with SPY, DIA, XRT, IWD, IWN and XLP on matched dates. https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-compare
+
+## What Did 3M’s Dividend Cut Cost Shareholders?
+
+URL: https://tradingninvestment.com/mmm-stock-price-returns-risk-backtests/
+Type: article
+Subject: 3M
+Symbol: MMM
+Description: After the Solventum spinoff, 100 shares paid $847 less over 11 quarters than at 3M’s old rate. Check your shares and compare MMM with SPY.
+
+## What If You Invested $10,000 in QQQ in 2000?
+
+URL: https://tradingninvestment.com/qqq-returns/
+Type: annual
+Subject: Invesco QQQ Trust
+Symbol: QQQ
+Description: $10,000 grew to $59,045 in QQQ versus $39,466 in SPY with dividends reinvested from 2016 to 2025. How much risk came with that extra return?
 
 ## Why 2027 Could Be a Strong Bull Market for the S&P 500
 
@@ -756,3 +796,77 @@ NVDA took 1,775 calendar days to recover from its 2002 high, 3,131 days from its
 NVDA Trading Lab tests moving average crossovers and cup-with-handle breakouts with optional stops and targets. https://tradingninvestment.com/nvda-returns/#nvda-trading-lab
 Compare NVDA with SMH, SOXX, XLK, QQQ, SPY and DIA using dividend-adjusted closes. CSV https://tradingninvestment.com/data/nvda-comparison.csv
 NVIDIA vs. Enron and the SEC investigations: https://tradingninvestment.com/nvda-returns/#nvda-video
+
+## XLE Returns by Year, YTD, Holdings & Backtests
+
+URL: https://tradingninvestment.com/xle-stock-price-return-holdings-and-backtests/
+Type: article
+Subject: Energy Select Sector SPDR ETF
+Symbol: XLE
+Description: Explore XLE holdings and returns since 1998. Compare energy ETFs, test strategies and see how reinvesting distributions shortened recovery by 1428 days.
+Fundamentals: https://tradingninvestment.com/xle-stock-price-return-holdings-and-backtests/#xle-fundamentals
+State Street (2026-12-22): forward P/E 10.90x, P/B 2.46x, estimated 3–5 year EPS growth 10.59%. https://www.ssga.com/us/en/individual/etfs/state-street-energy-select-sector-spdr-etf-xle
+Stock Analysis (observed 2026-12-23): P/E 13.52x. https://stockanalysis.com/etf/xle/
+
+## XLF Returns by Year, YTD, Holdings & Backtests
+
+URL: https://tradingninvestment.com/xlf-stock-price-return-holdings-and-backtests/
+Type: article
+Subject: Financial Select Sector SPDR ETF
+Symbol: XLF
+Description: Explore XLF prices, total and real returns, holdings and drawdowns since 1998. Compare financial ETFs and run portfolio backtests and Monte Carlo simulations.
+
+## XLI Returns by Year Since 1999, Holdings, Risk & Recovery
+
+URL: https://tradingninvestment.com/xli-stock-price-return-holdings-and-backtests/
+Type: article
+Subject: Industrial Select Sector SPDR ETF
+Symbol: XLI
+Description: From 2016 to 2025, $10,000 grew to $34,943 in XLI and $39,466 in SPY with dividends reinvested. Compare industrial holdings, risk and recovery since 1999.
+Fundamentals: https://tradingninvestment.com/xli-stock-price-return-holdings-and-backtests/#xli-fundamentals
+State Street (2026-12-22): forward P/E 23.86x, P/B 6.31x, estimated 3–5 year EPS growth 16.08%. https://www.ssga.com/us/en/individual/etfs/state-street-industrial-select-sector-spdr-etf-xli
+Stock Analysis (observed 2026-12-23): P/E 26.57x. https://stockanalysis.com/etf/xli/
+
+## XLK Returns by Year, YTD, Holdings & Backtests
+
+URL: https://tradingninvestment.com/xlk-stock-price-return-holdings-and-backtests/
+Type: article
+Subject: Technology Select Sector SPDR ETF
+Symbol: XLK
+Description: Explore XLK holdings and returns since 1998. Compare technology ETFs, test strategies and see how reinvesting distributions shortened recovery by 268 days.
+Fundamentals: https://tradingninvestment.com/xlk-stock-price-return-holdings-and-backtests/#xlk-fundamentals
+State Street (2026-12-22): forward P/E 18.64x, P/B 9.31x, estimated 3–5 year EPS growth 29.85%. https://www.ssga.com/us/en/individual/etfs/state-street-technology-select-sector-spdr-etf-xlk
+Stock Analysis (observed 2026-12-23): P/E 24.49x. https://stockanalysis.com/etf/xlk/
+
+## XLP Returns by Year, YTD, Holdings & Backtests
+
+URL: https://tradingninvestment.com/xlp-stock-price-return-holdings-and-backtests/
+Type: article
+Subject: Consumer Staples Select Sector SPDR ETF
+Symbol: XLP
+Description: Explore XLP holdings and returns since 1998. Compare consumer staples ETFs, test strategies and see how reinvesting distributions shortened recovery by 398 days.
+Fundamentals: https://tradingninvestment.com/xlp-stock-price-return-holdings-and-backtests/#xlp-fundamentals
+State Street (2026-12-22): forward P/E 20.87x, P/B 4.92x, estimated 3–5 year EPS growth 9.19%. https://www.ssga.com/us/en/individual/etfs/state-street-consumer-staples-select-sector-spdr-etf-xlp
+Stock Analysis (observed 2026-12-23): P/E 23.92x. https://stockanalysis.com/etf/xlp/
+
+## XLV Returns by Year Since 1999, Holdings, Risk & Recovery
+
+URL: https://tradingninvestment.com/xlv-stock-price-return-holdings-and-backtests/
+Type: article
+Subject: Health Care Select Sector SPDR ETF
+Symbol: XLV
+Description: $10,000 grew to $25,384 in XLV versus $39,466 in SPY with dividends reinvested from 2016 to 2025. Explore health care holdings, risk, recovery and backtests.
+Fundamentals: https://tradingninvestment.com/xlv-stock-price-return-holdings-and-backtests/#xlv-fundamentals
+State Street (2026-12-22): forward P/E 21.23x, P/B 4.91x, estimated 3–5 year EPS growth 13.08%. https://www.ssga.com/us/en/individual/etfs/state-street-health-care-select-sector-spdr-etf-xlv
+Stock Analysis (observed 2026-12-23): P/E 31.62x. https://stockanalysis.com/etf/xlv/
+
+## XLY Returns by Year, YTD, Holdings & Backtests
+
+URL: https://tradingninvestment.com/xly-stock-price-return-holdings-and-backtests/
+Type: article
+Subject: Consumer Discretionary Select Sector SPDR ETF
+Symbol: XLY
+Description: Explore XLY holdings and returns since 1998. Compare consumer discretionary ETFs, test strategies and see how reinvesting distributions shortened recovery by 90 days.
+Fundamentals: https://tradingninvestment.com/xly-stock-price-return-holdings-and-backtests/#xly-fundamentals
+State Street (2026-12-22): forward P/E 23.68x, P/B 5.71x, estimated 3–5 year EPS growth 21.11%. https://www.ssga.com/us/en/individual/etfs/state-street-consumer-discretionary-select-sector-spdr-etf-xly
+Stock Analysis (observed 2026-12-23): P/E 26.87x. https://stockanalysis.com/etf/xly/

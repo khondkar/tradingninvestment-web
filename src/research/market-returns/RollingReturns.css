@@ -233,3 +233,10 @@
 @media(max-width:365px) {
   .mr-frame .mr-metrics strong { font-size:16px }
 }
+
+.mr-roll .mr-export {flex-wrap:wrap}
+@media(max-width:520px) {
+  .mr-page:not(.mr-frame) .mr-roll .mr-export {display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .mr-page:not(.mr-frame) .mr-roll .mr-export > * {grid-column:span 2}
+  .mr-page:not(.mr-frame) .mr-roll .mr-export > :nth-child(n+4) {grid-column:span 3}
+}

@@ -23,6 +23,7 @@ EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".svg", ".avif", ".gif"}
 CHART_PAGES = {
     "/stock-market-correction-myth-and-reality/",
     "/stock-market-today/",
+    "/stock-market-breadth-today/",
     "/stock-market-today/heatmap/",
     "/stock-market-today/sector-health/",
     "/stock-market-today/market-sentiment/",

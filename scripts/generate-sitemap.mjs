@@ -9,6 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 const marketTodayPaths = [
   '/stock-market-today/',
+  '/stock-market-breadth-today/',
   '/stock-market-today/heatmap/',
   '/stock-market-today/sector-health/',
   '/stock-market-today/market-sentiment/',
