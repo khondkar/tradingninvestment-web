@@ -215,5 +215,10 @@
     "image": "/research-media/2027-bull-case/card.png",
     "socialImage": "/research-media/2027-bull-case/og.png",
     "socialImageAlt": "Every third presidential year since 1950: S&P 500 annual total returns"
+  },
+  "/meta-stock-price-returns-risk-backtests/": {
+    "homepagePlacement": "regular",
+    "image": "/images/social/meta-study-og.png",
+    "socialImageAlt": "A $10,000 investment in Meta at the September 7, 2021 close fell to $2,326 on November 3, 2022. It reached $10,033 on January 19, 2024, the first close above the previous high."
   }
 }

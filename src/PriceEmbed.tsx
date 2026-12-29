@@ -5,8 +5,8 @@ import {loadQuoteSeries,savedQuote,type QuoteSeries} from './research/annual-ret
 import {stockHistory} from './research/stockBoard'
 import {getStockResearchData,loadResearchData} from './performance/researchData'
 
-const daily=import.meta.glob<string>('./data/market/{mu,ba,wmt,nvda,dis,hd,ko,csco,avgo,unh,cvx,v}/daily.csv',{query:'?raw',import:'default'})
-const sessions=import.meta.glob<Omit<QuoteSeries,'rows'>>('./data/market/{mu,ba,wmt,dis,hd,ko,csco,avgo,unh,cvx,v}/session.json',{import:'default'})
+const daily=import.meta.glob<string>('./data/market/{mu,ba,wmt,nvda,dis,hd,ko,csco,avgo,meta,unh,cvx,v}/daily.csv',{query:'?raw',import:'default'})
+const sessions=import.meta.glob<Omit<QuoteSeries,'rows'>>('./data/market/{mu,ba,wmt,dis,hd,ko,csco,avgo,meta,unh,cvx,v}/session.json',{import:'default'})
 
 export async function priceEmbed(key:string,symbol:string){
   if(symbol.startsWith('^')){

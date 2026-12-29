@@ -514,6 +514,10 @@ const pages: Record<string, SearchCopy> = {
     title: 'Micron Technology (MU) Stock Research | TradingNInvestment',
     description: 'Trace Micron’s one-day recovery from its 2000 peak, compare MU with six ETFs and backtest a portfolio with QQQ and SPY.',
   },
+  '/research/stocks/meta/': {
+    title: 'Meta Platforms (META) Stock Research | TradingNInvestment',
+    description: 'Follow Meta from the Facebook IPO through the 2022 decline and recovery. Check annual returns, ETF exposure and backtests against QQQ and SPY.',
+  },
   '/research/stocks/avgo/': {
     title: 'Broadcom (AVGO) Stock Research | TradingNInvestment',
     description: 'Compare Broadcom with SMH after the 2016 merger, see how AVGO recovered from its 2020 drawdown and backtest a portfolio with QQQ and SPY.',

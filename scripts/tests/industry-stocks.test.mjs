@@ -689,3 +689,30 @@ test('MU has a standard headline, recovery chart, labs and a research card in al
     assert.ok(list.includes('href="/research/stocks/mu/?from='+encodeURIComponent(route)+'"'),route)
   }
 })
+
+test('META tracks the first recovery after the 2022 low and shows the same values in the article and chart',async()=>{
+  const {default:r}=await load('research/metaStudy.ts')
+  const {first,pivot,last,path,milestones}=r.story
+  assert.deepEqual(milestones.map(p=>p.date),['2021-09-07','2022-11-03','2022-12-30','2023-12-29','2024-01-19'])
+  assert.equal((Date.parse(last.date)-Date.parse(first.date))/86400000,864)
+  assert.equal(path.find(p=>p.date>pivot.date&&p.price>=first.price)?.date,last.date)
+  assert.equal(Math.min(...path.map(p=>p.price)),pivot.price)
+  assert.equal(((milestones[3].price/milestones[2].price-1)*100).toFixed(2),'194.13')
+  assert.deepEqual([pivot.totalValue,milestones[3].totalValue,last.totalValue,last.marketValue,last.sectorValue].map(Math.round),[2326,9262,10033,11099,8934])
+  const {default:Meta}=await load('pages/METAReturnsPage.tsx')
+  const entry=industryConfig('META'),data=json('src/performance/generated/stock-META.json')
+  const markup=renderToStaticMarkup(React.createElement(Meta,{config:entry,dataset:data.annualReturns,returnMethodsData:data.returnMethods,study:data.study}))
+  const svg=industryCard(r)
+  for(const label of ['$2,326','$10,033','$11,099','$8,934','76.74%','329.85%'])assert.ok(svg.includes(label)&&markup.includes(label),label)
+  for(const label of ['ticker changed from FB to META','SPY, QQQ, XLC, VOX, VUG, SCHG','META Strategy Lab examples','meta-study-og.png','id="meta-trading-lab"','id="meta-recovery"'])assert.ok(markup.includes(label),label)
+  for(const [,id] of markup.matchAll(/href="#([^"]+)"/g))assert.ok(markup.includes('id="'+id+'"'),id)
+  assert.equal(markup.match(/prediction-lab\?ticker=META/g)?.length,2)
+  assert.equal(markup.match(/holdings-daily-us-en-/g)?.length,10)
+  assert.doesNotMatch(markup,/Pre-2010|DIA and SPY/)
+  const {getHub,getHubItems,researchItems}=await load('research/discovery.ts')
+  assert.equal(researchItems.find(item=>item.path===entry.canonicalPath)?.title,entry.seo.title)
+  for(const index of ['sp-500','nasdaq','dow']){
+    const items=getHubItems(getHub('/research/indexes/'+index+'/companies/'))
+    assert.equal(items.some(item=>item.symbol==='META'),index!=='dow',index)
+  }
+})

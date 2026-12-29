@@ -414,6 +414,28 @@ Subject: Doji Candlestick
 Symbol: DOJI
 Description: See how a Doji candlestick forms, compare bullish and bearish chart examples, and explore what happened after 676 Doji patterns in 26 years of SPY data.
 
+## Meta Platforms (META) Stock Price, Returns, Risk & Backtests
+
+URL: https://tradingninvestment.com/meta-stock-price-returns-risk-backtests/
+Type: annual
+Subject: Meta Platforms
+Symbol: META
+Description: A $10,000 stake in Meta fell to $2,326 and took 864 days from peak to recovery. Explore META returns since its IPO, compare six ETFs and backtest your portfolio.
+Research updated 2026-12-29. Strategy examples use market data through 2026-12-28.
+Strategy Lab: https://tradingninvestment.com/meta-stock-price-returns-risk-backtests/#meta-strategy-lab
+Split-adjusted closes since 2012-05-18. Annual returns since 2013. Backtests exclude commissions, spreads and taxes.
+Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across META, QQQ, SPY and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
+Worked examples: https://tradingninvestment.com/meta-stock-price-returns-risk-backtests/#meta-strategy-examples
+Author: Kamal Khondkar (https://tradingninvestment.com/about/#kamal-khondkar)
+META closed at $729.11 on 2026-12-28. 2026 YTD price return 10.46%, total return 10.83%. Inflation-adjusted total return for 2026 through 2026-11-30 was -7.22%. https://tradingninvestment.com/meta-stock-price-returns-risk-backtests/#meta-data
+At the Sep 7, 2021 close, $10,000 bought Meta shares at $382.18 each. At the Nov 3, 2022 low, those shares were worth $2,326. A 76.74% loss meant the stock needed a 329.85% gain to break even. The starting balance explains the difference. Meta began 2023 with only $3,149 of the original $10,000. A 194.13% gain brought that balance to $9,262 by year-end, still $738 short. On Jan 19, 2024, Meta closed at $383.45 and the investment reached $10,033, its first full recovery in 864 calendar days. Over those same dates, $10,000 grew to $11,099 in SPY and ended at $8,934 in XLC. https://tradingninvestment.com/meta-stock-price-returns-risk-backtests/#meta-study
+META weights in 10 ETFs as of 2026-12-28 (State Street): XLC 24.38%, SPYG 5.19%, XNTK 2.79%, QUS 2.71%, SPYX 2.59%, SPY 2.53%, SPYM 2.52%, SPTM 2.34%, MMTM 2.08%, SPGM 1.46%. https://tradingninvestment.com/meta-stock-price-returns-risk-backtests/#meta-holdings
+Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. https://tradingninvestment.com/meta-stock-price-returns-risk-backtests/#meta-trading-lab
+Compare META, SPY, QQQ, XLC, VOX, VUG, SCHG from 2018-06-19 through 2026-12-28. https://tradingninvestment.com/meta-stock-price-returns-risk-backtests/#meta-compare
+Annual returns CSV (percentages with separate CPI dates): https://tradingninvestment.com/data/meta-annual-returns.csv
+Daily adjusted closes CSV (USD): https://tradingninvestment.com/data/meta-comparison.csv
+Data license: https://tradingninvestment.com/research-license/
+
 ## Micron Technology (MU) Stock Price, Returns, Risk & Backtests
 
 URL: https://tradingninvestment.com/mu-stock-price-returns-risk-backtests/

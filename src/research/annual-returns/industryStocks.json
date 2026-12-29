@@ -484,5 +484,59 @@
       ]
     ],
     "weightsAsOf": "2026-12-21"
+  },
+  {
+    "ticker": "META",
+    "name": "Meta Platforms",
+    "stockStart": "2012-05-18",
+    "commonStart": "2018-06-19",
+    "peers": [
+      "SPY",
+      "QQQ",
+      "XLC",
+      "VOX",
+      "VUG",
+      "SCHG"
+    ],
+    "fundLabels": [
+      "S&P 500 communication services",
+      "Vanguard communication services",
+      "Vanguard growth",
+      "Schwab large-cap growth"
+    ],
+    "sector": "communication-services",
+    "weights": {
+      "XLC": 24.384191,
+      "SPYG": 5.193215,
+      "XNTK": 2.793108,
+      "QUS": 2.711923,
+      "SPYX": 2.587856,
+      "SPY": 2.52597,
+      "SPYM": 2.522141,
+      "SPTM": 2.339529,
+      "MMTM": 2.080855,
+      "SPGM": 1.463443
+    },
+    "issuer": "https://investor.atmeta.com/",
+    "overview": "owns Facebook, Instagram and WhatsApp. Its Class A shares traded as FB from May 2012 until the ticker changed to META on June 9, 2022.",
+    "angle": "Compare Meta with two communication services funds (XLC and VOX) and two growth funds (VUG and SCHG). All seven series share trading dates from June 19, 2018.",
+    "title": "Meta Platforms (META) Stock Price, Returns, Risk & Backtests",
+    "question": "Why did a 194% gain in 2023 still leave Meta below its peak?",
+    "summary": "A $10,000 stake in Meta fell to $2,326 and took 864 days from peak to recovery. Explore META returns since its IPO, compare six ETFs and backtest your portfolio.",
+    "hook": "How Meta turned $10,000 into $2,326 and back",
+    "alt": "A $10,000 investment in Meta at the September 7, 2021 close fell to $2,326 on November 3, 2022. It reached $10,033 on January 19, 2024, the first close above the previous high.",
+    "films": [
+      [
+        "5wk5WPONF7c",
+        "Zuckerberg on the shift from Facebook to Meta",
+        "At the 2022 DealBook Summit, Andrew Ross Sorkin asks Mark Zuckerberg about the company’s change in direction."
+      ],
+      [
+        "I7JyydkqDeI",
+        "Meta Connect 2024",
+        "Mark Zuckerberg presents Meta’s work on artificial intelligence, mixed reality and wearable devices."
+      ]
+    ],
+    "weightsAsOf": "2026-12-28"
   }
 ]

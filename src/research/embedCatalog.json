@@ -14,7 +14,8 @@
     "wmt-stock-price-returns-risk-backtests": "wmt",
     "nvda-returns": "nvda",
     "sp-500-returns": "sp500",
-    "nasdaq-historical-annual-returns": "nasdaq"
+    "nasdaq-historical-annual-returns": "nasdaq",
+    "meta-stock-price-returns-risk-backtests": "meta"
   },
   "xlf": ["price", "study", "dividends", "drawdown"],
   "stock": [
@@ -61,7 +62,8 @@
     "unh": "/images/social/unh-study-og.png",
     "v": "/images/social/v-study-og.png",
     "wmt": "/images/social/wmt-total-return-og.png",
-    "nvda": "/images/social/nvda-study-og.png"
+    "nvda": "/images/social/nvda-study-og.png",
+    "meta": "/images/social/meta-study-og.png"
   },
   "csco": [
     "price",
@@ -130,6 +132,13 @@
     "price",
     "study",
     "real",
+    "growth",
+    "drawdown"
+  ],
+  "meta": [
+    "price",
+    "study",
+    "dividends",
     "growth",
     "drawdown"
   ]

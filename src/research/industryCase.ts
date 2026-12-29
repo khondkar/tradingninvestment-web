@@ -25,6 +25,10 @@ export function industryCase(ticker:Exclude<IndustryTicker,'KO'|'CSCO'|'MU'>,his
     return p
   }
   function windowForStudy(){
+    if(ticker==='META'){
+      const peak=extreme(2021,true), low=extreme(2022,false)
+      return [peak,low,firstAfter(low,p=>p.price>=peak.price)]
+    }
     if(ticker==='AVGO'){
       const merger=fixed('2016-02-01')
       return [merger,fixed('2021-02-01'),firstAfter(merger,p=>p.date>='2026-02-01')]
@@ -49,6 +53,16 @@ export function industryCase(ticker:Exclude<IndustryTicker,'KO'|'CSCO'|'MU'>,his
   }))
   const first=path[0],pivot=path.find(p=>p.date===middle.date)!,last=path.at(-1)!
   const delay=(Date.parse(last.date)-Date.parse(pivot.date))/86400000
+  if(ticker==='META'){
+    const yearEnd=(year:string)=>path.filter(p=>p.date.startsWith(year+'-')).at(-1)!
+    const dec22=yearEnd('2022'),dec23=yearEnd('2023')
+    const rally=(dec23.price/dec22.price-1)*100
+    const days=(Date.parse(last.date)-Date.parse(first.date))/86400000
+    const required=(first.price/pivot.price-1)*100
+    const summary='At the '+day(first.date)+' close, $10,000 bought Meta shares at $'+first.price.toFixed(2)+' each. At the '+day(pivot.date)+' low, those shares were worth '+cash(pivot.totalValue)+'. A '+(100*(1-pivot.price/first.price)).toFixed(2)+'% loss meant the stock needed a '+required.toFixed(2)+'% gain to break even.'
+    const insight='The starting balance explains the difference. Meta began 2023 with only '+cash(dec22.totalValue)+' of the original $10,000. A '+rally.toFixed(2)+'% gain brought that balance to '+cash(dec23.totalValue)+' by year-end, still '+cash(10000-dec23.totalValue)+' short. On '+day(last.date)+', Meta closed at $'+last.price.toFixed(2)+' and the investment reached '+cash(last.totalValue)+', its first full recovery in '+days+' calendar days. Over those same dates, $10,000 grew to '+cash(last.marketValue)+' in SPY and ended at '+cash(last.sectorValue)+' in XLC.'
+    return {first,pivot,last,path,delay,summary,insight,milestones:[first,pivot,dec22,dec23,last]}
+  }
   if(ticker==='AVGO'){
     // Track the deepest peak-to-trough decline on the same reinvested path.
     let currentHigh=first,peak=first,trough=first

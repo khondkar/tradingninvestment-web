@@ -16,7 +16,7 @@ async function comparison(key:string) {
   if(key==='wmt') return (await import('./components/research/WmtSections')).WmtCompare
   if(key==='ba') return (await import('./components/research/BaSections')).BaCompare
   const studies = import.meta.glob<{default:import('./research/industryStudy').IndustryStudy}>(
-    './research/{mu,dis,hd,ko,csco,avgo,unh,cvx,v}Study.ts')
+    './research/{mu,dis,hd,ko,csco,avgo,meta,unh,cvx,v}Study.ts')
   const [{industrySections},study] = await Promise.all([
     import('./components/research/IndustrySections'), studies['./research/'+key+'Study.ts']()
   ])
