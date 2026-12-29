@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-29",
   "through": "2026-12-28",
   "baseline": "2025-12-31",
   "holdings": [
     {
       "ticker": "AVGO",
       "name": "BROADCOM INC",
-      "weight": 5.3455050086,
+      "weight": 5.3692370041,
       "base": 346.1,
       "date": "2026-06-02",
       "peak": 481.57,
@@ -18,7 +18,7 @@
     {
       "ticker": "AMD",
       "name": "ADVANCED MICRO DEVICES",
-      "weight": 4.8940246887,
+      "weight": 4.8767738805,
       "base": 214.16,
       "date": "2026-10-06",
       "peak": 649.42,
@@ -30,7 +30,7 @@
     {
       "ticker": "MU",
       "name": "MICRON TECHNOLOGY INC",
-      "weight": 4.7919936107,
+      "weight": 4.6580093133,
       "base": 285.41,
       "date": "2026-06-25",
       "peak": 1213.56,
@@ -42,7 +42,7 @@
     {
       "ticker": "INTC",
       "name": "INTEL CORP",
-      "weight": 4.1951170236,
+      "weight": 4.253723336,
       "base": 36.9,
       "date": "2026-06-22",
       "peak": 140.94,
@@ -54,7 +54,7 @@
     {
       "ticker": "NVDA",
       "name": "NVIDIA CORP",
-      "weight": 4.0460576278,
+      "weight": 4.0070287768,
       "base": 186.5,
       "date": "2026-10-06",
       "peak": 239.24,
@@ -66,7 +66,7 @@
     {
       "ticker": "MRVL",
       "name": "MARVELL TECHNOLOGY INC",
-      "weight": 2.4110731015,
+      "weight": 2.4068007388,
       "base": 84.98,
       "date": "2026-06-04",
       "peak": 316.43,
@@ -78,7 +78,7 @@
     {
       "ticker": "MPWR",
       "name": "MONOLITHIC POWER SYSTEMS INC",
-      "weight": 2.3729145058,
+      "weight": 2.3644364368,
       "base": 906.36,
       "date": "2026-06-03",
       "peak": 1689.89,
@@ -90,7 +90,7 @@
     {
       "ticker": "NXPI",
       "name": "NXP SEMICONDUCTORS NV",
-      "weight": 2.2581420043,
+      "weight": 2.2729390694,
       "base": 217.06,
       "date": "2026-05-26",
       "peak": 332.67,
@@ -102,7 +102,7 @@
     {
       "ticker": "TXN",
       "name": "TEXAS INSTRUMENTS INC",
-      "weight": 2.2462583039,
+      "weight": 2.2356479641,
       "base": 173.49,
       "date": "2026-06-22",
       "peak": 332.28,
@@ -114,7 +114,7 @@
     {
       "ticker": "ADI",
       "name": "ANALOG DEVICES INC",
-      "weight": 2.2287865869,
+      "weight": 2.2261823058,
       "base": 271.2,
       "date": "2026-06-22",
       "peak": 445.48,
