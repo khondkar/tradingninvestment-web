@@ -7,14 +7,36 @@ const folder = new URL('../../src/data/article-prices/',import.meta.url)
 const symbols = ('^GSPC ^DJI ^IXIC ANT AMD CAT NVDA MSFT AAPL BRK.B GS GOOGL IBM NKE JPM MS '+
   'JNJ AMZN CRM TSLA QQQM QQQ IWM NVDL AMDL SPY SQQQ QLD UPRO TSLL SOXL').split(' ')
 
-test('all article quote series end on a shared close and have valid chart points',()=>{
-  const dates = new Set()
+const indexPair = new Set(['QQQ','IWM'])
+function checkSessions(dates) {
+  const main = new Set(symbols.filter(s=>!indexPair.has(s)).map(s=>dates.get(s)))
+  assert.equal(main.size,1,'Other quotes must share one session')
+  assert.equal(dates.get('QQQ'),dates.get('IWM'),'QQQ and IWM must share one session')
+  assert.ok(dates.get('QQQ')>=dates.get('SPY'),'The index pair cannot lag the main batch')
+}
+
+test('only a complete QQQ and IWM pair may advance separately',()=>{
+  const dates = new Map(symbols.map(s=>[s,'2026-12-21']))
+  checkSessions(dates)
+  dates.set('QQQ','2026-12-23')
+  assert.throws(()=>checkSessions(dates),/QQQ and IWM/)
+  dates.set('IWM','2026-12-23')
+  checkSessions(dates)
+  dates.set('AMD','2026-12-23')
+  assert.throws(()=>checkSessions(dates),/Other quotes/)
+  dates.set('AMD','2026-12-21')
+  for(const t of indexPair)dates.set(t,'2026-12-18')
+  assert.throws(()=>checkSessions(dates),/cannot lag/)
+})
+
+test('article quotes retain valid chart points and consistent sessions within each batch',()=>{
+  const dates = new Map()
   assert.equal(readdirSync(folder).filter(f=>f.endsWith('.json')).length,symbols.length)
   for(const symbol of symbols){
     const file = new URL(symbol.replace('^','')+'.json',folder)
     const q = JSON.parse(readFileSync(file,'utf8'))
     assert.equal(q.symbol,symbol)
-    dates.add(q.through)
+    dates.set(symbol,q.through)
     assert.equal(q.through,q.rows.at(-1)[0])
     const last = q.rows.at(-1)[1]
     assert.ok(q.low>0 && q.low<=q.open && q.open<=q.high && q.volume>0,symbol)
@@ -46,7 +68,7 @@ test('all article quote series end on a shared close and have valid chart points
       assert.ok(Math.abs(percent-100*(last-first)/first)<1e-8,symbol)
     }
   }
-  assert.equal(dates.size,1)
+  checkSessions(dates)
 })
 
 test('month end, previous session on a holiday, YTD and short history',()=>{

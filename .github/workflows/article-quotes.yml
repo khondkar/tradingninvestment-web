@@ -25,16 +25,28 @@ jobs:
           node-version: '24'
       - run: python -m pip install 'pandas>=2.2,<3' 'pandas-market-calendars>=5,<6'
       - name: Refresh completed sessions and retry missing symbols
+        id: refresh
         run: |
           for delay in 0 30 90; do
             sleep "$delay"
             if python scripts/refresh-article-prices.py; then exit 0; fi
           done
-          exit 1
+          # One bad quote must not hold back a verified QQQ/IWM pair.
+          # Leave every other symbol at the last published common close.
+          python scripts/refresh-article-prices.py --verify-index-pair
+          git restore --worktree -- src/data/article-prices/ \
+            ':(exclude)src/data/article-prices/QQQ.json' \
+            ':(exclude)src/data/article-prices/IWM.json'
+          echo "pair_only=true" >> "$GITHUB_OUTPUT"
+          echo "::warning::Only QQQ and IWM passed the fallback publication gate. See the failed symbols above."
       - run: node --test scripts/tests/article-prices.test.mjs
       - name: Publish verified chart data
         run: |
-          git add src/data/article-prices/*.json
+          if [[ "${{ steps.refresh.outputs.pair_only }}" == "true" ]]; then
+            git add src/data/article-prices/{QQQ,IWM}.json
+          else
+            git add src/data/article-prices/*.json
+          fi
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "TNI Research Bot"
           git config user.email "actions@users.noreply.github.com"
@@ -44,4 +56,9 @@ jobs:
             if git push origin HEAD:main; then exit 0; fi
             sleep 5
           done
+          exit 1
+      - name: Report incomplete refresh after protecting the index ETF pair
+        if: steps.refresh.outputs.pair_only == 'true'
+        run: |
+          echo "::error::Some quotes are still delayed. Other article prices remain at their last verified session."
           exit 1
