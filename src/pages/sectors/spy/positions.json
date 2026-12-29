@@ -1,0 +1,403 @@
+{
+  "SPY": {
+    "date": "2026-12-28",
+    "source": "https://stockanalysis.com/etf/spy/holdings/",
+    "stocks": [
+      {
+        "ticker": "AAPL",
+        "weight": 7.82,
+        "shares": 179735050
+      },
+      {
+        "ticker": "MSFT",
+        "weight": 5.39,
+        "shares": 91847377
+      },
+      {
+        "ticker": "NVDA",
+        "weight": 5.35,
+        "shares": 298069584
+      },
+      {
+        "ticker": "AMZN",
+        "weight": 4.22,
+        "shares": 121700977
+      },
+      {
+        "ticker": "AVGO",
+        "weight": 3.02,
+        "shares": 59040025
+      },
+      {
+        "ticker": "GOOGL",
+        "weight": 2.67,
+        "shares": 72822621
+      },
+      {
+        "ticker": "META",
+        "weight": 2.53,
+        "shares": 27388910
+      },
+      {
+        "ticker": "GOOG",
+        "weight": 2.14,
+        "shares": 59341445
+      },
+      {
+        "ticker": "BRK.B",
+        "weight": 1.7,
+        "shares": 22860227
+      },
+      {
+        "ticker": "TSLA",
+        "weight": 1.7,
+        "shares": 34890784
+      },
+      {
+        "ticker": "LLY",
+        "weight": 1.68,
+        "shares": 9889853
+      },
+      {
+        "ticker": "MU",
+        "weight": 1.32,
+        "shares": 13993624
+      },
+      {
+        "ticker": "JPM",
+        "weight": 1.29,
+        "shares": 32845004
+      },
+      {
+        "ticker": "AMD",
+        "weight": 1.24,
+        "shares": 20284828
+      },
+      {
+        "ticker": "V",
+        "weight": 1.21,
+        "shares": 21328689
+      },
+      {
+        "ticker": "XOM",
+        "weight": 1.03,
+        "shares": 50451877
+      },
+      {
+        "ticker": "JNJ",
+        "weight": 0.98,
+        "shares": 29773658
+      },
+      {
+        "ticker": "WMT",
+        "weight": 0.86,
+        "shares": 54949743
+      },
+      {
+        "ticker": "MA",
+        "weight": 0.86,
+        "shares": 9945726
+      },
+      {
+        "ticker": "CSCO",
+        "weight": 0.81,
+        "shares": 48692755
+      },
+      {
+        "ticker": "ABBV",
+        "weight": 0.81,
+        "shares": 21861685
+      },
+      {
+        "ticker": "PLTR",
+        "weight": 0.75,
+        "shares": 28529517
+      },
+      {
+        "ticker": "COST",
+        "weight": 0.73,
+        "shares": 5480584
+      },
+      {
+        "ticker": "CVX",
+        "weight": 0.66,
+        "shares": 24308621
+      },
+      {
+        "ticker": "PANW",
+        "weight": 0.64,
+        "shares": 10126534
+      }
+    ]
+  },
+  "IVV": {
+    "date": "2026-12-24",
+    "source": "https://stockanalysis.com/etf/ivv/holdings/",
+    "stocks": [
+      {
+        "ticker": "AAPL",
+        "weight": 7.83
+      },
+      {
+        "ticker": "MSFT",
+        "weight": 5.4
+      },
+      {
+        "ticker": "NVDA",
+        "weight": 5.33
+      },
+      {
+        "ticker": "AMZN",
+        "weight": 4.21
+      },
+      {
+        "ticker": "AVGO",
+        "weight": 2.97
+      },
+      {
+        "ticker": "GOOGL",
+        "weight": 2.69
+      },
+      {
+        "ticker": "META",
+        "weight": 2.54
+      },
+      {
+        "ticker": "GOOG",
+        "weight": 2.16
+      },
+      {
+        "ticker": "TSLA",
+        "weight": 1.73
+      },
+      {
+        "ticker": "BRK.B",
+        "weight": 1.69
+      }
+    ]
+  },
+  "VOO": {
+    "date": "2026-11-30",
+    "source": "https://stockanalysis.com/etf/voo/holdings/",
+    "stocks": [
+      {
+        "ticker": "AAPL",
+        "weight": 8.16
+      },
+      {
+        "ticker": "NVDA",
+        "weight": 5.83
+      },
+      {
+        "ticker": "MSFT",
+        "weight": 5.71
+      },
+      {
+        "ticker": "AMZN",
+        "weight": 4.01
+      },
+      {
+        "ticker": "GOOGL",
+        "weight": 2.74
+      },
+      {
+        "ticker": "AVGO",
+        "weight": 2.44
+      },
+      {
+        "ticker": "META",
+        "weight": 2.21
+      },
+      {
+        "ticker": "GOOG",
+        "weight": 2.19
+      },
+      {
+        "ticker": "TSLA",
+        "weight": 1.84
+      },
+      {
+        "ticker": "BRK.B",
+        "weight": 1.69
+      }
+    ]
+  },
+  "SPYM": {
+    "date": "2026-12-28",
+    "source": "https://stockanalysis.com/etf/spym/holdings/",
+    "stocks": [
+      {
+        "ticker": "AAPL",
+        "weight": 7.8
+      },
+      {
+        "ticker": "MSFT",
+        "weight": 5.38
+      },
+      {
+        "ticker": "NVDA",
+        "weight": 5.34
+      },
+      {
+        "ticker": "AMZN",
+        "weight": 4.21
+      },
+      {
+        "ticker": "AVGO",
+        "weight": 3.01
+      },
+      {
+        "ticker": "GOOGL",
+        "weight": 2.67
+      },
+      {
+        "ticker": "META",
+        "weight": 2.52
+      },
+      {
+        "ticker": "GOOG",
+        "weight": 2.14
+      },
+      {
+        "ticker": "BRK.B",
+        "weight": 1.7
+      },
+      {
+        "ticker": "TSLA",
+        "weight": 1.7
+      }
+    ]
+  },
+  "QQQ": {
+    "date": "2026-12-25",
+    "source": "https://stockanalysis.com/etf/qqq/holdings/",
+    "stocks": [
+      {
+        "ticker": "AAPL",
+        "weight": 7.53
+      },
+      {
+        "ticker": "MSFT",
+        "weight": 5.2
+      },
+      {
+        "ticker": "NVDA",
+        "weight": 5.12
+      },
+      {
+        "ticker": "AMZN",
+        "weight": 4.45
+      },
+      {
+        "ticker": "AVGO",
+        "weight": 4.27
+      },
+      {
+        "ticker": "META",
+        "weight": 3.66
+      },
+      {
+        "ticker": "TSLA",
+        "weight": 3.49
+      },
+      {
+        "ticker": "GOOGL",
+        "weight": 2.59
+      },
+      {
+        "ticker": "GOOG",
+        "weight": 2.42
+      }
+    ]
+  },
+  "VGT": {
+    "date": "2026-11-30",
+    "source": "https://stockanalysis.com/etf/vgt/holdings/",
+    "stocks": [
+      {
+        "ticker": "AAPL",
+        "weight": 19.86
+      },
+      {
+        "ticker": "NVDA",
+        "weight": 12.53
+      },
+      {
+        "ticker": "MSFT",
+        "weight": 12.46
+      },
+      {
+        "ticker": "AVGO",
+        "weight": 4.15
+      }
+    ]
+  },
+  "XLK": {
+    "date": "2026-12-28",
+    "source": "https://stockanalysis.com/etf/xlk/holdings/",
+    "stocks": [
+      {
+        "ticker": "AAPL",
+        "weight": 16.28
+      },
+      {
+        "ticker": "MSFT",
+        "weight": 11.23
+      },
+      {
+        "ticker": "NVDA",
+        "weight": 11.14
+      },
+      {
+        "ticker": "AVGO",
+        "weight": 6.29
+      }
+    ]
+  },
+  "VTI": {
+    "date": "2026-11-30",
+    "source": "https://stockanalysis.com/etf/vti/holdings/",
+    "stocks": [
+      {
+        "ticker": "AAPL",
+        "weight": 7.31
+      },
+      {
+        "ticker": "MSFT",
+        "weight": 5.12
+      },
+      {
+        "ticker": "NVDA",
+        "weight": 4.94
+      },
+      {
+        "ticker": "AMZN",
+        "weight": 3.55
+      },
+      {
+        "ticker": "GOOGL",
+        "weight": 2.45
+      },
+      {
+        "ticker": "AVGO",
+        "weight": 2.18
+      },
+      {
+        "ticker": "META",
+        "weight": 1.98
+      },
+      {
+        "ticker": "GOOG",
+        "weight": 1.93
+      },
+      {
+        "ticker": "TSLA",
+        "weight": 1.65
+      },
+      {
+        "ticker": "BRK.B",
+        "weight": 1.45
+      }
+    ]
+  }
+}

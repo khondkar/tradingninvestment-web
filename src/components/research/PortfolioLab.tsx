@@ -199,7 +199,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       const follow=()=>{
         if(crisisTest&&window.location.hash===prefix+'crisis-test')showCrisis()
         if(crisisTest&&window.location.hash===prefix+'monte-carlo')setView(2)
-        if(crisisTest&&hasStudy(names[0])&&window.location.hash===prefix+'optimizer')setView(3)
+        if(crisisTest&&(prefix==='#spy-'||hasStudy(names[0]))&&window.location.hash===prefix+'optimizer')setView(3)
         if(window.location.hash==='#'+names[0].toLowerCase()+'-custom-backtest'){
           setView(1)
           setOpened(true)
@@ -234,7 +234,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       <style>{css}</style>
       <h2>{names[0]} strategy lab</h2>
       <div className="tl-tabs" role="group" aria-label="Strategy tools">
-        {tools.map((label,i)=><button type="button" key={label} aria-pressed={i===view} onClick={()=>{if(crisisTest&&i===1)setOpened(true);setView(i)}}>{crisisTest&&i===0?'Crisis test':label}</button>)}
+        {tools.map((label,i)=><button type="button" key={label} aria-pressed={i===view} onClick={()=>{if(crisisTest&&i===1)setOpened(true);setView(i);if(prefix==="#spy-")location.hash=prefix+["crisis-test","custom-backtest","monte-carlo","optimizer"][i]}}>{crisisTest&&i===0?'Crisis test':label}</button>)}
       </div>
       <History active={view===0}/>
       {view===1&&<div className="tl-periods tl-mode" role="group" aria-label="Backtest mode">

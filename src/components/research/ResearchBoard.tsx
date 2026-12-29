@@ -23,10 +23,11 @@ const antTabs=[
 ]
 
 // Keeping selection here lets React reuse the chart trees across taps.
-export default function ResearchBoard({signup,signupBelowTabs=false,symbol,compare,videos,videoCount,panels,Menu,Investment,crashYear,showHints=false}:{
+export default function ResearchBoard({guidedNext,signup,signupBelowTabs=false,symbol,compare,videos,videoCount,panels,Menu,Investment,crashYear,showHints=false}:{
   crashYear?:string
   showHints?:boolean
   Investment?:(key:string,onMethod:(key:string)=>void)=>ReactNode
+  guidedNext?:ReactNode
   signup?:ReactNode
   signupBelowTabs?:boolean
   Menu?:typeof import('../../pages/sectors/ResearchMenu').default, symbol:string, compare:string, videos:(visible:boolean)=>ReactNode, videoCount:number, panels:Record<string,ReactNode>
@@ -54,7 +55,7 @@ export default function ResearchBoard({signup,signupBelowTabs=false,symbol,compa
   }
   const prefix=symbol.toLowerCase()+'-'
   const initialReturn=Investment?'dividend-adjusted-return':'price-return'
-  const defaultPanel=symbol==='PG'||symbol==='AXP'||symbol==='MMM'||symbol==='QQQ'||signup?initialReturn:'holdings'
+  const defaultPanel=symbol==='PG'||symbol==='AXP'||symbol==='MMM'||symbol==='QQQ'||symbol==='SPY'||signup?initialReturn:'holdings'
   const [active,select]=useState(defaultPanel)
   const [returnKey,selectReturn]=useState(initialReturn)
   const [riskKey,selectRisk]=useState('risk')
@@ -90,10 +91,14 @@ export default function ResearchBoard({signup,signupBelowTabs=false,symbol,compa
       const legacy:Record<string,string>={
         'qqq-returns-historical-statistics':'qqq-price-return',
         'qqq-returns-period-returns':'qqq-price-return',
-        'benchmark-comparison-heading':'qqq-compare',
+        'benchmark-comparison-heading':prefix+'compare',
+        'spy-tab-0':'spy-price-return','spy-tab-1':'spy-recovery','spy-tab-2':'spy-drawdown',
+        'spy-return-drawdown-recovery-historical-statistics':'spy-price-return',
+        'spy-return-drawdown-recovery-period-returns':'spy-price-return',
+        'spy-annual-returns':'spy-price-return',
         'qqq-historical-annual-returns':'qqq-price-return'
       }
-      const hash=symbol==='QQQ'?(legacy[requested]??requested):requested==='ant-history-metrics'?'ant-risk':requested
+      const hash=(symbol==='QQQ'||symbol==='SPY')?(legacy[requested]??requested):requested==='ant-history-metrics'?'ant-risk':requested
       if(!hash){setActive(defaultPanel);return}
       const target=document.getElementById(hash)
       if(hash===prefix+'market-tools'&&target){
@@ -103,6 +108,8 @@ export default function ResearchBoard({signup,signupBelowTabs=false,symbol,compa
       const key=target?.closest<HTMLElement>('[data-tqqq-panel]')?.dataset.tqqqPanel
       if(!target||!key)return
       setActive(key)
+      // The SPY study aligns its own panel below the sticky tab strip.
+      if(symbol==='SPY'&&board.closest('#spy-workspace'))return
       frame=requestAnimationFrame(()=>{
         const anchor=hash===prefix+key||hash===prefix+'custom-backtest'||(Menu&&[prefix+'crisis-test',prefix+'monte-carlo',prefix+'optimizer',prefix+'trade-plan',prefix+'crossovers',prefix+'cup-handle',prefix+'trade-simulation'].includes(hash))?board:target
         anchor.scrollIntoView({block:'start',behavior:'instant'})
@@ -166,7 +173,7 @@ export default function ResearchBoard({signup,signupBelowTabs=false,symbol,compa
               <p>Trading Lab tests moving average crossovers and cup-with-handle breakouts on {symbol} daily prices. Enable JavaScript to change stops, targets and holding periods.</p>}</section>:panels[key]}
         </div>)}
       </div>
-      {!signupBelowTabs&&!isReturn(active)&&signup}
+      {guidedNext}{!signupBelowTabs&&!isReturn(active)&&signup}
     </div>
   )
 }

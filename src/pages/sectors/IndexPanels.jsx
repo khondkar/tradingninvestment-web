@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {date} from '../../components/research/IndexRiskSections'
 const usd=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD'})
 const percent=n=>n.toFixed(2)+'%'
+const expense=n=>n.toFixed(n===0.0945?4:2)+'%'
 export function Holdings({profile,stocks}){
  const {symbol,key,count,holdDate,source,issuer}=profile
  const [raw,set]=useState('10000'),[mode,select]=useState(10),[term,search]=useState('')
@@ -13,7 +14,7 @@ export function Holdings({profile,stocks}){
  const target='data:text/csv;charset=utf-8,'+encodeURIComponent('Holding,Name,Weight %,Shares,Exposure USD,As of\n'+selected.map(row=>[row.ticker,'"'+row.name+'"',row.weight,row.shares,valid?(amount*row.weight/100).toFixed(2):'',holdDate].join(',')).join('\n'))
  return <section className="tq-content" id={key+'-holdings'}>
  <div className="tq-heading"><h2>What do you own through {symbol}?</h2><a href={source}>Holdings source ↗</a></div>
- <p>On {date(holdDate)}, the ten largest positions made up <strong>{percent(ten)}</strong> of {symbol}. The fund reported {count.toLocaleString('en-US')} holdings.</p>
+ <p>On {date(holdDate)}, the ten largest positions made up <strong>{percent(ten)}</strong> of {symbol}. The holdings list included {count.toLocaleString('en-US')} holdings.</p>
  <div className="dow-exposure">
  <div className="de-controls"><label htmlFor={key+'-exposure'}>Investment in {symbol}</label><div className="de-input"><span>$</span><input id={key+'-exposure'} inputMode="decimal" value={raw} aria-invalid={!valid} onFocus={e=>e.target.select()} onChange={e=>set(e.target.value.replace(/[$,\s]/g,''))}/></div><button type="button" onClick={()=>set('10000')}>Reset</button></div>
  {!valid?<p role="alert">Enter $0 to $1 billion with up to two decimal places.</p>:<div className="ix-split" aria-live="polite">{[[ten,'Top ten'],[100-ten,'Rest of the fund'],[stocks[0].weight,stocks[0].ticker+' alone']].map(([w,label])=><div key={label}><span>{label}</span><b>{part(w)}</b></div>)}</div>}
@@ -26,10 +27,10 @@ export function Holdings({profile,stocks}){
 }
 function ReferenceTable({profile:p}){
  const {key,symbol,fee,pe,forward,sector,aum,count,inception,issuer}=p
- const rows=[['Index',sector,'Benchmark tracked by the fund'],['Expense ratio',fee.toFixed(2)+'%',usd(100*fee)+' annually on a constant $10,000 balance'],['Forward P/E',forward.toFixed(2)+'×','Based on estimated earnings'],['Trailing P/E',pe.toFixed(2)+'×','Based on reported earnings'],['Assets','$'+aum.toFixed(2)+' billion','Total assets in the fund'],['Holdings',count.toLocaleString('en-US'),'Reported positions, including share classes'],['Launch date',inception,'First day of the fund']]
+ const rows=[['Index',sector,'Benchmark tracked by the fund'],['Expense ratio',expense(fee),usd(100*fee)+' annually on a constant $10,000 balance'],['Forward P/E',forward.toFixed(2)+'×','Based on estimated earnings'],['Trailing P/E',pe.toFixed(2)+'×','Based on reported earnings'],['Assets','$'+aum.toFixed(2)+' billion','Total assets in the fund'],['Holdings',count.toLocaleString('en-US'),'Reported positions, including share classes'],['Launch date',inception,'First day of the fund']]
  return <section id={key+'-fundamentals'} className="tq-content"><div className="tq-heading"><h2>{symbol} fundamentals</h2><a href={issuer}>Fund website ↗</a></div>
  <div className="tq-scroll"><table className="tq-table dow-values"><caption>Fund facts and valuation · December 24, 2026</caption><thead><tr><th>Measure</th><th>{symbol}</th><th>What it measures</th></tr></thead><tbody>{rows.map(([n,v,d])=><tr key={n}><th>{n}</th><td><b>{v}</b></td><td>{d}</td></tr>)}</tbody></table></div>
- <p className="tq-note">Fund expenses are already reflected in historical performance. The calculator excludes investor taxes and brokerage costs. <a href={'https://stockanalysis.com/etf/'+key+'/'}>Source · Stock Analysis</a></p></section>
+ <p className="tq-note">{symbol==='SPY'&&<>State Street provides the expense ratio and forward P/E. The holdings count uses the December 23 Stock Analysis snapshot. </>}Fund expenses are already reflected in historical performance. The calculator excludes investor taxes and brokerage costs. <a href={'https://stockanalysis.com/etf/'+key+'/'}>Source · Stock Analysis</a></p></section>
 }
 
 export function Fundamentals({profile:p,stocks}){
@@ -82,11 +83,11 @@ export function Fundamentals({profile:p,stocks}){
    </div>
   </div>
   <div className="fq-fee">
-    <div><b>{dollars(balance*fee/100)}</b> per year</div>
-    <span><strong>{percent(fee)} expense ratio</strong> on a constant {dollars(balance)} balance.</span>
+    <div><b>{symbol==='SPY'?usd(balance*fee/100):dollars(balance*fee/100)}</b> per year</div>
+    <span><strong>{expense(fee)} expense ratio</strong> on a constant {dollars(balance)} balance.</span>
   </div>
   <footer className="fq-notes">
-   <div>Holdings include separate share classes. Fund expenses are already reflected in historical returns. The calculator excludes taxes and brokerage costs.</div>
+   <div>Holdings include separate share classes. {symbol==='SPY'&&<>State Street provides the expense ratio and forward P/E. The holdings count uses the December 23 Stock Analysis snapshot. </>}Fund expenses are already reflected in historical returns. The calculator excludes taxes and brokerage costs.</div>
    <a href={'https://stockanalysis.com/etf/'+key+'/'}>Source · Stock Analysis {external}</a>
   </footer>
  </section>

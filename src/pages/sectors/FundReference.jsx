@@ -39,7 +39,7 @@ function SimulationShare({chart,slug,symbol}){
  </div>
 }
 
-function DataTable({caption,labels,rows}){
+export function DataTable({caption,labels,rows}){
  return <div className="tq-scroll" role="region" aria-label={caption} tabIndex={0}>
   <table className="tq-table"><caption>{caption}</caption>
    <thead><tr>{labels.map(l=><th key={l} scope="col">{l}</th>)}</tr></thead>
@@ -50,9 +50,9 @@ function DataTable({caption,labels,rows}){
 const fmt=(n,p=2)=>n.toLocaleString('en-US',{minimumFractionDigits:p,maximumFractionDigits:p})
 const money=n=>'$'+fmt(n,0)
 const pc=n=>(n>0?'+':'')+fmt(n)+'%'
-export default function Reference({plain,methods,real,stocks,rows,data,compare,date,mc,checkpoints,sample}){
- const {symbol,key:prefix,peers}=data.profile
- const anchor=key=>plain?prefix+'-'+key:undefined
+export default function Reference({children,plain,methods,real,stocks,rows,data,compare,date,mc,checkpoints,sample}){
+ const {symbol,key:prefix,peers,benchmark='SPY'}=data.profile
+ const anchor=key=>plain&&!(symbol==='SPY'&&key==='holdings')?prefix+'-'+key:undefined
  const last=methods.at(-1)
  const closes=rows.map(r=>r[1]),events=crossovers(closes,20,50,true)
  const report=outcomes(closes,events.signals,events.eligible,20)
@@ -65,13 +65,14 @@ export default function Reference({plain,methods,real,stocks,rows,data,compare,d
  return <section className="xlf-data" id={prefix+'-chart-data'} aria-labelledby={prefix+'-data-title'}>
  <h2 id={prefix+'-data-title'}>{symbol} returns, holdings and chart data</h2>
  <p>At the {date(last.data_through)} close, {symbol} traded at <strong>${fmt(prices.at(-1)[1])}</strong>. Its year-to-date price return was {pc(last.price_return)}. Reinvesting distributions brought the total return to <strong>{pc(last.total_return)}</strong>. The highest dividend-adjusted close in the daily sample since 2015 was on {date(top[0])}.</p>
+ {children}
  <details id={anchor('price-return')}><summary>Annual price, total and inflation-adjusted returns</summary>
- <p id={anchor('dividend-adjusted-return')}>Price return excludes dividends. Total return reinvests distributions. Real total return adjusts that result for US inflation using CPI-U. The annual price table compares {symbol} with SPY. The growth comparison uses SPY with distributions reinvested. The 2026 price and total returns run through December 23. The 2026 real return runs through November 30.</p>
+ <p id={anchor('dividend-adjusted-return')}>Price return excludes dividends. Total return reinvests distributions. Real total return adjusts that result for US inflation using CPI-U. The growth comparison uses {benchmark} with distributions reinvested. Price and total returns run through {date(last.data_through)}. Real returns run through {date(real.at(-1).date)}.</p>
  <div id={anchor('inflation-adjusted-return')}><DataTable caption={''+symbol+' annual returns since the first complete calendar year'} labels={['Year','Price','Total','Real total']} rows={methods.map((m,i)=>[m.year+(m.is_ytd?' YTD':''),pc(m.price_return),pc(m.total_return),pc(real[i].real)]).reverse()}/></div></details>
  <details id={anchor('holdings')}><summary>Largest holdings in {symbol} on {date(data.profile.holdDate)}</summary>
  <DataTable caption={'Estimated exposure for $10,000 invested in '+symbol} labels={['Ticker','Name','Weight','Exposure']} rows={stocks.map(f=>[f.ticker,f.name,fmt(f.weight)+'%',money(100*f.weight)])}/></details>
  <details id={anchor('video')}><summary>Distributions per share since {data.dist[0][0].slice(0,4)}</summary><DataTable caption={'Annual '+symbol+' distributions in US dollars'} labels={['Year','Per share']} rows={[...grouped].reverse().map(([y,v])=>[y==='2026'?'2026 YTD':y,'$'+fmt(v,4)])}/></details>
- <details id={anchor('compare')}><summary>Five-year comparison with SPY, {peers.join(" and ")}</summary>
+ <details id={anchor('compare')}><summary>Five-year comparison with {benchmark}, {peers.join(" and ")}</summary>
  <p id={anchor('risk')}>The comparison includes dividends. Each maximum drawdown starts at an earlier high within the same five-year period.</p>
  <DataTable caption={'Growth of $10,000 from '+date(compare.from)+' to '+date(last.data_through)} labels={['Asset','Ending balance','Total return','Max drawdown','Low date']} rows={compare.funds.map(f=>[f.symbol,money(f.value),pc(f.change),pc(f.loss),date(f.low)])}/></details>
  {/* The live board takes over this same anchor and table after hydration. */}

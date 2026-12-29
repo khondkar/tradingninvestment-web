@@ -1,4 +1,5 @@
-import {sectorPublications} from './sector-catalog.mjs'
+import {reportPath,annualPath} from '../src/pages/sectors/spy/researchData.mjs'
+import {sectorPublications,indexFunds} from './sector-catalog.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -60,7 +61,11 @@ try {
   await vite.close()
 }
 
-const sortedItems = [...researchItems].sort(
+// The social card highlights holdings. Use the research headline for the data directory.
+const spy=indexFunds.find(item=>item.symbol==='SPY')
+const sortedItems = researchItems.map(item=>item.path===spy.path
+  ? {...item,title:spy.seoTitle,description:spy.seoDescription}
+  : item).sort(
   (a, b) =>
     a.title.localeCompare(b.title),
 )
@@ -231,6 +236,16 @@ for (const { symbol, path: route } of sectorPublications) {
       'x. https://stockanalysis.com/etf/' + key + '/',
   ])
 }
+
+const spyRoute=spy.path
+researchDetails.set(spyRoute, [
+  'Annual price, total and real returns since 1994. Use the observation dates for each series, including partial years.',
+  'Returns, holdings, expense ratios and two historical recovery tests (JSON) '+siteOrigin+reportPath,
+  'Annual returns with separate observation dates (CSV) '+siteOrigin+annualPath,
+  'Buying at the peak compared with buying after a 10% drop '+siteOrigin+spyRoute+'#spy-correction-data',
+  'SPY, VOO, IVV and SPYM expenses '+siteOrigin+spyRoute+'#spy-expense-data',
+  'Investment example '+siteOrigin+spyRoute+'?amount=10000&start=2016&end=2025&view=total#spy-growth',
+])
 
 const full = [
   '# TradingNInvestment Research Corpus',

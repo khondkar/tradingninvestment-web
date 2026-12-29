@@ -4,6 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import sharp from 'sharp'
+import {spyHoldingsCard} from './spy-holdings-card.mjs'
 import { generatePublicationAssets, localImage } from './publication-assets.mjs'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const vite = await createServer({root,server:{middlewareMode:true},appType:'custom',logLevel:'error'})
@@ -19,6 +20,7 @@ try {
   }
   const { rollingSocial } = await vite.ssrLoadModule('/src/research/market-returns/rollingSocial.ts')
   await renderCard('/average-stock-market-return/', rollingSocial())
+  await renderCard('/spy-return-drawdown-recovery/', spyHoldingsCard())
 
   // Keep the established Dow image byte-for-byte at its historical URL.
   const dowImage = localImage(path.join(root,'public'), settings['/100-years-dow-jones-industrial-average-djia-events-history-chart/'].image)

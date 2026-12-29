@@ -1,0 +1,62 @@
+html body main.ix-fund.sr-page #article.sr-article #board {
+ & a.gf-link{
+  display:inline-flex;align-items:center;gap:4px;color:#006d5b;background:transparent;
+  line-height:1.25;text-decoration:none;font-size:15px;letter-spacing:-.012em;
+  padding:0 3px;min-height:40px;white-space:nowrap;border-radius:7px;touch-action:manipulation
+ }
+ & a.gf-link b{font-weight:640;color:inherit}
+ & a.gf-link svg{flex:none;width:15px;height:15px;color:inherit}
+ & a.gf-link:hover b{text-decoration:underline;text-underline-offset:4px}
+ & a[data-etf-study]:focus-visible,& .gf-library summary:focus-visible{outline:2px solid #168878;outline-offset:2px}
+ & .gf-topic{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;justify-content:space-between}
+ & .gf-topic a[data-etf-study]{margin:-8px 0 0;min-height:44px}
+ & #spy-holdings .gf-topic .nq-eyebrow{margin:0}
+ & .gf-articles{display:flex;align-items:center;flex-wrap:wrap;gap:0 17px;line-height:1.3;margin:4px 0 0}
+ & .gf-articles>span,& details.gf-library summary span{font-size:14px;color:#4d6477;font-weight:530}
+ & details.gf-library{background:transparent;border:0;border-top:1px solid #d9e5ea;border-bottom:1px solid #d9e5ea;padding:0;margin:14px 0;width:100%;border-radius:0;box-shadow:none}
+ & details.gf-library summary{
+  padding:10px 2px;min-height:52px;color:#102b43;font-weight:640;line-height:1.3;list-style:none;cursor:pointer;
+  display:flex;align-items:center;gap:10px;font-size:16px;letter-spacing:-.015em;touch-action:manipulation
+ }
+ & details.gf-library summary::-webkit-details-marker{display:none}
+ & details.gf-library summary:before,& details.gf-library summary:after{display:none}
+ & details.gf-library summary svg{width:18px;height:18px;flex:none;margin-left:auto;color:#006d5b}
+ & details.gf-library[open] summary svg{transform:rotate(180deg)}
+ & .gf-library nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);padding:4px 0 18px}
+ & .gf-library nav strong{display:block;margin:12px 0 6px;font-size:16px;line-height:1.3;letter-spacing:-.02em;color:#102b43}
+ & .gf-library nav a[data-etf-study]{display:grid;grid-template-columns:55px minmax(0,1fr) 16px;gap:8px;padding:6px 4px;min-height:44px;white-space:normal}
+ & .gf-library nav a:hover{background:#eff8f5}
+ & .gf-library nav a span{font-weight:470;font-size:14px;color:#4d6477;overflow-wrap:anywhere}
+ @media(max-width:920px){
+  & .gf-library nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  & .gf-topic{gap:0 8px}
+  & .gf-topic a[data-etf-study]{font-size:14px;min-height:44px;margin:-3px 0}
+ }
+ @media(max-width:640px){
+  & .gf-library nav{grid-template-columns:1fr;gap:6px}
+  & .gf-articles{gap:0 12px}
+  & .gf-articles a[data-etf-study]{min-height:44px}
+  & details.gf-library summary{gap:7px;font-size:15px}
+ }
+}
+html body main.ix-fund.sr-page #article.sr-article #board .sr-story #spy-holdings.sr-ownership{
+ & a.nq-study,& .nq-ring-link,& a.nq-costrow{cursor:pointer;touch-action:manipulation;text-decoration:none;-webkit-tap-highlight-color:transparent}
+ & a.nq-study{color:var(--n-teal);font:inherit;letter-spacing:inherit}
+ & .nq-outcome h2 a.nq-study{color:inherit}
+ & a.nq-study:hover,& .nq-ring-link:is(:hover,:focus-visible) text{text-decoration:underline;text-underline-offset:.14em}
+ & .nq-ring-link:focus-visible circle{stroke:#168878;stroke-width:3px}
+ & .nq-ring-link:focus-visible circle[fill=none]{stroke-width:88px;stroke-opacity:.16}
+ & a.nq-study:focus-visible{outline:2px solid #168878;outline-offset:2px}
+ & .nq-costrows a.nq-costrow{background:#edf8f5;color:var(--n-teal)}
+ & .nq-costrows a.nq-costrow:hover{background:#dcf2ec}
+ & .nq-stock-actions{display:flex;align-items:center;gap:14px;margin-top:5px}
+ & .nq-stock-actions button.nq-other{margin-top:0}
+ & .nq-stock-actions a.nq-study{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;font-weight:650;font-size:15px;white-space:nowrap;padding:0 5px}
+ @media(hover:hover) and (prefers-reduced-motion:no-preference){
+  & .nq-ring g[data-cursor] circle{transition:fill .12s,stroke .12s}
+  & .nq-ring-link:hover circle[fill=none]{stroke:#18367726}
+  & .nq-ring-link:hover circle[fill=transparent]{fill:#00765d09}
+ }
+}
+#spy-stock-reader header a{font-size:clamp(13px,3.4vw,15px);white-space:nowrap}
+@media(max-width:360px){#spy-stock-reader header button{padding:0 5px;font-size:13px}}

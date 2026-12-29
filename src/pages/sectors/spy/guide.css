@@ -1,0 +1,54 @@
+html body main.ix-fund.sr-page #article.sr-article #board .sr-story #spy-holdings.sr-ownership{
+ & .nq-pair{display:inline-flex;align-items:center;gap:9px;color:var(--n-dim);font-size:15px;font-weight:560}
+ & .nq-dates{display:block;font-size:13px;color:#805420;margin-top:7px}
+ & .nq-foot span:first-of-type{display:inline}
+ & :is(.nq-intro,.nq-tune) button.nq-other{font-size:15px;color:var(--n-teal);font-weight:590;display:block;min-height:44px;line-height:1.32;text-align:left;margin:5px auto 0 2px;padding:5px 0}
+ & .nq-other:hover{text-decoration:underline;text-underline-offset:4px}
+ & .nq-costrows{margin-bottom:20px}
+ & .nq-costrows .nq-costrow{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:6px;position:relative;align-items:center;width:100%;padding:12px 14px 20px;border-radius:10px;text-align:right;font-size:17px;font-variant-numeric:tabular-nums;color:var(--n-ink);font-weight:550}
+ & .nq-costrow :first-child{text-align:left}
+ & .nq-costrow b,& .nq-costrow strong{font-size:1.06em;font-weight:680}
+ & .nq-costrow span{color:var(--n-dim)}
+ & .nq-costrows .nq-costrow:first-child{font-size:14px;padding-block:0 7px;border-bottom:1px solid var(--n-rule);border-radius:0}
+ & .nq-costrow i{position:absolute;inset:auto 14px 10px;height:5px;border-radius:5px;background:#e7eff2}
+ & .nq-costrow i:before{content:'';background:var(--tone);display:block;width:var(--width);height:100%;border-radius:inherit;transition:width .22s ease}
+ & .nq-costrows button.nq-costrow:hover{background:#f3f8fa}
+ & .nq-costrows button.nq-costrow[aria-pressed=true]{background:#edf8f5;color:var(--n-teal)}
+ & .nq-costrow[aria-pressed=true] b:after{content:' ✓';font-size:.8em}
+ & .nq-costs .nq-sub{font-size:16px}
+ & .nq-costs .nq-outcome h2{font-size:clamp(33px,3.3vw,45px)!important}
+ @media(max-width:730px){
+  & .nq-invest-label{display:none}
+  & .nq-pair{font-size:13px;gap:5px}
+  & .nq-costs .nq-outcome h2{font-size:clamp(27px,7.5vw,33px)!important}
+  & .nq-costs .nq-sub{font-size:14px}
+  & .nq-costs .nq-ring{max-width:205px}
+  & .nq-costs .nq-layout{row-gap:12px;margin-top:14px}
+  & .nq-costrows{margin-bottom:0}
+  & .nq-costrows .nq-costrow{font-size:15px;padding:6px 7px 16px}
+  & .nq-costrows .nq-costrow:first-child{font-size:12px}
+  & .nq-costrow i{inset:auto 7px 6px;height:4px}
+  & .nq-tune button.nq-other{margin:0;min-height:36px}
+  & .nq-head .sr-title{margin-left:auto}
+ }
+}
+html body main.ix-fund.sr-page #article.sr-article #board .sr-ui.gf-next{
+ display:flex;align-items:center;gap:1px;width:100%;max-width:1080px;margin:16px auto 25px;
+ background:#f0f9f6;border:1px solid #c7e6df;border-radius:17px;padding-right:9px;text-align:left;
+ & a{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:12px;padding:15px 10px 15px 20px;text-decoration:none;flex:1;color:#0b2137}
+ & small{display:block;color:#006e5b;font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:710;margin-bottom:4px}
+ & strong{display:block;color:#0b2137;font-size:clamp(17px,1.55vw,21px);font-weight:670;line-height:1.23;letter-spacing:-.024em}
+ & i,& button{display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border-radius:50%;transition:background-color .18s ease}
+ & i{background:#006e5b;color:white}
+ & svg{width:20px;height:20px}
+ & button{color:#3a655e;background:transparent;border:0;padding:0;cursor:pointer}
+ & button:hover{background:#dceee9}
+ & a:hover i{background:#00816b}
+ & :is(a,button):focus-visible{outline:2px solid #22857e;outline-offset:1px}
+ @media(max-width:730px){
+  margin:12px auto 20px;padding-right:3px;
+  & a{padding:14px 0 14px 14px}
+  & i{width:33px;height:33px}
+  & button{width:42px;height:44px}
+ }
+}

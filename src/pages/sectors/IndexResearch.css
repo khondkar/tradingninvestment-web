@@ -300,6 +300,8 @@ html body main.ix-fund #article #board .tq-panels .dow-adjust-panel :is(section,
  color:var(--tni-ink)!important;font-weight:400!important;line-height:1.53!important;letter-spacing:0!important
 }
 
+.ix-fund .ix-archive {margin-block:16px;padding:14px 18px;border:1px solid #d8d5ca;border-radius:12px;background:#fbf8ef}
+.ix-fund .ix-archive>summary {font-weight:700;color:#005843;cursor:pointer;line-height:1.45}
 /* QQQ reading contrast. Preserve the type scale, spacing, and chart colors. */
 main.ix-fund{
  --tni-heading:#081a2d;
@@ -382,7 +384,7 @@ main.ix-fund #board .td-plot rect[fill="#155caa"]{fill:#114a87}
 main.ix-fund #board .td-plot rect[fill="#bd3e49"]{fill:#952036}
 html body main.ix-fund #article h1.tni-sp500-research-title{margin-bottom:4px!important}
 main.ix-fund #article .sf-start{margin-bottom:0!important}
-main.ix-fund #article :is(#qqq-chart-data,#qqq-recovery-study,#related-research){scroll-margin-top:22px!important}
+main.ix-fund #article :is(#qqq-chart-data,#qqq-recovery-study,#spy-chart-data,#spy-recovery-study,#related-research){scroll-margin-top:22px!important}
 main.ix-fund #article .sf-facts,main.ix-fund #board .sf-more{margin:0;border:0;padding:0;background:transparent;color:var(--tni-ink);font-family:var(--tni-face)}
 main.ix-fund #article :is(.sf-facts,.sf-more)>summary{
  display:flex;align-items:center;cursor:pointer;min-height:44px;list-style:none;
@@ -895,7 +897,7 @@ main.ix-fund #article #board .qn-tools+.tq-panels [data-tqqq-panel] [id]{
  main.ix-fund #article #board .qn-tools .qn-strip .qn-more svg{width:12px}
  main.ix-fund #article #board .qn-tools .qn-directory .qn-item-hint{font-size:13px}
 }
-main.ix-fund #article #board #qqq-fundamentals.fq-panel {
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals).fq-panel {
   --fq-ink:#081c2d;--fq-teal:#004e42;--fq-green:#007766;--fq-blue:#376da2;
   --fq-line:#ded7c7;--fq-paper:#fffefa;
   border:1px solid var(--fq-line);border-radius:14px;background:#fbf6ea;
@@ -903,104 +905,104 @@ main.ix-fund #article #board #qqq-fundamentals.fq-panel {
   color:var(--fq-ink);font:550 15px/1.4 var(--tni-face);
   text-align:left;font-variant-numeric:tabular-nums;
 }
-main.ix-fund #article #board #qqq-fundamentals *, main.ix-fund #article #board #qqq-fundamentals *::before {box-sizing:border-box}
-main.ix-fund #article #board #qqq-fundamentals :is(h2,h3,dl,dt,dd,header,footer) {margin:0;padding:0;background:transparent;border:0;color:inherit;max-width:none;font:inherit;letter-spacing:normal;text-transform:none}
-main.ix-fund #article #board #qqq-fundamentals a {font:650 14px/1.4 var(--tni-face);color:#074674;text-decoration:none;white-space:nowrap}
-main.ix-fund #article #board #qqq-fundamentals a:hover {text-decoration:underline;text-underline-offset:3px}
-main.ix-fund #article #board #qqq-fundamentals a:focus-visible {outline:3px solid #12649c;outline-offset:3px;border-radius:2px}
-main.ix-fund #article #board #qqq-fundamentals .fq-head {display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 6px}
-main.ix-fund #article #board #qqq-fundamentals .fq-head h2 {display:flex;align-items:center;gap:9px;font:750 27px/1.2 var(--tni-face);letter-spacing:-.035em}
-main.ix-fund #article #board #qqq-fundamentals .fq-head h2 svg {flex:none;color:var(--fq-green)}
-main.ix-fund #article #board #qqq-fundamentals .fq-external {vertical-align:-1px;width:12px;height:12px}
-main.ix-fund #article #board #qqq-fundamentals .fq-sub {grid-column:1/-1;color:#304657;font-size:15px;margin-left:34px}
-main.ix-fund #article #board #qqq-fundamentals .fq-sub span {padding:0 4px}
-main.ix-fund #article #board #qqq-fundamentals .fq-stats {display:grid;grid-template-columns:1fr 1.14fr .85fr 1fr;margin:19px 0 18px;padding:17px 0 0;border-top:1px solid var(--fq-line)}
-main.ix-fund #article #board #qqq-fundamentals .fq-stats>div+div {border-left:1px solid var(--fq-line);padding-left:22px}
-main.ix-fund #article #board #qqq-fundamentals .fq-stats dt {font:600 15px/1.3 var(--tni-face);color:#263e51}
-main.ix-fund #article #board #qqq-fundamentals .fq-stats dd {font:740 22px/1.35 var(--tni-face);letter-spacing:-.025em;margin-top:2px}
-main.ix-fund #article #board #qqq-fundamentals .fq-stats dd span {font-size:.85em;letter-spacing:-.015em}
-main.ix-fund #article #board #qqq-fundamentals .fq-breakdown {display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--fq-paper);border:1px solid var(--fq-line);border-radius:11px;padding:18px 0}
-main.ix-fund #article #board #qqq-fundamentals .fq-breakdown>div {padding:0 20px;min-width:0}
-main.ix-fund #article #board #qqq-fundamentals .fq-breakdown h3 {font:730 20px/1.22 var(--tni-face);letter-spacing:-.025em;margin:0 0 16px}
-main.ix-fund #article #board #qqq-fundamentals .fq-split {display:grid;align-items:center;grid-template-columns:112px 1fr;gap:22px}
-main.ix-fund #article #board #qqq-fundamentals .fq-donut {position:relative;width:100%;display:grid;place-items:center;line-height:1.25;color:var(--fq-ink)}
-main.ix-fund #article #board #qqq-fundamentals .fq-donut svg {display:block;width:100%;height:auto}
-main.ix-fund #article #board #qqq-fundamentals .fq-donut>div {position:absolute;display:grid;text-align:center}
-main.ix-fund #article #board #qqq-fundamentals .fq-donut b {font-size:19px;letter-spacing:-.03em;font-weight:750}
-main.ix-fund #article #board #qqq-fundamentals .fq-donut span {color:var(--fq-teal);font-size:14px;font-weight:700}
-main.ix-fund #article #board #qqq-fundamentals .fq-parts>div {display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:16px;line-height:1.3}
-main.ix-fund #article #board #qqq-fundamentals .fq-parts>div+div {margin:10px 0 13px}
-main.ix-fund #article #board #qqq-fundamentals .fq-parts>div span {display:flex;align-items:center;gap:8px}
-main.ix-fund #article #board #qqq-fundamentals .fq-parts>div span::before {content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--fq-green)}
-main.ix-fund #article #board #qqq-fundamentals .fq-parts>div+div span::before {background:var(--fq-blue)}
-main.ix-fund #article #board #qqq-fundamentals .fq-parts b {font-size:20px;letter-spacing:-.02em}
-main.ix-fund #article #board #qqq-fundamentals .fq-ratios {border-left:1px solid var(--fq-line)}
-main.ix-fund #article #board #qqq-fundamentals .fq-pe>div:first-child {display:flex;align-items:baseline;gap:10px;line-height:1.25}
-main.ix-fund #article #board #qqq-fundamentals .fq-pe b {font-size:16px;letter-spacing:-.01em}
-main.ix-fund #article #board #qqq-fundamentals .fq-pe span {color:#354b5c;font-size:14px}
-main.ix-fund #article #board #qqq-fundamentals .fq-pe strong {font-size:20px;margin-left:auto;letter-spacing:-.025em}
-main.ix-fund #article #board #qqq-fundamentals .fq-track {height:10px;background:#e8e6dc;border-radius:4px;margin-top:6px}
-main.ix-fund #article #board #qqq-fundamentals .fq-track i {display:block;height:100%;background:#174368;border-radius:inherit}
-main.ix-fund #article #board #qqq-fundamentals .fq-pe+.fq-pe {margin-top:17px}
-main.ix-fund #article #board #qqq-fundamentals .fq-pe+.fq-pe i {background:repeating-linear-gradient(120deg,#285a85 0 4px,#5885a9 4px 6px)}
-main.ix-fund #article #board #qqq-fundamentals .fq-fee {display:flex;align-items:center;gap:18px;background:#e2f1e9;border-radius:10px;padding:13px 20px;margin:14px 0 0}
-main.ix-fund #article #board #qqq-fundamentals .fq-fee div {color:#004d40;font-size:17px;font-weight:660;line-height:1.2;letter-spacing:-.02em}
-main.ix-fund #article #board #qqq-fundamentals .fq-fee b {font:750 25px/1 var(--tni-face);letter-spacing:-.035em}
-main.ix-fund #article #board #qqq-fundamentals .fq-fee span {font-size:16px;border-left:1px solid #a5c9b9;padding-left:18px}
-main.ix-fund #article #board #qqq-fundamentals .fq-notes {display:flex;align-items:center;justify-content:space-between;gap:24px;margin:15px 0 0;color:#31495a;font:540 14px/1.5 var(--tni-face)}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) *, main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) *::before {box-sizing:border-box}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) :is(h2,h3,dl,dt,dd,header,footer) {margin:0;padding:0;background:transparent;border:0;color:inherit;max-width:none;font:inherit;letter-spacing:normal;text-transform:none}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) a {font:650 14px/1.4 var(--tni-face);color:#074674;text-decoration:none;white-space:nowrap}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) a:hover {text-decoration:underline;text-underline-offset:3px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) a:focus-visible {outline:3px solid #12649c;outline-offset:3px;border-radius:2px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-head {display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 6px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-head h2 {display:flex;align-items:center;gap:9px;font:750 27px/1.2 var(--tni-face);letter-spacing:-.035em}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-head h2 svg {flex:none;color:var(--fq-green)}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-external {vertical-align:-1px;width:12px;height:12px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-sub {grid-column:1/-1;color:#304657;font-size:15px;margin-left:34px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-sub span {padding:0 4px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-stats {display:grid;grid-template-columns:1fr 1.14fr .85fr 1fr;margin:19px 0 18px;padding:17px 0 0;border-top:1px solid var(--fq-line)}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-stats>div+div {border-left:1px solid var(--fq-line);padding-left:22px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-stats dt {font:600 15px/1.3 var(--tni-face);color:#263e51}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-stats dd {font:740 22px/1.35 var(--tni-face);letter-spacing:-.025em;margin-top:2px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-stats dd span {font-size:.85em;letter-spacing:-.015em}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-breakdown {display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--fq-paper);border:1px solid var(--fq-line);border-radius:11px;padding:18px 0}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-breakdown>div {padding:0 20px;min-width:0}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-breakdown h3 {font:730 20px/1.22 var(--tni-face);letter-spacing:-.025em;margin:0 0 16px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-split {display:grid;align-items:center;grid-template-columns:112px 1fr;gap:22px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-donut {position:relative;width:100%;display:grid;place-items:center;line-height:1.25;color:var(--fq-ink)}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-donut svg {display:block;width:100%;height:auto}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-donut>div {position:absolute;display:grid;text-align:center}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-donut b {font-size:19px;letter-spacing:-.03em;font-weight:750}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-donut span {color:var(--fq-teal);font-size:14px;font-weight:700}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-parts>div {display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:16px;line-height:1.3}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-parts>div+div {margin:10px 0 13px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-parts>div span {display:flex;align-items:center;gap:8px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-parts>div span::before {content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--fq-green)}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-parts>div+div span::before {background:var(--fq-blue)}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-parts b {font-size:20px;letter-spacing:-.02em}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-ratios {border-left:1px solid var(--fq-line)}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe>div:first-child {display:flex;align-items:baseline;gap:10px;line-height:1.25}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe b {font-size:16px;letter-spacing:-.01em}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe span {color:#354b5c;font-size:14px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe strong {font-size:20px;margin-left:auto;letter-spacing:-.025em}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-track {height:10px;background:#e8e6dc;border-radius:4px;margin-top:6px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-track i {display:block;height:100%;background:#174368;border-radius:inherit}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe+.fq-pe {margin-top:17px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe+.fq-pe i {background:repeating-linear-gradient(120deg,#285a85 0 4px,#5885a9 4px 6px)}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-fee {display:flex;align-items:center;gap:18px;background:#e2f1e9;border-radius:10px;padding:13px 20px;margin:14px 0 0}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-fee div {color:#004d40;font-size:17px;font-weight:660;line-height:1.2;letter-spacing:-.02em}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-fee b {font:750 25px/1 var(--tni-face);letter-spacing:-.035em}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-fee span {font-size:16px;border-left:1px solid #a5c9b9;padding-left:18px}
+main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-notes {display:flex;align-items:center;justify-content:space-between;gap:24px;margin:15px 0 0;color:#31495a;font:540 14px/1.5 var(--tni-face)}
 @media(max-width:900px){
- main.ix-fund #article #board #qqq-fundamentals .fq-split {grid-template-columns:96px 1fr;gap:12px}
- main.ix-fund #article #board #qqq-fundamentals .fq-breakdown>div {padding:0 13px}
- main.ix-fund #article #board #qqq-fundamentals .fq-parts>div, main.ix-fund #article #board #qqq-fundamentals .fq-pe b {font-size:15px}
- main.ix-fund #article #board #qqq-fundamentals .fq-pe>div:first-child {gap:6px}
- main.ix-fund #article #board #qqq-fundamentals .fq-stats dd, main.ix-fund #article #board #qqq-fundamentals .fq-parts b, main.ix-fund #article #board #qqq-fundamentals .fq-pe strong {font-size:18px}
- main.ix-fund #article #board #qqq-fundamentals .fq-donut b {font-size:17px}
- main.ix-fund #article #board #qqq-fundamentals .fq-stats>div+div {padding-left:12px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-split {grid-template-columns:96px 1fr;gap:12px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-breakdown>div {padding:0 13px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-parts>div, main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe b {font-size:15px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe>div:first-child {gap:6px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-stats dd, main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-parts b, main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe strong {font-size:18px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-donut b {font-size:17px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-stats>div+div {padding-left:12px}
 }
 @media(max-width:760px){
- main.ix-fund #article #board #qqq-fundamentals.fq-panel {padding:14px 13px;border-radius:13px}
- main.ix-fund #article #board #qqq-fundamentals .fq-head h2 {font-size:22px;gap:6px}
- main.ix-fund #article #board #qqq-fundamentals .fq-head h2 svg {display:none}
- main.ix-fund #article #board #qqq-fundamentals .fq-head a {font-size:14px}
- main.ix-fund #article #board #qqq-fundamentals .fq-sub {margin-left:0;font-size:14px}
- main.ix-fund #article #board #qqq-fundamentals .fq-stats {grid-template-columns:1fr 1fr;padding:12px 0 0;margin:13px 0 14px;row-gap:12px}
- main.ix-fund #article #board #qqq-fundamentals .fq-stats>div:nth-child(odd) {border:0;padding-left:0}
- main.ix-fund #article #board #qqq-fundamentals .fq-stats dt {font-size:14px}
- main.ix-fund #article #board #qqq-fundamentals .fq-stats dd {font-size:18px;margin-top:2px}
- main.ix-fund #article #board #qqq-fundamentals .fq-breakdown {grid-template-columns:1fr;padding:0 12px}
- main.ix-fund #article #board #qqq-fundamentals .fq-breakdown>div {padding:14px 0}
- main.ix-fund #article #board #qqq-fundamentals .fq-breakdown h3 {font-size:18px;margin-bottom:12px}
- main.ix-fund #article #board #qqq-fundamentals .fq-ratios {border-left:none;border-top:1px solid var(--fq-line)}
- main.ix-fund #article #board #qqq-fundamentals .fq-pe+.fq-pe {margin-top:13px}
- main.ix-fund #article #board #qqq-fundamentals .fq-track {height:8px;margin-top:5px}
- main.ix-fund #article #board #qqq-fundamentals .fq-pe span {font-size:13px}
- main.ix-fund #article #board #qqq-fundamentals .fq-parts>div+div {margin:8px 0 10px}
- main.ix-fund #article #board #qqq-fundamentals .fq-parts>div span {gap:6px}
- main.ix-fund #article #board #qqq-fundamentals .fq-parts a {font-size:13px}
- main.ix-fund #article #board #qqq-fundamentals .fq-fee {display:block;margin-top:12px;padding:11px 13px}
- main.ix-fund #article #board #qqq-fundamentals .fq-fee div {font-size:16px}
- main.ix-fund #article #board #qqq-fundamentals .fq-fee b {font-size:22px}
- main.ix-fund #article #board #qqq-fundamentals .fq-fee span {border:0;font-size:15px;padding-left:0;display:block;margin-top:4px}
- main.ix-fund #article #board #qqq-fundamentals .fq-notes {margin-top:11px;gap:6px;align-items:flex-start;flex-direction:column;font-size:14px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals).fq-panel {padding:14px 13px;border-radius:13px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-head h2 {font-size:22px;gap:6px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-head h2 svg {display:none}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-head a {font-size:14px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-sub {margin-left:0;font-size:14px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-stats {grid-template-columns:1fr 1fr;padding:12px 0 0;margin:13px 0 14px;row-gap:12px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-stats>div:nth-child(odd) {border:0;padding-left:0}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-stats dt {font-size:14px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-stats dd {font-size:18px;margin-top:2px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-breakdown {grid-template-columns:1fr;padding:0 12px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-breakdown>div {padding:14px 0}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-breakdown h3 {font-size:18px;margin-bottom:12px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-ratios {border-left:none;border-top:1px solid var(--fq-line)}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe+.fq-pe {margin-top:13px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-track {height:8px;margin-top:5px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe span {font-size:13px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-parts>div+div {margin:8px 0 10px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-parts>div span {gap:6px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-parts a {font-size:13px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-fee {display:block;margin-top:12px;padding:11px 13px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-fee div {font-size:16px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-fee b {font-size:22px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-fee span {border:0;font-size:15px;padding-left:0;display:block;margin-top:4px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-notes {margin-top:11px;gap:6px;align-items:flex-start;flex-direction:column;font-size:14px}
 }
 @media(max-width:374px){
- main.ix-fund #article #board #qqq-fundamentals.fq-panel {padding:12px 10px}
- main.ix-fund #article #board #qqq-fundamentals .fq-head h2 {font-size:20px}
- main.ix-fund #article #board #qqq-fundamentals .fq-head a {font-size:13px}
- main.ix-fund #article #board #qqq-fundamentals .fq-stats dd {font-size:16px}
- main.ix-fund #article #board #qqq-fundamentals .fq-split {grid-template-columns:82px 1fr;gap:9px}
- main.ix-fund #article #board #qqq-fundamentals .fq-donut b {font-size:15px}
- main.ix-fund #article #board #qqq-fundamentals .fq-donut span {font-size:13px}
- main.ix-fund #article #board #qqq-fundamentals .fq-parts>div, main.ix-fund #article #board #qqq-fundamentals .fq-pe b {font-size:14px}
- main.ix-fund #article #board #qqq-fundamentals .fq-parts b {font-size:17px}
- main.ix-fund #article #board #qqq-fundamentals .fq-pe>div:first-child {display:grid;grid-template-columns:1fr auto;gap:2px}
- main.ix-fund #article #board #qqq-fundamentals .fq-pe strong {grid-column:2;grid-row:1/3;align-self:center}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals).fq-panel {padding:12px 10px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-head h2 {font-size:20px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-head a {font-size:13px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-stats dd {font-size:16px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-split {grid-template-columns:82px 1fr;gap:9px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-donut b {font-size:15px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-donut span {font-size:13px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-parts>div, main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe b {font-size:14px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-parts b {font-size:17px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe>div:first-child {display:grid;grid-template-columns:1fr auto;gap:2px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-pe strong {grid-column:2;grid-row:1/3;align-self:center}
 }
 @media(max-width:349px){
- main.ix-fund #article #board #qqq-fundamentals .fq-breakdown h3 {font-size:17px}
- main.ix-fund #article #board #qqq-fundamentals .fq-head {grid-template-columns:1fr}
- main.ix-fund #article #board #qqq-fundamentals .fq-head a {grid-row:3;justify-self:start}
- main.ix-fund #article #board #qqq-fundamentals .fq-split {grid-template-columns:1fr}
- main.ix-fund #article #board #qqq-fundamentals .fq-donut {width:102px;justify-self:center}
- main.ix-fund #article #board #qqq-fundamentals .fq-stats dd {font-size:15px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-breakdown h3 {font-size:17px}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-head {grid-template-columns:1fr}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-head a {grid-row:3;justify-self:start}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-split {grid-template-columns:1fr}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-donut {width:102px;justify-self:center}
+ main.ix-fund #article #board :is(#qqq-fundamentals,#spy-fundamentals) .fq-stats dd {font-size:15px}
 }

@@ -24,7 +24,7 @@ export function investmentSvg({symbol,name,history,amount,start,end,basis,result
  }
  if(pairs){
   const colors=pairs[0].rows.map(row=>row.color)
-  text(52,55,symbol+' vs. SPY',36,ink,700)
+  text(52,55,symbol+' vs. '+pairs[0].rows[1].ticker,36,ink,700)
   svg+='<g transform="translate(881 18) scale(.68)">'+brand.logo+'</g>'
   text(1148,49,'TradingNInvestment',22,ink,700,'end')
   rule(52,78,1148)
@@ -52,7 +52,7 @@ export function investmentSvg({symbol,name,history,amount,start,end,basis,result
   const limit=Math.ceil(max/(2*increment))*(2*increment)
   const plot=v=>487-115*(v/limit)
   text(52,344,last===1?'Starting and ending balances':partial?'Year-end balances and latest close':'Year-end balances',20,ink,600)
-  for(const [i,t] of [symbol,'SPY'].entries()){
+  for(const [i,t] of [symbol,pairs[0].rows[1].ticker].entries()){
    const x=920+125*i
    svg+='<path d="M'+x+' 337h28" stroke="'+colors[i]+'" stroke-width="5"/>'
    text(x+38,344,t,19,colors[i],700)
@@ -152,5 +152,5 @@ export async function investmentPng(props){
  canvas.getContext('2d').drawImage(img,0,0)
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
  if(!blob)throw Error('PNG unavailable')
-  return new File([blob],[props.symbol+(props.metrics?'-vs-SPY':''),bases[props.basis].name,'investment',props.start,props.end].join('-')+'.png',{type:'image/png'})
+  return new File([blob],[props.symbol+(props.metrics?'-vs-'+props.metrics[0].rows[1].ticker:''),bases[props.basis].name,'investment',props.start,props.end].join('-')+'.png',{type:'image/png'})
 }
