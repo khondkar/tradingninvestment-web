@@ -1,3 +1,4 @@
+import * as communication from '../src/pages/sectors/study/communication.mjs'
 import {reportPath,annualPath} from '../src/pages/sectors/spy/researchData.mjs'
 import {sectorPublications,indexFunds} from './sector-catalog.mjs'
 import fs from 'node:fs'
@@ -229,6 +230,12 @@ for (const { symbol, path: route } of sectorPublications) {
   const f = snapshot.funds[symbol]
   const key = symbol.toLowerCase()
   researchDetails.set(route, [
+    ...(symbol==='XLC'?[
+      'XLC ETF holdings, annual returns from 2019, fund expenses and recovery dates (JSON) '+siteOrigin+communication.reportPath,
+      'Annual price, total and real returns with individual data dates (CSV) '+siteOrigin+communication.annualPath,
+      'XLC vs VOX, FCOM and SPY '+siteOrigin+route+'#xlc-compare',
+      'Company exposure at $25,000 '+siteOrigin+route+'?amount=25000#xlc-holdings',
+    ]:[]),
     'Fundamentals: ' + siteOrigin + route + '#' + key + '-fundamentals',
     'State Street (' + snapshot.issuerDate + '): forward P/E ' + f.forwardPE.toFixed(2) +
       'x, P/B ' + f.pb.toFixed(2) + 'x, estimated 3–5 year EPS growth ' + f.growth.toFixed(2) + '%. ' + f.source,

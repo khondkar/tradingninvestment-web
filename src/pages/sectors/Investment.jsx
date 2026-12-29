@@ -37,8 +37,9 @@ export function createInvestment({symbol,name,slug,benchmark='SPY'},history){
  const lastFull=history.findLast(r=>!r.partial).year
  const initial=initialInvestment(history)
  const periods=[1,3,5,10,15,20,30,40,50].filter(n=>n<=lastFull-first+1)
- return function Investment({explore,spyFrom,embedded=false,method,onMethod}){
-  const [{raw,start,end,basis:localBasis},change]=useState(()=>embedded?initialInvestment(history,location.search):initial)
+ return function Investment({explore,spyFrom,embedded=false,method,onMethod,edit}){
+  const [{raw:localRaw,start,end,basis:localBasis},change]=useState(()=>embedded?initialInvestment(history,location.search):initial)
+  const raw=edit?.raw??localRaw
   const ctx=useContext(GuideState)
    const sync=!embedded&&symbol==='SPY'&&ctx?.selection
    useEffect(()=>{if(sync)change(p=>({...p,raw:String(sync.amount)}))},[sync?.amount])
@@ -59,6 +60,7 @@ export function createInvestment({symbol,name,slug,benchmark='SPY'},history){
    }
   })
   const patch=values=>{
+    if(edit&&values.raw!=null)edit.update(values.raw)
     change(previous=>({...previous,...values}))
     if(!sync)return
     const {raw,...dates}=values
@@ -86,7 +88,7 @@ export function createInvestment({symbol,name,slug,benchmark='SPY'},history){
       <span>{name}</span>
      </label>)}
     </div>
-    <button type="button" className="ti-reset" aria-label="Reset investment calculator" onClick={()=>{change(initial);onMethod?.(bases[initial.basis].id)}}>
+    <button type="button" className="ti-reset" aria-label="Reset investment calculator" onClick={()=>{change(initial);edit?.update(initial.raw);onMethod?.(bases[initial.basis].id)}}>
      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v5h5M3 8a7.4 7.4 0 1 1 .4 5"/></svg>Reset
     </button>
    </div>

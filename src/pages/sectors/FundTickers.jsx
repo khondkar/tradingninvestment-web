@@ -26,7 +26,7 @@ export function joinPrices(calendar,levels,tickers){
 // Keep the article's own prices, and load only the individual histories readers add.
 export function createFundList(data){
  const {symbol,peers}=data.profile
- const pair=[symbol,data.profile.benchmark??'SPY'],defaults=[...pair,...peers]
+ const pair=[symbol,data.profile.benchmark??'SPY'],defaults=symbol==='XLC'?[symbol,...peers,pair[1]]:[...pair,...peers]
  const levels=new Map(defaults.map(t=>[t,new Map(data[t].map(([day,,p])=>[day,p]))]))
  const calendar=data[symbol].map(r=>r[0])
  const extra=data.peerPrices

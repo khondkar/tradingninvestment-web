@@ -1,4 +1,4 @@
-import {useMemo,useState} from 'react'
+import {cloneElement,useMemo,useState} from 'react'
 import {requestPage} from '../../components/home/homeLinks'
 import {createInvestment} from './Investment.jsx'
 import {pairedYears} from './pairedYears.mjs'
@@ -7,6 +7,7 @@ import {createChartGuide} from './study/ChartGuide.jsx'
 import {overview} from './study/overview.mjs'
 import {Holdings as FundHoldings} from './IndexPanels.jsx'
 import cpi from '../../data/market/stock-cpi.json'
+import {Exposure,Expenses,Downloads,useExposure,Amount} from './study/Communication.jsx'
 import {FirstLook} from './study/FirstLook.jsx'
 import SectorMenu from './study/Menu.jsx'
 import {StudyLinks} from './study/Flyout.jsx'
@@ -28,15 +29,16 @@ import './IndexFund.css'
 import './IndexResearch.css'
 import './study/Article.css'
 
-export function dashboard({data,volume,publication,series,rows,rangeCsv,treasury,prices,Curve,fmt,cash,points,daily}){
+export function dashboard({data,volume,publication,quote,series,rows,rangeCsv,treasury,prices,Curve,fmt,cash,points,daily}){
  const {symbol,key,study,peers,sector,fee,inception,nav,aum,source}=data.profile
  const {name,slug,publishedAt}=publication
  const fund=data[symbol]
  const history=pairedYears(data,cpi)
  const summary=overview(data,history,studyFor(symbol).peaks)
  const ChartGuide=createChartGuide({data,summary,points,spyPoints:riskSeries(daily,'spy',treasury),date,fmt,cash})
- const profile={...data.profile,count:data.stocks.length,holdDate:series.through,source:data.profile.holdings,issuer:source}
+ const profile={...data.profile,count:data.stocks.length,holdDate:data.profile.holdDate??series.through,source:data.profile.holdings,issuer:source}
  function Menu(props){return <SectorMenu {...props} fund={data.profile}/>}
+ const communication=symbol==='XLC'
  const spy=new Map(data.SPY.map(([d,close])=>[d,close]))
  if(volume.start!==fund[0][0]||volume.through!==fund.at(-1)[0]||volume.values.length!==fund.length)throw Error(symbol+' price and volume histories must align')
  const planner={volume:volume.values,spy:fund.map(([d])=>spy.get(d))}
@@ -46,19 +48,23 @@ export function dashboard({data,volume,publication,series,rows,rangeCsv,treasury
 
  function Header({children}){
   const details=<details className="sf-facts">
-    <summary><span>{sector}</span><span>{data.stocks.length} holdings</span><span className="fast-fee">{fee} fee</span><b>Fund details</b></summary>
+    <summary><span>{sector}</span><span>{data.stocks.length} {communication?"stocks":"holdings"}</span><span className="fast-fee">{fee} fee</span><b>Fund details</b></summary>
     <div className="sf-facts-body">
       <strong>{name} · {fee} annual expense ratio</strong>
-      <p><a href={source}>State Street</a> launched {symbol} on {inception} to track the {sector} Select Sector Index. Net asset value was {nav} per share with {cash(aum,2)} billion in assets on {date(series.through)}.</p>
-      <div className="xlf-dates">Published <time dateTime={publishedAt}>{date(publishedAt)}</time> · Prices and holdings through <time dateTime={series.through}>{date(series.through)}</time></div>
+      <p><a href={source}>State Street</a> launched {symbol} on {inception} to track the {sector} Select Sector Index. Net asset value was {nav} per share with {cash(aum,2)} billion in assets on {date(profile.holdDate)}.</p>
+      <div className="xlf-dates">Published <time dateTime={publishedAt}>{date(publishedAt)}</time> · {communication?"Prices":"Prices and holdings"} through <time dateTime={series.through}>{date(series.through)}</time></div>
       <p className="xlf-author">Research &amp; Analysis by <a href="/about/#kamal-khondkar" rel="author">Kamal Khondkar</a> • Quantitative Researcher • TradingNInvestment</p>
       <p>Price returns exclude distributions. Tap or drag across the chart, or use the arrow keys, to inspect a close.</p>
     </div>
    </details>
-  return <section className="sf-start">
+  return <section className={communication?"sf-start xc-start":"sf-start"}>
     <div className="fast-heading"><h1 className="tni-sp500-research-title">{publication.title}</h1>{details}</div>
-    <FirstLook data={data} summary={summary}/>
-    <div id="intro" className="tq-intro" data-no-chart-share="">{children}</div>
+    {communication?<div className="xc-meta" id="intro">
+     <span><b>{cash(fund.at(-1)[1],2)}</b> · {date(series.through)} close</span>
+     <span>Holdings · {date(profile.holdDate)}</span>
+     <a href="/about/#kamal-khondkar" rel="author">Kamal Khondkar</a>
+    </div>:<FirstLook data={data} summary={summary}/>}
+    {!communication&&<div id="intro" className="tq-intro" data-no-chart-share="">{children}</div>}
    </section>
  }
 function FromCalculator({period}){
@@ -84,6 +90,7 @@ function Metrics({period,list}){
 function Board({panels:base,videos}){
  const [visits,remember]=useState({})
  const tools=useFundList()
+ const edit=useExposure(communication)
  const explore=(tab,destination,selection)=>remember(previous=>({...previous,[destination]:{
   ...selection,back:'#'+key+'-'+tab,visit:(previous[destination]?.visit||0)+1
  }}))
@@ -91,14 +98,19 @@ function Board({panels:base,videos}){
  const panels={
    ...base,
    holdings:<>
-    <FundHoldings profile={profile} stocks={data.stocks}/>
+    {communication?<><Exposure data={data} edit={edit}/><details className="xc-stocks">
+      <summary>XLC price history and trading volume</summary><div className="tq-intro">{quote}</div>
+    </details><details className="xc-stocks">
+      <summary>Search all {data.stocks.length} equity holdings by ticker or company</summary>
+      <FundHoldings profile={profile} stocks={data.stocks} edit={edit}/>
+    </details></>:<FundHoldings profile={profile} stocks={data.stocks}/>}
     <details className="sector-breakdown">
       <summary>All {data.stocks.length} stocks, industries and price charts</summary>
-      {base.holdings}
+      {communication?cloneElement(base.holdings,{edit}):base.holdings}
     </details>
    </>,
    'trading-lab':<TradingLab planner={props=><Plan {...props} study={planner}/>} execution symbol={symbol} rows={rows} source={prices} rangeCsv={rangeCsv}/>,
-   compare:<Compare list={visits.compare&&!tools.custom?tools.risk:tools.compare} key={visits.compare?.visit} period={visits.compare} Curve={Curve} palette={palette} FromCalculator={FromCalculator}/>,
+   compare:<><Compare investment={edit?.amount} amountControl={communication&&<Amount {...edit}/>} list={visits.compare&&!tools.custom?tools.risk:tools.compare} key={visits.compare?.visit} period={visits.compare} Curve={Curve} palette={palette} FromCalculator={FromCalculator}/>{communication&&<Expenses data={data} edit={edit}/>}</>,
    risk:<Metrics list={tools.risk} key={visits.risk?.visit} period={visits.risk}/>,
    calculator:<PurchaseCalculator data={tools.risk.rows} keys={tools.risk.tickers} controls={<FundTickers list={tools.risk} palette={palette} label="Risk calculator"/>} renderResults={result=><PurchaseBars result={result} palette={palette}/>} link={'#'+key+'-compare'} action={'Compare '+symbol+' with peers →'}/>
  }
@@ -111,11 +123,11 @@ function Board({panels:base,videos}){
     </aside>
 
  return <>
-   <div className="sf-next"><div className="sf-inline"><a className="xstudy" href={'#'+key+'-recovery-study'}><strong>{study.peak.slice(0,4)} peak</strong> {symbol} recovered {fmt(study.lag,0)} days sooner with dividends reinvested. <span>See chart →</span></a></div></div>
+   {!communication&&<div className="sf-next"><div className="sf-inline"><a className="xstudy" href={'#'+key+'-recovery-study'}><strong>{study.peak.slice(0,4)} peak</strong> {symbol} recovered {fmt(study.lag,0)} days sooner with dividends reinvested. <span>See chart →</span></a></div></div>}
    <ResearchBoard signup={signup} signupBelowTabs crashYear={study.peak.slice(0,4)} showHints
-    Investment={(tab,onMethod)=><Investment method={tab} onMethod={onMethod} spyFrom={fund[0][0]} explore={(destination,selection)=>explore(tab,destination,selection)}/>}
+    Investment={(tab,onMethod)=><Investment edit={edit} method={tab} onMethod={onMethod} spyFrom={fund[0][0]} explore={(destination,selection)=>explore(tab,destination,selection)}/>}
     Menu={Menu} symbol={symbol} compare={['SPY',...peers].join(', ')} panels={panels} videoCount={0} videos={videos}/>
   </>
 }
-return {Header,Board,summary,ChartGuide,links:<StudyLinks ticker={symbol} slug={slug}/>,compare:<CompareEmbed data={data} Curve={Curve}/>}
+return {Header,Board,summary,ChartGuide,opening:communication&&<Exposure plain data={data}/>,fees:communication&&<Expenses data={data}/>,downloads:communication&&<Downloads/>,links:<StudyLinks ticker={symbol} slug={slug}/>,compare:<CompareEmbed data={data} Curve={Curve}/>}
 }

@@ -1,0 +1,115 @@
+{
+  "publication": {
+    "symbol": "XLC",
+    "name": "Communication Services Select Sector SPDR ETF",
+    "slug": "xlc-stock-price-return-holdings-and-backtests",
+    "title": "XLC holdings, returns and recovery times",
+    "path": "/xlc-stock-price-return-holdings-and-backtests/",
+    "publishedAt": "2026-12-29",
+    "description": "See how much XLC invests in Meta and Alphabet. Compare XLC with VOX, FCOM and SPY on fees, dividend reinvestment, annual returns, drawdowns and recovery.",
+    "image": "/images/social/xlc-23-days.png",
+    "imageAlt": "XLC regained its September 1, 2021 peak on June 4, 2024 with distributions reinvested, 23 days before its price recovered on June 27.",
+    "seoTitle": "XLC ETF Holdings, Returns by Year, Fees & Drawdowns | TNI",
+    "socialTitle": "XLC holdings and returns | Meta and Alphabet in one ETF",
+    "card": {
+      "image": "/images/social/xlc-holdings.png",
+      "imageAlt": "Meta and Alphabet represented 46.74% of XLC assets on December 28, 2026. Alphabet includes both share classes.",
+      "title": "How much of XLC is Meta and Alphabet?",
+      "description": "See how much XLC invests in Meta and Alphabet. Compare XLC with VOX, FCOM and SPY on fees, dividend reinvestment, annual returns, drawdowns and recovery."
+    }
+  },
+  "notes": {
+    "hook": "How much of XLC is in two companies?",
+    "allocation": "Alphabet appears twice because the fund holds both Class A and Class C shares. Together with Meta, those positions accounted for nearly half the fund.",
+    "question": "How do VOX and FCOM differ from XLC?",
+    "answer": "XLC draws its holdings from the S&P 500. VOX and FCOM also cover smaller US communication services companies. Compare the funds over the same dates to see how their different portfolios performed.",
+    "recovery": "A $10,000 investment at the September 2021 peak fell to $5,335 with distributions reinvested. The additional shares shortened the wait for break-even by 23 calendar days.",
+    "links": [
+      "META",
+      "GOOGL",
+      "DIS",
+      "XLK",
+      "XLY",
+      "SPY"
+    ]
+  },
+  "charts": {
+    "mc": {
+      "src": "/images/research/xlc-monte-carlo-simulation-10-year.png",
+      "alt": "100% XLC Monte Carlo simulation over 10 years with $10,000 initially and $0 monthly. Median $32,072, middle 80% from $13,062 to $73,030."
+    },
+    "checkpoints": {
+      "count": 2000,
+      "below": 99,
+      "steps": [
+        [
+          0,
+          10000,
+          10000,
+          10000
+        ],
+        [
+          1,
+          8487.03728942,
+          11600.042256864763,
+          14230.803743515233
+        ],
+        [
+          2,
+          8463.469383429649,
+          12929.131901890096,
+          18237.933170540702
+        ],
+        [
+          3,
+          8729.197793797914,
+          14555.36104002809,
+          22203.58755167553
+        ],
+        [
+          4,
+          9148.365649190677,
+          16278.568330617516,
+          26594.25983786715
+        ],
+        [
+          5,
+          9557.173929206796,
+          18072.173371077613,
+          31404.892074811483
+        ],
+        [
+          6,
+          10161.566584391534,
+          20079.267798898814,
+          37471.35233063869
+        ],
+        [
+          7,
+          10647.949253013066,
+          22496.070508369663,
+          43860.790584611415
+        ],
+        [
+          8,
+          11400.371619182957,
+          25528.683695473977,
+          52375.970980057464
+        ],
+        [
+          9,
+          12193.37422446023,
+          28361.947430532127,
+          62658.4907293017
+        ],
+        [
+          10,
+          13061.746246170123,
+          32072.41180952088,
+          73030.30033982827
+        ]
+      ]
+    },
+    "sample": "Jul 2018 – Nov 2026"
+  }
+}

@@ -1,0 +1,52 @@
+export const reportPath='/data/xlc-research.json'
+export const annualPath='/data/xlc-yearly-returns.csv'
+
+// Retain exact fund weights. Cash and derivatives are outside the equity list.
+export function companies(stocks){
+ const aliases={GOOG:'GOOGL',FOX:'FOXA',NWS:'NWSA'}
+ const names={META:'Meta Platforms',GOOGL:'Alphabet',FOXA:'Fox',NWSA:'News Corp'}
+ const groups=new Map()
+ for(const {ticker,name,weight} of stocks){
+  const key=aliases[ticker]??ticker
+  if(!groups.has(key))groups.set(key,{ticker:key,name:names[key]??name,tickers:[],weight:0})
+  const company=groups.get(key)
+  company.tickers.push(ticker)
+  company.weight+=weight
+ }
+ return [...groups.values()].sort((a,b)=>b.weight-a.weight)
+}
+const round=n=>Number(n.toFixed(4))
+export function fundCosts(data){
+ const start=data.XLC[0][0],end=data.XLC.at(-1)[0]
+ return [
+  ['XLC',parseFloat(data.profile.fee),data.profile.source],
+  ['VOX',0.09,'https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0959.pdf'],
+  ['FCOM',0.084,'https://institutional.fidelity.com/app/proxy/content?literatureURL=%2F9868341.PDF'],
+  ['SPY',0.0945,'https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy']
+ ].map(([ticker,fee,source])=>{
+  const prices=data[ticker],first=prices.find(r=>r[0]===start),last=prices.find(r=>r[0]===end)
+  return {ticker,expense_ratio_pct:fee,annual_cost_usd:round(100*fee),start,end,total_return_pct:round(100*(last[2]/first[2]-1)),source}
+ })
+}
+export function reportFor(data,history){
+ const {profile,XLC,stocks}=data
+ const annual=history.map(({year,partial,from,through,rates})=>({
+  year,period:partial?'YTD':'full year',start_close:from,price_through:through[0],total_through:through[1],
+  real_through:through[2],price_return_pct:round(rates[0]),total_return_pct:round(rates[1]),real_total_return_pct:round(rates[2])
+ }))
+ const {peak,low,total,price,lag,balance}=profile.study
+ return {
+  schema_version:1,symbol:'XLC',name:'Communication Services Select Sector SPDR ETF',
+  url:'https://tradingninvestment.com/'+profile.slug+'/',
+  as_of:{daily_start:XLC[0][0],daily_end:XLC.at(-1)[0],real_returns:annual.at(-1).real_through,holdings:profile.holdDate,expenses:profile.through},
+  definitions:{
+   annual:'Annual closing returns in percent. Price excludes distributions, total reinvests them and real total adjusts for CPI-U. The first full year was 2019. YTD is partial.',
+   holdings:'Equities as a percentage of fund assets. Company weights combine share classes. Cash and derivatives are excluded. Weights are not rescaled.',
+   costs:'Annual expense estimates assume a constant $10,000. Total returns already reflect expenses. SPY is the broad market benchmark.'
+  },
+  sources:{history:'https://finance.yahoo.com/quote/XLC/history/',inflation:'https://fred.stlouisfed.org/series/CPIAUCNS',holdings:profile.holdings},
+  annual,costs:fundCosts(data),holdings:stocks.map(({ticker,name,weight})=>({ticker,name,weight_pct:weight})),
+  companies:companies(stocks).map(({name,tickers,weight})=>({name,tickers,weight_pct:round(weight)})),
+  recovery:{peak,low,drawdown_pct:round(balance/100-100),reinvested_recovery:total,price_recovery:price,calendar_days_saved:lag}
+ }
+}

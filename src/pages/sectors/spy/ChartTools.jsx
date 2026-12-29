@@ -29,9 +29,9 @@ export function useDismiss(open,close){
  },[open,close])
  return el
 }
-export function SaveCSV({rows,file,children}){
+export function SaveCSV({rows,file,children,symbol='SPY'}){
  const fileText=rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
- return <a href={'data:text/csv;charset=utf-8,'+encodeURIComponent(fileText)} download={'SPY-'+file+'.csv'}><Icon name="download" size={16}/>{children??'CSV'}</a>
+ return <a href={'data:text/csv;charset=utf-8,'+encodeURIComponent(fileText)} download={symbol+'-'+file+'.csv'}><Icon name="download" size={16}/>{children??'CSV'}</a>
 }
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function exportChart(svg,title,note,source){
@@ -62,7 +62,7 @@ function footerLogo(y){
  const k='logo'+Math.random().toString(36).slice(2)
   return '<g transform="translate(48 '+(y-17)+') scale(.53)">'+mark.slice(mark.indexOf('<defs>'),mark.indexOf('</svg>')).replaceAll('id="','id="'+k).replaceAll('url(#','url(#'+k)+'</g>'
 }
-async function png(markup,file){
+async function png(markup,file,symbol){
  const img=new Image()
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(markup)
  await img.decode()
@@ -72,24 +72,24 @@ async function png(markup,file){
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
  if(!blob)throw Error('PNG')
  const link=document.createElement('a')
- link.href=URL.createObjectURL(blob);link.download='SPY-'+file+'.png';link.click()
+ link.href=URL.createObjectURL(blob);link.download=symbol+'-'+file+'.png';link.click()
  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
-export function ChartTools({plot,rows,file,title,note,frame,source='Yahoo Finance · Annual returns',children}){
+export function ChartTools({plot,rows,file,symbol='SPY',title,note,frame,source='Yahoo Finance · Annual returns',children}){
  const [embed,setEmbed]=useState(''),[msg,status]=useState('')
  const field=useRef(null),id=useId()
  const [live,mode]=useState(false)
  const code=live&&frame?'<iframe src="'+esc(frame.url)+'" title="'+esc(title)+'" width="100%" height="'+(frame.height??520)+'" style="border:0;max-width:960px" loading="lazy"></iframe>':embed
  const create=()=>exportChart(plot.current,title,note,source)
  useEffect(()=>{setEmbed('');status('')},[title,note,frame?.url,file])
- async function download(){try{await png(create(),file)}catch{status('PNG unavailable. Try the SVG embed.')}}
+ async function download(){try{await png(create(),file,symbol)}catch{status('PNG unavailable. Try the SVG embed.')}}
  async function copy(){
   try{await navigator.clipboard.writeText(code);status('Copied')}
   catch{field.current.select();status('Selected. Copy the code to continue.')}
  }
  return <div className="sr-out">
   <div className="sr-row"><div className="sr-method">{children}</div>
-   <div className="sr-files"><SaveCSV file={file} rows={rows}/><button onClick={download}><Icon name="download" size={16}/>PNG</button>
+   <div className="sr-files"><SaveCSV symbol={symbol} file={file} rows={rows}/><button onClick={download}><Icon name="download" size={16}/>PNG</button>
     <button aria-expanded={!!embed} aria-controls={id} onClick={()=>{setEmbed(embed?'':create());status('')}}><Icon name="code" size={17}/>Embed</button></div>
   </div>
   {embed&&frame&&<div className="sp-embed"><button aria-pressed={!live} onClick={()=>{mode(false);status('')}}>Static SVG</button><button aria-pressed={live} onClick={()=>{mode(true);status('')}}>Interactive iframe</button><a href={location.protocol==='file:'?'./SPY.html?embed=compare&'+frame.query:frame.url} target="_blank" rel="noopener">Preview interactive chart ↗</a></div>}

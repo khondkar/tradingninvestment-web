@@ -19,7 +19,7 @@ for(const {publication:{symbol,slug,image},charts:chart} of sectorEntries){
   const data=read('pages/sectors/'+key+'.json')
   const {sector,study,industries}=data.profile
   const history=data[symbol]
-  assert.equal(history.at(-1)[0],'2026-12-22')
+  assert.equal(history.at(-1)[0],data.profile.through??'2026-12-22')
   assert.equal(history.length,data.ohlc.length)
   assert(history.every(([d,c,a],i)=>c>0&&a>0&&(!i||d>history[i-1][0])))
   assert(Math.abs(industries.reduce((x,[,w])=>x+w,0)-100)<0.1)
@@ -35,7 +35,7 @@ for(const {publication:{symbol,slug,image},charts:chart} of sectorEntries){
   assert.equal(trough[0],study.low)
   assert(Math.abs(study.balance-10000*trough[2]/sample[0][2])<1e-6)
   const {shared,labels,keys}=sectorHistory(data)
-  const months=monthFactors(portfolioDays(shared,keys,data.rates,'2026-12-23'))
+  const months=monthFactors(portfolioDays(shared,keys,data.rates,data.profile.nextSession??'2026-12-23'))
   const plan={mix:[100,0,0,0],start:10000,deposit:0,every:1}
   const result=simulate(months,plan,10,6,43210)
   const opts={plan,labels,years:10,seed:43210,block:6,sector,result,sample:chart.sample}
