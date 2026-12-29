@@ -44,10 +44,10 @@
     },
     {
       "year": 2026,
-      "price_return": -48.0638,
-      "total_return": -46.8825,
+      "price_return": -50.9681,
+      "total_return": -49.8528,
       "is_ytd": true,
-      "data_through": "2026-10-13",
+      "data_through": "2026-12-29",
       "price_source": "Yahoo Finance TSLL Close",
       "total_return_source": "Yahoo Finance TSLL Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"

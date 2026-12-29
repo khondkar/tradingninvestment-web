@@ -38,10 +38,11 @@ jobs:
             if python scripts/refresh-spy-window.py; then exit 0; fi
           done
           echo "::warning::Incomplete SPY session. Keeping the last matched study."
-      - run: node --test scripts/tests/article-prices.test.mjs scripts/tests/spy-agent.test.mjs
+      - run: node --test scripts/tests/article-prices.test.mjs scripts/tests/spy-agent.test.mjs scripts/tests/annual-cutoffs.test.mjs
       - name: Publish verified chart data
         run: |
           git add src/data/article-prices/*.json scripts/data/index-funds/spy-sessions.json
+          python scripts/sync_annual_quotes.py --files | xargs git add --
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "TNI Research Bot"
           git config user.email "actions@users.noreply.github.com"

@@ -29,11 +29,11 @@ def extract(symbol, r, days, closing_time):
     rows = []
     for i in positions:
         row = [q['close'][i], adjusted[i]]
-        if symbol == 'SPY':
+        if symbol in ('SPY', 'QQQ'):
             row += [q[k][i] for k in ('open', 'high', 'low', 'volume')]
             close, _, opening, high, low, _ = row
             if not low <= min(close, opening) <= max(close, opening) <= high:
-                raise ValueError('Invalid SPY range')
+                raise ValueError('Invalid range for ' + symbol)
         if not all(isinstance(x, (int, float)) and x > 0 and math.isfinite(x) for x in row):
             raise ValueError('Missing market data for ' + symbol)
         rows.append([round(x, 8) for x in row])
@@ -51,9 +51,9 @@ def write_window(days, next_session, close, fetch):
     for symbol in SYMBOLS:
         result = fetch(symbol)
         window['prices'][symbol] = extract(symbol, result, days, close)
-        if symbol == 'SPY':
+        if symbol in ('SPY', 'QQQ'):
             divs = result.get('events', {}).get('dividends', {}).values()
-            window['payouts'] = sorted([session(d['date']), d['amount']] for d in divs
+            window['payouts' if symbol == 'SPY' else 'qqqPayouts'] = sorted([session(d['date']), d['amount']] for d in divs
                                        if BASE < session(d['date']) <= days[-1])
     destination.write_text(json.dumps(window, separators=(',', ':')) + '\n')
 

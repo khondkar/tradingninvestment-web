@@ -1,11 +1,10 @@
-import {alignSpy,updateSimulation} from './spy-market.mjs'
+import {alignQqq,alignSpy,updateSimulation} from './spy-market.mjs'
 import fs from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 import {investmentOutcome} from '../src/pages/sectors/investment.mjs'
 
-// SPY quotes and performance share one validated close. Other funds
-// retain their existing independent article quotes.
+// SPY and QQQ share one verified window for prices and research.
 const path='src/pages/sectors/'
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
 const write=(p,value)=>fs.writeFileSync(path+'indexdata/'+p+'.json',JSON.stringify(value))
@@ -23,6 +22,10 @@ for(const publication of read(path+'index-funds.json')){
     write('spy-peers',alignSpy(data))
     await updateSimulation(data)
   }
+  if(symbol==='QQQ'){
+    alignQqq(data)
+    await updateSimulation(data)
+  }
   const {history}=data
   const expected=investmentOutcome(history,10000,2016,2025)[1].balance
   assert(description.includes('$'+Math.round(expected).toLocaleString('en-US')),symbol+' calculator and metadata must agree')
@@ -30,7 +33,7 @@ for(const publication of read(path+'index-funds.json')){
   const spy=investmentOutcome(comparison,10000,2016,2025)[1].balance
   assert(description.includes('$'+Math.round(spy).toLocaleString('en-US')), 'Comparison calculator and metadata must agree')
   assert(comparison.length===history.filter(row=>row.year>=(symbol==='SPY'?2000:history[0].year)).length&&comparison.every(row=>row.rates.length===3&&row.rates.every((n,i)=>
-    Number.isFinite(n)||(symbol==='SPY'&&row.partial&&i===2&&n===null&&row.through[i]===null))))
+    Number.isFinite(n)||(row.partial&&i===2&&n===null&&row.through[i]===null))))
   assert.equal(data[symbol].at(-1)[0],history.at(-1).through[1])
   for(const image of [data.image,data.charts.mc.src])assert(fs.existsSync('public'+image),image)
   write(key,data)

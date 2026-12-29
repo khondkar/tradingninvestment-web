@@ -34,10 +34,10 @@
     },
     {
       "year": 2026,
-      "price_return": 224.8232,
-      "total_return": 224.8232,
+      "price_return": 132.2187,
+      "total_return": 132.2187,
       "is_ytd": true,
-      "data_through": "2026-11-18",
+      "data_through": "2026-12-29",
       "price_source": "Yahoo Finance AMDL Close",
       "total_return_source": "Yahoo Finance AMDL Adjusted Close",
       "methodology": "Yahoo Finance closes; no AMDL distribution was recorded in these observations"

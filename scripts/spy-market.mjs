@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import {gunzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 import {annualReturns,inflationAdjusted,investorYears} from '../src/pages/sectors/investment.mjs'
 import {sectorHistory} from '../src/pages/sectors/series.mjs'
@@ -47,30 +48,7 @@ export function alignSpy(data,window=read(inputs+'spy-sessions.json')){
  data.profile.valuationDate='2026-12-24'
  data.profile.source='https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx'
  data.dist.push(...payouts)
- const cpi={...data.cpi,...read('src/data/market/stock-cpi.json')}
- const years=fund=>{
-  const nominal=annualReturns(fund)
-  // January market closes arrive before January CPI. Do not borrow
-  // December's inflation or imply a 0% real return for the new year.
-  const supported=nominal.filter(r=>cpi[(r.year-1)+'-12']&&Object.keys(cpi).some(m=>
-   m.startsWith(r.year+'-')&&m<=r.data_through.slice(0,7)))
-  const real=inflationAdjusted(supported,fund,cpi)
-  const rows=investorYears(nominal,nominal.map((r,i)=>real[i]??{year:r.year,date:null,real:null}),fund)
-  for(const r of rows){
-   // Full-year growth and rolling windows require a December CPI observation.
-   if(!r.partial&&r.through[2]!==r.through[0]){
-    r.partial=true
-    r.awaitingDecember=true
-    const c=real.find(v=>v.year===r.year)
-    if(c)c.partial=true
-   }
-  }
-  return {nominal,real,rows}
- }
- const current=years(data.SPY),other=years(data.QQQ)
- for(const [name,values] of [['methods',current.nominal],['real',current.real],['history',current.rows.map((r,i)=>({...r,benchmarkRates:other.rows[i].rates}))]]){
-  data[name]=[...data[name].filter(r=>r.year<2026),...values.filter(r=>r.year>=2026)]
- }
+ alignYears(data,data.SPY,data.QQQ,'benchmarkRates')
  const early=read(inputs+'spy-early.json')
  const overlap=early.pop()
  assert.equal(overlap[0],data.SPY[0][0])
@@ -96,4 +74,69 @@ export async function updateSimulation(data){
  }
  data.charts={sample,mc:{...mc,alt:altText(options)},checkpoints:{count:result.count,below:result.below,
   steps:result.points.filter((_,i)=>i%12===0).map(({values:v},i)=>[i,v[1],v[0],v[2]])}}
+}
+
+// Rebase adjusted closes at the common archive boundary. QQQ has a separate
+// dividend history and a longer SPY series with no unadjusted column.
+export function alignQqq(data,window=read(inputs+'spy-sessions.json')){
+ const {days,prices,nextSession,closedAt,qqqPayouts}=window
+ const end=days.at(-1)
+ assert.ok(days.length>0&&days.every((d,i)=>!i||d>days[i-1])&&nextSession>end&&closedAt.slice(0,10)===end)
+ for(const ticker of ['QQQ','IWM','DIA','SPY']){
+  const added=prices[ticker],rows=data[ticker]
+  const [last,price,level]=rows.at(-1)
+  assert.equal(last,days[0])
+  assert.equal(added.length,days.length)
+  assert.ok(Math.abs((price??level)-added[0][0])<.01,'Quote boundary differs for '+ticker)
+  const scale=level/added[0][1]
+  added.forEach(([close,adjusted,...extra],i)=>{
+   assert.ok([close,adjusted,...extra].every(v=>Number.isFinite(v)&&v>0))
+   if(ticker==='QQQ')assert.equal(extra.length,4)
+   if(!i)return
+   rows.push([days[i],close,adjusted*scale])
+   if(ticker==='QQQ'){
+    data.ohlc.push(extra.slice(0,3))
+    data.planner.volume.push(extra[3])
+   }
+   if(ticker==='SPY')data.planner.spy.push(close)
+  })
+ }
+ data.profile.volume=data.planner.volume.at(-1)
+ data.profile.marketClose=closedAt
+ data.profile.nextSession=nextSession
+ data.dist.push(...qqqPayouts)
+ // The original QQQ archive stores adjusted SPY only. Use the same SPY
+ // price and dividend series used in the matching SPY study for both rates.
+ const reference=JSON.parse(gunzipSync(Buffer.from(fs.readFileSync(inputs+'SPY.json.gz.b64','utf8'),'base64')))
+ const common=reference.SPY
+ assert.equal(common.at(-1)[0],days[0])
+ common.push(...data.SPY.filter(([day])=>day>days[0]))
+ alignYears(data,data.QQQ,common,'spyRates')
+}
+
+function alignYears(data,primary,benchmark,field){
+ const cpi={...data.cpi,...read('src/data/market/stock-cpi.json')}
+ const years=fund=>{
+  const nominal=annualReturns(fund)
+  // January market closes arrive before January CPI. Do not borrow
+  // December's inflation or imply a 0% real return for the new year.
+  const supported=nominal.filter(r=>cpi[(r.year-1)+'-12']&&Object.keys(cpi).some(m=>
+   m.startsWith(r.year+'-')&&m<=r.data_through.slice(0,7)))
+  const real=inflationAdjusted(supported,fund,cpi)
+  const rows=investorYears(nominal,nominal.map((r,i)=>real[i]??{year:r.year,date:null,real:null}),fund)
+  for(const r of rows){
+   // Full-year growth and rolling windows require a December CPI observation.
+   if(!r.partial&&r.through[2]!==r.through[0]){
+    r.partial=true
+    r.awaitingDecember=true
+    const c=real.find(v=>v.year===r.year)
+    if(c)c.partial=true
+   }
+  }
+  return {nominal,real,rows}
+ }
+ const current=years(primary),other=new Map(years(benchmark).rows.map(r=>[r.year,r.rates]))
+ for(const [name,values] of [['methods',current.nominal],['real',current.real],['history',current.rows.map(r=>({...r,[field]:other.get(r.year)}))]]){
+  data[name]=[...data[name].filter(r=>r.year<2026),...values.filter(r=>r.year>=2026)]
+ }
 }

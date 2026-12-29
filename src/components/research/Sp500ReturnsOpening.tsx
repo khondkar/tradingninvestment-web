@@ -85,7 +85,7 @@ export default function Sp500ReturnsOpening({ dataset }: { dataset: AnnualReturn
           </details>
         </nav>
       </div>
-      <ArticlePrice symbol={sp500AnnualReturnsConfig.symbol} />
+      <ArticlePrice symbol={sp500AnnualReturnsConfig.symbol} throughDate={current.through_date} />
     </div>
   </div>
 }

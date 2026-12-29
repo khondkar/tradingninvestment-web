@@ -217,10 +217,10 @@
     },
     {
       "year": 2026,
-      "price_return": 9.7444,
-      "total_return": 9.9579,
+      "price_return": -8.77,
+      "total_return": -8.522,
       "is_ytd": true,
-      "data_through": "2026-10-02",
+      "data_through": "2026-12-29",
       "price_source": "Yahoo Finance GOOGL Close",
       "total_return_source": "Yahoo Finance GOOGL Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"

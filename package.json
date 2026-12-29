@@ -17,7 +17,11 @@
     "generate:ai-discovery": "node scripts/generate-ai-discovery.mjs",
     "predev": "node scripts/enforce-research-privacy.mjs --source && node scripts/build-dow-boards.mjs && node scripts/generate-performance-data.mjs",
     "check:performance": "node scripts/check-performance-data.mjs && node scripts/check-performance-budget.mjs",
-    "postbuild": "node scripts/market-reader/agent-data.mjs && node scripts/restore-approved-doji-og.mjs && node scripts/validate-iphone-static.mjs && node scripts/install-standalone-search.mjs && node scripts/add-sitewide-email.mjs && python3 scripts/install-research-popup.py && python3 scripts/check-image-alt.py && node scripts/finalize-sitemap.mjs && python3 scripts/generate-image-sitemap.py && node scripts/install-ai-referrals.mjs",
+    "check:agent-access": "python3 scripts/agent-access/check.py",
+    "test:agent-access": "python3 -B scripts/agent-access/test_check.py",
+    "calculators:verify": "node --test scripts/calculators/verify.mjs",
+    "calculators:serve": "node scripts/calculators/serve.mjs",
+    "postbuild": "node scripts/market-reader/agent-data.mjs && node scripts/restore-approved-doji-og.mjs && node scripts/validate-iphone-static.mjs && node scripts/install-standalone-search.mjs && node scripts/add-sitewide-email.mjs && python3 scripts/install-research-popup.py && python3 scripts/check-image-alt.py && node scripts/finalize-sitemap.mjs && python3 scripts/generate-image-sitemap.py && node scripts/install-ai-referrals.mjs && node scripts/calculators/publish.mjs && npm run check:agent-access",
     "generate:ipo-assets": "node scripts/research/build-mega-ipo-assets.mjs"
   },
   "dependencies": {

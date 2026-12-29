@@ -297,10 +297,10 @@
     },
     {
       "year": 2026,
-      "price_return": 13.5761,
-      "total_return": 13.5761,
+      "price_return": 17.553,
+      "total_return": 17.553,
       "is_ytd": true,
-      "data_through": "2026-11-06",
+      "data_through": "2026-12-29",
       "price_source": "Yahoo Finance BRK-B Close",
       "total_return_source": "Yahoo Finance BRK-B Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"

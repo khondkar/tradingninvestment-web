@@ -14,11 +14,18 @@ const percent=(n:number)=>sign(n)+num(Math.abs(n))+'%'
 const hue=(n:number)=>n>0?'ap-gain':n<0?'ap-loss':''
 const label:Record<string,string>={'^IXIC':'Nasdaq Composite','^GSPC':'S&P 500','^DJI':'Dow Jones'}
 
-type QuoteExtras = { source?: { url: string; label: string }; footer?: (from:string,through:string)=>ReactNode }
+type QuoteExtras = { throughDate?:string; source?: { url: string; label: string }; footer?: (from:string,through:string)=>ReactNode }
 
-export default function ArticlePrice({source,footer,symbol,series=savedQuote(symbol),children,detailed=false,showAll=false}:QuoteExtras & {
+export default function ArticlePrice({throughDate,source,footer,symbol,series=savedQuote(symbol),children,detailed=false,showAll=false}:QuoteExtras & {
   symbol:string,series?:QuoteSeries,children?:ReactNode,showAll?:boolean,detailed?:boolean
 }){
+  if(series && throughDate && series.through!==throughDate){
+    const bar=series.recentBars?.[throughDate]
+    const rows=series.rows.filter(([day])=>day<=throughDate)
+    if(!bar||rows.at(-1)?.[0]!==throughDate||!priceWindows(rows).length)return null
+    const [open,high,low,volume]=bar
+    series={...series,through:throughDate,rows,open,high,low,volume}
+  }
   return series?<PricePanel source={source} footer={footer} series={series} detailed={detailed} showAll={showAll}>{children}</PricePanel>:null
 }
 

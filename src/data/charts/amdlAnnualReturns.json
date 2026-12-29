@@ -12,7 +12,7 @@
   "return_type": "price_return",
   "source": "Yahoo Finance historical close and adjusted-close data; calendar endpoints checked through November 18, 2026",
   "methodology": {
-    "calculation": "Full-year price return uses the final available split-adjusted close of each calendar year relative to the final available close of the prior calendar year. AMDL\u2019s 2024 launch-to-year-end partial period is described separately and excluded from completed-year summary statistics.",
+    "calculation": "Full-year price return uses the final available split-adjusted close of each calendar year relative to the final available close of the prior calendar year. AMDL’s 2024 launch-to-year-end partial period is described separately and excluded from completed-year summary statistics.",
     "current_year": "2026 YTD is measured from the final 2025 close through November 18, 2026. The current calendar year is excluded from completed-year summary statistics."
   },
   "summary": {
@@ -37,8 +37,8 @@
   "current_year": {
     "year": 2026,
     "label": "2026 YTD",
-    "return_pct": 224.8232,
-    "through_date": "2026-11-18"
+    "return_pct": 132.2187,
+    "through_date": "2026-12-29"
   },
   "data": [
     {
