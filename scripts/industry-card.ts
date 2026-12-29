@@ -1,5 +1,6 @@
 import type {IndustryStudy} from '../src/research/industryStudy'
 import {cash,day,change} from '../src/research/industryCase'
+import brand from '../src/pages/xlf/mc-meta.json' with {type:'json'}
 
 const ink='#10283a',green='#006950',red='#ad392f',blue='#285ba7',paper='#fbf6ea',muted='#526571'
 const text=(x:number,y:number,size:number,label:string,color=ink,anchor='start',weight=700,font='Arial, sans-serif')=>
@@ -101,6 +102,42 @@ export function industryCard({symbol,story}:IndustryStudy){
     chart+=text(px-8,303,20,day(pivot.date),muted,'end',500)
     footer='Price gain  +'+change(last.priceValue)+'     ·     Total return  +'+change(last.totalValue)
     note='Cumulative returns  ·  Before taxes and trading costs'
+  }else if(symbol==='META'){
+    const {path}=story
+    const elapsed=(date:string)=>(Date.parse(date)-Date.parse(first.date))/86400000
+    const days=elapsed(last.date)
+    const x=(date:string)=>147+638*elapsed(date)/days
+    const y=(amount:number)=>467-amount*0.023
+    chart='<g transform="translate(844 18) scale(.72)">'+brand.logo+'</g>'
+    chart+=heading('Meta’s '+days+' days back to $10,000')
+    chart+=text(54,173,26,'Three $10,000 investments from '+day(first.date)+' to '+day(last.date),muted,'start',500)
+    for(const amount of [0,2500,5000,7500,10000]){
+      chart+=line(147,y(amount),785,y(amount),amount===10000?'#80948b':'#d9d7cc',amount===10000?'6 5':'none')
+      chart+=text(130,y(amount)+7,21,cash(amount),muted,'end',500)
+    }
+    const dot=(cx:number,cy:number,c:string)=>'<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="'+c+'" stroke="'+paper+'" stroke-width="3"/>'
+    const series=[['SPY','marketValue',blue],['XLC','sectorValue','#95622c'],['META','totalValue',green]] as const
+    for(const [label,key,color] of series){
+      const trace=path.map((p,i)=>(i?'L':'M')+x(p.date).toFixed(1)+' '+y(p[key]).toFixed(1)).join('')
+      chart+='<path d="'+trace+'" stroke="'+color+'" fill="none" stroke-linejoin="round" stroke-width="'+(label==='META'?4.5:2.7)+'"/>'
+      chart+=dot(785,y(last[key]),color)
+    }
+    const lowX=x(pivot.date),lowY=y(pivot.totalValue)
+    chart+=dot(lowX,lowY,red)+line(lowX-6,lowY,lowX-102,lowY,red,'none')
+    chart+=text(lowX-110,lowY+9,30,cash(pivot.totalValue),red,'end')
+    chart+=text(lowX-110,lowY+36,19,day(pivot.date),red,'end',500)
+    for(const [date,label,anchor] of [[first.date,'Sep 2021','start'],['2022-07-01','Jul 2022','middle'],['2023-04-03','Apr 2023','middle'],[last.date,'Jan 2024','end']]){
+      chart+=text(x(date),503,20,label,muted,anchor,500)
+    }
+    chart+=line(827,202,827,497,'#c8c3b5','none')
+    chart+=text(863,226,20,'AT META’S RECOVERY',muted)
+    for(const [i,[label,key,color]] of [series[0],series[2],series[1]].entries()){
+      const top=284+i*77
+      chart+=line(862,top-9,889,top-9,color,'none')+text(902,top,23,label,color)+text(1146,top,32,cash(last[key]),ink,'end')
+    }
+    chart+=text(863,490,19,'Dividends reinvested',muted,'start',500)
+    footer='After losing '+(100*(1-pivot.price/first.price)).toFixed(2)+'%, Meta needed a '+(100*(first.price/pivot.price-1)).toFixed(2)+'% gain to break even.'
+    note='First closing recovery  ·  Calendar days from peak  ·  Before costs and taxes'
   }else if(symbol==='AVGO'){
     const {path,pivot,last}=story
     const x=(d:string)=>140+695*(Date.parse(d)-Date.parse(first.date))/(Date.parse(last.date)-Date.parse(first.date))

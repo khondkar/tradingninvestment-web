@@ -14,7 +14,12 @@ export function buildIndustryStudy(symbol:IndustryTicker,daily:string,peerCsv:st
   const symbols=[symbol,peer,'SPY'] as const
   const riskOrder=['spy',peerKey,key] as const
   const stock=stockHistory(daily,key)
-  const periods=symbol==='AVGO'?[
+  const periods=symbol==='META'?[
+    {label:'IPO close to year-end',from:profile.stockStart,to:'2012-12-31'},
+    {label:'First year',from:profile.stockStart,to:'2013-05-17'},
+    {label:'2021 peak to 2022 low',from:'2021-09-07',to:'2022-11-03'},
+    {label:'Recovery from the low',from:'2022-11-03',to:'2024-01-19'},
+  ]:symbol==='AVGO'?[
     {label:'First close to year-end',from:profile.stockStart,to:'2009-12-31'},
     {label:'First month',from:profile.stockStart,to:'2009-09-08'},
     {label:'Q4 2009',from:'2009-09-30',to:'2009-12-31'},

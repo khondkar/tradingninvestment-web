@@ -12,7 +12,7 @@ export function industrySections(r:IndustryStudy){
   const {profile,key,symbol,market,stock,comparison,benchmarks}=r
   const image='/images/social/'+key+'-study-og.png'
   const funds=Object.entries(profile.weights).filter((p):p is [string,number]=>typeof p[1]==='number')
-  const index=symbol==='AVGO'||symbol==='MU'?nasdaq:dow
+  const index=symbol==='AVGO'||symbol==='MU'||symbol==='META'?nasdaq:dow
   const indexRow=index.holdings.find(row=>row.ticker===symbol)
   if(!indexRow&&symbol!=='MU')throw Error('Missing index holding for '+symbol)
   const holdings=[
@@ -75,6 +75,7 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
     MU:['2000 peak','2008 low','Total recovery','Price recovery','Next session','2022 low','Back above'],
     CSCO:['2000 peak','2002 low','Total recovery','Price recovery','Real recovery','Nov 2026'],
     AVGO:['Merger close','2020 peak','2020 low','Recovery','Five years','Ten years'],
+    META:['2021 peak','2022 low','End of 2022','End of 2023','Recovery'],
     V:['First close','One year','Five years','Ten years'],
     HD:['2007 peak','2009 low',...recoveries.map(({asset})=>asset+' recovery'),'Five years'],
     KO:['1998 high','Reinvested recovery','Price recovery','20 years'],
@@ -88,7 +89,7 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
     <h2>{profile.question}</h2>
     <p>{story.summary}</p>
     <figure style={{margin:'1rem 0'}}>
-      <img data-tni-chart={profile.question} src={'/images/social/'+key+'-study-og.png'} width="1200" height="630" loading="lazy" alt={profile.alt} style={{width:'100%',height:'auto'}}/>
+      <img className={symbol==='META'?'storyimage':undefined} data-tni-chart={profile.question} src={'/images/social/'+key+'-study-og.png'} width="1200" height="630" loading="lazy" alt={profile.alt} style={{width:'100%',height:'auto'}}/>
       <ChartEmbedAction asset={symbol} chart="study"/>
       <table style={{width:'100%',textAlign:'right',fontVariantNumeric:'tabular-nums',borderSpacing:'0 10px',fontSize:'clamp(13px,3.6vw,17px)'}}>
         <caption style={{textAlign:'left',fontWeight:700}}>One $10,000 purchase on {day(first.date)}{compareFunds?' per investment':''}</caption>
@@ -101,6 +102,12 @@ export function IndustryStory({research:r}:{research:IndustryStudy}){
       <figcaption className="tq-muted">{symbol==='CSCO'?'Price only excludes dividends. Total reinvests dividends. Real shows the reinvested balance in March 2000 dollars.':compareFunds?'All balances reinvest dividends.':'Price only excludes dividends. Reinvested uses the dividend-adjusted close.'} Fractional shares, no new deposits, taxes or trading costs. {symbol==='AVGO'?'The 2020 dates mark the largest AVGO drawdown in this period and the first close back at its previous high.':symbol==='V'?'All three investments start at the market close. The IPO offer price was available only to investors who received an allocation.':symbol==='HD'?'The peak and low refer to the S&P 500 and were chosen in hindsight. Each recovery marks the first close back at $10,000 or more after the index low.':'We selected the highs and lows in hindsight.'}</figcaption>
     </figure>
     <p>{story.insight}</p>
+    {symbol==='META'&&<>
+      <h3>How we measured Meta’s recovery</h3>
+      <p>We followed one purchase at the highest closing price of 2021. The low is the lowest close of 2022. Recovery means the first subsequent close at or above the starting price. The 2023 calendar return starts at the final close of 2022, after the November low. The ETF balances use the same dates and reinvest distributions.</p>
+      <p>Facebook’s <a href="https://investor.atmeta.com/investor-news/press-release-details/2012/Facebook-Announces-Pricing-of-Initial-Public-Offering/default.aspx">IPO price was $38</a>. The stock series starts at the first public close of $38.23 on May 18, 2012. The <a href="https://investor.atmeta.com/investor-news/press-release-details/2022/Meta-Platforms-Inc.-to-Change-Ticker-Symbol-to-META-on-June-9/default.aspx">ticker changed from FB to META</a> during this decline. Shareholders kept the same shares.</p>
+      <p>Meta’s <a href="https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Fourth-Quarter-and-Full-Year-2023-Results-Initiates-Quarterly-Dividend/default.aspx">first dividend of $0.50 per share</a> was payable in March 2024, after the recovery. That is why the share price and reinvested balance recovered on the same day. Compare <a href="#meta-dividend-adjusted-return">price and total returns since 2024</a>.</p>
+    </>}
     {symbol==='MU'&&<p className="tq-muted">Micron <a href="https://investors.micron.com/news/press-release/2021/Micron-Initiates-a-Quarterly-Cash-Dividend-08-02-2021/default.aspx">introduced its quarterly dividend in 2021</a>. With dividends reinvested, the balance first regained $10,000 on {day(story.total.date)}, when the shares alone were worth {cash(story.total.priceValue)}. We count closing prices, so intraday moves do not qualify.</p>}
     {symbol==='CSCO'&&<p className="tq-muted">Each recovery is the first close back at or above $10,000 after the 2002 low. For purchasing power we apply the <a href="https://fred.stlouisfed.org/series/CPIAUCNS">monthly U.S. CPI-U</a> to every close in its month. This uses data released later, so the date is a retrospective estimate. A dash marks the <a href="https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm">missing October 2025 CPI</a>. We end the study in November 2026.</p>}
     {symbol==='AVGO'&&<p className="tq-muted">The AVGO series starts with <a href="https://www.sec.gov/Archives/edgar/data/1441634/000119312509253349/d10k.htm">Avago Technologies in August 2009</a>. At the <a href="https://www.sec.gov/Archives/edgar/data/1649338/000164933816000151/avgo-10302016x10k.htm">2016 merger</a>, Avago investors received one Broadcom share for each Avago share. The former Broadcom Corporation traded separately as BRCM. The six-fund comparison begins with <a href="https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/overview/">SMH’s inception</a>.</p>}

@@ -12,7 +12,6 @@ import css from './TqqqStrategyLab.css?raw'
 
 
 const {plan:initialPlan,simulation,fit}=labDefaults
-const tools=['Pre-2010','Backtest','Monte Carlo','Optimizer']
 
 const byNumber=(s:string)=>s.trim()===''?NaN:Number(s)
 const defaults={start:String(initialPlan.start),deposit:String(initialPlan.deposit),funds:initialPlan.mix.slice(0,3).map(String),every:initialPlan.every}
@@ -26,6 +25,7 @@ type Range={from:string,to:string}
 type Universe={sessions:Day[], names:readonly [string,string,string,'Cash'], History:ComponentType<{active:boolean}>, source:ReactNode, indexSeries?:HistorySeries, sampleNote?:string, Fan?:ComponentType<{plan:Plan, years:number, block:number, seed:number, result:ReturnType<typeof simulate>, notes:string}>}
 // Each route creates one stable set of controls, bound to its own matched market history.
 export function createPortfolioLab({sessions,names,History,source,indexSeries,sampleNote,Fan,crisisTest=Boolean(Fan)}:Universe & {crisisTest?:boolean}){
+  const tools=[names[0]==='META'?'IPO & recovery':'Pre-2010','Backtest','Monte Carlo','Optimizer']
   const data={first_date:sessions[0].date,through:sessions.at(-1)!.date}
   const months=monthFactors(sessions)
   const fitYears=[2016,2018,2020,2022,2024].filter(year=>{

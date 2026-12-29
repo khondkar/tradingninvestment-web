@@ -22,13 +22,13 @@ export function stockLab(company:string,symbols:readonly [string,string,string],
     if(!active)return null
     return <>
       <div className="tl-kicker">{ticker} · Historical returns</div>
-      <h3>What happened to {company} before 2010?</h3>
+      <h3>{ticker==='META'?'How did Meta perform after its IPO and during its biggest decline?':'What happened to '+company+' before 2010?'}</h3>
       <div className="tl-periods" role="group" aria-label="Historical scenario">
         {periods.map((p,i)=><button type="button" aria-pressed={i===index} key={p.label} onClick={()=>choose(i)}>{p.label}</button>)}
       </div>
       <div className="tl-sub">{date(period.from)} – {date(period.to)} · One purchase at the close</div>
       {result?<><Summary items={[['Ending value',money(result.ending)],['Total return',pct(100*result.change)],['Max drawdown',pct(100*result.worst)]]}/>
-        <StrategyChart symbol={ticker} key={index} file="pre-2010" log points={result.points}
+        <StrategyChart symbol={ticker} key={index} file={ticker==='META'?'historical-periods':'pre-2010'} log points={result.points}
           labels={[ticker,'Initial amount']} notes={ticker+' adjusted closes | Initial '+initial+' | No deposits'}/>
         <Note>The largest decline from a previous high was <b>{pct(result.worst*100)}</b> on {date(result.low)}. It measures the fall from the highest balance reached during this period.</Note>
       </>:<Warning message="Enter a starting amount from $1 to $100 million."/>}

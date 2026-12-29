@@ -296,6 +296,18 @@
     ]
   },
   {
+    "symbol": "META",
+    "name": "Meta Platforms",
+    "type": "Stock",
+    "comparison": false,
+    "articles": [
+      {
+        "path": "/meta-stock-price-returns-risk-backtests/",
+        "title": "Meta Platforms (META) Stock Price, Returns, Risk & Backtests"
+      }
+    ]
+  },
+  {
     "symbol": "MMM",
     "name": "3M",
     "type": "Stock",

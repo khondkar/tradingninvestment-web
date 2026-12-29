@@ -11,6 +11,11 @@
       "title": "Visa (V) Stock Price, Returns, Risk & Backtests"
     },
     {
+      "symbol": "META",
+      "path": "/meta-stock-price-returns-risk-backtests/",
+      "title": "Meta Platforms (META) Stock Price, Returns, Risk & Backtests"
+    },
+    {
       "symbol": "AVGO",
       "path": "/avgo-stock-price-returns-risk-backtests/",
       "title": "Broadcom (AVGO) Stock Price, Returns, Risk & Backtests"

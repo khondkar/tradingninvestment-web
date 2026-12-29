@@ -33,7 +33,7 @@ const routes = new Map([
 for (const { config } of entries) {
   // The fund board generator links the route's own CSS and renders its hydration root.
   if (indexFunds.some(f=>f.path===config.canonicalPath)) continue
-  if (['CVX','UNH','DIS','KO','HD','V','AVGO','CSCO','MU'].includes(config.symbol)) routes.set(config.canonicalPath, 'src/pages/'+config.symbol+'ReturnsPage.tsx')
+  if (['CVX','UNH','DIS','KO','HD','V','AVGO','META','CSCO','MU'].includes(config.symbol)) routes.set(config.canonicalPath, 'src/pages/'+config.symbol+'ReturnsPage.tsx')
   if (config.symbol === 'BA') routes.set(config.canonicalPath, 'src/pages/BAReturnsPage.tsx')
   if (config.symbol === 'WMT') routes.set(config.canonicalPath, 'src/pages/WMTReturnsPage.tsx')
   if (config.symbol === 'CAT') routes.set(config.canonicalPath, 'src/pages/CATReturnsPage.tsx')

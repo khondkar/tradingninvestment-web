@@ -1,0 +1,263 @@
+{
+  "dataset": "Meta Platforms price return and total return",
+  "ticker": "META",
+  "start_year": 2013,
+  "end_year": 2026,
+  "current_year_is_ytd": true,
+  "data": [
+    {
+      "year": 2013,
+      "price_return": 105.2968,
+      "total_return": 105.2968,
+      "is_ytd": false,
+      "data_through": "2013-12-31",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2014,
+      "price_return": 42.763,
+      "total_return": 42.763,
+      "is_ytd": false,
+      "data_through": "2014-12-31",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2015,
+      "price_return": 34.1451,
+      "total_return": 34.1451,
+      "is_ytd": false,
+      "data_through": "2015-12-31",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2016,
+      "price_return": 9.9274,
+      "total_return": 9.9274,
+      "is_ytd": false,
+      "data_through": "2016-12-30",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2017,
+      "price_return": 53.3768,
+      "total_return": 53.3768,
+      "is_ytd": false,
+      "data_through": "2017-12-29",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2018,
+      "price_return": -25.7112,
+      "total_return": -25.7112,
+      "is_ytd": false,
+      "data_through": "2018-12-31",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2019,
+      "price_return": 56.5718,
+      "total_return": 56.5718,
+      "is_ytd": false,
+      "data_through": "2019-12-31",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2020,
+      "price_return": 33.0865,
+      "total_return": 33.0865,
+      "is_ytd": false,
+      "data_through": "2020-12-31",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2021,
+      "price_return": 23.133,
+      "total_return": 23.133,
+      "is_ytd": false,
+      "data_through": "2021-12-31",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2022,
+      "price_return": -64.2218,
+      "total_return": -64.2218,
+      "is_ytd": false,
+      "data_through": "2022-12-30",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2023,
+      "price_return": 194.1333,
+      "total_return": 194.1333,
+      "is_ytd": false,
+      "data_through": "2023-12-29",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2024,
+      "price_return": 65.417,
+      "total_return": 66.0489,
+      "is_ytd": false,
+      "data_through": "2024-12-31",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2025,
+      "price_return": 12.7376,
+      "total_return": 13.0931,
+      "is_ytd": false,
+      "data_through": "2025-12-31",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    },
+    {
+      "year": 2026,
+      "price_return": 10.4561,
+      "total_return": 10.8252,
+      "is_ytd": true,
+      "data_through": "2026-12-28",
+      "price_source": "Yahoo Finance META Close",
+      "total_return_source": "Yahoo Finance META Adjusted Close",
+      "methodology": "yahoo_close_and_adjusted_close"
+    }
+  ],
+  "real": [
+    {
+      "year": 2013,
+      "partial": false,
+      "date": "2013-12-31",
+      "realPrice": 102.2594,
+      "real": 102.2594,
+      "inflation": 1.5017
+    },
+    {
+      "year": 2014,
+      "partial": false,
+      "date": "2014-12-31",
+      "realPrice": 41.6911,
+      "real": 41.6912,
+      "inflation": 0.7565
+    },
+    {
+      "year": 2015,
+      "partial": false,
+      "date": "2015-12-31",
+      "realPrice": 33.1736,
+      "real": 33.1736,
+      "inflation": 0.7295
+    },
+    {
+      "year": 2016,
+      "partial": false,
+      "date": "2016-12-30",
+      "realPrice": 7.6932,
+      "real": 7.6931,
+      "inflation": 2.0746
+    },
+    {
+      "year": 2017,
+      "partial": false,
+      "date": "2017-12-29",
+      "realPrice": 50.2088,
+      "real": 50.2088,
+      "inflation": 2.1091
+    },
+    {
+      "year": 2018,
+      "partial": false,
+      "date": "2018-12-31",
+      "realPrice": -27.1037,
+      "real": -27.1036,
+      "inflation": 1.9102
+    },
+    {
+      "year": 2019,
+      "partial": false,
+      "date": "2019-12-31",
+      "realPrice": 53.0739,
+      "real": 53.0739,
+      "inflation": 2.2851
+    },
+    {
+      "year": 2020,
+      "partial": false,
+      "date": "2020-12-31",
+      "realPrice": 31.2982,
+      "real": 31.2982,
+      "inflation": 1.362
+    },
+    {
+      "year": 2021,
+      "partial": false,
+      "date": "2021-12-31",
+      "realPrice": 15.0384,
+      "real": 15.0384,
+      "inflation": 7.0364
+    },
+    {
+      "year": 2022,
+      "partial": false,
+      "date": "2022-12-30",
+      "realPrice": -66.3911,
+      "real": -66.391,
+      "inflation": 6.4544
+    },
+    {
+      "year": 2023,
+      "partial": false,
+      "date": "2023-12-29",
+      "realPrice": 184.5934,
+      "real": 184.5934,
+      "inflation": 3.3521
+    },
+    {
+      "year": 2024,
+      "partial": false,
+      "date": "2024-12-31",
+      "realPrice": 60.7738,
+      "real": 61.3879,
+      "inflation": 2.8881
+    },
+    {
+      "year": 2025,
+      "partial": false,
+      "date": "2025-12-31",
+      "realPrice": 9.7982,
+      "real": 10.1444,
+      "inflation": 2.6771
+    },
+    {
+      "year": 2026,
+      "partial": true,
+      "date": "2026-11-30",
+      "realPrice": -7.4558,
+      "real": -7.2175,
+      "inflation": 3.6988
+    }
+  ]
+}

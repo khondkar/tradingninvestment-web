@@ -89,9 +89,9 @@ export function industryPage(research:IndustryStudy,examples:NonNullable<Compone
       assetAsOfDate={risk.through} adjustedReturnsThrough={study.real.at(-1)?.date} introContent={intro}
       researchBody={<>
         <div className="tq-lab-intro" style={{maxWidth:'80ch',marginInline:'auto',textWrap:'balance'}}>
-          In <a href={'#'+key+'-strategy-lab'}>Strategy Lab</a>, <a href={'#'+key+'-custom-backtest'}>backtest</a> and optimize portfolios. Try Monte Carlo or <a href={'#'+key+'-strategy-examples'}>pre-2010 history</a>.{' '}
+          In <a href={'#'+key+'-strategy-lab'}>Strategy Lab</a>, <a href={'#'+key+'-custom-backtest'}>backtest</a> and optimize portfolios. Try Monte Carlo or <a href={'#'+key+'-strategy-examples'}>{symbol==='META'?'IPO history':'pre-2010 history'}</a>.{' '}
           <a href={'#'+key+'-trading-lab'}>Trading Lab</a> tests crossovers and breakouts.{' '}
-          <a href={'#'+key+'-study'} style={['HD','V','AVGO','CSCO','MU'].includes(symbol)?{display:'block',paddingBlock:11}:undefined}>{profile.hook}</a>
+          <a href={'#'+key+'-study'} style={['HD','V','AVGO','CSCO','MU','META'].includes(symbol)?{display:'block',paddingBlock:11}:undefined}>{profile.hook}</a>
         </div>
         <ResearchBoard symbol={symbol} compare={peers.join(', ')} panels={panels} videoCount={videoCount} videos={visible=><Videos visible={visible}/>}/>
         <IndustryStory research={research}/>
@@ -120,10 +120,10 @@ export function industryPage(research:IndustryStudy,examples:NonNullable<Compone
           <div className="industry-links">
             <nav aria-label="Related stocks">
               <h3>Stocks</h3>
-              {symbol==='AVGO'||symbol==='CSCO'||symbol==='MU'?<a href="/googl-stock-returns/">GOOGL · Alphabet</a>:symbol==='V'?<a href="/gs-stock-returns/">GS · Goldman Sachs</a>:symbol==='HD'?<a href="/ko-stock-price-returns-risk-backtests/">KO · Coca-Cola</a>:symbol==='KO'?<a href="/dis-stock-price-returns-risk-backtests/">DIS · Disney</a>:symbol==='DIS'?<a href="/googl-stock-returns/">GOOGL · Alphabet</a>:symbol==='CVX'?<a href="/unh-stock-price-returns-risk-backtests/">UNH · UnitedHealth Group</a>:<a href="/jnj-stock-returns/">JNJ · Johnson &amp; Johnson</a>}
-              {symbol==='CSCO'||symbol==='MU'?<a href="/avgo-stock-price-returns-risk-backtests/">AVGO · Broadcom</a>:symbol==='AVGO'?<a href="/research/amd-nvidia-stock-forecast-november-2026/">AMD vs. NVIDIA</a>:<a href="/wmt-stock-price-returns-risk-backtests/">WMT · Walmart</a>}
-              {['MU','CSCO','AVGO','V','HD','DIS','KO'].includes(symbol)?<a href="/amzn-stock-returns/">AMZN · Amazon</a>:<a href="/ba-stock-price-returns-risk-backtests/">BA · Boeing</a>}
-              {symbol==='V'?<a href="/hd-stock-price-returns-risk-backtests/">HD · Home Depot</a>:['DIS','AVGO','CSCO','MU'].includes(symbol)?<a href="/msft-stock-returns/">MSFT · Microsoft</a>:<a href="/cat-stock-price-returns-risk-backtests/">CAT · Caterpillar</a>}
+              {symbol==='META'||symbol==='AVGO'||symbol==='CSCO'||symbol==='MU'?<a href="/googl-stock-returns/">GOOGL · Alphabet</a>:symbol==='V'?<a href="/gs-stock-returns/">GS · Goldman Sachs</a>:symbol==='HD'?<a href="/ko-stock-price-returns-risk-backtests/">KO · Coca-Cola</a>:symbol==='KO'?<a href="/dis-stock-price-returns-risk-backtests/">DIS · Disney</a>:symbol==='DIS'?<a href="/googl-stock-returns/">GOOGL · Alphabet</a>:symbol==='CVX'?<a href="/unh-stock-price-returns-risk-backtests/">UNH · UnitedHealth Group</a>:<a href="/jnj-stock-returns/">JNJ · Johnson &amp; Johnson</a>}
+              {symbol==='META'||symbol==='CSCO'||symbol==='MU'?<a href="/avgo-stock-price-returns-risk-backtests/">AVGO · Broadcom</a>:symbol==='AVGO'?<a href="/research/amd-nvidia-stock-forecast-november-2026/">AMD vs. NVIDIA</a>:<a href="/wmt-stock-price-returns-risk-backtests/">WMT · Walmart</a>}
+              {['MU','CSCO','AVGO','V','HD','DIS','KO','META'].includes(symbol)?<a href="/amzn-stock-returns/">AMZN · Amazon</a>:<a href="/ba-stock-price-returns-risk-backtests/">BA · Boeing</a>}
+              {symbol==='V'?<a href="/hd-stock-price-returns-risk-backtests/">HD · Home Depot</a>:['DIS','AVGO','CSCO','MU','META'].includes(symbol)?<a href="/msft-stock-returns/">MSFT · Microsoft</a>:<a href="/cat-stock-price-returns-risk-backtests/">CAT · Caterpillar</a>}
               <a href="/nvda-returns/">NVDA · NVIDIA</a>
               <a href="/aapl-stock-yearly-return/">AAPL · Apple</a>
             </nav>

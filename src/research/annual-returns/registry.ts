@@ -96,6 +96,7 @@ export const annualReturnsResearchRegistry:
       config: amdAnnualReturnsConfig, legacyPublished: true, featured: false,
     },
     { config: industryConfig("V"), publishAt: "2026-12-22T00:00:00-05:00", featured: false },
+    { config: industryConfig("META"), publishAt: "2026-12-29T00:00:00-05:00", featured: false },
     { config: industryConfig("AVGO"), publishAt: "2026-12-22T00:00:00-05:00", featured: false },
     { config: industryConfig("MU"), publishAt: "2026-12-22T00:00:00-05:00", featured: false },
     { config: industryConfig("CSCO"), publishAt: "2026-12-22T00:00:00-05:00", featured: false },
