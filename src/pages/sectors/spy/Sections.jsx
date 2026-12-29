@@ -65,9 +65,9 @@ export function Years({history,selection,compact,set,signal,horizon,adjust}){
   </ChartTools>
   <details className="sr-table" id="spy-year-table"><summary>Price, total and real returns by year <Icon name="drop"/></summary>
    <table><thead><tr><th>Year</th><th>Price</th><th>Total</th><th>Real</th></tr></thead>
-    <tbody>{[...history].reverse().map(r=><tr key={r.year}><th>{r.year}{r.partial?' YTD':''}</th>
-     {r.rates.map((v,i)=><td key={i} style={{color:v<0?rose:teal}}>{pc(v)}</td>)}</tr>)}</tbody></table>
-   <p>YTD price and total through {date(history.at(-1).through[0])}. Real through {date(history.at(-1).through[2])}.</p>
+    <tbody>{[...history].reverse().map(r=><tr key={r.year}><th>{r.year}{r.partial&&!r.awaitingDecember?' YTD':''}</th>
+     {r.rates.map((v,i)=><td key={i} style={{color:v<0?rose:teal}}>{v==null?'Awaiting CPI':i===2&&r.awaitingDecember?pc(v)+' to '+date(r.through[2]):pc(v)}</td>)}</tr>)}</tbody></table>
+   <p>YTD price and total through {date(history.at(-1).through[0])}. Real through {date(history.findLast(r=>r.through[2]).through[2])}.</p>
    <SaveCSV file="all-years" rows={[[ 'Year','Price %','Total %','Real %','Through','CPI through'],...history.map(r=>[r.year,...r.rates,r.through[1],r.through[2]])]}>All years CSV</SaveCSV>
   </details>
  </section>

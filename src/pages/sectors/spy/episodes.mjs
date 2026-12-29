@@ -1,15 +1,16 @@
 import {episode} from './study.mjs'
 
-export function historicalDeclines(prices){
+export function historicalDeclines(prices,peaks=['2020-02-19','2022-01-03']){
  const cases={}
- for(const peak of ['2020-02-19','2022-01-03']){
+ for(const peak of peaks){
   const period=episode(prices,peak,1)
   if(!period)continue
   const correction=period.series.find(row=>row.rate<=-10)
   if(!correction)continue
   const bottom=period.series.indexOf(period.low)
   const points=period.series.map(({rate},i)=>[3+74*i/(period.series.length-1),4+rate/period.low.rate*27].map(v=>v.toFixed(1)).join(','))
-  cases[period.year]={peak,correction:correction.date,low:period.low.date,through:period.end.date,
+  const year=peak==='2007-10-09'?'2008':String(period.year)
+  cases[year]={year,peak,correction:correction.date,low:period.low.date,through:period.end.date,
    drop:correction.rate,down:points.slice(0,bottom+1).join(' '),up:points.slice(bottom).join(' ')}
  }
  return cases

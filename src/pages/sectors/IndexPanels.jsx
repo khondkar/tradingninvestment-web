@@ -29,8 +29,8 @@ function ReferenceTable({profile:p}){
  const {key,symbol,fee,pe,forward,sector,aum,count,inception,issuer}=p
  const rows=[['Index',sector,'Benchmark tracked by the fund'],['Expense ratio',expense(fee),usd(100*fee)+' annually on a constant $10,000 balance'],['Forward P/E',forward.toFixed(2)+'×','Based on estimated earnings'],['Trailing P/E',pe.toFixed(2)+'×','Based on reported earnings'],['Assets','$'+aum.toFixed(2)+' billion','Total assets in the fund'],['Holdings',count.toLocaleString('en-US'),'Reported positions, including share classes'],['Launch date',inception,'First day of the fund']]
  return <section id={key+'-fundamentals'} className="tq-content"><div className="tq-heading"><h2>{symbol} fundamentals</h2><a href={issuer}>Fund website ↗</a></div>
- <div className="tq-scroll"><table className="tq-table dow-values"><caption>Fund facts and valuation · December 24, 2026</caption><thead><tr><th>Measure</th><th>{symbol}</th><th>What it measures</th></tr></thead><tbody>{rows.map(([n,v,d])=><tr key={n}><th>{n}</th><td><b>{v}</b></td><td>{d}</td></tr>)}</tbody></table></div>
- <p className="tq-note">{symbol==='SPY'&&<>State Street provides the expense ratio and forward P/E. The holdings count uses the December 23 Stock Analysis snapshot. </>}Fund expenses are already reflected in historical performance. The calculator excludes investor taxes and brokerage costs. <a href={'https://stockanalysis.com/etf/'+key+'/'}>Source · Stock Analysis</a></p></section>
+ <div className="tq-scroll"><table className="tq-table dow-values"><caption>Fund facts and valuation · {date(p.valuationDate??"2026-12-24")}</caption><thead><tr><th>Measure</th><th>{symbol}</th><th>What it measures</th></tr></thead><tbody>{rows.map(([n,v,d])=><tr key={n}><th>{n}</th><td><b>{v}</b></td><td>{d}</td></tr>)}</tbody></table></div>
+ <p className="tq-note">{symbol==='SPY'&&<>State Street provides the expense ratio and forward P/E. The equity count includes separate share classes. Portfolio weights are dated {date(p.holdDate)}. </>}Fund expenses are already reflected in historical performance. The calculator excludes investor taxes and brokerage costs. <a href={'https://stockanalysis.com/etf/'+key+'/'}>Source · Stock Analysis</a></p></section>
 }
 
 export function Fundamentals({profile:p,stocks}){
@@ -47,7 +47,7 @@ export function Fundamentals({profile:p,stocks}){
   <header className="fq-head">
    <h2 id="fq-title"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>{symbol} fundamentals</h2>
    <a href={issuer}>Fund website {external}</a>
-   <div className="fq-sub">{name}<span aria-hidden="true"> · </span><time dateTime="2026-12-24">Dec 24, 2026</time></div>
+   <div className="fq-sub">{name}<span aria-hidden="true"> · </span><time dateTime={p.valuationDate??"2026-12-24"}>{date(p.valuationDate??"2026-12-24")}</time></div>
   </header>
   <dl className="fq-stats">
    <div><dt>Index tracked</dt><dd>{sector}</dd></div>
@@ -87,7 +87,7 @@ export function Fundamentals({profile:p,stocks}){
     <span><strong>{expense(fee)} expense ratio</strong> on a constant {dollars(balance)} balance.</span>
   </div>
   <footer className="fq-notes">
-   <div>Holdings include separate share classes. {symbol==='SPY'&&<>State Street provides the expense ratio and forward P/E. The holdings count uses the December 23 Stock Analysis snapshot. </>}Fund expenses are already reflected in historical returns. The calculator excludes taxes and brokerage costs.</div>
+   <div>Holdings include separate share classes. {symbol==='SPY'&&<>State Street provides the expense ratio and forward P/E. The equity count includes separate share classes. Portfolio weights are dated {date(p.holdDate)}. </>}Fund expenses are already reflected in historical returns. The calculator excludes taxes and brokerage costs.</div>
    <a href={'https://stockanalysis.com/etf/'+key+'/'}>Source · Stock Analysis {external}</a>
   </footer>
  </section>

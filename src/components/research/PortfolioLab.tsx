@@ -1,3 +1,4 @@
+import {modelLimit,readSimulation,simulationUrl} from '../../pages/sectors/spy/scenarios'
 import {hasStudy} from '../../pages/sectors/study/registry'
 import {useEffect, useMemo, useState, type ComponentType, type ReactNode} from 'react'
 import { backtest, checkPlan, labDefaults, money, monthFactors, optimize, simulate, type Day, type Mix, type Plan } from '../../research/leveraged-etf/tqqqStrategies'
@@ -112,10 +113,27 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
   }
 
   function MonteCarlo({plan,active}:{plan:Plan,active:boolean}){
-    const [years,setYears]=useState<number>(Fan?10:simulation.years)
-    const [block,setBlock]=useState(simulation.block)
-    const [seed,setSeed]=useState(simulation.seed)
+    const spy=names[0]==='SPY'
+    const [initial]=useState(()=>spy&&typeof location!=='undefined'?readSimulation(location.search):null)
+    const [years,setYears]=useState<number>(initial?.years??(Fan?10:simulation.years))
+    const [block,setBlock]=useState(initial?.block??simulation.block)
+    const [seed,setSeed]=useState(initial?.seed??simulation.seed)
     const error=checkPlan(plan)
+    useEffect(()=>{
+      if(!spy||!active||error||location.hash!=='#spy-monte-carlo')return
+      const href=simulationUrl(location.href,plan,years,block,seed)
+      if(href!==location.href)window.history.replaceState(window.history.state,'',href)
+    },[active,spy,plan,years,block,seed,error])
+    useEffect(()=>{
+      if(!spy)return
+      const restore=()=>{
+        if(location.hash!=='#spy-monte-carlo')return
+        const saved=readSimulation(location.search)
+        setYears(saved.years);setBlock(saved.block);setSeed(saved.seed)
+      }
+      window.addEventListener('popstate',restore)
+      return ()=>window.removeEventListener('popstate',restore)
+    },[spy])
     const result=useMemo(()=>!active||error?null:simulate(months,plan,years,block,seed,simulation.count),[active,years,block,seed,plan,error])
     if(!active)return null
     return <>
@@ -126,11 +144,14 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
         <label>Sample blocks<select value={block} onChange={e=>setBlock(+e.target.value)}>
           {[1,3,6,12].map(b=><option key={b} value={b}>{b} {b===1?'month':'months'}</option>)}
         </select></label>
-        <button type="button" onClick={()=>setSeed(seed+1)}>Resample ↻</button>
+        <button type="button" onClick={()=>setSeed(seed===4294967295?1:seed+1)}>Resample ↻</button>
       </div>
       {!Fan&&<div className="tl-sub">{simulation.count.toLocaleString('en-US')} hypothetical paths · Shared history since {data.first_date.slice(0,4)}</div>}
       {result?<>
         {Fan?<>
+          {spy&&<div className="tl-sub" style={{fontSize:'0.94rem',lineHeight:1.48,marginBlock:'12px'}}>
+            <strong>{sampleNote}</strong> · {modelLimit} <a href="/data/spy-simulation.json">Inputs &amp; default results</a>
+          </div>}
           <Fan plan={plan} years={years} block={block} seed={seed} result={result}
             notes={settings(plan)+' | '+result.count+' paths | '+block+'-month blocks | seed '+seed+' | monthly total returns '+(sampleNote??'Jul 2006 to Nov 2026')}/>
           <Note>The median is the middle outcome across {result.count.toLocaleString('en-US')} simulations. The darkest band contains the middle 50% at each month. The full band contains the middle 80%. {sampleNote?'Sample period: '+sampleNote+'.':'These scenarios include the 2008 financial crisis in the sample.'} Actual results can fall outside both bands.</Note>
@@ -219,7 +240,13 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       }
     },[])
     const [fields,setFields]=useState(defaults)
-    const [mc,setMC]=useState({...defaults,deposit:'0',funds:['100','0','0']})
+    const [mc,setMC]=useState(()=>prefix==='#spy-'&&typeof location!=='undefined'?readSimulation(location.search).fields:{...defaults,deposit:'0',funds:['100','0','0']})
+    useEffect(()=>{
+      if(prefix!=='#spy-')return
+      const restore=()=>{if(location.hash==='#spy-monte-carlo')setMC(readSimulation(location.search).fields)}
+      window.addEventListener('popstate',restore)
+      return ()=>window.removeEventListener('popstate',restore)
+    },[prefix])
     const montePlan=useMemo(()=>planFrom(mc),[mc])
     const [range,setRange]=useState<Range>({from:labDefaults.from,to:data.through})
     const plan=useMemo(()=>planFrom(fields),[fields])
