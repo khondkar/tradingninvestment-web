@@ -28,7 +28,7 @@
     {
       "year": 2002,
       "price_return": -26.5768,
-      "total_return": -25.9878,
+      "total_return": -25.9877,
       "is_ytd": false,
       "data_through": "2002-12-31",
       "price_source": "Yahoo Finance GS Close",
@@ -58,7 +58,7 @@
     {
       "year": 2005,
       "price_return": 22.7509,
-      "total_return": 23.8828,
+      "total_return": 23.8827,
       "is_ytd": false,
       "data_through": "2005-12-30",
       "price_source": "Yahoo Finance GS Close",
@@ -68,7 +68,7 @@
     {
       "year": 2006,
       "price_return": 56.0958,
-      "total_return": 57.3932,
+      "total_return": 57.3933,
       "is_ytd": false,
       "data_through": "2006-12-29",
       "price_source": "Yahoo Finance GS Close",
@@ -78,7 +78,7 @@
     {
       "year": 2007,
       "price_return": 7.8756,
-      "total_return": 8.5921,
+      "total_return": 8.592,
       "is_ytd": false,
       "data_through": "2007-12-31",
       "price_source": "Yahoo Finance GS Close",
@@ -88,7 +88,7 @@
     {
       "year": 2008,
       "price_return": -60.758,
-      "total_return": -60.4189,
+      "total_return": -60.4188,
       "is_ytd": false,
       "data_through": "2008-12-31",
       "price_source": "Yahoo Finance GS Close",
@@ -98,7 +98,7 @@
     {
       "year": 2009,
       "price_return": 100.0711,
-      "total_return": 102.5484,
+      "total_return": 102.5485,
       "is_ytd": false,
       "data_through": "2009-12-31",
       "price_source": "Yahoo Finance GS Close",
@@ -108,7 +108,7 @@
     {
       "year": 2010,
       "price_return": -0.4027,
-      "total_return": 0.5424,
+      "total_return": 0.5423,
       "is_ytd": false,
       "data_through": "2010-12-31",
       "price_source": "Yahoo Finance GS Close",
@@ -188,7 +188,7 @@
     {
       "year": 2018,
       "price_return": -34.4285,
-      "total_return": -33.5253,
+      "total_return": -33.5252,
       "is_ytd": false,
       "data_through": "2018-12-31",
       "price_source": "Yahoo Finance GS Close",
@@ -267,10 +267,10 @@
     },
     {
       "year": 2026,
-      "price_return": -6.6325,
-      "total_return": -4.7046,
+      "price_return": -7.438,
+      "total_return": -5.5267,
       "is_ytd": true,
-      "data_through": "2026-12-21",
+      "data_through": "2026-12-29",
       "price_source": "Yahoo Finance GS Close",
       "total_return_source": "Yahoo Finance GS Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
@@ -282,7 +282,7 @@
       "partial": false,
       "date": "2000-12-29",
       "realPrice": 9.8175,
-      "real": 10.3756,
+      "real": 10.3755,
       "inflation": 3.3868
     },
     {
@@ -314,7 +314,7 @@
       "partial": false,
       "date": "2004-12-31",
       "realPrice": 2.0558,
-      "real": 3.1339,
+      "real": 3.134,
       "inflation": 3.2556
     },
     {
@@ -338,7 +338,7 @@
       "partial": false,
       "date": "2007-12-31",
       "realPrice": 3.6455,
-      "real": 4.3339,
+      "real": 4.3338,
       "inflation": 4.0813
     },
     {
@@ -354,7 +354,7 @@
       "partial": false,
       "date": "2009-12-31",
       "realPrice": 94.7707,
-      "real": 97.1824,
+      "real": 97.1825,
       "inflation": 2.7213
     },
     {
@@ -362,7 +362,7 @@
       "partial": false,
       "date": "2010-12-31",
       "realPrice": -1.8705,
-      "real": -0.9393,
+      "real": -0.9394,
       "inflation": 1.4957
     },
     {
@@ -378,7 +378,7 @@
       "partial": false,
       "date": "2012-12-31",
       "realPrice": 38.6455,
-      "real": 40.9383,
+      "real": 40.9382,
       "inflation": 1.741
     },
     {
@@ -386,7 +386,7 @@
       "partial": false,
       "date": "2013-12-31",
       "realPrice": 36.9061,
-      "real": 38.7105,
+      "real": 38.7106,
       "inflation": 1.5017
     },
     {

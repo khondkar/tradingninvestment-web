@@ -1,5 +1,6 @@
 export type Close = [day:string, price:number]
 export type QuoteSeries = {
+  recentBars?: Record<string,number[]>
   symbol:string, through:string, rows:Close[], open:number, high:number, low:number, volume:number
 }
 const loaders=import.meta.glob<QuoteSeries>('../../data/article-prices/*.json',{import:'default'})

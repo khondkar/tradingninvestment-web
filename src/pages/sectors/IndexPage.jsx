@@ -10,7 +10,7 @@ import {lazy,Suspense} from 'react'
 import '../../components/research/SpyHistory.css'
 import './IndexFund.css'
 import {indexQuote} from './indexQuote.mjs'
-import qqqQuote from '../../data/article-prices/QQQ.json'
+
 import {Fundamentals,Holdings} from './IndexPanels'
 import {CompareEmbed} from './CompareShare.jsx'
 import {Payouts} from './DowPanels'
@@ -110,7 +110,7 @@ const annualCsv=csv([['Year','Price %','Total %','Real total %','Through','Real 
 const config={symbol,shortName:symbol,slug,name,categories:['etf'],startYear,csvPath:annualCsv}
 const treasury=parseTreasury(data.rates)
 const [open,high,low]=data.ohlc.at(-1)
-const series=indexQuote({symbol,rows,through,open,high,low,volume},isSpy?null:qqqQuote)
+const series=indexQuote({symbol,rows,through,open,high,low,volume},null)
 const dollarPeak=Math.max(...fund.map(r=>r[2]))
 function Intro(){
  return <><ArticlePrice detailed series={series} symbol={symbol} showAll>

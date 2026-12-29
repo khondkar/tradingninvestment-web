@@ -1,3 +1,4 @@
+import {writeCalculatorData} from './calculators/data.mjs'
 import {indexFunds} from './sector-catalog.mjs'
 import {generateEmbeds} from './generate-chart-embeds.mjs'
 import fs from "node:fs"
@@ -187,6 +188,7 @@ if (!fs.existsSync(templatePath)) {
 
 const {
   annualPrerenderPages,
+  researchItems,
   loadQuoteSeries,
   annualDataLinks,
   dowFaq,
@@ -274,7 +276,7 @@ for (
 
   const { researchUpdated } = config.seo
   const articleModified = researchUpdated ?? page.assetAsOfDate
-  const dataModified = researchUpdated ? dataset.current_year.through_date : page.assetAsOfDate
+  const dataModified = dataset.current_year?.through_date ?? page.assetAsOfDate
   const linked = annualDataLinks(config, dataset.current_year.through_date)
   if (config.publicData) {
     // Validate an explicit public link before advertising a download to search engines.
@@ -827,3 +829,4 @@ fs.rmSync(
 )
 
 generateEmbeds(distDir)
+writeCalculatorData(annualPrerenderPages,distDir,rootDir,researchItems)

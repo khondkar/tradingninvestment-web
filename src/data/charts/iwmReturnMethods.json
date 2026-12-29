@@ -253,10 +253,10 @@
     },
     {
       "year": 2026,
-      "price_return": 12.1831,
-      "total_return": 12.9442,
+      "price_return": 8.2954,
+      "total_return": 9.4723,
       "is_ytd": true,
-      "data_through": "2026-10-20",
+      "data_through": "2026-12-29",
       "price_source": "Yahoo Finance IWM Close",
       "total_return_source": "Yahoo Finance IWM Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"

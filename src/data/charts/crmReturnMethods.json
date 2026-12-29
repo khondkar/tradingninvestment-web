@@ -217,10 +217,10 @@
     },
     {
       "year": 2026,
-      "price_return": -14.0085,
-      "total_return": -13.4189,
+      "price_return": -41.0026,
+      "total_return": -40.4309,
       "is_ytd": true,
-      "data_through": "2026-10-08",
+      "data_through": "2026-12-29",
       "price_source": "Yahoo Finance CRM Close",
       "total_return_source": "Yahoo Finance CRM Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
