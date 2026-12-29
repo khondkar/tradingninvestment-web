@@ -1,5 +1,7 @@
+import {EtfLink,EtfStudies,EtfDirectory,etfResearch} from "./spy/EtfStudies"
 import {hasStudy} from './study/registry'
-import {useState,useId} from 'react'
+import {StudyContext as GuideState} from './spy/context'
+import {useState,useId,useContext,useEffect} from 'react'
 import {bases,investmentOutcome,initialInvestment,comparisonMetrics} from './investment.mjs'
 import InvestmentShare from './InvestmentShare.jsx'
 import './investment.css'
@@ -27,8 +29,9 @@ export function PairedResults({metrics}){
  </div>
 }
 
-export function createInvestment({symbol,name,slug},history){
- const spyHistory=history[0].spyRates?history.map(row=>({...row,rates:row.spyRates})):null
+export function createInvestment({symbol,name,slug,benchmark='SPY'},history){
+ const peers=history.filter(r=>r.benchmarkRates||r.spyRates).map(row=>({...row,rates:row.benchmarkRates??row.spyRates}))
+ const spyHistory=peers.length?peers:null
  const years=[...history].reverse()
  const first=history[0].year,latest=history.at(-1).year
  const lastFull=history.findLast(r=>!r.partial).year
@@ -36,7 +39,11 @@ export function createInvestment({symbol,name,slug},history){
  const periods=[1,3,5,10,15,20,30,40,50].filter(n=>n<=lastFull-first+1)
  return function Investment({explore,spyFrom,embedded=false,method,onMethod}){
   const [{raw,start,end,basis:localBasis},change]=useState(()=>embedded?initialInvestment(history,location.search):initial)
-  const basis=method ? bases.findIndex(row=>row.id===method) : localBasis
+  const ctx=useContext(GuideState)
+   const sync=!embedded&&symbol==='SPY'&&ctx?.selection
+   useEffect(()=>{if(sync)change(p=>({...p,raw:String(sync.amount)}))},[sync?.amount])
+   useEffect(()=>{if(sync)change(p=>({...p,start:sync.start,end:sync.end}))},[sync?.start,sync?.end])
+   const basis=method ? bases.findIndex(row=>row.id===method) : localBasis
   const [editing,focus]=useState(false)
   const id=useId()
   const amount=parse(raw)
@@ -51,7 +58,13 @@ export function createInvestment({symbol,name,slug},history){
     explore(destination,{amount,begin:result.begin,through:result.through,partial:end>lastFull,basis:bases[basis].name})
    }
   })
-  const patch=values=>change(previous=>({...previous,...values}))
+  const patch=values=>{
+    change(previous=>({...previous,...values}))
+    if(!sync)return
+    const {raw,...dates}=values
+    if(raw!=null&&parse(raw)>=.01&&parse(raw)<=1e9)ctx.set({amount:parse(raw)})
+    if(dates.start&&dates.end&&dates.end<=lastFull)ctx.set({start:dates.start,end:dates.end})
+   }
   function chooseRange(value){
    if(value==='all')return patch({start:first,end:latest})
    const n=Number(value)
@@ -59,7 +72,7 @@ export function createInvestment({symbol,name,slug},history){
    patch({start:last-n+1,end:last})
   }
   const money=n=>amount%1||Math.abs(n)<100?exact.format(n):usd.format(n)
-  const metrics=spy?comparisonMetrics(symbol,result,spy,basis,money,percent):null
+  const metrics=spy?comparisonMetrics(symbol,result,spy,basis,money,percent,benchmark):null
   const basisNote=['Price only, excluding dividends','Dividends reinvested','Dividends reinvested, in '+(start-1)+' dollars'][basis]
   return <div className="tni-invest" role="region" aria-label={symbol+' historical investment calculator'}>
    <div className="ti-head">
@@ -67,7 +80,7 @@ export function createInvestment({symbol,name,slug},history){
      <svg width="19" height="22" viewBox="0 0 20 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><rect x="1" y="1" width="18" height="22" rx="3"/><path d="M5 6h10M5 11h1m4 0h.1m4 0h1M5 15h1m4 0h.1m4 0h1M5 19h1m4 0h5"/></svg>
      {symbol} investment calculator
     </div>
-    <div className="ti-basis" role="radiogroup" aria-label={hasStudy(symbol)&&!embedded?"Return type for the calculator, statistics, yearly chart and table":"Calculator return type"}>
+    <div className="ti-basis" role="radiogroup" aria-label={(symbol==='SPY'||hasStudy(symbol))&&!embedded?"Return type for the calculator, statistics, yearly chart and table":"Calculator return type"}>
      {bases.map(({id:key,name,detail},i)=><label key={key} title={detail}>
       <input type="radio" name={id+'-basis'} value={key} checked={basis===i} onChange={()=>onMethod?onMethod(key):patch({basis:i})}/>
       <span>{name}</span>
@@ -94,12 +107,13 @@ export function createInvestment({symbol,name,slug},history){
     <div><span>Return</span><strong data-loss={result.change<0}>{percent(result.change)}</strong></div>
     <div><span>Annualized</span><strong data-loss={result.annual<0}>{result.annual===null?'Under 1 year':percent(result.annual)}</strong></div>
    </div>}
+   {!metrics&&spyHistory&&<div className="ti-note">{benchmark} comparisons start in {spyHistory[0].year}, its first full calendar year.</div>}
    <div className="ti-note"><span>{date(result.begin)} – {date(result.through)}</span><span>{basisNote} · Before trading costs and taxes</span></div>
-   {!embedded&&<div className="ti-links">
-    {result.begin<spyFrom?<span>Daily risk and SPY tools start with {Number(spyFrom.slice(0,4))+1} returns.</span>:<a {...link('compare')}>Compare with SPY <span aria-hidden="true">→</span></a>}
+   {!embedded&&<div className="ti-links">{symbol==="SPY"&&<EtfLink ticker={benchmark}/>}
+    {result.begin<spyFrom?<span>Daily risk and {benchmark} tools start with {Number(spyFrom.slice(0,4))+1} returns.</span>:<a {...link('compare')}>Compare with {benchmark} <span aria-hidden="true">→</span></a>}
     {result.begin>=spyFrom&&<a {...link('risk')}>View investment risk <span aria-hidden="true">→</span></a>}
    </div>}
-   <InvestmentShare interactive={hasStudy(symbol)||['PG','AXP','MMM','QQQ','IWM'].includes(symbol)} {...{symbol,name,slug,embedded,history,amount,start,end,basis,result,basisNote,metrics,spyHistory}}
+   <InvestmentShare interactive={(symbol==='SPY'||hasStudy(symbol))||['PG','AXP','MMM','QQQ','IWM'].includes(symbol)} {...{benchmark,symbol,name,slug,embedded,history,amount,start,end,basis,result,basisNote,metrics,spyHistory}}
     amountText={money(amount)} balanceText={money(result.balance)} gainText={money(Math.abs(result.gain))}
     returnText={percent(result.change)} annualText={result.annual===null?'Under 1 year':percent(result.annual)}
     dates={date(result.begin)+' – '+date(result.through)}/>

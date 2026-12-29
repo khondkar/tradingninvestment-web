@@ -46,33 +46,37 @@ export function CompareShare({slug,amount,chosen,sample,palette,first,last,loss,
 
 async function loadComparison(data,signal){
  const q=new URLSearchParams(location.search)
- const chosen=(q.get('tickers')??data.profile.symbol+',SPY').split(',')
+ const {symbol,benchmark='SPY'}=data.profile
+ const chosen=(q.get('tickers')??[symbol,benchmark].join(',')).split(',')
  const amount=Number(q.get('amount')??10000)
  const loss=q.get('view')==='drawdown'
- if(!(amount>0&&Number.isFinite(amount))||chosen.length>7||chosen[0]!==data.profile.symbol||new Set(chosen).size!==chosen.length)throw Error()
- const included=[data.profile.symbol,'SPY',...data.profile.peers]
+ if(!(amount>0&&Number.isFinite(amount))||chosen.length>7||chosen[0]!==symbol||new Set(chosen).size!==chosen.length)throw Error()
+ const included=[symbol,benchmark,...data.profile.peers,...Object.keys(data.peerPrices?.levels??{})]
  if(chosen.some(t=>!included.includes(t)&&!library.includes(t)))throw Error()
  const levels=new Map()
  const index=chosen.some(t=>!included.includes(t))?await loadLibrary(signal):null
  await Promise.all(chosen.map(async t=>{
-  const prices=included.includes(t)?data[t].map(([day,,v])=>[day,v]):(await loadHistory(index,t,signal)).levels
+  const levelsForPeer=data.peerPrices?.levels[t]
+  const prices=levelsForPeer?data.peerPrices.calendar.map((day,i)=>[day,levelsForPeer[i]]):included.includes(t)?data[t].map(([day,,v])=>[day,v]):(await loadHistory(index,t,signal)).levels
   levels.set(t,new Map(prices))
  }))
- const calendar=data[data.profile.symbol].map(r=>r[0]).filter(d=>(!q.has('from')||d>=q.get('from'))&&(!q.has('to')||d<=q.get('to')))
+ const calendar=data[symbol].map(r=>r[0]).filter(d=>(!q.has('from')||d>=q.get('from'))&&(!q.has('to')||d<=q.get('to')))
  const {rows}=joinPrices(calendar,levels,chosen)
  if((q.has('from')&&q.get('from')!==rows[0].date)||(q.has('to')&&q.get('to')!==rows.at(-1).date))throw Error()
- return {chosen,rows,amount,loss}
+ return {chosen,rows,amount,loss,gap:q.get('view')==='gap',monthly:q.get('frequency')==='monthly',overlay:q.get('layout')==='lines'}
 }
 
-export function CompareEmbed({data,Curve}){
+export function CompareEmbed({data,Curve,StudyFrame}){
+ const {profile}=data
  const [settings,set]=useState(null),[failed,fail]=useState(false)
  useEffect(()=>{
   const c=new AbortController()
   loadComparison(data,c.signal).then(value=>{if(!c.signal.aborted)set(value)}).catch(()=>{if(!c.signal.aborted)fail(true)})
   return ()=>c.abort()
  },[data])
- if(failed)return <p role="alert">This comparison is unavailable. <a href={origin+'/'+data.profile.slug+'/#'+data.profile.key+'-compare'} target="_blank" rel="noopener">Open {data.profile.symbol} research</a></p>
+ if(failed)return <p role="alert">This comparison is unavailable. <a href={origin+'/'+profile.slug+'/#'+profile.key+'-compare'} target="_blank" rel="noopener">Open {profile.symbol} research</a></p>
  if(!settings)return <p role="status">Loading comparison…</p>
+ if(StudyFrame)return <StudyFrame {...settings}/>
  const {chosen,rows,amount,loss}=settings
  return <section className="ix-compare-frame">
   <h2>{titleFor(loss,amount)}</h2>

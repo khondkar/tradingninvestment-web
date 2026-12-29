@@ -100,7 +100,7 @@ export function AdjustedSection({ config, methods, study, method, downloads, chi
       that day, still below $247.92. The <a href="#gs-recovery">price alone</a> first cleared that peak
       on February 14, 2017, at $249.46.
     </p>}
-    <ReturnStatistics compact={hasStudy(config.symbol)&&!!downloads} method={method} rows={history} through={through} />
+    <ReturnStatistics compact={(config.symbol==='SPY'||hasStudy(config.symbol))&&!!downloads} method={method} rows={history} through={through} />
     <ReturnChart method={method} history={history} showYearOptions
       exportActions={exportTotal?(rows,limit)=><ChartEmbedAction asset={prefix} chart="dividends" png={{
         symbol:config.symbol,slug:config.slug,kind:'total',limits:[-limit,limit],

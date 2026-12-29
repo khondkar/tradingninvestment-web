@@ -1,6 +1,6 @@
 import {hasStudy} from './study/registry'
 const volumes=import.meta.glob<{default:unknown}>('./study/*-volume.json')
-const indexHistories=import.meta.glob<{default:unknown}>('./indexdata/qqq.json')
+const indexHistories=import.meta.glob<{default:unknown}>('./indexdata/{qqq,spy}.json')
 const stocks=import.meta.glob<{default:unknown}>('./dow/*.json')
 const histories=import.meta.glob<{default:unknown}>('./xl*.json')
 export async function loadSector(key:string) {

@@ -17,16 +17,18 @@ for(const publication of read(path+'index-funds.json')){
   assert.equal(data.profile.symbol,symbol)
   assert.equal(data.profile.slug,slug)
   data.profile.title=title
+  data.profile.updatedAt=publication.updatedAt??publication.publishedAt
   const {history}=data
   const expected=investmentOutcome(history,10000,2016,2025)[1].balance
   assert(description.includes('$'+Math.round(expected).toLocaleString('en-US')),symbol+' calculator and metadata must agree')
-  const spy=investmentOutcome(history.map(row=>({...row,rates:row.spyRates})),10000,2016,2025)[1].balance
-  assert(description.includes('$'+Math.round(spy).toLocaleString('en-US')), 'SPY calculator and metadata must agree')
-  assert(history.every(row=>row.spyRates.length===3&&row.spyRates.every(Number.isFinite)))
+  const comparison=history.filter(row=>row.benchmarkRates||row.spyRates).map(row=>({...row,rates:row.benchmarkRates??row.spyRates}))
+  const spy=investmentOutcome(comparison,10000,2016,2025)[1].balance
+  assert(description.includes('$'+Math.round(spy).toLocaleString('en-US')), 'Comparison calculator and metadata must agree')
+  assert(comparison.length===history.filter(row=>row.year>=(symbol==='SPY'?2000:history[0].year)).length&&comparison.every(row=>row.rates.length===3&&row.rates.every(Number.isFinite)))
   assert.equal(data[symbol].at(-1)[0],history.at(-1).through[1])
   for(const image of [data.image,data.charts.mc.src])assert(fs.existsSync('public'+image),image)
   write(key,data)
-  write('years/'+key,{symbol,slug,name:publication.name,history})
+  write('years/'+key,{symbol,slug,name:publication.name,benchmark:data.profile.benchmark,history})
 }
 const {pairedYears}=await import('../src/pages/sectors/pairedYears.mjs')
 const registered=read(path+'study/funds.json')

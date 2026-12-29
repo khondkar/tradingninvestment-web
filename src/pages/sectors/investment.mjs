@@ -62,8 +62,8 @@ export function investmentOutcome(history,amount,start,end){
 }
 
 // Each metric has its own scale. Both funds share zero, including in mixed-sign years.
-export function comparisonMetrics(symbol,result,spy,basis,money,percent){
- const funds=[{ticker:symbol,color:'#00715b',result},{ticker:'SPY',color:'#3769a5',result:spy}]
+export function comparisonMetrics(symbol,result,spy,basis,money,percent,peer='SPY'){
+ const funds=[{ticker:symbol,color:'#00715b',result},{ticker:peer,color:'#3769a5',result:spy}]
  return [
   ['balance',basis===2?'Real ending value':'Ending value',money],
   ['gain',result.gain<0||spy.gain<0?'Gain / loss':'Gain',money],

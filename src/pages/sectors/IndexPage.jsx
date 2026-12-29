@@ -1,8 +1,14 @@
+import ResearchTables from './spy/ResearchTables'
+import followup from './spy/positions.json'
+import {CrisisView} from './spy/SpyStudy';import {StudyContext as SharedSpy} from './spy/context'
+import {useContext as getStudyContext} from 'react';
 import {requestPage} from '../../components/home/homeLinks'
 import './dow.css'
 import {createInvestment} from './Investment.jsx'
-import {annualReturns,investmentOutcome} from './investment.mjs'
-import spyPrices from '../../data/charts/spyAnnualReturns.json'
+import {investmentOutcome} from './investment.mjs'
+import spyQuote from '../../data/article-prices/SPY.json'
+import {lazy,Suspense} from 'react'
+import '../../components/research/SpyHistory.css'
 import './IndexFund.css'
 import {indexQuote} from './indexQuote.mjs'
 import qqqQuote from '../../data/article-prices/QQQ.json'
@@ -47,6 +53,11 @@ import '../IndustryReturnsPage.css'
 import '../../components/research/TqqqSections.css'
 import '../../components/research/DowReturnSections.css'
 import '../xlf/xlf.css'
+import './SpyArticle.css'
+import CompareStudy from './spy/CompareStudy'
+import {PeerFrame} from './spy/PricePaths'
+import peerPrices from './spy/peerPrices.json'
+import SpyStudy,{ToolHeader} from './spy/SpyStudy'
 
 const stockLinks={
  QQQ:['qqq-returns','Nasdaq-100'],IWM:['iwm-returns','Russell 2000'],SPY:['spy-return-drawdown-recovery','S&P 500'],QQQM:['qqqm-stock','Nasdaq-100'],TQQQ:['tqqq-returns','Leveraged Nasdaq-100'],
@@ -59,8 +70,17 @@ const stockLinks={
  XLF:['xlf-stock-price-return-holdings-and-backtests','Financials'],
  ...Object.fromEntries([...publications,...dowStocks].map(p=>[p.symbol,[p.slug,p.name.split(' Select Sector')[0]]]))
 }
+const SpyRisk=lazy(()=>import('../../components/research/SpyRisk'))
+function LongHistory({view}){
+ const [open,set]=useState(false)
+ return <details className="tq-content ix-archive" onToggle={e=>set(e.currentTarget.open)}>
+  <summary>SPY history since 1993 · Dividends reinvested</summary>
+  {open&&<Suspense fallback={<p>Loading SPY history…</p>}><SpyRisk view={view}/></Suspense>}
+ </details>
+}
 export function makeStudy(data){
 const {symbol,key,source,peers,study,volume,name}=data.profile
+if(symbol==='SPY')data={...data,peerPrices,followup}
 const {slug,title,related}=data.profile
 const {charts:{mc,sample,checkpoints},image:crisisImage,imageAlt,cpi,current}=data
 const links=[...new Set([...related,'SPY','XLF','XLP'])].filter(t=>t!==symbol&&stockLinks[t])
@@ -69,7 +89,10 @@ const unit=study.lag===1?'day':'days'
 const {daily,shared,labels,keys}=sectorHistory(data)
 const Compare=makeCompare(data),useFundList=createFundList(data)
 const prices='https://finance.yahoo.com/quote/'+symbol+'/history/'
-const {SPY,stocks}=data
+const {stocks}=data
+const {benchmark:peer='SPY'}=data.profile
+const isSpy=symbol==='SPY'
+const paired=data.history.filter(r=>r.benchmarkRates||r.spyRates).map(r=>({year:r.year,price_return:(r.benchmarkRates??r.spyRates)[0],total_return:(r.benchmarkRates??r.spyRates)[1]}))
 const fund=data[symbol],{methods,real,history}=data,startYear=methods[0].year
 const windowYears=10
 const through=fund.at(-1)[0], fmt=(n,dp=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp})
@@ -77,18 +100,18 @@ const cash=(n,dp=0)=>'$'+fmt(n,dp), pct=n=>(n>0?'+':'')+fmt(n)+'%',days=(b,a)=>M
 const rows=fund.map(([d,c])=>[d,c])
 const rangeCsv='Date,Open,High,Low,Close\n'+fund.map(([d,c],i)=>[d,...data.ohlc[i],c].join(',')).join('\n')
 const {risk}=priceHistory(rangeCsv,{fullPrecision:true})
-const priceBenchmark={...spyPrices,current_year:{...spyPrices.current_year,return_pct:7.701786257366727,through_date:through}}
 const annual=arr=>{
  const data=arr.slice(0,-1).map(m=>({year:m.year,value:m.price_return}))
  const ranked=[...data].sort((a,b)=>a.value-b.value)
- return {data,current_year:{year:2026,return_pct:arr.at(-1).price_return,through_date:through},summary:{best_year:ranked.at(-1),worst_year:ranked[0],start_year:startYear,end_year:2025}}
+ return {data,current_year:{year:2026,return_pct:arr.at(-1).price_return,through_date:through},summary:{best_year:ranked.at(-1),worst_year:ranked[0],start_year:arr[0].year,end_year:data.at(-1).year}}
 }
+const priceBenchmark={...annual(paired),symbol:peer,ticker:peer}
 const csv=lines=>'data:text/csv;charset=utf-8,'+encodeURIComponent(lines.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'))
 const annualCsv=csv([['Year','Price %','Total %','Real total %','Through','Real through'],...methods.map((r,i)=>[r.year,r.price_return.toFixed(4),r.total_return.toFixed(4),real[i].real.toFixed(4),r.data_through,real[i].date])])
 const config={symbol,shortName:symbol,slug,name,categories:['etf'],startYear,csvPath:annualCsv}
 const treasury=parseTreasury(data.rates)
 const [open,high,low]=data.ohlc.at(-1)
-const series=indexQuote({symbol,rows,through,open,high,low,volume},qqqQuote)
+const series=indexQuote({symbol,rows,through,open,high,low,volume},isSpy?spyQuote:qqqQuote)
 const dollarPeak=Math.max(...fund.map(r=>r[2]))
 function Intro(){
  return <><ArticlePrice detailed series={series} symbol={symbol} showAll>
@@ -126,7 +149,7 @@ function Curve({records,keys,labels,loss=false,amount=10000}){
  <input type="range" min={0} max={records.length-1} value={idx} onChange={e=>pick(+e.target.value)} aria-label="Inspect date"/></div>
 }
 
-function Entry({active=true}){
+function Entry({active=true}){if(isSpy)return active?<CrisisView prices={fund}/>:null;
  const [entry,change]=useState(study.peak)
  const records=useMemo(()=>daily.filter(r=>r.date>=entry),[entry])
  if(!active)return null
@@ -150,12 +173,14 @@ function Entry({active=true}){
 }
 const sessions=portfolioDays(shared,keys,data.rates,'2026-12-24')
 function Fan(props){return <Chart {...props} profile={{symbol,sector:data.profile.sector,slug,mc,sample,labels}}/>}
-const Strategy=createPortfolioLab({Fan,sessions,indexSeries:{symbol,levels:fund.map(([date,,value])=>[date,value])},names:labels,History:Entry,sampleNote:sample,source:<>{symbol}, {peers[1]} and SPY use daily total returns on common sessions starting {date(shared[0].date)}.</>})
+const Strategy=createPortfolioLab({Fan,sessions,indexSeries:{symbol,levels:fund.map(([date,,value])=>[date,value])},names:labels,History:Entry,sampleNote:sample,source:<>{symbol}, {peers[1]} and {peer} use daily total returns on common sessions starting {date(shared[0].date)}.</>})
 function FromCalculator({period}){
  return <div className="ti-source"><span>{cash(period.amount,period.amount%1?2:0)} · {date(period.begin)} – {date(period.through)} · Total return, dividends reinvested</span><a href={period.back}>← Back to calculator</a></div>
 }
 function Metrics({period,list}){
- const [range,set]=useState('1Y')
+    const context=getStudyContext(SharedSpy)
+    const local=useState('1Y')
+    const [range,set]=context?.guideRange&&!period?[context.guideRange,context.setRange]:local
  const {rows,tickers}=list
  const lines=useMemo(()=>tickers.map((ticker,i)=>({ticker,color:palette[i],points:riskSeries(rows,ticker,treasury)})),[rows,tickers])
  const points=lines[0].points
@@ -169,12 +194,11 @@ function Metrics({period,list}){
   treasuryThrough={treasury.at(-1)[0]} source={<p>Daily adjusted closing prices include distributions. Risk comparisons use the same dates for all selected tickers.</p>} comparison={<a href={'#'+key+'-compare'}>Compare growth and drawdowns →</a>} note="Annualized measures use 252 trading days and three-month Treasury yields.">{period&&<FromCalculator period={period}/>}</MarketRiskPanel>
 }
 
-
-const firstComparison=startYear
+const firstComparison=paired[0].year
 const sorted=methods.filter(r=>r.year>=firstComparison&&!r.is_ytd)
 const end=sorted.reduce((v,r)=>v*(1+r.total_return/100),10000)
-const benchmark=annualReturns(SPY,firstComparison)
-const spyEnd=benchmark.slice(0,-1).reduce((v,r)=>v*(1+r.total_return/100),10000)
+const benchmark=paired
+const peerEnd=benchmark.slice(0,-1).reduce((v,r)=>v*(1+r.total_return/100),10000)
 const mix=sorted.map((r,i)=>r.total_return-benchmark[i].total_return)
 const wins=mix.filter(v=>v>0).length
 const windowWins=sorted.slice(windowYears-1).map((_,i)=>{
@@ -183,42 +207,51 @@ const windowWins=sorted.slice(windowYears-1).map((_,i)=>{
 })
 const maxGap=windowWins.filter(w=>w[1]>w[2]).length
 const chartRange=selectPairRange(shared,'5Y')
-const chartCompare={from:chartRange[0].date,...compareAssets(chartRange,[key,'spy',...peers.map(p=>p.toLowerCase())],chartRange[0].date,through,10000)}
-function Research({plain}){
- return <section className="tq-library analysis" id={key+'-recovery-study'}>
-  <div className="kicker">{symbol} / Recovery</div><h2>{symbol==='QQQ'?'How quickly did QQQ recover from the 2020 crash?':'How long did a buyer at IWM’s 2018 peak have to wait?'}</h2>
+const chartCompare={from:chartRange[0].date,...compareAssets(chartRange,[key,peer.toLowerCase(),...peers.map(p=>p.toLowerCase())],chartRange[0].date,through,10000)}
+function Research({plain,afterData}){
+ return <section className="tq-library analysis" id={isSpy?'spy-reference':key+'-recovery-study'}>
+  {!isSpy&&<>
+  <div className="kicker">{symbol} / Recovery</div><h2>How quickly did {symbol} recover from the {study.peak.slice(0,4)} crash?</h2>
   <p>At the {date(study.peak)} closing high, a $10,000 investment in {name} began a decline that took its value to <b>{cash(study.balance)}</b> by {date(study.low)}, including reinvested dividends. The investment needed a {fmt(100*(10000/study.balance-1),1)}% gain to break even.</p>
  <figure id={plain?key+'-drawdown':undefined}><img loading="lazy" src={crisisImage} width="1200" height="630" className="storyimage" alt={imageAlt}/>
  <figcaption id={plain?key+'-recovery':undefined}>{imageAlt}</figcaption></figure>
  <ChartEmbedAction asset={symbol} chart="study"/>
   <p>On {date(study.total)}, reinvesting distributions brought the position back to <strong>{cash(study.totalAtBreakEven)}</strong>. The original shares alone were worth {cash(study.priceBalance)}. The share price first regained its previous high on {date(study.price)}, {fmt(study.lag,0)} {unit} later.</p>
+  {isSpy&&<p>SPY regained its February 2020 high in <strong>{days(study.total,study.peak)} calendar days</strong> with dividends reinvested. The smaller decline that began on January 3, 2022 took <strong>{days(fund.find(r=>r[0]>'2022-01-03'&&r[2]>=fund.find(d=>d[0]==='2022-01-03')[2])[0],'2022-01-03')} days</strong> to recover. <a href="#spy-recovery">Explore SPY recoveries since 1993 →</a></p>}
   <p>This was the deepest completed decline from a total-return high in the daily sample starting in 2015 for which the share price also recovered on a later date. The price line excludes cash dividends. Both series use adjusted historical share units and omit taxes and trading costs.</p>
  <div className="xbuttons">{!plain&&<a className="xb" href={'#'+key+'-crisis-test'} onClick={()=>window.dispatchEvent(new Event('show-crisis'))}>Test your purchase date →</a>}<a download={symbol+'-recovery.png'} href={crisisImage}>Download chart ↓</a></div>
- <h2>How often did {symbol} beat SPY over {windowYears} years?</h2>
- <p>{symbol} beat SPY in {wins} of {sorted.length} complete calendar years from {firstComparison} through 2025. Across {windowYears}-year periods ending each December from {firstComparison+windowYears-1} through 2025, {symbol} finished ahead in <b>{maxGap} of {windowWins.length}</b>.</p>
- <p>With dividends reinvested, $10,000 at the end of {firstComparison-1} became <strong>{cash(end)} in {symbol}</strong> versus <strong>{cash(spyEnd)} in SPY</strong> at the end of 2025. In December {firstComparison-1} purchasing power, the {symbol} balance was worth {cash(end*cpi[(firstComparison-1)+'-12']/cpi['2025-12'])}.</p>
- <details><summary>See {windowWins.length===1?'the period':'all '+windowWins.length+' periods'}</summary><div className="tq-content tq-scroll"><table className="tq-table"><caption>Annualized total returns, measured at calendar year-end</caption><thead><tr><th>Years</th><th>{symbol}</th><th>SPY</th><th>Lead</th></tr></thead><tbody>{windowWins.map(([y,a,b])=><tr key={y}><th>{y}–{y+windowYears-1}</th><td>{pct(100*(a**(1/windowYears)-1))}</td><td>{pct(100*(b**(1/windowYears)-1))}</td><td>{fmt(100*(a**(1/windowYears)-b**(1/windowYears)))} pts</td></tr>)}</tbody></table></div></details>
-  <p>{windowWins.length>1?'Adjacent periods share '+(windowYears-1)+' years of returns.':'Only one complete decade is available. That result describes one investment period.'} The comparison starts with the first full calendar year shared by {symbol} and SPY.</p>
- <Reference {...{plain,methods,real,stocks,rows,data,date,compare:chartCompare,mc,checkpoints,sample}}/>
- <h2 id={slug+'-faq-heading'}>{symbol} questions and data</h2>
- <details><summary>How did $10,000 in {symbol} compare with SPY from 2016 to 2025?</summary>
-  <p>With dividends reinvested, $10,000 grew to {tenYearBalance('rates')} in {symbol} and {tenYearBalance('spyRates')} in SPY. The comparison uses closing values from December 31, 2015 through December 31, 2025, before taxes and trading costs. <a href={'#'+key+'-risk'}>Compare investment risk</a></p>
+ <h2>How often did {symbol} beat {peer} over {windowYears} years?</h2>
+ <p>{symbol} beat {peer} in {wins} of {sorted.length} complete calendar years from {firstComparison} through 2025. Across {windowYears}-year periods ending each December from {firstComparison+windowYears-1} through 2025, {symbol} finished ahead in <b>{maxGap} of {windowWins.length}</b>.</p>
+ <p>With dividends reinvested, $10,000 at the end of {firstComparison-1} became <strong>{cash(end)} in {symbol}</strong> versus <strong>{cash(peerEnd)} in {peer}</strong> at the end of 2025. In December {firstComparison-1} purchasing power, the {symbol} balance was worth {cash(end*cpi[(firstComparison-1)+'-12']/cpi['2025-12'])}.</p>
+ <details><summary>See {windowWins.length===1?'the period':'all '+windowWins.length+' periods'}</summary><div className="tq-content tq-scroll"><table className="tq-table"><caption>Annualized total returns, measured at calendar year-end</caption><thead><tr><th>Years</th><th>{symbol}</th><th>{peer}</th><th>Lead</th></tr></thead><tbody>{windowWins.map(([y,a,b])=><tr key={y}><th>{y}–{y+windowYears-1}</th><td>{pct(100*(a**(1/windowYears)-1))}</td><td>{pct(100*(b**(1/windowYears)-1))}</td><td>{fmt(100*(a**(1/windowYears)-b**(1/windowYears)))} pts</td></tr>)}</tbody></table></div></details>
+  <p>{windowWins.length>1?'Adjacent periods share '+(windowYears-1)+' years of returns.':'Only one complete decade is available. That result describes one investment period.'} The comparison starts with the first full calendar year shared by {symbol} and {peer}.</p>
+ </>}
+ <Reference {...{plain,methods,real,stocks,rows,data,date,compare:chartCompare,mc,checkpoints,sample}}>{isSpy&&<ResearchTables data={data}/>}</Reference>
+ {afterData}<h2 id={slug+'-faq-heading'}>{symbol} questions and data</h2>
+ <details><summary>How did $10,000 in {symbol} compare with {peer} from 2016 to 2025?</summary>
+  <p>With dividends reinvested, $10,000 grew to {tenYearBalance('rates')} in {symbol} and {tenYearBalance(isSpy?'benchmarkRates':'spyRates')} in {peer}. The comparison uses closing values from December 31, 2015 through December 31, 2025, before taxes and trading costs. <a href={'#'+key+'-risk'}>Compare investment risk</a></p>
  </details>
- <details><summary>How concentrated are {symbol}’s holdings?</summary><p>On {date(data.profile.holdDate)}, the top ten positions represented {fmt(stocks.slice(0,10).reduce((s,r)=>s+r.weight,0))}% of the fund. <a href={'#'+key+'-holdings'}>Check your investment in each holding →</a></p></details>
- <details><summary>Why do the risk and drawdown tabs give different losses?</summary><p>Risk uses reinvested distributions over your chosen interval. Drawdown follows split-adjusted prices from their prior closing highs, even when that high was before the selected chart window.</p></details>
- <details><summary>What does the investment calculator assume?</summary><p>The Return calculator starts at the closing price on the last trading day before your first year. Price excludes cash distributions, Total reinvests them and Real converts the reinvested balance to starting-year purchasing power. The SPY comparison and risk tools use total returns. The crisis test also shows what the original shares were worth without dividend cash. Both omit personal taxes and transaction costs.</p></details>
+ <details><summary>How concentrated are {symbol}’s holdings?</summary>
+  <p>On {date(data.profile.holdDate)}, the top ten positions represented {fmt(stocks.slice(0,10).reduce((s,r)=>s+r.weight,0))}% of the fund. <a href={'#'+key+'-holdings'}>Check your investment in each holding →</a></p>
+  {isSpy&&<figure>
+   <img loading="lazy" className="storyimage" width="1200" height="630" src="/images/social/spy-holdings.png" alt="SPY’s top ten holdings and the rest of the fund as portions of a $10,000 investment"/>
+   <figcaption><a download="SPY-Top-10-holdings.png" href="/images/social/spy-holdings.png">Download the holdings chart ↓</a></figcaption>
+  </figure>}
+ </details>
+ <details><summary>Why do the risk and drawdown tabs give different losses?</summary><p>Risk uses reinvested distributions over your chosen interval. {isSpy&&<>The historical panels since 1993 include reinvested dividends. </>}The main drawdown chart follows split-adjusted prices from their prior closing highs, even when that high was before the selected chart window.</p></details>
+ <details><summary>What does the investment calculator assume?</summary><p>The Return calculator starts at the closing price on the last trading day before your first year. Price excludes cash distributions, Total reinvests them and Real converts the reinvested balance to starting-year purchasing power. The {peer} comparison and risk tools use total returns. The crisis test also shows what the original shares were worth without dividend cash. Both omit personal taxes and transaction costs.</p></details>
  <details><summary>What period and data sources are used?</summary>
- <p>Daily {symbol} closes begin {date(fund[0][0])}. Full years start in {startYear}. The final 2026 period ends on December 23, except for real returns, which stop at November 30. Annual returns compare the final trading closes of successive years. Earlier calendar years through 2015 use TNI’s published annual return series. From 2016 we use daily closing and adjusted closing prices. Fund expenses are already reflected in performance.</p>
+ <p>Daily {symbol} closes in the trading tools begin {date(fund[0][0])}. Full years start in {startYear}. The final 2026 period ends on December 23, except for real returns, which stop at November 30. Annual returns compare the final trading closes of successive years. Earlier calendar years through 2015 use TNI’s published annual return series. From 2016 we use daily closing and adjusted closing prices. Fund expenses are already reflected in performance.</p>
   <p>Daily prices come from <a href={prices}>Yahoo Finance</a>, including the <a href="https://github.com/jiaren19/market-data/tree/c19e6875396284f60e4b46f85a9772eea94d6fcd">daily market data archive</a>. We checked the closing price against <a href={'https://stockanalysis.com/etf/'+key+'/history/'}>Stock Analysis</a>. Price history reflects vendor adjustments for corporate actions. Adjusted closes approximate total returns. Holdings are dated separately and change over time.</p>
  <p>Other sources include <a href="https://fred.stlouisfed.org/series/CPIAUCNS">CPI-U, unadjusted</a> and <a href="https://fred.stlouisfed.org/series/DGS3MO">three-month Treasury yields</a> via FRED. Past performance does not predict future results.</p></details>
-  <nav><a href={annualCsv} download={symbol+'-annual-returns.csv'}>Annual data ↓</a><a href={source}>{symbol} holdings ↗</a><a href="/spy-return-drawdown-recovery/">SPY research ↗</a><a href={'#'+key+'-return-measures'}>Back to tools ↑</a></nav>
+  <nav><a href={annualCsv} download={symbol+'-annual-returns.csv'}>Annual data ↓</a><a href={source}>{symbol} holdings ↗</a><a href={'/'+stockLinks[peer][0]+'/'}>{peer} research ↗</a><a href={'#'+key+'-return-measures'}>Back to tools ↑</a></nav>
  </section>
 }
 const common={prefix:key,name:symbol,shortName:symbol,risk,downloads:declineDownloads(symbol,slug),basis:<p>Daily split-adjusted price closes, excluding dividends. <a href={'#'+key+'-recovery-study'}>Compare the two recovery dates →</a></p>}
 const download=<div className="xbuttons"><a href={annualCsv} download={symbol+'-returns.csv'}>Download annual returns ↓</a></div>
 const Investment=createInvestment(data.profile,history)
 const tenYearBalance=rates=>cash(investmentOutcome(history.map(row=>({...row,rates:row[rates]})),10000,2016,2025)[1].balance)
-function Board(){
+function Board({studyView=false,details,plain}){
     function jump(event){
       if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.button!==0)return
       const link=event.target.closest('a[href^="#"]')
@@ -230,7 +263,7 @@ function Board(){
       if(hash!==link.hash||hash===location.hash){
         event.preventDefault()
         if(hash!==location.hash)location.hash=hash
-        else if(/^#qqq-(price-return|dividend-adjusted-return|inflation-adjusted-return|trading-lab|compare|drawdown|monte-carlo|custom-backtest)$/.test(hash))
+        else if(/^#(?:qqq|spy)-(price-return|dividend-adjusted-return|inflation-adjusted-return|trading-lab|compare|drawdown|monte-carlo|custom-backtest)$/.test(hash))
          board?.scrollIntoView({block:'start',behavior:'instant'})
         else document.getElementById(hash.slice(1))?.scrollIntoView({block:'start',behavior:'instant'})
       }
@@ -242,33 +275,40 @@ function Board(){
   ...selection,back:'#'+key+'-'+tab,visit:(previous[destination]?.visit||0)+1
  }}))
  const panels={
-  holdings:<Holdings stocks={stocks} profile={data.profile}/>,
+  holdings:isSpy?null:<Holdings stocks={stocks} profile={data.profile}/>,
   'price-return':<PriceReturns config={config} annual={annual(methods)} benchmark={priceBenchmark} methods={methods} downloads={null}/>,
   'dividend-adjusted-return':<AdjustedSection config={config} study={{real,risk}} methods={methods} method="total" downloads={download}/>,
   'inflation-adjusted-return':<AdjustedSection config={config} study={{real,risk}} methods={methods} method="real" downloads={download}/>,
   'strategy-lab':<Strategy/>,'trading-lab':<TradingLab planner={props=><Plan {...props} study={data.planner}/>} execution symbol={symbol} rows={rows} source={prices} rangeCsv={rangeCsv}/>,
-  compare:<Compare list={visits.compare&&!tools.custom?tools.risk:tools.compare} key={visits.compare?.visit} period={visits.compare} Curve={Curve} palette={palette} FromCalculator={FromCalculator}/>,risk:<Metrics list={tools.risk} key={visits.risk?.visit} period={visits.risk}/>,fundamentals:<Fundamentals profile={data.profile} stocks={stocks}/>,calculator:<PurchaseCalculator data={tools.risk.rows} keys={tools.risk.tickers} controls={<FundTickers list={tools.risk} palette={palette} label="Risk calculator"/>} renderResults={result=><PurchaseBars result={result} palette={palette}/>} link={'#'+key+'-compare'} action={'Compare '+symbol+' with peers →'}/>,
-  drawdown:<IndexDrawdown {...common}/>,recovery:<IndexRecovery {...common}/>
+  compare:studyView?<CompareStudy list={visits.compare&&!tools.custom?tools.risk:tools.compare} key={visits.compare?.visit} period={visits.compare} profile={data.profile}/>:<Compare list={visits.compare&&!tools.custom?tools.risk:tools.compare} key={visits.compare?.visit} period={visits.compare} Curve={Curve} palette={palette} FromCalculator={FromCalculator}/>,risk:<Metrics list={tools.risk} key={visits.risk?.visit} period={visits.risk}/>,fundamentals:<Fundamentals profile={data.profile} stocks={stocks}/>,calculator:<PurchaseCalculator data={tools.risk.rows} keys={tools.risk.tickers} controls={<FundTickers list={tools.risk} palette={palette} label="Risk calculator"/>} renderResults={result=><PurchaseBars result={result} palette={palette}/>} link={'#'+key+'-compare'} action={'Compare '+symbol+' with peers →'}/>,
+  drawdown:<>{isSpy&&<LongHistory view="drawdown"/>}<IndexDrawdown {...common}/></>,recovery:<>{isSpy&&<LongHistory view="recovery"/>}<IndexRecovery {...common}/></>
  }
- return <><div className="sf-next" onClick={jump}>
-    <div className="sf-inline"><a className="xstudy" href={'#'+key+'-recovery-study'}><strong>{study.peak.slice(0,4)} crash</strong> {symbol} recovered {fmt(study.lag,0)} {unit} sooner with dividends reinvested. <span>See chart →</span></a></div>
-
-   </div>
-
-    <aside className="sf-signup" aria-label="TNI research tools and free trial">
+ const signup=<aside className="sf-signup" aria-label="TNI research tools and free trial">
      <MarketTools detailed ticker={symbol}/>
      <div className="sf-trial">
       <a href={requestPage} target="_blank" rel="noopener" aria-label="Start a free 15-day Prediction Lab trial in a new tab">Start free trial <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></a>
       <span>15 days · No credit card</span>
      </div>
     </aside>
-    <ResearchBoard crashYear={study.peak.slice(0,4)} showHints Investment={(tab,onMethod)=><Investment method={tab} onMethod={onMethod} spyFrom={fund[0][0]} explore={(destination,selection)=>explore(tab,destination,selection)}/>} Menu={Menu} symbol={symbol} compare={['SPY',...peers].join(', ')} panels={panels} videoCount={0} videos={()=><Payouts fund dist={data.dist} profile={data.profile}/>}/>
+ if(studyView)return <SpyStudy tools={tools} clearPeriod={()=>remember({})} {...{data,series,details,signup}} price={<Intro/>}
+  board={!plain&&<ResearchBoard signup={signup} crashYear={study.peak.slice(0,4)} showHints
+    Investment={(tab,onMethod)=><Investment method={tab} onMethod={onMethod} spyFrom={fund[0][0]} explore={(destination,selection)=>explore(tab,destination,selection)}/>}
+    Menu={ToolHeader} symbol={symbol} compare={[peer,...peers].join(', ')} panels={panels} videoCount={0} videos={()=><Payouts fund dist={data.dist} profile={data.profile}/>}/>}
+  reference={<Research plain={plain}/>}
+  footer={<><RelatedResearch/><ResearchShareButtons title={title} symbol={symbol} researchType="annual"/><ArticleAuthorBio/></>}/>
+ return <><div className="sf-next" onClick={jump}>
+    <div className="sf-inline"><a className="xstudy" href={'#'+key+'-recovery-study'}><strong>{study.peak.slice(0,4)} crash</strong> {symbol} recovered {fmt(study.lag,0)} {unit} sooner with dividends reinvested. <span>See chart →</span></a></div>
+
+   </div>
+
+    {!isSpy&&signup}
+    <ResearchBoard signup={isSpy?signup:undefined} crashYear={study.peak.slice(0,4)} showHints Investment={(tab,onMethod)=><Investment method={tab} onMethod={onMethod} spyFrom={fund[0][0]} explore={(destination,selection)=>explore(tab,destination,selection)}/>} Menu={Menu} symbol={symbol} compare={[peer,...peers].join(', ')} panels={panels} videoCount={0} videos={()=><Payouts fund dist={data.dist} profile={data.profile}/>}/>
  </>
 }
 
 // Reuse the article charts in both new and previously published iframes.
 function embed(id){
- if(id==='compare')return <CompareEmbed data={data} Curve={Curve}/>
+ if(id==='compare')return <CompareEmbed data={data} Curve={Curve} StudyFrame={isSpy?PeerFrame:undefined}/>
  if(id==='annual')return <PriceReturns config={config} annual={annual(methods)} benchmark={priceBenchmark} methods={methods} downloads={null}/>
  const panel=id==='price'?<Intro/>:id==='dividends'?
    <AdjustedSection config={config} study={{real,risk}} methods={methods} method="total" downloads={null}/>:
@@ -277,14 +317,14 @@ function embed(id){
 }
 
 function RelatedResearch(){
- return <section className="tq-library" id="related-research" aria-label={'Related '+symbol+' research'}>
-   <h2 id={key+'-related-research-heading'}>Related ETFs, stocks and indexes</h2>
-   <div className="industry-links">
+ return <section className={isSpy?"tq-library nm-library":"tq-library"} id="related-research" aria-label={'Related '+symbol+' research'}>
+   <h2 id={key+'-related-research-heading'}>{isSpy?"Related research":"Related ETFs, stocks and indexes"}</h2>
+   <div className={isSpy?"nm-library-groups":"industry-links"}>
      <nav aria-label="Related stocks and sectors">
        <h3>Stocks and sectors</h3>
-       {links.map(ticker=>{const [path,label]=stockLinks[ticker];return <a key={ticker} href={'/'+path+'/'}>{ticker} · {label}</a>})}
+       {links.filter(t=>!isSpy||!["QQQ","IWM","QQQM","SPY","TQQQ","QLD"].includes(t)).map(ticker=>{const [path,label]=stockLinks[ticker];return <a key={ticker} href={'/'+path+'/'}>{ticker} · {label}</a>})}
      </nav>
-     <RelatedMarkets/>
+     <RelatedMarkets fromSpy={isSpy}/>
    </div>
  </section>
 }
@@ -293,21 +333,22 @@ function Page(){
  // The initial render keeps the tables, chart images and anchors available without JavaScript.
  const [plain,setPlain]=useState(true)
  useEffect(()=>setPlain(false),[])
- return <main className="tni-annual-page xlf-page dow-board ix-fund">
-  <div><article id="article">
-   <section className="sf-start">
-    <h1 className="tni-sp500-research-title">{title}</h1>
-
-    <details className="sf-facts">
-    <summary><span>{sectorName()}</span><span>{data.profile.count.toLocaleString('en-US')} holdings</span><b>Fund details</b></summary>
+ const details=<details className="sf-facts">
+    <summary><span>{sectorName()}</span><span>{data.profile.count.toLocaleString('en-US')} holdings</span>{isSpy&&<span className="fast-fee">{data.profile.fee}% fee</span>}<b>Fund details</b></summary>
     <div className="sf-facts-body">
      <strong>{name} · {data.profile.fee}% annual expense ratio</strong>
      <p><a href={data.profile.issuer}>{name}</a> tracks the {sectorName()} index. The annual return history starts in {startYear}. Daily prices and trading tools begin on {date(fund[0][0])}.</p>
-     <div className="xlf-dates">Research updated <time dateTime="2026-12-24">Dec 24, 2026</time> · Prices through <time dateTime={series.through}>{date(series.through)}</time>{series.through!==through&&<> · Returns and risk through <time dateTime={through}>{date(through)}</time></>} · Holdings as of {date(data.profile.holdDate)}</div>
+     <div className="xlf-dates">Research updated <time dateTime={data.profile.updatedAt}>{date(data.profile.updatedAt)}</time> · Prices through <time dateTime={series.through}>{date(series.through)}</time>{series.through!==through&&<> · Returns and risk through <time dateTime={through}>{date(through)}</time></>} · Holdings as of {date(data.profile.holdDate)}</div>
      <p className="xlf-author">Research &amp; Analysis by <a href="/about/#kamal-khondkar" rel="author">Kamal Khondkar</a> • Quantitative Researcher • TradingNInvestment</p>
      <p>Price returns exclude distributions. Tap or drag across the chart, or use the arrow keys, to inspect a close.</p>
     </div>
    </details>
+ if(isSpy)return <Board studyView details={details} plain={plain}/>
+ return <main className="tni-annual-page xlf-page dow-board ix-fund">
+  <div><article id="article">
+   <section className="sf-start">
+    <h1 className="tni-sp500-research-title">{title}</h1>{details}
+
     <div id="intro" className="tq-intro"><Intro/></div>
 
    </section>
@@ -320,6 +361,7 @@ function Page(){
     </nav>:<Board/>}
     <Research plain={plain}/>
     <RelatedResearch/>
+
     <ResearchShareButtons title={title} symbol={symbol} researchType="annual"/>
     <ArticleAuthorBio/>
    </div>

@@ -42,6 +42,7 @@ export default defineConfig({
       xlvInvestment: 'embed/xlv-stock-price-return-holdings-and-backtests/investment/index.html',
       xliInvestment: 'embed/xli-stock-price-return-holdings-and-backtests/investment/index.html',
       qqqInvestment: 'embed/qqq-returns/investment/index.html',
+      spyInvestment: 'embed/spy-return-drawdown-recovery/investment/index.html',
       pgInvestment: 'embed/pg-stock-price-returns-risk-backtests/investment/index.html',
       axpInvestment: 'embed/axp-stock-price-returns-risk-backtests/investment/index.html',
       mmmInvestment: 'embed/mmm-stock-price-returns-risk-backtests/investment/index.html',

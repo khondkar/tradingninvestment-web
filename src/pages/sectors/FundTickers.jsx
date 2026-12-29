@@ -1,3 +1,4 @@
+import {EtfLink,EtfStudies,EtfDirectory,etfResearch} from "./spy/EtfStudies"
 import './fundTools.css'
 import {useMemo,useState,useId,useRef} from 'react'
 import {loadLibrary,loadHistory} from '../../research/portfolioArchive'
@@ -25,12 +26,16 @@ export function joinPrices(calendar,levels,tickers){
 // Keep the article's own prices, and load only the individual histories readers add.
 export function createFundList(data){
  const {symbol,peers}=data.profile
- const pair=[symbol,'SPY'],defaults=[...pair,...peers]
+ const pair=[symbol,data.profile.benchmark??'SPY'],defaults=[...pair,...peers]
  const levels=new Map(defaults.map(t=>[t,new Map(data[t].map(([day,,p])=>[day,p]))]))
  const calendar=data[symbol].map(r=>r[0])
- const base=[...new Set([...defaults,...library])].sort((a,b)=>order(a)-order(b)||a.localeCompare(b))
+ const extra=data.peerPrices
+ if(extra)for(const [t,values] of Object.entries(extra.levels)){
+  levels.set(t,new Map(extra.calendar.map((day,i)=>[day,values[i]])))
+ }
+ const base=[...new Set([...defaults,...levels.keys(),...library])].sort((a,b)=>order(a)-order(b)||a.localeCompare(b))
  const join=tickers=>joinPrices(calendar,levels,tickers)
- const normal=join(defaults),basic=join(pair)
+ const normal=join(extra?['SPY','VOO','IVV','SPYM']:defaults),basic=join(pair)
  return function useFundList(){
   const [standard,setStandard]=useState(null)
   const [custom,setCustom]=useState(null)
@@ -42,7 +47,7 @@ export function createFundList(data){
   const loading=useRef(false)
   async function change(next,file){
    if(loading.current)return false
-   if(next.length>limit||next[0]!==symbol||(editing&&next[1]!=='SPY')||new Set(next).size!==next.length)throw Error('Choose different tickers within the comparison limit.')
+   if(next.length>limit||next[0]!==symbol||(editing&&next[1]!==pair[1])||new Set(next).size!==next.length)throw Error('Choose different tickers within the comparison limit.')
    loading.current=true
    try{
     const target=next.find(t=>!levels.has(t))
@@ -77,13 +82,17 @@ export function createFundList(data){
    }finally{setPending('');loading.current=false}
   }
   const reset=()=>{setCustom(null);setStandard(null);setEditing(false)}
-  const shared={change,available,pending,reset,last:calendar.at(-1),editing,setEditing,limit,publicTickers:base}
+  function applyGroup(keys){
+   if(loading.current||keys[0]!==symbol||keys.length>5||!keys.every(t=>levels.has(t)))return
+   setStandard(join(keys));setEditing(false)
+  }
+  const shared={applyGroup,change,available,pending,reset,last:calendar.at(-1),editing,setEditing,limit,publicTickers:base,pair}
   return {compare:{...shared,...(selection||normal)},risk:{...shared,...(selection||basic)},custom:!!selection}
  }
 }
 
 export function FundTickers({list,palette,label,onReset}){
- const {tickers,rows,change,available,pending,reset,last,editing,setEditing,limit}=list
+ const {pair,tickers,rows,change,available,pending,reset,last,editing,setEditing,limit}=list
  const [input,write]=useState(''),[error,warn]=useState(''),[open,show]=useState(false),[highlight,point]=useState(-1)
  const id=useId(),field=useRef(null)
  const term=input.trim().toUpperCase()
@@ -124,7 +133,7 @@ export function FundTickers({list,palette,label,onReset}){
      Custom
     </button>
    </div>
-   <span>{editing?tickers[0]+' and SPY stay on the chart.':'Choose Custom to add up to 5 stocks or ETFs to '+tickers[0]+' and SPY.'}</span>
+   <span>{editing?pair.join(' and ')+' stay on the chart.':'Choose Custom to add up to 5 stocks or ETFs to '+pair.join(' and ')+'.'}</span>
   </div>}
   <div className="ix-line">
    <div className="ix-chips">
@@ -152,7 +161,7 @@ export function FundTickers({list,palette,label,onReset}){
   <div className="ix-status" role="status">{pending?'Loading '+pending+'…':(editing?(tickers.length-2)+' of '+extraLimit+' added':tickers.length+' of '+limit+' tickers')+(full?' · Replace or remove a ticker to add another.':' · Shared across Compare and Risk')}
    {rows.at(-1).date!==last&&<> · Latest shared close {date(rows.at(-1).date)}</>}
   </div>
-  {!full&&custom&&!matches.length&&<div className="ix-import">{term} isn’t in the library. Add a CSV with the header <b>Date,{term}</b> and daily adjusted closes. Your file stays in this tab.
+  {tickers[0]==="SPY"&&label!=="Compare"&&<EtfStudies tickers={tickers}/>}{!full&&custom&&!matches.length&&<div className="ix-import">{term} isn’t in the library. Add a CSV with the header <b>Date,{term}</b> and daily adjusted closes. Your file stays in this tab.
    <input aria-label={'Load '+term+' CSV'} type="file" accept=".csv,text/csv" disabled={!!pending} onChange={e=>{const file=e.target.files?.[0];if(file)update([...tickers,term],file);e.target.value=''}}/>
   </div>}
   {error&&<div role="alert" className="ix-error">{error}</div>}

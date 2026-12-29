@@ -220,5 +220,11 @@
     "homepagePlacement": "regular",
     "image": "/images/social/meta-study-og.png",
     "socialImageAlt": "A $10,000 investment in Meta at the September 7, 2021 close fell to $2,326 on November 3, 2022. It reached $10,033 on January 19, 2024, the first close above the previous high."
+  },
+  "/spy-return-drawdown-recovery/": {
+    "homepagePlacement": "regular",
+    "image": "/images/social/spy-holdings.png",
+    "socialImage": "/images/social/spy-holdings.png",
+    "socialImageAlt": "Inside SPY. The dotted ring shows how much of a $10,000 investment is in the ten largest holdings and how much is in the rest of the fund."
   }
 }

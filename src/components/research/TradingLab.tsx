@@ -233,6 +233,8 @@ export default function TradingLab({symbol,rows,source,rangeCsv,indexName,execut
   const [planning,showPlan]=useState(true)
   const [fields,edit]=useState<unknown>(null)
   const [simulation,setSimulation]=useState(false)
+     function selectView(id:string){if(symbol==='SPY')location.hash='#spy-'+id}
+     function selectResults(mc:boolean,kind=strategy){selectView(mc?'trade-simulation':kind==='cup'?'cup-handle':'crossovers')}
   const [trades,setTrades]=useState(10)
   const [mode,setMode]=useState<Stop['type']|'none'>('none')
   const [distance,setDistance]=useState(5)
@@ -251,7 +253,7 @@ export default function TradingLab({symbol,rows,source,rangeCsv,indexName,execut
   const [index,setIndex]=useState(0)
 useEffect(()=>{
 function direct(){
-   if(!hasStudy(symbol))return
+   if(symbol!=='SPY'&&!hasStudy(symbol))return
 const key=location.hash.replace('#'+symbol.toLowerCase()+'-','')
 if(!['trade-plan','crossovers','cup-handle','trade-simulation'].includes(key))return
 showPlan(key==='trade-plan')
@@ -320,7 +322,7 @@ return ()=>window.removeEventListener('hashchange',direct)
   const stake=valid?capital.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0}):'Edit position'
   const stopLabel=withStop?(mode==='atr'?multiple+'× ATR':distance+'%')+' stop':'No stop'
   const targetLabel=withTarget?invalidTarget?'Edit target':(targetMode==='price'?formatPrice(targetValue):targetMode==='atr'?targetMultiple+'× ATR':targetPercent+'%')+' target':'No target'
-  if(planning && planner && execution && ranges)return planner({rows,ranges,symbol,fields,edit,switchView:mc=>{setSimulation(mc);showPlan(false)}})
+  if(planning && planner && execution && ranges)return planner({rows,ranges,symbol,fields,edit,switchView:mc=>{setSimulation(mc);showPlan(false);selectResults(mc)}})
   return <div className={planner?"tni-trade-lab td-backtest":"tni-trade-lab"} ref={root}
     data-strategy={cup?'Cup with handle':fast+' / '+slow+' SMA '+name}>
     <div className="tni-trade-header">
@@ -338,7 +340,7 @@ return ()=>window.removeEventListener('hashchange',direct)
     <div className="tni-trade-setup">
       <label className="tni-trade-strategy">
         <span>Strategy</span>
-        <select value={strategy} onChange={e=>{setStrategy(e.currentTarget.value as StrategyId);setIndex(0)}}>
+        <select value={strategy} onChange={e=>{setStrategy(e.currentTarget.value as StrategyId);setIndex(0);selectResults(simulation,e.currentTarget.value as StrategyId)}}>
           {strategies.map(({id,label,compact})=><option key={id} value={id}>{wide?compact:label}</option>)}
         </select>
         <Icon name="down"/>
@@ -400,9 +402,9 @@ return ()=>window.removeEventListener('hashchange',direct)
       {targetMode==='price'&&<div className="tni-trade-notice">Fixed target {formatPrice(targetValue)} {indexName?'points':'per share'}. Skipped {skipped} {skipped===1?'entry':'entries'} at or above it.</div>}
       {ambiguous>0&&<div className="tni-trade-notice">Both levels touched in {ambiguous} {ambiguous===1?'case':'cases'} with unknown order. Stop counted first.</div>}
       <div className="tni-trade-views" role="group" aria-label="Trading Lab results">
-        {planner&&<button onClick={()=>showPlan(true)} aria-pressed={false}><Icon name="candles"/>Trade plan</button>}
-        <button aria-pressed={!simulation} onClick={()=>setSimulation(false)}><Icon name="history"/>Historical results</button>
-        <button aria-pressed={simulation} onClick={()=>setSimulation(true)}><Icon name="simulation"/>Monte Carlo</button>
+        {planner&&<button onClick={()=>{showPlan(true);selectView("trade-plan")}} aria-pressed={false}><Icon name="candles"/>Trade plan</button>}
+        <button aria-pressed={!simulation} onClick={()=>{setSimulation(false);selectResults(false)}}><Icon name="history"/>Historical results</button>
+        <button aria-pressed={simulation} onClick={()=>{setSimulation(true);selectResults(true)}}><Icon name="simulation"/>Monte Carlo</button>
         <span>{pending?pending+' pending · ':''}{rows[eligible]&&'Since '+day(rows[eligible][0])}</span>
       </div>
       {simulation?<TradeSimulation slippageBps={slippageBps} returns={study.returns} trades={trades} setTrades={setTrades} capital={valid?capital:null}/>:<>
