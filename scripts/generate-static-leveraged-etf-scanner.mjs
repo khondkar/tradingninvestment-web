@@ -14,9 +14,9 @@ const dist = path.join(root, 'dist')
 const articlePath = '/research/scanners/leveraged-etf/'
 
 const origin = 'https://tradingninvestment.com'
-const title = "Free Leveraged ETF Scanner | 2x, 3x & Inverse ETFs | TNI"
+const title = 'Leveraged ETF List & Scanner | 2x, 3x & Inverse ETFs | TNI'
 
-const description = "Compare leveraged and inverse ETFs, including TQQQ and SOXL. Explore available fees, volume and historical returns. Free access, no sign-up required."
+const description = 'Search the global leveraged ETF list by ticker, market or target. Compare 2x, 3x and inverse ETFs, explore European ETPs separately and download a filtered CSV.'
 
 const escapeHtml = (value) =>
   String(value)
@@ -53,6 +53,12 @@ const markup = renderToString(
 )
 
 if (
+  !markup.includes('id="etf-list"') ||
+  !markup.includes('id="etp-list"') ||
+  !markup.includes('id="hk-list"') ||
+  !markup.includes('IE00B4QNJJ23') ||
+  !markup.includes('5SPY') ||
+  (markup.match(/<h1[ >]/g) ?? []).length !== 1 ||
   !markup.includes('href="#entry-test"') ||
   !markup.includes('href="/qqq-qld-tqqq-monthly-vs-dip-vs-200-day-sma/"') ||
   !markup.includes('tni-les-guide-toggle') ||
@@ -82,15 +88,29 @@ const scannerSchema = {
       mainEntity: { '@id': canonical + '#application' }
     },
     {
+      '@type': 'ItemList',
+      '@id': canonical + '#directory',
+      name: 'Leveraged ETF and ETP lists',
+      isPartOf: { '@id': canonical + '#webpage' },
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Leveraged and inverse ETF list', url: canonical + '#etf-list' },
+        { '@type': 'ListItem', position: 2, name: 'Other leveraged and inverse ETPs', url: canonical + '#etp-list' },
+        { '@type': 'ListItem', position: 3, name: 'Hong Kong leveraged and inverse products', url: canonical + '#hk-list' }
+      ]
+    },
+    {
       '@type': 'WebApplication',
       '@id': canonical + '#application',
-      name: 'TNI Leveraged ETF Scanner',
+      name: 'TNI Leveraged ETF List and Scanner',
       url: canonical,
       description,
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'Web',
       isAccessibleForFree: true,
       featureList: [
+        'Browse the ETF list by market and other ETPs by issuer',
+        'Search by ISIN and international ticker symbols',
+        'Download the filtered list as CSV',
         'Search leveraged and inverse ETF candidates',
         'Filter by direction, leverage and asset class',
         'Sort ETF directory and research coverage',
@@ -165,7 +185,7 @@ let html = template
   )
   .replace(
     '<div id="root"></div>',
-    `<div id="root">${markup}</div>`
+    () => `<div id="root">${markup}</div>`
   )
   .replace(
     '</head>',

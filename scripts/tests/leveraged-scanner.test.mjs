@@ -131,6 +131,26 @@ test('Search, minimums, dates, sorting and CSV respect the same filters',()=>{
   assert.ok(csv.includes('https://tradingninvestment.com/tqqq-returns/'))
   assert.ok(csv.includes('https://www.proshares.com/'))
 })
+test('The HTML directory separates ETFs, other ETPs and Hong Kong products before JavaScript',async()=>{
+  const {default:Scanner}=await vite.ssrLoadModule('/src/pages/LeveragedEtfScannerPage.tsx')
+  const {funds}=await vite.ssrLoadModule('/src/pages/etf-directory/directory.mjs')
+  const page=renderToStaticMarkup(React.createElement(Scanner))
+  assert.equal(page.match(/<h1[ >]/g)?.length,1)
+  for(const [id,n] of [['etf-list',1116],['etp-list',214],['hk-list',38]]){
+    const section=page.split('id="'+id+'"')[1].split('</section>')[0]
+    assert.equal(section.match(/<th scope="row">/g)?.length,n,id)
+  }
+  const additions=funds.filter(row=>row.candidate)
+  assert.equal(additions.length,227)
+  assert.equal(new Set(additions.map(row=>row.isin)).size,227)
+  assert.equal(additions.flatMap(row=>row.lines).length,799)
+  for(const f of additions){
+    assert.ok(page.includes(f.isin))
+    assert.equal(f.price,null)
+    assert.equal(f.change,null)
+    assert.equal(f.spark,'')
+  }
+})
 test('Both ETF routes expose the original article, scanner and strategy test before hydration',async()=>{
   const {default:Scanner}=await vite.ssrLoadModule('/src/pages/LeveragedEtfScannerPage.tsx')
   const {default:Research}=await vite.ssrLoadModule('/src/components/research/ResearchExperience.tsx')

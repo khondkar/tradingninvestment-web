@@ -1,0 +1,285 @@
+@font-face{font-family:ETF0;src:url('/fonts/home/instrument-sans.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:ETF1;src:url('/fonts/home/bricolage-grotesque.woff2') format('woff2');font-weight:400 800;font-display:swap}
+#tni-fund-study{color-scheme:light}
+#tni-fund-study .etfApp .allmarket,#tni-fund-study .etfApp .dirpick,#tni-fund-study .etfApp .sortpick{display:none}
+#tni-fund-study .etfApp{
+ --ink:#0a2034;--mid:#42596c;--teal:#006a5c;--deep:#00594e;--line:#d5e2e8;--fog:#f3f7f8;--tint:#e6f5f1;--curve:18px;--headscale:1;
+ color:var(--ink);background:#fff;max-width:1232px;margin:0 auto;container:explorer / inline-size;
+ font:500 15px/1.36 ETF0,"Segoe UI",sans-serif;letter-spacing:-.012em;text-align:left;padding:0 2.5% 16px;
+ -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
+}
+#tni-fund-study .etfApp *{box-sizing:border-box}
+#tni-fund-study .etfApp [hidden]{display:none!important}
+#tni-fund-study .etfApp :is(h1,h2,h3,p,nav,header,footer){padding:0;margin:0;background:none;border:0;color:inherit;box-shadow:none}
+#tni-fund-study .etfApp :is(button,input,select){appearance:none;-webkit-appearance:none;font:inherit;font-variant-numeric:inherit;letter-spacing:inherit;color:inherit;min-width:0;border:0;border-radius:0;margin:0;box-shadow:none;line-height:1.25;height:auto;width:auto;min-height:0;background:none;padding:0}
+#tni-fund-study .etfApp :is(button,select){font-weight:650;cursor:pointer;touch-action:manipulation}
+#tni-fund-study .etfApp button:disabled{opacity:.45;cursor:default}
+#tni-fund-study .etfApp :is(input,select,button,a):focus-visible{outline:2px solid #197ead;outline-offset:2px}
+#tni-fund-study .etfApp a{color:var(--teal);font-weight:700;text-decoration:none}
+#tni-fund-study .etfApp a:hover{text-decoration:underline}
+#tni-fund-study .etfApp select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath stroke='%230f384d' stroke-width='1.6' fill='none' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") right 12px center/11px no-repeat;border:1px solid #cbdce4;border-radius:10px;padding:9px 31px 9px 12px;font-size:14px;color:var(--ink);max-width:100%;min-height:40px}
+#tni-fund-study .etfApp .ic{width:18px;height:18px;display:inline-block;vertical-align:middle;flex-shrink:0}
+#tni-fund-study .etfApp .gain{color:#007459}
+#tni-fund-study .etfApp .loss{color:#b92849}
+#tni-fund-study .etfApp .inv{color:#58489d;background:#f1effd}
+#tni-fund-study .etfApp .long{color:#006456;background:var(--tint)}
+#tni-fund-study .etfApp .alt{color:var(--mid);background:#f1f4f6}
+#tni-fund-study .etfApp nav{display:flex;gap:26px;align-items:center;font-size:14px}
+#tni-fund-study .etfApp .minor{display:flex;align-items:center;gap:6px;color:var(--mid);min-height:44px}
+#tni-fund-study .etfApp .coverage{padding:16px 20px;background:var(--fog);font-size:14px;border-radius:0 0 14px 14px}
+#tni-fund-study .etfApp .coverage p{margin-top:6px;max-width:90ch}
+#tni-fund-study .etfApp .coverage button{float:right;width:36px;height:36px}
+#tni-fund-study .etfApp h1,#tni-fund-study .etfApp h2{font:775 calc(clamp(32px,4.45cqw,49px)*var(--headscale))/1.07 ETF1,"Segoe UI",sans-serif;letter-spacing:-.051em}
+#tni-fund-study .etfApp h2{font-size:calc(clamp(28px,3.55cqw,42px)*var(--headscale));letter-spacing:-.045em}
+#tni-fund-study .etfApp em{font-style:normal;color:var(--teal)}
+#tni-fund-study .etfApp .asof{text-align:right;font-size:14px;line-height:1.55;color:var(--mid)}
+#tni-fund-study .etfApp .asof b{display:block;font-weight:650;color:var(--teal)}
+#tni-fund-study .etfApp .controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;margin-bottom:16px}
+#tni-fund-study .etfApp .region,#tni-fund-study .etfApp .dirtabs{display:flex;align-items:stretch;gap:2px;border-radius:13px;background:#edf3f4;padding:4px}
+#tni-fund-study .etfApp .region button,#tni-fund-study .etfApp .dirtabs button{border-radius:10px;padding:0 16px;min-height:39px;white-space:nowrap;font-size:15px}
+#tni-fund-study .etfApp .region button span{font-size:12px;color:var(--mid);margin-left:3px}
+#tni-fund-study .etfApp .region button[aria-pressed=true],#tni-fund-study .etfApp .pins button[data-action=compare]{color:white;background:var(--deep);box-shadow:0 2px 5px #013e3316}
+#tni-fund-study .etfApp .region button[aria-pressed=true] span{color:#d5fbf0}
+#tni-fund-study .etfApp .find,#tni-fund-study .etfApp .filters{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 15px;border:1px solid #c6d8e0;border-radius:12px}
+#tni-fund-study .etfApp .find input{flex:1;width:100%;font-size:16px;outline:0}
+#tni-fund-study .etfApp .find input::-webkit-search-cancel-button{display:none}
+#tni-fund-study .etfApp .find:focus-within{border-color:#007666;box-shadow:0 0 0 3px #00766612}
+#tni-fund-study .etfApp .find input::placeholder{color:#51687b;opacity:1}
+#tni-fund-study .etfApp .find button{min-width:32px;min-height:42px}
+#tni-fund-study .etfApp .find svg{color:var(--mid);width:21px;height:21px}
+#tni-fund-study .etfApp .filters[aria-expanded=true]{background:var(--tint);color:var(--deep);border-color:var(--teal)}
+#tni-fund-study .etfApp .moreFilters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:end;gap:12px;font-size:13px;background:var(--fog);padding:14px 16px;border-radius:14px;margin:0 0 14px}
+#tni-fund-study .etfApp .moreFilters label{font-weight:650;color:var(--mid)}
+#tni-fund-study .etfApp .moreFilters select{width:100%;margin-top:5px}
+#tni-fund-study .etfApp .moreFilters button{padding:12px;color:var(--teal)}
+#tni-fund-study .etfApp .hero{background:#fff;min-height:340px;border:1px solid var(--line);border-radius:var(--curve);box-shadow:0 9px 32px #193c5208;padding:17px clamp(20px,3cqw,36px);margin:0 0 13px}
+#tni-fund-study .etfApp .atlas{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:3.5%;padding-left:2.5%}
+#tni-fund-study .etfApp .radial{display:grid;justify-items:center;gap:12px;padding-right:7%;border-right:1px solid var(--line)}
+#tni-fund-study .etfApp .wheel{position:relative;width:100%;max-width:276px;container:wheel / inline-size}
+#tni-fund-study .etfApp .dots{display:block;width:100%;aspect-ratio:1}
+#tni-fund-study .etfApp .dots g{transition:opacity .15s;cursor:pointer}
+#tni-fund-study .etfApp .dots g.mutedDot{opacity:.17}
+#tni-fund-study .etfApp .center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font-weight:700;pointer-events:none;line-height:1.3;text-align:center}
+#tni-fund-study .etfApp .center small{max-width:45%;font-size:5.5cqw;font-weight:670;color:var(--mid)}
+#tni-fund-study .etfApp .center b{font:780 19.5cqw/1.03 ETF1,sans-serif;letter-spacing:-.055em}
+#tni-fund-study .etfApp .center span{color:var(--teal);font-size:6cqw}
+#tni-fund-study .etfApp .dircounts{display:flex;align-items:center;justify-content:center;line-height:1;gap:12px;color:var(--mid);font-size:14px;font-weight:640}
+#tni-fund-study .etfApp .dircounts b{font-size:22px;letter-spacing:-.04em;color:var(--ink);margin-right:1px}
+#tni-fund-study .etfApp .dircounts span+span{border-left:1px solid var(--line);padding-left:12px}
+#tni-fund-study .etfApp .dircounts span{white-space:nowrap}
+#tni-fund-study .etfApp .dircounts:has(span:nth-child(3)) b{display:block;text-align:center;margin-bottom:6px}
+#tni-fund-study .etfApp .kicker{color:var(--teal);font-size:14px;font-weight:700;letter-spacing:.005em;margin-bottom:7px}
+#tni-fund-study .etfApp .markets p{margin-top:7px;font-size:15px;color:var(--mid)}
+#tni-fund-study .etfApp .legend{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(6,1fr);column-gap:7%;margin-top:16px}
+#tni-fund-study .etfApp .legend:has(button:nth-child(13)){grid-template-rows:repeat(7,1fr)}
+#tni-fund-study .etfApp .legend button{display:flex;gap:9px;align-items:center;min-height:35px;border-bottom:1px solid #e4ebee;text-align:left;padding:2px 3px;font-size:15px;line-height:1.12}
+#tni-fund-study .etfApp .legend button b{margin-left:auto;font-size:17px}
+#tni-fund-study .etfApp .legend button i{background:var(--dot);width:11px;height:11px;border-radius:50%;flex-shrink:0}
+#tni-fund-study .etfApp .legend button:is(.hovered,[aria-pressed=true]){background:color-mix(in srgb,var(--dot) 9%,white);border-radius:6px}
+#tni-fund-study .etfApp .legend button[aria-pressed=true] span{text-decoration:underline;text-underline-offset:3px}
+#tni-fund-study .etfApp .tablearea{--cols:minmax(0,1.8fr) minmax(0,1.13fr) .82fr 1.05fr .85fr 1fr 26px;--side:42px;scroll-margin-top:14px}
+#tni-fund-study .etfApp .bar,#tni-fund-study .etfApp .sorter,#tni-fund-study .etfApp .pagination,#tni-fund-study .etfApp .pagination div,#tni-fund-study .etfApp .pins,#tni-fund-study .etfApp .crumbs,#tni-fund-study .etfApp .foot{display:flex;align-items:center;gap:12px}
+#tni-fund-study .etfApp .bar{margin:12px 0 10px}
+#tni-fund-study .etfApp .bar h3{font:760 24px/1.1 ETF1,sans-serif;letter-spacing:-.04em;margin-right:5px}
+#tni-fund-study .etfApp .dirtabs{padding:3px;background:#f1f5f6;border-radius:10px}
+#tni-fund-study .etfApp .dirtabs button{min-height:32px;font-size:14px;padding:0 15px;border-radius:8px;color:var(--mid)}
+#tni-fund-study .etfApp .dirtabs button[aria-pressed=true]{background:white;color:var(--deep);box-shadow:0 1px 5px #13304622}
+#tni-fund-study .etfApp .sorter{margin-left:auto;gap:8px}
+#tni-fund-study .etfApp .sorter button{display:flex;gap:5px;align-items:center;font-size:14px;border:1px solid var(--line);padding:10px 11px;border-radius:10px}
+#tni-fund-study .etfApp .crumbs,#tni-fund-study .etfApp .pins{flex-wrap:wrap;gap:8px;font-size:14px}
+#tni-fund-study .etfApp .crumbs button,#tni-fund-study .etfApp .pins button,#tni-fund-study .etfApp .related button,#tni-fund-study .etfApp .detailfoot button,#tni-fund-study .etfApp .noresults button{background:var(--tint);color:var(--teal);border-radius:8px;min-height:34px;padding:5px 11px}
+#tni-fund-study .etfApp .crumbs:not(:empty),#tni-fund-study .etfApp .pins{padding:4px 0 13px}
+#tni-fund-study .etfApp .noresults{padding:35px;text-align:center;display:grid;gap:16px;justify-items:center}
+#tni-fund-study .etfApp .columns,#tni-fund-study .etfApp .row{display:grid;align-items:center;text-align:right;gap:12px;grid-template-columns:var(--cols);flex:1}
+#tni-fund-study .etfApp .columns{grid-template-columns:calc(var(--side) - 12px) var(--cols);background:var(--fog);border-radius:10px;color:var(--mid);font-size:13px;min-height:37px;font-weight:650}
+#tni-fund-study .etfApp .columns span:first-child{padding-left:calc((var(--side) - 18px) / 2);display:flex}
+#tni-fund-study .etfApp .columns span:is(:nth-child(2),:nth-child(3)),#tni-fund-study .etfApp .row :is(.ticker,.venue){text-align:left;min-width:0}
+#tni-fund-study .etfApp .columns span:nth-child(4),#tni-fund-study .etfApp .target{text-align:center}
+#tni-fund-study .etfApp .item{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+#tni-fund-study .etfApp .pin{flex-shrink:0;width:var(--side);min-height:50px;color:#5d7384;display:grid;place-items:center}
+#tni-fund-study .etfApp .pin svg{height:21px;width:21px;padding:2px;border:1px solid #bfd2dc;border-radius:6px}
+#tni-fund-study .etfApp .pin[aria-pressed=true] svg{background:var(--deep);border-color:var(--deep);color:white}
+#tni-fund-study .etfApp .row{min-width:0;min-height:66px;padding:9px 0;font-size:15px}
+#tni-fund-study .etfApp .row .ticker b{font-weight:720;font-size:17px;letter-spacing:-.015em;overflow-wrap:anywhere}
+#tni-fund-study .etfApp .row small{font-size:12.5px;color:var(--mid);display:block;margin-top:3px;font-weight:550;line-height:1.2}
+#tni-fund-study .etfApp .row .ticker small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#tni-fund-study .etfApp .tag{text-align:center;display:inline-block;border-radius:6px;min-width:54px;padding:4px 7px;line-height:1.15;font-size:14px;font-weight:700}
+#tni-fund-study .etfApp .row .tag.alt{font-size:12px}
+#tni-fund-study .etfApp .change{font-size:16px;font-weight:700}
+#tni-fund-study .etfApp .trend{display:block;width:100%;max-width:110px;margin-left:auto}
+#tni-fund-study .etfApp .chev{text-align:center;color:var(--mid)}
+#tni-fund-study .etfApp .row[aria-expanded=true] .chev{transform:rotate(90deg)}
+#tni-fund-study .etfApp .row .mob{display:none}
+#tni-fund-study .etfApp .details{padding:18px 20px;border-radius:0 0 13px 13px;background:#f5f9fa;overflow-wrap:anywhere}
+#tni-fund-study .etfApp .details h3{font:720 20px/1.15 ETF1,sans-serif;letter-spacing:-.02em}
+#tni-fund-study .etfApp .details p{font-size:14px;color:var(--mid);margin-top:7px}
+#tni-fund-study .etfApp .related,#tni-fund-study .etfApp .detailfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;font-size:14px}
+#tni-fund-study .etfApp .detailfoot button{margin-left:auto}
+#tni-fund-study .etfApp .pagination{justify-content:space-between;padding:12px 0;color:var(--mid);font-size:13px}
+#tni-fund-study .etfApp .pagination button{color:var(--teal);padding:8px 10px}
+#tni-fund-study .etfApp .foot{border-top:1px solid var(--line);padding:16px 0;font-size:13px;justify-content:space-between;color:var(--mid)}
+#tni-fund-study .etfApp .foot div{display:flex;flex-wrap:wrap;gap:12px}
+#tni-fund-study .etfApp .pairtable>div{display:grid;grid-template-columns:17% repeat(var(--p),minmax(0,1fr));gap:10px;border-bottom:1px solid var(--line);padding:11px 1%;font-size:14px;overflow-wrap:anywhere}
+#tni-fund-study .etfApp .pairtable>div:first-child{background:var(--fog);font-size:16px;border-radius:10px 10px 0 0}
+#tni-fund-study .etfApp .pairtable>div>:first-child{color:var(--mid)}
+#tni-fund-study .etfApp .smallcmp{display:none}
+#tni-fund-study .etfApp .twins{justify-content:space-between;color:var(--deep)}
+#tni-fund-study .etfApp .twins button{min-height:44px}
+#tni-fund-study .etfApp .warning{color:var(--deep);padding:13px 0;font-weight:660}
+@media(hover:hover){
+ #tni-fund-study .etfApp :is(.item:hover,button:not(:disabled,[aria-pressed=true],.hit,.row,.pin):hover){background:#f0f8f6}
+ #tni-fund-study .etfApp .item:hover .ticker b{color:var(--teal)}
+}
+@container explorer (max-width:870px){
+ #tni-fund-study .etfApp .controls{gap:8px}
+ #tni-fund-study .etfApp .region button{padding:0 10px}
+ #tni-fund-study .etfApp .filters{padding:0 13px}
+ #tni-fund-study .etfApp .filters span{position:absolute;clip-path:inset(100%);width:1px;overflow:hidden;height:1px}
+ #tni-fund-study .etfApp .find input{font-size:15px}
+ #tni-fund-study .etfApp .legend{column-gap:4%}
+ #tni-fund-study .etfApp .legend button{font-size:14px;gap:6px;min-height:35px}
+ #tni-fund-study .etfApp .legend button b{font-size:15px}
+ #tni-fund-study .etfApp .markets p{font-size:14px}
+ #tni-fund-study .etfApp .dircounts b{font-size:19px}
+ #tni-fund-study .etfApp .tablearea{--cols:minmax(0,1.6fr) 1.05fr .76fr 1.1fr .91fr 20px;--side:36px}
+ #tni-fund-study .etfApp .row .spark,#tni-fund-study .etfApp .columns span:nth-child(7){display:none}
+ #tni-fund-study .etfApp .dirtabs button{padding:0 11px}
+ #tni-fund-study .etfApp .bar{gap:5px}
+ #tni-fund-study .etfApp .bar h3{font-size:21px}
+}
+@container explorer (max-width:700px){
+ #tni-fund-study .etfApp .minor{font-size:13px;gap:4px}
+ #tni-fund-study .etfApp nav a{display:none}
+ #tni-fund-study .etfApp h1{font-size:calc(clamp(25px,7.5cqw,36px)*var(--headscale))}
+ #tni-fund-study .etfApp .asof{display:flex;align-items:center;gap:6px;text-align:left;font-size:12px;margin-top:5px}
+ #tni-fund-study .etfApp .asof b:after{content:' ·'}
+ #tni-fund-study .etfApp .controls{grid-template-columns:minmax(0,1fr) 46px;margin-bottom:10px}
+ #tni-fund-study .etfApp .region{grid-column:1/-1;padding:3px}
+ #tni-fund-study .etfApp .region button{flex:1;min-height:38px;font-size:14px;padding:0 3px}
+ #tni-fund-study .etfApp .find{gap:6px;min-height:44px;padding:0 10px}
+ #tni-fund-study .etfApp .find input{font-size:16px}
+ #tni-fund-study .etfApp .find .ic{width:18px}
+ #tni-fund-study .etfApp .filters{justify-content:center;min-height:44px}
+ #tni-fund-study .etfApp .moreFilters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+ #tni-fund-study .etfApp select{font-size:14px}
+ #tni-fund-study .etfApp .hero{min-height:0;margin-bottom:9px;padding:12px;border-radius:min(16px,var(--curve))}
+ #tni-fund-study .etfApp .atlas{grid-template-columns:44% minmax(0,1fr);gap:0 5%;position:relative;padding:11px 13px 8px}
+ #tni-fund-study .etfApp .radial{padding:0;border:0;display:contents}
+ #tni-fund-study .etfApp .wheel{grid-row:1;grid-column:1;max-width:210px;justify-self:center}
+ #tni-fund-study .etfApp .markets{display:contents}
+ #tni-fund-study .etfApp .lead{grid-column:2;grid-row:1;align-self:center}
+ #tni-fund-study .etfApp .markets h2{font-size:clamp(18px,5.6cqw,32px)}
+ #tni-fund-study .etfApp .markets h2 em{display:block;font-size:clamp(32px,9.6cqw,44px);line-height:1.07}
+ #tni-fund-study .etfApp .markets p,#tni-fund-study .etfApp .longlead{display:none}
+ #tni-fund-study .etfApp .shortlead{display:inline}
+ #tni-fund-study .etfApp .markets .kicker{display:none}
+ #tni-fund-study .etfApp .dircounts{display:none}
+ #tni-fund-study .etfApp .legend{grid-column:1/-1;grid-auto-flow:row;grid-template-rows:auto!important;margin-top:8px;gap:0 6%}
+ #tni-fund-study .etfApp .legend button{min-height:40px;font-size:13.5px}
+ #tni-fund-study .etfApp .legend:not(.more) button:nth-child(n+5){display:none}
+ #tni-fund-study .etfApp .allmarket{display:block;color:var(--teal);font-size:14px;min-height:44px;margin:3px 0 -6px;text-align:left;font-weight:680}
+ #tni-fund-study .etfApp .compare,#tni-fund-study .etfApp .foot{flex-wrap:wrap}
+ #tni-fund-study .etfApp .foot{font-size:12px}
+ #tni-fund-study .etfApp .smallcmp{display:block}
+ #tni-fund-study .etfApp .desktopcmp{display:none}
+ #tni-fund-study .etfApp .pairtable>div{grid-template-columns:25% repeat(var(--p),minmax(0,1fr));font-size:13px;gap:6px}
+ #tni-fund-study .etfApp .pairtable>div:first-child{font-size:14px}
+ #tni-fund-study .etfApp .bar{flex-wrap:wrap;gap:6px;margin:9px 0 7px}
+ #tni-fund-study .etfApp .dirtabs,#tni-fund-study .etfApp .sorter [data-set=sort]{display:none}
+ #tni-fund-study .etfApp .sortpick,#tni-fund-study .etfApp .dirpick{display:block}
+ #tni-fund-study .etfApp .bar h3{font-size:20px}
+ #tni-fund-study .etfApp .sorter{gap:6px}
+ #tni-fund-study .etfApp .sorter select{font-size:13px;padding-left:9px;min-height:38px;max-width:137px}
+ #tni-fund-study .etfApp .sorter button{font-size:13px;padding:9px}
+ #tni-fund-study .etfApp .dirtabs{order:3;width:100%}
+ #tni-fund-study .etfApp .dirtabs button{flex:1;font-size:13px;min-height:35px;padding:0 4px}
+ #tni-fund-study .etfApp .tablearea{--cols:minmax(0,1.65fr) minmax(57px,.83fr) 1fr 16px;--side:34px}
+ #tni-fund-study .etfApp .row,#tni-fund-study .etfApp .columns{column-gap:6px}
+ #tni-fund-study .etfApp .columns{grid-template-columns:calc(var(--side) - 6px) var(--cols);font-size:12px;min-height:32px}
+ #tni-fund-study .etfApp .columns span:is(:nth-child(3),:nth-child(5)),#tni-fund-study .etfApp .row :is(.venue,.closeval){display:none}
+ #tni-fund-study .etfApp .row .ticker small:not(.mob){display:none}
+ #tni-fund-study .etfApp .row .mob{display:block;font-size:11.5px}
+ #tni-fund-study .etfApp .ticker .mob{font-size:11.5px}
+ #tni-fund-study .etfApp .row .ticker b{font-size:15px}
+ #tni-fund-study .etfApp .row{min-height:63px}
+ #tni-fund-study .etfApp .row .target small{font-size:11.5px}
+ #tni-fund-study .etfApp .change{font-size:15px}
+ #tni-fund-study .etfApp .daylabel:after{content:' / close'}
+ #tni-fund-study .etfApp .tag{font-size:13px;min-width:48px}
+ #tni-fund-study .etfApp .details{padding:13px}
+ #tni-fund-study .etfApp .details h3{font-size:17px}
+ #tni-fund-study .etfApp .details p{font-size:13px}
+ #tni-fund-study .etfApp .kicker{font-size:12px}
+ #tni-fund-study .etfApp .chev svg{width:12px}
+ #tni-fund-study .etfApp .wheel .center small{font-size:max(5.5cqw,9px)}
+ #tni-fund-study .etfApp .wheel .center span{font-size:max(6cqw,10px)}
+}
+@container explorer (max-width:340px){
+ #tni-fund-study .etfApp .find input{letter-spacing:-.035em;font-size:16px}
+ #tni-fund-study .etfApp .legend button{font-size:12px}
+ #tni-fund-study .etfApp .legend button b{font-size:13px}
+ #tni-fund-study .etfApp .legend{column-gap:4%}
+ #tni-fund-study .etfApp .legend button i{width:8px;height:8px}
+ #tni-fund-study .etfApp .atlas{padding:11px 9px;gap:0 4%}
+ #tni-fund-study .etfApp .sorter button{font-size:0;gap:0}
+ #tni-fund-study .etfApp .bar h3{font-size:18px}
+ #tni-fund-study .etfApp .row .ticker b{font-size:14px}
+ #tni-fund-study .etfApp .row .tag{font-size:12px}
+ #tni-fund-study .etfApp .daylabel{font-size:10.5px}
+ #tni-fund-study .etfApp .pagination div{gap:5px}
+ #tni-fund-study .etfApp .tablearea{--side:31px;--cols:minmax(0,1.45fr) 58px 1fr 12px}
+}
+@media(pointer:coarse){
+ #tni-fund-study .etfApp :is(.legend button, .dirtabs button,.region button,.pin,.tgt button,.notes button,select,.pagination button,.crumbs button,.pins button){min-height:44px}
+ #tni-fund-study .etfApp .tablearea{--side:43px}
+ #tni-fund-study .etfApp .find input{font-size:16px}
+}
+#tni-fund-study .etfApp .slices{display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:13px 0 0}
+#tni-fund-study .etfApp .types{display:flex;gap:22px;align-items:center}
+#tni-fund-study .etfApp .types button{min-height:44px;border-bottom:3px solid transparent;color:var(--mid)}
+#tni-fund-study .etfApp .types button[aria-pressed=true]{border-color:var(--teal);color:var(--deep);font-weight:750}
+#tni-fund-study .etfApp .additions{color:var(--teal);font-size:14px;padding:8px 11px;margin-bottom:4px;background:var(--tint);border-radius:9px}
+#tni-fund-study .etfApp .additions[aria-pressed=true]{color:white;background:var(--deep)}
+#tni-fund-study .etfApp .additions b{margin-left:3px}
+#tni-fund-study .etfApp .pending{font-weight:600;color:var(--mid);font-size:13px}
+#tni-fund-study .etfApp .venue,#tni-fund-study .etfApp .issuer{overflow-wrap:anywhere}
+#tni-fund-study .etfApp .issuer{font-size:14px}
+@container explorer (max-width:700px){
+ #tni-fund-study .etfApp .types{gap:12px;font-size:13px}
+ #tni-fund-study .etfApp .additions{font-size:12px;padding:7px 8px;min-height:38px}
+ #tni-fund-study .etfApp .slices{margin-top:6px}
+ #tni-fund-study .etfApp .region button{font-size:13px}
+ #tni-fund-study .etfApp .region button span{margin-left:0;font-size:11px}
+ #tni-fund-study .etfApp .pending{font-size:12px}
+}
+@container explorer (max-width:385px){
+ #tni-fund-study .etfApp .types{gap:10px;font-size:12.5px}
+ #tni-fund-study .etfApp .additions{font-size:11.5px;padding:6px}
+ #tni-fund-study .etfApp .region button span{display:block}
+}
+@media(prefers-reduced-motion:reduce){#tni-fund-study .etfApp *{transition:none!important}}
+
+.etf-directory-nav{box-sizing:border-box;display:flex;gap:clamp(12px,2.5vw,30px);align-items:center;margin:8px auto 16px;max-width:1232px;padding:0 2.5%;border-bottom:1px solid #d5e2e8;scroll-margin-top:140px}
+.etf-directory-nav a{font:650 clamp(13px,1.7vw,16px)/1.25 ETF0,sans-serif;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:#42596c;border-bottom:3px solid transparent}
+.etf-directory-nav a:last-child{margin-right:0}
+.etf-directory-nav a[aria-current],.etf-directory-nav a:hover{color:#00594e;border-color:#007561}
+@media(scripting:enabled){.etf-us-fallback{display:none}}
+#tni-fund-study .etfApp .directory-meta{display:flex;gap:10px;justify-content:space-between;align-items:center;min-height:48px;margin-bottom:4px}
+#tni-fund-study .etfApp .asof{text-align:left;margin:0}
+#tni-fund-study .etfApp .asof b{display:inline}
+#tni-fund-study .etfApp .coverage{border-radius:12px;margin-bottom:14px}
+#tni-fund-study .etfApp .etf-list-index section{scroll-margin-top:160px;margin:38px 0}
+#tni-fund-study .etfApp .etf-list-index h2{font-size:clamp(23px,3cqw,34px);margin-bottom:15px}
+#tni-fund-study .etf-list-index p{margin:8px 0 16px;max-width:80ch;line-height:1.55;color:var(--mid)}
+#tni-fund-study .etf-list-index details{border-bottom:1px solid var(--line)}
+#tni-fund-study .etf-list-index summary{cursor:pointer;min-height:48px;line-height:1.35;font-weight:680;padding:14px 0}
+#tni-fund-study .etf-list-index summary span{float:right;color:var(--mid);font-weight:550}
+#tni-fund-study .etf-list-index h2 span{font-size:.65em;color:var(--teal);vertical-align:middle}
+#tni-fund-study .etf-list-scroll{overflow:auto;max-height:65vh}
+#tni-fund-study table{border-collapse:collapse;width:100%;min-width:670px;text-align:left;line-height:1.45;font-size:14px}
+#tni-fund-study caption{font-weight:650;padding:10px}
+#tni-fund-study :is(td,th){text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px}
+#tni-fund-study thead th{position:sticky;top:0;background:var(--fog)}
+#tni-fund-study td small{display:block;color:var(--mid);font-size:13px}
+#tni-fund-study td a{display:inline-block;margin-left:4px}
+@media(max-width:430px){.etf-directory-nav{gap:10px;justify-content:space-between}.etf-directory-nav a{font-size:clamp(11px,3.45vw,14px)}}

@@ -129,7 +129,7 @@ function FundDialog({fund:f,close,period}:{fund:Fund;close:()=>void;period:strin
     </div>
   </dialog>
 }
-export function EtfDesk({previewPair}:{previewPair?:string[]}={}){
+export function EtfDesk({previewPair,secondary=false}:{previewPair?:string[],secondary?:boolean}={}){
   const [study,setStudy]=useState(false)
   useEffect(()=>{
     function route(){
@@ -194,7 +194,7 @@ export function EtfDesk({previewPair}:{previewPair?:string[]}={}){
     <div className="ed-inner">
       <header className="ed-lead">
         <div><nav aria-label="Breadcrumb"><a href="/research/">Research</a> / <a href="/research/etfs/leveraged/">Leveraged ETFs</a></nav>
-          <h1>Leveraged ETF Scanner</h1>
+          {secondary ? <h2>US leveraged ETF scanner</h2> : <h1>Leveraged ETF Scanner</h1>}
           <p>Compare long and inverse funds by exposure, daily target and trading volume.</p>
           <a className="ed-trial" href="#entry-test"><Icon name="chart"/> What if you missed the dip? <span>→</span></a>
           <div className="ed-asof"><span/> Latest close · {sessionSummary} <i/> Charts through {dateLabel(chartThrough,true)}</div>
