@@ -6,6 +6,7 @@ import Exposure from './Exposure'
 import {StudyContext} from './context'
 import {Years,Recovery,Versus} from './Sections'
 import {Icon,useDismiss} from './ChartTools'
+import {ObservationDates} from './ResearchTables'
 import {date,money,pc,readSelection,studyUrl} from './study.mjs'
 import {routes,byId} from './researchLinks.mjs'
 import './study.css'
@@ -211,10 +212,10 @@ export default function SpyStudy({data,series,details,price,board,reference,sign
  const [stock,showStock]=useState(null)
  const [pair,trackPair]=useState('')
  const [guideRange,rangeTo]=useState('5Y')
- const crashes=useCrisisMemo(()=>historicalDeclines(data.SPY),[data.SPY])
+ const crashes=useCrisisMemo(()=>historicalDeclines(data.crisisPrices,['2007-10-09','2020-02-19','2022-01-03']),[data.crisisPrices])
  const readBuy=()=>{
   const value=new URLSearchParams(location.search).get('buy')
-  return value&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&value>=data.SPY[0][0]&&value<=data.SPY.at(-2)[0]&&
+  return value&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&value>=data.crisisPrices[0][0]&&value<=data.SPY.at(-2)[0]&&
    Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value?value:data.profile.study.peak
  }
  const [entry,setEntry]=useState(data.profile.study.peak)
@@ -305,13 +306,20 @@ export default function SpyStudy({data,series,details,price,board,reference,sign
    if(id==='years'||id==='versus'||id==='recovery-study')visit(s=>new Set([...s,id]))
    cancelAnimationFrame(frame)
    if(!location.hash)return
-   frame=requestAnimationFrame(()=>{
+   // The static article may already have scrolled to a reference heading.
+   // Wait until React reveals the requested tool before aligning the viewport.
+   let retries=0
+   frame=requestAnimationFrame(function align(){
     const requested=document.getElementById(location.hash.slice(1))
     const target=id==='nested'||id==='other'?requested:
      overview.includes(id)?(requested?.closest('.sr-story,.sr-reference')?requested:document.getElementById('spy-'+id)):document.getElementById('spy-workspace')
     if(['#article','#board'].includes(location.hash))window.scrollTo({top:0,behavior:'instant'})
     else if(target){
      if(target.tagName==='DETAILS')target.open=true
+     if(!target.getClientRects().length&&retries++<15){
+      frame=requestAnimationFrame(align)
+      return
+     }
      if(keepHeader){
       release?.()
       window.scrollBy({top:target.getBoundingClientRect().top-offset,behavior:'instant'})
@@ -432,6 +440,7 @@ export default function SpyStudy({data,series,details,price,board,reference,sign
    </div>
    <Navigation active={main?active:where} compact={compact} apps={apps}/>
    </div>
+   <ObservationDates data={data}/>
    <div id="board">
     <div className="sr-story sr-ui" data-no-chart-share="" hidden={!main}>
      <StudyContext.Provider value={{...shared,stock,openStock,closeStock}}><Exposure stocks={data.stocks} profile={data.profile}/></StudyContext.Provider>
@@ -646,7 +655,7 @@ export function CrisisView({prices}){
  const [cursor,move]=useState(null)
  const [full,extend]=useState(false)
  const event=Object.values(crashes).find(c=>entry>=c.peak&&entry<c.through)
- const year=event?.peak.slice(0,4)
+ const year=event?.year
  const study=useCrisisMemo(()=>purchasePath(prices,entry,amount),[prices,entry,amount])
  useEffect(()=>{move(null);extend(false)},[entry])
  const mode=event&&['peak','correction','low'].find(k=>event[k]===entry)

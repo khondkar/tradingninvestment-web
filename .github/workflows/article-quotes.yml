@@ -31,10 +31,17 @@ jobs:
             if python scripts/refresh-article-prices.py; then exit 0; fi
           done
           exit 1
-      - run: node --test scripts/tests/article-prices.test.mjs
+      - name: Match SPY returns, risk and peer closes
+        run: |
+          for delay in 0 30 90; do
+            sleep "$delay"
+            if python scripts/refresh-spy-window.py; then exit 0; fi
+          done
+          echo "::warning::Incomplete SPY session. Keeping the last matched study."
+      - run: node --test scripts/tests/article-prices.test.mjs scripts/tests/spy-agent.test.mjs
       - name: Publish verified chart data
         run: |
-          git add src/data/article-prices/*.json
+          git add src/data/article-prices/*.json scripts/data/index-funds/spy-sessions.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "TNI Research Bot"
           git config user.email "actions@users.noreply.github.com"

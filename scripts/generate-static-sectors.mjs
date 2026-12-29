@@ -1,3 +1,5 @@
+import {filesForSpy} from './spy-agent-files.mjs'
+import {dailyPath,periodsPath,simulationPath,guidePath} from '../src/pages/sectors/spy/agentData.mjs'
 import {annualCsv,annualPath,reportPath,researchData} from '../src/pages/sectors/spy/researchData.mjs'
 import {sectorEntries,dowStocks,indexFunds} from './sector-catalog.mjs'
 import fs from 'node:fs'
@@ -93,9 +95,16 @@ try {
     }
   }
   if(symbol==='SPY'){
-    const report=researchData(read('indexdata/spy.json'))
+    const data=read('indexdata/spy.json'), report=researchData(data), files=filesForSpy(data,report)
+    const folder=path.join(root,'dist',guidePath)
+    fs.mkdirSync(folder,{recursive:true})
+    fs.writeFileSync(path.join(folder,'index.html'),files.guide)
+    const legacy=['Year,Price Return (%)', ...report.annual.map(r=>r.year+','+r.price_return_pct.toFixed(4))]
+    fs.writeFileSync(path.join(root,'dist/data/spy-annual-returns.csv'),legacy.join('\n')+'\n')
+    schema.dateModified=[schema.dateModified??'',report.as_of.market].sort().at(-1)
     const home=origin+route
-    const downloads=[[reportPath,'application/json',JSON.stringify(report,null,2)], [annualPath,'text/csv',annualCsv(report.annual)]]
+    const downloads=[[reportPath,'application/json',JSON.stringify(report,null,2)], [annualPath,'text/csv',annualCsv(report.annual)],
+      [dailyPath,'text/csv',files.prices],[periodsPath,'text/csv',files.periods],[simulationPath,'application/json',files.simulation]]
     const distribution=downloads.map(([url,encodingFormat,contents])=>{
       const out=path.join(root,'dist',url)
       fs.mkdirSync(path.dirname(out),{recursive:true})
@@ -105,7 +114,7 @@ try {
     schema.hasPart.push({
       '@type':'Dataset','@id':home+'#spy-annual-data',url:home+'#spy-chart-data',
       name:'SPY annual price, total and inflation-adjusted returns',creator:publisher,
-      description:report.definitions.annual,temporalCoverage:report.annual[0].start_close+'/'+report.as_of.daily_end,
+      description:report.definitions.annual,temporalCoverage:report.as_of.purchase_start+'/'+report.as_of.daily_end,
       variableMeasured:['Price return (%)','Total return (%)','Real total return (%)'],
       citation:[report.sources.history,report.sources.inflation],distribution,
     })
