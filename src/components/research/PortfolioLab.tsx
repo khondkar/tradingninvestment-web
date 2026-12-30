@@ -115,7 +115,8 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
 
   function MonteCarlo({plan,active}:{plan:Plan,active:boolean}){
     const spy=names[0]==='SPY'
-    const [initial]=useState(()=>spy&&typeof location!=='undefined'?readSimulation(location.search):null)
+    const scenario=spy||names[0]==='XLC'?'#'+names[0].toLowerCase()+'-monte-carlo':''
+    const [initial]=useState(()=>scenario&&typeof location!=='undefined'&&(spy||location.hash===scenario)?readSimulation(location.search):null)
     const [years,setYears]=useState<number>(initial?.years??(Fan?10:simulation.years))
     const [block,setBlock]=useState(initial?.block??simulation.block)
     const [seed,setSeed]=useState(initial?.seed??simulation.seed)
@@ -126,20 +127,20 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
     const selected=fullSample?'full':'shared'
     const error=checkPlan(plan)
     useEffect(()=>{
-      if(!spy||!active||error||location.hash!=='#spy-monte-carlo')return
-      const href=simulationUrl(location.href,plan,years,block,seed,selected)
+      if(!scenario||!active||error||location.hash!==scenario)return
+      const href=simulationUrl(location.href,plan,years,block,seed,selected).replace(/#spy-monte-carlo$/,scenario)
       if(href!==location.href)window.history.replaceState(window.history.state,'',href)
-    },[active,spy,plan,years,block,seed,selected,error])
+    },[active,scenario,plan,years,block,seed,selected,error])
     useEffect(()=>{
-      if(!spy)return
+      if(!scenario)return
       const restore=()=>{
-        if(location.hash!=='#spy-monte-carlo')return
+        if(location.hash!==scenario)return
         const saved=readSimulation(location.search)
         setYears(saved.years);setBlock(saved.block);setSeed(saved.seed);setHistory(saved.sample)
       }
       window.addEventListener('popstate',restore)
       return ()=>window.removeEventListener('popstate',restore)
-    },[spy])
+    },[scenario])
     const result=useMemo(()=>!active||error?null:simulate(fullSample?spyFactors(spyArchive!,plan.mix):months,plan,years,block,seed,simulation.count),[active,years,block,seed,plan,error,fullSample])
     const observed=useMemo(()=>active&&fullSample&&!error?observedWindows(spyArchive!,plan.start,plan.deposit,years):null,[active,fullSample,error,plan,years])
     if(!active)return null
@@ -187,8 +188,9 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
   }
 
   function Optimizer({apply,active}:{apply:(mix:Mix,from:string)=>void,active:boolean}){
-    const [year,setYear]=useState(fit.year)
-    const [cap,setCap]=useState(fit.cap)
+    const search=names[0]==='XLC'&&typeof location!=='undefined'?new URLSearchParams(location.search):null
+    const [year,setYear]=useState(()=>fitYears.find(y=>String(y)===search?.get('fitThrough'))??fit.year)
+    const [cap,setCap]=useState(()=>[10,20,30,40,50,60,70,80,90,100].find(c=>String(c)===search?.get('maxDrop'))??fit.cap)
     const result=useMemo(()=>active?optimize(sessions,year+'-12-31',cap):null,[active,year,cap])
     if(!active)return null
     const held=result?.results[0]
@@ -228,7 +230,15 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
     const prefix='#'+names[0].toLowerCase()+'-'
     const initialView=crisisTest?(window.location.hash===prefix+'crisis-test'?0:window.location.hash===prefix+'monte-carlo'?2:1):0
     const [view,setView]=useState(initialView)
-    const [custom,setCustom]=useState(crisisTest)
+    const [preset]=useState(()=>{
+      if(prefix!=='#xlc-'||typeof location==='undefined'||location.hash!==prefix+'custom-backtest')return null
+      const p=new URLSearchParams(location.search)
+      const from=p.get('from'),to=p.get('to')
+      if(p.get('preset')!=='balanced'||!from||!to||from>=to||from<full.from||to>full.to||
+         !sessions.some(r=>r.date===from)||!sessions.some(r=>r.date===to))return null
+      return {range:{from,to},fields:readSimulation(location.search).fields}
+    })
+    const [custom,setCustom]=useState(crisisTest&&!preset)
     const [opened,setOpened]=useState(initialView===1)
     useEffect(()=>{
       const showCrisis=()=>setView(0)
@@ -240,7 +250,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
         if(window.location.hash==='#'+names[0].toLowerCase()+'-custom-backtest'){
           setView(1)
           setOpened(true)
-          setCustom(true)
+          setCustom(!preset)
         }
       }
       follow()
@@ -255,16 +265,16 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
         window.removeEventListener('show-backtest',showBacktest)
       }
     },[])
-    const [fields,setFields]=useState(defaults)
-    const [mc,setMC]=useState(()=>prefix==='#spy-'&&typeof location!=='undefined'?readSimulation(location.search).fields:{...defaults,deposit:'0',funds:['100','0','0']})
+    const [fields,setFields]=useState(preset?.fields??defaults)
+    const [mc,setMC]=useState(()=>(prefix==='#spy-'||prefix==='#xlc-')&&typeof location!=='undefined'&&(prefix==='#spy-'||location.hash===prefix+'monte-carlo')?readSimulation(location.search).fields:{...defaults,deposit:'0',funds:['100','0','0']})
     useEffect(()=>{
-      if(prefix!=='#spy-')return
-      const restore=()=>{if(location.hash==='#spy-monte-carlo')setMC(readSimulation(location.search).fields)}
+      if(prefix!=='#spy-'&&prefix!=='#xlc-')return
+      const restore=()=>{if(location.hash===prefix+'monte-carlo')setMC(readSimulation(location.search).fields)}
       window.addEventListener('popstate',restore)
       return ()=>window.removeEventListener('popstate',restore)
     },[prefix])
     const montePlan=useMemo(()=>planFrom(mc),[mc])
-    const [range,setRange]=useState<Range>({from:labDefaults.from,to:data.through})
+    const [range,setRange]=useState<Range>(preset?.range??{from:labDefaults.from,to:data.through})
     const plan=useMemo(()=>planFrom(fields),[fields])
     function apply(mix:Mix,from:string){
       setFields({start:'10000',deposit:'0',funds:mix.slice(0,3).map(String),every:1})
@@ -277,7 +287,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       <style>{css}</style>
       <h2>{names[0]} strategy lab</h2>
       <div className="tl-tabs" role="group" aria-label="Strategy tools">
-        {tools.map((label,i)=><button type="button" key={label} aria-pressed={i===view} onClick={()=>{if(crisisTest&&i===1)setOpened(true);setView(i);if(prefix==="#spy-")location.hash=prefix+["crisis-test","custom-backtest","monte-carlo","optimizer"][i]}}>{crisisTest&&i===0?'Crisis test':label}</button>)}
+        {tools.map((label,i)=><button type="button" key={label} aria-pressed={i===view} onClick={()=>{if(crisisTest&&i===1)setOpened(true);setView(i);if(prefix==="#spy-"||prefix==="#xlc-")location.hash=prefix+["crisis-test","custom-backtest","monte-carlo","optimizer"][i]}}>{crisisTest&&i===0?'Crisis test':label}</button>)}
       </div>
       <History active={view===0}/>
       {view===1&&<div className="tl-periods tl-mode" role="group" aria-label="Backtest mode">

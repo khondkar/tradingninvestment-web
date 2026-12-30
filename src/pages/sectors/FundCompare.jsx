@@ -12,9 +12,9 @@ const leveragedTickers=new Set(['TQQQ','QLD','SOXL','UPRO','SQQQ','QID','PSQ','T
 const money=n=>'$'+Math.round(n).toLocaleString('en-US')
 const pct=n=>(n>0?'+':'')+n.toFixed(2)+'%'
 const display=new Intl.ListFormat('en-US',{style:'long',type:'conjunction'})
-return function Compare({palette,Curve,period,FromCalculator,list}){
+return function Compare({palette,Curve,period,FromCalculator,list,investment,amountControl}){
  const {tickers:chosen,rows:history}=list
- const amount=period?.amount??10000
+ const amount=investment??period?.amount??10000
  const format=v=>amount%1||amount<100?'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):money(v)
  const growth='Growth of '+format(amount)
  const [range,set]=useState(period?'Selected':'5Y'),[view,choose]=useState('growth')
@@ -37,7 +37,8 @@ return function Compare({palette,Curve,period,FromCalculator,list}){
  },[chosen,sample,amount])
  return <section className="tq-content" data-no-chart-share="" id={key+'-compare'}>
   <h2>{list.editing?'Custom comparison':chosen.length>1?symbol+' vs. '+display.format(chosen.slice(1)):symbol+' performance'}</h2>
-  {actual==='Selected'&&<FromCalculator period={period}/>}
+  {actual==='Selected'&&<FromCalculator period={{...period,amount}}/>}
+  {amountControl}
   <p>Each investment starts at {format(amount)} on the same date, with dividends reinvested.</p>
   <FundTickers list={list} palette={palette} label="Compare" onReset={()=>{choose('growth');set(period?'Selected':'5Y')}}/>
   <div className="tq-tools cmp-tools">

@@ -6,6 +6,7 @@ const groups=[
    ['IWM','Russell 2000','/iwm-returns/']
   ]],
   ['Sector ETFs',[
+   ['XLC','Communication services','/xlc-stock-price-return-holdings-and-backtests/'],
    ['XLK','Technology','/xlk-stock-price-return-holdings-and-backtests/'],
    ['XLF','Financials','/xlf-stock-price-return-holdings-and-backtests/'],
    ['XLE','Energy','/xle-stock-price-return-holdings-and-backtests/'],

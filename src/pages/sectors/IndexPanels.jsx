@@ -3,23 +3,24 @@ import {date} from '../../components/research/IndexRiskSections'
 const usd=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD'})
 const percent=n=>n.toFixed(2)+'%'
 const expense=n=>n.toFixed(n===0.0945?4:2)+'%'
-export function Holdings({profile,stocks}){
+export function Holdings({profile,stocks,edit}){
  const {symbol,key,count,holdDate,source,issuer}=profile
- const [raw,set]=useState('10000'),[mode,select]=useState(10),[term,search]=useState('')
+ const [local,setLocal]=useState('10000'),[mode,select]=useState(10),[term,search]=useState('')
+ const raw=edit?.raw??local,set=edit?.update??setLocal
  const amount=Number(raw)
  const valid=/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(raw)&&amount<=1e9
  const part=weight=>valid?usd(amount*weight/100):'—'
  const ten=stocks.slice(0,10).reduce((s,f)=>s+f.weight,0)
  const selected=stocks.slice(0,mode).filter(x=>(x.ticker+' '+x.name).toLowerCase().includes(term.trim().toLowerCase()))
  const target='data:text/csv;charset=utf-8,'+encodeURIComponent('Holding,Name,Weight %,Shares,Exposure USD,As of\n'+selected.map(row=>[row.ticker,'"'+row.name+'"',row.weight,row.shares,valid?(amount*row.weight/100).toFixed(2):'',holdDate].join(',')).join('\n'))
- return <section className="tq-content" id={key+'-holdings'}>
+ return <section className="tq-content" id={key+(edit?'-equities':'-holdings')}>
  <div className="tq-heading"><h2>What do you own through {symbol}?</h2><a href={source}>Holdings source ↗</a></div>
  <p>On {date(holdDate)}, the ten largest positions made up <strong>{percent(ten)}</strong> of {symbol}. The holdings list included {count.toLocaleString('en-US')} holdings.</p>
  <div className="dow-exposure">
  <div className="de-controls"><label htmlFor={key+'-exposure'}>Investment in {symbol}</label><div className="de-input"><span>$</span><input id={key+'-exposure'} inputMode="decimal" value={raw} aria-invalid={!valid} onFocus={e=>e.target.select()} onChange={e=>set(e.target.value.replace(/[$,\s]/g,''))}/></div><button type="button" onClick={()=>set('10000')}>Reset</button></div>
  {!valid?<p role="alert">Enter $0 to $1 billion with up to two decimal places.</p>:<div className="ix-split" aria-live="polite">{[[ten,'Top ten'],[100-ten,'Rest of the fund'],[stocks[0].weight,stocks[0].ticker+' alone']].map(([w,label])=><div key={label}><span>{label}</span><b>{part(w)}</b></div>)}</div>}
  <div className="ix-bar"><i style={{width:ten+'%'}}/></div></div>
- <div className="tq-tools"><div className="tq-switch">{[10,25].map(n=><button type="button" key={n} aria-pressed={n===mode} onClick={()=>{select(n);search('')}}>Top {n}</button>)}</div><input type="search" aria-label="Search displayed holdings" value={term} placeholder="Ticker or company" onChange={e=>search(e.target.value)}/><a href={target} download={symbol+'-holdings.csv'}>↓ CSV</a></div>
+ <div className="tq-tools"><div className="tq-switch">{[10,25].map(n=><button type="button" key={n} aria-pressed={n===mode} onClick={()=>{select(n);search('')}}>{n>stocks.length?'All '+stocks.length:'Top '+n}</button>)}</div><input type="search" aria-label="Search displayed holdings" value={term} placeholder="Ticker or company" onChange={e=>search(e.target.value)}/><a href={target} download={symbol+'-holdings.csv'}>↓ CSV</a></div>
  <div className="tq-scroll"><table className="tq-table"><caption>{symbol} holdings · {date(holdDate)}</caption><thead><tr><th>Holding</th><th>Weight</th><th>Exposure</th><th>Shares in fund</th></tr></thead>
  <tbody>{selected.map(r=><tr key={r.ticker}><th scope="row">{r.ticker}<small style={{display:'block',fontWeight:400}}>{r.name}</small></th><td>{percent(r.weight)}</td><td><b>{part(r.weight)}</b></td><td>{r.shares.toLocaleString('en-US')}</td></tr>)}</tbody></table></div>
  {!selected.length&&<p>No matching positions in the top {mode}.</p>}

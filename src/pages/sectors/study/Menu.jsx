@@ -26,7 +26,7 @@ function ordinary(event) {
 }
 export default function SectorMenu({ fund, active, children, label, navProps, crashYear }) {
     const prefix = '#'+fund.key+'-';
-    const hints = { ...defaultHints, compare: ['SPY',...fund.peers,'Custom'].join(' · '), fundamentals: 'Forward P/E · P/B · EPS growth' };
+    const hints = { ...defaultHints, compare: (fund.symbol==='XLC'?[...fund.peers,'SPY','Custom']:['SPY',...fund.peers,'Custom']).join(' · '), fundamentals: 'Forward P/E · P/B · EPS growth' };
     const root = useRef(null);
     const button = useRef(null);
     const [compact, setCompact] = useState(() => window.innerWidth <= 760);
@@ -68,7 +68,9 @@ export default function SectorMenu({ fund, active, children, label, navProps, cr
         const key = child.props.href.replace(prefix, '');
         items.set(group(key), child.props);
     }
-    const visible = compact ? phone : desktop;
+    const visible = fund.symbol === 'XLC'
+        ? ['holdings','compare','returns','risk','strategy-lab','trading-lab'].slice(0,compact?5:6)
+        : compact ? phone : desktop;
     const insideMore = !visible.includes(group(active));
     useLayoutEffect(() => {
         const media = matchMedia('(max-width:760px)');

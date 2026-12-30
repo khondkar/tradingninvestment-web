@@ -39,6 +39,7 @@ export default defineConfig({
       index: 'index.html',
       chartEmbed: 'src/chart-embed.tsx',
       sentimentSharing: 'src/chart-sharing/sentiment.ts',
+      xlcInvestment: 'embed/xlc-stock-price-return-holdings-and-backtests/investment/index.html',
       xlvInvestment: 'embed/xlv-stock-price-return-holdings-and-backtests/investment/index.html',
       xliInvestment: 'embed/xli-stock-price-return-holdings-and-backtests/investment/index.html',
       qqqInvestment: 'embed/qqq-returns/investment/index.html',

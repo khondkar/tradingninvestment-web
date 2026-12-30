@@ -27,13 +27,13 @@ export default function Reference({ChartGuide,plain,methods,real,stocks,rows,dat
  <p>At the {date(last.data_through)} close, {symbol} traded at <strong>${fmt(prices.at(-1)[1])}</strong>. Its year-to-date price return was {pc(last.price_return)}. Reinvesting distributions brought the total return to <strong>{pc(last.total_return)}</strong>. The reinvested balance was {fmt(100*(1-prices.at(-1)[2]/top[2]))}% below its {date(top[0])} high.</p>
  {ChartGuide&&<ChartGuide plain={plain}/>}
  <details id={anchor('price-return')}><summary>Annual price, total and inflation-adjusted returns</summary>
- <p id={anchor('dividend-adjusted-return')}>Price return excludes dividends. Total return reinvests distributions. Real total return adjusts that result for US inflation using CPI-U. The 2026 price and total returns run through December 22. The 2026 real return runs through November 30.</p>
+ <p id={anchor('dividend-adjusted-return')}>Price return excludes dividends. Total return reinvests distributions. Real total return adjusts that result for US inflation using CPI-U. The 2026 price and total returns run through {date(last.data_through)}. The 2026 real return runs through November 30.</p>
  {ChartGuide&&<p>Each bar represents one calendar year. Bars to the left of zero show a loss. The final full year, {methods.at(-2).year}, returned {pc(methods.at(-2).price_return)} on price alone, {pc(methods.at(-2).total_return)} with distributions reinvested and {pc(real.at(-2).real)} after inflation. The full-year average excludes the partial year.</p>}
  <div id={anchor('inflation-adjusted-return')}><DataTable caption={''+symbol+' annual returns since the first complete calendar year'} labels={['Year','Price','Total','Real total']} rows={methods.map((m,i)=>[m.year+(m.is_ytd?' YTD':''),pc(m.price_return),pc(m.total_return),pc(real[i].real)]).reverse()}/></div></details>
  <details id={anchor('holdings')}><summary>All {stocks.length} equity holdings and their weights</summary>
  <p>The list excludes cash, futures and contingent rights. State Street reports weights as a percentage of fund assets. These weights describe the current portfolio and are not used to reconstruct past returns.</p>
- {ChartGuide&&<p>The ten largest positions represented <strong>{fmt(stocks.slice(0,10).reduce((sum,r)=>sum+r.weight,0))}%</strong> of fund assets on {date(last.data_through)}. The largest, {stocks[0].name} ({stocks[0].ticker}), accounted for {fmt(stocks[0].weight)}%. The Holdings bar groups the ten largest companies together. On a $10,000 investment, that group represents about {money(100*stocks.slice(0,10).reduce((sum,r)=>sum+r.weight,0))}.</p>}
- <DataTable caption={symbol+' equity holdings on '+date(last.data_through)} labels={['Ticker','Company','Weight']} rows={stocks.map(r=>[r.ticker,r.name,fmt(r.weight)+'%'])}/></details>
+ {ChartGuide&&<p>The ten largest positions represented <strong>{fmt(stocks.slice(0,10).reduce((sum,r)=>sum+r.weight,0))}%</strong> of fund assets on {date(data.profile.holdDate??last.data_through)}. The largest, {stocks[0].name} ({stocks[0].ticker}), accounted for {fmt(stocks[0].weight)}%. These figures count each share class separately. On a $10,000 investment, that group represents about {money(100*stocks.slice(0,10).reduce((sum,r)=>sum+r.weight,0))}.</p>}
+ <DataTable caption={symbol+' equity holdings on '+date(data.profile.holdDate??last.data_through)} labels={['Ticker','Company','Weight']} rows={stocks.map(r=>[r.ticker,r.name,fmt(r.weight)+'%'])}/></details>
  <details id={anchor('video')}><summary>Distributions per share since {Math.max(2017,methods[0].year-1)}</summary>
  {ChartGuide&&<p>Each figure adds the cash distributions per share recorded during that year. The amount excludes share price changes. Reinvesting each payment buys more shares, so the effect on total return also depends on the payment dates and prices.</p>}
  <DataTable caption={'Annual '+symbol+' distributions in US dollars'} labels={['Year','Per share']} rows={[...grouped].reverse().map(([y,v])=>[y==='2026'?'2026 YTD':y,'$'+fmt(v,3)])}/></details>
@@ -46,7 +46,14 @@ export default function Reference({ChartGuide,plain,methods,real,stocks,rows,dat
  <details id={anchor('trading-lab')}><summary>Trading Lab results for the 20-day and 50-day crossover</summary>
  <p>When {symbol}’s 20-day moving average crossed above the 50-day average, a purchase at the next close and a 20-session holding period produced a gain in <strong>{report.wins} of {report.n} completed trades</strong> ({fmt(100*report.wins/report.n,1)}%). The win rate across all eligible entries was {fmt(report.baseline,1)}%. The historical test uses closing prices with no stop or profit target. Signals can overlap.</p>
  {ChartGuide&&<p>The baseline counts every eligible entry with the same 20-session holding period. It measures the share of profitable entries. A higher win rate alone cannot tell you whether gains outweighed losses. This example excludes dividends, transaction costs and slippage.</p>}</details>
- <section id={anchor('strategy-lab')}><h2 id={anchor('monte-carlo')}>What could $10,000 in {symbol} become in ten years?</h2>
+ <section id={anchor('strategy-lab')}>
+ {plain&&symbol==='XLC'&&<>
+  <h3 id="xlc-custom-backtest">A portfolio split evenly between XLC and SPY</h3>
+  <p>Start with $10,000 at the December 31, 2019 close and hold through December 31, 2025. Reinvest distributions with no new deposits or rebalancing.</p>
+  <h3 id="xlc-optimizer">A historical drawdown limit</h3>
+  <p>Compare XLC, FCOM, SPY and cash allocations through December 2022. The highest annualized return within a 30% drawdown limit is a historical fit. Later losses can exceed that limit.</p>
+ </>}
+ <h2 id={anchor('monte-carlo')}>What could $10,000 in {symbol} become in ten years?</h2>
  <p>The median ending balance was <strong>{money(final[2])}</strong> across {fmt(checkpoints.count,0)} simulated paths. The middle 80% ended between <strong>{money(final[1])}</strong> and <strong>{money(final[3])}</strong>. In {checkpoints.below} paths, the investment finished below its $10,000 starting value.</p>
  <p>The simulation draws six-month blocks of {symbol} total returns from {sample} with replacement. It reinvests dividends and assumes no additional deposits. The results are hypothetical and depend on the historical sample.</p>
  <details open={plain||undefined}><summary>Monte Carlo chart and annual percentiles</summary>
