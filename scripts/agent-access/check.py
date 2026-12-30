@@ -15,6 +15,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://tradingninvestment.com"
 BASE = "/data/calculators/"
+CATALOG = ORIGIN + "/data/research/index.json"
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 ARTICLE = re.compile(r'"@type"\s*:\s*(?:\[\s*)?"(?:Article|BlogPosting|NewsArticle|ScholarlyArticle|TechArticle)"')
 SKIP = {"style", "template", "script", "svg"}
@@ -45,6 +46,9 @@ class Page(HTMLParser):
         self.stack = []
         self.fields = defaultdict(list)
         self.links, self.ids, self.sources, self.cutoffs = set(), set(), set(), set()
+        self.main_links = []
+        self.bylines = []
+        self.alternates = set()
         self.canonicals, self.examples, self.headings = [], {}, []
         self.results = {}
         self.kind = self.tools = self.description = ""
@@ -68,6 +72,8 @@ class Page(HTMLParser):
             self.ids.add(a["id"])
         if tag == "link" and "canonical" in (a.get("rel") or "").lower().split():
             self.canonicals.append(a.get("href"))
+        if tag == "link" and a.get("rel") == "alternate" and a.get("type") == "application/json":
+            self.alternates.add(a.get("href"))
         if tag == "meta":
             name = (a.get("name") or "").lower()
             content = (a.get("content") or "").strip()
@@ -107,6 +113,14 @@ class Page(HTMLParser):
         if tag == "a" and a.get("href"):
             href = a["href"]
             self.links.add(href)
+            if "author" in (a.get("rel") or "").lower().split():
+                name = []
+                self.bylines.append((href, name))
+                captures.append(name)
+            if any(parent[0] == "main" for parent in self.stack):
+                label = [a.get("aria-label") or ""]
+                self.main_links.append((href, label))
+                captures.append(label)
             if "data-tni-source" in a:
                 self.sources.add(href)
             if a.get("data-tni-example"):
@@ -327,7 +341,91 @@ def check_growth(dist, article, row, links, listing, all_rows, article_page):
         require(next(records, None) is None, "extra factor row")
 
 
-def audit(dist, existing):
+def research_links(page, url):
+    """Only follow labelled HTML links in the library, never the global footer or JS."""
+    return {urljoin(url, href) for href, label in page.main_links if compact(label)}
+
+
+def check_library(dist, registry, readable):
+    home = ORIGIN + "/research/"
+    archive = home + "archive/"
+
+    def links(url):
+        readable(url)
+        page = Page((local_path(dist, url) / "index.html").read_text(encoding="utf-8"))
+        require(page.canonicals == [url] and not page.noindex, "invalid Research hub " + url)
+        if url == home:
+            require(CATALOG in {urljoin(home, href) for href in page.alternates}, "missing Research catalog link")
+        return research_links(page, url)
+
+    # A complete HTML index survives pagination and the rotating Latest list.
+    direct = links(home)
+    missing = sorted(set(registry) - direct)
+    require(not missing, "missing direct Research links: " + ", ".join(missing))
+    # Also prove readers can reach the articles through real collections.
+    # Avoid counting the all-articles archive, footers and cross-links between articles.
+    seen = {home, archive}
+    pending = list(direct)
+    found = set()
+    while pending:
+        url = pending.pop().split("#", 1)[0].split("?", 1)[0]
+        if not url.startswith(home) or url in seen or url in registry or not url.endswith("/"):
+            continue
+        seen.add(url)
+        targets = links(url)
+        found.update(targets.intersection(registry))
+        pending.extend(targets)
+    missing = sorted(set(registry) - found)
+    require(not missing, "unreachable through Research categories: " + ", ".join(missing))
+
+
+def article_metadata(html, page, url):
+    """Find the Article in standalone or @graph JSON-LD and check the reader's byline."""
+    def articles(obj):
+        if isinstance(obj, list):
+            for item in obj:
+                yield from articles(item)
+        elif isinstance(obj, dict):
+            types = obj.get("@type", [])
+            if isinstance(types, str):
+                types = [types]
+            if set(types).intersection({"Article", "NewsArticle", "BlogPosting", "ScholarlyArticle", "TechArticle"}):
+                yield obj
+            yield from articles(obj.get("@graph"))
+
+    scripts = re.findall(r'<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html, re.S | re.I)
+    items = list(articles([json.loads(text) for text in scripts]))
+    require(len(items) == 1, "expected one Article in JSON-LD")
+    article = items[0]
+    author = article.get("author")
+    require(isinstance(author, dict) and author.get("@type") == "Person" and
+            isinstance(author.get("name"), str) and author["name"].strip() and
+            isinstance(author.get("url"), str) and author["url"].startswith("https://"),
+            "missing Article author name or profile URL")
+    require(any(compact(name) == author["name"] and urljoin(url, href) == author["url"]
+                for href, name in page.bylines), "byline must match the Article author and profile")
+    return article
+
+
+def catalog_topics(dist, registry):
+    entries = read_json(dist / "data/research/topics.json")
+    topics = {entry["url"]: entry for entry in entries}
+    require(len(entries) == len(topics) and topics.keys() == registry.keys(), "research topic coverage mismatch")
+    for url, entry in topics.items():
+        for field in ("categories", "topics", "related"):
+            values = entry[field]
+            require(isinstance(values, list) and (values or (field == "related" and len(registry) == 1))
+                    and all(isinstance(v, str) and v.strip() for v in values),
+                    f"{url}: missing {field}")
+        require(entry["kind"] and (entry["symbol"] is None or isinstance(entry["symbol"], str)),
+                f"{url}: invalid article type or symbol")
+        related = set(entry["related"])
+        require(url not in related and related <= registry.keys() and len(related) == len(entry["related"]),
+                f"{url}: invalid related article")
+    return topics
+
+
+def audit(dist, existing, *, publish=False):
     folder = dist / "data/calculators"
     coverage = read_json(folder / "articles.json")
     registry = {item["url"]: item["annual_growth"] for item in coverage}
@@ -346,12 +444,20 @@ def audit(dist, existing):
     robots.parse((dist / "robots.txt").read_text(encoding="utf-8").splitlines())
 
     def readable(url):
-        for bot in ("Googlebot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "PerplexityBot", "*"):
+        for bot in ("Googlebot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User",
+                    "PerplexityBot", "Perplexity-User", "*"):
             require(robots.can_fetch(bot, url), f"robots.txt blocks {bot} on {url}")
 
     for name in ("", "index.json", "articles.json", "annual.csv"):
         readable(ORIGIN + BASE + name)
+    check_library(dist, registry, readable)
+    for resource in (CATALOG, ORIGIN + "/data/research/topics.json", ORIGIN + "/llms.txt",
+                     ORIGIN + "/llms-full.txt", ORIGIN + "/sitemap.xml"):
+        readable(resource)
+    topics = catalog_topics(dist, registry)
+    short = (dist / "llms.txt").read_text(encoding="utf-8")
     listing = (dist / "llms-full.txt").read_text(encoding="utf-8")
+    require(all(CATALOG in index for index in (short, listing)), "missing catalog in AI discovery files")
     sitemap = {e.text for e in ElementTree.parse(dist / "sitemap.xml").findall(".//{*}loc")}
     # Include Article markup even when a generator forgot to register the route.
     routes = set(registry)
@@ -362,6 +468,7 @@ def audit(dist, existing):
             if ARTICLE.search(html) or "data-tni-research=" in html or 'rel="author"' in html:
                 routes.add(ORIGIN + route)
     errors, downloads = [], {}
+    records = []
     strict = 0
     for url in sorted(routes):
         try:
@@ -369,11 +476,14 @@ def audit(dist, existing):
             require(url == ORIGIN + path and path.endswith("/"), "expected canonical TNI article path")
             require(url in registry or existing.get(path) == "market", "article absent from research registry")
             readable(url)
+            require(re.search(re.escape(url) + r'(?=[\s)#?\]]|$)', short), "missing from llms.txt")
             require(url in sitemap and re.search(re.escape(url) + r'(?=[\s)#?\]]|$)', listing), "missing from sitemap or llms-full.txt")
             html = (local_path(dist, url) / "index.html").read_text(encoding="utf-8")
             require(ARTICLE.search(html), "missing Article metadata")
             page = Page(html)
             page.basic(url)
+            metadata = article_metadata(html, page, url)
+            readable(metadata["author"]["url"])
             links = {urljoin(url, href) for href in page.links}
             files = {}
             for href in sorted(links):
@@ -389,19 +499,44 @@ def audit(dist, existing):
                 readable(growth[url]["guide"])
                 check_growth(dist, url, growth[url], links, listing, all_rows, page)
             if path not in existing or page.kind or page.tools:
+                dates = [metadata.get(key) for key in ("datePublished", "dateModified")]
+                require(all(isinstance(d, str) and re.match(r"^\d{4}-\d\d-\d\d(?:T|$)", d) for d in dates),
+                        "supply datePublished and dateModified in Article metadata")
+                published, modified = (datetime.fromisoformat(d.replace("Z", "+00:00")).date() for d in dates)
+                require(modified >= published, "editorial modification precedes publication")
                 check_evidence(page, url, url in growth, files)
                 strict += 1
+            # Never substitute an editorial date for a market observation.
+            record = topics.get(url) or dict(url=url, symbol=None, kind="market", categories=["market"],
+                                             topics=["sentiment"], related=[])
+            require(set(record["related"]) <= links, "related research missing from article HTML")
+            records.append({
+                **record, "title": page.text("title"), "description": page.description,
+                "evidence_checked": bool(page.kind and page.tools),
+                "author": {k: metadata["author"][k] for k in ("name", "url")},
+                "published": metadata.get("datePublished"), "modified": metadata.get("dateModified"),
+                "observation_dates": sorted(page.cutoffs), "annual_growth": registry.get(url),
+                "ytd": growth.get(url, {}).get("ytd"),
+                "downloads": sorted(files), "sources": sorted(page.sources),
+                "examples": {key: urljoin(url, href) for key, href in page.examples.items()},
+            })
         except (ValueError, KeyError, OSError, TypeError, csv.Error, OverflowError, ZeroDivisionError) as exc:
             errors.append(f"{url}: {exc}")
     if errors:
         raise ValueError("\n".join(errors))
     require(not all_rows, "unexpected series in combined CSV")
-    return (f"Agent access passed for {len(routes)} articles ({strict} under the new release rules). "
+    if publish:
+        target = local_path(dist, CATALOG)
+        data = {"schema_version": 1, "articles": records}
+        target.write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8")
+        require(read_json(target) == data, "published research catalog does not match the release")
+    return (f"Verified {len(registry)} direct Research links and category paths. "
+            f"Agent access passed for {len(routes)} articles ({strict} under the new release rules). "
             f"Verified {len(growth)} annual guides, {len(combined)} annual rows and {len(downloads)} local downloads.")
 
 
 if __name__ == "__main__":
     try:
-        print(audit(ROOT / "dist", read_json(Path(__file__).with_name("existing-research.json"))))
+        print(audit(ROOT / "dist", read_json(Path(__file__).with_name("existing-research.json")), publish=True))
     except (OSError, ValueError, KeyError, TypeError, csv.Error) as error:
         sys.exit("Agent access check failed\n" + str(error))

@@ -64,7 +64,7 @@ const schema = {
   '@context': 'https://schema.org', '@type': 'Article',
   headline: 'AAPL Earnings 2026: Do iPhone Releases Impact Apple Earnings and Stock Performance?',
   description, mainEntityOfPage: `https://tradingninvestment.com${route}`,
-  author: { '@type': 'Person', name: 'Kamal Khondkar', url: 'https://tradingninvestment.com/about/' },
+  author: { '@type': 'Person', name: 'Kamal Khondkar', url: 'https://tradingninvestment.com/about/#kamal-khondkar' },
   publisher: { '@type': 'Organization', name: 'TradingNInvestment', url: 'https://tradingninvestment.com/' },
 }
 // Keep bootstrap data outside #root so client rendering starts with populated tables.

@@ -11,9 +11,30 @@ const closeEnough = (actual, expected, tolerance, label) => {
     Math.abs(actual-expected)<=tolerance, label+' disagrees with the quote archive')
 }
 
+// A separate quote refresh can retain a pre-distribution adjustment even
+// when the raw close and date match. Take BOTH adjustments from the daily
+// study that produced the return, checking its dates and prices independently.
+function studyEndpoints(symbol, csv, start, end) {
+  const [header,...lines]=csv.trim().split(/\r?\n/)
+  assert.deepEqual(header.split(',').slice(0,3),['Date','Close','Adj Close'])
+  const rows=lines.map(line=>line.split(','))
+  const first=rows.findLast(([day])=>day<end[0].slice(0,4))
+  const last=rows.at(-1)
+  return [first,last].map((row,i)=>{
+    const [day,price]=i===0?start:end
+    assert.equal(row?.[0],day,symbol+' study endpoint differs from quote date')
+    assert.equal(rows.filter(r=>r[0]===day).length,1,symbol+' duplicate study endpoint')
+    // The article price archive rounds unadjusted closes to six decimals.
+    closeEnough(Number(row[1]),price,.000000501,symbol+' study close on '+day)
+    const adjusted=Number(row[2])
+    assert.ok(Number.isFinite(adjusted) && adjusted>0,symbol+' invalid adjusted close on '+day)
+    return adjusted
+  })
+}
+
 // Partial years never enter the compounding tables. Report their own
 // endpoints so a consumer can recompute the result without JavaScript.
-export function sessionReport(symbol, quote, annual, method, real) {
+export function sessionReport(symbol, quote, annual, method, real, studyCsv) {
   const through=annual.through_date
   const year=Number(through.slice(0,4))
   assert.equal(symbol,quote.symbol)
@@ -29,11 +50,14 @@ export function sessionReport(symbol, quote, annual, method, real) {
     closing_unit:symbol.startsWith('^')?'index points':'USD',start_close:start[1],end_close:end[1],
     price_return_pct:pct(price),source:'https://finance.yahoo.com/quote/'+encodeURIComponent(symbol.replace('.','-'))+'/history/',
     calculation:'100 × (end close / prior year-end close − 1). Price excludes distributions. Total uses adjusted closes.'}
+  if (studyCsv!==undefined) assert.ok(method,symbol+' missing study return')
   if (method) {
     assert.equal(method.data_through,through,symbol+' total return cutoff differs from price cutoff')
     assert.equal(method.year,year)
     closeEnough(method.price_return,price,.0002,symbol+' annual price')
-    const first=quote.annualAdjusted?.[start[0]], last=quote.annualAdjusted?.[through]
+    const [first,last]=studyCsv===undefined
+      ? [quote.annualAdjusted?.[start[0]],quote.annualAdjusted?.[through]]
+      : studyEndpoints(symbol,studyCsv,start,end)
     if (first>0 && last>0) {
       const total=rate(first,last)
       closeEnough(method.total_return,total,.001,symbol+' total return')
@@ -66,7 +90,8 @@ export function closingSnapshot(c,dist) {
   const rates=board?data:fs.existsSync(fileMethods)?read(fileMethods):null
   const method=(board?rates.methods:rates?.data)?.at(-1)
   const annual=board?{year:method.year,through_date:method.data_through,return_pct:method.price_return}:data.current_year
-  const report=sessionReport(symbol,quote,annual,method,rates?.real?.at(-1))
+  const studyCsv=id==='soxl'?fs.readFileSync('src/data/market/soxl/daily.csv','utf8'):undefined
+  const report=sessionReport(symbol,quote,annual,method,rates?.real?.at(-1),studyCsv)
   report.article=c.article
   if(board){
     // Preserve the original two columns and date each row, including YTD.

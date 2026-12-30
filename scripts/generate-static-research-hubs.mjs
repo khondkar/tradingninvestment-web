@@ -30,6 +30,15 @@ let author
 try {
   getHubSearch = (await vite.ssrLoadModule('/src/research/search-metadata.ts')).getHubSearch
   graph = await vite.ssrLoadModule('/src/research/discovery.ts')
+  // Exercise the same search readers use, including results below the latest three.
+  const { findMatches } = await vite.ssrLoadModule('/src/components/home/searchCatalog.ts')
+  for (const item of graph.researchItems) {
+    if (findMatches(item.title, '/research/')[0]?.path !== item.path)
+      throw new Error('Research search did not resolve the article title ' + item.path)
+    if (item.symbol && !findMatches(item.symbol, '/research/').some(hit => hit.path === item.path))
+      throw new Error('Research search omitted ' + item.path + ' for ' + item.symbol)
+  }
+  console.log('Verified Research search for ' + graph.researchItems.length + ' articles.')
   const appModule = await vite.ssrLoadModule('/src/App.tsx')
   const publication = await vite.ssrLoadModule('/src/research/qqq-qld-tqqq/publication.ts')
   backtest = publication.backtestPublication
@@ -61,6 +70,14 @@ try {
 }
 
 const { researchHubs, researchItems, getItemHubs, getRelatedItems } = graph
+// Keep recommendation metadata on the same public graph as the library.
+const researchDir = path.join(dist, 'data/research')
+fs.mkdirSync(researchDir, { recursive: true })
+fs.writeFileSync(path.join(researchDir, 'topics.json'), JSON.stringify(researchItems.map(item => ({
+  url: origin + item.path, symbol: item.symbol || null, kind: item.kind,
+  categories: item.categories, topics: graph.getResearchTopics(item),
+  related: getRelatedItems(item).map(other => origin + other.path),
+}))) + '\n')
 const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const link = (url, label) => `<a href="${escape(url)}">${escape(label)}</a>`
 const etfStyles = fs.readFileSync(path.join(root, 'src/components/research/EtfSpotlight.css'), 'utf8')
@@ -84,6 +101,8 @@ for (const hub of researchHubs) {
     .replace(/(<link\s+rel="canonical"\s+href=")[^"]*("\s*\/>)/, `$1${origin + hub.path}$2`)
     .replace('<div id="root"></div>', `<div id="root">${markup}</div>`)
   if (!html.includes(markup)) throw new Error(`Unable to inject hub content for ${hub.path}`)
+  if (hub.path === '/research/') html = html.replace('</head>',
+    '<link rel="alternate" type="application/json" title="TNI research catalog" href="/data/research/index.json"></head>')
   const target = path.join(dist, hub.path.slice(1), 'index.html')
   fs.mkdirSync(path.dirname(target), { recursive: true })
   fs.writeFileSync(target, html)

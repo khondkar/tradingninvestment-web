@@ -2,8 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {gunzipSync} from 'node:zlib'
 import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
 import {alignQqq,alignSpy} from '../spy-market.mjs'
-import {sessionReport} from '../calculators/closing.mjs'
+import {closingSnapshot,sessionReport} from '../calculators/closing.mjs'
+import {base} from '../calculators/data.mjs'
 
 const read = path => JSON.parse(fs.readFileSync(path,'utf8'))
 const archive = symbol => JSON.parse(gunzipSync(Buffer.from(fs.readFileSync('scripts/data/index-funds/'+symbol+'.json.gz.b64','utf8'),'base64')))
@@ -21,6 +24,42 @@ test('quote, annual, adjusted and CPI cutoffs are not interchangeable',()=>{
   assert.throws(()=>sessionReport('EX',quote,annual,{...method,data_through:'2026-10-05'},real))
   assert.throws(()=>sessionReport('EX',quote,annual,{...method,total_return:2},real))
   assert.throws(()=>sessionReport('EX',quote,annual,method,{...real,date:'2026-12-30'}))
+})
+
+test('an adjusted history revision must agree with both raw quote endpoints and the study return',()=>{
+  const quote={symbol:'EX',through:'2026-01-02',rows:[['2025-12-31',100],['2026-01-02',99]],
+    annualAdjusted:{'2025-12-31':100,'2026-01-02':99}}
+  const annual={year:2026,return_pct:-1,through_date:quote.through}
+  const method={year:2026,price_return:-1,total_return:10,data_through:quote.through}
+  const csv='Date,Close,Adj Close\n2025-12-31,100,90\n2026-01-02,99,99\n'
+  const run=(input,m=method)=>sessionReport('EX',quote,annual,m,null,input)
+  assert.throws(()=>run(undefined),/total return/)
+  const r=run(csv)
+  assert.deepEqual([r.start_adjusted,r.end_adjusted,r.price_return_pct,r.total_return_pct],[90,99,-1,10])
+  assert.throws(()=>run(csv,{...method,total_return:-1}),/total return/)
+  assert.throws(()=>run(csv.replace('100,90','101,90')),/study close/)
+  assert.throws(()=>run(csv.replace('99,99','98,99')),/study close/)
+  assert.throws(()=>run(csv.replace('2025-12-31','2025-12-30')),/endpoint/)
+  assert.throws(()=>run(csv.replace('2026-01-02','2026-01-05')),/endpoint/)
+  assert.throws(()=>run(csv+'2026-01-02,99,99'),/duplicate/)
+  for(const bad of ['','0','-1','NaN','Infinity'])
+    assert.throws(()=>run(csv.replace(',90',','+bad)),/invalid adjusted/)
+})
+
+test('published SOXL YTD uses the same adjusted endpoints as its daily study',t=>{
+  const dist=fs.mkdtempSync(path.join(os.tmpdir(),'tni-soxl-'))
+  t.after(()=>fs.rmSync(dist,{recursive:true,force:true}))
+  const folder=path.join(dist,base,'soxl')
+  fs.mkdirSync(folder,{recursive:true})
+  closingSnapshot({id:'soxl',symbol:'SOXL'},dist)
+  const r=read(path.join(folder,'ytd.json'))
+  const daily=fs.readFileSync('src/data/market/soxl/daily.csv','utf8').trim().split(/\r?\n/).slice(1)
+  const adjusted=new Map(daily.map(line=>{const [day,,value]=line.split(',');return [day,Number(value)]}))
+  assert.equal(r.start_adjusted,adjusted.get(r.start_close_date))
+  assert.equal(r.end_adjusted,adjusted.get(r.as_of))
+  const latest=read('src/data/charts/soxlReturnMethods.json').data.at(-1)
+  assert.equal(r.as_of,latest.data_through)
+  assert.ok(Math.abs(r.total_return_pct-latest.total_return)<.0001)
 })
 
 test('QQQ and SPY quotes, annual performance, peers and trading inputs share one close',()=>{
