@@ -1,4 +1,4 @@
-import {investmentOutcome} from '../investment.mjs'
+import {completeRates,investmentOutcome} from '../investment.mjs'
 export const reportPath='/data/xlc-research.json'
 export const annualPath='/data/xlc-yearly-returns.csv'
 
@@ -17,7 +17,31 @@ export function companies(stocks){
  return [...groups.values()].sort((a,b)=>b.weight-a.weight)
 }
 const round=n=>Number(n.toFixed(4))
+function requireYears(history){
+ if(!history.length)throw Error('Missing XLC annual history')
+ for(const [i,row] of history.entries()){
+  if(!Number.isInteger(row.year)||(i>0&&row.year!==history[i-1].year+1))throw Error('Nonconsecutive XLC years at '+row.year)
+  if(!completeRates(row.rates))throw Error('Incomplete XLC returns for '+row.year)
+  if(!completeRates(row.spyRates))throw Error('Incomplete SPY returns for '+row.year)
+ }
+}
+
+// Fail the publication before the comparison, downloads or examples can disagree.
+function checkedSeries(data,ticker){
+ const prices=data[ticker]
+ for(const [i,row] of data.XLC.entries()){
+  const day=row?.[0],quote=prices?.[i]
+  if(!day||(i>0&&day<=data.XLC[i-1][0])||quote?.[0]!==day||
+     !Number.isFinite(quote[1])||quote[1]<=0||!Number.isFinite(quote[2])||quote[2]<=0){
+   throw Error('Missing or invalid '+ticker+' close on '+(day||'row '+i))
+  }
+ }
+ if(prices.length!==data.XLC.length)throw Error('Unmatched '+ticker+' trading dates')
+ return prices
+}
 export function fundCosts(data){
+ if(!data.XLC?.length)throw Error('Missing XLC daily prices')
+ if(data.XLC.at(-1)?.[0]!==data.profile.through)throw Error('Missing XLC close on '+data.profile.through)
  const start=data.XLC[0][0],end=data.XLC.at(-1)[0]
  return [
   ['XLC',parseFloat(data.profile.fee),data.profile.source],
@@ -25,11 +49,12 @@ export function fundCosts(data){
   ['FCOM',0.084,'https://institutional.fidelity.com/app/proxy/content?literatureURL=%2F9868341.PDF'],
   ['SPY',0.0945,'https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy']
  ].map(([ticker,fee,source])=>{
-  const prices=data[ticker],first=prices.find(r=>r[0]===start),last=prices.find(r=>r[0]===end)
+  const prices=checkedSeries(data,ticker),first=prices[0],last=prices.at(-1)
   return {ticker,expense_ratio_pct:fee,annual_cost_usd:round(100*fee),start,end,total_return_pct:round(100*(last[2]/first[2]-1)),source}
  })
 }
 export function reportFor(data,history){
+ requireYears(history)
  const {profile,XLC,stocks}=data
  const annual=history.map(({year,partial,from,through,rates})=>({
   year,period:partial?'YTD':'full year',start_close:from,price_through:through[0],total_through:through[1],
@@ -54,11 +79,13 @@ export function reportFor(data,history){
 
 // Every downloaded example uses the same data and rounding as its interactive control.
 export function xlcExamples(data,history,charts){
+ requireYears(history)
  const amount='25000'
  const dollars=(n,places=0)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:places,maximumFractionDigits:places})
  const {profile,stocks,XLC}=data
  const exposure=companies(stocks).slice(0,2).reduce((sum,row)=>sum+row.weight,0)
- const investment=investmentOutcome(history,Number(amount),2020,2025)[1]
+ const investment=investmentOutcome(history,Number(amount),2020,2025)?.[1]
+ if(!investment)throw Error('Incomplete XLC investment example for 2020–2025')
  const last=XLC.at(-1)[0]
  const through=XLC.findLast(([date])=>date.slice(0,7)<profile.nextSession.slice(0,7))[0]
  return [

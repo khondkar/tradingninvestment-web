@@ -120,7 +120,7 @@ export function createInvestment({symbol,name,slug,benchmark='SPY'},history){
     returnText={percent(result.change)} annualText={result.annual===null?'Under 1 year':percent(result.annual)}
     dates={date(result.begin)+' – '+date(result.through)}/>
    </>
-   :<div className="ti-error" role="alert">Enter a positive amount with up to two decimal places.</div>}
+   :<div className="ti-error" role="alert">{Number.isFinite(amount)&&amount>0?'Return data is incomplete for this period. Choose a different year range.':'Enter a positive amount with up to two decimal places.'}</div>}
   </div>
  }
 }
