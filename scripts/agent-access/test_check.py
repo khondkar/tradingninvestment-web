@@ -4,14 +4,15 @@ import unittest
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
-from check import audit, BASE, ORIGIN, Page, check_displayed_return
+from check import audit, BASE, ORIGIN, CATALOG, Page, check_displayed_return
 
 URL = ORIGIN + "/test-study/"
 HTML = """<!doctype html><html><head><title>Investment costs</title>
 <meta content="One year of fee drag" name="description">
 <link href="%s" rel="canonical">
-<script type="application/ld+json">{"@type":"Article"}</script></head>
+<script type="application/ld+json">{"@graph":[{"@type":"Article","datePublished":"2025-10-01","dateModified":"2026-01-05","author":{"@type":"Person","name":"Test Author","url":"https://tradingninvestment.com/about/#test"}}]}</script></head>
 <body><article data-tni-research="data" data-tni-calculators="fees">
+<a href="/about/#test" rel="author">Test Author</a>
 <h1>What did the fee cost?</h1>
 <p data-tni-finding>For an unchanged $10,000 balance the fee cost $20 in one year.</p>
 <time data-tni-cutoff datetime="2025-12-31">December 31, 2025</time>
@@ -43,9 +44,17 @@ class ReleaseTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
         self.write("/test-study/index.html", HTML)
+        self.home = f'<link rel="canonical" href="{ORIGIN}/research/"><main><details><summary>All studies</summary><a href="/test-study/">Fees</a></details><a href="/research/etfs/">ETFs</a></main>'
+        self.hub = f'<link rel="canonical" href="{ORIGIN}/research/etfs/"><main><a href="/test-study/">Fees</a></main>'
+        self.home = '<link rel="alternate" type="application/json" href="/data/research/index.json">' + self.home
+        self.write("/research/index.html", self.home)
+        self.entry = dict(url=URL, symbol="EX", kind="article", categories=["etf"], topics=["cost"], related=[])
+        self.write("/data/research/topics.json", [self.entry])
+        self.write("/research/etfs/index.html", self.hub)
         self.write("/robots.txt", "User-agent: *\nAllow: /\n")
         self.write("/sitemap.xml", "<urlset><url><loc>" + URL + "</loc></url></urlset>")
-        self.write("/llms-full.txt", "[Example](" + URL + ")")
+        for name in ("llms.txt", "llms-full.txt"):
+            self.write("/" + name, "[Example](" + URL + ")\n" + CATALOG)
         self.write(BASE + "articles.json", [{"url": URL, "annual_growth": None}])
         self.write(BASE + "index.json", {"annual_returns_csv": ORIGIN + BASE + "annual.csv", "series": []})
         self.write(BASE + "annual.csv", "series_id,calendar_year\n")
@@ -59,7 +68,37 @@ class ReleaseTests(unittest.TestCase):
         file.write_text(value if isinstance(value, str) else json.dumps(value), encoding="utf-8")
 
     def test_new_research(self):
-        self.assertIn("1 under the new release rules", audit(self.root, {}))
+        self.assertIn("1 under the new release rules", audit(self.root, {}, publish=True))
+        catalog = json.loads((self.root / "data/research/index.json").read_text(encoding="utf-8"))
+        self.assertEqual(catalog["schema_version"], 1)
+        article, = catalog["articles"]
+        self.assertEqual(article["author"]["name"], "Test Author")
+        self.assertEqual(article["observation_dates"], ["2025-12-31"])
+        self.assertEqual(article["topics"], ["cost"])
+        self.assertIn("amount=10000", article["examples"]["fees"])
+
+    def test_recommendation_and_short_discovery_inputs(self):
+        for change in (dict(topics=[]), dict(related=[URL]), dict(related=[ORIGIN+"/missing/"])):
+            self.write("/data/research/topics.json", [{**self.entry, **change}])
+            with self.assertRaisesRegex(ValueError, "topics|related"):
+                audit(self.root, {})
+        self.write("/data/research/topics.json", [self.entry])
+        self.write("/llms.txt", CATALOG)
+        with self.assertRaisesRegex(ValueError, "missing from llms.txt"):
+            audit(self.root, {})
+
+    def test_research_requires_a_visible_link_and_a_separate_category_path(self):
+        for replacement in ['<a hidden href', '<a aria-hidden="true" href', '<span data-href']:
+            self.write("/research/index.html", self.home.replace("<a href", replacement, 1))
+            with self.assertRaisesRegex(ValueError, "missing direct Research links"):
+                audit(self.root, {})
+        self.write("/research/index.html", self.home)
+        self.write("/research/etfs/index.html", self.hub.replace("main", "footer"))
+        with self.assertRaisesRegex(ValueError, "unreachable through Research categories"):
+            audit(self.root, {})
+        self.write("/research/etfs/index.html", '<meta name="robots" content="noindex">' + self.hub)
+        with self.assertRaisesRegex(ValueError, "invalid Research hub"):
+            audit(self.root, {})
 
     def test_commentary_without_calculator(self):
         page = HTML.split("<table")[0].replace('"data"', '"commentary"').replace('"fees"', '"none"')
@@ -68,6 +107,11 @@ class ReleaseTests(unittest.TestCase):
 
     def test_broken_publications(self):
         for old, new, reason in [
+            ('rel="author"', 'hidden rel="author"', 'byline'),
+            ('>Test Author</a>', '>Someone Else</a>', 'byline'),
+            ('href="/about/#test"', 'href="/about/#other"', 'byline'),
+            ('datePublished', 'missingDate', 'datePublished'),
+            ('2026-01-05', '2025-01-01', 'precedes publication'),
             ('data-tni-research="data"', "", "declare data-tni-research"),
             ("data-tni-calculators", "old", "list calculators"),
             ('<h1>', '<h1 hidden>', "H1"),
@@ -110,7 +154,7 @@ class ReleaseTests(unittest.TestCase):
         self.write(BASE + "annual.csv",
                    "series_id,symbol,calendar_year,price_return_pct,total_return_pct,real_total_return_pct,article_url\n"
                    "example,EX,2025,10,,," + URL + "\n")
-        self.write("/llms-full.txt", URL + "\n" + guide)
+        self.write("/llms-full.txt", URL + "\n" + guide + "\n" + CATALOG)
         self.write(BASE + "example/annual.json", {**record, "rows": [{"year": 2025, "price": 10}]})
         periods = "first_year,last_year,price_factor,total_factor,real_total_factor\n2025,2025,1.1,,\n"
         self.write(BASE + "example/periods.csv", periods)
@@ -138,10 +182,10 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "robots.txt blocks"):
             audit(self.root, {})
         self.write("/robots.txt", "User-agent: *\nAllow: /\n")
-        self.write("/llms-full.txt", URL + "nested/")
+        self.write("/llms-full.txt", URL + "nested/\n" + CATALOG)
         with self.assertRaisesRegex(ValueError, "llms-full"):
             audit(self.root, {})
-        self.write("/llms-full.txt", URL)
+        self.write("/llms-full.txt", URL + "\n" + CATALOG)
         self.write("/another/index.html", HTML)
         with self.assertRaisesRegex(ValueError, "absent from research registry"):
             audit(self.root, {})

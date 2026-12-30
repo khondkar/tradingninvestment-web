@@ -2,13 +2,29 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { origin, publicPath, readMap, writeMap } from '../search-sitemap.mjs'
 import { updateMap } from '../finalize-sitemap.mjs'
-import { changedPaths, submit } from '../indexnow.mjs'
+import { changedPaths, submit, verifyLiveResearch } from '../indexnow.mjs'
 
 const path = '/research/etfs/tqqq/'
 const key = 'd'.repeat(32)
 const html = (route, body = 'Returns', asset = 'one') =>
   `<head><title>TQQQ</title><meta name="description" content="TQQQ results"><link rel="canonical" href="${origin + route}"></head><body><main>${body}</main><script src="/${asset}.js"></script></body>`
 const build = (date, previous, text, asset) => updateMap([path], previous, date, route => html(route, text, asset))
+
+test('a working direct URL is insufficient when the live library, catalog or article is stale', async () => {
+  const library = '/research/', feed = '/data/research/index.json'
+  const site = {
+    [library]:html(library, `<details id="research-index"><a href="${path}">TQQQ</a></details>`),
+    [path]:html(path).replace('TQQQ</title>', 'Fund</title>').replace('TQQQ results', 'Fund results'),
+    [feed]:JSON.stringify({schema_version:1, articles:[{url:origin+path,kind:'annual'}]}),
+  }
+  const map = updateMap([library,path],new Map(),'2026-11-10',p=>site[p])
+  const check = (files=site) => verifyLiveResearch(map,[path],async url=>new Response(files[new URL(url).pathname]))
+  await check()
+  await assert.rejects(check({...site,[library]:html(library)}), /differs/)
+  await assert.rejects(check({...site,[path]:site[path].replace('Returns','Outdated')}), /differs/)
+  await assert.rejects(check({...site,[feed]:site[feed].replace(path,'/missing/')}), /disagree/)
+  await assert.rejects(check({...site,[library]:site[library].replace('href="'+path+'"','href="/wrong/"')}), /disagree/)
+})
 test('dates survive rebuilds and asset changes, including a second update on the same day', () => {
   const first = build('2026-11-05', new Map())
   const next = build('2026-11-10', readMap(writeMap(first)), 'Returns', 'two')

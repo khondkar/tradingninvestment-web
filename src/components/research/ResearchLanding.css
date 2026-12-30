@@ -105,6 +105,18 @@ body:has(.tni-r-landing) .tni-global-search .tni-query-wrap input::placeholder {
 }
 .tni-r-landing .tni-r-latest time { font: 600 16px/1.4 var(--research-font); color: #314550 }
 .tni-r-landing .tni-r-latest li + li { border-color: #c9d1d5 }
+.tni-r-index { margin: 14px auto 0; color: var(--r-ink) }
+.tni-r-index summary { padding: 12px 8px; cursor: pointer; color: #075952; font-weight: 650 }
+.tni-r-index ul {
+  margin: 0; padding: 0; list-style: none; columns: 2 390px; column-gap: 36px;
+}
+.tni-r-index li { break-inside: avoid; border-top: 1px solid var(--r-line) }
+.tni-r-index li a {
+  display: grid; grid-template-columns: 4.6em minmax(0,1fr); align-items: baseline;
+  min-height: 48px; padding: 13px 8px; font: 550 16px/1.45 var(--research-font); overflow-wrap: anywhere;
+}
+.tni-r-index strong { color: #075952; font-weight: 700 }
+.tni-r-index :is(a, summary):is(:hover, :focus-visible) { background: #eaf4f1; border-radius: 8px }
 .tni-r-landing .tni-r-section-title h2 { text-align: left }
 .tni-r-landing .tni-r-section-title > :is(a,span) { font: 650 16px/1.45 var(--research-font) }
 .tni-r-landing .tni-r-section-title > a span, .tni-r-landing .tni-r-card-footer > span { font: 400 17px/1 Arial,sans-serif }

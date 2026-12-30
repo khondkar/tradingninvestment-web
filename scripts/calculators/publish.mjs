@@ -105,6 +105,7 @@ export function publish(dist){
   const file=path.join(dist,name)
   let text=fs.readFileSync(file,'utf8')
   if(text.includes(origin+base+'index.json'))continue
+  text+='\n- [Research catalog with authors, topics, related articles and data downloads]('+origin+'/data/research/index.json)\n'
   text+='\n## Investment calculator data\n\n- [Plain HTML guides]('+origin+base+')\n- [Combined annual returns CSV]('+origin+base+'annual.csv)\n- [Series and period downloads]('+origin+base+'index.json)\n- [Coverage by article]('+origin+base+'articles.json)\n'
   if(name==='llms-full.txt')for(const c of catalog)text+='- ['+c.symbol+' growth, '+c.first_year+'–'+c.last_year+']('+c.guide+') · [Factors]('+c.periods+')\n'
   fs.writeFileSync(file,text)

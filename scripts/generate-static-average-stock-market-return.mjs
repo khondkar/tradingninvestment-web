@@ -304,7 +304,7 @@ const structuredData =
             "Quant Researcher",
 
           url:
-            `${siteOrigin}/about/`,
+            `${siteOrigin}/about/#kamal-khondkar`,
         },
 
         publisher: {

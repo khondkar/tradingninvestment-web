@@ -83,8 +83,7 @@ function LatestArticles({ items, featured }: { items: ResearchItem[]; featured: 
   const excluded = new Set(featured.map(item => item.path))
   const now = Date.now()
   const latest = items
-    .filter(item => !excluded.has(item.path) &&
-      (item.kind === 'article' || (item.kind === 'annual' && item.categories.includes('stock'))))
+    .filter(item => !excluded.has(item.path))
     .map(item => ({ item, published: Date.parse(item.publishedAt ?? '') }))
     .filter(({ published }) => published <= now)
     .sort((a, b) => b.published - a.published)
@@ -109,6 +108,20 @@ function LatestArticles({ items, featured }: { items: ResearchItem[]; featured: 
 function SectionTitle({ title, label, href }: { title: string; label?: string; href?: string }) {
   return <div className="tni-r-section-title"><h2>{title}</h2>{label && (href ? <a href={href}>{label} <span aria-hidden="true">↗</span></a> : <span>{label}</span>)}</div>
 }
+// Keep direct links accessible even when a study leaves Latest or the first archive page.
+function ResearchIndex({ items }: { items: ResearchItem[] }) {
+  const sorted = [...items].sort((a,b) =>
+    (a.symbol || a.title).localeCompare(b.symbol || b.title, 'en') || a.title.localeCompare(b.title, 'en'))
+  return <details className="tni-r-index" id="research-index">
+    <summary>Browse all {sorted.length} studies by ticker and title</summary>
+    <ul>
+      {sorted.map(item => <li key={item.path}>
+        <a href={item.path}><strong>{item.symbol || 'Study'}</strong><span>{item.title}</span></a>
+      </li>)}
+    </ul>
+  </details>
+}
+
 function HubCard({ hub, label }: { hub: ResearchHub; label?: string }) {
   return <a className="tni-r-hub-card" href={hub.path}><span className="tni-r-kicker">{label || 'Explore research'}</span><h3>{hub.title.replace(/ Stock Intelligence$/, '').replace(/^.*: /, '')}</h3><p>{hub.description}</p><span className="tni-r-card-footer">Explore <span aria-hidden="true">↗</span></span></a>
 }
@@ -194,7 +207,7 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
   const children = researchHubs.filter((child) => child.parent === hub.path)
   const leveraged = hub.path === '/research/etfs/leveraged/'
   const leveragedFund = hub.view === 'company' && hub.parent === '/research/etfs/leveraged/'
-  const singleStudy = leveragedFund && items.length === 1
+  const singleStudy = hub.view === 'company' && hub.path.startsWith('/research/etfs/') && items.length === 1
   const isLanding = hub.view === 'landing'
   const [compactSearch, setCompactSearch] = useState(false)
   useEffect(() => {
@@ -278,6 +291,7 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
           </div>
         </section>}
         {isLanding && <LatestArticles items={items} featured={lead ? [lead, ...featured] : featured} />}
+        {isLanding && <ResearchIndex items={items} />}
         {lead && <section className="tni-r-fund-feature">
           <SectionTitle title={isLanding ? 'Featured article' : 'ETF research'} label={isLanding ? 'Browse indexes' : 'Fund comparison'} href={isLanding ? '/research/indexes/' : undefined} />
           <StudyCard item={lead} eager enlarge={isLanding} />

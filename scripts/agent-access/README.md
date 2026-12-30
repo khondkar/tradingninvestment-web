@@ -49,3 +49,29 @@ The inventory combines the public research registry with built pages carrying ar
 `existing-research.json` records the pre-rollout routes. It also identifies existing annual guides that must stay available. Do not add new routes to this file. Migrate an existing article by adding the declarations and removing its baseline entry once the new checks pass. The Market Sentiment page has its own discovery route outside the research registry.
 
 The gate compares stored values, labels and dates. It cannot judge whether a source is correct or whether every interactive control has been declared. Before release, compare results to the source, test direct scenario links in a fresh browser, check desktop and mobile, and inspect the JavaScript-disabled version. After deployment verify public retrieval separately. Static build checks cannot detect CDN rules, indexing decisions or an agent's tool permissions.
+
+## Release checklist
+
+### Required build checks
+
+1. Register the article in the public Research library. Its exact title must return the canonical page first. A ticker search must include the page when applicable. Readers must be able to follow both a direct link in Research and a separate path through a category with JavaScript disabled.
+2. Verify one canonical URL, one visible H1, a unique title and description, indexable metadata and a visible author name linked to the profile in Article JSON-LD. Check standalone Article objects and those nested in a graph.
+3. For every new study, supply publication and modification dates, dated observations, visible findings, primary sources, method and limitations. Declare the calculators. Data studies must include a captioned table and working data download. Match the example inputs and result to the linked data.
+4. Check crawler access to the article, index files, downloads and guides. Check the canonical URL in sitemap.xml, llms.txt and llms-full.txt. Both discovery files and the Research HTML must link to the public catalog.
+5. Verify a unique catalog record with a type, categories, topics and public related articles. Reject self-links, duplicates and unknown targets. Require the final catalog to agree with the assembled page and validated files.
+6. Run `npm run test:agent-access`, relevant regression tests and the full `npm run build` against the target revision with its scheduled data refreshes. Stop on any failure.
+
+### Human review
+
+- Check sources and date boundaries. Recompute important figures independently, including adjusted returns after distributions. Check missing data and edge cases.
+- Test desktop and mobile, with and without JavaScript. Follow the Research link, category path, ticker search, back navigation and deep links. Check the chart, PNG, CSV and embed when offered. Confirm the author profile and inspect for private material.
+
+### After deployment
+
+The existing IndexNow job waits for the release sitemap. It verifies the live Research page, catalog membership and changed research HTML before notifying IndexNow. A stale page or a missing record stops notification. Recheck after the deployment or cache catches up. Test the public article URL and downloads from outside the hosting environment. Record search engine indexing separately from these checks.
+
+### Public research catalog, version 1
+
+Read `/data/research/index.json` as JSON. Require `schema_version: 1` and use the canonical HTTPS `url` as the stable article identifier. The `articles` array contains title, description, author, kind, symbol when available, categories, topics, related canonical URLs, dates, sources, downloads, example links and annual growth or YTD data links when available. Use these public fields to retrieve, filter and recommend articles. Related articles are navigation suggestions. They do not express user preferences.
+
+Keep editorial dates separate from observation dates. Nulls and empty collections mean the information was unavailable or unmarked. Older pages can have sparse records. The `evidence_checked` flag indicates the page passed the new evidence and calculation checks. It does not certify external data accuracy. Use each dataset's own date when citing a number. A client can open a validated example URL or read a download. A future API or MCP server can serve this catalog without scraping the site. The static feed does not execute arbitrary calculations or grant access to private data.
