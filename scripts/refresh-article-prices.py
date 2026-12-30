@@ -1,4 +1,4 @@
-"""Refresh the dated quote strip without changing the historical study periods."""
+"""Refresh dated quotes and the annual tables that use the same closes."""
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode, quote
@@ -38,7 +38,20 @@ def extract(symbol, result, days, cutoff):
             or not values["low"] <= min(values["open"], closes[-1])
             or not values["high"] >= max(values["open"], closes[-1])):
         raise ValueError("Invalid closing price or trading range")
-    extra = {}
+    # Retain recent bars so a slower study can render the chart at a real
+    # common session without borrowing today's volume, open or daily range.
+    extra = {"recentBars": {d: [data[k][i] for k in ("open","high","low","volume")]
+             for i,d in enumerate(dates) if i >= len(dates)-31 and all(
+             isinstance(data[k][i], (int,float)) and math.isfinite(data[k][i]) and data[k][i]>0
+             for k in ("open","high","low","volume"))}}
+    # Keep adjusted endpoints only. The price chart uses unadjusted closes.
+    if symbol != "ANT" and not symbol.startswith("^"):
+        adjusted = result["indicators"]["adjclose"][0]["adjclose"]
+        anchors = [i for i, d in enumerate(dates) if i == len(dates)-1 or dates[i+1][:4] != d[:4]]
+        if len(adjusted) != len(dates) or any(not isinstance(adjusted[i], (float, int))
+                or not math.isfinite(adjusted[i]) or adjusted[i] <= 0 for i in anchors):
+            raise ValueError("Invalid adjusted annual close")
+        extra["annualAdjusted"] = {dates[i]: adjusted[i] for i in anchors}
     if symbol == "ANT":
         if (meta.get("exchangeName") != "NMS" or meta.get("instrumentType") != "EQUITY"
                 or dates[0] != "2026-11-19" or abs(closes[0] - 97.17) > .005):
@@ -104,7 +117,9 @@ def main():
         path = ROOT / (symbol.replace("^", "") + ".json")
         try:
             old = json.loads(path.read_text()) if path.exists() else {}
-            if old.get("through", "") >= days[-1] and (symbol != "ANT" or (
+            if old.get("through", "") > days[-1]:
+                raise ValueError("Refusing a stale update")
+            if old.get("through") == days[-1] and old.get("recentBars") and (symbol.startswith("^") or symbol == "ANT" or old.get("annualAdjusted")) and (symbol != "ANT" or (
                     set(old.get("peers", {})) == ANT_PEERS.keys()
                     and set(old.get("adjustedPeers", {})) == set(RISK_PEERS))):
                 continue
@@ -128,6 +143,8 @@ def main():
             print(symbol, "kept prior quote", str(exc)[:120], flush=True)
     if failed:
         raise SystemExit("Prices unavailable for " + ", ".join(failed))
+    from sync_annual_quotes import sync
+    sync(ROOT.parents[2])
 
 
 if __name__ == "__main__":

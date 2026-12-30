@@ -1,11 +1,14 @@
 import rows from '../../data/charts/amdFourReturns.json'
+import prices from '../../data/charts/amdAnnualReturns.json'
+
+const {year:current,through_date:through}=prices.current_year
 
 export function AmdFourWayChart() {
   return <section aria-labelledby="amd-four-way-chart">
     <h2 id="amd-four-way-chart" style={{scrollMarginTop:100}}>Annual returns compared: AMD, Nvidia, Nasdaq Composite and S&amp;P 500</h2>
     <figure style={{margin:'16px 0'}}>
       <a href="/images/social/amd-four-annual-returns.png"><img src="/images/social/amd-four-annual-returns.png" style={{display:'block',width:'100%',height:'auto'}} alt="Annual price returns from 2000 through November 12, 2026 for AMD, Nvidia, the Nasdaq Composite and the S&P 500" /></a>
-      <figcaption>Each point shows one calendar year’s price return. The 2026 point is year to date through November 12. <a href="#amd-annual-heading">See exact values for all four series</a>.</figcaption>
+      <figcaption>Each point shows one calendar year’s price return. This chart is a November 12, 2026 snapshot. <a href="#amd-annual-heading">See exact values for all four series</a>.</figcaption>
     </figure>
   </section>
 }
@@ -13,17 +16,17 @@ export function AmdFourWayChart() {
 export default function AmdAnnualComparison() {
   return <>
     <section aria-labelledby="amd-methodology"><h2 id="amd-methodology">Data and methodology</h2>
-    <p>The annual comparison uses daily closes for AMD, NVDA, the Nasdaq Composite (^IXIC), and the S&amp;P 500 (^GSPC). For each series, annual price return equals the ending close divided by the preceding year-end close, minus one. The chart and table display the same observations. Drawdown is measured from each series’ running closing high; recovery is the first subsequent close at or above that high. All four 2026 figures use November 12. The separate 15-trading-day model snapshot is dated November 13.</p></section>
+    <p>The annual comparison uses daily closes for AMD, NVDA, the Nasdaq Composite (^IXIC), and the S&amp;P 500 (^GSPC). For each series, annual price return equals the ending close divided by the preceding year-end close, minus one. The current table extends the original chart through {through}. Drawdown is measured from each series’ running closing high; recovery is the first subsequent close at or above that high. All four 2026 figures use November 12. The separate 15-trading-day model snapshot is dated November 13.</p></section>
     <section aria-labelledby="amd-annual-heading">
     <h2 id="amd-annual-heading" style={{scrollMarginTop:100}}>Year-by-year returns: AMD, Nvidia, Nasdaq Composite and S&amp;P 500</h2>
     <p>AMD’s best completed calendar year was 2009, when it rose 348.15% and the S&amp;P 500 gained 23.45%. One year earlier, AMD fell 71.20% and the index lost 38.49%. A shareholder who lived through both years experienced a very different result from someone who entered at the end of 2008.</p>
     <p>2022 shows what the four-way comparison adds. AMD lost 54.99%, while the S&amp;P 500 fell 19.44%. In 2023 AMD gained 127.59%, compared with 24.23% for the index. The table gives the corresponding Nvidia and Nasdaq returns for each year.</p>
-    <p><a href="/data/amd-annual-returns.csv" download>Download all four series (CSV)</a>. 2026 is year to date through November 12. All columns use split-adjusted closing prices and exclude dividends.</p>
+    <p><a href="/data/amd-annual-returns.csv" download>Download all four series (CSV)</a>. {current} is year to date through {through}. All columns use split-adjusted closing prices and exclude dividends.</p>
     <div style={{overflowX:'auto'}}><table style={{width:'100%',fontWeight:700,fontVariantNumeric:'tabular-nums',color:'#122e42'}}><caption>Annual price returns (%)</caption>
     <thead><tr>{['Year','AMD','Nvidia','Nasdaq Composite','S&P 500'].map(label=><th key={label} scope="col">{label}</th>)}</tr></thead><tbody>
-    {rows.slice().reverse().map(([year,...values])=><tr key={year}><th scope="row">{year}{year===2026?' YTD':''}</th>{values.map((value,i)=><td key={i} style={{textAlign:'right',padding:'5px 8px'}}>{value>0?'+':''}{value.toFixed(2)}%</td>)}</tr>)}
+    {rows.slice().reverse().map(([year,...values])=><tr key={year}><th scope="row">{year}{year===current?' YTD':''}</th>{values.map((value,i)=><td key={i} style={{textAlign:'right',padding:'5px 8px'}}>{value>0?'+':''}{value.toFixed(2)}%</td>)}</tr>)}
     </tbody></table></div>
-    <p>Each return compares the last split-adjusted close with the previous year’s last close. The 2000 row uses December 1999 as its starting point. The 2026 row uses November 12 and is excluded from completed-year rankings. Returns exclude dividends, taxes and trading costs.</p>
+    <p>Each return compares the last split-adjusted close with the previous year’s last close. The 2000 row uses December 1999 as its starting point. The {current} row uses the {through} close and is excluded from completed-year rankings. Returns exclude dividends, taxes and trading costs.</p>
     <p>Daily price histories: <a href="https://finance.yahoo.com/quote/AMD/history/">AMD</a> · <a href="https://finance.yahoo.com/quote/NVDA/history/">Nvidia</a> · <a href="https://finance.yahoo.com/quote/%5EIXIC/history/">Nasdaq Composite</a> · <a href="https://finance.yahoo.com/quote/%5EGSPC/history/">S&amp;P 500</a>.</p>
     <p>This research is for educational purposes only and does not constitute financial advice.</p>
   </section></>

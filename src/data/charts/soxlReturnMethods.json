@@ -38,7 +38,7 @@
     {
       "year": 2014,
       "price_return": 95.3347,
-      "total_return": 95.3416,
+      "total_return": 95.3417,
       "is_ytd": false,
       "data_through": "2014-12-31",
       "price_source": "Yahoo Finance SOXL Close",
@@ -68,7 +68,7 @@
     {
       "year": 2017,
       "price_return": 141.5061,
-      "total_return": 141.7052,
+      "total_return": 141.7053,
       "is_ytd": false,
       "data_through": "2017-12-29",
       "price_source": "Yahoo Finance SOXL Close",
@@ -108,7 +108,7 @@
     {
       "year": 2021,
       "price_return": 118.6911,
-      "total_return": 118.839,
+      "total_return": 118.8389,
       "is_ytd": false,
       "data_through": "2021-12-31",
       "price_source": "Yahoo Finance SOXL Close",
@@ -128,7 +128,7 @@
     {
       "year": 2023,
       "price_return": 224.7156,
-      "total_return": 226.9804,
+      "total_return": 226.9805,
       "is_ytd": false,
       "data_through": "2023-12-29",
       "price_source": "Yahoo Finance SOXL Close",
@@ -138,7 +138,7 @@
     {
       "year": 2024,
       "price_return": -13.0255,
-      "total_return": -12.3074,
+      "total_return": -12.3075,
       "is_ytd": false,
       "data_through": "2024-12-31",
       "price_source": "Yahoo Finance SOXL Close",
@@ -157,10 +157,10 @@
     },
     {
       "year": 2026,
-      "price_return": -5.6864,
-      "total_return": -5.6246,
+      "price_return": -11.4918,
+      "total_return": -11.0928,
       "is_ytd": true,
-      "data_through": "2026-12-28",
+      "data_through": "2026-12-29",
       "price_source": "Yahoo Finance SOXL Close",
       "total_return_source": "Yahoo Finance SOXL Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
@@ -188,7 +188,7 @@
       "partial": false,
       "date": "2013-12-31",
       "realPrice": 152.8775,
-      "real": 152.8775,
+      "real": 152.8776,
       "inflation": 1.5017
     },
     {
@@ -212,7 +212,7 @@
       "partial": false,
       "date": "2016-12-30",
       "realPrice": 108.9633,
-      "real": 118.9377,
+      "real": 118.9376,
       "inflation": 2.0746
     },
     {
@@ -220,7 +220,7 @@
       "partial": false,
       "date": "2017-12-29",
       "realPrice": 136.5177,
-      "real": 136.7127,
+      "real": 136.7128,
       "inflation": 2.1091
     },
     {

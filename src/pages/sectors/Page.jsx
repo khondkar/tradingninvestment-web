@@ -46,7 +46,7 @@ export function makeStudy(data, dashboard){
 const {symbol,key,sector,source,holdings,peers,study,nav,fee,inception,aum,industries,volume}=data.profile
 const publication=publications.find(p=>p.symbol===symbol)
 const {name,title,slug,image:crisisImage,imageAlt}=publication
-const {charts:{mc,sample,checkpoints},notes}=entries.find(e=>e.publication.symbol===symbol)
+const {charts:{mc,sample,checkpoints,lab},notes}=entries.find(e=>e.publication.symbol===symbol)
 const {hook,allocation,question,answer,recovery}=notes
 // Show live articles only, falling back to stocks while the remaining sectors are released.
 const links=[...new Set([...notes.links,'XLF','XLK','XLE','CVX','CAT','HD','WMT','JNJ','MSFT'])].filter(t=>t!==symbol&&stockLinks[t]).slice(0,6)
@@ -173,7 +173,11 @@ function Payouts(){
  <p className="tq-muted">Yahoo Finance distribution history, rounded to the nearest tenth of a cent. The first year may include only a partial year of payments.</p><a href={'#'+key+'-dividend-adjusted-return'}>See total returns with reinvestment →</a></section>
 }
 function Entry({active=true}){
- const [entry,change]=useState(study.peak)
+ const [entry,change]=useState(()=>{
+  if(symbol!=='XLC'||typeof location==='undefined')return study.peak
+  const date=new URLSearchParams(location.search).get('purchase')
+  return date&&daily.slice(0,-1).some(r=>r.date===date)?date:study.peak
+ })
  const records=useMemo(()=>daily.filter(r=>r.date>=entry),[entry])
  if(!active)return null
  const controls=<section className="tq-content entry"><h3>How long did it take to get $10,000 back?</h3>
@@ -221,7 +225,7 @@ function Research({plain}){
  const month=d=>new Date(d+'T12:00:00Z').toLocaleString('en-US',{year:'numeric',month:'long',timeZone:'UTC'})
  return <section className="tq-library analysis" id={key+'-recovery-study'}>
  <div className="kicker">{symbol} / Historical study</div><h2>{dashboard?'How quickly did '+symbol+' recover from the '+study.peak.slice(0,4)+' peak?':"One crash, two recovery dates"}</h2>
- <p>For a $10,000 investment in {symbol} at the {date(study.peak)} close, the low on {date(study.low)} left just <b>{cash(study.balance)}</b> with dividends reinvested. Recovering from that balance required a gain of {fmt(100*(10000/study.balance-1),1)}%.</p>
+ <p id={plain&&symbol==='XLC'?'xlc-crisis-test':undefined}>For a $10,000 investment in {symbol} at the {date(study.peak)} close, the low on {date(study.low)} left just <b>{cash(study.balance)}</b> with dividends reinvested. Recovering from that balance required a gain of {fmt(100*(10000/study.balance-1),1)}%.</p>
  <figure id={plain?key+'-drawdown':undefined}><img loading="lazy" src={crisisImage} width="1200" height="630" className="storyimage" alt={imageAlt} aria-details={dashboard?key+"-recovery-values":undefined}/>
  <figcaption id={plain?key+'-recovery':undefined}>{dashboard?<>The first close back above $10,000 came on {date(study.total)} with dividends reinvested and on {date(study.price)} for the original shares. <a href={'#'+key+'-recovery-values'}>See both balances at each date →</a></>:imageAlt}</figcaption></figure>
  <ChartEmbedAction asset={symbol} chart="study"/>
@@ -251,7 +255,7 @@ function Research({plain}){
 }
 const common={prefix:key,name:symbol,shortName:symbol,risk,downloads:declineDownloads(symbol,slug),basis:<p>Daily split-adjusted price closes, excluding dividends. <a href={'#'+key+'-recovery-study'}>Compare the two recovery dates →</a></p>}
 const download=<div className="xbuttons"><a href={annualCsv} download={symbol+'-returns.csv'}>Download annual returns ↓</a></div>
-const studyView=dashboard?.({data,publication,quote:<Intro/>,series,rows,rangeCsv,treasury,prices,Curve,fmt,cash,startYear,points,daily})
+const studyView=dashboard?.({data,charts:{mc,sample,checkpoints,lab},publication,quote:<Intro/>,series,rows,rangeCsv,treasury,prices,Curve,fmt,cash,startYear,points,daily})
 function Board(){
  const panels={
   holdings:<Holdings/>,
@@ -296,7 +300,7 @@ function Page(){
  const [plain,setPlain]=useState(true)
  useEffect(()=>setPlain(false),[])
  return <main className={dashboard?"tni-annual-page xlf-page dow-board ix-fund":"tni-annual-page xlf-page"}>
-  <div><article id="article" data-fund-symbol={symbol} data-sector-study={dashboard?"":undefined}>
+  <div><article id="article" {...(symbol==='XLC'?{'data-tni-research':'data','data-tni-calculators':'growth exposure fees investment recovery backtest optimizer simulation'}:{})} data-fund-symbol={symbol} data-sector-study={dashboard?"":undefined}>
    {studyView?<studyView.Header><Intro/></studyView.Header>:<section style={{marginBottom:30}}>
     <h1 className="tni-sp500-research-title">{title}</h1>
     <div className="xlf-dates">Research updated <time dateTime="2026-12-23">Dec 23, 2026</time> · Prices and holdings through <time dateTime={through}>{date(through)}</time></div>

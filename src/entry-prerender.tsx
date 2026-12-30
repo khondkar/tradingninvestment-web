@@ -1,3 +1,4 @@
+export {researchItems} from './research/discovery'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 import sp500AnnualReturns from './data/charts/sp500AnnualReturns.json'

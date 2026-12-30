@@ -235,6 +235,8 @@ for (const { symbol, path: route } of sectorPublications) {
       'Annual price, total and real returns with individual data dates (CSV) '+siteOrigin+communication.annualPath,
       'XLC vs VOX, FCOM and SPY '+siteOrigin+route+'#xlc-compare',
       'Company exposure at $25,000 '+siteOrigin+route+'?amount=25000#xlc-holdings',
+      ...communication.xlcExamples(sectorFile('xlc.json'),sectorFile('indexdata/years/xlc.json'),sectorFile('entries/xlc.json').charts)
+        .map(file=>'Calculator inputs and results ('+file.as_of+') '+siteOrigin+file.path),
     ]:[]),
     'Fundamentals: ' + siteOrigin + route + '#' + key + '-fundamentals',
     'State Street (' + snapshot.issuerDate + '): forward P/E ' + f.forwardPE.toFixed(2) +
@@ -246,6 +248,12 @@ for (const { symbol, path: route } of sectorPublications) {
 
 const spyRoute=spy.path
 researchDetails.set(spyRoute, [
+  'SPY data dates, assumptions and calculator inputs (HTML) '+siteOrigin+'/data/spy/',
+  'SPY daily prices and dividend-adjusted levels (CSV) '+siteOrigin+'/data/spy-daily.csv',
+  'SPY investment factors for all annual periods (CSV) '+siteOrigin+'/data/spy-investment-periods.csv',
+  'Monte Carlo monthly inputs and default percentiles (JSON) '+siteOrigin+'/data/spy-simulation.json',
+  'September 2008 purchase '+siteOrigin+spyRoute+'?amount=10000&buy=2008-09-15#spy-crisis-test',
+  'Monthly deposits '+siteOrigin+spyRoute+'?mcStart=10000&deposit=250&years=10&block=6&seed=43210&mix=100,0,0&every=1#spy-monte-carlo',
   'Annual price, total and real returns since 1994. Use the observation dates for each series, including partial years.',
   'Returns, holdings, expense ratios and two historical recovery tests (JSON) '+siteOrigin+reportPath,
   'Annual returns with separate observation dates (CSV) '+siteOrigin+annualPath,

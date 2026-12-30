@@ -65,3 +65,9 @@ html body main #article[data-fund-symbol=XLC] #board .xc-card p{font-size:16px!i
  #article[data-fund-symbol=XLC] .xc-card .xc-line{gap:5px}
  #article[data-fund-symbol=XLC] .xc-card h2{font-size:24px!important}
 }
+
+#article .xc-audit {margin-block:2rem}
+#article .xc-audit nav {display:flex;flex-wrap:wrap;gap:12px 24px}
+#article .xc-audit summary {padding:16px 0;cursor:pointer;font-weight:650}
+#article .xc-example {display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:12px 0;border-top:1px solid #dae4eb}
+#article .xc-example output {font-weight:700;font-variant-numeric:tabular-nums}

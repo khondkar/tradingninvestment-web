@@ -110,6 +110,10 @@
         ]
       ]
     },
-    "sample": "Jul 2018 – Nov 2026"
+    "sample": "Jul 2018 – Nov 2026",
+    "lab": {
+      "balance": 23188.01644279887,
+      "allocation": "80% SPY · 20% Cash"
+    }
   }
 }

@@ -6,12 +6,11 @@ import {requestPage} from '../../components/home/homeLinks'
 import './dow.css'
 import {createInvestment} from './Investment.jsx'
 import {investmentOutcome} from './investment.mjs'
-import spyQuote from '../../data/article-prices/SPY.json'
 import {lazy,Suspense} from 'react'
 import '../../components/research/SpyHistory.css'
 import './IndexFund.css'
 import {indexQuote} from './indexQuote.mjs'
-import qqqQuote from '../../data/article-prices/QQQ.json'
+
 import {Fundamentals,Holdings} from './IndexPanels'
 import {CompareEmbed} from './CompareShare.jsx'
 import {Payouts} from './DowPanels'
@@ -22,6 +21,7 @@ import {RiskBars,PurchaseBars} from './FundMeasures.jsx'
 import Reference from './FundReference'
 import {useState,useMemo,useEffect} from 'react'
 import {sectors as publications,dowStocks} from './catalog'
+import {spyHistory} from './spy/simulation'
 import {sectorHistory} from './series.mjs'
 
 import ArticlePrice from '../../components/research/ArticlePrice'
@@ -56,7 +56,7 @@ import '../xlf/xlf.css'
 import './SpyArticle.css'
 import CompareStudy from './spy/CompareStudy'
 import {PeerFrame} from './spy/PricePaths'
-import peerPrices from './spy/peerPrices.json'
+import peerPrices from './indexdata/spy-peers.json'
 import SpyStudy,{ToolHeader} from './spy/SpyStudy'
 
 const stockLinks={
@@ -80,7 +80,7 @@ function LongHistory({view}){
 }
 export function makeStudy(data){
 const {symbol,key,source,peers,study,volume,name}=data.profile
-if(symbol==='SPY')data={...data,peerPrices,followup}
+if(symbol==='SPY')data={...data,peerPrices,followup,crisisPrices:[...data.early,...data.SPY]}
 const {slug,title,related}=data.profile
 const {charts:{mc,sample,checkpoints},image:crisisImage,imageAlt,cpi,current}=data
 const links=[...new Set([...related,'SPY','XLF','XLP'])].filter(t=>t!==symbol&&stockLinks[t])
@@ -107,11 +107,11 @@ const annual=arr=>{
 }
 const priceBenchmark={...annual(paired),symbol:peer,ticker:peer}
 const csv=lines=>'data:text/csv;charset=utf-8,'+encodeURIComponent(lines.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'))
-const annualCsv=csv([['Year','Price %','Total %','Real total %','Through','Real through'],...methods.map((r,i)=>[r.year,r.price_return.toFixed(4),r.total_return.toFixed(4),real[i].real.toFixed(4),r.data_through,real[i].date])])
+const annualCsv=csv([['Year','Price %','Total %','Real total %','Through','Real through'],...methods.map((r,i)=>[r.year,r.price_return.toFixed(4),r.total_return.toFixed(4),real[i]?.real.toFixed(4)??'',r.data_through,real[i]?.date??''])])
 const config={symbol,shortName:symbol,slug,name,categories:['etf'],startYear,csvPath:annualCsv}
 const treasury=parseTreasury(data.rates)
 const [open,high,low]=data.ohlc.at(-1)
-const series=indexQuote({symbol,rows,through,open,high,low,volume},isSpy?spyQuote:qqqQuote)
+const series=indexQuote({symbol,rows,through,open,high,low,volume},null)
 const dollarPeak=Math.max(...fund.map(r=>r[2]))
 function Intro(){
  return <><ArticlePrice detailed series={series} symbol={symbol} showAll>
@@ -149,7 +149,7 @@ function Curve({records,keys,labels,loss=false,amount=10000}){
  <input type="range" min={0} max={records.length-1} value={idx} onChange={e=>pick(+e.target.value)} aria-label="Inspect date"/></div>
 }
 
-function Entry({active=true}){if(isSpy)return active?<CrisisView prices={fund}/>:null;
+function Entry({active=true}){if(isSpy)return active?<CrisisView prices={data.crisisPrices}/>:null;
  const [entry,change]=useState(study.peak)
  const records=useMemo(()=>daily.filter(r=>r.date>=entry),[entry])
  if(!active)return null
@@ -171,9 +171,11 @@ function Entry({active=true}){if(isSpy)return active?<CrisisView prices={fund}/>
  <div className="tq-scroll"><table className="tq-table"><caption>Purchase at the {date(begin.date)} close · Through {date(through)}</caption><thead><tr><th>Basis</th><th>Low balance</th><th>Low date</th><th>First break-even</th><th>Days from purchase</th></tr></thead><tbody>{result.map((r,i)=><tr key={i}><th>{i?'Price only':'Reinvested'}</th><td>{cash(r.lowest)}</td><td>{date(r.day)}</td><td>{r.back?date(r.back):r.below?'Still below':'Never below'}</td><td>{r.back?fmt(days(r.back,begin.date),0):'—'}</td></tr>)}</tbody></table></div>
  <p className="tq-note">{result.every(s=>s.back)?'Reinvestment moved the first break-even date forward by '+fmt(days(result[1].back,result[0].back),0)+' calendar days. ':''}The low covers the entire period and can occur after the first recovery. Price alone excludes dividend cash. It assumes no separate cash balance.</p></section></>
 }
-const sessions=portfolioDays(shared,keys,data.rates,'2026-12-24')
-function Fan(props){return <Chart {...props} profile={{symbol,sector:data.profile.sector,slug,mc,sample,labels}}/>}
-const Strategy=createPortfolioLab({Fan,sessions,indexSeries:{symbol,levels:fund.map(([date,,value])=>[date,value])},names:labels,History:Entry,sampleNote:sample,source:<>{symbol}, {peers[1]} and {peer} use daily total returns on common sessions starting {date(shared[0].date)}.</>})
+const sessions=portfolioDays(shared,keys,data.rates,data.profile.nextSession??'2026-12-24')
+function Fan(props){return <Chart {...props} profile={{symbol,sector:data.profile.sector,slug,mc,sample:props.sample??sample,defaultSample:sample,labels}}/>}
+const Strategy=createPortfolioLab({Fan,sessions,
+  spyArchive:isSpy?spyHistory(data.early,data.SPY,data.profile.nextSession):undefined,
+  indexSeries:{symbol,levels:fund.map(([date,,value])=>[date,value])},names:labels,History:Entry,sampleNote:data.charts.sharedSample??sample,source:<>{symbol}, {peers[1]} and {peer} use daily total returns on common sessions starting {date(shared[0].date)}.</>})
 function FromCalculator({period}){
  return <div className="ti-source"><span>{cash(period.amount,period.amount%1?2:0)} · {date(period.begin)} – {date(period.through)} · Total return, dividends reinvested</span><a href={period.back}>← Back to calculator</a></div>
 }
@@ -226,7 +228,7 @@ function Research({plain,afterData}){
  <details><summary>See {windowWins.length===1?'the period':'all '+windowWins.length+' periods'}</summary><div className="tq-content tq-scroll"><table className="tq-table"><caption>Annualized total returns, measured at calendar year-end</caption><thead><tr><th>Years</th><th>{symbol}</th><th>{peer}</th><th>Lead</th></tr></thead><tbody>{windowWins.map(([y,a,b])=><tr key={y}><th>{y}–{y+windowYears-1}</th><td>{pct(100*(a**(1/windowYears)-1))}</td><td>{pct(100*(b**(1/windowYears)-1))}</td><td>{fmt(100*(a**(1/windowYears)-b**(1/windowYears)))} pts</td></tr>)}</tbody></table></div></details>
   <p>{windowWins.length>1?'Adjacent periods share '+(windowYears-1)+' years of returns.':'Only one complete decade is available. That result describes one investment period.'} The comparison starts with the first full calendar year shared by {symbol} and {peer}.</p>
  </>}
- <Reference {...{plain,methods,real,stocks,rows,data,date,compare:chartCompare,mc,checkpoints,sample}}>{isSpy&&<ResearchTables data={data}/>}</Reference>
+ <Reference {...{plain,methods,real,stocks,rows,data,date,compare:chartCompare,mc,checkpoints,sample}}>{isSpy&&<ResearchTables data={data} plain={plain}/>}</Reference>
  {afterData}<h2 id={slug+'-faq-heading'}>{symbol} questions and data</h2>
  <details><summary>How did $10,000 in {symbol} compare with {peer} from 2016 to 2025?</summary>
   <p>With dividends reinvested, $10,000 grew to {tenYearBalance('rates')} in {symbol} and {tenYearBalance(isSpy?'benchmarkRates':'spyRates')} in {peer}. The comparison uses closing values from December 31, 2015 through December 31, 2025, before taxes and trading costs. <a href={'#'+key+'-risk'}>Compare investment risk</a></p>
@@ -241,7 +243,7 @@ function Research({plain,afterData}){
  <details><summary>Why do the risk and drawdown tabs give different losses?</summary><p>Risk uses reinvested distributions over your chosen interval. {isSpy&&<>The historical panels since 1993 include reinvested dividends. </>}The main drawdown chart follows split-adjusted prices from their prior closing highs, even when that high was before the selected chart window.</p></details>
  <details><summary>What does the investment calculator assume?</summary><p>The Return calculator starts at the closing price on the last trading day before your first year. Price excludes cash distributions, Total reinvests them and Real converts the reinvested balance to starting-year purchasing power. The {peer} comparison and risk tools use total returns. The crisis test also shows what the original shares were worth without dividend cash. Both omit personal taxes and transaction costs.</p></details>
  <details><summary>What period and data sources are used?</summary>
- <p>Daily {symbol} closes in the trading tools begin {date(fund[0][0])}. Full years start in {startYear}. The final 2026 period ends on December 23, except for real returns, which stop at November 30. Annual returns compare the final trading closes of successive years. Earlier calendar years through 2015 use TNI’s published annual return series. From 2016 we use daily closing and adjusted closing prices. Fund expenses are already reflected in performance.</p>
+ <p>Daily {symbol} closes in the trading tools begin {date(fund[0][0])}. Full years start in {startYear}. Price and total returns end on {date(through)}. Inflation-adjusted returns stop at {date(real.at(-1).date)}. {isSpy&&<>The purchase test also uses earlier Yahoo Finance closes from {date(data.early[0][0])}. The two adjusted series are matched at their shared January 2015 close.</>} Annual returns compare the final trading closes of successive years. Earlier calendar years through 2015 use TNI’s published annual return series. From 2016 we use daily closing and adjusted closing prices. Fund expenses are already reflected in performance.</p>
   <p>Daily prices come from <a href={prices}>Yahoo Finance</a>, including the <a href="https://github.com/jiaren19/market-data/tree/c19e6875396284f60e4b46f85a9772eea94d6fcd">daily market data archive</a>. We checked the closing price against <a href={'https://stockanalysis.com/etf/'+key+'/history/'}>Stock Analysis</a>. Price history reflects vendor adjustments for corporate actions. Adjusted closes approximate total returns. Holdings are dated separately and change over time.</p>
  <p>Other sources include <a href="https://fred.stlouisfed.org/series/CPIAUCNS">CPI-U, unadjusted</a> and <a href="https://fred.stlouisfed.org/series/DGS3MO">three-month Treasury yields</a> via FRED. Past performance does not predict future results.</p></details>
   <nav><a href={annualCsv} download={symbol+'-annual-returns.csv'}>Annual data ↓</a><a href={source}>{symbol} holdings ↗</a><a href={'/'+stockLinks[peer][0]+'/'}>{peer} research ↗</a><a href={'#'+key+'-return-measures'}>Back to tools ↑</a></nav>
@@ -337,7 +339,7 @@ function Page(){
     <summary><span>{sectorName()}</span><span>{data.profile.count.toLocaleString('en-US')} holdings</span>{isSpy&&<span className="fast-fee">{data.profile.fee}% fee</span>}<b>Fund details</b></summary>
     <div className="sf-facts-body">
      <strong>{name} · {data.profile.fee}% annual expense ratio</strong>
-     <p><a href={data.profile.issuer}>{name}</a> tracks the {sectorName()} index. The annual return history starts in {startYear}. Daily prices and trading tools begin on {date(fund[0][0])}.</p>
+     <p><a href={data.profile.issuer}>{name}</a> tracks the {sectorName()} index. The annual return history starts in {startYear}. Daily trading tools begin on {date(fund[0][0])}.</p>
      <div className="xlf-dates">Research updated <time dateTime={data.profile.updatedAt}>{date(data.profile.updatedAt)}</time> · Prices through <time dateTime={series.through}>{date(series.through)}</time>{series.through!==through&&<> · Returns and risk through <time dateTime={through}>{date(through)}</time></>} · Holdings as of {date(data.profile.holdDate)}</div>
      <p className="xlf-author">Research &amp; Analysis by <a href="/about/#kamal-khondkar" rel="author">Kamal Khondkar</a> • Quantitative Researcher • TradingNInvestment</p>
      <p>Price returns exclude distributions. Tap or drag across the chart, or use the arrow keys, to inspect a close.</p>

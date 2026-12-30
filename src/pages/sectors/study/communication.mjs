@@ -1,3 +1,4 @@
+import {investmentOutcome} from '../investment.mjs'
 export const reportPath='/data/xlc-research.json'
 export const annualPath='/data/xlc-yearly-returns.csv'
 
@@ -49,4 +50,30 @@ export function reportFor(data,history){
   companies:companies(stocks).map(({name,tickers,weight})=>({name,tickers,weight_pct:round(weight)})),
   recovery:{peak,low,drawdown_pct:round(balance/100-100),reinvested_recovery:total,price_recovery:price,calendar_days_saved:lag}
  }
+}
+
+// Every downloaded example uses the same data and rounding as its interactive control.
+export function xlcExamples(data,history,charts){
+ const amount='25000'
+ const dollars=(n,places=0)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:places,maximumFractionDigits:places})
+ const {profile,stocks,XLC}=data
+ const exposure=companies(stocks).slice(0,2).reduce((sum,row)=>sum+row.weight,0)
+ const investment=investmentOutcome(history,Number(amount),2020,2025)[1]
+ const last=XLC.at(-1)[0]
+ const through=XLC.findLast(([date])=>date.slice(0,7)<profile.nextSession.slice(0,7))[0]
+ return [
+  {path:'/data/xlc-holdings-example.json',as_of:profile.holdDate,examples:{
+   exposure:{inputs:{amount},result:dollars(Number(amount)*exposure/100)}
+  }},
+  {path:'/data/xlc-performance-examples.json',as_of:last,examples:{
+   fees:{inputs:{amount},result:dollars(Number(amount)*fundCosts(data)[0].expense_ratio_pct/100,2)},
+   investment:{inputs:{amount,start:'2020',end:'2025',basis:investment.id},result:dollars(investment.balance)},
+   backtest:{inputs:{preset:'balanced',from:'2019-12-31',to:'2025-12-31',mcStart:'10000',mix:'50,0,50',deposit:'0',every:'0'},result:dollars(charts.lab.balance)},
+   optimizer:{inputs:{fitThrough:'2022',maxDrop:'30'},result:charts.lab.allocation},
+   recovery:{inputs:{purchase:profile.study.peak},result:profile.study.total}
+  }},
+  {path:'/data/xlc-simulation-example.json',as_of:through,examples:{
+   simulation:{inputs:{sample:'shared',mcStart:'10000',deposit:'0',mix:'100,0,0',every:'1',years:'10',block:'6',seed:'43210'},result:dollars(charts.checkpoints.steps.at(-1)[2])}
+  }}
+ ]
 }

@@ -457,10 +457,10 @@
     },
     {
       "year": 2026,
-      "price_return": -45.5188,
-      "total_return": -44.0794,
+      "price_return": -47.5436,
+      "total_return": -45.5421,
       "is_ytd": true,
-      "data_through": "2026-10-09",
+      "data_through": "2026-12-29",
       "price_source": "Yahoo Finance NKE Close",
       "total_return_source": "Yahoo Finance NKE Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"

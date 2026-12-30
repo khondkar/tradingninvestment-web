@@ -153,15 +153,19 @@ export function CompanyDirectory({ items, context, query, category = 'stock' }: 
     return matchesLetter && `${company.name} ${company.symbol}${aliases}`.toLowerCase().includes(search)
   })
     .sort((a, b) => sort === 'count' ? b.count - a.count || a.name.localeCompare(b.name) : a.name.localeCompare(b.name))
-  const pages = Math.max(1, Math.ceil(companies.length / 25)); const current = Math.min(page, pages)
+  const pageSize = 25
+  const pages = Math.max(1, Math.ceil(companies.length / pageSize))
+  const current = Math.min(page, pages)
+  const companyHref = (company: (typeof companies)[number]) =>
+    benchmark && company.symbol === benchmark.symbol ? benchmark.path : `${company.path}?from=${encodeURIComponent(context)}`
   return <>
     <div className="tni-r-alphabet" aria-label={benchmark ? 'Filter funds by daily multiple' : 'Filter companies by first letter'}>{(benchmark ? ['All', '3×', '2×', '1×', '-3×'] : ['All', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']).map((value) => <button key={value} aria-pressed={value === letter} onClick={() => { setLetter(value); setPage(1) }}>{value==='-3×'?'−3× inverse':value}</button>)}</div>
     <div className="tni-r-toolbar"><span role="status">{companies.length} {category === 'etf' ? (companies.length === 1 ? 'fund' : 'funds') : (companies.length === 1 ? 'company' : 'companies')} with research</span><label>Sort <select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1) }}><option value="name">{category === 'etf' ? 'Fund A-Z' : 'Company A-Z'}</option><option value="count">Most research</option></select></label></div>
     <div className="tni-r-company-list">
-      {companies.slice((current - 1) * 25, current * 25).map(company => {
+      {companies.slice((current - 1) * pageSize, current * pageSize).map(company => {
         const comparison = company.symbol === benchmark?.symbol ? benchmark : undefined
         const fund = benchmark ? objective(company.symbol) : null
-        const href = comparison?.path ?? `${company.path}?from=${encodeURIComponent(context)}`
+        const href = companyHref(company)
         return <a href={href} key={company.symbol}>
           <span className="tni-r-symbol">{company.symbol}</span>
           <strong>{company.name}{fund && <small className="tni-r-exposure">{formatTarget(fund.target)} daily{fund.target<0?' inverse':''} · {fund.exposure}</small>}{comparison && <small className="tni-r-exposure">1× — Unleveraged</small>}</strong>
@@ -171,6 +175,14 @@ export function CompanyDirectory({ items, context, query, category = 'stock' }: 
       })}
     </div>
     {!companies.length && <div className="tni-r-empty"><p>No matches for your search.</p><button onClick={() => setLetter('All')}>{benchmark ? 'All multiples' : 'Show all letters'}</button></div>}
+    {pages > 1 && <noscript>
+      <div className="tni-r-company-list">
+        {companies.slice(pageSize).map(company => <a key={company.symbol} href={companyHref(company)}>
+          <span className="tni-r-symbol">{company.symbol}</span>
+          <strong>{company.name}</strong>
+        </a>)}
+      </div>
+    </noscript>}
     {pages > 1 && <nav className="tni-r-pagination" aria-label="Company pages"><button disabled={current === 1} onClick={() => setPage(current - 1)}>Previous</button><span>Page {current} of {pages}</span><button disabled={current === pages} onClick={() => setPage(current + 1)}>Next</button></nav>}
   </>
 }

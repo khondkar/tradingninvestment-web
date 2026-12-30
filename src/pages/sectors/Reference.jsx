@@ -46,7 +46,14 @@ export default function Reference({ChartGuide,plain,methods,real,stocks,rows,dat
  <details id={anchor('trading-lab')}><summary>Trading Lab results for the 20-day and 50-day crossover</summary>
  <p>When {symbol}’s 20-day moving average crossed above the 50-day average, a purchase at the next close and a 20-session holding period produced a gain in <strong>{report.wins} of {report.n} completed trades</strong> ({fmt(100*report.wins/report.n,1)}%). The win rate across all eligible entries was {fmt(report.baseline,1)}%. The historical test uses closing prices with no stop or profit target. Signals can overlap.</p>
  {ChartGuide&&<p>The baseline counts every eligible entry with the same 20-session holding period. It measures the share of profitable entries. A higher win rate alone cannot tell you whether gains outweighed losses. This example excludes dividends, transaction costs and slippage.</p>}</details>
- <section id={anchor('strategy-lab')}><h2 id={anchor('monte-carlo')}>What could $10,000 in {symbol} become in ten years?</h2>
+ <section id={anchor('strategy-lab')}>
+ {plain&&symbol==='XLC'&&<>
+  <h3 id="xlc-custom-backtest">A portfolio split evenly between XLC and SPY</h3>
+  <p>Start with $10,000 at the December 31, 2019 close and hold through December 31, 2025. Reinvest distributions with no new deposits or rebalancing.</p>
+  <h3 id="xlc-optimizer">A historical drawdown limit</h3>
+  <p>Compare XLC, FCOM, SPY and cash allocations through December 2022. The highest annualized return within a 30% drawdown limit is a historical fit. Later losses can exceed that limit.</p>
+ </>}
+ <h2 id={anchor('monte-carlo')}>What could $10,000 in {symbol} become in ten years?</h2>
  <p>The median ending balance was <strong>{money(final[2])}</strong> across {fmt(checkpoints.count,0)} simulated paths. The middle 80% ended between <strong>{money(final[1])}</strong> and <strong>{money(final[3])}</strong>. In {checkpoints.below} paths, the investment finished below its $10,000 starting value.</p>
  <p>The simulation draws six-month blocks of {symbol} total returns from {sample} with replacement. It reinvests dividends and assumes no additional deposits. The results are hypothetical and depend on the historical sample.</p>
  <details open={plain||undefined}><summary>Monte Carlo chart and annual percentiles</summary>

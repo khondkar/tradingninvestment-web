@@ -38,7 +38,7 @@
     {
       "year": 1984,
       "price_return": 19.4868,
-      "total_return": 19.4869,
+      "total_return": 19.4868,
       "is_ytd": false,
       "data_through": "1984-12-31",
       "price_source": "Yahoo Finance AAPL Close",
@@ -48,7 +48,7 @@
     {
       "year": 1985,
       "price_return": -24.4636,
-      "total_return": -24.4636,
+      "total_return": -24.4635,
       "is_ytd": false,
       "data_through": "1985-12-31",
       "price_source": "Yahoo Finance AAPL Close",
@@ -78,7 +78,7 @@
     {
       "year": 1988,
       "price_return": -4.1667,
-      "total_return": -3.3519,
+      "total_return": -3.352,
       "is_ytd": false,
       "data_through": "1988-12-30",
       "price_source": "Yahoo Finance AAPL Close",
@@ -88,7 +88,7 @@
     {
       "year": 1989,
       "price_return": -12.4224,
-      "total_return": -11.5624,
+      "total_return": -11.5623,
       "is_ytd": false,
       "data_through": "1989-12-29",
       "price_source": "Yahoo Finance AAPL Close",
@@ -98,7 +98,7 @@
     {
       "year": 1990,
       "price_return": 21.986,
-      "total_return": 23.501,
+      "total_return": 23.5009,
       "is_ytd": false,
       "data_through": "1990-12-31",
       "price_source": "Yahoo Finance AAPL Close",
@@ -248,7 +248,7 @@
     {
       "year": 2005,
       "price_return": 123.2609,
-      "total_return": 123.2609,
+      "total_return": 123.261,
       "is_ytd": false,
       "data_through": "2005-12-30",
       "price_source": "Yahoo Finance AAPL Close",
@@ -268,7 +268,7 @@
     {
       "year": 2007,
       "price_return": 133.4748,
-      "total_return": 133.4748,
+      "total_return": 133.4747,
       "is_ytd": false,
       "data_through": "2007-12-31",
       "price_source": "Yahoo Finance AAPL Close",
@@ -278,7 +278,7 @@
     {
       "year": 2008,
       "price_return": -56.9114,
-      "total_return": -56.9114,
+      "total_return": -56.9113,
       "is_ytd": false,
       "data_through": "2008-12-31",
       "price_source": "Yahoo Finance AAPL Close",
@@ -308,7 +308,7 @@
     {
       "year": 2011,
       "price_return": 25.558,
-      "total_return": 25.558,
+      "total_return": 25.5581,
       "is_ytd": false,
       "data_through": "2011-12-30",
       "price_source": "Yahoo Finance AAPL Close",
@@ -358,7 +358,7 @@
     {
       "year": 2016,
       "price_return": 10.0323,
-      "total_return": 12.4804,
+      "total_return": 12.4805,
       "is_ytd": false,
       "data_through": "2016-12-30",
       "price_source": "Yahoo Finance AAPL Close",
@@ -428,7 +428,7 @@
     {
       "year": 2023,
       "price_return": 48.1798,
-      "total_return": 49.008,
+      "total_return": 49.0081,
       "is_ytd": false,
       "data_through": "2023-12-29",
       "price_source": "Yahoo Finance AAPL Close",
@@ -457,10 +457,10 @@
     },
     {
       "year": 2026,
-      "price_return": 25.8037,
-      "total_return": 26.242,
+      "price_return": 26.315,
+      "total_return": 26.7551,
       "is_ytd": true,
-      "data_through": "2026-12-21",
+      "data_through": "2026-12-29",
       "price_source": "Yahoo Finance AAPL Close",
       "total_return_source": "Yahoo Finance AAPL Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
@@ -528,7 +528,7 @@
       "partial": false,
       "date": "1988-12-30",
       "realPrice": -8.2227,
-      "real": -7.4424,
+      "real": -7.4425,
       "inflation": 4.4194
     },
     {
@@ -544,7 +544,7 @@
       "partial": false,
       "date": "1990-12-31",
       "realPrice": 14.9659,
-      "real": 16.3937,
+      "real": 16.3936,
       "inflation": 6.1063
     },
     {
@@ -552,7 +552,7 @@
       "partial": false,
       "date": "1991-12-31",
       "realPrice": 27.2065,
-      "real": 28.3968,
+      "real": 28.3969,
       "inflation": 3.0643
     },
     {
@@ -576,7 +576,7 @@
       "partial": false,
       "date": "1994-12-30",
       "realPrice": 29.8595,
-      "real": 31.6887,
+      "real": 31.6888,
       "inflation": 2.6749
     },
     {
@@ -592,7 +592,7 @@
       "partial": false,
       "date": "1996-12-31",
       "realPrice": -36.6157,
-      "real": -36.6157,
+      "real": -36.6156,
       "inflation": 3.3225
     },
     {
@@ -600,7 +600,7 @@
       "partial": false,
       "date": "1997-12-31",
       "realPrice": -38.178,
-      "real": -38.1779,
+      "real": -38.178,
       "inflation": 1.7024
     },
     {
@@ -648,7 +648,7 @@
       "partial": false,
       "date": "2003-12-31",
       "realPrice": 46.3764,
-      "real": 46.3764,
+      "real": 46.3765,
       "inflation": 1.8795
     },
     {
@@ -656,7 +656,7 @@
       "partial": false,
       "date": "2004-12-31",
       "realPrice": 191.8556,
-      "real": 191.8555,
+      "real": 191.8556,
       "inflation": 3.2556
     },
     {
@@ -664,7 +664,7 @@
       "partial": false,
       "date": "2005-12-30",
       "realPrice": 115.8869,
-      "real": 115.887,
+      "real": 115.8871,
       "inflation": 3.4157
     },
     {
@@ -680,7 +680,7 @@
       "partial": false,
       "date": "2007-12-31",
       "realPrice": 124.3197,
-      "real": 124.3198,
+      "real": 124.3196,
       "inflation": 4.0813
     },
     {
@@ -760,7 +760,7 @@
       "partial": false,
       "date": "2017-12-29",
       "realPrice": 43.0966,
-      "real": 45.3978,
+      "real": 45.3977,
       "inflation": 2.1091
     },
     {

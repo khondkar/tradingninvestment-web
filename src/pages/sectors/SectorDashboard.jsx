@@ -29,7 +29,7 @@ import './IndexFund.css'
 import './IndexResearch.css'
 import './study/Article.css'
 
-export function dashboard({data,volume,publication,quote,series,rows,rangeCsv,treasury,prices,Curve,fmt,cash,points,daily}){
+export function dashboard({data,charts,volume,publication,quote,series,rows,rangeCsv,treasury,prices,Curve,fmt,cash,points,daily}){
  const {symbol,key,study,peers,sector,fee,inception,nav,aum,source}=data.profile
  const {name,slug,publishedAt}=publication
  const fund=data[symbol]
@@ -129,5 +129,5 @@ function Board({panels:base,videos}){
     Menu={Menu} symbol={symbol} compare={['SPY',...peers].join(', ')} panels={panels} videoCount={0} videos={videos}/>
   </>
 }
-return {Header,Board,summary,ChartGuide,opening:communication&&<Exposure plain data={data}/>,fees:communication&&<Expenses data={data}/>,downloads:communication&&<Downloads/>,links:<StudyLinks ticker={symbol} slug={slug}/>,compare:<CompareEmbed data={data} Curve={Curve}/>}
+return {Header,Board,summary,ChartGuide,opening:communication&&<Exposure plain data={data}/>,fees:communication&&<Expenses data={data}/>,downloads:communication&&<Downloads {...{data,history,charts}}/>,links:<StudyLinks ticker={symbol} slug={slug}/>,compare:<CompareEmbed data={data} Curve={Curve}/>}
 }

@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import studies from '../../../research/generated/holding-studies.json'
 import {dots,holdingGroups} from '../spy/holdingDots.mjs'
 import {ChartTools} from '../spy/ChartTools'
-import {annualPath,reportPath,companies,fundCosts} from './communication.mjs'
+import {annualPath,reportPath,companies,fundCosts,xlcExamples} from './communication.mjs'
 import './Communication.css'
 
 const usd=(n,d=0)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:d,minimumFractionDigits:d})
@@ -108,6 +108,32 @@ export function Expenses({data,edit={amount:10000}}){
   <a className="xc-next" href="#xlc-risk">Which fund had the deepest drawdown? →</a>
  </section>
 }
-export function Downloads(){
- return <nav aria-label="Download XLC research"><a href={reportPath} download>Holdings, fees and recovery data (JSON)</a><a href={annualPath} download>Yearly returns (CSV)</a></nav>
+const examples={
+ exposure:['holdings','Meta and Alphabet in $25,000 of XLC'],
+ fees:['compare','One year of fees on a flat $25,000 balance'],
+ investment:['dividend-adjusted-return','$25,000 with dividends reinvested, 2020–2025'],
+ recovery:['crisis-test','First recovery with dividends after the September 2021 peak'],
+ backtest:['custom-backtest','$10,000 split equally between XLC and SPY, 2020–2025'],
+ optimizer:['optimizer','Highest historical return through 2022 with a 30% drawdown limit'],
+ simulation:['monte-carlo','Median 10-year balance on $10,000 with no deposits']
+}
+export function Downloads({data,history,charts}){
+ const files=xlcExamples(data,history,charts)
+ const share=companies(data.stocks).slice(0,2).reduce((s,c)=>s+c.weight,0)
+ return <section className="xc-audit" aria-label="XLC sources and calculator examples">
+  <h2>Check the numbers</h2>
+  <p data-tni-finding="">Meta and Alphabet together accounted for <strong>{share.toFixed(2)}%</strong> of XLC. The two Alphabet share classes count as one company.</p>
+  <p data-tni-method="">We use <a data-tni-source="" href={data.profile.holdings}>State Street fund weights</a> for exposure and adjusted closing prices for reinvested returns. Fund expenses are already reflected in those returns.</p>
+  <p data-tni-limitations="">The simulation resamples six-month blocks from {charts.sample}. XLC’s history excludes the dot-com crash and the 2008 financial crisis. The simulated range can understate losses.</p>
+  <nav aria-label="Download XLC research"><a href={reportPath} download>Holdings, fees and recovery data (JSON)</a><a href={annualPath} download>Yearly returns (CSV)</a></nav>
+  <details><summary>Try the calculations and download the inputs</summary>
+   {files.map(({path,as_of,examples:rows},i)=><div key={path}>
+    <p>{['Holdings as of','Prices and fees through','Complete months through'][i]} <time data-tni-cutoff="" dateTime={as_of}>{date(as_of)}</time> · <a href={path} download>{['Exposure','Performance','Simulation'][i]} JSON</a></p>
+    {Object.entries(rows).map(([name,{inputs,result}])=><div key={name} className="xc-example">
+     <a data-tni-example={name} href={'?'+new URLSearchParams(inputs)+'#xlc-'+examples[name][0]}>{examples[name][1]}</a>
+     <output data-tni-result={name}>{result}</output>
+    </div>)}
+   </div>)}
+  </details>
+ </section>
 }

@@ -38,7 +38,8 @@
   "current_year": {
     "year": 2026,
     "label": "2026 YTD",
-    "return_pct": 31.24
+    "return_pct": -62.2657,
+    "through_date": "2026-12-29"
   },
   "data": [
     {

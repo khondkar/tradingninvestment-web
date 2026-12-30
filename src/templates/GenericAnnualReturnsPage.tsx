@@ -513,7 +513,8 @@ export default function GenericAnnualReturnsPage({
         'https://schema.org',
       '@type':
         'Dataset',
-      ...(researchUpdated && {'@id': canonicalUrl + '#dataset', dateModified: dataset.current_year.through_date}),
+      ...(researchUpdated && {'@id': canonicalUrl + '#dataset'}),
+      dateModified: dataset.current_year?.through_date ?? assetAsOfDate,
       name:
         buildAnnualReturnsDatasetName(
           config,
@@ -1144,7 +1145,7 @@ export default function GenericAnnualReturnsPage({
             }}>{returnMeasures}</span></>}
           </h1>
 
-          {!['TQQQ','NVDA','CAT','WMT','BA','DIS','KO','HD','CSCO','AVGO','META','MU','V','CVX','UNH'].includes(config.symbol)&&<ArticlePrice symbol={config.symbol}/>}
+          {!['TQQQ','NVDA','CAT','WMT','BA','DIS','KO','HD','CSCO','AVGO','META','MU','V','CVX','UNH'].includes(config.symbol)&&<ArticlePrice symbol={config.symbol} throughDate={dataset.current_year.through_date}/>}
           {dataset.current_year.through_date && (
             <div
               style={{

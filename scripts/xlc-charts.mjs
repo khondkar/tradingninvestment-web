@@ -1,7 +1,7 @@
 // Run from the repository root after updating the dated XLC inputs.
 import fs from 'node:fs'
 import sharp from 'sharp'
-import {monthFactors,portfolioDays,simulate} from '../src/research/leveraged-etf/tqqqStrategies.ts'
+import {backtest,optimize,monthFactors,portfolioDays,simulate} from '../src/research/leveraged-etf/tqqqStrategies.ts'
 import {sectorHistory} from '../src/pages/sectors/series.mjs'
 import {drawFan,altText} from '../src/pages/xlf/fan.mjs'
 import {dots,holdingGroups} from '../src/pages/sectors/spy/holdingDots.mjs'
@@ -22,7 +22,10 @@ const result=simulate(monthFactors(sessions),plan,years,block,seed)
 const opts={sector:profile.sector,plan,years,block,seed,result,labels,sample}
 const mc={src:'/images/research/xlc-monte-carlo-simulation-10-year.png',alt:altText(opts)}
 const checkpoints={count:result.count,below:result.below,steps:result.points.filter((_,i)=>i%12===0).map(({values:v},i)=>[i,v[1],v[0],v[2]])}
-entry.charts={mc,checkpoints,sample}
+const portfolio=backtest(sessions.filter(r=>r.date>='2019-12-31'&&r.date<='2025-12-31'),{mix:[50,0,50,0],start:10000,deposit:0,every:0})
+const fit=optimize(sessions,'2022-12-31',30)
+const lab={balance:portfolio.results[0].balance,allocation:fit.winner.mix.map((w,i)=>w?w+'% '+labels[i]:'').filter(Boolean).join(' · ')}
+entry.charts={mc,checkpoints,sample,lab}
 fs.writeFileSync(file,JSON.stringify(entry,null,2)+'\n')
 const save=(svg,path)=>sharp(Buffer.from(svg)).png({compressionLevel:9}).toFile('public'+path)
 await save(drawFan(opts,read('src/pages/xlf/mc-meta.json').logo),mc.src)

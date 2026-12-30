@@ -1,3 +1,5 @@
+import {filesForSpy} from './spy-agent-files.mjs'
+import {dailyPath,periodsPath,simulationPath,guidePath} from '../src/pages/sectors/spy/agentData.mjs'
 import * as communication from '../src/pages/sectors/study/communication.mjs'
 import {annualCsv,annualPath,reportPath,researchData} from '../src/pages/sectors/spy/researchData.mjs'
 import {sectorEntries,dowStocks,indexFunds} from './sector-catalog.mjs'
@@ -97,8 +99,24 @@ try {
   if(symbol==='SPY'||symbol==='XLC'){
     const xlc=symbol==='XLC'
     const report=xlc?communication.reportFor(read('xlc.json'),read('indexdata/years/xlc.json')):researchData(read('indexdata/spy.json'))
+    let files
+    if(!xlc){
+      files=filesForSpy(read('indexdata/spy.json'),report)
+      const folder=path.join(root,'dist',guidePath)
+      fs.mkdirSync(folder,{recursive:true})
+      fs.writeFileSync(path.join(folder,'index.html'),files.guide)
+      const legacy=['Year,Price Return (%)', ...report.annual.map(r=>r.year+','+r.price_return_pct.toFixed(4))]
+      fs.writeFileSync(path.join(root,'dist/data/spy-annual-returns.csv'),legacy.join('\n')+'\n')
+      schema.dateModified=[schema.dateModified??'',report.as_of.market].sort().at(-1)
+    }
     const home=origin+route
     const downloads=[[xlc?communication.reportPath:reportPath,'application/json',JSON.stringify(report,null,2)], [xlc?communication.annualPath:annualPath,'text/csv',annualCsv(report.annual)]]
+    if(xlc){
+      for(const {path:href,...example} of communication.xlcExamples(read('xlc.json'),read('indexdata/years/xlc.json'),read('entries/xlc.json').charts)){
+        downloads.push([href,'application/json',JSON.stringify(example,null,2)])
+      }
+    }
+    if(!xlc)downloads.push([dailyPath,'text/csv',files.prices],[periodsPath,'text/csv',files.periods],[simulationPath,'application/json',files.simulation])
     const distribution=downloads.map(([url,encodingFormat,contents])=>{
       const out=path.join(root,'dist',url)
       fs.mkdirSync(path.dirname(out),{recursive:true})
@@ -108,7 +126,7 @@ try {
     schema.hasPart.push({
       '@type':'Dataset','@id':home+'#'+key+'-annual-data',url:home+'#'+key+'-chart-data',
       name:symbol+' annual price, total and inflation-adjusted returns',creator:publisher,
-      description:report.definitions.annual,temporalCoverage:report.annual[0].start_close+'/'+report.as_of.daily_end,
+      description:report.definitions.annual,temporalCoverage:(xlc?report.annual[0].start_close:report.as_of.purchase_start)+'/'+report.as_of.daily_end,
       variableMeasured:['Price return (%)','Total return (%)','Real total return (%)'],
       citation:[report.sources.history,report.sources.inflation],distribution,
     })
