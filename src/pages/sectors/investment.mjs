@@ -6,13 +6,22 @@ export const bases=[
  {id:'inflation-adjusted-return',name:'Real',detail:'After inflation'}
 ]
 
+const validClose=value=>Number.isFinite(value)&&value>0
+// Nulls and blank quotes must never become zero through arithmetic coercion.
+function annualChange(start,end,factor=1){
+ return validClose(start)&&validClose(end)&&validClose(factor)?100*(end/start/factor-1):null
+}
+export function completeRates(rates){
+ return Array.isArray(rates)&&bases.every((_,i)=>Number.isFinite(rates[i]))
+}
+
 // Both the research page and the lightweight iframe use the same closing prices and CPI dates.
 export function annualReturns(rows,first=Number(rows[0][0].slice(0,4))+1){
  const ends=new Map(rows.map(r=>[Number(r[0].slice(0,4)),r]))
  const last=Number(rows.at(-1)[0].slice(0,4))
  return Array.from({length:last-first+1},(_,i)=>{
   const year=first+i,end=ends.get(year),start=ends.get(year-1)
-  return {year,price_return:end[1]===null?null:100*(end[1]/start[1]-1),total_return:100*(end[2]/start[2]-1),is_ytd:year===last,data_through:end[0]}
+  return {year,price_return:annualChange(start?.[1],end?.[1]),total_return:annualChange(start?.[2],end?.[2]),is_ytd:year===last,data_through:end?.[0]}
  })
 }
 export function inflationAdjusted(methods,rows,cpi){
@@ -22,7 +31,7 @@ export function inflationAdjusted(methods,rows,cpi){
   const key=months.findLast(m=>m<=data_through.slice(0,7))
   if(!key?.startsWith(year+'-'))throw Error('Missing CPI for '+year)
   const prior=(year-1)+'-12',end=closes.get(key),base=closes.get(prior),factor=cpi[key]/cpi[prior]
-  return {year,partial,date:end[0],real:100*(end[2]/base[2]/factor-1),realPrice:100*(end[1]/base[1]/factor-1),inflation:100*(factor-1)}
+  return {year,partial,date:end[0],real:annualChange(base?.[2],end?.[2],factor),realPrice:annualChange(base?.[1],end?.[1],factor),inflation:100*(factor-1)}
  })
 }
 
@@ -49,6 +58,7 @@ export function investorYears(methods,real,rows){
 export function investmentOutcome(history,amount,start,end){
  const period=history.filter(r=>r.year>=start&&r.year<=end)
  if(!Number.isFinite(amount)||amount<=0||!period.length||period.length!==end-start+1)return null
+ if(period.some((row,i)=>row.year!==start+i||!completeRates(row.rates)))return null
  const begin=period[0].from,last=period.at(-1)
  const results=bases.map(({id},index)=>{
   const growth=period.reduce((v,r)=>v*(1+r.rates[index]/100),1)

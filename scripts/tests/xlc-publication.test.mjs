@@ -4,7 +4,8 @@ import {readFileSync,existsSync} from 'node:fs'
 import {pairedYears} from '../../src/pages/sectors/pairedYears.mjs'
 import {sectorHistory} from '../../src/pages/sectors/series.mjs'
 import {optimize,portfolioDays} from '../../src/research/leveraged-etf/tqqqStrategies.ts'
-import {companies,reportFor,xlcExamples} from '../../src/pages/sectors/study/communication.mjs'
+import {annualReturns,inflationAdjusted,investmentOutcome} from '../../src/pages/sectors/investment.mjs'
+import {companies,reportFor,xlcExamples,fundCosts} from '../../src/pages/sectors/study/communication.mjs'
 import {holdingGroups,dots} from '../../src/pages/sectors/spy/holdingDots.mjs'
 const read=f=>JSON.parse(readFileSync('src/'+f+'.json','utf8'))
 const data=read('pages/sectors/xlc')
@@ -83,4 +84,62 @@ test('All seven XLC examples agree with unrounded prices, fund weights and strat
  }).sort((a,b)=>a-b)
  assert.equal(cases.simulation.result,usd(balances[1000]))
  assert.equal(charts.checkpoints.below,balances.filter(b=>b<Number(scenario.mcStart)).length)
+})
+
+test('Incomplete annual results cannot silently compound as flat returns',()=>{
+ const history=pairedYears(data,read('data/market/stock-cpi'))
+ const charts=read('pages/sectors/entries/xlc').charts
+ for(const value of [null,undefined,NaN,Infinity,'',false,'0']){
+  for(const index of [0,1,2]){
+   const rows=structuredClone(history)
+   rows.find(r=>r.year===2022).rates[index]=value
+   assert.equal(investmentOutcome(rows,10000,2020,2025),null)
+   assert.throws(()=>reportFor(data,rows),/XLC.*2022/)
+   assert.throws(()=>xlcExamples(data,rows,charts),/XLC.*2022/)
+   assert.ok(investmentOutcome(rows,10000,2023,2025))
+  }
+ }
+ const flat=[{...history[0],rates:[0,0,0]}]
+ assert.deepEqual(investmentOutcome(flat,10000,2019,2019).map(r=>r.balance),[10000,10000,10000])
+ const broken=structuredClone(history)
+ broken[0].spyRates[1]=null
+ assert.throws(()=>reportFor(data,broken),/SPY.*2019/)
+ const duplicate=structuredClone(history)
+ duplicate[2]=duplicate[1]
+ assert.equal(investmentOutcome(duplicate,10000,2019,2023),null)
+})
+
+test('An absent starting or ending close cannot create a negative 100% annual return',()=>{
+ const end=['2025-12-31',100,102],base=['2024-12-31',90,95]
+ for(const bad of [null,0,-1,'',NaN,Infinity]){
+  const badRow=['2025-12-31',bad,bad]
+  const {price_return,total_return}=annualReturns([base,badRow])[0]
+  assert.equal(price_return,null)
+  assert.equal(total_return,null)
+  const rows=[base,badRow]
+  const adjusted=inflationAdjusted(annualReturns(rows),rows,{'2024-12':110,'2025-12':120})[0]
+  assert.equal(adjusted.real,null)
+  assert.equal(adjusted.realPrice,null)
+  assert.equal(annualReturns([['2024-12-31',bad,bad],end])[0].total_return,null)
+ }
+})
+
+test('XLC publication stops on absent, invalid or misaligned peer quotes',()=>{
+ for(const symbol of ['XLC','VOX','FCOM','SPY']){
+  for(const ix of [0,501,data[symbol].length-1]){
+   for(const value of [null,0,undefined,-1,NaN,Infinity,'100']){
+    const series=data[symbol].slice()
+    const [date,price]=series[ix]
+    series[ix]=[date,price,value]
+    assert.throws(()=>fundCosts({...data,[symbol]:series}),new RegExp(symbol+'.*'+date))
+   }
+  }
+ }
+ const missing={...data,VOX:data.VOX.slice(0,-1)}
+ assert.throws(()=>fundCosts(missing),/VOX.*2026-12-29/)
+ assert.throws(()=>reportFor(missing,pairedYears(data,read('data/market/stock-cpi'))),/VOX.*2026-12-29/)
+ const shifted=data.FCOM.slice()
+ shifted.splice(500,1)
+ assert.throws(()=>fundCosts({...data,FCOM:shifted}),/FCOM/)
+ assert.throws(()=>fundCosts({...data,SPY:[]}),/SPY/)
 })
