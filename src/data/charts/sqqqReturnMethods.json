@@ -138,7 +138,7 @@
     {
       "year": 2024,
       "price_return": -53.6952,
-      "total_return": -49.7926,
+      "total_return": -49.7927,
       "is_ytd": false,
       "data_through": "2024-12-31",
       "price_source": "Yahoo Finance SQQQ Close",
@@ -158,7 +158,7 @@
     {
       "year": 2026,
       "price_return": -42.8321,
-      "total_return": -39.5577,
+      "total_return": -39.5576,
       "is_ytd": true,
       "data_through": "2026-12-29",
       "price_source": "Yahoo Finance SQQQ Close",
