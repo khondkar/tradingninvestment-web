@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { getHub, getHubItems, getResearchBreadcrumbs, getResearchCompanies, getResearchTopics, researchHubs, researchItems, researchSectors, researchTopics, sortResearch, uniqueResearch, type ResearchHub, type ResearchItem } from '../../research/discovery'
 import { getHubSearch } from '../../research/search-metadata'
 import { getPublicationImageAlt } from '../../research/publication'
@@ -8,6 +8,7 @@ import { objective, formatTarget } from '../../pages/leveragedTargets'
 import HomeSearch from '../home/HomeSearch'
 import './ResearchExperience.css'
 import './ResearchLanding.css'
+import './ResearchCollections.css'
 
 const PAGE_SIZE = 12
 const landingFeatures = [
@@ -122,6 +123,66 @@ function ResearchIndex({ items }: { items: ResearchItem[] }) {
   </details>
 }
 
+const collections: Partial<Record<string, { title?: string; intro: string; placeholder?: string }>> = {
+  '/research/etfs/': {
+    intro: 'Compare regular and leveraged ETFs by holdings, returns and risk.',
+    placeholder: 'Search by fund, ticker or topic',
+  },
+  '/research/stocks/': { intro: 'Explore company returns, earnings and historical drawdowns.' },
+  '/research/indexes/': {
+    intro: 'Compare returns across the S&P 500, Nasdaq Composite and Dow Jones.',
+    placeholder: 'Search by index or topic',
+  },
+  '/research/market-history/': {
+    intro: 'Explore market cycles, crashes and a century of stock returns.',
+    placeholder: 'Search market history by index or topic',
+  },
+  '/research/market-risk/': {
+    title: 'Risk & Drawdowns',
+    intro: 'Compare how far markets fell and how long they took to recover.',
+    placeholder: 'Search drawdowns, volatility or recovery',
+  },
+  '/research/archive/': {
+    title: 'All Articles',
+    intro: 'Browse all TNI research by company, fund, index or topic.',
+  },
+}
+
+const benchmarks: Record<string, { name: string; description: string; icon: ReactNode }> = {
+  '/research/indexes/sp-500/': {
+    name: 'S&P 500',
+    description: 'Explore annual and monthly returns, drawdowns and research on S&P 500 companies.',
+    icon: <path d="M3 3h10v10H3zM17 3h4v10h-4zM3 17h10v4H3zM17 17h4v4h-4z" />,
+  },
+  '/research/indexes/nasdaq/': {
+    name: 'Nasdaq Composite',
+    description: 'Study the Composite’s returns and recoveries, plus research on Nasdaq-listed stocks.',
+    icon: <path d="M3 4v16h18M6 14l4-5 4 3 7-8M16 4h5v5" />,
+  },
+  '/research/indexes/dow/': {
+    name: 'Dow Jones',
+    description: 'Follow a century of Dow history and explore the companies in the industrial average.',
+    icon: <path d="M2 8l10-5 10 5H2ZM5 11v6m5-6v6m4-6v6m5-6v6M3 20h18" />,
+  },
+}
+
+function BenchmarkCard({ hub }: { hub: ResearchHub }) {
+  const benchmark = benchmarks[hub.path]
+  if (!benchmark) return <HubCard hub={hub} />
+  return <a className="tni-r-hub-card" href={hub.path}>
+    <svg className="tni-r-benchmark-icon" aria-hidden="true" width="33" height="33" viewBox="0 0 24 24"
+      stroke="currentColor" strokeWidth="1.65" fill="none" strokeLinecap="round" strokeLinejoin="round">{benchmark.icon}</svg>
+    <h3>{benchmark.name}</h3>
+    <p>{benchmark.description}</p>
+    <span className="tni-r-card-footer">Explore research <span aria-hidden="true">↗</span></span>
+  </a>
+}
+
+function studyCount(hub: ResearchHub) {
+  const count = getHubItems(hub).length
+  return `${count} published ${count === 1 ? 'study' : 'studies'}`
+}
+
 function HubCard({ hub, label }: { hub: ResearchHub; label?: string }) {
   return <a className="tni-r-hub-card" href={hub.path}><span className="tni-r-kicker">{label || 'Explore research'}</span><h3>{hub.title.replace(/ Stock Intelligence$/, '').replace(/^.*: /, '')}</h3><p>{hub.description}</p><span className="tni-r-card-footer">Explore <span aria-hidden="true">↗</span></span></a>
 }
@@ -209,15 +270,17 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
   const leveragedFund = hub.view === 'company' && hub.parent === '/research/etfs/leveraged/'
   const singleStudy = hub.view === 'company' && hub.path.startsWith('/research/etfs/') && items.length === 1
   const isLanding = hub.view === 'landing'
+  const collection = collections[hub.path]
+  const isCollection = !!collection
   const [compactSearch, setCompactSearch] = useState(false)
   useEffect(() => {
-    if (!isLanding) return
+    if (!isLanding && !isCollection) return
     const narrow = window.matchMedia('(max-width: 480px)')
     const update = () => setCompactSearch(narrow.matches)
     update()
     narrow.addEventListener('change', update)
     return () => narrow.removeEventListener('change', update)
-  }, [isLanding])
+  }, [isLanding, isCollection])
   const isDirectory = hub.view === 'directory' || hub.view === 'funds'
   const isIndex = hub.view === 'index'
   const leadPath = isLanding ? '/average-stock-market-return/' : hub.path === '/research/etfs/' ? '/qqqm-stock/' : undefined
@@ -249,10 +312,10 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
   const featuredPaths = isLanding ? landingFeatures : []
   const featuredPool = isLanding ? items : indexItems
   const featured = uniqueResearch([...featuredPaths.map((path) => featuredPool.find((item) => item.path === path)).filter((item): item is ResearchItem => Boolean(item)), ...sortResearch(featuredPool)]).slice(0, 2)
-  const title = hub.view === 'company' ? items.find((item) => item.symbol === hub.symbol)?.name || hub.title : hub.title
-  return <main className={`tni-research-experience ${isLanding ? 'tni-r-landing' : leveraged ? 'tni-r-leveraged' : ''}`}>
+  const title = hub.view === 'company' ? items.find((item) => item.symbol === hub.symbol)?.name || hub.title : collection?.title ?? hub.title
+  return <main className={`tni-research-experience ${isLanding ? 'tni-r-landing' : isCollection ? 'tni-r-landing tni-r-library' : leveraged ? 'tni-r-leveraged' : ''}`}>
     <div className="tni-r-inner">
-      {!isLanding && <nav className="tni-r-breadcrumbs" aria-label="Breadcrumb">{breadcrumbs.map((crumb, index) => <span key={crumb.path}>{index > 0 && <i aria-hidden="true">/</i>}{index === breadcrumbs.length - 1 ? <span aria-current="page">{crumb.title.replace(/ Stock Intelligence$/, '')}</span> : <a href={crumb.path}>{crumb.title.replace(/ Stock Intelligence$/, '')}</a>}</span>)}</nav>}
+      {!isLanding && !isCollection && <nav className="tni-r-breadcrumbs" aria-label="Breadcrumb">{breadcrumbs.map((crumb, index) => <span key={crumb.path}>{index > 0 && <i aria-hidden="true">/</i>}{index === breadcrumbs.length - 1 ? <span aria-current="page">{crumb.title.replace(/ Stock Intelligence$/, '')}</span> : <a href={crumb.path}>{crumb.title.replace(/ Stock Intelligence$/, '')}</a>}</span>)}</nav>}
       {leveraged && <header className="tni-r-etf-intro">
         <div>
           <span className="tni-r-kicker">TradingNInvestment · Research</span>
@@ -263,11 +326,12 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
         <EtfSpotlight />
       </header>}
       {leveraged && <EtfMarketLinks />}
-      <header className="tni-r-hero">{leveraged ? <h2>Find a fund</h2> : <><span className="tni-r-kicker">{isLanding ? 'Original research & market intelligence' : isIndex ? 'Index intelligence' : hub.view === 'company' ? (hub.path.startsWith('/research/etfs/') ? 'Fund intelligence' : 'Company intelligence') : hub.sector ? 'Sector intelligence' : 'Research collection'}</span>
+      <header className="tni-r-hero">{leveraged ? <h2>Find a fund</h2> : <>{!isCollection && <span className="tni-r-kicker">{isLanding ? 'Original research & market intelligence' : isIndex ? 'Index intelligence' : hub.view === 'company' ? (hub.path.startsWith('/research/etfs/') ? 'Fund intelligence' : 'Company intelligence') : hub.sector ? 'Sector intelligence' : 'Research collection'}</span>}
         {isLanding ? <h1 className="tni-r-journey"><span>Data <b>→</b> Evidence <b>→</b></span><span>Research <b>→</b> <em>Decision</em></span></h1> : <h1>{title}{hub.view === 'company' && <small>{hub.symbol}</small>}</h1>}
-        {!leveragedFund && <p>{isLanding ? 'Explore the market. Understand its history. Find your perspective.' : hub.description}</p>}</>}
+        {!leveragedFund && <p>{isLanding ? 'Explore the market. Understand its history. Find your perspective.' : collection?.intro ?? hub.description}</p>}</>}
         {!singleStudy && <HomeSearch mode="research" value={query} onQuery={setQuery}
-          placeholder={isDirectory ? (hub.view === 'funds' ? 'Search fund name or ticker' : 'Search company name or ticker') : isLanding && compactSearch ? 'Search by ticker or topic' : 'Search a company, index, ticker or topic'} />}
+          placeholder={compactSearch && (isLanding || isCollection) ? 'Search by ticker or topic' : collection?.placeholder ??
+            (isDirectory ? (hub.view === 'funds' ? 'Search fund name or ticker' : 'Search company name or ticker') : 'Search a company, index, ticker or topic')} />}
         {isLanding && <div className="tni-r-suggestions">Start with <a href="/research/indexes/sp-500/">S&P 500</a>{getHub('/research/stocks/nvda/') && <a href="/research/stocks/nvda/">NVIDIA</a>}<a href="/research/market-risk/">Drawdowns</a></div>}
       </header>
       {singleStudy ? <section className="tni-r-fund-feature" aria-label="Fund research">
@@ -293,7 +357,7 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
         {isLanding && <LatestArticles items={items} featured={lead ? [lead, ...featured] : featured} />}
         {isLanding && <ResearchIndex items={items} />}
         {lead && <section className="tni-r-fund-feature">
-          <SectionTitle title={isLanding ? 'Featured article' : 'ETF research'} label={isLanding ? 'Browse indexes' : 'Fund comparison'} href={isLanding ? '/research/indexes/' : undefined} />
+          <SectionTitle title={isLanding ? 'Featured article' : 'Featured study'} label={isLanding ? 'Browse indexes' : 'Fund comparison'} href={isLanding ? '/research/indexes/' : undefined} />
           <StudyCard item={lead} eager enlarge={isLanding} />
         </section>}
         {(isLanding || isIndex) && featured.length > 0 && <section>
@@ -304,14 +368,30 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
           } : item} eager={index === 0} enlarge={isLanding} />)}</div>
         </section>}
         {isLanding && <section><SectionTitle title="Follow your curiosity." label="Explore all research" href="/research/archive/" /><div className="tni-r-collections">{collectionPaths.map((path, index) => <a href={path} key={path}><span>0{index + 1}</span><h3>{collectionNames[index]}</h3><p>{collectionDescriptions[index]}</p><small>Explore collection ↗</small></a>)}</div><div className="tni-r-closing"><h2>Complex markets.<br />Clearer questions.</h2><p>Every path leads to the evidence.<br />Explore by index, company, or the question on your mind.</p></div></section>}
-        {hub.view === 'indexes' && <section><SectionTitle title={hub.path === '/research/etfs/' ? 'Two ways to explore funds.' : 'A wider lens.'} /><div className="tni-r-hubs">{children.filter((child) => getHubItems(child).length > 0 && (hub.path !== '/research/etfs/' || ['/research/etfs/regular/', '/research/etfs/leveraged/'].includes(child.path))).map((child) => <HubCard key={child.path} hub={child} label={hub.path === '/research/etfs/' ? `${getResearchCompanies(getHubItems(child), 'etf').length} funds with research` : 'Index intelligence'} />)}</div></section>}
+        {hub.view === 'indexes' && <section>
+          <SectionTitle title={hub.path === '/research/etfs/' ? 'Browse ETFs' : 'Choose a benchmark'} />
+          <div className="tni-r-hubs">
+            {children.filter(child => getHubItems(child).length > 0 && (hub.path !== '/research/etfs/' ||
+              ['/research/etfs/regular/', '/research/etfs/leveraged/'].includes(child.path))).map(child =>
+                hub.path === '/research/indexes/' ? <BenchmarkCard key={child.path} hub={child} /> :
+                  <HubCard key={child.path} hub={child} label={getResearchCompanies(getHubItems(child), 'etf').length + ' funds with research'} />)}
+          </div>
+        </section>}
         {isIndex && <><section><SectionTitle title="Explore the complete collection" /><div className="tni-r-hubs">{topics.length > 0 && <a className="tni-r-hub-card" href="#index-topics"><span className="tni-r-kicker">Research topics</span><h3>Index-level studies</h3><p>Returns, risk, seasonality, and market history.</p><span className="tni-r-card-footer">Choose a topic ↗</span></a>}{[['sectors/', 'Browse by sector'], ['companies/', 'Find a company'], ['studies/', 'All index studies']].map(([suffix, name]) => { const child = getHub(hub.path + suffix); return child && <HubCard key={child.path} hub={{ ...child, title: name }} label="Explore the collection" /> })}</div></section><section id="index-topics"><SectionTitle title="Start with a question." /><div className="tni-r-hubs">{topics.map((topic) => <HubCard key={topic.path} hub={topic} label={`${getHubItems(topic).length} published ${getHubItems(topic).length === 1 ? 'study' : 'studies'}`} />)}</div></section></>}
         {hub.view === 'sectors' && <section><SectionTitle title="Browse all 11 sectors" /><div className="tni-r-sectors">{researchSectors.map((sector) => { const child = children.find((child) => child.sector === sector.id); const count = child ? getResearchCompanies(getHubItems(child)).length : 0; return child && count ? <a href={child.path} key={sector.id}><h3>{sector.name}</h3><p>{count} {count === 1 ? 'company' : 'companies'} with research <span>↗</span></p></a> : <div key={sector.id}><h3>{sector.name}</h3><p>No published company studies yet</p></div> })}</div></section>}
         {fundComparisons.length > 0 && <section>
           <SectionTitle title="Fund comparisons" />
           <div className="tni-r-studies">{sortResearch(fundComparisons).map(item => <StudyCard key={item.path} item={item} />)}</div>
         </section>}
-        {(hub.view === 'company' || hub.view === 'topics') && <section><SectionTitle title={hub.view === 'company' ? 'Explore by question.' : 'Choose a research topic.'} /><div className="tni-r-hubs">{topics.map((topic) => <HubCard key={topic.path} hub={topic} label={`${getHubItems(topic).length} published ${getHubItems(topic).length === 1 ? 'study' : 'studies'}`} />)}{children.filter((child) => !child.path.includes('/topics/') && getHubItems(child).length).map((child) => <HubCard key={child.path} hub={child} />)}</div>{!topics.length && !children.length && <p className="tni-r-empty">No published studies are available in this collection yet.</p>}</section>}
+        {(hub.view === 'company' || hub.view === 'topics') && <section>
+          <SectionTitle title={isCollection ? 'Explore by topic' : hub.view === 'company' ? 'Explore by question.' : 'Choose a research topic.'} />
+          <div className="tni-r-hubs">
+            {topics.map((topic) => <HubCard key={topic.path} hub={topic} label={studyCount(topic)} />)}
+            {children.filter((child) => !child.path.includes('/topics/') && getHubItems(child).length).map((child) =>
+              <HubCard key={child.path} hub={child} label={isCollection ? studyCount(child) : undefined} />)}
+          </div>
+          {!topics.length && !children.length && <p className="tni-r-empty">No published studies are available in this collection yet.</p>}
+        </section>}
         {hub.path === '/research/trading/' && <section>
           <SectionTitle title="Explore technical analysis." label="Research collections" />
           <div className="tni-r-hubs">
