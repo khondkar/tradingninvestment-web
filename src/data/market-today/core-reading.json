@@ -1,6 +1,11 @@
 {
-  "observedAt": "2026-12-28T10:05:00-05:00",
+  "observedAt": "2026-12-30T16:00:00-05:00",
+  "core": 3.28,
   "weekEnding": "2026-12-30",
-  "session": "intraday",
-  "core": 7.67
+  "session": "close",
+  "refreshDueAt": "2026-12-31T10:15:00-05:00",
+  "previous": {
+    "observedAt": "2026-12-30T15:40:00-05:00",
+    "core": 3.21
+  }
 }

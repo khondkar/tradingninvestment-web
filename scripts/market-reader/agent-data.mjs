@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
+import {marketReading,marketSnapshot,marketFeed} from '../../public/stock-market-today/market-sentiment/market-reading.js'
 import { marketSchema } from './market-schema.mjs'
 
 const root=fileURLToPath(new URL('../../',import.meta.url))
@@ -77,8 +78,14 @@ export async function writeAgentData(dist){
   const home='/stock-market-today/',sentiment=home+'market-sentiment/'
   const score=read(path.join(dir(sentiment),'sentiment-summary.json'))
   const {advancing,declining,unchanged,total}=q.breadth
-  assert.deepEqual([Date.parse(score.breadth.observedAt),score.breadth.advancing,score.breadth.declining,score.breadth.flat,score.breadth.quoted],
-    [Date.parse(q.generated_at_et),advancing,declining,unchanged,total],'Regenerate sentiment and market data together')
+  const edition=marketSnapshot(data('core-market'))
+  const latest=marketReading(q)
+  const breadthOf=r=>({observedAt:r.stamp,session:r.phase,advancing:r.up,declining:r.down,flat:r.flat,quoted:r.n})
+  assert.deepEqual(score.breadth,breadthOf(edition),'Invalid edition breadth')
+  assert.deepEqual(score.benchmarkPrices,edition.benchmarks,'Invalid edition prices')
+  assert.ok(latest.stamp>=edition.stamp,'Quote feed predates the published edition')
+  if(latest.stamp===edition.stamp)assert.deepEqual(latest,edition,'Published close does not match the quote feed')
+  assert.deepEqual([latest.up,latest.down,latest.flat,latest.n],[advancing,declining,unchanged,total])
   const day=q.generated_at_et,market={observedAt:day,source:q.source,session:q.market_status,
     population:'S&P 500 listings with valid quotes. Missing prices excluded.',expected:q.coverage.expected,quoted:q.breadth.total}
   const pct='Percent change from the previous session close. Each listing counts once.'
@@ -88,8 +95,10 @@ export async function writeAgentData(dist){
   const stocks=q.constituents.map(take).sort((a,b)=>b.changePercent-a.changePercent)
   const records={
     [sentiment]:{...score,observedAt:score.outlook.observedAt,
+      breadth:breadthOf(latest),benchmarkPrices:latest.benchmarks,liveMarketFeed:marketFeed,
+      edition:{breadth:score.breadth,benchmarkPrices:score.benchmarkPrices},
       source:'TradingNInvestment estimate. AAII survey archive and separately defined market-direction study.',
-      usage:'The model estimates a survey spread. Quote its timestamp and separately dated breadth. No validated live forecasting record.'},
+      usage:'The model estimates a survey spread. Cite Core and breadth times separately. For half-hour updates read liveMarketFeed. Edition prices are the archived close. ETF prices are USD and VIX is in points. No validated live forecasting record.'},
     [home]:{...market,units:pct,advancing:q.breadth.advancing,declining:q.breadth.declining,unchanged:q.breadth.unchanged,
       topGainers:stocks.filter(s=>s.changePercent>0).slice(0,10),topDecliners:stocks.filter(s=>s.changePercent<0).slice(-10).reverse(),
       premarket:q.premarket?{observedAt:q.premarket.updated_at_et,previousSession:q.premarket.previous_session,

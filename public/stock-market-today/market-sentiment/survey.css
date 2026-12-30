@@ -1129,3 +1129,19 @@ section.tni-history > h2 { margin:44px 0 22px }
 #survey-review summary{display:flex;align-items:center;gap:9px;width:fit-content;min-height:44px;color:#05665b;cursor:pointer;font-weight:650}
 #survey-review summary::after{content:"+"}
 #survey-review details[open] summary::after{content:"−"}
+/* Keep the observation time next to the estimate at every screen width. */
+#provisionalCard .core-clock,#provisionalCard .core-change{
+  text-align:center;line-height:1.5;font-variant-numeric:tabular-nums;color:#465c6e
+}
+#provisionalCard .core-clock{margin-top:13px;font-size:clamp(14px,1.25vw,17px)}
+#provisionalCard .core-clock time{font-weight:700;color:#10283c;white-space:nowrap}
+#provisionalCard .core-change{margin-top:4px;font-size:14px}
+#provisionalCard .core-change strong{color:#193c53}
+#provisionalCard .core-change span{display:inline-block}
+#market-signals #provisionalCard #readingStatus[data-overdue=true]{color:#964312}
+@media(max-width:580px){
+  #provisionalCard .core-change span{display:block}
+}
+#marketCard .market-basis a {color:#006457;text-decoration:underline;text-underline-offset:3px}
+#marketCard .market-quotes span {font-variant-numeric:tabular-nums;text-wrap:balance}
+@media(max-width:480px){#marketCard .market-quotes div {grid-template-columns:3em minmax(0,1fr) auto}}
