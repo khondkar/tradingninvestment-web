@@ -1,3 +1,4 @@
+import {onlySpy,spyFactors,observedWindows,sharedLimit,monthLabel,type SpyHistory} from '../../pages/sectors/spy/simulation'
 import {modelLimit,readSimulation,simulationUrl} from '../../pages/sectors/spy/scenarios'
 import {hasStudy} from '../../pages/sectors/study/registry'
 import {useEffect, useMemo, useState, type ComponentType, type ReactNode} from 'react'
@@ -23,9 +24,9 @@ const planFrom=(f:Fields):Plan=>{
 }
 
 type Range={from:string,to:string}
-type Universe={sessions:Day[], names:readonly [string,string,string,'Cash'], History:ComponentType<{active:boolean}>, source:ReactNode, indexSeries?:HistorySeries, sampleNote?:string, Fan?:ComponentType<{plan:Plan, years:number, block:number, seed:number, result:ReturnType<typeof simulate>, notes:string}>}
+type Universe={spyArchive?:SpyHistory, sessions:Day[], names:readonly [string,string,string,'Cash'], History:ComponentType<{active:boolean}>, source:ReactNode, indexSeries?:HistorySeries, sampleNote?:string, Fan?:ComponentType<{plan:Plan, years:number, block:number, seed:number, result:ReturnType<typeof simulate>, notes:string, sample?:string}>}
 // Each route creates one stable set of controls, bound to its own matched market history.
-export function createPortfolioLab({sessions,names,History,source,indexSeries,sampleNote,Fan,crisisTest=Boolean(Fan)}:Universe & {crisisTest?:boolean}){
+export function createPortfolioLab({sessions,names,History,source,indexSeries,sampleNote,spyArchive,Fan,crisisTest=Boolean(Fan)}:Universe & {crisisTest?:boolean}){
   const tools=[names[0]==='META'?'IPO & recovery':'Pre-2010','Backtest','Monte Carlo','Optimizer']
   const data={first_date:sessions[0].date,through:sessions.at(-1)!.date}
   const months=monthFactors(sessions)
@@ -118,26 +119,36 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
     const [years,setYears]=useState<number>(initial?.years??(Fan?10:simulation.years))
     const [block,setBlock]=useState(initial?.block??simulation.block)
     const [seed,setSeed]=useState(initial?.seed??simulation.seed)
+    const [history,setHistory]=useState(initial?.sample??'full')
+    const single=Boolean(spyArchive)&&onlySpy(plan.mix)
+    const fullSample=single&&history==='full'
+    const sample=fullSample?spyArchive!.sample:sampleNote
+    const selected=fullSample?'full':'shared'
     const error=checkPlan(plan)
     useEffect(()=>{
       if(!spy||!active||error||location.hash!=='#spy-monte-carlo')return
-      const href=simulationUrl(location.href,plan,years,block,seed)
+      const href=simulationUrl(location.href,plan,years,block,seed,selected)
       if(href!==location.href)window.history.replaceState(window.history.state,'',href)
-    },[active,spy,plan,years,block,seed,error])
+    },[active,spy,plan,years,block,seed,selected,error])
     useEffect(()=>{
       if(!spy)return
       const restore=()=>{
         if(location.hash!=='#spy-monte-carlo')return
         const saved=readSimulation(location.search)
-        setYears(saved.years);setBlock(saved.block);setSeed(saved.seed)
+        setYears(saved.years);setBlock(saved.block);setSeed(saved.seed);setHistory(saved.sample)
       }
       window.addEventListener('popstate',restore)
       return ()=>window.removeEventListener('popstate',restore)
     },[spy])
-    const result=useMemo(()=>!active||error?null:simulate(months,plan,years,block,seed,simulation.count),[active,years,block,seed,plan,error])
+    const result=useMemo(()=>!active||error?null:simulate(fullSample?spyFactors(spyArchive!,plan.mix):months,plan,years,block,seed,simulation.count),[active,years,block,seed,plan,error,fullSample])
+    const observed=useMemo(()=>active&&fullSample&&!error?observedWindows(spyArchive!,plan.start,plan.deposit,years):null,[active,fullSample,error,plan,years])
     if(!active)return null
     return <>
-      <div className="tl-fields">
+      <div className={spy&&single?'tl-fields tl-weights':'tl-fields'}>
+        {spy&&single&&<label>SPY history<select value={history} onChange={e=>setHistory(e.target.value)}>
+          <option value="full">Since {spyArchive!.base.slice(0,4)}</option>
+          <option value="shared">Since {sampleNote?.slice(4,8)}</option>
+        </select></label>}
         <label>Horizon<select value={years} onChange={e=>setYears(+e.target.value)}>
           {[1,3,5,10,20].map(y=><option key={y} value={y}>{y} {y===1?'year':'years'}</option>)}
         </select></label>
@@ -150,11 +161,16 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       {result?<>
         {Fan?<>
           {spy&&<div className="tl-sub" style={{fontSize:'0.94rem',lineHeight:1.48,marginBlock:'12px'}}>
-            <strong>{sampleNote}</strong> · {modelLimit} <a href="/data/spy-simulation.json">Inputs &amp; default results</a>
+            <strong>{fullSample?spyArchive!.rows.length:months.length} monthly returns</strong> · {sample}. {!single&&'This allocation uses dates shared by all assets. '}{fullSample?modelLimit:sharedLimit} <a href="/data/spy-simulation.json">Inputs &amp; default results</a>
           </div>}
-          <Fan plan={plan} years={years} block={block} seed={seed} result={result}
-            notes={settings(plan)+' | '+result.count+' paths | '+block+'-month blocks | seed '+seed+' | monthly total returns '+(sampleNote??'Jul 2006 to Nov 2026')}/>
-          <Note>The median is the middle outcome across {result.count.toLocaleString('en-US')} simulations. The darkest band contains the middle 50% at each month. The full band contains the middle 80%. {sampleNote?'Sample period: '+sampleNote+'.':'These scenarios include the 2008 financial crisis in the sample.'} Actual results can fall outside both bands.</Note>
+          <Fan plan={plan} sample={sample} years={years} block={block} seed={seed} result={result}
+            notes={settings(plan)+' | '+result.count+' paths | '+block+'-month blocks | seed '+seed+' | monthly total returns '+(sample??'Jul 2006 to Nov 2026')}/>
+          {observed&&<section aria-label="Actual SPY holding periods" style={{margin:'18px 0',padding:'18px 0',borderBlock:'1px solid #d9e6e7',lineHeight:1.55}}>
+            <strong style={{fontSize:'1.14rem',letterSpacing:'-0.025em'}}>How did SPY do over real {years}-year periods?</strong>
+            <p style={{margin:'6px 0',fontSize:'1rem',lineHeight:1.55}}><b>{observed.below} of {observed.count}</b> periods ended below the {money(observed.paid)} invested. The lowest ending balance was <b>{money(observed.worst_usd)}</b> from {monthLabel(observed.from)} to {monthLabel(observed.through)}.</p>
+            <small style={{display:'block',color:'#425969'}}>Each period starts one month after the last. A single crash can affect many overlapping periods.</small>
+          </section>}
+          <Note>The median is the middle outcome across {result.count.toLocaleString('en-US')} simulations. The darkest band contains the middle 50% at each month. The full band contains the middle 80%. {sample?'Sample period: '+sample+'.':'These scenarios include the 2008 financial crisis in the sample.'} Actual results can fall outside both bands.</Note>
         </>:<>
         <Summary items={[['10th percentile',money(result.final[1])],['Median ending',money(result.final[0])],['90th percentile',money(result.final[2])]]}/>
         <Note><b>{result.below.toLocaleString('en-US')} of {result.count.toLocaleString('en-US')}</b> paths ended below the {money(result.paid)} invested. These scenarios reuse historical returns. {sampleNote ?? 'They exclude the dot-com and 2008 crashes.'}</Note>
@@ -163,9 +179,9 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
         </>}
       </>:<Warning message={error}/>}
       <Sources>
-        <p>We sample blocks of consecutive monthly returns with replacement from {months.length} complete months of shared history. Each block uses the same months for every holding. Cash flows and rebalancing occur at month end. The shaded band spans the 10th to 90th percentiles at each step.</p>
-        <p>Sampling preserves relationships within a block. It breaks longer trends and can overrepresent a strong market. These frequencies describe this sample only. Seed {seed} keeps the same draws when you adjust weights. Resample changes the seed.</p>
-        <FundSources/>
+        <p>We sample blocks of consecutive monthly returns with replacement from {fullSample?spyArchive!.rows.length:months.length} complete months of {fullSample?'SPY':'shared'} history. Each block uses the same months for every holding. Cash flows and rebalancing occur at month end. The shaded band spans the 10th to 90th percentiles at each step.</p>
+        <p>Sampling preserves relationships within a block. It breaks longer trends and can overrepresent a strong market. These frequencies describe this sample only. Seed {seed} repeats the draws for the same sample and block length. Resample changes the seed.</p>
+        {fullSample?<p>SPY monthly total returns use consecutive month-end adjusted closes from the <a href="/data/spy-daily.csv">SPY daily archive</a>. No investor taxes or trading costs are deducted.</p>:<FundSources/>}
       </Sources>
     </>
   }

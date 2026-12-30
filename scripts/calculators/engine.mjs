@@ -3,6 +3,7 @@ import path from 'node:path'
 import {base,origin,read} from './data.mjs'
 import {purchasePath} from '../../src/pages/sectors/spy/episodes.mjs'
 import {verifySeries,runCustom,matchCloses,inputIssue} from '../../src/research/customPortfolio.ts'
+import {onlySpy,spyFactors,observedWindows} from '../../src/pages/sectors/spy/simulation.ts'
 import {simulate} from '../../src/research/leveraged-etf/tqqqStrategies.ts'
 
 const round=(n,digits=2)=>Number(n.toFixed(digits))
@@ -39,9 +40,9 @@ export const tools={
   example:'tickers=SPY,QQQ&weights=60,40&from=2016-01-04&to=2025-12-31&amount=10000&deposit=250&every=3&benchmark=SPY'
  },
  simulation:{
-  description:'SPY simulation using the article sample. Mix is SPY,IWM,QQQ percentages with residual cash. Month-end deposits. Years 1,3,5,10,20. Block length in months 1,3,6,12. Rebalance every 0,1,3,12 months.',
-  required:['amount'],optional:['deposit','mix','years','block','every','seed'],
-  example:'amount=10000&years=10&block=6&seed=43210&deposit=0&mix=100,0,0&every=1'
+  description:'SPY defaults to the full history. Choose sample=shared for the shorter period. Mixed portfolios always use shared history. Mix is SPY,IWM,QQQ percentages with residual cash. Month-end deposits. Years 1,3,5,10,20. Block length in months 1,3,6,12. Rebalance every 0,1,3,12 months.',
+  required:['amount'],optional:['deposit','mix','years','block','every','seed','sample'],
+  example:'amount=10000&years=10&block=6&seed=43210&deposit=0&mix=100,0,0&every=1&sample=full'
  }
 }
 
@@ -124,8 +125,12 @@ export function calculator(dist){
   const block=choice(number(q.get('block')??'6'),[1,3,6,12])
   const seed=number(q.get('seed')??'43210',1,4294967295,true)
   const sample=read(file('spy-simulation.json'))
-  const {count,paid,below,final}=simulate(sample.monthly_growth_factors.map(r=>r.factors),{start:amount,deposit,mix,every},years,block,seed,sample.paths)
-  return {hypothetical:true,source:lookup.get('spy').article,data:origin+'/data/spy-simulation.json',sample:sample.sample,limitation:sample.limitation,
+  const full=choice(q.get('sample')??'full',['full','shared'])==='full'&&onlySpy(mix)
+  const months=full?spyFactors(sample.full_spy,mix):sample.monthly_growth_factors.map(r=>r.factors)
+  const {count,paid,below,final}=simulate(months,{start:amount,deposit,mix,every},years,block,seed,sample.paths)
+  return {hypothetical:true,source:lookup.get('spy').article,data:origin+'/data/spy-simulation.json',sample:full?sample.sample:sample.shared_sample,limitation:full?sample.limitation:sample.shared_limitation,
+   sample_key:full?'full':'shared',complete_months:months.length,
+   ...(full?{observed_spy_windows:observedWindows(sample.full_spy,amount,deposit,years)}:{}),
    assets:sample.asset_order,weights_pct:mix,years,block_months:block,seed,paths:count,rebalance_months:every,
    amount_usd:amount,monthly_usd:deposit,paid_usd:paid,paths_below_contributions:below,p10_usd:round(final[1]),median_usd:round(final[0]),p90_usd:round(final[2])}
  }

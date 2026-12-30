@@ -9,11 +9,11 @@ import {base,origin} from './data.mjs'
 const escape=text=>String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const link=(href,label)=>'<a href="'+escape(href)+'">'+escape(label)+'</a>'
 const pretty=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'})
-const names={amount:'Initial USD',measure:'Return measure',start:'First year',end:'Last year',id:'Series',compare:'Compare with',buy:'SPY purchase date',tickers:'Holdings',weights:'Weights (%)',from:'Start date',to:'End date',deposit:'Monthly USD',benchmark:'Benchmark',every:'Rebalance (months)',years:'Years',block:'Block (months)',seed:'Random seed',mix:'SPY, IWM, QQQ (%)'}
+const names={sample:'SPY history',amount:'Initial USD',measure:'Return measure',start:'First year',end:'Last year',id:'Series',compare:'Compare with',buy:'SPY purchase date',tickers:'Holdings',weights:'Weights (%)',from:'Start date',to:'End date',deposit:'Monthly USD',benchmark:'Benchmark',every:'Rebalance (months)',years:'Years',block:'Block (months)',seed:'Random seed',mix:'SPY, IWM, QQQ (%)'}
 function preview(discovery,params){
  const field=(k,v,required)=>{
   const attrs=' name="'+k+'" '+(required?'required':'')
-  const choices={measure:['price','total','real'],years:[1,3,5,10,20],block:[1,3,6,12],every:[0,1,3,12]}[k]
+  const choices={sample:['full','shared'],measure:['price','total','real'],years:[1,3,5,10,20],block:[1,3,6,12],every:[0,1,3,12]}[k]
   const input=choices?'<select'+attrs+'>'+choices.map(c=>'<option'+(String(c)===v?' selected':'')+'>'+c+'</option>').join('')+'</select>':
    '<input size="12"'+attrs+' value="'+escape(v)+'">'
   return '<label>'+escape(names[k]) +input+'</label>'
@@ -27,7 +27,7 @@ function preview(discovery,params){
 }
 
 function resultPage(key,result,url){
- const balances=key==='simulation'?'<p>Simulated median</p><strong class="number">'+pretty(result.median_usd)+'</strong><p>'+escape(result.limitation)+'</p>':
+ const balances=key==='simulation'?'<p>Simulated median</p><strong class="number">'+pretty(result.median_usd)+'</strong><p>'+escape(result.sample)+' · '+escape(result.limitation)+'</p>':
  result.results.map(x=>'<p>'+escape(x.id?.toUpperCase()??x.series??x.measure)+(key==='purchase'?' · Low on '+x.low_date:' · Ending balance')+'</p><strong class="number">'+pretty(x.low_usd??x.ending_usd)+'</strong>').join('')
  const back=new URLSearchParams(url.search)
  back.set('tool',key)
@@ -38,7 +38,7 @@ function resultPage(key,result,url){
 function openapi(discovery){
  const schema={
   measure:{enum:['price','total','real']},amount:{minimum:1,maximum:1e8},deposit:{minimum:0,maximum:1e6,default:0},
-  every:{enum:[0,1,3,12],default:1},years:{enum:[1,3,5,10,20],default:10},block:{enum:[1,3,6,12],default:6},seed:{minimum:1,maximum:4294967295,default:43210},
+  sample:{enum:['full','shared'],default:'full'},every:{enum:[0,1,3,12],default:1},years:{enum:[1,3,5,10,20],default:10},block:{enum:[1,3,6,12],default:6},seed:{minimum:1,maximum:4294967295,default:43210},
   mix:{default:'100,0,0'},buy:{format:'date'},from:{format:'date'},to:{format:'date'},
   id:{enum:discovery.series.map(c=>c.id)},compare:{enum:discovery.series.map(c=>c.id)}
  }

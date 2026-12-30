@@ -1,3 +1,4 @@
+import {spyHistory,sharedLimit} from '../src/pages/sectors/spy/simulation.ts'
 import {guidePath,origin,modelLimit,ruleLimit} from '../src/pages/sectors/spy/agentData.mjs'
 import {annualCsv,reportPath,annualPath} from '../src/pages/sectors/spy/researchData.mjs'
 import {investmentOutcome} from '../src/pages/sectors/investment.mjs'
@@ -24,7 +25,11 @@ export function filesForSpy(data,report){
  const dates=sessions.filter(r=>r.monthEnd).slice(1)
  const months=monthFactors(sessions)
  if(dates.length!==months.length)throw Error('SPY month mismatch')
- const simulation={...report.simulation,asset_order:labels,
+ const full=spyHistory(data.early,data.SPY,data.profile.nextSession)
+ if(full.sample!==report.simulation.sample||full.rows.at(-1).through!==dates.at(-1).date)throw Error('SPY simulation inputs disagree')
+ const simulation={...report.simulation,schema_version:2,asset_order:labels,
+  full_spy:full,shared_limitation:sharedLimit,
+  inputs:'Default 100% SPY uses full_spy.rows, one monthly total-return growth factor per month after the base close. Other allocations or sample=shared use monthly_growth_factors in asset_order. Each six-month block starts at a uniformly sampled valid month, with replacement. Contributions follow each month. Observed windows overlap and use the full SPY history without resampling.',
   monthly_growth_factors:months.map((m,i)=>({through:dates[i].date,factors:m})),
   percentiles_usd:data.charts.checkpoints.steps.map(([year,p10,median,p90])=>({year,p10,median,p90}))}
  const buy='2008-09-15'
@@ -48,6 +53,7 @@ export function filesForSpy(data,report){
  '<h2>Fund fees and taxes</h2><p><a href="'+l.fees+'">Issuer fees</a> · <a href="'+url(l.peer_example)+'">SPY vs VOO</a>. Published total returns already include fund expenses. Taxes and transaction costs are excluded.</p>'+
  '<h2>Monte Carlo</h2><p><a href="'+l.simulation+'">Monthly inputs and default percentiles (JSON)</a> · <a href="'+url(l.simulation_example)+'">Try $250 monthly deposits</a>.</p>'+
  '<p>Use <code>mcStart</code> for the initial USD balance, <code>deposit</code> for month-end contributions, <code>years</code> (1, 3, 5, 10 or 20), <code>block</code> (1, 3, 6 or 12 months), <code>seed</code> (positive integer), <code>mix</code> (SPY, IWM and QQQ percentages with residual cash) and <code>every</code> (0 for never or 1, 3 or 12 months between rebalances).</p>'+
- '<p>'+a.simulation_months+'. '+modelLimit+'</p><h2>Trading rules</h2><p><a href="'+l.crossovers+'">Moving average crossovers</a>. '+ruleLimit+'</p></main></body></html>'
+ '<p>SPY alone uses '+a.simulation_months+' by default. '+modelLimit+'</p>'+
+ '<p>Choose <code>sample=shared</code> to compare '+report.simulation.shared_sample+'. Portfolios with IWM, QQQ or cash always use those matched dates. '+sharedLimit+'</p><h2>Trading rules</h2><p><a href="'+l.crossovers+'">Moving average crossovers</a>. '+ruleLimit+'</p></main></body></html>'
  return {guide,prices,periods:annualCsv(periods),simulation:JSON.stringify(simulation)}
 }

@@ -1,4 +1,4 @@
-export const modelLimit='This sample excludes the 2000–09 crashes and 1970s inflation. Short blocks can miss long slumps and understate loss risk.'
+export {fullLimit as modelLimit} from './simulation.ts'
 
 // Independent from the article's growth calculator. Normalize before rendering
 // and when copying a view so invalid inputs cannot enter the simulation.
@@ -14,6 +14,7 @@ export function readSimulation(search:string){
  const valid=mix.length===3&&mix.every(w=>/^\d+(?:\.\d+)?$/.test(w))&&mix.reduce((a,b)=>a+Number(b),0)<=100
  const seed=number('seed',43210,1,4294967295)
  return {
+  sample:p.get('sample')==='shared'?'shared':'full',
   fields:{start:String(number('mcStart',10000,1,1e8)),deposit:String(number('deposit',0,0,1e6)),
    funds:valid?mix:['100','0','0'],every:number('every',1,0,12,[0,1,3,12])},
   years:number('years',10,1,20,[1,3,5,10,20]),block:number('block',6,1,12,[1,3,6,12]),
@@ -21,9 +22,9 @@ export function readSimulation(search:string){
  }
 }
 
-export function simulationUrl(href:string,plan:{start:number,deposit:number,mix:number[],every:number},years:number,block:number,seed:number){
+export function simulationUrl(href:string,plan:{start:number,deposit:number,mix:number[],every:number},years:number,block:number,seed:number,sample='full'){
  const url=new URL(href)
- const settings={mcStart:plan.start,deposit:plan.deposit,mix:plan.mix.slice(0,3).join(','),every:plan.every,years,block,seed}
+ const settings={sample,mcStart:plan.start,deposit:plan.deposit,mix:plan.mix.slice(0,3).join(','),every:plan.every,years,block,seed}
  for(const [name,value] of Object.entries(settings))url.searchParams.set(name,String(value))
  url.hash='#spy-monte-carlo'
  return url.href

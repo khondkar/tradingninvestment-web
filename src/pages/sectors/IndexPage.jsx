@@ -21,6 +21,7 @@ import {RiskBars,PurchaseBars} from './FundMeasures.jsx'
 import Reference from './FundReference'
 import {useState,useMemo,useEffect} from 'react'
 import {sectors as publications,dowStocks} from './catalog'
+import {spyHistory} from './spy/simulation'
 import {sectorHistory} from './series.mjs'
 
 import ArticlePrice from '../../components/research/ArticlePrice'
@@ -171,8 +172,10 @@ function Entry({active=true}){if(isSpy)return active?<CrisisView prices={data.cr
  <p className="tq-note">{result.every(s=>s.back)?'Reinvestment moved the first break-even date forward by '+fmt(days(result[1].back,result[0].back),0)+' calendar days. ':''}The low covers the entire period and can occur after the first recovery. Price alone excludes dividend cash. It assumes no separate cash balance.</p></section></>
 }
 const sessions=portfolioDays(shared,keys,data.rates,data.profile.nextSession??'2026-12-24')
-function Fan(props){return <Chart {...props} profile={{symbol,sector:data.profile.sector,slug,mc,sample,labels}}/>}
-const Strategy=createPortfolioLab({Fan,sessions,indexSeries:{symbol,levels:fund.map(([date,,value])=>[date,value])},names:labels,History:Entry,sampleNote:sample,source:<>{symbol}, {peers[1]} and {peer} use daily total returns on common sessions starting {date(shared[0].date)}.</>})
+function Fan(props){return <Chart {...props} profile={{symbol,sector:data.profile.sector,slug,mc,sample:props.sample??sample,defaultSample:sample,labels}}/>}
+const Strategy=createPortfolioLab({Fan,sessions,
+  spyArchive:isSpy?spyHistory(data.early,data.SPY,data.profile.nextSession):undefined,
+  indexSeries:{symbol,levels:fund.map(([date,,value])=>[date,value])},names:labels,History:Entry,sampleNote:data.charts.sharedSample??sample,source:<>{symbol}, {peers[1]} and {peer} use daily total returns on common sessions starting {date(shared[0].date)}.</>})
 function FromCalculator({period}){
  return <div className="ti-source"><span>{cash(period.amount,period.amount%1?2:0)} · {date(period.begin)} – {date(period.through)} · Total return, dividends reinvested</span><a href={period.back}>← Back to calculator</a></div>
 }
