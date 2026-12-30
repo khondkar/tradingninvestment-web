@@ -7,7 +7,7 @@ import path from 'node:path'
 import {once} from 'node:events'
 import {read,origin,validateYears,factors} from './data.mjs'
 import {buildServer} from './serve.mjs'
-import {calculator,tools} from './engine.mjs'
+import {calculator,tools,InputError} from './engine.mjs'
 
 const dist=path.resolve('dist')
 const local=url=>path.join(dist,new URL(url).pathname)
