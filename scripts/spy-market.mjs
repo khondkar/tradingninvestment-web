@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {annualReturns,inflationAdjusted,investorYears} from '../src/pages/sectors/investment.mjs'
 import {sectorHistory} from '../src/pages/sectors/series.mjs'
 import {monthFactors,portfolioDays,simulate} from '../src/research/leveraged-etf/tqqqStrategies.ts'
+import {spyHistory,spyFactors,observedWindows} from '../src/pages/sectors/spy/simulation.ts'
 import {drawFan,altText} from '../src/pages/xlf/fan.mjs'
 const read=path=>JSON.parse(fs.readFileSync(path,'utf8'))
 const inputs='scripts/data/index-funds/'
@@ -58,21 +59,23 @@ export function alignSpy(data,window=read(inputs+'spy-sessions.json')){
  return peers
 }
 
-export async function updateSimulation(data){
+export async function updateSimulation(data,{renderImage=true}={}){
  const {shared,keys,labels}=sectorHistory(data)
  const sessions=portfolioDays(shared,keys,data.rates,data.profile.nextSession)
  const ends=sessions.filter(d=>d.monthEnd)
- const sample=month(ends[1].date)+' – '+month(ends.at(-1).date)
+ const sharedSample=month(ends[1].date)+' – '+month(ends.at(-1).date)
  const plan={mix:[100,0,0,0],start:10000,deposit:0,every:1},years=10,block=6,seed=43210
- const result=simulate(monthFactors(sessions),plan,years,block,seed)
+ const history=data.profile.symbol==='SPY'?spyHistory(data.early,data.SPY,data.profile.nextSession):null
+ const sample=history?.sample??sharedSample
+ const result=simulate(history?spyFactors(history,plan.mix):monthFactors(sessions),plan,years,block,seed)
  const options={sector:data.profile.sector,labels,sample,plan,years,block,seed,result}
  const {mc}=data.charts
- if(sample!==data.charts.sample||altText(options)!==mc.alt){
+ if(renderImage&&(sample!==data.charts.sample||altText(options)!==mc.alt)){
   const {default:sharp}=await import('sharp')
   const svg=drawFan(options,read('src/pages/xlf/mc-meta.json').logo)
   await sharp(Buffer.from(svg)).png().toFile('public'+mc.src)
  }
- data.charts={sample,mc:{...mc,alt:altText(options)},checkpoints:{count:result.count,below:result.below,
+ data.charts={sample,...(history?{sharedSample,observed:observedWindows(history,plan.start,plan.deposit,years)}:{}),mc:{...mc,alt:altText(options)},checkpoints:{count:result.count,below:result.below,
   steps:result.points.filter((_,i)=>i%12===0).map(({values:v},i)=>[i,v[1],v[0],v[2]])}}
 }
 

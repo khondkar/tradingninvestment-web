@@ -37,7 +37,8 @@ export function researchData(data){
   url:'https://tradingninvestment.com/'+profile.slug+'/',
   as_of:{...observations(data),expenses:checked},links:links(data),
   simulation:{sample:data.charts.sample,paths:data.charts.checkpoints.count,seed:43210,initial_usd:10000,
-   monthly_deposit_usd:0,horizon_years:10,block_months:6,below_initial:data.charts.checkpoints.below,limitation:modelLimit},
+   monthly_deposit_usd:0,horizon_years:10,block_months:6,below_initial:data.charts.checkpoints.below,limitation:modelLimit,
+   default_sample:'full',shared_sample:data.charts.sharedSample,observed_spy_windows:data.charts.observed},
   crossover_limitations:ruleLimit,
   definitions:{
    market:'The close, nominal returns, comparisons and risk measures share one completed US session. CPI, holdings, valuation, fees and yields have independent observation dates.',

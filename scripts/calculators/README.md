@@ -27,7 +27,7 @@ The static site does not run a server. The separate loopback preview exposes the
 - /v1/growth?id=spy&compare=qqq&start=2016&end=2025&amount=10000&measure=total
 - /v1/purchase?buy=2008-09-15&amount=10000
 - /v1/portfolio?tickers=SPY,QQQ&weights=60,40&from=2016-01-04&to=2025-12-31&amount=10000&deposit=250&every=3&benchmark=SPY
-- /v1/simulation?amount=10000&years=10&block=6&seed=43210
+- /v1/simulation?sample=full&amount=10000&years=10&block=6&seed=43210
 
 Check the dates and assumptions on each result. The SPY purchase series, portfolio archive and simulation sample may end on different dates. Simulations are hypothetical. Do not use a quote timestamp to date another dataset. Invalid inputs and dates outside the available data return HTTP 400.
 
