@@ -22,10 +22,14 @@ const sample=record({firstWeek:date,lastWeek:date,reports:count,decisive:count,s
   coreSwitchesCaught:count,core:errors,repeatPrevious:errors})
 const score={trials:count,tni:count,aaii:count,cnnRule:count,alwaysUp:count,url:link}
 
+const breadth=record({observedAt:instant,session:text,advancing:count,declining:count,flat:count,quoted:count})
+const benchmarkPrices=list(optional(record({symbol:text,price:number,previousClose:number,change:number,changePercent:number})))
 const fields={
   'market-sentiment':{
     outlook:record({observedAt:instant,votingEnds:date,estimatedBullMinusBearPoints:number}),
-    breadth:record({observedAt:instant,session:text,advancing:count,declining:count,flat:count,quoted:count}),
+    breadth,benchmarkPrices,liveMarketFeed:link,edition:record({breadth,benchmarkPrices}),
+    refreshDueAt:optional(instant),
+    outlookChange:optional(record({previousObservedAt:instant,previousEstimatePoints:number,changePoints:number})),
     surveyValidation:record({target:text,method:text,limitations:text,archive:sample,followUp:sample}),
     study:record({firstReport:date,lastReport:date,lastOutcome:date,measure:text,interpretation:text,
       overall:record(score),windows:list(record({...score,key:text,label:text,rule:text})),method:link,csv:link}),

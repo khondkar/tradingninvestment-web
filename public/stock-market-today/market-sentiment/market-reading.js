@@ -17,19 +17,53 @@ export function marketReading(feed,now=new Date()){
   const prior=rows[0].previous_close_date?.slice(0,10)
   const valid=r=>r.price_timestamp?.slice(0,10)===day&&Number.isFinite(r.change_pct)&&
     Number.isFinite(r.price)&&r.price>0&&Number.isFinite(r.previous_close)&&r.previous_close>0
-  if(!prior||prior>=day||rows.some(r=>!valid(r)||r.previous_close_date?.slice(0,10)!==prior))
+  if(!prior||prior>=day||rows.some(r=>!valid(r)||r.previous_close_date?.slice(0,10)!==prior||Math.abs(100*(r.price/r.previous_close-1)-r.change_pct)>.01))
     throw Error('Inconsistent quote dates or prices')
   const up=rows.filter(r=>r.change_pct>0).length,down=rows.filter(r=>r.change_pct<0).length
   const n=rows.length,flat=n-up-down
   if(up!==feed.breadth.advancing||down!==feed.breadth.declining||flat!==feed.breadth.unchanged)
     throw Error('Invalid market breadth')
-  const quotes=symbols.map(s=>{
+  const benchmarks=symbols.map(s=>{
     const q=feed.benchmarks?.find(r=>r.symbol===s)
-    return q?.available&&valid(q)?q.change_pct:null
+    if(!q?.available||!valid(q))return null
+    const pct=100*(q.price/q.previous_close-1)
+    if(Math.abs(pct-q.change_pct)>.001)throw Error('Invalid benchmark return')
+    return {symbol:s,price:q.price,previousClose:q.previous_close}
   })
-  return {stamp:stamp.toISOString(),date:stamp.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:zone}),
-    time:stamp.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:zone})+' ET',
-    phase:feed.market_status==='closed'?'Close':'Intraday',up,down,flat,n,expected,quotes,net:100*(up-down)/n}
+  return marketSnapshot({stamp:stamp.toISOString(),phase:feed.market_status==='closed'?'Close':'Intraday',
+    up,down,flat,n,expected,benchmarks},now)
+}
+
+// This small, dated snapshot is also used for the published closing edition.
+export function marketSnapshot({stamp,phase,up,down,flat,n,expected,benchmarks},now=new Date()){
+  const at=new Date(stamp)
+  if(!Number.isFinite(+at)||at.toISOString()!==stamp||at>now||!['Close','Intraday'].includes(phase)||
+    ![up,down,flat,n,expected].every(v=>Number.isInteger(v)&&v>=0)||n!==up+down+flat||
+    expected<490||expected>520||n<.95*expected||n>expected||
+    !Array.isArray(benchmarks)||benchmarks.length!==symbols.length)throw Error('Invalid market snapshot')
+  const prices=benchmarks.map((q,i)=>{
+    if(q===null)return null
+    const {symbol,price,previousClose}=q
+    if(symbol!==symbols[i]||![price,previousClose].every(v=>Number.isFinite(v)&&v>0))throw Error('Invalid benchmark price')
+    return {symbol,price,previousClose,change:Number((price-previousClose).toFixed(4)),
+      changePercent:Number((100*(price/previousClose-1)).toFixed(4))}
+  })
+  return {stamp,date:at.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:zone}),
+    time:at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:zone})+' ET',
+    phase,up,down,flat,n,expected,benchmarks:prices,quotes:prices.map(q=>q?.changePercent??null),net:100*(up-down)/n}
+}
+
+export const marketFeed='https://quant-ai-agent.onrender.com/market/today'
+// Half-hour boundaries align in UTC and Eastern time, including after DST changes.
+// The exchange-calendar job supplies the session state, including early closes.
+export function quoteDue(previous,now=new Date()){
+  const day=localDay(now)
+  const weekday=new Date(day+'T12:00Z').getUTCDay()
+  const hhmm=Number(now.toLocaleTimeString('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).replace(':',''))
+  if(!weekday||weekday===6||hhmm<930||hhmm>=1700)return false
+  if(previous.phase==='Close'&&localDay(new Date(previous.stamp))===day)return false
+  const slot=Math.floor(+now/1800000)*1800000
+  return Date.parse(previous.stamp)<slot&&+now-slot>=45000
 }
 
 function breadthSummary({up,flat,down,n,net,date,time,stamp}){
@@ -45,11 +79,12 @@ function breadthSummary({up,flat,down,n,net,date,time,stamp}){
 }
 
 export function marketPanel(reading){
-  const {n,quotes,phase,up,down,net}=reading
-  const rows=quotes.map((v,i)=>`<div><b>${symbols[i]}</b><span>${names[i]}</span><strong class="${i===4?'':tone(v)}">${v===null?'—':signed(v,2)+'%'}</strong></div>`).join('')
+  const {n,quotes,phase,up,down,net,benchmarks}=reading
+  const rows=quotes.map((v,i)=>`<div><b>${symbols[i]}</b><span>${names[i]}${v===null?'':' · '+(i===4?'':'$')+benchmarks[i].price.toFixed(2)}</span><strong class="${i===4?'':tone(v)}">${v===null?'—':signed(v,2)+'%'}</strong></div>`).join('')
   return breadthSummary(reading)+`<div class="market-panel" data-reading='${JSON.stringify(reading)}'>
     <div class="market-quotes" role="group" aria-label="ETFs and volatility compared with the previous close">${rows}</div>
     <p class="market-basis">${phase} · ${n} stocks · Changes from the previous close</p>
+    <p class="market-basis">Prices and breadth refresh every 30 minutes during regular trading. Quotes may be delayed. <a href="${marketFeed}">Latest market data</a></p>
     <p id="breadth-calculation" class="market-basis">Net breadth = (${up} up − ${down} down) ÷ ${n} quoted stocks × 100 = ${signed(net)} points.</p>
   </div>`
 }
@@ -57,15 +92,18 @@ export function marketPanel(reading){
 if(typeof document!=='undefined'){
   const card=document.getElementById('marketCard')
   let busy=false
-  async function refresh(){
+  async function refresh(force=false){
     if(!card||busy||document.hidden)return
+    const panel=card.querySelector('[data-reading]')
+    if(!panel)return
+    const prior=JSON.parse(panel.dataset.reading)
+    if(!force&&!quoteDue(prior))return
     busy=true
     try{
-      const response=await fetch('https://quant-ai-agent.onrender.com/market/today',{cache:'no-store',signal:AbortSignal.timeout(18000)})
+      const response=await fetch(marketFeed,{cache:'no-store',signal:AbortSignal.timeout(18000)})
       if(!response.ok)return
       const reading=marketReading(await response.json())
-      const panel=card.querySelector('[data-reading]')
-      if(reading.stamp>JSON.parse(panel.dataset.reading).stamp){
+      if(reading.stamp>prior.stamp&&!(prior.phase==='Close'&&reading.phase!=='Close'&&prior.date===reading.date)){
         const summary=card.querySelector('.breadth-summary')
         const next=document.createElement('template')
         next.innerHTML=marketPanel(reading)
@@ -77,7 +115,7 @@ if(typeof document!=='undefined'){
       // Keep the dated, verified reading if quotes are missing or incomplete.
     }finally{busy=false}
   }
-  refresh()
-  document.addEventListener('visibilitychange',refresh)
+  refresh(true)
+  document.addEventListener('visibilitychange',()=>refresh(true))
   setInterval(refresh,60000)
 }

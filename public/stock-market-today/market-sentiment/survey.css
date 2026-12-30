@@ -1142,3 +1142,6 @@ section.tni-history > h2 { margin:44px 0 22px }
 @media(max-width:580px){
   #provisionalCard .core-change span{display:block}
 }
+#marketCard .market-basis a {color:#006457;text-decoration:underline;text-underline-offset:3px}
+#marketCard .market-quotes span {font-variant-numeric:tabular-nums;text-wrap:balance}
+@media(max-width:480px){#marketCard .market-quotes div {grid-template-columns:3em minmax(0,1fr) auto}}

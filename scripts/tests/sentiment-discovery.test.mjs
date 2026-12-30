@@ -1,10 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { installReading, readingCard } from '../market-reader/sentiment-reading.mjs'
+import {marketReading,marketSnapshot,quoteDue} from '../../public/stock-market-today/market-sentiment/market-reading.js'
 import { studyEvidence } from '../market-reader/sentiment-evidence.mjs'
 
 const root=fileURLToPath(new URL('../../', import.meta.url))
@@ -132,4 +133,67 @@ test('reject invalid clocks, score precision, future data and reversed compariso
     {observedAt:'2026-12-30T16:01:00-05:00'},{core:2.888},{weekEnding:'2027-01-06'}]){
     assert.throws(()=>readingCard({...current,...data},now))
   }
+})
+
+test('half-hour quote refresh respects Eastern boundaries, DST, and a verified early close',()=>{
+  const first={phase:'Intraday',stamp:'2026-12-30T15:01:05.000Z'}
+  assert.equal(quoteDue(first,new Date('2026-12-30T15:29:59Z')),false)
+  assert.equal(quoteDue(first,new Date('2026-12-30T15:31:10Z')),true)
+  assert.equal(quoteDue(first,new Date('2026-12-30T15:36:00Z')),true)
+  assert.equal(quoteDue(first,new Date('2027-01-02T15:36:00Z')),false)
+  const early={phase:'Close',stamp:'2026-12-24T18:01:09.000Z'}
+  assert.equal(quoteDue(early,new Date('2026-12-24T19:02:00Z')),false)
+  assert.equal(quoteDue(early,new Date('2027-06-15T13:29:00Z')),false)
+  assert.equal(quoteDue(early,new Date('2027-06-15T13:31:00Z')),true)
+})
+test('market prices and returns are from a single validated batch',()=>{
+  const feed=JSON.parse(readFileSync(path.join(root,'src/data/market-today/briefing.json'),'utf8'))
+  const report=marketReading(feed)
+  const q=feed.benchmarks.find(b=>b.symbol==='SPY')
+  assert.equal(report.benchmarks[0]?.price??null,q?.available?q.price:null)
+  if(q?.available){
+    assert.equal(report.quotes[0],Number(((q.price-q.previous_close)*100/q.previous_close).toFixed(4)))
+    q.change_pct+=2
+    assert.throws(()=>marketReading(feed),/benchmark/)
+    q.available=false
+    assert.equal(marketReading(feed).quotes[0],null)
+  }
+  const close=JSON.parse(readFileSync(path.join(root,'src/data/market-today/core-market.json'),'utf8'))
+  assert.equal(marketSnapshot(close).phase,'Close')
+  assert.throws(()=>marketSnapshot({...close,up:close.up+1}))
+})
+test('the closing edition stays dated when another quote batch arrives',t=>{
+  const {dist,dir}=fixture(t)
+  const raw=()=>readFileSync(path.join(dir,'index.html'),'utf8')
+  const copy=path.join(dist,'src/data/market-today')
+  mkdirSync(copy,{recursive:true})
+  for(const name of ['core-reading.json','core-market.json','briefing.json']){
+    copyFileSync(path.join(root,'src/data/market-today',name),path.join(copy,name))
+  }
+  const saved=JSON.parse(readFileSync(path.join(copy,'core-market.json'),'utf8'))
+  const clock=new Date(Date.parse(saved.stamp)+60_000)
+  installReading(dist,dist,clock)
+  const html=raw()
+  const citation=()=>readFileSync(path.join(dir,'sentiment-summary.json'),'utf8')
+  const summary=citation()
+  const file=path.join(copy,'briefing.json')
+  const feed=JSON.parse(readFileSync(file,'utf8'))
+  // Another quote batch on the same trading date must not rewrite the cited close.
+  const later=new Date(Date.parse(feed.generated_at_et)+120_000)
+  feed.generated_at_utc=later.toISOString()
+  const offset=feed.generated_at_et.slice(-6)
+  const local=new Date(+later-Number(offset.slice(1,3))*3600000)
+  feed.generated_at_et=local.toISOString().slice(0,-1)+offset
+  const spy=feed.benchmarks.find(q=>q.symbol==='SPY')
+  if(spy?.available){
+    spy.price+=1
+    spy.change=spy.price-spy.previous_close
+    spy.change_pct=100*spy.change/spy.previous_close
+  }
+  writeFileSync(file,JSON.stringify(feed))
+  installReading(dist,dist,new Date(+clock+5*86400000))
+  assert.equal(citation(),summary)
+  assert.equal(raw(),html)
+  assert.ok(html.includes('data-tni-revision='))
+  assert.ok(html.includes('Latest market data'))
 })

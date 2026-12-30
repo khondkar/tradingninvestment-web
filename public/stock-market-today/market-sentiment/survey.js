@@ -618,7 +618,7 @@ const sentimentArt=(()=>{
    }
    if(kind==='market'){
      const data=JSON.parse($('marketCard').querySelector('[data-reading]').dataset.reading)
-     return {...data,kind,name:titles[kind],label:data.date+' · '+data.time,file:'TNI-Market-Sentiment-'+data.stamp.slice(0,10)}
+     return {...data,kind,name:titles[kind],label:data.date+' · '+data.time,file:'TNI-Market-Sentiment-'+data.stamp.slice(0,10)+'-'+data.time.replace(/[^A-Za-z0-9]/g,'')}
    }
    if(kind==='provisional'){
      const {observed,score,week,session}=$('provisionalCard').dataset
@@ -684,7 +684,9 @@ const sentimentArt=(()=>{
      const x=slim?L:596,y=slim?575:260
      quotes.forEach((v,i)=>{
        text(x,y+i*56,['SPY','DIA','QQQ','IWM','VIX'][i],25,ink,710)
-       text(x+110,y+i*56,['S&P 500','Dow Jones','Nasdaq-100','Russell 2000','Volatility'][i],23,grey)
+       const quote=snapshot.benchmarks?.[i]
+       text(x+94,y+i*56,['S&P 500','Dow Jones','Nasdaq-100','Russell 2000','Volatility'][i],22,grey,600,'start',R-x-335)
+       if(quote)text(R-137,y+i*56,(i===4?'':'$')+quote.price.toFixed(2),23,ink,670,'end',106)
        text(R,y+i*56,v===null?'—':pct(v),28,i===4||v===null?ink:colors(v),750,'end')
        if(i<4)drawLine(x,y+i*56+18,R,y+i*56+18)
      })
@@ -1437,7 +1439,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    const checkClock=()=>{
      const {due}=current.dataset
      if(!due||Date.now()>=Date.parse(due)){
-       $('readingStatus').textContent='Update overdue · Last verified reading'
+       $('readingStatus').textContent=current.dataset.session==='close'?'Last verified close · Awaiting review':'Update overdue · Last verified reading'
        $('readingStatus').dataset.overdue='true'
      }
    }

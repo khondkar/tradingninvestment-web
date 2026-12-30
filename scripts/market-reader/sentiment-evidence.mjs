@@ -90,6 +90,8 @@ export function studyEvidence(dir,html,reading,market,review){
     url:base,author:'Kamal Khondkar',publisher:'TradingNInvestment',
     surveyValidation:review??surveyReview(dir),
     readingType:reading.session,
+    benchmarkPrices:market.benchmarks,
+    liveMarketFeed:'https://quant-ai-agent.onrender.com/market/today',
     refreshDueAt:reading.refreshDueAt??null,
     outlookChange:reading.previous?{
       previousObservedAt:reading.previous.observedAt,
@@ -127,7 +129,7 @@ export function studyEvidence(dir,html,reading,market,review){
         <tbody>${records.map(r=>`<tr id="correct-${r.key}"><th scope="row"><a href="?horizon=${r.key}#sentiment-results">${r.label}</a></th><td>${r.tni}</td><td>${r.aaii}</td><td>${r.cnnRule}</td><td>${r.alwaysUp}</td></tr>`).join('')}</tbody>
       </table>
       <p>Divide the correct calls in a row by ${records[0].trials} to get the accuracy for that period. The <a href="?horizon=overall#sentiment-results">overall score</a> counts all four tests. They cover the same weeks and their time frames overlap.</p>
-      <p><a href="sentiment-results.csv" download>Study results (CSV)</a> · <a href="sentiment-summary.json">Dated readings and results (JSON)</a> · <a href="#match-method">Method and sources</a></p>
+      <p><a href="sentiment-results.csv" download>Study results (CSV)</a> · <a href="sentiment-summary.json">Edition readings and results (JSON)</a> · <a href="#match-method">Method and sources</a></p>
     </div>
   </details><!-- evidence:end -->`
 }

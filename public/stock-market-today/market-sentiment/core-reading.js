@@ -86,7 +86,7 @@ export function readingCard(data,now=new Date()){
       <div class="survey">
         <div id="readingStatus" class="eyebrow" role="status" data-overdue="${!due||now>=new Date(due)}">${status}</div>
         <h2 data-tni-finding>${core===0?'Bulls and bears are tied':(core>0?'Bulls':'Bears')+' lead by <span>'+Math.abs(core).toFixed(2)+' points</span>'}</h2>
-        <p class="current-explainer">${explanation} This experimental reading measures investor opinion. Daily price changes appear under market breadth.</p>
+        <p class="current-explainer">${explanation} This experimental reading measures investor opinion. Prices and market breadth update separately.</p>
         <details class="outlook-guide">
           <summary>How to read this</summary>
           <p>The time below the dial is the last market observation used in the calculation. Quotes can be delayed. The change compares consecutive estimates, including across survey weeks.</p>

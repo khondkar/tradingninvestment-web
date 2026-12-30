@@ -3,19 +3,27 @@ import {studyEvidence,reviewNote,surveyReview} from './sentiment-evidence.mjs'
 import path from 'node:path'
 import {readingCard,votingPeriod} from '../../public/stock-market-today/market-sentiment/core-reading.js'
 export {readingCard}
-import {marketReading, marketPanel} from '../../public/stock-market-today/market-sentiment/market-reading.js'
+import {marketReading, marketSnapshot, marketPanel} from '../../public/stock-market-today/market-sentiment/market-reading.js'
 
 export function installReading(root,dist,now=new Date()){
   const feed=JSON.parse(fs.readFileSync(path.join(root,'src/data/market-today/briefing.json'),'utf8'))
-  const market=marketReading(feed,now)
+  // Anchor the article and its citation download to one closing edition.
+  // The live panel and market-data.json use the independently refreshed feed.
+  const edition=path.join(root,'src/data/market-today/core-market.json')
+  const snapshot=fs.existsSync(edition)?JSON.parse(fs.readFileSync(edition,'utf8')):null
+  const market=snapshot?marketSnapshot(snapshot,now):marketReading(feed,now)
   const reading=JSON.parse(fs.readFileSync(path.join(root,'src/data/market-today/core-reading.json'),'utf8'))
+  if(snapshot&&(reading.session!=='close'||market.phase!=='Close'||market.stamp.slice(0,10)!==reading.observedAt.slice(0,10)||
+      Date.parse(reading.observedAt)>Date.parse(market.stamp)))throw Error('Core and market close dates disagree')
   const file=path.join(dist,'stock-market-today/market-sentiment/index.html')
   const html=fs.readFileSync(file,'utf8')
   const marker=/<!-- reading:start -->[\s\S]*?<!-- reading:end -->/
   const daily=/<!-- market:start -->[\s\S]*?<!-- market:end -->/
   if(!marker.test(html)||!daily.test(html))throw Error('Missing sentiment reading slot')
   const review=surveyReview(path.dirname(file))
-  const next=html.replace(marker,()=>`<!-- reading:start -->${readingCard(reading,now)}${reviewNote(review)}<!-- reading:end -->`)
+  if(Date.parse(reading.observedAt)>+now)throw Error('Future Core estimate')
+  const displayAt=snapshot?new Date(market.stamp):now
+  const next=html.replace(marker,()=>`<!-- reading:start -->${readingCard(reading,displayAt)}${reviewNote(review)}<!-- reading:end -->`)
     .replace(daily,()=>`<!-- market:start -->${marketPanel(market)}<!-- market:end -->`)
     .replace(/<p id="voting-period">.*?<\/p>/,()=>`<p id="voting-period">${votingPeriod(reading.observedAt,reading.weekEnding)}</p>`)
   // Use the most recent data in this document, never the invocation time of a rebuild.
