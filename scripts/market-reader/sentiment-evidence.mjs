@@ -90,6 +90,12 @@ export function studyEvidence(dir,html,reading,market,review){
     url:base,author:'Kamal Khondkar',publisher:'TradingNInvestment',
     surveyValidation:review??surveyReview(dir),
     readingType:reading.session,
+    refreshDueAt:reading.refreshDueAt??null,
+    outlookChange:reading.previous?{
+      previousObservedAt:reading.previous.observedAt,
+      previousEstimatePoints:reading.previous.core,
+      changePoints:Number((reading.core-reading.previous.core).toFixed(2))
+    }:null,
     outlook:{observedAt:reading.observedAt,votingEnds:reading.weekEnding,estimatedBullMinusBearPoints:reading.core},
     breadth:{observedAt:market.stamp,session:market.phase,advancing:market.up,declining:market.down,flat:market.flat,quoted:market.n},
     study:{firstReport:'2021-02-04',lastReport:'2026-03-26',lastOutcome:'2026-09-28',
@@ -100,9 +106,20 @@ export function studyEvidence(dir,html,reading,market,review){
       windows:records.map(r=>({...r,url:base+'?horizon='+r.key+'#sentiment-results'}))}
   }
   fs.writeFileSync(path.join(dir,'sentiment-summary.json'),JSON.stringify(summary,null,2)+'\n')
+  // A single calendar day can cover several observations. The dial and panel
+  // carry the individual Eastern times, including intraday updates.
+  const days=new Set()
+  const cutoff=stamp=>{
+    const day=stamp.slice(0,10)
+    if(days.has(day))return day
+    days.add(day)
+    return `<time data-tni-cutoff datetime="${day}">${day}</time>`
+  }
   return `<!-- evidence:start --><details class="research-item" id="study-data"><summary>Cite this study and get the data</summary>
     <div class="citation-body">
       <p>Kamal Khondkar, TradingNInvestment. <a href="#sentiment-results">TNI Core vs. the AAII Investor Sentiment Survey and CNN Fear &amp; Greed Index</a>. Weekly reports from February 4, 2021 through March 26, 2026.</p>
+      <p>Data in this edition · TNI Core ${cutoff(reading.observedAt)}${reading.previous?' · Previous estimate '+cutoff(reading.previous.observedAt):''} · Market breadth ${cutoff(new Date(market.stamp).toLocaleDateString('sv-SE',{timeZone:'America/New_York'}))}.</p>
+      <p>Direction study · Last survey ${cutoff(summary.study.lastReport)} · Last market outcome ${cutoff(summary.study.lastOutcome)}.</p>
       <p id="accuracy-calculation">Each signal made ${total} calls across ${records[0].trials} weeks and four time frames. TNI Core got ${pooled.tni} right (${rate(pooled.tni)}). AAII got ${pooled.aaii} right (${rate(pooled.aaii)}), and TNI’s CNN rule got ${pooled.cnnRule} right (${rate(pooled.cnnRule)}). Always predicting a rise got ${pooled.alwaysUp} right (${rate(pooled.alwaysUp)}).</p>
       <table>
         <caption>Correct S&amp;P 500 direction calls out of ${records[0].trials} per period</caption>

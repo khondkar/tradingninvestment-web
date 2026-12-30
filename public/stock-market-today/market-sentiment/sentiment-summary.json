@@ -44,18 +44,24 @@
     }
   },
   "readingType": "intraday",
+  "refreshDueAt": "2026-12-30T16:45:00-05:00",
+  "outlookChange": {
+    "previousObservedAt": "2026-12-30T15:35:00-05:00",
+    "previousEstimatePoints": 3.14,
+    "changePoints": 0.07
+  },
   "outlook": {
-    "observedAt": "2026-12-28T10:05:00-05:00",
+    "observedAt": "2026-12-30T15:40:00-05:00",
     "votingEnds": "2026-12-30",
-    "estimatedBullMinusBearPoints": 7.67
+    "estimatedBullMinusBearPoints": 3.21
   },
   "breadth": {
-    "observedAt": "2026-12-28T20:31:00.351Z",
-    "session": "Intraday",
-    "advancing": 259,
-    "declining": 238,
-    "flat": 1,
-    "quoted": 498
+    "observedAt": "2026-12-29T21:01:17.148Z",
+    "session": "Close",
+    "advancing": 205,
+    "declining": 289,
+    "flat": 3,
+    "quoted": 497
   },
   "study": {
     "firstReport": "2021-02-04",

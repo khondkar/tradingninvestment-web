@@ -498,7 +498,7 @@ function enableOutlookPreview(card){
    else gauge.style.removeProperty('--preview-angle')
  }
  render(saved,false)
- bindScale(track,gauge,saved,-limit,limit,event=>{
+ return bindScale(track,gauge,saved,-limit,limit,event=>{
    const p=chartPoint(svg,event)
    if(p)return Math.atan2(p.x-205,Math.max(0,190-p.y))*2/Math.PI*limit
  },render)
@@ -624,7 +624,8 @@ const sentimentArt=(()=>{
      const {observed,score,week,session}=$('provisionalCard').dataset
      const at=observed.slice(0,10)
      const time=new Date(observed).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})+' ET'
-     return {kind,at,week,time,session,estimate:Number(score),name:titles[kind],label:date(at)+' · '+time,file:'TNI-Core-'+at}
+     const change=$('provisionalCard').querySelector('.core-change')?.textContent
+     return {kind,at,week,time,session,change,estimate:Number(score),name:titles[kind],label:date(at)+' · '+time,file:'TNI-Core-'+at+'-'+observed.slice(11,16).replace(':','')+'ET'}
    }
    if(kind==='comparison'||kind==='history'){
      const view=surveyPanel.snapshot(),at=view.w.week
@@ -694,7 +695,7 @@ const sentimentArt=(()=>{
    if(kind==='comparison'||kind==='provisional'){
      const {w,method,model}=snapshot,e=snapshot.estimate??w[model],a=w?.actual,hit=Math.sign(e)===Math.sign(a)
      const message=a===0?'Survey tied':hit?'Correct leading side':'Missed the leading side'
-     if(kind==='provisional')head('Investor sentiment','Stock market outlook for the next six months')
+     if(kind==='provisional')head('Investor sentiment','Six-month outlook · Estimated AAII bull–bear spread')
      else head(a?(a>0?'Bulls':'Bears')+' led by '+Math.abs(a).toFixed(1)+' points':'Bulls and bears tied',method+'  ·  Inputs through '+date(w.cutoff))
      const cx=slim?W/2:300,cy=slim?474:480,r=slim?225:220
      const vec=(t,d)=>[cx-Math.cos(t*Math.PI)*d,cy-Math.sin(t*Math.PI)*d]
@@ -719,7 +720,8 @@ const sentimentArt=(()=>{
        text(x,y+60,e===0?'Bulls and bears are tied':(e>0?'Bulls':'Bears')+' lead by '+Math.abs(e).toFixed(2)+' points',40,ink,770,'start',b)
        text(x,y+120,e===0?'The model estimates an equal split between':'The model estimates that more AAII members',23,grey,600,'start',b)
        text(x,y+154,e===0?'bullish and bearish investors.':e>0?'expect stocks to rise than fall.':'expect stocks to fall than rise.',23,grey,600,'start',b)
-       end=Math.max(cy+99,y+230)
+       if(snapshot.change)text(x,y+207,snapshot.change,21,ink,650,'start',b)
+       end=Math.max(cy+99,y+(snapshot.change?260:230))
        caption='The spread is the estimated bullish share minus the bearish share in the AAII Investor Sentiment Survey. It measures opinion in percentage points.'
        src='Survey estimate · '+(snapshot.session==='close'?'Close':'Intraday')
      }else{
@@ -1031,7 +1033,7 @@ const sentimentArt=(()=>{
    text(R,end+S(82,85),src,S(17,20),grey,610,'end',B-S(236,302))
    const H=Math.ceil(end+122)
    alt=[name,label,title,sub,caption].join('. ')
-   if(kind==='provisional')alt+=' Estimated bull minus bear spread '+clean(snapshot.estimate)+' percentage points.'
+   if(kind==='provisional')alt+=' Estimated bull minus bear spread '+clean(snapshot.estimate)+' percentage points. '+(snapshot.change||'')
    if(kind==='accuracy')alt+=' '+snapshot.measures.map(row=>row.name+' '+row.rate+' ('+row.right+' of '+snapshot.total+')').join(', ')+'.'
    if(kind==='matched'){
      for(const group of snapshot.groups){
@@ -1428,15 +1430,52 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  enableBreadthPreview($('marketCard'))
  controls($('market-tools'),'market')
  if($('provisionalCard')){
-   enableOutlookPreview($('provisionalCard'))
-   controls($('outlook-tools')||$('provisionalCard'),'provisional')
-   const refreshLabel=()=>{
-     const now=new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'})
-     const {observed,week}=$('provisionalCard').dataset
-     $('readingStatus').textContent=now>week?'Past reading':now===observed.slice(0,10)?'Preliminary reading':'Last available reading'
+   let current=$('provisionalCard'),unbind=enableOutlookPreview(current)
+   controls($('outlook-tools')||current,'provisional')
+   // Keep the page usable if a deployment or the network is delayed.
+   let busy=false
+   const checkClock=()=>{
+     const {due}=current.dataset
+     if(!due||Date.now()>=Date.parse(due)){
+       $('readingStatus').textContent='Update overdue · Last verified reading'
+       $('readingStatus').dataset.overdue='true'
+     }
    }
-   refreshLabel()
-   document.addEventListener('visibilitychange',refreshLabel)
+   const refreshCore=async()=>{
+     checkClock()
+     if(busy||document.hidden||location.protocol==='file:')return
+     busy=true
+     try{
+       const res=await fetch('/stock-market-today/market-sentiment/sentiment-summary.json',{
+         cache:'no-store',signal:AbortSignal.timeout(12000)
+       })
+       if(!res.ok)return
+       const data=await res.json(),o=data.outlook,prior=data.outlookChange
+       if(!(Date.parse(o.observedAt)>Date.parse(current.dataset.observed)))return
+       const {readingCard,votingPeriod}=await import('./core-reading.js?v=core-12')
+       const next=document.createElement('template')
+       next.innerHTML=readingCard({observedAt:o.observedAt,core:o.estimatedBullMinusBearPoints,
+         weekEnding:o.votingEnds,session:data.readingType,refreshDueAt:data.refreshDueAt,
+         previous:prior&&{observedAt:prior.previousObservedAt,core:prior.previousEstimatePoints}})
+       const updated=next.content.firstElementChild
+       const guide=current.querySelector('details')
+       updated.querySelector('details').open=guide.open
+       const focus=current.contains(document.activeElement)?
+         (document.activeElement===guide.querySelector('summary')?'summary':'.gauge'):null
+       unbind()
+       current.replaceWith(updated)
+       current=updated
+       unbind=enableOutlookPreview(current)
+       if(focus)current.querySelector(focus).focus({preventScroll:true})
+       if($('voting-period'))$('voting-period').textContent=votingPeriod(o.observedAt,o.votingEnds)
+     }catch{
+       // An invalid payload must never replace a dated, validated observation.
+       checkClock()
+     }finally{busy=false}
+   }
+   refreshCore()
+   document.addEventListener('visibilitychange',refreshCore)
+   setInterval(refreshCore,60000)
  }
  controls($('surveyCard'),'comparison').prepend($('signals'))
    controls($('surveyHistory'),'history')

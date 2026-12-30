@@ -45,6 +45,14 @@ test('the static document, schema and citation figures agree without running pag
   assert.equal(html.match(/id="survey-review"/g).length,1)
   assert.ok(html.includes('335 of 527 (63.6%)')&&html.includes('425 of 527 (80.6%)'))
   assert.deepEqual(Object.keys(data.outlook).sort(),['estimatedBullMinusBearPoints','observedAt','votingEnds'])
+  const core=JSON.parse(readFileSync(path.join(root,'src/data/market-today/core-reading.json'),'utf8'))
+  assert.equal(data.outlook.observedAt,core.observedAt)
+  assert.equal(data.refreshDueAt,core.refreshDueAt??null)
+  if(core.previous){
+    assert.equal(data.outlookChange.previousObservedAt,core.previous.observedAt)
+    assert.equal(data.outlookChange.changePoints,Number((core.core-core.previous.core).toFixed(2)))
+    assert.ok(html.includes('datetime="'+core.previous.observedAt+'"'))
+  }
   const b=data.breadth
   assert.equal(b.quoted,b.advancing+b.declining+b.flat)
   const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
@@ -93,5 +101,35 @@ test('the outlook shows a single dated estimate with an accurate marker on both 
     const x=Number(html.match(/<circle cx="([\d.]+)"/)[1])
     assert.equal(Math.sign(x-205),Math.sign(core))
     assert.ok(html.includes('>+'+(Math.abs(core)>50?'100':'50')+'</text>'))
+  }
+})
+
+const current={core:2.88,session:'intraday',observedAt:'2026-12-30T15:20:00-05:00',
+  weekEnding:'2026-12-30',refreshDueAt:'2026-12-30T16:15:00-05:00',
+  previous:{observedAt:'2026-12-28T10:05:00-05:00',core:7.67}}
+test('show the observation and prior observation, independent of build or fetch time',()=>{
+  const html=readingCard(current,new Date('2026-12-30T20:42Z'))
+  assert.match(html,/Intraday estimate/)
+  assert.match(html,/Dec 30, 2026 · 3:20 PM ET/)
+  assert.match(html,/−4.79 pts<.*from [+]7.67 pts/)
+  assert.match(html,/Dec 28, 2026 · 10:05 AM ET/)
+  assert.match(html,/Bulls lead by <span>2.88 points/)
+  assert.match(readingCard(current,new Date(current.refreshDueAt)),/Update overdue/)
+  assert.match(readingCard({...current,refreshDueAt:undefined},new Date('2026-12-30T20:42Z')),/Update overdue/)
+  assert.match(readingCard({...current,core:7.67},new Date('2026-12-30T20:42Z')),/Unchanged/)
+})
+test('retain a closing observation through a holiday, then flag overdue',()=>{
+  const end={session:'close',core:-1.35,observedAt:'2026-12-24T13:00:00-05:00',
+    weekEnding:'2026-12-30',refreshDueAt:'2026-12-28T10:15:00-05:00'}
+  assert.match(readingCard(end,new Date('2026-12-27T20:00Z')),/Closing estimate/)
+  assert.match(readingCard(end,new Date('2026-12-28T15:15Z')),/Update overdue/)
+})
+test('reject invalid clocks, score precision, future data and reversed comparisons',()=>{
+  const now=new Date('2026-12-30T21:00Z')
+  for(const data of [{previous:{core:5,observedAt:current.observedAt}},
+    {previous:{...current.previous,core:NaN}},{refreshDueAt:current.observedAt},
+    {refreshDueAt:'2026-12-31T10:10:00-05:00'},{observedAt:'2026-12-30T15:20:00-04:00'},
+    {observedAt:'2026-12-30T16:01:00-05:00'},{core:2.888},{weekEnding:'2027-01-06'}]){
+    assert.throws(()=>readingCard({...current,...data},now))
   }
 })
