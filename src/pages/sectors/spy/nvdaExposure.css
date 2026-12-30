@@ -1,0 +1,107 @@
+html body .nvda-study #article #nvda-holdings.nx-exposure{
+ padding:16px 0 0;
+ & .nx-head{flex-wrap:wrap;gap:10px}
+ & .nx-body{display:grid;grid-template-columns:47% minmax(0,1fr);align-items:center;gap:4%;margin:15px 0 18px}
+ & .nx-figure{display:flex;flex-direction:column;align-items:center}
+ & .nx-split{font-size:16px;font-weight:650}
+ & .nx-hint{font-size:14px;color:var(--muted);text-align:center}
+ & .nx-slice{cursor:pointer;transition:opacity .15s}
+ & .nx-slice[data-highlight=dim]{opacity:.54}
+ & .nx-slice[data-highlight=on] path,& .nx-slice:focus-visible path{stroke:var(--sr);stroke-width:3}
+ & .nx-slice[data-highlight=on] text{text-decoration:underline}
+ & .nx-slice:focus-visible{outline:0}
+ & a.nx-row:hover,& a.nx-row[data-active=true]{background:#edf5f5;color:#005e50}
+ & .nx-row b{display:flex;align-items:center;gap:8px}
+ & .nx-row b i{width:9px;height:9px;flex:none;border-radius:50%}
+ & .nx-allocation{width:min(100%,506px);height:auto;display:block;overflow:visible}
+ & .nx-list{min-width:0;align-self:center}
+ & .nx-row{display:grid;grid-template-columns:22% minmax(0,1fr) 24%;gap:9px;align-items:center;width:100%;text-align:left;padding:0 10px;min-height:38px;border-radius:8px;font-size:16px;font-variant-numeric:tabular-nums}
+ & .nx-row>:last-child{text-align:right}
+ & .nx-labels{color:var(--muted);min-height:34px;font-size:13px;font-weight:600;border-bottom:1px solid var(--rule);border-radius:0;margin-bottom:4px}
+ & .nx-labels>:nth-child(2){text-align:right}
+ & .nx-rate{display:flex;gap:14px;align-items:center;justify-content:flex-end;font-weight:560}
+ & .nx-rate i{display:block;height:7px;border-radius:10px;background:#eaf0f2}
+ & .nx-rate>i{flex:1;max-width:calc(100% - 72px)}
+ & .nx-rate>i>i{opacity:.9}
+ & .nx-row b,& .nx-row strong{font-weight:675}
+ & .nx-row[aria-pressed=true] .nx-rate>i{background:#d3e6e1}
+ & .nx-row[aria-pressed=true] .nx-rate>i>i{background:var(--green)}
+ & .nx-toggle{font-size:14px;font-weight:640;color:var(--green);padding:10px 16px;min-height:40px}
+ & .nx-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+ & .nx-toggle:hover{text-decoration:underline}
+ & .sr-method:has(details[open]){flex:1;min-width:0}
+ & .sr-out .sr-row:has(details[open]){flex-wrap:wrap}
+ & .sr-out .sr-row:has(details[open]) .sr-method{flex-basis:100%}
+ & .nx-scroll{max-width:100%;overflow:auto;margin:14px 0}
+ & .nx-scroll:focus-visible{outline:2px solid #2464b6;outline-offset:3px}
+ & .nx-scroll table{width:100%;font:500 14px/1.4 var(--font);font-variant-numeric:tabular-nums;border-collapse:collapse;color:var(--sr)}
+ & .nx-scroll caption{text-align:left;font-weight:650;padding:0 0 8px}
+ & .nx-scroll :is(td,th){text-align:right;padding:9px 7px;border-bottom:1px solid var(--rule);vertical-align:middle}
+ & .nx-scroll tr>:first-child{text-align:left}
+ & .nx-scroll td{white-space:nowrap}
+ & .nx-scroll thead{color:var(--muted);background:#f5f8f9}
+ & .nx-scroll :is(tfoot,[data-current=true]){font-weight:700;background:#eaf6f2;color:#075044}
+ & .nx-scroll small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+ & .sr-method a{color:var(--green);min-height:0;display:inline}
+ & .nx-reading{display:grid;grid-template-columns:1fr 1.12fr;gap:6%;padding:24px 0;border-block:1px solid var(--rule);margin:0 0 20px}
+ & .nx-reading h2{font-size:clamp(23px,2.2vw,29px)!important;line-height:1.14!important;margin:0 0 8px!important;text-wrap:balance}
+ & .nx-reading strong{color:var(--sr)}
+ /* Keep the article-wide prose rule from resizing the chart notes. */
+ & :is(.nx-reading,.sr-method) :is(p,li){color:var(--muted)!important;font:500 16px/1.55 var(--font)!important;margin:9px 0!important}
+ & .nx-reading p strong{font-weight:700!important;color:var(--sr)!important}
+ & .nx-reading p a{color:var(--green)!important;text-decoration:underline}
+ & .nx-reading .nx-takeaway p.nx-dates{font-size:13px!important;margin:10px 0 0!important}
+ & .nx-questions{min-width:0}
+ & .nx-questions summary{font-size:16px;justify-content:space-between;font-weight:660;min-height:48px;line-height:1.35;padding:10px 0;color:var(--sr)}
+ & .nx-questions summary svg{color:var(--green)}
+ & .nx-questions details[open] summary svg{transform:rotate(180deg)}
+ & .nx-questions details+details{border-top:1px solid var(--rule)}
+ & .nx-questions summary:hover,& .nx-questions summary:focus-visible{color:var(--green)}
+ & .nx-questions ul{padding:0 0 0 20px;margin:10px 0}
+ & .nx-questions li{margin:6px 0}
+ & .nx-list[data-large=true] .nx-row{grid-template-columns:20% minmax(0,1fr) auto}
+ & .nx-list[data-large=true] .nx-row>:last-child{min-width:15ch}
+}
+@media(max-width:730px){
+ html body .nvda-study #article #nvda-holdings.nx-exposure{
+  & .nx-head .sr-periods{flex:0 1 auto}
+  & .nx-head .sr-periods button{padding-inline:13px}
+  & .nx-body{grid-template-columns:1fr;gap:12px;margin:12px 0 5px}
+  & .nx-allocation{width:min(100%,395px)}
+  & .nx-hint{font-size:12px}
+  & .nx-split{font-size:14px}
+  & .nx-row b{gap:4px}
+  & .nx-row b i{width:7px;height:7px}
+  & .nx-row{grid-template-columns:22% minmax(0,1fr) 26%;gap:7px;min-height:42px;padding-inline:9px;font-size:14px}
+  & .nx-labels{min-height:28px;font-size:12px}
+  & .nx-row b{white-space:nowrap}
+  & .nx-rate{gap:5px}
+  & .nx-rate>i{max-width:calc(100% - 54px)}
+  & .nx-rate i{height:5px}
+  & .nx-toggle{padding:8px 9px}
+  & .nx-list[data-large=true] .nx-row{grid-template-columns:23% minmax(0,1fr) 42%;font-size:12px;gap:4px}
+  & .nx-list[data-large=true] .nx-rate>i{display:none}
+  & .nx-list[data-large=true] .nx-row>:last-child{min-width:0}
+  & .nx-reading{grid-template-columns:100%;gap:12px;padding:18px 0 10px}
+  & :is(.nx-reading,.sr-method) :is(p,li),& .nx-questions summary{font-size:15px!important}
+  & .nx-questions{border-top:1px solid var(--rule)}
+  & .nx-scroll table{font-size:12px}
+  & .nx-scroll :is(td,th){padding:8px 4px}
+  & .nx-scroll small{font-size:11px}
+  & .nx-scroll td:has(time){white-space:normal}
+ }
+}
+@media(max-width:495px){
+ html body .nvda-study #article #nvda-holdings.nx-exposure .nx-head .sr-periods{flex:1 0 100%}
+}
+
+@media(min-width:731px) and (max-width:1020px){
+ html body .nvda-study #article #nvda-holdings.nx-exposure{
+  & .nx-body{gap:2%;grid-template-columns:44% minmax(0,1fr)}
+  & .nx-row{font-size:14px;padding-inline:6px;min-height:36px}
+  & .nx-labels{font-size:12px}
+  & .nx-rate{gap:6px}
+  & .nx-rate>i{max-width:calc(100% - 57px)}
+  & .nx-hint{font-size:12px}
+ }
+}

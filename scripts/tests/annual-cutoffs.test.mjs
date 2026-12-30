@@ -11,6 +11,14 @@ import {base} from '../calculators/data.mjs'
 const read = path => JSON.parse(fs.readFileSync(path,'utf8'))
 const archive = symbol => JSON.parse(gunzipSync(Buffer.from(fs.readFileSync('scripts/data/index-funds/'+symbol+'.json.gz.b64','utf8'),'base64')))
 
+test('a December year-end awaiting CPI never appears as another YTD observation',()=>{
+  const quote={symbol:'SPY',through:'2026-12-31',rows:[['2025-12-31',100],['2026-12-31',110]]}
+  const annual={year:2026,through_date:quote.through,return_pct:10}
+  const method={year:2026,is_ytd:false,data_through:quote.through,price_return:10,total_return:11}
+  assert.equal(sessionReport('SPY',quote,annual,method),undefined)
+  assert.throws(()=>sessionReport('SPY',quote,annual,{...method,year:2025}))
+})
+
 test('quote, annual, adjusted and CPI cutoffs are not interchangeable',()=>{
   const quote={symbol:'EX',through:'2026-12-29',rows:[['2025-12-31',100],['2026-12-29',102]],annualAdjusted:{'2025-12-31':90,'2026-12-29':99}}
   const annual={year:2026,return_pct:2,through_date:quote.through}

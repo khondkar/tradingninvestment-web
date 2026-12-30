@@ -1,4 +1,5 @@
 // Read the live public sitemap only. A build or local preview never submits URLs.
+import { isDeepStrictEqual } from 'node:util'
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -48,10 +49,50 @@ export async function verifyLiveResearch(current, paths, request = fetch) {
     articles.add(path)
   }
   if (links.size) throw new Error('Unlisted article in live Research index')
-  const check = paths.filter(path => articles.has(path))
+  const api = await (await get('/api/v1/articles.json')).json()
+  if (api.schema_version !== 1 || !Array.isArray(api.articles) || api.articles.length !== articles.size)
+    throw new Error('Missing or incomplete live API directory')
+  const entries = new Map(catalog.articles.map(a => [a.url,a]))
+  const seen = new Set()
+  for (const item of api.articles) {
+    const record = entries.get(item.url)
+    if (!record || seen.has(item.url) || item.id !== publicPath(item.url).slice(1,-1).replaceAll('/','--') ||
+        item.api_url !== origin + '/api/v1/articles/' + item.id + '.json' ||
+        !['title','description','symbol','kind','categories','topics','published','modified','evidence_checked']
+          .every(key=>isDeepStrictEqual(record[key],item[key])))
+      throw new Error('Live API and catalog disagree on ' + item.url)
+    seen.add(item.url)
+  }
+  const verifiedFiles = new Map()
+  async function download(url) {
+    const {pathname} = new URL(url)
+    if (url !== origin + pathname || !/\.(csv|json)$/i.test(pathname))
+      throw new Error('Unexpected download address')
+    const body = await (await get(pathname)).text()
+    if (!body.trim() || /^\s*</.test(body)) throw new Error('Missing live data for ' + pathname)
+    if (/\.json$/i.test(pathname)) JSON.parse(body)
+    else if (!body.includes(',') || !body.trim().includes('\n')) throw new Error('Invalid live CSV for ' + pathname)
+  }
+  const dashboards = new Set(JSON.parse(readFileSync(new URL('./agent-access/publication-baseline.json',import.meta.url))).dashboards)
+  const check = paths.filter(path => articles.has(path) || dashboards.has(path))
+  async function verifyPage(path) {
+    const html = await verify(path)
+    const record = entries.get(origin + path)
+    if (!record) return // A pre-rollout market dashboard outside the article catalog.
+    const item = api.articles.find(a => a.url === record.url)
+    if (!html.includes('href="' + item.api_url + '"')) throw new Error('Missing live API link on ' + path)
+    const doc = await (await get(new URL(item.api_url).pathname)).json()
+    if (doc.schema_version !== 1 || doc.id !== item.id || doc.api_url !== item.api_url ||
+        !isDeepStrictEqual(doc.article,record) || !doc.blocks?.length || !Array.isArray(record.downloads))
+      throw new Error('Live API document differs from catalog for ' + path)
+    for (const url of record.downloads) {
+      if (!verifiedFiles.has(url)) verifiedFiles.set(url,download(url))
+      await verifiedFiles.get(url)
+    }
+  }
   for (let i = 0; i < check.length; i += 4)
-    await Promise.all(check.slice(i, i + 4).map(verify))
-  console.log('Verified live Research index and ' + check.length + ' changed articles.')
+    await Promise.all(check.slice(i, i + 4).map(verifyPage))
+  console.log('Verified live Research, ' + check.length + ' changed pages and ' + verifiedFiles.size + ' downloads.')
 }
 
 export async function submit(paths, key, request = fetch) {

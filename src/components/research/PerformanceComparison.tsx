@@ -101,10 +101,10 @@ function ComparisonChart<K extends string>({ rows, assets, mode }: ChartProps<K>
 
 type Props<K extends string>={
   dataset:{data:({date:string}&Record<K,number>)[],next_session:string,first_date:string,through:string,daily_observations:number,latest_close:Record<K,number>},
-  defaults:readonly ChartAsset<K>[],symbol:string,id:string,prefix:string,title:string,
+  defaults:readonly ChartAsset<K>[],symbol:string,id:string,prefix:string,growthId?:string,title:string,
   introduction:string,growthNote:string,downloads:(custom:boolean,through:string)=>ReactNode
 }
-export default function PerformanceComparison<K extends string>({dataset,defaults,symbol,id,prefix,title,introduction,growthNote,downloads}:Props<K>) {
+export default function PerformanceComparison<K extends string>({dataset,defaults,symbol,id,prefix,growthId=prefix+"-growth",title,introduction,growthNote,downloads}:Props<K>) {
   const [focus,setFocus]=useState('All')
   const main=defaults[0]
   const options=useMemo(()=>focus==='All'?defaults:defaults.filter(f=>f===main||f.ticker===focus),[defaults,focus,main])
@@ -130,7 +130,7 @@ export default function PerformanceComparison<K extends string>({dataset,default
     {!custom&&<p>{introduction}{' '}The data covers <strong>{dataset.first_date} through {dataset.through}</strong> on {dataset.daily_observations.toLocaleString('en-US')} matching trading dates.</p>}
     <nav className="tni-nasdaq-sections" aria-label={defaults.map(f=>f.ticker).join(', ')+' comparison sections'}>
       <a href={'#'+prefix+'-drawdown-recovery'}>Drawdown &amp; recovery</a>
-      <a href={'#'+prefix+'-growth'}>Growth &amp; total returns</a>
+      <a href={'#'+growthId}>Growth &amp; total returns</a>
       <a href={'#'+prefix+'-period-returns'}>Yearly, monthly, weekly &amp; daily</a>
     </nav></>}
     <div className="tni-nasdaq-controls" aria-label="Comparison period">
@@ -174,7 +174,7 @@ export default function PerformanceComparison<K extends string>({dataset,default
     </>}
     </section>}
 
-    <section className="tni-nasdaq-section" id={prefix+'-growth'} aria-labelledby={prefix+'-growth-heading'}>
+    <section className="tni-nasdaq-section" id={growthId} aria-labelledby={prefix+'-growth-heading'}>
       <h3 id={prefix+'-growth-heading'}>Growth of $10,000 &amp; total returns</h3>
       <p>Each investment starts with $10,000 at the selected starting close. {growthNote}</p>
       <ComparisonChart<K> key={`growth-${active}-${selection}`} rows={rows} assets={assets} mode="growth" />

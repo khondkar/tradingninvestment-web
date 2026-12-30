@@ -37,6 +37,10 @@ try {
       for (const match of css.matchAll(/url\(\s*["']?([^"')\s]+)/gi)) {
         if (!/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(match[1])) throw new Error(`Resolve relative CSS URL: ${href}`)
       }
+      // Study pages reuse the SPY chart and panel stylesheets. Keep these
+      // fingerprinted assets cacheable between studies and inline only the
+      // site shell. The normal CSS checks above still cover every sheet.
+      if (markup.includes('data-spy-study=') && !/^\/assets\/(loader|PublicNavigation|index)-/.test(href)) return tag
       count++
       cssBytes += gzipSync(css).length
       return `<style data-tni-article-css="${href}">${css.replace(/<\/style/gi, '<\\/style')}</style>`

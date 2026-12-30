@@ -52,8 +52,8 @@ export function readSelection(history,query){
  const m=['price','total','real'].indexOf(q.get('view'))
  return {amount:amount>=.01&&amount<=1e9?Math.round(amount*100)/100:10000,start:valid?a:first,end:valid?b:last,basis:m<0?1:m}
 }
-export function studyUrl({amount,start,end,basis},search=location.search,hash=location.hash){
+export function studyUrl({amount,start,end,basis},search=location.search,hash=location.hash,path='/spy-return-drawdown-recovery/'){
  const q=new URLSearchParams(search)
  for(const [k,v] of Object.entries({amount,start,end,view:['price','total','real'][basis]}))if(v!=null)q.set(k,String(v))
- return '/spy-return-drawdown-recovery/?'+q+hash
+ return path+'?'+q+hash
 }

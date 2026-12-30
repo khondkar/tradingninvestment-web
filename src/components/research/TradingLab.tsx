@@ -233,7 +233,7 @@ export default function TradingLab({symbol,rows,source,rangeCsv,indexName,execut
   const [planning,showPlan]=useState(true)
   const [fields,edit]=useState<unknown>(null)
   const [simulation,setSimulation]=useState(false)
-     function selectView(id:string){if(symbol==='SPY')location.hash='#spy-'+id}
+     function selectView(id:string){if(symbol==='SPY'||symbol==='NVDA')location.hash='#'+symbol.toLowerCase()+'-'+id}
      function selectResults(mc:boolean,kind=strategy){selectView(mc?'trade-simulation':kind==='cup'?'cup-handle':'crossovers')}
   const [trades,setTrades]=useState(10)
   const [mode,setMode]=useState<Stop['type']|'none'>('none')
@@ -253,7 +253,7 @@ export default function TradingLab({symbol,rows,source,rangeCsv,indexName,execut
   const [index,setIndex]=useState(0)
 useEffect(()=>{
 function direct(){
-   if(symbol!=='SPY'&&!hasStudy(symbol))return
+   if(symbol!=='SPY'&&symbol!=='NVDA'&&!hasStudy(symbol))return
 const key=location.hash.replace('#'+symbol.toLowerCase()+'-','')
 if(!['trade-plan','crossovers','cup-handle','trade-simulation'].includes(key))return
 showPlan(key==='trade-plan')

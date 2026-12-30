@@ -1,6 +1,11 @@
 """Minimal builds exercise the same gate used at the end of npm run build."""
 import json
 import unittest
+import hashlib
+from publication_gate import CHECKS, PublicationGate, decision, release_id, unique
+from copy import deepcopy
+from research_api import check_partial, check_report
+from research_mcp import Library, Server, VERSION_KEY
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
@@ -28,6 +33,18 @@ HTML = """<!doctype html><html><head><title>Investment costs</title>
 
 
 class CutoffTests(unittest.TestCase):
+    def test_study_table_verifies_the_symbol_date_and_both_returns(self):
+        for symbol in ("SPY", "NVDA"):
+            html = f"""<body><details><table><caption>{symbol} annual returns</caption>
+                <tr><th>2026 YTD</th><td>−1.25%</td><td>+0.55%</td></tr></table>
+                <p>YTD price and total through Dec 29, 2026.</p></details></body>"""
+            snapshot = dict(symbol=symbol, as_of="2026-12-29", price_return_pct=-1.2533, total_return_pct=.551)
+            check_displayed_return(Page(html), snapshot)
+            for wrong in (html.replace(symbol, "X"), html.replace("29,", "28,"),
+                          html.replace("−", "+"), html.replace("0.55", "0.58")):
+                with self.assertRaises(ValueError):
+                    check_displayed_return(Page(wrong), snapshot)
+
     def test_displayed_ytd_must_match_the_data_link(self):
         html = """<body><section class="ap" data-symbol="X"><time datetime="2026-12-29">Dec 29</time>
             <button><b>YTD</b><span>−1.25%</span></button></section><nav>2026-12-29</nav></body>"""
@@ -44,7 +61,7 @@ class ReleaseTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
         self.write("/test-study/index.html", HTML)
-        self.home = f'<link rel="canonical" href="{ORIGIN}/research/"><main><details><summary>All studies</summary><a href="/test-study/">Fees</a></details><a href="/research/etfs/">ETFs</a></main>'
+        self.home = f'<head><link rel="canonical" href="{ORIGIN}/research/"></head><main><details><summary>All studies</summary><a href="/test-study/">Fees</a></details><a href="/research/etfs/">ETFs</a></main>'
         self.hub = f'<link rel="canonical" href="{ORIGIN}/research/etfs/"><main><a href="/test-study/">Fees</a></main>'
         self.home = '<link rel="alternate" type="application/json" href="/data/research/index.json">' + self.home
         self.write("/research/index.html", self.home)
@@ -66,6 +83,101 @@ class ReleaseTests(unittest.TestCase):
         file = self.root / path.lstrip("/")
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(value if isinstance(value, str) else json.dumps(value), encoding="utf-8")
+
+
+    def test_new_release_requires_publisher_record_and_rejects_stale_decisions(self):
+        gate = PublicationGate()
+        gate.support.update(("/research/", "/research/etfs/"))
+        gate.reviews = {}
+        # Even a fully marked, valid study must pass the human review.
+        with self.assertRaisesRegex(ValueError, "Publisher review missing"):
+            audit(self.root, {"/test-study/": "article"}, publish=True, gate=gate)
+        def approve(markup, waived=None):
+            files = {ORIGIN+"/data/fees.json": hashlib.sha256((self.root/"data/fees.json").read_bytes()).hexdigest()}
+            gate.reviews[URL] = dict(publisher="Publisher", reviewer="Editor", date="2025-01-01",
+                release=release_id(URL, markup, files), passed=sorted(CHECKS-set(waived or {})), waived=waived or {})
+        approve(HTML)
+        self.assertIn("1 under the new", audit(self.root, {}, publish=True, gate=gate))
+        self.write("/test-study/index.html", HTML.replace("What did", "How much did"))
+        with self.assertRaisesRegex(ValueError, "stale"):
+            audit(self.root, {}, publish=True, gate=gate)
+        self.write("/test-study/index.html", HTML)
+        data = self.root/"data/fees.json"
+        data.write_text(data.read_text()+"\n")
+        with self.assertRaisesRegex(ValueError, "stale"):
+            audit(self.root, {}, publish=True, gate=gate)
+        missing = HTML.replace("data-tni-method", "class")
+        self.write("/test-study/index.html", missing)
+        approve(missing, {"07":"Independent review deferred"})
+        with self.assertRaisesRegex(ValueError, "missing visible data-tni-method"):
+            audit(self.root, {}, publish=True, gate=gate)
+        approve(missing, {"03":"Method described in an unmarked paragraph"})
+        self.assertIn("0 under the new", audit(self.root, {}, publish=True, gate=gate))
+        catalog = (self.root/"data/research/index.json").read_text(encoding="utf-8")
+        self.assertFalse(json.loads(catalog)["articles"][0]["evidence_checked"])
+        self.assertNotIn("unmarked paragraph", catalog)
+        self.assertNotIn("Publisher", catalog)
+        self.write("/robots.txt", "User-agent: *\nDisallow: /\n")
+        with self.assertRaisesRegex(ValueError, "robots"):
+            audit(self.root, {}, publish=True, gate=gate)
+
+    def test_unlisted_dashboard_and_html_file_fail_closed(self):
+        gate = PublicationGate()
+        gate.support.update(("/research/", "/research/etfs/"))
+        for name in ("/stock-market-today/new/index.html", "/outside/research.html", "/standalone.HTM"):
+            with self.subTest(name=name):
+                self.write(name, "<html><main>Dashboard</main></html>")
+                with self.assertRaisesRegex(ValueError, "Unregistered pages"):
+                    gate.check_routes(self.root, {URL}, {})
+                (self.root / name.lstrip("/")).unlink()
+        self.write("/stock-market-today/heatmap/index.html", "<main>Updated quote</main>")
+        gate.check_routes(self.root, {URL}, {})
+        self.write("/stock-market-today/heatmap/index.html", '<main data-tni-revision="new-study">New study</main>')
+        with self.assertRaisesRegex(ValueError, "Unregistered pages"):
+            gate.check_routes(self.root, {URL}, {})
+
+    def test_no_global_bypass_or_incomplete_waivers(self):
+        good = dict(publisher="Publisher", reviewer="Editor", date="2025-01-01", release="v",
+                    passed=sorted(CHECKS), waived={})
+        for invalid in [dict(passed=[]), dict(publisher=" "), dict(reviewer=""), dict(date="2999-01-01"),
+                        dict(passed=sorted(CHECKS)+["01"]), dict(passed=sorted(CHECKS-{"09"}), waived={"09":" "}),
+                        dict(waived={"03":"override"}), dict(waived={"*":"everything"}), dict(skip=True)]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                decision({URL:{**good, **invalid}}, URL, "v")
+        with self.assertRaisesRegex(ValueError, "missing"):
+            decision({ORIGIN+"/other/":good}, URL, "v")
+        with self.assertRaises(ValueError):
+            json.loads('{"waived":{},"waived":{"07":"later"}}',object_pairs_hook=unique)
+
+    def test_api_mcp_and_discovery_are_repeatable(self):
+        for _ in range(2):
+            audit(self.root, {}, publish=True)
+        folder = self.root / "api/v1"
+        article = json.loads((folder/"articles/test-study.json").read_text(encoding="utf-8"))
+        self.assertEqual(article["article"]["url"], URL)
+        self.assertIsNone(article["annual"])
+        self.assertIsNone(article["partial_year"])
+        self.assertEqual(article["tables"][0]["rows"][1], ["2025", "20"])
+        self.assertIn("fee cost $20",article["evidence"]["finding"])
+        self.assertEqual((self.root/"llms.txt").read_text(encoding="utf-8").count("/api/v1/openapi.json"),1)
+        lib = Library(folder)
+        self.assertEqual(lib.call("search_articles",{"symbol":"ex"})["count"],1)
+        self.assertEqual(lib.call("get_table",{"id":URL,"table":0,"limit":1})["next_offset"],1)
+        for args in ({"id":"../private"},{"id":URL,"limit":True},{"id":URL,"extra":123},{"id":URL,"limit":51}):
+            with self.assertRaises(ValueError):
+                lib.call("get_article",args)
+        server = Server(lib)
+        def rpc(method, **params):
+            return server.reply(dict(jsonrpc="2.0",id=5,method=method,params=params))
+        init = rpc("initialize",protocolVersion="2025-11-25")["result"]
+        self.assertEqual(init["protocolVersion"],"2025-11-25")
+        self.assertIsNone(server.reply(dict(jsonrpc="2.0",method="notifications/initialized")))
+        self.assertEqual(rpc("resources/read",uri="file:///private")["error"]["code"],-32002)
+        self.assertTrue(rpc("tools/call",name="get_article",arguments={"id":"?"})["result"]["isError"])
+        self.assertEqual(rpc("tools/list",_meta={VERSION_KEY:"2099-01-01"})["error"]["code"],-32022)
+        (folder/"articles/stale.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError,"stale API"):
+            audit(self.root, {}, publish=True)
 
     def test_new_research(self):
         self.assertIn("1 under the new release rules", audit(self.root, {}, publish=True))
@@ -201,6 +313,68 @@ class ReleaseTests(unittest.TestCase):
             self.write("/data/fees.csv", value)
             with self.assertRaisesRegex(ValueError, "CSV"):
                 audit(self.root, {})
+
+
+
+class ApiTests(unittest.TestCase):
+    def test_accessible_article_text(self):
+        page = Page("""<main><nav><p>Menu</p></nav><h1>Example</h1>
+            <script>private()</script><span hidden><p>Hidden</p></span>
+            <details><summary>Prices</summary><p>One <b>public</b> observation.</p>
+            <table><caption>Market</caption><tr><th>Fund</th><th>Return</th></tr>
+            <tr><td>SPY<small>USD</small></td><td>0%</td></tr></table></details></main>""")
+        blocks = ["".join(parts) for _,parts in page.blocks]
+        self.assertEqual(blocks, ["Example", "Prices", "One public observation."])
+        self.assertEqual(page.reading_tables, [{"caption":"Market","rows":[["Fund","Return"],["SPY USD","0%"]]}])
+
+    def test_ytd_checks_identity_price_and_dates(self):
+        guide = dict(article=URL, symbol="SPY", last_year=2025)
+        snapshot = dict(article=URL, symbol="SPY", period="YTD", as_of="2026-06-30",
+                        start_close_date="2025-12-31", start_close=50, end_close=50, price_return_pct=0)
+        check_partial(snapshot, guide)
+        for field, value in [("symbol","XLC"), ("start_close",0), ("end_close",None), ("price_return_pct",False),
+                             ("price_return_pct","0"), ("as_of","2025-12-31"), ("start_close_date","2025-06-30"),
+                             ("real_total",dict(as_of="2026-07-01",return_pct=0)), ("start_adjusted",1)]:
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                check_partial({**snapshot, field:value}, guide)
+
+    def fixture(self, symbol):
+        guide = dict(symbol=symbol, article=URL, last_year=2025, rows=[dict(year=2025,price=1,total=2,real=-2)])
+        full = dict(year=2025, period="full year", start_close="2024-12-31", price_through="2025-12-31",
+                    total_through="2025-12-31", real_through="2025-12-31", price_return_pct=1,
+                    total_return_pct=2, real_total_return_pct=-2)
+        pending = dict(full, year=2026, period="full year (CPI pending)", start_close="2025-12-31",
+                       price_through="2026-12-31",total_through="2026-12-31",real_through="2026-11-30")
+        january = dict(full, year=2027, period="YTD", start_close="2026-12-31",price_through="2027-01-04",
+                       total_through="2027-01-04", real_through=None,real_total_return_pct=None)
+        report = dict(schema_version=1, url=URL, symbol=symbol, annual=[full,pending,january],
+                      as_of=dict(daily_end="2027-01-04",holdings="2026-12-30",real_returns="2026-11-30"),
+                      holdings=[dict(ticker="AAA",weight_pct=3.25),dict(ticker="AAA.B",weight_pct=1.25)],
+                      companies=[dict(tickers=["AAA","AAA.B"],weight_pct=4.5)],
+                      example=dict(start_year=2025,end_year=2025,initial_usd=10000,with_distributions_usd=10200))
+        return report, guide
+
+    def test_january_does_not_invent_cpi_or_compound_a_pending_year(self):
+        report, guide = self.fixture("SPY")
+        check_report(report,guide,None)
+        for i, field, value in [(2,"real_total_return_pct",0),(2,"total_through","2027-01-03"),
+                                (1,"period","full year"), (1,"real_through","2026-12-31"),
+                                (0,"price_return_pct",True),(0,"total_return_pct",2.00006),(0,"year",2024)]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                invalid = deepcopy(report)
+                invalid["annual"][i][field] = value
+                check_report(invalid,guide,None)
+        report["example"]["with_distributions_usd"] += .01
+        with self.assertRaisesRegex(ValueError,"reinvestment"):
+            check_report(report,guide,None)
+
+    def test_share_classes_keep_their_unscaled_weights(self):
+        report, guide = self.fixture("XLC")
+        check_report(report,guide,None)
+        for tickers, weight in [(["AAA"],3.25),(["AAA","AAA.B"],100),(["AAA","AAA"],6.5)]:
+            with self.subTest(tickers=tickers), self.assertRaises(ValueError):
+                report["companies"] = [dict(tickers=tickers,weight_pct=weight)]
+                check_report(report,guide,None)
 
 
 if __name__ == "__main__":

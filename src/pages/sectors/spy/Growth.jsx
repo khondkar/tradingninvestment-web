@@ -102,11 +102,11 @@ function SpanControl({years,selection,set}){
  </div>
 }
 
-export function Amount({amount,set,prompt=false}){
+export function Amount({amount,set,prompt=false,label='Starting investment in dollars'}){
  const [raw,edit]=useState(null)
  const ok=raw===null||(/^\d*(?:\.\d{0,2})?$/.test(raw)&&+raw>=.01&&+raw<=1e9)
  return <span className="sr-amount">
-  <label className={prompt?'sp-entry':undefined}>{prompt&&<small>Enter your amount</small>}<span aria-hidden="true">$</span><input inputMode="decimal" aria-label={prompt?'Enter your amount in dollars':'Starting investment in dollars'} placeholder={prompt?'Amount':undefined} aria-invalid={!ok}
+  <label className={prompt?'sp-entry':undefined}>{prompt&&<small>Enter your amount</small>}<span aria-hidden="true">$</span><input inputMode="decimal" aria-label={prompt?'Enter your amount in dollars':label} placeholder={prompt?'Amount':undefined} aria-invalid={!ok}
    style={{width:Math.max(4,Math.min(14,(raw??format(amount,amount%1?2:0)).length))+'ch'}}
    value={raw??format(amount,amount%1?2:0)} onFocus={e=>e.target.select()}
    onChange={e=>{const s=e.target.value.replace(/[$,\s]/g,'');edit(s);if(/^\d*(?:\.\d{0,2})?$/.test(s)&&+s>=.01&&+s<=1e9)set({amount:+s})}}
@@ -115,7 +115,7 @@ export function Amount({amount,set,prompt=false}){
  </span>
 }
 
-export function Growth({history,selection,set,compact,signal}){
+export function Growth({symbol='SPY',history,selection,set,compact,signal}){
  const {start,end,amount,basis}=selection
  const plot=useRef(null)
  const [index,move]=useState(null)
@@ -132,7 +132,7 @@ export function Growth({history,selection,set,compact,signal}){
  const data=[['Close','Price only ($)','Total ($)','Real ($)','Price %','Total %','Real %'],...study.points.map(r=>[r.date,...r.balances.map(v=>v.toFixed(2)),...(r.rates??['','',''])])]
  function change(next){move(null);set(next)}
  useEffect(()=>{move(null)},[start,end,basis])
- return <section id="spy-growth" className="sr-stage" data-study="growth">
+ return <section id={symbol.toLowerCase()+'-growth'} className="sr-stage" data-study="growth">
   <div className="sr-row sr-controls-head">
    <div className="sr-title">Growth of <Amount amount={amount} set={change}/></div>
    <SpanControl selection={selection} years={years} set={change}/>
@@ -152,11 +152,11 @@ export function Growth({history,selection,set,compact,signal}){
     commit={i=>{if(i)signal({type:'year',year:study.points[i].year,n:1})}}/>
   </div>
   <div className="sr-evidence">Reinvesting dividends added <b>{cash(diff)}</b> to the price-only balance.</div>
-  <ChartTools plot={plot} title={'SPY · Growth of '+cash(amount)+' · '+range} file={'growth-'+range} rows={data}
+  <ChartTools symbol={symbol} plot={plot} title={symbol+' · Growth of '+cash(amount)+' · '+range} file={'growth-'+range} rows={data}
     note={'Total '+cash(endValues[1])+' (green)   ·   Price '+cash(endValues[0])+' (blue)   ·   Real '+cash(endValues[2])+' (gold)   ·   Bars show '+bases[basis].name.toLowerCase()} source="Yahoo Finance · CPI-U · Year-end values">
    <details><summary><Icon name="info" size={16}/>Year-end values · {date(detail.begin)} – {date(detail.through)}</summary>
     <p>Each line starts with {cash(amount)} at the last close before {start}. Total return reinvests dividends. Price only excludes payouts. Real return adjusts total return for CPI-U in {start-1} dollars. Results exclude taxes and trading costs.</p>
-    <p>Bars show each calendar year’s {bases[basis].name.toLowerCase()}. The annualized rate compounds over the years shown. The chart uses completed years. <a href="#spy-chart-data">See data and sources</a>.</p>
+    <p>Bars show each calendar year’s {bases[basis].name.toLowerCase()}. The annualized rate compounds over the years shown. The chart uses completed years. <a href={'#'+symbol.toLowerCase()+'-chart-data'}>See data and sources</a>.</p>
    </details>
   </ChartTools>
  </section>

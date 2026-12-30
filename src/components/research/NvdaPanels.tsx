@@ -14,7 +14,7 @@ const videos=[
 
 export const {Holdings:NvdaHoldings,Calculator:NvdaCalculator,Videos:NvdaVideos,videoCount:nvdaVideoCount}=createStockPanels({
   stock,holdings,market:nvdaMarket,videos,
-  assets:['nvda','smh','qqq'],company:'NVIDIA',funds:holdings.filter(row=>row.name!=='Nasdaq Composite'&&row.name!=='Dow Jones').map(row=>row.name),
+  assets:['nvda','smh','qqq'],company:'NVIDIA',funds:holdings.filter(row=>row.kind==='ETF').map(row=>row.name),
   calculatorPeers:{rows:comparison.data,keys:benchmarks.slice(1).map(f=>f.key)},
   holdingNote:'The eight State Street links open the latest fund files. Their weights can change after the dates shown. TQQQ shows only the shares held directly. Swaps and futures add exposure beyond that weight.',
   comparisonNote:'SMH tracks semiconductor companies. QQQ tracks the Nasdaq‑100.',
@@ -22,7 +22,7 @@ export const {Holdings:NvdaHoldings,Calculator:NvdaCalculator,Videos:NvdaVideos,
 
 export function NvdaCompare(){
   return <section id="nvda-compare" aria-label="NVIDIA and six ETFs">
-    <PerformanceComparison dataset={comparison} defaults={benchmarks} id="nvda-etfs" prefix="nvda" symbol="NVDA"
+    <PerformanceComparison dataset={comparison} defaults={benchmarks} id="nvda-etfs" prefix="nvda" growthId="nvda-etf-growth" symbol="NVDA"
       title="NVIDIA vs. six ETFs"
       introduction="Compare two semiconductor funds (SMH, SOXX), technology (XLK), the Nasdaq-100 (QQQ), the S&P 500 (SPY) and the Dow (DIA)."
       growthNote="Returns reinvest distributions. The funds can also hold NVIDIA shares."

@@ -38,7 +38,7 @@ export const nvdaAnnualReturnsConfig: AnnualReturnsAssetConfig = {
   seo: {
     title: articleTitle,
     h1: articleTitle,
-    researchUpdated: "2026-12-22",
+    researchUpdated: "2026-12-30",
     description: articleDescription,
     socialTitle: "Why did NVIDIA investors wait 1,356 extra days to break even?",
     socialDescription: "NVIDIA fell 89.72% from its 2002 high. Buyers at the 2007 peak faced a smaller loss and a longer wait. See what happened to $10,000 in each decline.",

@@ -52,6 +52,42 @@ The gate compares stored values, labels and dates. It cannot judge whether a sou
 
 ## Release checklist
 
+Use the [article publication checklist](../../.github/pull_request_template.md) for every new or revised article. Record the canonical URL and reviewer. Complete checks 01–06 during the build and 07–10 during human review. Leave 11–12 open until the release is live. Record Google indexing status and the date of the check separately. A generated API document or a successful MCP read alone cannot certify an article for release.
+
+### Compulsory publication review
+
+The December 30, 2026 release is the transition point. The fixed inventory in `publication-baseline.json` records the 85 catalog URLs already in this release, six standalone dashboards and existing support pages. Existing automated checks still apply. Scheduled price and holdings refreshes for these pages can continue. Never extend this inventory or `existing-research.json` to admit a new article or dashboard.
+
+Every new article and dashboard must be registered in Research and publish a canonical HTML study, even if the interactive tool is a separate component. Use `data-tni-research="data"` for a dashboard, declare its calculators and include the evidence and downloads below. Put `data-tni-revision="YYYY-MM-DD"` on the main element for an editorial revision to an existing page. Keep this attribute on future revisions and update the value. An existing standalone dashboard undergoing editorial revision must join the registry. Do not use an observation date as its revision. The gate scans finished HTML, including standalone files outside the sitemap.
+
+A successful build requires all ten pre-merge decisions. The publisher controls the production build environment. Set `TNI_PUBLISHER_REVIEWS` there to a JSON object keyed by the complete canonical URL. Do not put this value in a public file, client setting, project environment file, package script or contributor-controlled workflow. Only trusted publishers should have write access to the deployment environment. A name typed into a review sheet has no authority to approve production.
+
+1. Build the draft. A blocked review prints the canonical address and release ID. Inspect the locally generated page and run the checklist. Do not publish files from a failed build.
+2. The publisher records the reviewer, publisher, review date, exact release ID, passed item numbers and individual exceptions. Use two-digit item numbers. Each item 01–10 must occur exactly once. Add a nonempty reason to each exception. For a normal approval, list all ten items in `passed` and use an empty `waived` object. Here is an illustrative exception.
+
+```json
+{
+  "https://tradingninvestment.com/example-study/": {
+    "publisher": "Publisher name",
+    "reviewer": "Reviewer name",
+    "date": "2026-12-30",
+    "release": "replace with the release ID printed by the build",
+    "passed": ["01","02","03","04","05","06","07","08","10"],
+    "waived": {"09": "Tablet back navigation review deferred until the test device is available."}
+  }
+}
+```
+
+3. Rebuild with the publisher's decision. Keep prior approvals in the map while their pages are served. The decision covers one URL and the reviewed HTML, metadata and linked data files. Substantive changes that alter the release ID need renewed approval. Never fabricate an approval or copy a waiver across releases. The production host must run the full `npm run build` lifecycle including postbuild and publish only a successful build.
+4. A publisher may waive individual editorial requirements. Item 03 permits incomplete evidence markup and 08 permits missing custom examples. These exceptions leave `evidence_checked` false. A waiver cannot suppress broken data, incorrect published calculator examples, failed tests, privacy checks, invalid canonical URLs or catalog/API/MCP errors.
+5. Keep checks 11 and 12 open until the site is live. The IndexNow workflow verifies live Research, changed articles and dashboards, API records and downloads first. A mismatch stops notification. Verify public retrieval independently and record Google indexing status separately.
+
+### Private review sheet
+
+After a successful build, run `node scripts/agent-access/publication-review.mjs ../TNI-review.html nvda-returns` to create a local, printable checklist for each article. Use a fresh output filename for each build. The final article ID is optional and sets the initial selection. The sheet uses the same 12 items as the pull request template. It shows declared dates, tables and links without presuming human approval. Counts of marked sources can be lower than the number of links in the text.
+
+Review decisions are stored in the current browser when local storage is available. Changing the article HTML, API document or template starts a new review. Print the completed record before moving files or changing browsers. Keep it outside the public site. The sheet never sends notifications.
+
 ### Required build checks
 
 1. Register the article in the public Research library. Its exact title must return the canonical page first. A ticker search must include the page when applicable. Readers must be able to follow both a direct link in Research and a separate path through a category with JavaScript disabled.
@@ -74,4 +110,53 @@ The existing IndexNow job waits for the release sitemap. It verifies the live Re
 
 Read `/data/research/index.json` as JSON. Require `schema_version: 1` and use the canonical HTTPS `url` as the stable article identifier. The `articles` array contains title, description, author, kind, symbol when available, categories, topics, related canonical URLs, dates, sources, downloads, example links and annual growth or YTD data links when available. Use these public fields to retrieve, filter and recommend articles. Related articles are navigation suggestions. They do not express user preferences.
 
-Keep editorial dates separate from observation dates. Nulls and empty collections mean the information was unavailable or unmarked. Older pages can have sparse records. The `evidence_checked` flag indicates the page passed the new evidence and calculation checks. It does not certify external data accuracy. Use each dataset's own date when citing a number. A client can open a validated example URL or read a download. A future API or MCP server can serve this catalog without scraping the site. The static feed does not execute arbitrary calculations or grant access to private data.
+Keep editorial dates separate from observation dates. Nulls and empty collections mean the information was unavailable or unmarked. Older pages can have sparse records. The `evidence_checked` flag indicates the page passed the new evidence and calculation checks. It does not certify external data accuracy. Use each dataset's own date when citing a number. A client can open a validated example URL or read a download. The article API and local MCP server read the validated catalog. The static feed does not execute arbitrary calculations or grant access to private data.
+
+## Reading every article through the API and MCP
+
+The regular build generates a read-only HTTP API as static files and tests a separate MCP server against the same release. Each research article and the Research index advertise an alternate JSON representation in the HTML head. Both AI discovery files link to the directory and OpenAPI description.
+
+- Fetch `/api/v1/articles.json` to list the articles. Use the returned ID and `api_url`. Match the full canonical URL when more than one study covers the same symbol.
+- Fetch `/api/v1/articles/{id}.json` for the article. For example, `/api/v1/articles/spy-return-drawdown-recovery.json` contains the SPY study.
+- Import `/api/v1/openapi.json` for the two GET operations. These are static paths. Filter the directory in the client, or search using MCP.
+- The existing `/data/research/index.json` remains the authoritative metadata catalog. Article records in the API must match it exactly.
+
+### What the numbers mean
+
+Each document includes the catalog record in `article`, ordered text in `blocks`, display strings in `tables`, and explicitly marked findings, methods and limitations in `evidence`. Tables preserve the order of the HTML cells. Headings can occupy several rows. Use linked machine-readable data for arithmetic. The API uses the public initial HTML, including expandable disclosures. Browser-only scenarios and content inside hidden tabs are outside this text export.
+
+Use `annual.rows` for completed years. Price, total and real are returns in percent. The fields `partial_year.as_of` and `partial_year.real_total.as_of` can refer to different days. Null, omitted and empty fields mean the corresponding data is unavailable. Never turn missing returns into zero. Use the canonical article URL when citing the study and give the date for the specific series.
+
+SPY and XLC have additional structured reports in `reference`. These keep holdings dates, primary source links, definitions and unscaled weights separate. The API compares reported annual returns with the calculator data to the published precision and checks SPY’s reinvestment example and XLC’s issuer weights. A completed nominal year awaiting December inflation goes in `reference.pending_cpi`. January can have a nominal return before any new CPI observation. For a YTD return reported without both adjusted endpoints, only the reported value is available.
+
+A successful delivery test confirms coverage and agreement between files. Only `article.evidence_checked` indicates whether the page has passed the stricter evidence checks. Neither flag independently verifies external sources. Never invent missing source links, publication dates or observations to complete a record.
+
+### Connecting a local MCP client
+
+Build the site, then configure a client that supports stdio using Python 3.10 or newer. Use an absolute script path. On Windows, the command may be an absolute path to python.exe.
+
+```json
+{
+  "mcpServers": {
+    "tni-research": {
+      "command": "python3",
+      "args": ["-B", "/absolute/path/to/scripts/agent-access/research_mcp.py"]
+    }
+  }
+}
+```
+
+The server reads `dist/api/v1` once when it starts. An optional argument after the script chooses another built API directory. Restart the server after rebuilding. To launch manually, run `npm run --silent research:mcp`. Use a direct Python command when the MCP client launches the process. The adapter communicates over standard input and output. Publishing the static site alone does not host an MCP service or grant any third party access.
+
+| Tool | Inputs | Result |
+| --- | --- | --- |
+| search_articles | Optional query, symbol, offset and limit | Matched records, stable IDs and canonical article URLs |
+| get_article | ID or canonical URL in id, optional offset and limit | Metadata, evidence, text blocks, table numbers and return availability |
+| get_table | id, zero-based table number, optional offset and limit | Caption and rows from the visible table |
+| get_returns | id | Completed annual observations, partial-year data and pending CPI periods |
+
+Use `next_offset` until it is null. The page size defaults to 10 and cannot exceed 50. Clients can also list and read each JSON document as an MCP resource. Only URIs from the local catalog are accepted. The adapter does not fetch URLs or access unpublished research. It supports the 2026-07-28 discovery flow and the 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05 initialization flows.
+
+### Release verification
+
+Run `npm run test:agent-access`, the XLC and SPY publication tests, and the full build. The final step reads back every API document and submits MCP searches, article retrievals, table requests, returns requests and resource reads against the audited catalog. A mismatch fails publication. Check the deployed directory, API schema, a nested study and the latest release from outside the hosting environment after deployment.

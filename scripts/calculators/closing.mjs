@@ -40,6 +40,13 @@ export function sessionReport(symbol, quote, annual, method, real, studyCsv) {
   assert.equal(symbol,quote.symbol)
   assert.equal(annual.year,year)
   assert.equal(quote.rows.at(-1)[0],quote.through)
+  // A completed nominal year awaiting December CPI is not a YTD observation.
+  if(method?.is_ytd===false){
+    assert.equal(method.year,year)
+    assert.equal(method.data_through,through)
+    assert.ok(through.startsWith(year+'-12-'),symbol+' completed year before December')
+    return undefined
+  }
   const start=quote.rows.findLast(([day])=>day<through.slice(0,4))
   const end=quote.rows.find(([day])=>day===through)
   assert.ok(start && end && start[0].startsWith((year-1)+'-12-') &&
@@ -92,7 +99,6 @@ export function closingSnapshot(c,dist) {
   const annual=board?{year:method.year,through_date:method.data_through,return_pct:method.price_return}:data.current_year
   const studyCsv=id==='soxl'?fs.readFileSync('src/data/market/soxl/daily.csv','utf8'):undefined
   const report=sessionReport(symbol,quote,annual,method,rates?.real?.at(-1),studyCsv)
-  report.article=c.article
   if(board){
     // Preserve the original two columns and date each row, including YTD.
     const header=id==='spy'?'Year,Price Return (%)':'Year,Return (%)'
@@ -101,6 +107,8 @@ export function closingSnapshot(c,dist) {
     fs.writeFileSync(path.join(dist,'data',id+'-annual-returns.csv'),
       [header+',Period,Through',...rows].join('\n')+'\n')
   }
+  if(!report)return
+  report.article=c.article
   const dest=path.join(dist,base,id,'ytd.json')
   fs.writeFileSync(dest,JSON.stringify(report,null,2)+'\n')
   return {...report,url:origin+base+id+'/ytd.json'}

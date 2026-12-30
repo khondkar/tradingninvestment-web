@@ -9,7 +9,7 @@ html body main.ix-fund.sr-page #article.sr-article{
  --display:StudyDisplay,Study,"Segoe UI",sans-serif;letter-spacing:normal;
  font:500 16px/1.45 var(--font);padding-bottom:50px!important;
 }
-.sr-page [id^="spy-"],.sr-page #intro,.sr-page #related-research{scroll-margin-top:79px!important}
+.sr-page [id^="spy-"],.nvda-study [id^="nvda-"],.sr-page #intro,.sr-page #related-research{scroll-margin-top:79px!important}
 #article.sr-article [hidden]{display:none!important}
 html body .sr-page #article .sr-toolbar{display:contents}
 html body .sr-page #article .sr-toolbar[data-pinned]{display:block;position:sticky;top:var(--hold-top);background:white;z-index:24}
@@ -322,7 +322,7 @@ html body main.ix-fund.sr-page #article.sr-article #board .sr-advanced .tq-panel
   &.sr-workhead #sp-edit-button>span::first-letter{text-transform:uppercase}
   & .sr-apps>a>svg:last-child{align-self:flex-start;margin-top:7px;width:11px;height:11px}
  }
- html body main.ix-fund.sr-page #article.sr-article #board #spy-workspace #sp-edit-button{padding-inline:8px;gap:3px;font-size:13px;white-space:nowrap}
+ html body main.ix-fund.sr-page #article.sr-article #board :is(#spy-workspace,#nvda-workspace) #sp-edit-button{padding-inline:8px;gap:3px;font-size:13px;white-space:nowrap}
 }
 @media(max-width:389px){
  html body .sr-page #article .sr-ui{
@@ -356,7 +356,7 @@ html body main.ix-fund.sr-page #article.sr-article #board .sr-advanced .tq-panel
   & .sr-split .sr-events strong{font-size:12px}
  }
 }
-html body main.ix-fund.sr-page #article.sr-article #board #spy-workspace .sr-advanced{
+html body main.ix-fund.sr-page #article.sr-article #board :is(#spy-workspace,#nvda-workspace) .sr-advanced{
  & .tq-panels .tq-content,& .tq-table tbody :is(td,th),& .tq-panels .curve{background:white!important}
  & .tq-table tbody tr:hover :is(td,th){background:#eff8f5!important}
  & .tq-table thead th{background:#eef4f7!important}
@@ -440,8 +440,8 @@ html body main.ix-fund.sr-page #article.sr-article #board .sr-story #spy-holding
  }
  @media(max-width:970px){& .sr-weights small{display:none}}
 }
-html body main.ix-fund.sr-page #article.sr-article #board .sr-story :is(.sr-section,#spy-growth){scroll-margin-top:54px!important}
-html body main.ix-fund.sr-page #article.sr-article #board #spy-workspace{scroll-margin-top:57px!important}
+html body main.ix-fund.sr-page #article.sr-article #board .sr-story :is(.sr-section,#spy-growth,#nvda-growth){scroll-margin-top:54px!important}
+html body main.ix-fund.sr-page #article.sr-article #board :is(#spy-workspace,#nvda-workspace){scroll-margin-top:57px!important}
 @media(max-width:730px){
  html body main.ix-fund.sr-page #article.sr-article #board .sr-story #spy-holdings.sr-ownership{
   padding:14px 0 20px;scroll-margin-top:48px!important;
@@ -456,8 +456,8 @@ html body main.ix-fund.sr-page #article.sr-article #board #spy-workspace{scroll-
   & .sr-title{width:100%;flex-wrap:wrap}
   & .sr-periods{flex-basis:100%}
  }
- html body main.ix-fund.sr-page #article.sr-article #board .sr-story :is(.sr-section,#spy-growth){scroll-margin-top:48px!important}
- html body main.ix-fund.sr-page #article.sr-article #board #spy-workspace{scroll-margin-top:50px!important}
+ html body main.ix-fund.sr-page #article.sr-article #board .sr-story :is(.sr-section,#spy-growth,#nvda-growth){scroll-margin-top:48px!important}
+ html body main.ix-fund.sr-page #article.sr-article #board :is(#spy-workspace,#nvda-workspace){scroll-margin-top:50px!important}
 }
 html body .sr-page #article .sr-ui{
  & .sr-title{flex-wrap:wrap}
@@ -478,4 +478,9 @@ html body .sr-page #article .sr-ui{
 }
 @media(min-width:731px) and (max-width:1120px){
  html body .sr-page #article .sr-ui .sr-meta .sf-facts summary span.fast-fee{display:none}
+}
+@media(max-width:540px){
+ html body .nvda-study #article #nvda-recovery-study .sr-row:first-child{flex-wrap:wrap;gap:9px}
+ html body .nvda-study #article #nvda-recovery-study .sr-periods{flex-basis:100%}
+ html body .nvda-study #article #nvda-years .sr-summary b{font-size:clamp(17px,5.5vw,23px)}
 }

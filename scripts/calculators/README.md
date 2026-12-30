@@ -10,7 +10,7 @@ The annual page generator writes completed calendar years from the research data
 - /data/calculators/index.json describes measures and links to series data.
 - /data/calculators/annual.csv combines annual percentage returns for offline use. Blank cells indicate unavailable measures.
 - /data/calculators/articles.json maps the research directory to growth guides. A null entry only means this annual calculation has no guide for that page.
-- /data/calculators/spy/periods.csv contains inclusive first and last years. Multiply a single dollar deposit by the chosen factor and round the result once. For example, 2016 through 2025 at $10,000 with dividends reinvested gives $39,465.78.
+- /data/calculators/spy/periods.csv contains inclusive first and last years. Multiply a single dollar deposit by the chosen factor and round the result once. For example, 2016 through 2025 at $10,000 with dividends reinvested gives $39,465.78.78.
 
 Partial years, undated quotes, cash flows and investor taxes are outside the annual calculation. Each source has its own observation period. Full-year data is independent of quote freshness.
 

@@ -12,6 +12,10 @@ import math
 import re
 import sys
 
+from publication_gate import PublicationGate
+from research_mcp import verify_delivery
+from research_api import check_partial, finite, make_document, publish_api
+
 ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://tradingninvestment.com"
 BASE = "/data/calculators/"
@@ -57,8 +61,13 @@ class Page(HTMLParser):
         self.quote_dates = []
         self.guide_cells = [] if guide else None
         self.tables = []
+        self.blocks, self.reading_tables = [], []
+        self._display_tables = []
         self.feed(html)
         self.close()
+        for caption, rows in self._display_tables:
+            if rows:
+                self.reading_tables.append({"caption": compact(caption), "rows": [[compact(cell) for cell in row] for row in rows if row]})
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -68,6 +77,30 @@ class Page(HTMLParser):
                 self.stack.append((tag, True, ()))
             return
         captures = []
+        if tag in {"br", "small", "div", "span"} and self.stack:
+            # Adjacent display labels need a separator in the plain-text response.
+            for parent, _, fields in reversed(self.stack):
+                if parent in {"th", "td", "summary"} and fields:
+                    if fields[0]:
+                        fields[0].append(" ")
+                    break
+        if tag in {"h1","h2","h3","h4","p","blockquote","summary","li","dt","dd","table","caption","tr","td","th","figcaption","output"}:
+            ancestors = {entry[0] for entry in self.stack}
+            if ancestors & {"main", "article"} and not ancestors & {"nav", "form", "dialog", "footer", "button", "select"}:
+                if tag == "table":
+                    self._display_tables.append(([], []))
+                elif "table" in ancestors and self._display_tables:
+                    caption, rows = self._display_tables[-1]
+                    if tag == "caption":
+                        captures.append(caption)
+                    elif tag == "tr":
+                        rows.append([])
+                    elif tag in {"td", "th"} and rows:
+                        rows[-1].append([])
+                        captures.append(rows[-1][-1])
+                elif not ancestors & {"blockquote","li","p","summary","figcaption","dd","dt"}:
+                    self.blocks.append((tag, []))
+                    captures.append(self.blocks[-1][1])
         if a.get("id"):
             self.ids.add(a["id"])
         if tag == "link" and "canonical" in (a.get("rel") or "").lower().split():
@@ -190,13 +223,14 @@ def download(dist, url):
         require(count, "CSV has no observations " + url)
 
 
-def check_evidence(page, url, growth, files):
+def check_evidence(page, url, growth, files, waived=frozenset()):
     require(page.kind in {"data", "commentary"}, "declare data-tni-research and data-tni-calculators (see scripts/agent-access/README.md)")
-    for field in ("finding", "method", "limitations"):
-        require(page.text(field), "missing visible data-tni-" + field)
-    require(any(urlsplit(s).scheme in {"http", "https"} and urlsplit(s).netloc for s in page.sources),
-            "link the source with data-tni-source")
-    require(page.cutoffs and all(page.text("date:" + d) for d in page.cutoffs), "missing visible time with data-tni-cutoff")
+    if "03" not in waived:
+        for field in ("finding", "method", "limitations"):
+            require(page.text(field), "missing visible data-tni-" + field)
+        require(any(urlsplit(s).scheme in {"http", "https"} and urlsplit(s).netloc for s in page.sources),
+                "link the source with data-tni-source")
+        require(page.cutoffs and all(page.text("date:" + d) for d in page.cutoffs), "missing visible time with data-tni-cutoff")
     for stamp in page.cutoffs:
         label = page.text("date:" + stamp)
         # Accept English publication dates as well as ISO text, but compare the
@@ -216,15 +250,18 @@ def check_evidence(page, url, growth, files):
     if "none" in names:
         require(names == ["none"] and not page.controls, "numeric controls need a calculator declaration")
     require(("growth" in names) == bool(growth), "growth declaration and generated annual guide disagree")
-    if page.kind == "commentary":
-        require(names == ["none"] and not page.tables, "use data for tables or calculators")
-    else:
-        require(any(t == {"caption", "th", "td"} for t in page.tables) and
-                all(page.text(tag) for tag in ("caption", "th", "td")), "include a captioned HTML data table with headers and values")
-        require(files, "link a local CSV or JSON download")
-        for href, data in files.items():
-            if isinstance(data, dict) and isinstance(data.get("as_of"), str):
-                require(data["as_of"][:10] in page.cutoffs, "unmatched data cutoff in " + href)
+    if "03" not in waived:
+        if page.kind == "commentary":
+            require(names == ["none"] and not page.tables, "use data for tables or calculators")
+        else:
+            require(any(t == {"caption", "th", "td"} for t in page.tables) and
+                    all(page.text(tag) for tag in ("caption", "th", "td")), "include a captioned HTML data table with headers and values")
+            require(files, "link a local CSV or JSON download")
+            for href, data in files.items():
+                if isinstance(data, dict) and isinstance(data.get("as_of"), str):
+                    require(data["as_of"][:10] in page.cutoffs, "unmatched data cutoff in " + href)
+    if "08" in waived and not page.examples and not page.results:
+        return  # A specific waiver may omit examples. Published examples must still match.
     custom = set(names) - {"none", "growth"}
     require(custom == set(page.examples) == set(page.results), "every custom calculator needs a linked scenario and visible result")
     for key in custom:
@@ -243,12 +280,13 @@ def check_evidence(page, url, growth, files):
 def check_displayed_return(page, snapshot):
     """Verify the visible quote independently of the calculator navigation."""
     stamp, symbol = snapshot["as_of"], snapshot["symbol"]
-    if symbol == "SPY":
-        # The SPY board has its own server-rendered annual table.
+    if symbol in ("SPY", "NVDA"):
+        # Study pages expose both returns in the server-rendered yearly table.
         value = date.fromisoformat(stamp)
         display = f"{value:%b} {value.day}, {value.year}"
         body = page.text("body")
-        require("YTD price and total through " + display in body, "SPY cutoff mismatch")
+        require(symbol + " annual returns" in body, "annual table symbol mismatch for " + symbol)
+        require("YTD price and total through " + display in body, symbol + " cutoff mismatch")
         text = body.partition(str(value.year) + " YTD")[2]
         measures = ("price_return_pct", "total_return_pct")
     else:
@@ -284,13 +322,8 @@ def check_growth(dist, article, row, links, listing, all_rows, article_page):
         snapshot = read_json(local_path(dist, ytd["url"]))
         require(snapshot["as_of"] == ytd["as_of"] and snapshot["article"] == article and
                 snapshot["as_of"] in page.text("body"), "incorrect YTD date")
+        check_partial(snapshot, row)
         check_displayed_return(article_page, snapshot)
-        for basis in ("close", "adjusted"):
-            if basis == "adjusted" and "start_adjusted" not in snapshot:
-                continue
-            value = snapshot["price_return_pct" if basis == "close" else "total_return_pct"]
-            expected = 100 * (snapshot["end_"+basis] / snapshot["start_"+basis] - 1)
-            require(math.isclose(value, expected, abs_tol=1e-6), "incorrect YTD return")
     rows = source["rows"]
     require([r["year"] for r in rows] == list(range(row["first_year"], row["last_year"] + 1)) and rows,
             "missing or duplicate annual observation")
@@ -301,7 +334,7 @@ def check_growth(dist, article, row, links, listing, all_rows, article_page):
     for r in rows:
         for m in measures:
             value = r.get(m)
-            require(value is None or isinstance(value, (int, float)) and math.isfinite(value) and value > -100,
+            require(value is None or finite(value) and value > -100,
                     "invalid annual return")
             if m in row["measures"]:
                 require(value is not None, "missing " + m + " return")
@@ -425,7 +458,7 @@ def catalog_topics(dist, registry):
     return topics
 
 
-def audit(dist, existing, *, publish=False):
+def audit(dist, existing, *, publish=False, gate=None):
     folder = dist / "data/calculators"
     coverage = read_json(folder / "articles.json")
     registry = {item["url"]: item["annual_growth"] for item in coverage}
@@ -467,8 +500,10 @@ def audit(dist, existing, *, publish=False):
             html = file.read_text(encoding="utf-8")
             if ARTICLE.search(html) or "data-tni-research=" in html or 'rel="author"' in html:
                 routes.add(ORIGIN + route)
+    if gate:
+        gate.check_routes(dist, routes, growth)
     errors, downloads = [], {}
-    records = []
+    records, documents = [], []
     strict = 0
     for url in sorted(routes):
         try:
@@ -498,21 +533,25 @@ def audit(dist, existing, *, publish=False):
             if url in growth:
                 readable(growth[url]["guide"])
                 check_growth(dist, url, growth[url], links, listing, all_rows, page)
-            if path not in existing or page.kind or page.tools:
+            review = gate.review(dist, url, html, metadata, files) if gate else None
+            waived = review or set()
+            checked = False
+            if review is not None or path not in existing or page.kind or page.tools:
                 dates = [metadata.get(key) for key in ("datePublished", "dateModified")]
                 require(all(isinstance(d, str) and re.match(r"^\d{4}-\d\d-\d\d(?:T|$)", d) for d in dates),
                         "supply datePublished and dateModified in Article metadata")
                 published, modified = (datetime.fromisoformat(d.replace("Z", "+00:00")).date() for d in dates)
                 require(modified >= published, "editorial modification precedes publication")
-                check_evidence(page, url, url in growth, files)
-                strict += 1
+                check_evidence(page, url, url in growth, files, waived)
+                checked = not waived.intersection({'03', '08'})
+                strict += int(checked)
             # Never substitute an editorial date for a market observation.
             record = topics.get(url) or dict(url=url, symbol=None, kind="market", categories=["market"],
                                              topics=["sentiment"], related=[])
             require(set(record["related"]) <= links, "related research missing from article HTML")
             records.append({
                 **record, "title": page.text("title"), "description": page.description,
-                "evidence_checked": bool(page.kind and page.tools),
+                "evidence_checked": checked,
                 "author": {k: metadata["author"][k] for k in ("name", "url")},
                 "published": metadata.get("datePublished"), "modified": metadata.get("dateModified"),
                 "observation_dates": sorted(page.cutoffs), "annual_growth": registry.get(url),
@@ -520,6 +559,8 @@ def audit(dist, existing, *, publish=False):
                 "downloads": sorted(files), "sources": sorted(page.sources),
                 "examples": {key: urljoin(url, href) for key, href in page.examples.items()},
             })
+            if publish:
+                documents.append(make_document(records[-1], page, growth.get(url), files, ORIGIN))
         except (ValueError, KeyError, OSError, TypeError, csv.Error, OverflowError, ZeroDivisionError) as exc:
             errors.append(f"{url}: {exc}")
     if errors:
@@ -530,6 +571,9 @@ def audit(dist, existing, *, publish=False):
         data = {"schema_version": 1, "articles": records}
         target.write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8")
         require(read_json(target) == data, "published research catalog does not match the release")
+        publish_api(dist, read_json(target), documents, ORIGIN, readable)
+        verify_delivery(dist / "api/v1", data)
+        print(f"Published and verified {len(documents)} articles through API and MCP.")
     return (f"Verified {len(registry)} direct Research links and category paths. "
             f"Agent access passed for {len(routes)} articles ({strict} under the new release rules). "
             f"Verified {len(growth)} annual guides, {len(combined)} annual rows and {len(downloads)} local downloads.")
@@ -537,6 +581,6 @@ def audit(dist, existing, *, publish=False):
 
 if __name__ == "__main__":
     try:
-        print(audit(ROOT / "dist", read_json(Path(__file__).with_name("existing-research.json")), publish=True))
+        print(audit(ROOT / "dist", read_json(Path(__file__).with_name("existing-research.json")), publish=True, gate=PublicationGate()))
     except (OSError, ValueError, KeyError, TypeError, csv.Error) as error:
         sys.exit("Agent access check failed\n" + str(error))

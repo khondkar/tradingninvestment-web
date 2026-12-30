@@ -1,6 +1,7 @@
 import {lazy,Suspense,useState} from 'react'
 import type {StockAnnualReturnsPageProps} from '../templates/StockAnnualReturnsPage'
-import GenericAnnualReturnsPage from '../templates/GenericAnnualReturnsPage'
+import {ArticleAuthorBio} from '../components/research/AuthorBiography'
+import ResearchShareButtons from '../components/research/ResearchShareButtons'
 import type {AnnualReturnsPageData} from '../research/annual-returns/pageShared'
 import {stock,riskOrder} from '../research/nvdaStudy'
 import {pairRanges,type PairRange} from '../research/leveraged-etf/uproTqqqComparison'
@@ -21,13 +22,21 @@ import MarketRiskPanel from '../components/research/MarketRiskPanel'
 import RiskComparison,{TqqqVolatilityContext as VolatilityContext} from '../components/research/TqqqRisk'
 import StrategyExamples from '../components/research/TqqqStrategyExamples'
 import {nvdaMarket} from '../components/research/NvdaMarket'
-import {NvdaCalculator,NvdaCompare,NvdaHoldings,NvdaVideos,nvdaVideoCount} from '../components/research/NvdaPanels'
+import {NvdaCalculator,NvdaCompare,NvdaVideos,nvdaVideoCount} from '../components/research/NvdaPanels'
 import type {QuoteSeries} from '../research/annual-returns/quoteSeries'
 import NvdaRecoveryStudy from '../components/research/NvdaRecoveryStudy'
 import {benchmarks,comparison} from '../research/nvdaPeers'
+import './sectors/dow.css'
+import './sectors/IndexFund.css'
+import './sectors/IndexResearch.css'
+import '../templates/AnnualReturnsResearch.css'
+import '../components/research/SoxlHoldings.css'
 import './IndustryReturnsPage.css'
 import '../components/research/TqqqSections.css'
-import '../components/research/SoxlHoldings.css'
+import '../components/research/DowReturnSections.css'
+import './xlf/xlf.css'
+import './sectors/SpyArticle.css'
+import NvdaStudy from './sectors/spy/NvdaStudy'
 
 const Lab=lazy(()=>import('../components/research/NvdaStrategyLab').catch(()=>({
   default:()=> <p>Strategy Lab could not load. <a href="#nvda-strategy-examples">Read the four examples below</a> or reload this page.</p>
@@ -69,7 +78,7 @@ export default function NVDAReturnsPage({config,dataset,study,returnMethodsData:
   const annualDownloads=<FundAnnualDownloads ticker="NVDA" page={config.slug} study={study} methods={methods}/>
   const shared={prefix:'nvda',name:'NVIDIA (NVDA)',shortName:'NVIDIA',risk,downloads}
   const panels={
-    holdings:<NvdaHoldings/>,
+    holdings:null,
     'price-return':<PriceReturns config={config} annual={dataset} benchmark={reference} methods={methods} downloads={annualDownloads}/>,
     'dividend-adjusted-return':<AdjustedSection config={config} methods={methods} study={study} method="total" downloads={annualDownloads}>
       <StockTotalReturnComparison assetTicker="NVDA" assetData={methods} compact/>
@@ -89,17 +98,31 @@ export default function NVDAReturnsPage({config,dataset,study,returnMethodsData:
     drawdown:<IndexDrawdown {...shared} basis={<Basis config={config} study={study} view="drawdown"/>}/>,
     recovery:<IndexRecovery {...shared} basis={<Basis config={config} study={study} view="recovery"/>}/>,
   }
-  return <GenericAnnualReturnsPage config={config} dataset={dataset} benchmarkDataset={reference} benchmarkName="S&P 500"
-    assetAsOfDate={risk.through} adjustedReturnsThrough={study.real.at(-1)?.date} introContent={intro}
-    researchBody={<>
+
+  const details=<details className="sf-facts">
+    <summary><span>Nasdaq</span><span>Since 1999</span><b>Stock details</b></summary>
+    <div className="sf-facts-body">
+      <strong>NVIDIA Corporation · NVDA</strong>
+      <p>Daily prices start on {date(risk.firstDate)}. The first full year of returns is {config.startYear}. Price returns exclude dividends. Total returns reinvest them. Real returns adjust for inflation.</p>
+      <p className="xlf-author">Research by <a href="/about/#kamal-khondkar" rel="author">Kamal Khondkar</a> · TradingNInvestment</p>
+    </div>
+  </details>
+  const dates=<details id="nvda-data-dates" style={{fontSize:'0.94rem',color:'#385365',margin:'12px 0',lineHeight:1.6}}>
+    <summary style={{cursor:'pointer',padding:'6px 0'}}>Market close · <time dateTime={quote.through}>{date(quote.through)}</time> · Data dates</summary>
+    <p>Research updated <time dateTime={config.seo.researchUpdated}>{date(config.seo.researchUpdated!)}</time> · Market data through <time dateTime={risk.through}>{date(risk.through)}</time>
+      {study.real.slice(-1).map(r=><span key={r.date}> · Real returns through <time dateTime={r.date}>{date(r.date)}</time></span>)}</p>
+    <p>ETF comparison through {date(comparison.through)} · Treasury yields through {date(treasuryThrough)}. Each holding shows its own snapshot date.</p>
       <div className="tq-lab-intro" style={{maxWidth:'80ch',marginInline:'auto',textWrap:'balance'}}>
         In <a href="#nvda-strategy-lab">NVDA Strategy Lab</a>, <a href="#nvda-custom-backtest">backtest</a> up to 10 tickers, optimize NVIDIA, SMH and QQQ or run Monte Carlo.
         {' '}Explore <a href="#nvda-strategy-examples">actual trading history before 2010</a>.{' '}
         <a href="#nvda-trading-lab">Trading Lab</a> tests crossovers and breakouts.{' '}
         <a href="#nvda-study">What happened to $10,000 at three NVDA peaks?</a>
       </div>
-      <ResearchBoard symbol="NVDA" compare={peers.join(', ')} panels={panels} videoCount={nvdaVideoCount} videos={visible=><NvdaVideos visible={visible}/>}/>
+  </details>
+  return <NvdaStudy {...{config,methods,details,dates}} real={study.real} series={quote} price={intro}
+    board={<ResearchBoard symbol="NVDA" compare={peers.join(', ')} panels={panels} videoCount={nvdaVideoCount} videos={visible=><NvdaVideos visible={visible}/>}/>}>
       <NvdaRecoveryStudy/>
+      <div id="nvda-chart-data">
         <section className="tq-library" id={key+'-data'} aria-labelledby={key+'-data-title'}>
           <h2 id={key+'-data-title'}>{name} returns and data sources</h2>
           <p>{symbol} closed at <strong>${risk.currentClose.toFixed(2)}</strong> on <time dateTime={risk.through}>{date(risk.through)}</time>.{' '}
@@ -119,6 +142,7 @@ export default function NVDAReturnsPage({config,dataset,study,returnMethodsData:
             <p>Both labs exclude commissions, bid-ask spreads, other trading costs and taxes. Monte Carlo frequencies describe the sampled history and cannot predict the next trade.</p>
           </details>
         </section>
+      </div>
         <StrategyExamples ticker={symbol} stock={examples}/>
         <section className="tq-library" aria-label={'Related '+name+' research'}>
           <h2>Related stocks, ETFs and indexes</h2>
@@ -154,5 +178,7 @@ export default function NVDAReturnsPage({config,dataset,study,returnMethodsData:
         </section>
       <MarketTools {...tools}/>
       <AnnualReturnsFAQ config={config} dataset={dataset}/>
-    </>}/>
+      <ResearchShareButtons title={config.seo.h1??config.seo.title} symbol={symbol} researchType="annual"/>
+      <ArticleAuthorBio/>
+    </NvdaStudy>
 }

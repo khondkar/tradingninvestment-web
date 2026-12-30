@@ -56,7 +56,7 @@ export function createInvestment({symbol,name,slug,benchmark='SPY'},history){
    href:'#'+symbol.toLowerCase()+'-'+destination,
    onClick:e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
-    explore(destination,{amount,begin:result.begin,through:result.through,partial:end>lastFull,basis:bases[basis].name})
+    explore?.(destination,{amount,begin:result.begin,through:result.through,partial:end>lastFull,basis:bases[basis].name})
    }
   })
   const patch=values=>{
@@ -93,7 +93,7 @@ export function createInvestment({symbol,name,slug,benchmark='SPY'},history){
     </button>
    </div>
    <div className="ti-fields">
-    <label>{spyHistory?'Amount per ETF':'Amount invested'}<span className="ti-cash"><span aria-hidden="true">$</span><input aria-label={spyHistory?'Amount invested per ETF in dollars':'Amount invested in dollars'} inputMode="decimal" type="text" autoComplete="off" value={editing||!result?raw:amount.toLocaleString('en-US',{maximumFractionDigits:2})} aria-invalid={!result}
+    <label>{spyHistory&&symbol!=='NVDA'?'Amount per ETF':'Amount invested'}<span className="ti-cash"><span aria-hidden="true">$</span><input aria-label={spyHistory&&symbol!=='NVDA'?'Amount invested per ETF in dollars':'Amount invested in dollars'} inputMode="decimal" type="text" autoComplete="off" value={editing||!result?raw:amount.toLocaleString('en-US',{maximumFractionDigits:2})} aria-invalid={!result}
       onFocus={e=>{focus(true);e.target.select()}} onBlur={()=>focus(false)} onChange={e=>patch({raw:e.target.value.replace(/[$,\s]/g,'')})}/></span></label>
     <label>Period<select value={range} onChange={e=>chooseRange(e.target.value)}>
       <option disabled value="custom">Custom</option>
@@ -109,7 +109,7 @@ export function createInvestment({symbol,name,slug,benchmark='SPY'},history){
     <div><span>Return</span><strong data-loss={result.change<0}>{percent(result.change)}</strong></div>
     <div><span>Annualized</span><strong data-loss={result.annual<0}>{result.annual===null?'Under 1 year':percent(result.annual)}</strong></div>
    </div>}
-   {!metrics&&spyHistory&&<div className="ti-note">{benchmark} comparisons start in {spyHistory[0].year}, its first full calendar year.</div>}
+   {!metrics&&spyHistory&&<div className="ti-note">{symbol==='NVDA'?'QQQ comparisons use completed calendar years.':benchmark+' comparisons start in '+spyHistory[0].year+', its first full calendar year.'}</div>}
    <div className="ti-note"><span>{date(result.begin)} – {date(result.through)}</span><span>{basisNote} · Before trading costs and taxes</span></div>
    {!embedded&&<div className="ti-links">{symbol==="SPY"&&<EtfLink ticker={benchmark}/>}
     {result.begin<spyFrom?<span>Daily risk and {benchmark} tools start with {Number(spyFrom.slice(0,4))+1} returns.</span>:<a {...link('compare')}>Compare with {benchmark} <span aria-hidden="true">→</span></a>}

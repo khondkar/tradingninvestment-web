@@ -108,8 +108,8 @@ export default function ResearchBoard({guidedNext,signup,signupBelowTabs=false,s
       const key=target?.closest<HTMLElement>('[data-tqqq-panel]')?.dataset.tqqqPanel
       if(!target||!key)return
       setActive(key)
-      // The SPY study aligns its own panel below the sticky tab strip.
-      if(symbol==='SPY'&&board.closest('#spy-workspace'))return
+      // The study aligns its own panel below the sticky tab strip.
+      if(board.closest('.sr-advanced'))return
       frame=requestAnimationFrame(()=>{
         const anchor=hash===prefix+key||hash===prefix+'custom-backtest'||(Menu&&[prefix+'crisis-test',prefix+'monte-carlo',prefix+'optimizer',prefix+'trade-plan',prefix+'crossovers',prefix+'cup-handle',prefix+'trade-simulation'].includes(hash))?board:target
         anchor.scrollIntoView({block:'start',behavior:'instant'})
@@ -163,13 +163,13 @@ export default function ResearchBoard({guidedNext,signup,signupBelowTabs=false,s
          const hash='#'+prefix+next
          if(window.location.hash!==hash)history.pushState(history.state,'',hash)
        })}</div>}
-        {signup?(!signupBelowTabs&&isReturn(active)&&signup):(grouped&&subTabs("return type",returnTabs,isReturn(active)))}
+        {signup||(symbol==='NVDA'&&Investment)?(!signupBelowTabs&&isReturn(active)&&signup):(grouped&&subTabs("return type",returnTabs,isReturn(active)))}
         {groupRisk&&subTabs('risk tools',riskTabs,isRiskTool(active))}
         {available.map(([key])=><div key={key} data-tqqq-panel={key} hidden={active!==key}>
           {key==='video'?videos(active==='video'):key==='strategy-lab'?
-            <section id={prefix+key} aria-label={symbol+' strategy lab'}><span id={prefix+'custom-backtest'}/>{Menu&&<><span id={prefix+'crisis-test'}/><span id={prefix+'monte-carlo'}/>{signup&&<span id={prefix+'optimizer'}/>}</>}{labOpened?panels[key]:
+            <section id={prefix+key} aria-label={symbol+' strategy lab'}><span id={prefix+'custom-backtest'}/>{Menu&&<><span id={prefix+'crisis-test'}/><span id={prefix+'monte-carlo'}/>{(signup||symbol==='NVDA')&&<span id={prefix+'optimizer'}/>}</>}{labOpened?panels[key]:
               <p>Strategy Lab uses JavaScript for custom portfolios, optimization and Monte Carlo simulations. <a href={'#'+prefix+(Menu?'chart-data':'strategy-examples')}>See the historical examples</a>.</p>}</section>:
-            key==='trading-lab'?<section id={prefix+key} aria-label={symbol+' trading lab'}>{signup&&['trade-plan','crossovers','cup-handle','trade-simulation'].map(t=><span key={t} id={prefix+t}/>)}{tradingOpened?panels[key]:
+            key==='trading-lab'?<section id={prefix+key} aria-label={symbol+' trading lab'}>{(signup||symbol==='NVDA')&&[...(signup?['trade-plan']:[]),'crossovers','cup-handle','trade-simulation'].map(t=><span key={t} id={prefix+t}/>)}{tradingOpened?panels[key]:
               <p>Trading Lab tests moving average crossovers and cup-with-handle breakouts on {symbol} daily prices. Enable JavaScript to change stops, targets and holding periods.</p>}</section>:panels[key]}
         </div>)}
       </div>

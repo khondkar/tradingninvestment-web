@@ -244,9 +244,9 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       const showCrisis=()=>setView(0)
       const showBacktest=()=>{setView(1);setOpened(true);setCustom(true)}
       const follow=()=>{
-        if(crisisTest&&window.location.hash===prefix+'crisis-test')showCrisis()
-        if(crisisTest&&window.location.hash===prefix+'monte-carlo')setView(2)
-        if(crisisTest&&(prefix==='#spy-'||hasStudy(names[0]))&&window.location.hash===prefix+'optimizer')setView(3)
+        if((crisisTest||prefix==='#nvda-')&&window.location.hash===prefix+'crisis-test')showCrisis()
+        if((crisisTest||prefix==='#nvda-')&&window.location.hash===prefix+'monte-carlo')setView(2)
+        if(((crisisTest&&(prefix==='#spy-'||hasStudy(names[0])))||prefix==='#nvda-')&&window.location.hash===prefix+'optimizer')setView(3)
         if(window.location.hash==='#'+names[0].toLowerCase()+'-custom-backtest'){
           setView(1)
           setOpened(true)

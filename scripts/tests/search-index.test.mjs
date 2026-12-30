@@ -12,14 +12,25 @@ const build = (date, previous, text, asset) => updateMap([path], previous, date,
 
 test('a working direct URL is insufficient when the live library, catalog or article is stale', async () => {
   const library = '/research/', feed = '/data/research/index.json'
+  const feedItem = {url:origin+path,kind:'annual',downloads:[origin+'/data/rows.csv']}
+  const directory = '/api/v1/articles.json'
+  const id = 'research--etfs--tqqq'
+  const endpoint = '/api/v1/articles/'+id+'.json'
+  const apiItem = {url:feedItem.url,kind:'annual',id,api_url:origin+endpoint}
+  const doc = {schema_version:1,id,api_url:apiItem.api_url,article:feedItem,blocks:[{type:'p',text:'Returns'}]}
   const site = {
     [library]:html(library, `<details id="research-index"><a href="${path}">TQQQ</a></details>`),
-    [path]:html(path).replace('TQQQ</title>', 'Fund</title>').replace('TQQQ results', 'Fund results'),
-    [feed]:JSON.stringify({schema_version:1, articles:[{url:origin+path,kind:'annual'}]}),
+    [path]:html(path).replace('</head>', '<link rel="alternate" href="'+apiItem.api_url+'"></head>').replace('TQQQ</title>', 'Fund</title>').replace('TQQQ results', 'Fund results'),
+    [feed]:JSON.stringify({schema_version:1, articles:[feedItem]}),
+    [directory]:JSON.stringify({schema_version:1,articles:[apiItem]}),
+    [endpoint]:JSON.stringify(doc), '/data/rows.csv':'year,value\n2025,1\n',
   }
   const map = updateMap([library,path],new Map(),'2026-11-10',p=>site[p])
   const check = (files=site) => verifyLiveResearch(map,[path],async url=>new Response(files[new URL(url).pathname]))
   await check()
+  await assert.rejects(check({...site,[directory]:JSON.stringify({schema_version:1,articles:[]})}),/incomplete/)
+  await assert.rejects(check({...site,[endpoint]:JSON.stringify({...doc,article:{...feedItem,modified:'2020-12-02'}})}),/differs/)
+  await assert.rejects(check({...site,'/data/rows.csv':'<html>not found</html>'}),/Missing live data/)
   await assert.rejects(check({...site,[library]:html(library)}), /differs/)
   await assert.rejects(check({...site,[path]:site[path].replace('Returns','Outdated')}), /differs/)
   await assert.rejects(check({...site,[feed]:site[feed].replace(path,'/missing/')}), /disagree/)
