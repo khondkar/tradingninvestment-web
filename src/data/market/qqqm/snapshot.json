@@ -1,11 +1,11 @@
 {
   "through": "2026-12-30",
   "baseline": "2025-12-31",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-29",
   "cpiThrough": "2026-11-30",
   "volume50": {
     "QQQM": 4964942,
-    "QQQ": 49866954,
+    "QQQ": 49869486,
     "IQQQ": 71376,
     "VUG": 8777694,
     "SCHG": 11155380
@@ -14,7 +14,7 @@
     {
       "ticker": "AAPL",
       "name": "Apple Inc",
-      "weight": 7.515,
+      "weight": 7.552,
       "base": 271.86,
       "date": "2026-11-27",
       "peak": 358.54,
@@ -26,7 +26,7 @@
     {
       "ticker": "MSFT",
       "name": "Microsoft Corp",
-      "weight": 5.18,
+      "weight": 5.19,
       "base": 483.62,
       "date": "2026-11-04",
       "peak": 555.8,
@@ -38,7 +38,7 @@
     {
       "ticker": "NVDA",
       "name": "NVIDIA Corp",
-      "weight": 5.142,
+      "weight": 5.11,
       "base": 186.5,
       "date": "2026-10-06",
       "peak": 239.24,
@@ -50,7 +50,7 @@
     {
       "ticker": "AMZN",
       "name": "Amazon.com Inc",
-      "weight": 4.457,
+      "weight": 4.484,
       "base": 230.82,
       "date": "2026-08-03",
       "peak": 284.02,
@@ -62,7 +62,7 @@
     {
       "ticker": "AVGO",
       "name": "Broadcom Inc",
-      "weight": 4.344,
+      "weight": 4.304,
       "base": 346.1,
       "date": "2026-06-02",
       "peak": 481.57,
@@ -74,7 +74,7 @@
     {
       "ticker": "META",
       "name": "Meta Platforms Inc",
-      "weight": 3.629,
+      "weight": 3.616,
       "base": 660.09,
       "date": "2026-09-24",
       "peak": 777.59,
@@ -86,7 +86,7 @@
     {
       "ticker": "SPCX",
       "name": "Space Exploration Technologies Corp",
-      "weight": 3.532,
+      "weight": 3.554,
       "base": 160.95,
       "date": "2026-06-16",
       "peak": 211.39,
@@ -100,7 +100,7 @@
     {
       "ticker": "AMD",
       "name": "Advanced Micro Devices Inc",
-      "weight": 3.484,
+      "weight": 3.453,
       "base": 214.16,
       "date": "2026-10-06",
       "peak": 649.42,
@@ -112,7 +112,7 @@
     {
       "ticker": "TSLA",
       "name": "Tesla Inc",
-      "weight": 3.428,
+      "weight": 3.435,
       "base": 449.72,
       "date": "2026-01-05",
       "peak": 451.67,
@@ -124,7 +124,7 @@
     {
       "ticker": "MU",
       "name": "Micron Technology Inc",
-      "weight": 3.409,
+      "weight": 3.274,
       "base": 285.41,
       "date": "2026-06-25",
       "peak": 1213.56,
