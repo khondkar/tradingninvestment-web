@@ -1,5 +1,6 @@
 """Run with python -m unittest discover -s scripts/market-reader."""
 from datetime import datetime
+from types import SimpleNamespace
 import json
 import unittest
 
@@ -10,6 +11,15 @@ from refresh_briefing import pair_updates, validated_feed
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_half_hour_rejects_the_previous_batch_even_when_under_45_minutes_old(self):
+        session = SimpleNamespace(market_open=datetime(2026, 12, 31, 9, 30, tzinfo=ET),
+                                  market_close=datetime(2026, 12, 31, 16, tzinfo=ET))
+        now = datetime(2026, 12, 31, 11, 5, tzinfo=ET)
+        stamp = '2026-12-31T10:31:00-05:00'
+        feed = dict(generated_at_et=stamp, generated_at_utc='2026-12-31T15:31:00Z', market_status='open')
+        with self.assertRaisesRegex(ValueError, 'current half-hour'):
+            validated_feed(feed, feed, now, session, '2026-12-30')
+
     @staticmethod
     def quotes(day, clock, price=100, closed=False, pre=False):
         stamp = f'2026-12-{day}T{clock}:00-05:00'

@@ -62,8 +62,6 @@
 .up-tip{position:fixed;width:234px;display:grid;gap:3px;z-index:1000;pointer-events:none;padding:13px 15px;background:white;border:1px solid #cbdbe2;box-shadow:0 7px 30px #102d4730;border-radius:13px;font-size:16px;font-weight:650}
 .up-tip b{font-size:19px}
 .up-tip small{color:var(--body);font-size:14px}
-.up-wait{border-block:1px solid var(--line);margin-bottom:28px;padding:18px 0}
-.sh-page .up-wait h2{font-size:24px;margin-bottom:4px}
 .sh-page .up-quote{padding:13px;border-radius:12px;background:#edf5f7;margin-top:7px;color:var(--ink)}
 .up-quote strong,.up-quote span{display:block}
 .up-quote strong{font-size:17px}

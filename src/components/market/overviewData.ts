@@ -32,7 +32,8 @@ export function summarize(rows:Pick<Stock,'change_pct'>[]){
   return {up,down,flat:n-up-down,n,avg:n?rows.reduce((s,r)=>s+r.change_pct,0)/n:NaN}
 }
 function quotes(list:Stock[]){
-  return new Map(list.filter(s=>Number.isFinite(s.change_pct)&&s.price>0&&s.previous_close>0).map(r=>[r.ticker,r]))
+  return new Map(list.filter(s=>Number.isFinite(s.change_pct)&&Number.isFinite(s.price)&&s.price>0&&
+    Number.isFinite(s.previous_close)&&s.previous_close>0).map(r=>[r.ticker,r]))
 }
 export function overviewData(snapshot:MarketTodaySnapshot,pre:boolean){
   const pm=snapshot.premarket
@@ -46,7 +47,7 @@ export function overviewData(snapshot:MarketTodaySnapshot,pre:boolean){
   const expected=pre&&pm?.sectors?.length?pm.sectors.reduce((s,r)=>s+r.expected,0):snapshot.coverage.expected
   const sectors=[...new Set([...listed.values()].map(s=>s.sector))].map(name=>{
     const rows=stocks.filter(r=>r.sector===name)
-    const size=(pre?pm?.sectors.find(s=>s.sector===name)?.expected:null)??[...listed.values()].filter(s=>s.sector===name).length
+    const size=(pre?pm?.sectors?.find(s=>s.sector===name)?.expected:null)??[...listed.values()].filter(s=>s.sector===name).length
     return {name,rows,...summarize(rows),size,color:palette[name]??'#53667a'}
   }).sort((a,b)=>b.size-a.size||a.name.localeCompare(b.name))
   const label=pre?'Premarket':'Regular session'

@@ -80,6 +80,11 @@ export async function writeAgentData(dist){
   const {advancing,declining,unchanged,total}=q.breadth
   const edition=marketSnapshot(data('core-market'))
   const latest=marketReading(q)
+  // A verified compact batch can arrive before the full stock-level archive.
+  // Always supersede it with the next full batch. Never redate the Core edition.
+  const compact=marketSnapshot(data('session-quote'))
+  const quotes=compact.stamp>latest.stamp&&!(latest.phase==='Close'&&compact.date===latest.date)
+    ?compact:latest
   const breadthOf=r=>({observedAt:r.stamp,session:r.phase,advancing:r.up,declining:r.down,flat:r.flat,quoted:r.n})
   assert.deepEqual(score.breadth,breadthOf(edition),'Invalid edition breadth')
   assert.deepEqual(score.benchmarkPrices,edition.benchmarks,'Invalid edition prices')
@@ -95,7 +100,7 @@ export async function writeAgentData(dist){
   const stocks=q.constituents.map(take).sort((a,b)=>b.changePercent-a.changePercent)
   const records={
     [sentiment]:{...score,observedAt:score.outlook.observedAt,
-      breadth:breadthOf(latest),benchmarkPrices:latest.benchmarks,liveMarketFeed:marketFeed,
+      breadth:{...breadthOf(quotes),expected:quotes.expected},benchmarkPrices:quotes.benchmarks,liveMarketFeed:marketFeed,
       edition:{breadth:score.breadth,benchmarkPrices:score.benchmarkPrices},
       source:'TradingNInvestment estimate. AAII survey archive and separately defined market-direction study.',
       usage:'The model estimates a survey spread. Cite Core and breadth times separately. For half-hour updates read liveMarketFeed. Edition prices are the archived close. ETF prices are USD and VIX is in points. No validated live forecasting record.'},

@@ -1,0 +1,16 @@
+{
+  "stamp": "2026-12-31T16:01:29.961Z",
+  "phase": "Intraday",
+  "up": 39,
+  "flat": 0,
+  "down": 459,
+  "n": 498,
+  "expected": 503,
+  "benchmarks": [
+    {"symbol":"SPY","price":723.165,"previousClose":729.61},
+    {"symbol":"DIA","price":494.37,"previousClose":498.8},
+    {"symbol":"QQQ","price":661.605,"previousClose":669.63},
+    {"symbol":"IWM","price":259.44,"previousClose":262.45},
+    {"symbol":"VIX","price":18.36,"previousClose":16.82}
+  ]
+}

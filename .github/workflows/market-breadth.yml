@@ -2,11 +2,15 @@ name: Refresh market breadth and session quotes
 on:
   workflow_dispatch:
   schedule:
-    # Preserve local market time across DST. The last run retries a delayed close.
-    - cron: '15 10 * * 1-5'
+    # Allow the provider five minutes to finish each half-hour batch.
+    # The NYSE calendar in the refresh scripts handles holidays and early closes.
+    - cron: '35 9 * * 1-5'
       timezone: America/New_York
-    - cron: '35 13 * * 1-5'
+    - cron: '5,35 10-15 * * 1-5'
       timezone: America/New_York
+    - cron: '5 16 * * 1-5'
+      timezone: America/New_York
+    # Completed-session statistics and a delayed-close retry.
     - cron: '30 16,18 * * 1-5'
       timezone: America/New_York
 
@@ -29,14 +33,18 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install "pandas>=2.2,<4" "pandas_market_calendars>=5,<6" "yfinance>=0.2.66,<2" lxml
       - run: python -m unittest discover -s scripts/market-reader
+      - name: Check the intraday quote feed separately
+        id: quotes
+        continue-on-error: true
+        run: |
+          python scripts/market-reader/refresh_briefing.py || {
+            sleep 90
+            python scripts/market-reader/refresh_briefing.py
+          }
       - name: Check the latest completed NYSE close
         id: close
         continue-on-error: true
         run: python scripts/market-reader/daily_breadth.py
-      - name: Check the intraday quote feed separately
-        id: quotes
-        continue-on-error: true
-        run: python scripts/market-reader/refresh_briefing.py
       - name: Publish only independently validated public data
         run: |
           git add src/data/market-today/{briefing,breadth}.json

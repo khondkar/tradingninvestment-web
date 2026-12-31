@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { installReading, readingCard } from '../market-reader/sentiment-reading.mjs'
-import {marketReading,marketSnapshot,quoteDue} from '../../public/stock-market-today/market-sentiment/market-reading.js'
+import {marketReading,marketSnapshot,quoteDue,refreshQuotes,storedMarket,marketFeed,newerMarket} from '../../public/stock-market-today/market-sentiment/market-reading.js'
 import { studyEvidence } from '../market-reader/sentiment-evidence.mjs'
 
 const root=fileURLToPath(new URL('../../', import.meta.url))
@@ -145,6 +145,53 @@ test('half-hour quote refresh respects Eastern boundaries, DST, and a verified e
   assert.equal(quoteDue(early,new Date('2026-12-24T19:02:00Z')),false)
   assert.equal(quoteDue(early,new Date('2027-06-15T13:29:00Z')),false)
   assert.equal(quoteDue(early,new Date('2027-06-15T13:31:00Z')),true)
+  const slot={phase:'Intraday',stamp:'2026-12-31T16:01:29.961Z'}
+  assert.equal(quoteDue(slot,new Date('2026-12-31T16:29:59Z')),false)
+  assert.equal(quoteDue(slot,new Date('2026-12-31T16:30:45Z')),true)
+  assert.equal(quoteDue(slot,new Date('2026-12-31T16:32:00Z')),true)
+  assert.equal(quoteDue({...slot,stamp:'2026-12-31T21:00:02Z'},new Date('2026-12-31T21:01:00Z')),true)
+})
+
+test('the verified backup survives a failed host, a late response or an invalid new batch',async()=>{
+  const saved=JSON.parse(readFileSync(path.join(root,'src/data/market-today/session-quote.json'),'utf8'))
+  const batch=marketSnapshot(saved)
+  const document={id:'market-sentiment',version:1,benchmarkPrices:saved.benchmarks,
+    breadth:{observedAt:saved.stamp,session:saved.phase,advancing:saved.up,declining:saved.down,
+      flat:saved.flat,quoted:saved.n,expected:saved.expected}}
+  assert.deepEqual(storedMarket(document),batch)
+  assert.equal(batch.n,batch.up+batch.flat+batch.down)
+  const prior=marketSnapshot({...saved,stamp:'2026-12-30T21:01:00.000Z',phase:'Close'})
+  const seen=[]
+  const request=async(url,options)=>{
+    assert.equal(options.cache,'no-store')
+    if(url===marketFeed)throw Error('offline')
+    return {ok:true,json:async()=>document}
+  }
+  assert.deepEqual(await refreshQuotes(prior,r=>seen.push(r),request),batch)
+  assert.deepEqual(seen,[batch])
+  const late={...batch,stamp:new Date(Date.parse(saved.stamp)+1800000).toISOString()}
+  assert.equal(await refreshQuotes(late,r=>seen.push(r),request),late)
+  assert.equal(newerMarket({...batch,phase:'Close'},late),false)
+  document.breadth.advancing++
+  assert.equal(await refreshQuotes(prior,r=>seen.push(r),request),prior)
+  assert.deepEqual(seen,[batch])
+})
+
+test('a delayed same-origin copy never overwrites a newer live response',async()=>{
+  const feed=JSON.parse(readFileSync(path.join(root,'src/data/market-today/briefing.json'),'utf8'))
+  const live=marketReading(feed)
+  const earlier=ms=>new Date(Date.parse(live.stamp)-ms).toISOString()
+  const prior={...live,stamp:earlier(3600000),phase:'Intraday'}
+  const seen=[]
+  const request=async url=>{
+    if(url===marketFeed)return {ok:true,json:async()=>feed}
+    await new Promise(resolve=>setTimeout(resolve,5))
+    return {ok:true,json:async()=>({id:'market-sentiment',version:1,benchmarkPrices:live.benchmarks,
+      breadth:{observedAt:earlier(1800000),session:'Intraday',advancing:live.up,flat:live.flat,
+        declining:live.down,quoted:live.n,expected:live.expected}})}
+  }
+  assert.deepEqual(await refreshQuotes(prior,r=>seen.push(r),request),live)
+  assert.deepEqual(seen,[live])
 })
 test('market prices and returns are from a single validated batch',()=>{
   const feed=JSON.parse(readFileSync(path.join(root,'src/data/market-today/briefing.json'),'utf8'))

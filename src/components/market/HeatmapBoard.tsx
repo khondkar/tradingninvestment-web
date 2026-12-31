@@ -12,7 +12,7 @@ import {SectorTools} from './SectorTools'
 import {MarketCoverage} from './MarketCoverage'
 import {Scanner, Rotation} from './HeatScanner'
 import {SinceUpdate} from './SinceUpdate'
-import {compareUpdates, updateClock, type ChangeFilter} from './updateData'
+import {chartMoves, compareUpdates, updateClock, type ChangeFilter} from './updateData'
 import './SectorHealthBoard.css'
 import './MarketOverview.css'
 import './HeatmapBoard.css'
@@ -46,11 +46,12 @@ export default function HeatmapBoard({snapshot}:{snapshot:MarketTodaySnapshot}){
   const official=snapshot.generated_at_et
   const early=snapshot.premarket?.updated_at_et
   const closed=snapshot.market_status==='closed'
-  const comparison=useMemo(()=>d.short?compareUpdates(snapshot,pre):undefined,[snapshot,pre,d.short])
-  const filteredMoves=comparison&&changeFilter?rows.flatMap(r=>{
-    const move=comparison.moves.get(r.ticker)
-    return move&&changeFilter.test(move)?[{...move,change_pct:move.delta}]:[]
-  }):undefined
+  const updates=useMemo(()=>d.short?compareUpdates(snapshot,pre):undefined,[snapshot,pre,d.short])
+  const {list,comparison}=useMemo(()=>chartMoves(
+    !d.short?[]:sector?v.stocks.filter(s=>s.sector===sector):v.stocks,updates
+  ),[d.short,sector,v.stocks,updates])
+  const selection=changeFilter?.sinceUpdate===!!comparison?changeFilter:undefined
+  const filteredMoves=selection?list.filter(selection.test).map(r=>({...r,change_pct:r.delta})):undefined
   const pairs=useMemo(()=>pairStocks(v,early,official).map(list=>list.filter(r=>!sector||r.sector===sector)),[v,early,official,sector])
   const paired=d.short&&pairs.some(list=>list.length)
   const matching=filter>=0&&paired?pairs[filter]:null
@@ -125,7 +126,7 @@ export default function HeatmapBoard({snapshot}:{snapshot:MarketTodaySnapshot}){
             onSelect={()=>setTime(p.key)}>{p.key==='ytd'?'YTD':p.label}</MarketTab>)}
         </div>
         <div className="ov-actions">
-          {d.short&&!!rows.length&&<button type="button" className="hm-jumplink" onClick={()=>{expand(false);jump('since-update')}}>{comparison&&rows.some(r=>comparison.moves.has(r.ticker))?'Since update':'Vs. close'}<span> ↓</span></button>}
+          {d.short&&!!rows.length&&<button type="button" className="hm-jumplink" onClick={()=>{expand(false);jump('since-update')}}>{comparison?'Since update':'Vs. close'}<span> ↓</span></button>}
           {paired&&<button type="button" className="hm-jumplink" onClick={()=>{expand(false);jump('reversals')}}>Reversals<span> ↓</span></button>}
 
           <button type="button" className="hm-jumplink" onClick={()=>scan()}>Scanner<span> ↓</span></button>
@@ -185,11 +186,11 @@ export default function HeatmapBoard({snapshot}:{snapshot:MarketTodaySnapshot}){
       {hover&&<div className="tni-hm-tooltip" role="tooltip" style={{left:Math.max(8,Math.min(hover.x+14,innerWidth-301)),top:Math.max(8,Math.min(hover.y+16,innerHeight-205))}}>{info(hover.r)}</div>}
     </div>
     {!!rows.length&&<>
-      {d.short&&<SinceUpdate key={key} comparison={comparison} observed={d.time} rows={rows} pre={pre} sector={sector} url={url} closed={closed}
+      {d.short&&<SinceUpdate key={key+'-'+d.time+'-'+!!comparison} comparison={comparison} list={list} observed={d.time} rows={rows} pre={pre} sector={sector} url={url} closed={closed}
         select={select} inspect={match=>scan(-1,match)}/>}
       {paired&&<Rotation pairs={pairs} choose={scan} filter={filter} closed={closed} date={stamp(official)} sector={sector} url={url}/>}
-      <Scanner key={key+'-'+filter+'-'+changeFilter?.title} v={{...v,label:d.short?v.label:label}} rows={filteredMoves??(matching?matching.map(r=>d.bySymbol.get(r.ticker)!):rows)}
-        changes={filteredMoves&&comparison?{label:changeFilter!.title,from:updateClock(comparison.start),replay:comparison.replay}:undefined}
+      <Scanner key={key+'-'+filter+'-'+selection?.title} v={{...v,label:d.short?v.label:label}} rows={filteredMoves??(matching?matching.map(r=>d.bySymbol.get(r.ticker)!):rows)}
+        changes={selection?{label:selection.title,from:comparison?updateClock(comparison.start):undefined,replay:!!comparison?.replay}:undefined}
         select={select} filter={matching?filter:-1} clear={resetFilters}/>
       <MarketCoverage snapshot={snapshot}/>
       <details className="hm-publish"><summary>Download and share combined charts</summary>
