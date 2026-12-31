@@ -6,6 +6,7 @@ import os from 'node:os'
 import path from 'node:path'
 import {alignQqq,alignSpy} from '../spy-market.mjs'
 import {closingSnapshot,sessionReport} from '../calculators/closing.mjs'
+import {extendCloses,studyQuote} from '../calculators/study-closes.mjs'
 import {base} from '../calculators/data.mjs'
 
 const read = path => JSON.parse(fs.readFileSync(path,'utf8'))
@@ -52,6 +53,57 @@ test('an adjusted history revision must agree with both raw quote endpoints and 
   assert.throws(()=>run(csv+'2026-01-02,99,99'),/duplicate/)
   for(const bad of ['','0','-1','NaN','Infinity'])
     assert.throws(()=>run(csv.replace(',90',','+bad)),/invalid adjusted/)
+})
+
+test('a newer study can extend matching closes without relabeling old quote details',()=>{
+  const quote={symbol:'QQQM',through:'2026-01-02',rows:[['2025-12-31',100],['2026-01-02',101]],
+    open:100,high:102,low:99,volume:5000,annualAdjusted:{'2025-12-31':99,'2026-01-02':101}}
+  const rows=[...quote.rows,['2026-01-05',104],['2026-01-06',105]]
+  const through='2026-01-06'
+  const q=extendCloses(quote,through,rows)
+  assert.deepEqual(q,{symbol:'QQQM',through,rows,closeOnly:true})
+  assert.equal(quote.rows.length,2)
+  const annual={year:2026,through_date:through,return_pct:5}
+  const method={year:2026,price_return:5,total_return:10,data_through:through}
+  const csv='Date,Close,QQQAdjusted,QQQMAdjusted\n2025-12-31,100,50,90\n2026-01-06,105,55,99'
+  const result=sessionReport('QQQM',q,annual,method,undefined,csv)
+  assert.equal(result.as_of,through)
+  assert.deepEqual([result.price_return_pct,result.total_return_pct,result.start_adjusted],[5,10,90])
+  assert.throws(()=>sessionReport('QQQM',q,{...annual,return_pct:1},method,undefined,csv),/YTD price/)
+  assert.throws(()=>sessionReport('QQQM',q,annual,method,undefined,csv.replace('QQQMAdjusted','Other')),/column/)
+  assert.throws(()=>sessionReport('QQQM',quote,annual,method),/incomplete annual window/)
+  assert.throws(()=>extendCloses(quote,through,rows.slice(0,-1)),/cutoffs differ/)
+  assert.throws(()=>extendCloses(quote,through,rows.slice(2)),/shared closing history/)
+  for(const index of [0,1]) {
+    const bad=structuredClone(rows)
+    bad[index][1]+=1
+    assert.throws(()=>extendCloses(quote,through,bad),/disagrees/)
+  }
+  for(const bad of [['2026-01-02',102],['2026-01-05',0],['2026-01-05',NaN],['2026-01-05',Infinity]]) {
+    assert.throws(()=>extendCloses(quote,through,[...quote.rows,bad,rows.at(-1)]),/invalid daily/)
+  }
+})
+
+test('independent index and fund refreshes use the same verified closes on the chart and in YTD JSON',t=>{
+  const dist=fs.mkdtempSync(path.join(os.tmpdir(),'tni-study-quotes-'))
+  t.after(()=>fs.rmSync(dist,{recursive:true,force:true}))
+  for(const [symbol,key] of Object.entries({'^DJI':'dow','^GSPC':'sp500','^IXIC':'nasdaq',QQQM:'qqqm',SQQQ:'sqqq',SOXL:'soxl'})){
+    const id=symbol.replace('^','').toLowerCase()
+    const quote=read('src/data/article-prices/'+id.toUpperCase()+'.json')
+    const annual=read('src/data/charts/'+key+'AnnualReturns.json').current_year
+    const chart=studyQuote(quote)
+    if(quote.through>=annual.through_date)assert.equal(chart,quote)
+    else assert.equal(chart.closeOnly,true)
+    fs.mkdirSync(path.join(dist,base,id),{recursive:true})
+    const report=closingSnapshot({id,symbol},dist)
+    if(!symbol.startsWith('^') && read('src/data/charts/'+key+'ReturnMethods.json').data.at(-1).is_ytd===false){
+      assert.equal(report,undefined)
+      continue
+    }
+    assert.equal(report.as_of,annual.through_date,symbol)
+    assert.equal(report.end_close,chart.rows.find(([day])=>day===report.as_of)[1],symbol)
+    assert.ok(Math.abs(report.price_return_pct-annual.return_pct)<=.00501,symbol)
+  }
 })
 
 test('published SOXL YTD uses the same adjusted endpoints as its daily study',t=>{

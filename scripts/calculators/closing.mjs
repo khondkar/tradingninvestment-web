@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import {base, origin, read} from './data.mjs'
+import {studyQuote} from './study-closes.mjs'
 
 const charts = {'brk.b':'brkb',gspc:'sp500',dji:'dow',ixic:'nasdaq'}
 const rate = (first,last) => 100*(last/first-1)
@@ -16,7 +17,10 @@ const closeEnough = (actual, expected, tolerance, label) => {
 // study that produced the return, checking its dates and prices independently.
 function studyEndpoints(symbol, csv, start, end) {
   const [header,...lines]=csv.trim().split(/\r?\n/)
-  assert.deepEqual(header.split(',').slice(0,3),['Date','Close','Adj Close'])
+  const fields=header.split(',')
+  assert.deepEqual(fields.slice(0,2),['Date','Close'])
+  const column=fields.indexOf(['QQQM','SQQQ'].includes(symbol)?symbol+'Adjusted':'Adj Close')
+  assert.ok(column>=2,symbol+' missing adjusted close column')
   const rows=lines.map(line=>line.split(','))
   const first=rows.findLast(([day])=>day<end[0].slice(0,4))
   const last=rows.at(-1)
@@ -26,7 +30,7 @@ function studyEndpoints(symbol, csv, start, end) {
     assert.equal(rows.filter(r=>r[0]===day).length,1,symbol+' duplicate study endpoint')
     // The article price archive rounds unadjusted closes to six decimals.
     closeEnough(Number(row[1]),price,.000000501,symbol+' study close on '+day)
-    const adjusted=Number(row[2])
+    const adjusted=Number(row[column])
     assert.ok(Number.isFinite(adjusted) && adjusted>0,symbol+' invalid adjusted close on '+day)
     return adjusted
   })
@@ -88,7 +92,7 @@ export function closingSnapshot(c,dist) {
   const {id,symbol}=c
   const file=path.resolve('src/data/article-prices',id.toUpperCase()+'.json')
   if(!fs.existsSync(file))return
-  const quote=read(file)
+  const quote=studyQuote(read(file))
   const board=['qqq','spy'].includes(id)
   const folder='src/data/charts/'
   const data=board?read('src/pages/sectors/indexdata/'+id+'.json'):
@@ -97,7 +101,8 @@ export function closingSnapshot(c,dist) {
   const rates=board?data:fs.existsSync(fileMethods)?read(fileMethods):null
   const method=(board?rates.methods:rates?.data)?.at(-1)
   const annual=board?{year:method.year,through_date:method.data_through,return_pct:method.price_return}:data.current_year
-  const studyCsv=id==='soxl'?fs.readFileSync('src/data/market/soxl/daily.csv','utf8'):undefined
+  const studyCsv=['soxl','qqqm','sqqq'].includes(id)
+    ?fs.readFileSync('src/data/market/'+id+'/daily.csv','utf8'):undefined
   const report=sessionReport(symbol,quote,annual,method,rates?.real?.at(-1),studyCsv)
   if(board){
     // Preserve the original two columns and date each row, including YTD.
