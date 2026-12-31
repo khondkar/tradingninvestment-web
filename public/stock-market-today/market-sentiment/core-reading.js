@@ -1,4 +1,29 @@
 const et='America/New_York'
+// Only dated public outputs are served here. No account, credentials or model in the browser.
+export const liveCoreFeed='https://raw.githubusercontent.com/khondkar/tradingninvestment-web/tni-core-feed/latest.json'
+
+export function liveCard(reading,now=new Date()){
+  if(!reading||Object.keys(reading).sort().join()!=='core,observedAt,previous,refreshDueAt,session,weekEnding'||
+      !reading.previous||Object.keys(reading.previous).sort().join()!=='core,observedAt'||
+      typeof reading.refreshDueAt!=='string'||typeof reading.weekEnding!=='string')
+    throw Error('Invalid Core feed')
+  const observed=timestamp(reading.observedAt),due=timestamp(reading.refreshDueAt)
+  const day=reading.observedAt.slice(0,10),clock=reading.observedAt.slice(11,16)
+  if([0,6].includes(observed.getUTCDay())||clock<='09:30'||clock>'16:00'||
+      (reading.session==='intraday'&&(clock==='16:00'||!reading.refreshDueAt.startsWith(day)))||
+      (reading.session==='close'&&(!['13:00','16:00'].includes(clock)||reading.refreshDueAt.startsWith(day)))||
+      due<=observed)throw Error('Invalid Core session')
+  return readingCard(reading,now)
+}
+
+export async function fetchCore(signal){
+  const response=await fetch(liveCoreFeed,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',
+    redirect:'error',signal})
+  if(!response.ok)throw Error('Core feed unavailable')
+  const text=await response.text()
+  if(text.length>1024)throw Error('Unexpected Core record size')
+  return JSON.parse(text)
+}
 const label = iso => new Date(iso+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:et})
 const dayAt = date => date.toLocaleDateString('sv-SE',{timeZone:et})
 const timeAt = date => date.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:et})+' ET'

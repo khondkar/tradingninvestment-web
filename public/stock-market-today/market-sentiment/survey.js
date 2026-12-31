@@ -1439,7 +1439,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    const checkClock=()=>{
      const {due}=current.dataset
      if(!due||Date.now()>=Date.parse(due)){
-       $('readingStatus').textContent=current.dataset.session==='close'?'Last verified close · Awaiting review':'Update overdue · Last verified reading'
+       $('readingStatus').textContent='Update overdue · Last verified reading'
        $('readingStatus').dataset.overdue='true'
      }
    }
@@ -1448,29 +1448,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      if(busy||document.hidden||location.protocol==='file:')return
      busy=true
      try{
-       const res=await fetch('/stock-market-today/market-sentiment/market-data.json',{
-         cache:'no-store',signal:AbortSignal.timeout(12000)
-       })
-       if(!res.ok)return
-       const data=await res.json(),o=data.outlook,prior=data.outlookChange
-       if(data.id!=='market-sentiment'||data.version!==1||data.observedAt!==o?.observedAt)return
-       if(!(Date.parse(o.observedAt)>Date.parse(current.dataset.observed)))return
-       const {readingCard,votingPeriod}=await import('./core-reading.js?v=core-12')
-       const next=document.createElement('template')
-       next.innerHTML=readingCard({observedAt:o.observedAt,core:o.estimatedBullMinusBearPoints,
-         weekEnding:o.votingEnds,session:data.readingType,refreshDueAt:data.refreshDueAt,
-         previous:prior&&{observedAt:prior.previousObservedAt,core:prior.previousEstimatePoints}})
-       const updated=next.content.firstElementChild
-       const guide=current.querySelector('details')
-       updated.querySelector('details').open=guide.open
-       const focus=current.contains(document.activeElement)?
-         (document.activeElement===guide.querySelector('summary')?'summary':'.gauge'):null
-       unbind()
-       current.replaceWith(updated)
-       current=updated
-       unbind=enableOutlookPreview(current)
-       if(focus)current.querySelector(focus).focus({preventScroll:true})
-       if($('voting-period'))$('voting-period').textContent=votingPeriod(o.observedAt,o.votingEnds)
+       const {readingCard,votingPeriod,liveCard,fetchCore}=await import('./core-reading.js?v=core-15')
+       const signal=AbortSignal.timeout(10000)
+       const stored=async()=>{
+         const res=await fetch('/stock-market-today/market-sentiment/market-data.json',{cache:'no-store',signal})
+         if(!res.ok)return
+         const data=await res.json(),o=data.outlook,prior=data.outlookChange
+         if(data.id!=='market-sentiment'||data.version!==1||data.observedAt!==o?.observedAt)return
+         return {observedAt:o.observedAt,core:o.estimatedBullMinusBearPoints,
+           weekEnding:o.votingEnds,session:data.readingType,refreshDueAt:data.refreshDueAt,
+           previous:prior&&{observedAt:prior.previousObservedAt,core:prior.previousEstimatePoints}}
+       }
+       // One missing or invalid source cannot erase a verified estimate from the other.
+       const apply=(record,render)=>{
+         if(!record||!(Date.parse(record.observedAt)>Date.parse(current.dataset.observed)))return  
+         const next=document.createElement('template')  
+         next.innerHTML=render(record)  
+         const updated=next.content.firstElementChild  
+         const guide=current.querySelector('details')  
+         updated.querySelector('details').open=guide.open  
+         const focus=current.contains(document.activeElement)?  
+           (document.activeElement===guide.querySelector('summary')?'summary':'.gauge'):null  
+         unbind()  
+         current.replaceWith(updated)  
+         current=updated  
+         unbind=enableOutlookPreview(current)  
+         if(focus)current.querySelector(focus).focus({preventScroll:true})  
+         if($('voting-period'))$('voting-period').textContent=votingPeriod(record.observedAt,record.weekEnding)
+       }
+       await Promise.allSettled([stored().then(r=>apply(r,readingCard)),fetchCore(signal).then(r=>apply(r,liveCard))])
+       checkClock()
      }catch{
        // An invalid payload must never replace a dated, validated observation.
        checkClock()

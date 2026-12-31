@@ -27,7 +27,7 @@ const benchmarkPrices=list(optional(record({symbol:text,price:number,previousClo
 const fields={
   'market-sentiment':{
     outlook:record({observedAt:instant,votingEnds:date,estimatedBullMinusBearPoints:number}),
-    breadth,benchmarkPrices,liveMarketFeed:link,edition:record({breadth,benchmarkPrices}),
+    breadth,benchmarkPrices,liveMarketFeed:link,liveCoreFeed:link,edition:record({breadth,benchmarkPrices}),
     refreshDueAt:optional(instant),
     outlookChange:optional(record({previousObservedAt:instant,previousEstimatePoints:number,changePoints:number})),
     surveyValidation:record({target:text,method:text,limitations:text,archive:sample,followUp:sample}),

@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
-import { readingCard } from '../../public/stock-market-today/market-sentiment/core-reading.js'
+import { readingCard, liveCoreFeed } from '../../public/stock-market-today/market-sentiment/core-reading.js'
 import {marketReading,marketSnapshot,marketFeed} from '../../public/stock-market-today/market-sentiment/market-reading.js'
 import { marketSchema } from './market-schema.mjs'
 
@@ -120,10 +120,10 @@ export async function writeAgentData(dist){
   const stocks=q.constituents.map(take).sort((a,b)=>b.changePercent-a.changePercent)
   const records={
     [sentiment]:{...current,observedAt:current.outlook.observedAt,
-      breadth:{...breadthOf(quotes),expected:quotes.expected},benchmarkPrices:quotes.benchmarks,liveMarketFeed:marketFeed,
+      breadth:{...breadthOf(quotes),expected:quotes.expected},benchmarkPrices:quotes.benchmarks,liveMarketFeed:marketFeed,liveCoreFeed,
       edition:{breadth:score.breadth,benchmarkPrices:score.benchmarkPrices},
       source:'TradingNInvestment estimate. AAII survey archive and separately defined market-direction study.',
-      usage:'Core is the last reviewed survey spread estimate. Cite Core and breadth times separately. For half-hour price updates read liveMarketFeed. The closing edition is in sentiment-summary.json. ETF prices are USD and VIX is in points. No validated live forecasting record.'},
+      usage:'Read liveCoreFeed for a newer verified estimate (core in percentage points, observedAt in Eastern time). If refreshDueAt has passed, label the reading overdue. This document is a saved fallback. Cite Core and breadth times separately. For prices read liveMarketFeed. The closing edition is in sentiment-summary.json. ETF prices are USD and VIX is in points. No validated live forecasting record.'},
     [home]:{...market,units:pct,advancing:q.breadth.advancing,declining:q.breadth.declining,unchanged:q.breadth.unchanged,
       topGainers:stocks.filter(s=>s.changePercent>0).slice(0,10),topDecliners:stocks.filter(s=>s.changePercent<0).slice(-10).reverse(),
       premarket:q.premarket?{observedAt:q.premarket.updated_at_et,previousSession:q.premarket.previous_session,
@@ -168,7 +168,8 @@ export async function writeAgentData(dist){
     const file=path.join(dir(route),'index.html')
     const raw=fs.readFileSync(file,'utf8')
     assert.ok(raw.match(/<link\s+rel="canonical"\s+href="([^"]+)"/)?.[1]===url && /<h1[ >]/.test(raw),title+' requires canonical HTML')
-    const links='<link rel="alternate" type="application/json" title="Dated market data" href="'+endpoint+'"><link rel="describedby" type="application/json" href="'+indexUrl+'">'
+    const links='<link rel="alternate" type="application/json" title="Dated market data" href="'+endpoint+'"><link rel="describedby" type="application/json" href="'+indexUrl+'">'+
+      (route===sentiment?'<link rel="alternate" type="application/json" title="Latest verified TNI Core estimate" href="'+liveCoreFeed+'">':'')
     if(!raw.includes(links))fs.writeFileSync(file,raw.replace('</head>',links+'</head>'))
     fs.writeFileSync(path.join(dir(route),'market-data.json'),json({version:1,id,url,title,index:indexUrl,schema,...record}))
     pages.push({id,title,url,data:endpoint,observedAt:record.observedAt})
