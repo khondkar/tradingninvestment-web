@@ -1448,11 +1448,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      if(busy||document.hidden||location.protocol==='file:')return
      busy=true
      try{
-       const res=await fetch('/stock-market-today/market-sentiment/sentiment-summary.json',{
+       const res=await fetch('/stock-market-today/market-sentiment/market-data.json',{
          cache:'no-store',signal:AbortSignal.timeout(12000)
        })
        if(!res.ok)return
        const data=await res.json(),o=data.outlook,prior=data.outlookChange
+       if(data.id!=='market-sentiment'||data.version!==1||data.observedAt!==o?.observedAt)return
        if(!(Date.parse(o.observedAt)>Date.parse(current.dataset.observed)))return
        const {readingCard,votingPeriod}=await import('./core-reading.js?v=core-12')
        const next=document.createElement('template')

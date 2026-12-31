@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
+import { readingCard } from '../../public/stock-market-today/market-sentiment/core-reading.js'
 import {marketReading,marketSnapshot,marketFeed} from '../../public/stock-market-today/market-sentiment/market-reading.js'
 import { marketSchema } from './market-schema.mjs'
 
@@ -15,6 +16,24 @@ const json=value=>JSON.stringify(value,(key,v)=>{
   if(typeof v==='number'&&!Number.isFinite(v))throw Error('Non-finite '+key)
   return v
 })+'\n'
+
+// The closing edition remains independently citable. Only a newer, reviewed
+// public observation can replace its outlook in the current market feed.
+export function reviewedOutlook(edition,reading,now=new Date()){
+  if(!reading)return edition
+  assert.deepEqual(Object.keys(reading).sort(),['core','observedAt','refreshDueAt','session','weekEnding'])
+  const {observedAt,core,weekEnding,session,refreshDueAt}=reading
+  const previous={observedAt:edition.outlook.observedAt,core:edition.outlook.estimatedBullMinusBearPoints}
+  if(Date.parse(observedAt)<=Date.parse(previous.observedAt))return edition
+  assert.equal(session,'intraday')
+  assert.ok(typeof refreshDueAt==='string'&&refreshDueAt.slice(0,10)===observedAt.slice(0,10),'Invalid intraday deadline')
+  // Apply the same timestamp, survey week and score checks as the dial.
+  readingCard({observedAt,core,weekEnding,session,refreshDueAt,previous},now)
+  return {...edition,readingType:session,refreshDueAt,
+    outlook:{observedAt,votingEnds:weekEnding,estimatedBullMinusBearPoints:core},
+    outlookChange:{previousObservedAt:previous.observedAt,previousEstimatePoints:previous.core,
+      changePoints:Number((core-previous.core).toFixed(2))}}
+}
 
 export function validateQuotes(q){
   const rows=q.constituents
@@ -77,6 +96,7 @@ export async function writeAgentData(dist){
   const dir=route=>path.join(dist,route)
   const home='/stock-market-today/',sentiment=home+'market-sentiment/'
   const score=read(path.join(dir(sentiment),'sentiment-summary.json'))
+  const current=reviewedOutlook(score,data('core-intraday'))
   const {advancing,declining,unchanged,total}=q.breadth
   const edition=marketSnapshot(data('core-market'))
   const latest=marketReading(q)
@@ -99,11 +119,11 @@ export async function writeAgentData(dist){
       changePercent:change_pct,quoteDate:price_timestamp?.slice(0,10)??null,quoteTime:quoteTime(price_timestamp)})
   const stocks=q.constituents.map(take).sort((a,b)=>b.changePercent-a.changePercent)
   const records={
-    [sentiment]:{...score,observedAt:score.outlook.observedAt,
+    [sentiment]:{...current,observedAt:current.outlook.observedAt,
       breadth:{...breadthOf(quotes),expected:quotes.expected},benchmarkPrices:quotes.benchmarks,liveMarketFeed:marketFeed,
       edition:{breadth:score.breadth,benchmarkPrices:score.benchmarkPrices},
       source:'TradingNInvestment estimate. AAII survey archive and separately defined market-direction study.',
-      usage:'The model estimates a survey spread. Cite Core and breadth times separately. For half-hour updates read liveMarketFeed. Edition prices are the archived close. ETF prices are USD and VIX is in points. No validated live forecasting record.'},
+      usage:'Core is the last reviewed survey spread estimate. Cite Core and breadth times separately. For half-hour price updates read liveMarketFeed. The closing edition is in sentiment-summary.json. ETF prices are USD and VIX is in points. No validated live forecasting record.'},
     [home]:{...market,units:pct,advancing:q.breadth.advancing,declining:q.breadth.declining,unchanged:q.breadth.unchanged,
       topGainers:stocks.filter(s=>s.changePercent>0).slice(0,10),topDecliners:stocks.filter(s=>s.changePercent<0).slice(-10).reverse(),
       premarket:q.premarket?{observedAt:q.premarket.updated_at_et,previousSession:q.premarket.previous_session,
