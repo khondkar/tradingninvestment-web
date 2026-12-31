@@ -46,7 +46,9 @@ def validated_feed(feed, prior, now, session, previous):
         require(stamp >= session.market_close and feed['market_status'] == 'closed',
                 'Waiting for closing quotes')
     else:
-        require(now - stamp < timedelta(minutes=45), 'Old intraday feed')
+        eastern = now.astimezone(ET)
+        slot = eastern.replace(minute=(eastern.minute // 30) * 30, second=0, microsecond=0)
+        require(feed['market_status'] == 'open' and stamp >= slot, 'Waiting for current half-hour quotes')
     require(stamp >= datetime.fromisoformat(prior['generated_at_et']), 'Out-of-order update')
     rows, sectors = feed['constituents'], feed['sectors']
     expected = feed['coverage']['expected']
@@ -95,7 +97,8 @@ def refresh(now):
     prior = json.loads(path.read_text(encoding='utf-8'))
     with urlopen(FEED, timeout=40) as r:
         feed = json.load(r)
-    update = validated_feed(feed, prior, now, days.iloc[-1], days.index[-2].date().isoformat())
+    # The provider may finish a batch during the request.
+    update = validated_feed(feed, prior, datetime.now(ET), days.iloc[-1], days.index[-2].date().isoformat())
     if update != prior:
         save(path, update)
         print('Refreshed', update['generated_at_et'], update['coverage'])

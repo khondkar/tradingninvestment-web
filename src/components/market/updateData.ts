@@ -2,8 +2,9 @@ import type {MarketTodaySnapshot} from '../../hooks/useMarketTodaySnapshot'
 import type {Stock} from './overviewData'
 import {direction} from './sectorData'
 
-export type QuoteMove = Stock & {prior:number; delta:number; fromBar:string; toBar:string}
-export type ChangeFilter = {title:string; test:(r:QuoteMove)=>boolean}
+export type ChartMove = Stock & {prior:number; delta:number}
+export type QuoteMove = ChartMove & {fromBar:string; toBar:string}
+export type ChangeFilter = {title:string; sinceUpdate:boolean; test:(r:ChartMove)=>boolean}
 
 export function updateClock(iso:string){
   return new Date(iso).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})
@@ -47,5 +48,14 @@ export function compareUpdates(snapshot:MarketTodaySnapshot,pre:boolean){
   return {moves,start,end,stale,replay:!!ref.replay}
 }
 export type Comparison=NonNullable<ReturnType<typeof compareUpdates>>
-export const drift=(sign:'up'|'flat'|'down',sector?:string)=>(r:QuoteMove)=>
+
+// Choose one baseline for the whole selection. Never mix intraday changes
+// with daily returns, or manufacture a timestamp for a prior close.
+export function chartMoves(stocks:Stock[],comparison?:Comparison){
+  const matched=comparison?stocks.flatMap(r=>comparison.moves.get(r.ticker)??[]):[]
+  if(matched.length)return {comparison,list:matched}
+  const list=stocks.map(r=>({...r,prior:r.previous_close,delta:r.change_pct}))
+  return {comparison:undefined,list}
+}
+export const drift=(sign:'up'|'flat'|'down',sector?:string)=>(r:ChartMove)=>
   (!sector||sector===r.sector)&&direction(r.delta)===sign

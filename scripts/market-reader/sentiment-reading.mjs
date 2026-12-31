@@ -24,6 +24,7 @@ export function installReading(root,dist,now=new Date()){
   if(Date.parse(reading.observedAt)>+now)throw Error('Future Core estimate')
   const displayAt=snapshot?new Date(market.stamp):now
   const next=html.replace(marker,()=>`<!-- reading:start -->${readingCard(reading,displayAt)}${reviewNote(review)}<!-- reading:end -->`)
+    .replace('market-reading.js?v=breadth-5','market-reading.js?v=breadth-6')
     .replace(daily,()=>`<!-- market:start -->${marketPanel(market)}<!-- market:end -->`)
     .replace(/<p id="voting-period">.*?<\/p>/,()=>`<p id="voting-period">${votingPeriod(reading.observedAt,reading.weekEnding)}</p>`)
   // Use the most recent data in this document, never the invocation time of a rebuild.

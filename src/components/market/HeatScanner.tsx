@@ -72,7 +72,7 @@ export function Rotation({pairs,filter,choose,closed,date,url,sector}:{
 
 type Scope='All'|'Up'|'Down'|'Flat'
 export function Scanner({v,rows,select,filter,clear,changes}:{
-  changes?:{label:string;from:string;replay:boolean}
+  changes?:{label:string;from?:string;replay:boolean}
   v:MarketView;rows:HeatRow[];select:Pick;filter:number;clear:()=>void
 }){
   const [query,search]=useState('')
@@ -102,17 +102,17 @@ export function Scanner({v,rows,select,filter,clear,changes}:{
       <div className="sh-periods" role="group" aria-label="Filter by direction">
         {(['All','Up','Down','Flat'] as const).map(s=><MarketTab key={s} active={scope===s} onSelect={()=>{side(s);order({key:'move',asc:s==='Down'});count(10)}}>{s}</MarketTab>)}
       </div>
-        <span aria-live="polite">{visible.length} stocks · {changes?(changes.replay?'Replay · ':'')+'Since '+changes.from+' ET':v.label==='Regular session'?'Daily':v.label}</span>
+        <span aria-live="polite">{visible.length} stocks · {changes?.from?(changes.replay?'Replay · ':'')+'Since '+changes.from+' ET':changes?v.label+' vs. previous close':v.label==='Regular session'?'Daily':v.label}</span>
     </div>
     {filter!==-1&&<button type="button" className="hm-tag" onClick={clear}>{flowLabels[filter]} ×</button>}
     {changes&&<button type="button" className="hm-tag" onClick={clear}>{changes.label} ×</button>}
-    <div className="hm-col">{col('name','Stock')}<span>Sector</span>{changes?<>
+    <div className="hm-col">{col('name','Stock')}<span>Sector</span>{changes?.from?<>
       {col(v.pre?'early':'day',v.pre?preLabel:dayLabel)}{col('move','Since update')}
     </>:<>{col(long?'day':v.pre?'move':'early',long?dayLabel:preLabel)}
       {col(long?'move':v.pre?'day':'move',long?(v.label==='Year to date'?'YTD':v.label==='Month to date'?'MTD':v.label):dayLabel)}</>}</div>
     {visible.slice(0,limit).map(r=><button key={r.ticker} type="button" className="hm-stock" onClick={()=>select(r)}>
       <span><strong>{r.ticker}</strong><small>{r.company}</small></span><span>{brief(r.sector)}</span>
-      {amount(value(r,long||(changes&&!v.pre)?'day':'early'))}{amount(value(r,long||changes?'move':'day'))}
+      {amount(value(r,long||(changes?.from&&!v.pre)?'day':'early'))}{amount(value(r,long||changes?.from?'move':'day'))}
     </button>)}
     {!visible.length&&<p className="hm-empty">No matching stocks. Try another filter or ticker.</p>}
     <div className="hm-more">
@@ -120,6 +120,6 @@ export function Scanner({v,rows,select,filter,clear,changes}:{
         limit>10?<button type="button" onClick={()=>{count(10);document.getElementById('scanner')?.scrollIntoView()}}>Show fewer ↑</button>:<span/>}
       <button type="button" onClick={()=>document.getElementById('heatmap-view')?.scrollIntoView()}>Back to heatmap ↑</button>
     </div>
-    <small>{changes?'Up, down and flat apply to the change since the last update. Select a stock for both prices.':'Rows use the selected period and sector. A dash means no matching quote.'}</small>
+    <small>{changes?.from?'Up, down and flat apply to the change since the last update. Select a stock for both prices.':changes?'Changes use the previous close. Select a stock for both prices.':'Rows use the selected period and sector. A dash means no matching quote.'}</small>
   </section>
 }

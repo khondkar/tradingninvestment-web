@@ -63,7 +63,41 @@ export function quoteDue(previous,now=new Date()){
   if(!weekday||weekday===6||hhmm<930||hhmm>=1700)return false
   if(previous.phase==='Close'&&localDay(new Date(previous.stamp))===day)return false
   const slot=Math.floor(+now/1800000)*1800000
-  return Date.parse(previous.stamp)<slot&&+now-slot>=45000
+  return (Date.parse(previous.stamp)<slot||hhmm>=1600)&&+now-slot>=45000
+}
+
+// The public same-origin copy remains available when the live quote host is
+// cold or blocked. Its market clock is independent of the reviewed outlook.
+export function storedMarket(data,now=new Date()){
+  const b=data.breadth
+  if(data.id!=='market-sentiment'||data.version!==1)throw Error('Unexpected market document')
+  return marketSnapshot({stamp:b.observedAt,phase:b.session,up:b.advancing,flat:b.flat,
+    down:b.declining,n:b.quoted,expected:b.expected,benchmarks:data.benchmarkPrices},now)
+}
+
+export function newerMarket(prior,next){
+  return next.stamp>prior.stamp&&!(prior.phase==='Close'&&next.phase!=='Close'&&prior.date===next.date)
+}
+
+export async function refreshQuotes(prior,apply,request=fetch){
+  let latest=prior
+  const check=async(url,parse)=>{
+    const controller=new AbortController()
+    const timer=setTimeout(()=>controller.abort(),18000)
+    try{
+      const response=await request(url,{cache:'no-store',signal:controller.signal})
+      if(!response.ok)return
+      const next=parse(await response.json())
+      if(newerMarket(latest,next)){
+        apply(next)
+        latest=next
+      }
+    }finally{clearTimeout(timer)}
+  }
+  // Render each improvement immediately, even if the other request times out.
+  await Promise.allSettled([check('/stock-market-today/market-sentiment/market-data.json',storedMarket),
+    check(marketFeed,marketReading)])
+  return latest
 }
 
 function breadthSummary({up,flat,down,n,net,date,time,stamp}){
@@ -100,22 +134,21 @@ if(typeof document!=='undefined'){
     if(!force&&!quoteDue(prior))return
     busy=true
     try{
-      const response=await fetch(marketFeed,{cache:'no-store',signal:AbortSignal.timeout(18000)})
-      if(!response.ok)return
-      const reading=marketReading(await response.json())
-      if(reading.stamp>prior.stamp&&!(prior.phase==='Close'&&reading.phase!=='Close'&&prior.date===reading.date)){
+      const latest=await refreshQuotes(prior,reading=>{
         const summary=card.querySelector('.breadth-summary')
         const next=document.createElement('template')
         next.innerHTML=marketPanel(reading)
         // Keep the user's expanded state, keyboard focus and chart export buttons.
         if(summary)summary.replaceChildren(...next.content.querySelector('summary').childNodes)
-        panel.replaceWith(next.content.querySelector('.market-panel'))
-      }
-    }catch{
-      // Keep the dated, verified reading if quotes are missing or incomplete.
+        card.querySelector('[data-reading]').replaceWith(next.content.querySelector('.market-panel'))
+      })
+      const time=card.querySelector('.breadth-head time')
+      if(time)time.textContent=latest.date+' · '+latest.time+(quoteDue(latest)?' · Awaiting new quotes':'')
     }finally{busy=false}
   }
   refresh(true)
   document.addEventListener('visibilitychange',()=>refresh(true))
+  window.addEventListener('online',()=>refresh(true))
+  window.addEventListener('pageshow',e=>{if(e.persisted)refresh(true)})
   setInterval(refresh,60000)
 }
