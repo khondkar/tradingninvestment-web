@@ -8,7 +8,22 @@ import { installReading, readingCard } from '../market-reader/sentiment-reading.
 import {marketReading,marketSnapshot,quoteDue,refreshQuotes,storedMarket,marketFeed,newerMarket} from '../../public/stock-market-today/market-sentiment/market-reading.js'
 import { studyEvidence } from '../market-reader/sentiment-evidence.mjs'
 import { reviewedOutlook } from '../market-reader/agent-data.mjs'
-import {liveCard,liveCoreFeed} from '../../public/stock-market-today/market-sentiment/core-reading.js'
+import {liveCard,liveCoreFeed,backupCoreFeed,fetchCore} from '../../public/stock-market-today/market-sentiment/core-reading.js'
+
+test('Core uses the read-only market API with a separate public fallback',async t=>{
+  const seen=[]
+  t.mock.method(globalThis,'fetch',async (url,opts)=>{
+    assert.equal(opts.credentials,'omit')
+    assert.equal(opts.redirect,'error')
+    seen.push(url)
+    return new Response('{}',{status:url===liveCoreFeed?503:200})
+  })
+  await assert.rejects(fetchCore(),/unavailable/)
+  assert.deepEqual(await fetchCore(undefined,backupCoreFeed),{})
+  await assert.rejects(fetchCore(undefined,'https://example.com'),/Unknown/)
+  assert.deepEqual(seen,['https://quant-ai-agent.onrender.com/market/core',
+    'https://raw.githubusercontent.com/khondkar/tradingninvestment-web/tni-core-feed/latest.json'])
+})
 
 test('live estimates accept a new observation at the same value and expire without changing its time',()=>{
   const base={core:1.25,observedAt:'2026-12-31T13:10:00-05:00',session:'intraday',
