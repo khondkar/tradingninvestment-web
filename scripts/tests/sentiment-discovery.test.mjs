@@ -8,6 +8,25 @@ import { installReading, readingCard } from '../market-reader/sentiment-reading.
 import {marketReading,marketSnapshot,quoteDue,refreshQuotes,storedMarket,marketFeed,newerMarket} from '../../public/stock-market-today/market-sentiment/market-reading.js'
 import { studyEvidence } from '../market-reader/sentiment-evidence.mjs'
 import { reviewedOutlook } from '../market-reader/agent-data.mjs'
+import {liveCard,liveCoreFeed} from '../../public/stock-market-today/market-sentiment/core-reading.js'
+
+test('live estimates accept a new observation at the same value and expire without changing its time',()=>{
+  const base={core:1.25,observedAt:'2026-12-31T13:10:00-05:00',session:'intraday',
+    refreshDueAt:'2026-12-31T14:15:00-05:00',weekEnding:'2027-01-06',
+    previous:{core:1.25,observedAt:'2026-12-31T12:40:00-05:00'}}
+  const now=new Date('2026-12-31T13:40:00-05:00')
+  assert.equal(new URL(liveCoreFeed).protocol,'https:')
+  assert.match(liveCard(base,now),/Unchanged/)
+  assert.match(liveCard(base,new Date(base.refreshDueAt)),/Update overdue/)
+  for(const invalid of [{extra:true},{previous:null},{previous:{...base.previous,extra:true}},
+    {refreshDueAt:null},{session:'close'},{core:'1'},{core:100.1},
+    {observedAt:'2026-12-31T13:45:00-05:00'},{weekEnding:'2026-12-30'},
+    {observedAt:base.previous.observedAt}])assert.throws(()=>liveCard({...base,...invalid},now))
+  const early={core:0,observedAt:'2026-12-24T13:00:00-05:00',session:'close',
+    refreshDueAt:'2026-12-28T10:15:00-05:00',weekEnding:'2026-12-30',
+    previous:{core:-1,observedAt:'2026-12-24T12:45:00-05:00'}}
+  assert.match(liveCard(early,new Date('2026-12-24T13:35:00-05:00')),/Closing estimate/)
+})
 
 test('a reviewed intraday reading compares only with the published close and expires on the next edition',()=>{
   const close={readingType:'close',outlook:{observedAt:'2026-12-30T16:00:00-05:00',
