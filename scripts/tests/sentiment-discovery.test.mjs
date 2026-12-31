@@ -7,6 +7,27 @@ import path from 'node:path'
 import { installReading, readingCard } from '../market-reader/sentiment-reading.mjs'
 import {marketReading,marketSnapshot,quoteDue,refreshQuotes,storedMarket,marketFeed,newerMarket} from '../../public/stock-market-today/market-sentiment/market-reading.js'
 import { studyEvidence } from '../market-reader/sentiment-evidence.mjs'
+import { reviewedOutlook } from '../market-reader/agent-data.mjs'
+
+test('a reviewed intraday reading compares only with the published close and expires on the next edition',()=>{
+  const close={readingType:'close',outlook:{observedAt:'2026-12-30T16:00:00-05:00',
+    estimatedBullMinusBearPoints:3.28,votingEnds:'2026-12-30'}}
+  const reading={observedAt:'2026-12-31T12:15:00-05:00',core:-0.89,session:'intraday',
+    weekEnding:'2027-01-06',refreshDueAt:'2026-12-31T13:15:00-05:00'}
+  const now=new Date('2026-12-31T12:45:00-05:00')
+  const current=reviewedOutlook(close,reading,now)
+  assert.equal(close.outlook.estimatedBullMinusBearPoints,3.28)
+  assert.equal(current.readingType,'intraday')
+  assert.equal(current.refreshDueAt,reading.refreshDueAt)
+  assert.deepEqual(current.outlook,{observedAt:reading.observedAt,estimatedBullMinusBearPoints:-0.89,votingEnds:'2027-01-06'})
+  assert.deepEqual(current.outlookChange,{previousObservedAt:close.outlook.observedAt,previousEstimatePoints:3.28,changePoints:-4.17})
+  const next={outlook:{observedAt:'2026-12-31T16:00:00-05:00',estimatedBullMinusBearPoints:1}}
+  assert.equal(reviewedOutlook(next,reading,new Date(next.outlook.observedAt)),next)
+  assert.equal(reviewedOutlook(close,null,now),close)
+  for(const invalid of [{previous:{}},{core:101},{session:'close'},{weekEnding:'2026-12-30'},
+    {observedAt:'2026-12-31T13:00:00-05:00'},{refreshDueAt:null},{refreshDueAt:reading.observedAt}])
+    assert.throws(()=>reviewedOutlook(close,{...reading,...invalid},now))
+})
 
 const root=fileURLToPath(new URL('../../', import.meta.url))
 const route='stock-market-today/market-sentiment'
