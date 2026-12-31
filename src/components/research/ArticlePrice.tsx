@@ -2,7 +2,7 @@ import {hasStudy} from '../../pages/sectors/study/registry'
 import {isSectorFund} from '../../research/sectorSymbol'
 import ChartEmbedAction from './ChartEmbedAction'
 import { useId, useMemo, useState, type PointerEvent, type ReactNode } from 'react'
-import { savedQuote, type QuoteSeries } from '../../research/annual-returns/quoteSeries'
+import { savedQuote, type ChartSeries } from '../../research/annual-returns/quoteSeries'
 import { priceWindows, type WindowName } from '../../research/annual-returns/quoteWindows'
 import css from './ArticlePrice.css?raw'
 
@@ -17,9 +17,10 @@ const label:Record<string,string>={'^IXIC':'Nasdaq Composite','^GSPC':'S&P 500',
 type QuoteExtras = { throughDate?:string; source?: { url: string; label: string }; footer?: (from:string,through:string)=>ReactNode }
 
 export default function ArticlePrice({throughDate,source,footer,symbol,series=savedQuote(symbol),children,detailed=false,showAll=false}:QuoteExtras & {
-  symbol:string,series?:QuoteSeries,children?:ReactNode,showAll?:boolean,detailed?:boolean
+  symbol:string,series?:ChartSeries,children?:ReactNode,showAll?:boolean,detailed?:boolean
 }){
   if(series && throughDate && series.through!==throughDate){
+    if(series.closeOnly)return null
     const bar=series.recentBars?.[throughDate]
     const rows=series.rows.filter(([day])=>day<=throughDate)
     if(!bar||rows.at(-1)?.[0]!==throughDate||!priceWindows(rows).length)return null
@@ -29,8 +30,8 @@ export default function ArticlePrice({throughDate,source,footer,symbol,series=sa
   return series?<PricePanel source={source} footer={footer} series={series} detailed={detailed} showAll={showAll}>{children}</PricePanel>:null
 }
 
-function PricePanel({source,footer,series,children,showAll,detailed}:QuoteExtras & {detailed:boolean,series:QuoteSeries,children?:ReactNode,showAll:boolean}){
-  const {rows,open,high,low,volume,through,symbol}=series
+function PricePanel({source,footer,series,children,showAll,detailed}:QuoteExtras & {detailed:boolean,series:ChartSeries,children?:ReactNode,showAll:boolean}){
+  const {rows,through,symbol}=series
   const [range,setRange]=useState<WindowName|'All'|'1D'>(showAll?'All':'1M')
   const [showStats,toggleStats]=useState(false)
   const statsId=useId()
@@ -111,9 +112,11 @@ function PricePanel({source,footer,series,children,showAll,detailed}:QuoteExtras
       </div>
       <dl id={statsId} className="ap-stats" data-expanded={showStats}>
         <div><dt>Previous close</dt><dd>{value(previous)}</dd></div>
-        <div><dt>Open</dt><dd>{value(open)}</dd></div>
-        <div><dt>Day range</dt><dd>{value(low)} – {value(high)}</dd></div>
-        {!symbol.startsWith('^')&&<div><dt>Volume{!source&&!detailed&&!isSectorFund(symbol)&&' (Yahoo)'}</dt><dd>{volume.toLocaleString('en-US')}</dd></div>}
+        {series.closeOnly?<div><dt>Session data</dt><dd>Close only</dd></div>:<>
+          <div><dt>Open</dt><dd>{value(series.open)}</dd></div>
+          <div><dt>Day range</dt><dd>{value(series.low)} – {value(series.high)}</dd></div>
+          {!symbol.startsWith('^')&&<div><dt>Volume{!source&&!detailed&&!isSectorFund(symbol)&&' (Yahoo)'}</dt><dd>{series.volume.toLocaleString('en-US')}</dd></div>}
+        </>}
         {children}
       </dl>
     </div>

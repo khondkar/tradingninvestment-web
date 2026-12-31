@@ -1,4 +1,5 @@
 import { stockComparisonPlugin } from './scripts/stock-comparison.mjs'
+import { studyQuote } from './scripts/calculators/study-closes.mjs'
 import { nasdaqData } from './scripts/nasdaq-history.ts'
 import { dowHistory } from './scripts/dow-history.ts'
 import { marketComparison } from './scripts/market-comparison.ts'
@@ -16,6 +17,16 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    {
+      name: 'match-article-study-closes',
+      enforce: 'pre',
+      transform(code, id) {
+        if (!id.endsWith('.json') || !id.includes('/src/data/article-prices/')) return
+        const archive = JSON.parse(code)
+        const quote = studyQuote(archive)
+        if (quote !== archive) return { code: JSON.stringify(quote), map: null }
+      },
+    },
     dowHistory(),
     marketComparison(),
     nasdaqData(),

@@ -3,8 +3,10 @@ export type QuoteSeries = {
   recentBars?: Record<string,number[]>
   symbol:string, through:string, rows:Close[], open:number, high:number, low:number, volume:number
 }
-const loaders=import.meta.glob<QuoteSeries>('../../data/article-prices/*.json',{import:'default'})
-const cache=new Map<string,QuoteSeries>()
+export type ChartSeries = (QuoteSeries & {closeOnly?:false}) |
+  (Pick<QuoteSeries,'symbol'|'through'|'rows'> & {closeOnly:true})
+const loaders=import.meta.glob<ChartSeries>('../../data/article-prices/*.json',{import:'default'})
+const cache=new Map<string,ChartSeries>()
 
 export async function loadQuoteSeries(symbol:string){
   const load=loaders['../../data/article-prices/'+symbol.replace(/^\^/,'')+'.json']
