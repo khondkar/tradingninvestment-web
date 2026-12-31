@@ -1,6 +1,7 @@
 const et='America/New_York'
 // Only dated public outputs are served here. No account, credentials or model in the browser.
-export const liveCoreFeed='https://raw.githubusercontent.com/khondkar/tradingninvestment-web/tni-core-feed/latest.json'
+export const liveCoreFeed='https://quant-ai-agent.onrender.com/market/core'
+export const backupCoreFeed='https://raw.githubusercontent.com/khondkar/tradingninvestment-web/tni-core-feed/latest.json'
 
 export function liveCard(reading,now=new Date()){
   if(!reading||Object.keys(reading).sort().join()!=='core,observedAt,previous,refreshDueAt,session,weekEnding'||
@@ -16,8 +17,9 @@ export function liveCard(reading,now=new Date()){
   return readingCard(reading,now)
 }
 
-export async function fetchCore(signal){
-  const response=await fetch(liveCoreFeed,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',
+export async function fetchCore(signal,url=liveCoreFeed){
+  if(url!==liveCoreFeed&&url!==backupCoreFeed)throw Error('Unknown Core feed')
+  const response=await fetch(url,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',
     redirect:'error',signal})
   if(!response.ok)throw Error('Core feed unavailable')
   const text=await response.text()

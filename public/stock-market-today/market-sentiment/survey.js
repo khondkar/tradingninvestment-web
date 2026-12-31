@@ -1448,7 +1448,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      if(busy||document.hidden||location.protocol==='file:')return
      busy=true
      try{
-       const {readingCard,votingPeriod,liveCard,fetchCore}=await import('./core-reading.js?v=core-15')
+       const {readingCard,votingPeriod,liveCard,fetchCore,backupCoreFeed}=await import('./core-reading.js?v=core-16')
        const signal=AbortSignal.timeout(10000)
        const stored=async()=>{
          const res=await fetch('/stock-market-today/market-sentiment/market-data.json',{cache:'no-store',signal})
@@ -1476,7 +1476,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
          if(focus)current.querySelector(focus).focus({preventScroll:true})  
          if($('voting-period'))$('voting-period').textContent=votingPeriod(record.observedAt,record.weekEnding)
        }
-       await Promise.allSettled([stored().then(r=>apply(r,readingCard)),fetchCore(signal).then(r=>apply(r,liveCard))])
+       await Promise.allSettled([
+         stored().then(r=>apply(r,readingCard)),
+         fetchCore(signal).then(r=>apply(r,liveCard)),
+         fetchCore(signal,backupCoreFeed).then(r=>apply(r,liveCard))
+       ])
        checkClock()
      }catch{
        // An invalid payload must never replace a dated, validated observation.
