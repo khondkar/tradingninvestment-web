@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2026-12-30T18:30:17.480Z",
+  "generated_at_utc": "2026-12-31T03:43:38.667Z",
   "as_of": "2026-12-30",
   "history_start": "2026-11-11",
   "through": "2027-02-03",
@@ -1624,7 +1624,11 @@
           "close": 110.8,
           "change": 1.1872
         },
-        "day5": null
+        "day5": {
+          "date": "2026-12-30",
+          "close": 114.3,
+          "change": 4.3836
+        }
       }
     },
     {
@@ -1638,18 +1642,6 @@
       "actual_eps": null,
       "surprise": null,
       "analysts": 8
-    },
-    {
-      "ticker": "BNY",
-      "company": "BNY Mellon",
-      "sector": "Financials",
-      "report_date": "2027-01-12",
-      "period": "Dec/2026",
-      "timing": "unspecified",
-      "eps_estimate": 2.36,
-      "actual_eps": null,
-      "surprise": null,
-      "analysts": 7
     },
     {
       "ticker": "DAL",
@@ -2797,7 +2789,7 @@
       "sector": "Industrials",
       "report_date": "2027-01-28",
       "period": "Dec/2026",
-      "timing": "unspecified",
+      "timing": "post-market",
       "eps_estimate": 0.53,
       "actual_eps": null,
       "surprise": null,
