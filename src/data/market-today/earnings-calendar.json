@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2026-12-31T18:51:04.742Z",
+  "generated_at_utc": "2027-01-01T03:50:26.794Z",
   "as_of": "2026-12-31",
   "history_start": "2026-11-11",
   "through": "2027-02-04",
@@ -2130,10 +2130,10 @@
       "report_date": "2027-01-26",
       "period": "Dec/2026",
       "timing": "post-market",
-      "eps_estimate": 4.92,
+      "eps_estimate": 4.91,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 7
+      "analysts": 6
     },
     {
       "ticker": "FFIV",
@@ -2202,10 +2202,10 @@
       "report_date": "2027-01-26",
       "period": "Dec/2026",
       "timing": "pre-market",
-      "eps_estimate": 2.41,
+      "eps_estimate": 2.32,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 7
+      "analysts": 6
     },
     {
       "ticker": "KMB",
@@ -2314,18 +2314,6 @@
       "actual_eps": null,
       "surprise": null,
       "analysts": 4
-    },
-    {
-      "ticker": "SYF",
-      "company": "Synchrony Financial",
-      "sector": "Financials",
-      "report_date": "2027-01-26",
-      "period": "Dec/2026",
-      "timing": "unspecified",
-      "eps_estimate": 1.95,
-      "actual_eps": null,
-      "surprise": null,
-      "analysts": 7
     },
     {
       "ticker": "SYY",
@@ -2897,11 +2885,23 @@
       "sector": "Consumer Staples",
       "report_date": "2027-01-28",
       "period": "Nov/2026",
-      "timing": "unspecified",
+      "timing": "pre-market",
       "eps_estimate": 0.77,
       "actual_eps": null,
       "surprise": null,
       "analysts": 6
+    },
+    {
+      "ticker": "MRSH",
+      "company": "Marsh McLennan",
+      "sector": "Financials",
+      "report_date": "2027-01-28",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 2.19,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 10
     },
     {
       "ticker": "PHM",
@@ -2934,7 +2934,7 @@
       "report_date": "2027-01-28",
       "period": "Dec/2026",
       "timing": "pre-market",
-      "eps_estimate": 18.06,
+      "eps_estimate": 16.98,
       "actual_eps": null,
       "surprise": null,
       "analysts": 6
@@ -3042,7 +3042,7 @@
       "report_date": "2027-01-29",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 5.41,
+      "eps_estimate": 5.42,
       "actual_eps": null,
       "surprise": null,
       "analysts": 7
