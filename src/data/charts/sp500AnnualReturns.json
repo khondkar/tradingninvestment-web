@@ -10,15 +10,15 @@
     "current_year": "The current calendar year is shown as YTD and is excluded from completed-year summary statistics."
   },
   "summary": {
-    "completed_years_analyzed": 98,
+    "completed_years_analyzed": 99,
     "start_year": 1928,
-    "end_year": 2025,
-    "positive_years": 67,
+    "end_year": 2026,
+    "positive_years": 68,
     "negative_years": 31,
-    "positive_year_pct": 68.37,
-    "negative_year_pct": 31.63,
-    "average_annual_return_pct": 8.1,
-    "median_annual_return_pct": 11.59,
+    "positive_year_pct": 68.69,
+    "negative_year_pct": 31.31,
+    "average_annual_return_pct": 8.08,
+    "median_annual_return_pct": 11.39,
     "best_year": {
       "year": 1954,
       "return_pct": 45.02
@@ -28,12 +28,7 @@
       "return_pct": -47.07
     }
   },
-  "current_year": {
-    "year": 2026,
-    "label": "2026 YTD",
-    "return_pct": 7.1,
-    "through_date": "2026-12-30"
-  },
+  "current_year": null,
   "data": [
     {
       "year": 1928,
@@ -622,12 +617,18 @@
       "value": 16.3878,
       "label": "2025",
       "status": "positive"
+    },
+    {
+      "year": 2026,
+      "value": 6.137,
+      "label": "2026",
+      "status": "positive"
     }
   ],
   "latest_close": {
-    "date": "2026-12-30",
-    "close": 7331.44,
-    "previous_date": "2026-12-29",
-    "previous_close": 7393.4
+    "date": "2026-12-31",
+    "close": 7265.61,
+    "previous_date": "2026-12-30",
+    "previous_close": 7331.44
   }
 }
