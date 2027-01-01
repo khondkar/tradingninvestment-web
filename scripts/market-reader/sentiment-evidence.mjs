@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import {bearishStudy} from './bearish-signals.mjs'
 
 const base='https://tradingninvestment.com/stock-market-today/market-sentiment/'
 const windows=[['21d','21 sessions'],['63d','63 sessions'],['126d','126 sessions'],['6m','6 months']]
@@ -86,6 +87,7 @@ export function studyEvidence(dir,html,reading,market,review){
   const total=records.reduce((sum,row)=>sum+row.trials,0)
   const pooled=Object.fromEntries(['tni','aaii','cnnRule','alwaysUp'].map(field=>[field,records.reduce((sum,row)=>sum+row[field],0)]))
   const rate=n=>(100*n/total).toFixed(1)+'%'
+  const bearish=bearishStudy(dir,base,sources.map(name=>rows.find(r=>r[2]===name&&r[3].startsWith('6 months,'))))
   const summary={
     url:base,author:'Kamal Khondkar',publisher:'TradingNInvestment',
     surveyValidation:review??surveyReview(dir),
@@ -105,6 +107,7 @@ export function studyEvidence(dir,html,reading,market,review){
       interpretation:'Always predicting a rise was more accurate than Core in each window. Scores are retrospective and do not measure survey accuracy or establish a forecasting advantage.',
       overall:{trials:total,...pooled,url:base+'?horizon=overall#sentiment-results'},
       method:base+'#match-method',csv:base+'sentiment-results.csv',
+      bearishSignals:bearish.summary,
       windows:records.map(r=>({...r,url:base+'?horizon='+r.key+'#sentiment-results'}))}
   }
   fs.writeFileSync(path.join(dir,'sentiment-summary.json'),JSON.stringify(summary,null,2)+'\n')
@@ -117,7 +120,7 @@ export function studyEvidence(dir,html,reading,market,review){
     days.add(day)
     return `<time data-tni-cutoff datetime="${day}">${day}</time>`
   }
-  return `<!-- evidence:start --><details class="research-item" id="study-data"><summary>Cite this study and get the data</summary>
+  const citation=`<!-- evidence:start --><details class="research-item" id="study-data"><summary>Cite this study and get the data</summary>
     <div class="citation-body">
       <p>Kamal Khondkar, TradingNInvestment. <a href="#sentiment-results">TNI Core vs. the AAII Investor Sentiment Survey and CNN Fear &amp; Greed Index</a>. Weekly reports from February 4, 2021 through March 26, 2026.</p>
       <p>Data in this edition · TNI Core ${cutoff(reading.observedAt)}${reading.previous?' · Previous estimate '+cutoff(reading.previous.observedAt):''} · Market breadth ${cutoff(new Date(market.stamp).toLocaleDateString('sv-SE',{timeZone:'America/New_York'}))}.</p>
@@ -132,4 +135,5 @@ export function studyEvidence(dir,html,reading,market,review){
       <p><a href="sentiment-results.csv" download>Study results (CSV)</a> · <a href="sentiment-summary.json">Edition readings and results (JSON)</a> · <a href="#match-method">Method and sources</a></p>
     </div>
   </details><!-- evidence:end -->`
+  return {citation,bearish:bearish.html}
 }

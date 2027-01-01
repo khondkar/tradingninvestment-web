@@ -27,9 +27,10 @@ export function installReading(root,dist,now=new Date()){
     .replace('market-reading.js?v=breadth-5','market-reading.js?v=breadth-6')
     .replace(daily,()=>`<!-- market:start -->${marketPanel(market)}<!-- market:end -->`)
     .replace(/<p id="voting-period">.*?<\/p>/,()=>`<p id="voting-period">${votingPeriod(reading.observedAt,reading.weekEnding)}</p>`)
-  // Use the most recent data in this document, never the invocation time of a rebuild.
-  const modified=new Date(Math.max(Date.parse(market.stamp),Date.parse(reading.observedAt))).toISOString()
-  const evidence=studyEvidence(path.dirname(file),next,reading,market,review)
+  // Keep editorial revisions separate from quote timestamps and the time of a rebuild.
+  const revision=next.match(/data-tni-revision="(\d{4}-\d\d-\d\d)"/)?.[1]
+  const modified=new Date(Math.max(Date.parse(market.stamp),Date.parse(reading.observedAt),revision?Date.parse(revision):0)).toISOString()
+  const {citation,bearish}=studyEvidence(path.dirname(file),next,reading,market,review)
   // Stable targets for citations to dated survey rows. A fragment keeps the
   // entire archive on one canonical page, including for readers without JS.
   const htmlWithStudy=next
@@ -41,8 +42,10 @@ export function installReading(root,dist,now=new Date()){
         return `<th scope="row"><a href="?horizon=${window}#sentiment-results">${label}</a></th>`
       }))
     .replace(/<!-- evidence:start -->[\s\S]*?<!-- evidence:end -->\s*/,'')
-    .replace('<!-- matched:end -->',()=>evidence+'\n<!-- matched:end -->')
+    .replace('<!-- matched:end -->',()=>citation+'\n<!-- matched:end -->')
+    .replace(/<!-- bearish:start -->[\s\S]*?<!-- bearish:end -->/,()=>`<!-- bearish:start -->${bearish}<!-- bearish:end -->`)
   if(!htmlWithStudy.includes('<!-- evidence:start -->'))throw Error('Missing citation section')
+  if(!htmlWithStudy.includes(bearish))throw Error('Missing bearish signal chart slot')
   const dated=htmlWithStudy.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(block,raw)=>{
     const schema=JSON.parse(raw)
     if(!Array.isArray(schema['@graph']))return block

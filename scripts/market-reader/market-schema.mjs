@@ -21,6 +21,9 @@ const errors=record({correct:count,meanAbsoluteErrorPoints:number,meanSignedErro
 const sample=record({firstWeek:date,lastWeek:date,reports:count,decisive:count,switches:count,
   coreSwitchesCaught:count,core:errors,repeatPrevious:errors})
 const score={trials:count,tni:count,aaii:count,cnnRule:count,alwaysUp:count,url:link}
+const outcomes={weeks:count,higher:count,lower:count}
+const bearishSignals=record({url:link,measure:text,all:record(outcomes),signals:list(record({name:text,...outcomes})),
+  agreement:record(outcomes),byReportYear:list(record({year:text,...outcomes})),csv:link,agreementCsv:link})
 
 const breadth=record({observedAt:instant,session:text,advancing:count,declining:count,flat:count,quoted:count})
 const benchmarkPrices=list(optional(record({symbol:text,price:number,previousClose:number,change:number,changePercent:number})))
@@ -32,7 +35,7 @@ const fields={
     outlookChange:optional(record({previousObservedAt:instant,previousEstimatePoints:number,changePoints:number})),
     surveyValidation:record({target:text,method:text,limitations:text,archive:sample,followUp:sample}),
     study:record({firstReport:date,lastReport:date,lastOutcome:date,measure:text,interpretation:text,
-      overall:record(score),windows:list(record({...score,key:text,label:text,rule:text})),method:link,csv:link}),
+      overall:record(score),windows:list(record({...score,key:text,label:text,rule:text})),method:link,csv:link,bearishSignals}),
     readingType:text,usage:text
   },
   overview:{...intra,...direction,topGainers:list(stock),topDecliners:list(stock),
