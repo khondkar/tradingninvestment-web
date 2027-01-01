@@ -10,15 +10,15 @@
     "current_year": "The current calendar year is shown as YTD and is excluded from completed-year summary statistics."
   },
   "summary": {
-    "completed_years_analyzed": 54,
+    "completed_years_analyzed": 55,
     "start_year": 1972,
-    "end_year": 2025,
-    "positive_years": 40,
+    "end_year": 2026,
+    "positive_years": 41,
     "negative_years": 14,
-    "positive_year_pct": 74.07,
-    "negative_year_pct": 25.93,
-    "average_annual_return_pct": 13.46,
-    "median_annual_return_pct": 15.68,
+    "positive_year_pct": 74.55,
+    "negative_year_pct": 25.45,
+    "average_annual_return_pct": 13.32,
+    "median_annual_return_pct": 15.45,
     "best_year": {
       "year": 1999,
       "return_pct": 85.59
@@ -28,12 +28,7 @@
       "return_pct": -40.54
     }
   },
-  "current_year": {
-    "year": 2026,
-    "label": "2026 YTD",
-    "return_pct": 6.4,
-    "through_date": "2026-12-30"
-  },
+  "current_year": null,
   "data": [
     {
       "year": 1972,
@@ -357,6 +352,12 @@
       "year": 2025,
       "value": 20.3575,
       "label": "2025",
+      "status": "positive"
+    },
+    {
+      "year": 2026,
+      "value": 5.3833,
+      "label": "2026",
       "status": "positive"
     }
   ]
