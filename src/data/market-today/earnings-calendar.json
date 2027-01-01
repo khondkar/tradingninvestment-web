@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2027-01-01T03:50:26.794Z",
-  "as_of": "2026-12-31",
+  "generated_at_utc": "2027-01-01T18:53:43.853Z",
+  "as_of": "2027-01-01",
   "history_start": "2026-11-11",
-  "through": "2027-02-04",
+  "through": "2027-02-05",
   "earnings": [
     {
       "ticker": "JPM",
@@ -1854,10 +1854,10 @@
       "report_date": "2027-01-19",
       "period": "Dec/2026",
       "timing": "pre-market",
-      "eps_estimate": 5,
+      "eps_estimate": 5.02,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 8
+      "analysts": 7
     },
     {
       "ticker": "UAL",
@@ -2550,7 +2550,7 @@
       "report_date": "2027-01-27",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 0.69,
+      "eps_estimate": 0.68,
       "actual_eps": null,
       "surprise": null,
       "analysts": 9
@@ -2841,7 +2841,7 @@
       "eps_estimate": 2.03,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 6
+      "analysts": 5
     },
     {
       "ticker": "HBAN",
@@ -2958,7 +2958,7 @@
       "report_date": "2027-01-29",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 4.71,
+      "eps_estimate": 4.7,
       "actual_eps": null,
       "surprise": null,
       "analysts": 10
@@ -2973,7 +2973,7 @@
       "eps_estimate": 3.44,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 6
+      "analysts": 5
     },
     {
       "ticker": "AXP",
@@ -3042,7 +3042,7 @@
       "report_date": "2027-01-29",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 5.42,
+      "eps_estimate": 5.41,
       "actual_eps": null,
       "surprise": null,
       "analysts": 7
@@ -3090,7 +3090,7 @@
       "report_date": "2027-01-29",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 3.97,
+      "eps_estimate": 3.88,
       "actual_eps": null,
       "surprise": null,
       "analysts": 7
@@ -3330,10 +3330,10 @@
       "report_date": "2027-02-02",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 1.63,
+      "eps_estimate": 1.65,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 4
+      "analysts": 5
     },
     {
       "ticker": "CB",
@@ -3726,7 +3726,7 @@
       "report_date": "2027-02-03",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 10.14,
+      "eps_estimate": 10.34,
       "actual_eps": null,
       "surprise": null,
       "analysts": 10
@@ -4927,6 +4927,54 @@
       "period": "Dec/2026",
       "timing": "unspecified",
       "eps_estimate": 0.79,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "BIIB",
+      "company": "Biogen",
+      "sector": "Health Care",
+      "report_date": "2027-02-05",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 2.71,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 11
+    },
+    {
+      "ticker": "CBOE",
+      "company": "Cboe Global Markets",
+      "sector": "Financials",
+      "report_date": "2027-02-05",
+      "period": "Dec/2026",
+      "timing": "pre-market",
+      "eps_estimate": 3.53,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 9
+    },
+    {
+      "ticker": "CNC",
+      "company": "Centene Corporation",
+      "sector": "Health Care",
+      "report_date": "2027-02-05",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": -1.16,
+      "actual_eps": null,
+      "surprise": null,
+      "analysts": 6
+    },
+    {
+      "ticker": "PM",
+      "company": "Philip Morris International",
+      "sector": "Consumer Staples",
+      "report_date": "2027-02-05",
+      "period": "Dec/2026",
+      "timing": "unspecified",
+      "eps_estimate": 1.8,
       "actual_eps": null,
       "surprise": null,
       "analysts": 6
