@@ -2945,9 +2945,9 @@
       "source": "Yahoo Finance (^DJI)"
     },
     {
-      "date": "2026-12-30",
-      "close": 49962.51,
-      "frequency": "daily",
+      "date": "2026-12-01",
+      "close": 49520.78,
+      "frequency": "monthly",
       "source": "Yahoo Finance (^DJI)"
     }
   ]
