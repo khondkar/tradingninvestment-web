@@ -1,7 +1,7 @@
 {
   "through": "2026-12-31",
   "baseline": "2025-12-31",
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "cpiThrough": "2026-11-30",
   "volume50": {
     "QQQM": 4955084,
@@ -14,7 +14,7 @@
     {
       "ticker": "AAPL",
       "name": "Apple Inc",
-      "weight": 7.552,
+      "weight": 7.531,
       "base": 271.86,
       "date": "2026-11-27",
       "peak": 358.54,
@@ -26,7 +26,7 @@
     {
       "ticker": "MSFT",
       "name": "Microsoft Corp",
-      "weight": 5.19,
+      "weight": 5.232,
       "base": 483.62,
       "date": "2026-11-04",
       "peak": 555.8,
@@ -38,7 +38,7 @@
     {
       "ticker": "NVDA",
       "name": "NVIDIA Corp",
-      "weight": 5.11,
+      "weight": 5.021,
       "base": 186.5,
       "date": "2026-10-06",
       "peak": 239.24,
@@ -50,7 +50,7 @@
     {
       "ticker": "AMZN",
       "name": "Amazon.com Inc",
-      "weight": 4.484,
+      "weight": 4.481,
       "base": 230.82,
       "date": "2026-08-03",
       "peak": 284.02,
@@ -62,7 +62,7 @@
     {
       "ticker": "AVGO",
       "name": "Broadcom Inc",
-      "weight": 4.304,
+      "weight": 4.289,
       "base": 346.1,
       "date": "2026-06-02",
       "peak": 481.57,
@@ -74,7 +74,7 @@
     {
       "ticker": "META",
       "name": "Meta Platforms Inc",
-      "weight": 3.616,
+      "weight": 3.557,
       "base": 660.09,
       "date": "2026-09-24",
       "peak": 777.59,
@@ -86,7 +86,7 @@
     {
       "ticker": "SPCX",
       "name": "Space Exploration Technologies Corp",
-      "weight": 3.554,
+      "weight": 3.499,
       "base": 160.95,
       "date": "2026-06-16",
       "peak": 211.39,
@@ -98,21 +98,9 @@
       "since": -5.35
     },
     {
-      "ticker": "AMD",
-      "name": "Advanced Micro Devices Inc",
-      "weight": 3.453,
-      "base": 214.16,
-      "date": "2026-10-06",
-      "peak": 649.42,
-      "end": 466.37,
-      "gain": 203.24,
-      "dd": -28.19,
-      "ytd": 117.77
-    },
-    {
       "ticker": "TSLA",
       "name": "Tesla Inc",
-      "weight": 3.435,
+      "weight": 3.489,
       "base": 449.72,
       "date": "2026-01-05",
       "peak": 451.67,
@@ -122,9 +110,21 @@
       "ytd": -13.28
     },
     {
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices Inc",
+      "weight": 3.45,
+      "base": 214.16,
+      "date": "2026-10-06",
+      "peak": 649.42,
+      "end": 466.37,
+      "gain": 203.24,
+      "dd": -28.19,
+      "ytd": 117.77
+    },
+    {
       "ticker": "MU",
       "name": "Micron Technology Inc",
-      "weight": 3.274,
+      "weight": 3.232,
       "base": 285.41,
       "date": "2026-06-25",
       "peak": 1213.56,
