@@ -5,6 +5,7 @@ import {useState,useId,useContext,useEffect} from 'react'
 import {bases,investmentOutcome,initialInvestment,comparisonMetrics} from './investment.mjs'
 import InvestmentShare from './InvestmentShare.jsx'
 import './investment.css'
+import {GrowthFigure} from './study/UtilitiesGrowth'
 
 const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
 const exact=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
@@ -38,7 +39,7 @@ export function createInvestment({symbol,name,slug,benchmark='SPY'},history){
  const initial=initialInvestment(history)
  const periods=[1,3,5,10,15,20,30,40,50].filter(n=>n<=lastFull-first+1)
  return function Investment({explore,spyFrom,embedded=false,method,onMethod,edit}){
-  const [{raw:localRaw,start,end,basis:localBasis},change]=useState(()=>(embedded||symbol==='XLC')&&typeof location!=='undefined'?initialInvestment(history,location.search):initial)
+  const [{raw:localRaw,start,end,basis:localBasis},change]=useState(()=>(embedded||['XLC','XLU'].includes(symbol))&&typeof location!=='undefined'?initialInvestment(history,location.search):initial)
   const raw=edit?.raw??localRaw
   const ctx=useContext(GuideState)
    const sync=!embedded&&symbol==='SPY'&&ctx?.selection
@@ -48,7 +49,14 @@ export function createInvestment({symbol,name,slug,benchmark='SPY'},history){
   const [editing,focus]=useState(false)
   const id=useId()
   const amount=parse(raw)
-  const result=investmentOutcome(history,amount,start,end)?.[basis]
+  const result=symbol==='XLU'&&amount>1e9?null:investmentOutcome(history,amount,start,end)?.[basis]
+  useEffect(()=>{
+   if(symbol!=='XLU'||embedded||!result||!edit)return
+   const state=new URL(location.href)
+   if(!state.hash.endsWith('-return'))return
+   for(const [key,value] of Object.entries({amount,start,end,basis:bases[basis].id}))state.searchParams.set(key,value)
+   window.history.replaceState(window.history.state,'',state)
+  },[amount,start,end,basis,symbol,embedded,method,!!result])
   const spy=spyHistory&&result?investmentOutcome(spyHistory,amount,start,end)?.[basis]:null
   const length=end-start+1
   const range=start===first&&end===latest?'all':end<=lastFull&&periods.includes(length)?String(length):'custom'
@@ -80,7 +88,7 @@ export function createInvestment({symbol,name,slug,benchmark='SPY'},history){
    <div className="ti-head">
     <div className="ti-heading" role="heading" aria-level="3">
      <svg width="19" height="22" viewBox="0 0 20 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><rect x="1" y="1" width="18" height="22" rx="3"/><path d="M5 6h10M5 11h1m4 0h.1m4 0h1M5 15h1m4 0h.1m4 0h1M5 19h1m4 0h5"/></svg>
-     {symbol} investment calculator
+     {symbol==='XLU'?'Growth of your investment':symbol+' investment calculator'}
     </div>
     <div className="ti-basis" role="radiogroup" aria-label={(symbol==='SPY'||hasStudy(symbol))&&!embedded?"Return type for the calculator, statistics, yearly chart and table":"Calculator return type"}>
      {bases.map(({id:key,name,detail},i)=><label key={key} title={detail}>
@@ -101,16 +109,16 @@ export function createInvestment({symbol,name,slug,benchmark='SPY'},history){
       <option value="all">All years</option>
     </select></label>
     <label>First year<select value={start} onChange={e=>{const y=+e.target.value;patch({start:y,end:Math.max(y,end)})}}>{years.map(({year})=><option key={year} value={year}>{year}</option>)}</select></label>
-    <label>Last year<select value={end} onChange={e=>{const y=+e.target.value;patch({end:y,start:Math.min(y,start)})}}>{years.map(({year,partial})=><option key={year} value={year}>{year}{partial?' YTD':''}</option>)}</select></label>
+    <label>Last year<select value={end} onChange={e=>{const y=+e.target.value;patch({end:y,start:Math.min(y,start)})}}>{years.map(({year,partial})=><option key={year} value={year}>{year}{partial?(symbol==='XLU'?(basis===2?' to Nov':''):' YTD'):''}</option>)}</select></label>
    </div>
-   {result?<>{metrics?<PairedResults metrics={metrics}/>:<div className="ti-results" aria-live="polite" aria-atomic="true">
+   {result?<>{metrics?symbol==='XLU'?<GrowthFigure key={[amount,start,end,basis].join('-')} {...{history,amount,start,end,basis,metrics}}/>:<PairedResults metrics={metrics}/>:<div className="ti-results" aria-live="polite" aria-atomic="true">
     <div><span>{basis===2?'Real ending value':'Ending value'}</span><strong>{money(result.balance)}</strong></div>
     <div><span>{result.gain<0?'Loss':'Gain'}</span><strong data-loss={result.gain<0}>{money(Math.abs(result.gain))}</strong></div>
     <div><span>Return</span><strong data-loss={result.change<0}>{percent(result.change)}</strong></div>
     <div><span>Annualized</span><strong data-loss={result.annual<0}>{result.annual===null?'Under 1 year':percent(result.annual)}</strong></div>
    </div>}
    {!metrics&&spyHistory&&<div className="ti-note">{symbol==='NVDA'?'QQQ comparisons use completed calendar years.':benchmark+' comparisons start in '+spyHistory[0].year+', its first full calendar year.'}</div>}
-   <div className="ti-note"><span>{date(result.begin)} – {date(result.through)}</span><span>{basisNote} · Before trading costs and taxes</span></div>
+   <div className="ti-note">{symbol!=='XLU'&&<span>{date(result.begin)} – {date(result.through)}</span>}<span>{basisNote} · Before trading costs and taxes</span></div>
    {!embedded&&<div className="ti-links">{symbol==="SPY"&&<EtfLink ticker={benchmark}/>}
     {result.begin<spyFrom?<span>Daily risk and {benchmark} tools start with {Number(spyFrom.slice(0,4))+1} returns.</span>:<a {...link('compare')}>Compare with {benchmark} <span aria-hidden="true">→</span></a>}
     {result.begin>=spyFrom&&<a {...link('risk')}>View investment risk <span aria-hidden="true">→</span></a>}
@@ -120,7 +128,7 @@ export function createInvestment({symbol,name,slug,benchmark='SPY'},history){
     returnText={percent(result.change)} annualText={result.annual===null?'Under 1 year':percent(result.annual)}
     dates={date(result.begin)+' – '+date(result.through)}/>
    </>
-   :<div className="ti-error" role="alert">{Number.isFinite(amount)&&amount>0?'Return data is incomplete for this period. Choose a different year range.':'Enter a positive amount with up to two decimal places.'}</div>}
+   :<div className="ti-error" role="alert">{symbol==='XLU'&&amount>1e9?'Enter up to $1 billion.':Number.isFinite(amount)&&amount>0?'Return data is incomplete for this period. Choose a different year range.':'Enter a positive amount with up to two decimal places.'}</div>}
   </div>
  }
 }

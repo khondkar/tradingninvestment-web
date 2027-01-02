@@ -16,7 +16,7 @@ const destinations={
  'inflation-adjusted-return':[['.dow-adjust-chart','Yearly chart','real-chart'],['.dow-adjust-chart ~ h3','Yearly table','real-table']],
  'price-return':[['.tp-chart','Price by year','price-chart'],['.tp-metrics','Statistics','price-stats']]
 }
-export function StudyBar({slug,prefix,active,shown,caption,hint,compact}) {
+export function StudyBar({anchorsOnly=false,slug,prefix,active,shown,caption,hint,compact}) {
  useLayoutEffect(()=>{
   const p=prefix.slice(1)
   for(const [tab,items] of Object.entries(destinations)){
@@ -36,6 +36,7 @@ export function StudyBar({slug,prefix,active,shown,caption,hint,compact}) {
    return ()=>cancelAnimationFrame(frame)
   }
  },[prefix])
+ if(anchorsOnly)return null
  const current=destinations[active]
  if(!current||(!compact&&shown!=='returns'))return <div className="nm-guide"><strong>{caption}</strong><span>{hint}</span></div>
  function visit(e){

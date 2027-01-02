@@ -1,0 +1,125 @@
+{
+  "publication": {
+    "symbol": "XLU",
+    "name": "Utilities Select Sector SPDR ETF",
+    "slug": "xlu-stock-price-return-holdings-and-backtests",
+    "title": "XLU holdings, dividends and returns by year",
+    "path": "/xlu-stock-price-return-holdings-and-backtests/",
+    "publishedAt": "2027-01-01",
+    "description": "Explore XLU ETF holdings, dividends and returns since 1999. XLU closed 2026 at $42.62 and returned 2.76% with dividends reinvested. Compare XLU with VPU and SPY.",
+    "image": "/images/social/xlu-862-days.png",
+    "imageAlt": "After the December 2007 peak, $10,000 in XLU recovered in June 2012 with reinvestment, March 2013 with dividends saved and October 2014 on price alone.",
+    "seoTitle": "XLU ETF Holdings, Dividends and Annual Returns Since 1999 | TNI",
+    "socialTitle": "How much of XLU is NextEra Energy?",
+    "card": {
+      "image": "/images/social/xlu-weight-map.png",
+      "imageAlt": "XLU held 12.86% in NextEra Energy and 12.03% in its eight smallest stock positions combined on December 30, 2026. That is $1,286 versus $1,203 per $10,000.",
+      "title": "How much of XLU is NextEra Energy?",
+      "description": "NextEra Energy alone accounted for more of XLU than its eight smallest stock positions combined. See all 30 holdings, compare fees and explore dividend returns."
+    },
+    "researchCard": {
+      "image": "/images/social/xlu-100-shares.png",
+      "imageAlt": "In 2026, 100 shares of XLU lost $7 in market value and paid $124.48 in dividends, leaving a $117.48 gain before taxes.",
+      "title": "What did 100 shares of XLU earn in 2026?",
+      "description": "A small price loss hid a positive return. Compare cash dividends with reinvestment and see how each changed the wait to break even."
+    }
+  },
+  "notes": {
+    "hook": "How much of XLU is in two utilities?",
+    "allocation": "State Street classified 66.01% of the portfolio as electric utilities on December 31, 2026. That category alone accounted for nearly twice as much as all the other industries combined.",
+    "question": "How do VPU and FUTY differ from XLU?",
+    "answer": "XLU holds utilities in the S&P 500. VPU and FUTY also cover smaller US utilities. All three funds can hold the same large companies, so adding a second utilities ETF may leave your exposure to those companies much the same.",
+    "recovery": "Reinvestment reached break-even 260 days before saving cash and 862 days before price alone.",
+    "links": [
+      "SPY",
+      "XLE",
+      "XLP",
+      "XLF",
+      "XLC",
+      "XLV"
+    ]
+  },
+  "charts": {
+    "mc": {
+      "src": "/images/research/xlu-monte-carlo-simulation-10-year.png",
+      "alt": "100% XLU Monte Carlo simulation over 10 years with $10,000 initially and $0 monthly. Median $25,406, middle 80% from $15,566 to $40,048."
+    },
+    "checkpoints": {
+      "count": 2000,
+      "below": 12,
+      "steps": [
+        [
+          0,
+          10000,
+          10000,
+          10000
+        ],
+        [
+          1,
+          9383.493017401117,
+          11041.456951434715,
+          12716.605045061371
+        ],
+        [
+          2,
+          9733.39136090793,
+          12096.25789661561,
+          14942.511164723168
+        ],
+        [
+          3,
+          10208.299733772428,
+          13320.252607302222,
+          16972.873916578654
+        ],
+        [
+          4,
+          10820.99922176092,
+          14480.369081002857,
+          19252.816102236047
+        ],
+        [
+          5,
+          11519.666646902859,
+          16002.377241844084,
+          22055.754969369802
+        ],
+        [
+          6,
+          12065.352147829317,
+          17482.269791852894,
+          24776.42743987697
+        ],
+        [
+          7,
+          12846.336652722806,
+          19346.202093697248,
+          27628.916231045594
+        ],
+        [
+          8,
+          13603.400688405634,
+          21243.843606750586,
+          31452.846341044293
+        ],
+        [
+          9,
+          14384.685356558228,
+          23292.022022703197,
+          35545.735205184516
+        ],
+        [
+          10,
+          15565.74267961847,
+          25406.099485035007,
+          40048.3197880973
+        ]
+      ]
+    },
+    "sample": "Nov 2013 – Dec 2026",
+    "lab": {
+      "balance": 19529.51371829354,
+      "allocation": "20% XLU · 60% SPY · 20% Cash"
+    }
+  }
+}

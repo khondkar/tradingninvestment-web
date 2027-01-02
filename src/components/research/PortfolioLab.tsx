@@ -115,7 +115,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
 
   function MonteCarlo({plan,active}:{plan:Plan,active:boolean}){
     const spy=names[0]==='SPY'
-    const scenario=spy||names[0]==='XLC'?'#'+names[0].toLowerCase()+'-monte-carlo':''
+    const scenario=spy||['XLC','XLU'].includes(names[0])?'#'+names[0].toLowerCase()+'-monte-carlo':''
     const [initial]=useState(()=>scenario&&typeof location!=='undefined'&&(spy||location.hash===scenario)?readSimulation(location.search):null)
     const [years,setYears]=useState<number>(initial?.years??(Fan?10:simulation.years))
     const [block,setBlock]=useState(initial?.block??simulation.block)
@@ -188,7 +188,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
   }
 
   function Optimizer({apply,active}:{apply:(mix:Mix,from:string)=>void,active:boolean}){
-    const search=names[0]==='XLC'&&typeof location!=='undefined'?new URLSearchParams(location.search):null
+    const search=['XLC','XLU'].includes(names[0])&&typeof location!=='undefined'?new URLSearchParams(location.search):null
     const [year,setYear]=useState(()=>fitYears.find(y=>String(y)===search?.get('fitThrough'))??fit.year)
     const [cap,setCap]=useState(()=>[10,20,30,40,50,60,70,80,90,100].find(c=>String(c)===search?.get('maxDrop'))??fit.cap)
     const result=useMemo(()=>active?optimize(sessions,year+'-12-31',cap):null,[active,year,cap])
@@ -228,10 +228,10 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
 
   return function PortfolioLab(){
     const prefix='#'+names[0].toLowerCase()+'-'
-    const initialView=crisisTest?(window.location.hash===prefix+'crisis-test'?0:window.location.hash===prefix+'monte-carlo'?2:1):0
+    const initialView=crisisTest?(window.location.hash===prefix+'crisis-test'?0:window.location.hash===prefix+'monte-carlo'?2:hasStudy(names[0])&&window.location.hash===prefix+'optimizer'?3:1):0
     const [view,setView]=useState(initialView)
     const [preset]=useState(()=>{
-      if(prefix!=='#xlc-'||typeof location==='undefined'||location.hash!==prefix+'custom-backtest')return null
+      if(!['#xlc-','#xlu-'].includes(prefix)||typeof location==='undefined'||location.hash!==prefix+'custom-backtest')return null
       const p=new URLSearchParams(location.search)
       const from=p.get('from'),to=p.get('to')
       if(p.get('preset')!=='balanced'||!from||!to||from>=to||from<full.from||to>full.to||
@@ -266,9 +266,9 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       }
     },[])
     const [fields,setFields]=useState(preset?.fields??defaults)
-    const [mc,setMC]=useState(()=>(prefix==='#spy-'||prefix==='#xlc-')&&typeof location!=='undefined'&&(prefix==='#spy-'||location.hash===prefix+'monte-carlo')?readSimulation(location.search).fields:{...defaults,deposit:'0',funds:['100','0','0']})
+    const [mc,setMC]=useState(()=>(prefix==='#spy-'||['#xlc-','#xlu-'].includes(prefix))&&typeof location!=='undefined'&&(prefix==='#spy-'||location.hash===prefix+'monte-carlo')?readSimulation(location.search).fields:{...defaults,deposit:'0',funds:['100','0','0']})
     useEffect(()=>{
-      if(prefix!=='#spy-'&&prefix!=='#xlc-')return
+      if(prefix!=='#spy-'&&!['#xlc-','#xlu-'].includes(prefix))return
       const restore=()=>{if(location.hash===prefix+'monte-carlo')setMC(readSimulation(location.search).fields)}
       window.addEventListener('popstate',restore)
       return ()=>window.removeEventListener('popstate',restore)
@@ -287,7 +287,7 @@ export function createPortfolioLab({sessions,names,History,source,indexSeries,sa
       <style>{css}</style>
       <h2>{names[0]} strategy lab</h2>
       <div className="tl-tabs" role="group" aria-label="Strategy tools">
-        {tools.map((label,i)=><button type="button" key={label} aria-pressed={i===view} onClick={()=>{if(crisisTest&&i===1)setOpened(true);setView(i);if(prefix==="#spy-"||prefix==="#xlc-")location.hash=prefix+["crisis-test","custom-backtest","monte-carlo","optimizer"][i]}}>{crisisTest&&i===0?'Crisis test':label}</button>)}
+        {tools.map((label,i)=><button type="button" key={label} aria-pressed={i===view} onClick={()=>{if(crisisTest&&i===1)setOpened(true);setView(i);if(prefix==="#spy-"||['#xlc-','#xlu-'].includes(prefix))location.hash=prefix+["crisis-test","custom-backtest","monte-carlo","optimizer"][i]}}>{crisisTest&&i===0?'Crisis test':label}</button>)}
       </div>
       <History active={view===0}/>
       {view===1&&<div className="tl-periods tl-mode" role="group" aria-label="Backtest mode">

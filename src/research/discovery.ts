@@ -21,6 +21,7 @@ export type ResearchItem = {
   categories: string[]
   kind: 'annual' | 'monthly' | 'drawdowns' | 'article'
   image?: string
+  researchCard?: {image:string;imageAlt:string;title:string;description:string}
   sourceImage?: string
   homepagePlacement?: HomepagePlacement
   publishedAt?: string

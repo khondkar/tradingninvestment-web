@@ -19,5 +19,12 @@
       "2021-09-01"
     ],
     "sector": "Communication Services"
+  },
+  "xlu": {
+    "peaks": [
+      "2007-12-10",
+      "2022-09-12"
+    ],
+    "sector": "Utilities"
   }
 }

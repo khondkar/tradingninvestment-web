@@ -52,7 +52,7 @@ def check_partial(item, guide):
 
 
 def check_report(report, guide, partial):
-    """SPY and XLC publish four-decimal reports and higher precision calculator inputs."""
+    """SPY, XLC and XLU publish four-decimal reports and higher precision calculator inputs."""
     ensure(report["schema_version"] == 1 and report["url"] == guide["article"] and report["symbol"] == guide["symbol"],
            "incorrect research report identity")
     dates = report["as_of"]
@@ -107,7 +107,7 @@ def check_report(report, guide, partial):
     ensure(holdings and len({h["ticker"] for h in holdings}) == len(holdings) and
            all(finite(h["weight_pct"]) and 0 <= h["weight_pct"] <= 100 for h in holdings),
            "missing, duplicate or invalid holding")
-    if report["symbol"] == "XLC":
+    if report["symbol"] in ("XLC", "XLU"):
         stocks = {h["ticker"]: h["weight_pct"] for h in holdings}
         used = set()
         for company in report["companies"]:
@@ -116,7 +116,7 @@ def check_report(report, guide, partial):
                    "unknown or repeated share class")
             agree(company["weight_pct"], sum(stocks[s] for s in tickers), "issuer weight")
             used.update(tickers)
-        ensure(used == stocks.keys(), "unassigned XLC share class")
+        ensure(used == stocks.keys(), "unassigned fund share class")
     if report["symbol"] == "SPY":
         example = report["example"]
         inputs = [r for r in completed if example["start_year"] <= r["year"] <= example["end_year"]]
@@ -145,7 +145,7 @@ def make_document(record, page, guide, files, origin):
     annual = files[guide["observations"]] if guide else None
     partial = files[guide["ytd"]["url"]] if guide and guide.get("ytd") else None
     reference = None
-    if guide and guide["id"] in ("spy", "xlc"):
+    if guide and guide["id"] in ("spy", "xlc", "xlu"):
         url = origin + "/data/" + guide["id"] + "-research.json"
         ensure(url in files, "missing reference research report")
         report = files[url]

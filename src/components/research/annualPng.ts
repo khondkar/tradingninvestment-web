@@ -14,10 +14,11 @@ export type AnnualPng = {
 
 const percent=(n:number)=> (n>0?'+':'')+n.toFixed(2)+'%'
 const ink='#102b40',green='#006958',red='#b04131',muted='#405966'
-const line='#d9d6c9',paper='#fbf6eb'
 
 // Use the visible rows and their existing chart scale, even for a single year or a sign filter.
 export async function annualPng({symbol,slug,kind,rows,benchmark,through,filter,limits}:AnnualPng){
+  const neutral=symbol==='XLU'
+  const line=neutral?'#dfe3e8':'#d9d6c9',paper=neutral?'#ffffff':'#fbf6eb'
   const price=kind==='price'
   const [min,max]=limits
   if(!rows.length||max<=min||!rows.every(r=>Number.isFinite(r.value)))throw Error('Invalid chart data')
@@ -74,7 +75,7 @@ export async function annualPng({symbol,slug,kind,rows,benchmark,through,filter,
   for(const [i,r] of rows.entries()){
     const y=top+i*step,mid=y+step/2
     if(r.ytd)block(42,y+1,1116,step-1,'#e6f1ec')
-    block(48,y+step-1,1104,1,'#e5e0d3')
+    block(48,y+step-1,1104,1,neutral?line:'#e5e0d3')
     const barH=Math.min(30,Math.floor(step*.56))
     const tip=scale(r.value)
     block(Math.min(origin,tip),mid-barH/2,Math.abs(tip-origin),barH,r.value<0?'#bb503d':'#07826e')
