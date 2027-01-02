@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>TNI · Publisher approval</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#16191f;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:716px;margin:auto;padding:22px 20px 40px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header{font-size:14px;margin:0 2px 18px;color:#506079}header b{color:#1b1c20;font-size:18px;letter-spacing:.09em}
+h1{font-size:clamp(28px,5vw,37px);letter-spacing:-.045em;line-height:1.13;margin:0 0 10px}h2{font-size:19px;margin:14px 0 4px}
+p{margin:6px 0 12px;color:#425065}section{background:#fff;padding:clamp(18px,4vw,30px);border:1px solid #e4e8ed;border-radius:20px;box-shadow:0 5px 20px #17253704;margin-bottom:16px}
+small,summary,.note,footer{font-size:14px;color:#4b576b}summary{cursor:pointer;font-weight:560}details{margin:14px 0}
+a,.link{color:#005cbf;text-decoration:none;font-weight:600}a:hover,.link:hover{text-decoration:underline}
+.link{border:0;padding:3px 0;background:none;font-size:14px;cursor:pointer}
+code{font:14px/1.45 Consolas,monospace;overflow-wrap:anywhere;user-select:all}#url{font-size:14px;color:#4b576b;overflow-wrap:anywhere}
+.status{display:flex;align-items:center;gap:8px;margin:18px 0 4px;color:#006747;font-weight:600;font-size:15px}
+.status:before{content:"✓";color:#fff;background:#087958;width:20px;line-height:20px;text-align:center;border-radius:50%;font-size:13px}
+hr{border:0;border-top:1px solid #e5e8ed;margin:18px 0}
+label{display:block;font-size:15px;font-weight:600;margin:12px 0 4px}input,textarea,button,select{font:inherit;color:inherit}
+input,textarea,select{width:100%;border-radius:10px;min-height:44px;padding:10px 12px;background:#fff;border:1px solid #b9c3ce}
+textarea{resize:vertical}::placeholder{color:#687589}
+:focus-visible{outline:3px solid #73b1ff;outline-offset:2px}
+.primary{background:#06c;color:white;font-weight:600;border:none;border-radius:13px;width:100%;min-height:48px;cursor:pointer}
+.primary:hover{background:#0058b5}.primary:disabled{background:#e8edf4;color:#586575;cursor:default}
+.ok{color:#006747}.bad{color:#a82723}#loaded{background:#ecf8f2;padding:10px 12px;border-radius:10px}
+#msg:empty,#warn:empty{display:none}#msg,#warn{font-size:14px;margin:10px 0 0}
+#confirmText{color:#27364b;font-size:15px;margin-top:16px}
+#advanced[open]{padding:12px;background:#f6f8fa;border-radius:12px}
+.pair{display:grid;grid-template-columns:1fr 165px;gap:14px}.pair>*{min-width:0}
+footer{padding:0 6px}footer strong{color:#202a39}ul{font-size:14px;padding-left:20px;line-height:1.55;margin:8px 0}
+li{margin-bottom:4px}[hidden]{display:none!important}
+@media(max-width:550px){main{padding:16px 10px 30px}.pair{grid-template-columns:1fr;gap:0}header{margin:0 5px 12px}section{border-radius:16px}}
+</style></head>
+<body>
+<main>
+<header><span><b>TNI</b> &nbsp; / &nbsp; Publisher</span><span>Local only</span></header>
+<noscript>Enable JavaScript to use the local approval tool.</noscript>
+<section id="choose">
+  <h1>Review a release</h1>
+  <p id="intro">Paste the single “TNI review ready” line from the latest build for the article you reviewed.</p>
+  <label for="request">Release from the build log</label>
+  <textarea id="request" autocomplete="off" spellcheck="false" rows="3" placeholder="TNI review ready | https://tradingninvestment.com/…/ | …"></textarea>
+  <p class="bad" id="warn" role="alert"></p>
+</section>
+<section id="panel" hidden>
+  <h1 id="title">Publisher approval</h1>
+  <div id="url"></div>
+  <div class="status">Automated checks passed</div>
+  <details id="evidence">
+    <summary>See checks and release ID</summary>
+    <p class="note">The build checked the research directory, page metadata, visible evidence, calculator data and crawler access. It verified the catalog, API and MCP in a private preview. Publication still requires a successful build with the publisher’s decision.</p>
+    <code id="version"></code>
+    <ul id="list"></ul>
+  </details>
+  <hr>
+  <div class="row"><label for="value">Current Render value</label><a id="dashboard" href="https://dashboard.render.com/" target="_blank" rel="noreferrer">Open Render ↗</a></div>
+  <div id="pasteBox">
+    <p class="note">In Environment, copy the full value of <code>TNI_PUBLISHER_REVIEWS</code> and paste it below.</p>
+    <input id="value" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste existing JSON" aria-describedby="msg">
+  </div>
+  <div id="loaded" hidden class="row"><span class="ok note" id="preserve"></span><button class="link" id="replace">Replace input</button></div>
+  <label for="publisher">Your name as publisher</label>
+  <input id="publisher" autocomplete="off" placeholder="Full name">
+  <details id="advanced"><summary>Reviewer, date or exceptions</summary>
+    <div class="pair">
+      <div><label for="reviewer">Reviewer, if different</label><input id="reviewer" autocomplete="off" placeholder="Same as publisher"></div>
+      <div><label for="date">Review date</label><input id="date" type="date" autocomplete="off"></div>
+    </div>
+    <p class="note">If a specific check requires an exception, choose its number and give your reason. A broken data file, privacy failure or failing test still blocks publication.</p>
+    <div id="exceptions"></div>
+    <button class="link" id="add">+ Add exception</button>
+  </details>
+  <p id="confirmText"></p>
+  <button id="copy" class="primary" disabled>Approve and copy updated JSON</button>
+  <p id="msg" role="status"></p>
+  <textarea id="manual" hidden readonly rows="3" autocomplete="off" aria-label="Full updated value for manual copy"></textarea>
+</section>
+<footer>
+  <div id="after" hidden><strong>Finish in Render</strong> · Replace only the value of <code>TNI_PUBLISHER_REVIEWS</code>. Choose <strong>Save, rebuild, and deploy</strong>. Verify the live page after the build succeeds.</div>
+  <p>This page never sends or saves your review. The clipboard keeps the copied value until you replace it.</p>
+  <div class="row"><button class="link" id="change" hidden>Review another release</button><button class="link" id="reset">Clear form</button></div>
+</footer>
+</main>
+<script>
+'use strict';
+// This file contains no publisher decisions. Only the publisher can supply those.
+const preset = null;
+const checks = [
+  'Research listing', 'Page and byline', 'Initial HTML', 'Crawler access', 'API and MCP catalog',
+  'Tests and build', 'Data accuracy', 'Calculators', 'Reader experience', 'Charts and privacy'
+];
+const number = i => String(i+1).padStart(2,'0');
+const keys = checks.map((_,i)=>number(i));
+const isRecord = obj => obj !== null && typeof obj==='object' && !Array.isArray(obj);
+function parseLine(line) {
+  const match = line.trim().match(/^TNI review ready \| (https:\/\/tradingninvestment\.com\/(?:[\w.-]+\/)+) \| ([0-9a-f]{64})$/);
+  if (!match || new URL(match[1]).href!==match[1]) throw Error('Copy one complete TNI review ready line, including the full URL and 64-character ID.');
+  return {url:match[1], release:match[2]};
+}
+function readReviews(raw, expected) {
+  let count=0, map;
+  try {
+    map=JSON.parse(raw,(_,value)=>{
+      if (isRecord(value)) count+=Object.keys(value).length;
+      return value;
+    });
+  } catch {
+    throw Error('Paste the entire JSON object from Render without the variable name.');
+  }
+  // JSON.parse normally drops duplicate fields. The production gate rejects them.
+  if (count!==(raw.match(/"(?:[^"\\]|\\.)*"\s*:/g)||[]).length)
+    throw Error('Duplicate fields found. Use the original complete value from Render.');
+  if (!isRecord(map) || !Object.keys(map).length || Object.entries(map).some(([k,v])=>
+      !k.startsWith('https://tradingninvestment.com/') || !k.endsWith('/') || k.includes('*') ||
+      !isRecord(v) || !/^[a-f0-9]{64}$/.test(v.release)))
+    throw Error('Paste the existing TNI review map, including its article addresses.');
+  if (expected && map[expected.url]?.release!==expected.release)
+    throw Error('The verified Market Sentiment record is missing or changed. Recheck the service and current release.');
+  return map;
+}
+function prepare(input) {
+  const {request, original, publisher, reviewer, date, exceptions}=input;
+  if (!request || !original || !publisher.trim() || !date || date>new Date().toISOString().slice(0,10) ||
+      !/^\d{4}-\d\d-\d\d$/.test(date) || !Number.isFinite(Date.parse(date)) ||
+      new Date(date).toISOString().slice(0,10)!==date)
+    throw Error('Check the publisher name and review date.');
+  const waived={};
+  for (const [key,why] of exceptions) {
+    if (!keys.includes(key) || Object.hasOwn(waived,key) || !why.trim()) throw Error('Choose each exception once and include its reason.');
+    waived[key]=why.trim();
+  }
+  const passed=keys.filter(k=>!Object.hasOwn(waived,k));
+  const record={publisher:publisher.trim(), reviewer:reviewer.trim() || publisher.trim(), date, release:request.release, passed, waived};
+  const result=JSON.stringify({...original,[request.url]:record});
+  const parsed=JSON.parse(result);
+  for (const [url,value] of Object.entries(original)) {
+    if (url!==request.url && JSON.stringify(value)!==JSON.stringify(parsed[url])) throw Error('Existing record changed. No value copied.');
+  }
+  return result;
+}
+// Local interface
+const $=id=>document.getElementById(id);
+let current=null, reviews=null;
+function announce(text='',bad=false) {
+  $('msg').className=bad?'bad':'ok';
+  $('msg').textContent=text;
+}
+function forgetOutput() {
+  $('manual').value='';
+  $('manual').hidden=true;
+  announce();
+}
+function decisions() {
+  return Array.from($('exceptions').children, row=>[row.querySelector('select').value,row.querySelector('input').value.trim()]);
+}
+function update() {
+  forgetOutput();
+  const list=decisions();
+  const issued=list.map(([id])=>id);
+  const valid=new Set(issued).size===issued.length && list.every(([id,why])=>keys.includes(id)&&why);
+  const name=$('publisher').value.trim();
+  const ready=current && reviews && name && $('date').value && $('date').validity.valid && valid;
+  $('copy').disabled=!ready;
+  $('add').hidden=list.length===keys.length;
+  const who=$('reviewer').value.trim()?'publisher':'publisher and reviewer';
+  $('confirmText').textContent=list.length
+    ? 'I approve this release as '+who+'. I grant the exceptions listed above and confirm that all other checks passed.'
+    : 'By approving as '+who+', I confirm all ten checks for this release, including data accuracy, calculator results, mobile and desktop use, charts and privacy.';
+  if(!valid && list.length) announce('Choose a different check for each exception and enter a reason.',true);
+}
+function clearMap() {
+  reviews=null;
+  $('value').value='';
+  $('loaded').hidden=true;
+  $('pasteBox').hidden=false;
+  $('preserve').textContent='';
+  update();
+}
+function reset(choice) {
+  current=null;
+  $('request').value=''; $('warn').textContent='';
+  $('publisher').value=''; $('reviewer').value='';
+  $('advanced').open=false; $('evidence').open=false;
+  $('exceptions').replaceChildren();
+  $('date').value=$('date').max=new Date().toISOString().slice(0,10);
+  $('url').textContent=''; $('version').textContent='';
+  $('dashboard').href=choice?.dashboard || 'https://dashboard.render.com/';
+  $('choose').hidden=false;
+  $('panel').hidden=$('after').hidden=$('change').hidden=true;
+  clearMap();
+  if (choice) loadLine(choice.line,choice);
+}
+function loadLine(line,choice) {
+  let data;
+  try { data=parseLine(line) }
+  catch (err) { $('warn').textContent=err.message;return }
+  current={...data, expected:choice?.expected};
+  $('choose').hidden=true;
+  $('title').textContent=choice?.title || 'Approve this release';
+  $('url').textContent=current.url;
+  $('version').textContent=current.release;
+  $('panel').hidden=$('after').hidden=$('change').hidden=false;
+  $('request').value='';
+  $('copy').textContent=choice?.action || 'Approve and copy updated JSON';
+  update();
+}
+function receive(raw) {
+  clearMap();
+  if(!current)return;
+  try {
+    reviews=readReviews(raw,current.expected);
+    const replacing=Object.hasOwn(reviews,current.url);
+    const n=Object.keys(reviews).length-Number(replacing);
+    $('preserve').textContent=(current.expected?'Market Sentiment verified. ':'')+(replacing?'Only this record will change. ': 'One release will be added. ')+n+' preserved.';
+    $('pasteBox').hidden=true;
+    $('loaded').hidden=false;
+    update();
+  } catch(err) {announce(err.message,true)}
+}
+function exception() {
+  const row=document.createElement('div');
+  row.innerHTML='<label>Check<select><option value="">Choose check</option></select></label><input aria-label="Exception reason" autocomplete="off" placeholder="Specific reason for this release"><button class="link">Remove exception</button>';
+  checks.forEach((text,i)=>row.querySelector('select').add(new Option(keys[i]+' '+text,keys[i])));
+  row.querySelector('button').onclick=()=>{row.remove();update()};
+  $('exceptions').append(row);
+  row.querySelector('select').focus();
+  update();
+}
+async function copy() {
+  update();
+  if ($('copy').disabled) return;
+  let value;
+  try {
+    value=prepare({request:current,original:reviews,publisher:$('publisher').value,reviewer:$('reviewer').value,date:$('date').value,exceptions:decisions()});
+  } catch(err) {announce(err.message,true);return}
+  const approved=current;
+  try {
+    await navigator.clipboard.writeText(value);
+    if(approved===current)announce('Copied. Paste into the existing TNI_PUBLISHER_REVIEWS value in Render.');
+  } catch {
+    if(approved!==current)return;
+    $('manual').value=value;
+    $('manual').hidden=false;
+    $('manual').select();
+    announce('Press Ctrl+C to copy the selected value. Then paste it into Render.');
+  }
+}
+if (location.protocol!=='file:') {
+  $('intro').textContent='Download this file and open it locally before entering any review data.';
+  $('request').disabled=true;
+} else {
+  checks.forEach((text,i)=>{
+    const li=document.createElement('li');
+    li.textContent=keys[i]+' · '+text;
+    $('list').append(li);
+  });
+  $('request').oninput=e=>{if(e.target.value.trim())loadLine(e.target.value,null)};
+  $('value').onpaste=e=>{e.preventDefault();receive(e.clipboardData?.getData('text/plain')||'')};
+  $('panel').oninput=e=>{if(e.target.id==='value')receive(e.target.value);else update()};
+  $('add').onclick=exception;
+  $('replace').onclick=clearMap;
+  $('copy').onclick=copy;
+  $('change').onclick=()=>reset(null);
+  $('reset').onclick=()=>reset(preset);
+  window.addEventListener('pagehide',()=>reset(null));
+  window.addEventListener('pageshow',()=>reset(preset));
+  reset(preset);
+}
+</script></body></html>
