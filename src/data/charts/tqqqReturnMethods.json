@@ -55,7 +55,7 @@
     {
       "year": 2015,
       "price_return": 17.2191,
-      "total_return": 17.2308,
+      "total_return": 17.2309,
       "is_ytd": false,
       "data_through": "2015-12-31",
       "price_source": "Yahoo Finance TQQQ Close",
@@ -95,7 +95,7 @@
     {
       "year": 2019,
       "price_return": 133.6663,
-      "total_return": 133.8338,
+      "total_return": 133.8337,
       "is_ytd": false,
       "data_through": "2019-12-31",
       "price_source": "Yahoo Finance TQQQ Close",
@@ -105,7 +105,7 @@
     {
       "year": 2020,
       "price_return": 110.052,
-      "total_return": 110.0519,
+      "total_return": 110.052,
       "is_ytd": false,
       "data_through": "2020-12-31",
       "price_source": "Yahoo Finance TQQQ Close",
@@ -135,7 +135,7 @@
     {
       "year": 2023,
       "price_return": 193.0636,
-      "total_return": 198.0487,
+      "total_return": 198.0486,
       "is_ytd": false,
       "data_through": "2023-12-29",
       "price_source": "Yahoo Finance TQQQ Close",
@@ -145,7 +145,7 @@
     {
       "year": 2024,
       "price_return": 56.0749,
-      "total_return": 58.2677,
+      "total_return": 58.2678,
       "is_ytd": false,
       "data_through": "2024-12-31",
       "price_source": "Yahoo Finance TQQQ Close",
@@ -164,10 +164,10 @@
     },
     {
       "year": 2026,
-      "price_return": 3.3574,
-      "total_return": 4.358,
+      "price_return": -5.0645,
+      "total_return": -4.1454,
       "is_ytd": true,
-      "data_through": "2026-12-24",
+      "data_through": "2026-12-31",
       "price_source": "Yahoo Finance TQQQ Close",
       "total_return_source": "Yahoo Finance TQQQ Adjusted Close",
       "methodology": "yahoo_close_and_adjusted_close"
