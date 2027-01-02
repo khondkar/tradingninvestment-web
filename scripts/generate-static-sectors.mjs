@@ -134,6 +134,7 @@ try {
     schema.hasPart.push({
       '@type':'Dataset','@id':home+'#'+key+'-annual-data',url:home+'#'+key+'-chart-data',
       name:symbol+' annual price, total and inflation-adjusted returns',creator:publisher,
+      license:origin+'/research-license/',
       description:report.definitions.annual,temporalCoverage:(sector?report.annual[0].start_close:report.as_of.purchase_start)+'/'+report.as_of.daily_end,
       variableMeasured:['Price return (%)','Total return (%)','Real total return (%)'],
       citation:[report.sources.history,report.sources.inflation],distribution,

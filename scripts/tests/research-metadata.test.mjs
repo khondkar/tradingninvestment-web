@@ -1,5 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
+import {existsSync,readFileSync} from 'node:fs'
 import {applyArticleImage} from '../publication-html.mjs'
 
 const item = {path:'/study/',description:'Historical returns < 0% & controls'}
@@ -33,3 +34,22 @@ test('does not invent an author or use a different page’s canonical URL',()=>{
   assert.throws(()=>apply(html.replace('rel="author"','')),/author/)
   assert.throws(()=>apply(html.replace('/study/','/other/')),/canonical/)
 })
+
+// Postbuild reads the actual JSON-LD. An ImageObject license cannot cover a sibling Dataset.
+const dist = new URL('../../dist/', import.meta.url)
+for (const [ticker, slug] of [
+  ['xlu','xlu-stock-price-return-holdings-and-backtests'],
+  ['xlc','xlc-stock-price-return-holdings-and-backtests'],
+  ['spy','spy-return-drawdown-recovery'],
+]) {
+  test(`${ticker.toUpperCase()} annual Dataset links to the TNI research license`, {
+    skip: existsSync(dist) ? false : 'Requires the static site generated before postbuild',
+  }, () => {
+    const page = readFileSync(new URL(slug + '/index.html', dist), 'utf8')
+    const id = `https://tradingninvestment.com/${slug}/#${ticker}-annual-data`
+    const datasets = objects(page).flatMap(schema => schema.hasPart ?? [])
+      .filter(part => part['@type'] === 'Dataset' && part['@id'] === id)
+    assert.equal(datasets.length, 1, `Expected one Dataset at ${id}`)
+    assert.equal(datasets[0].license, 'https://tradingninvestment.com/research-license/', id)
+  })
+}
