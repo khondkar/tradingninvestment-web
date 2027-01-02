@@ -12,7 +12,7 @@ const charts = [
   '.giants-view', '.chart-surface', '.bt-figure', '.bt-bars', '.bank-earnings-figure',
   '.nac-bars', '.ns26-chart', '.ns26-bars', '.jpm-bars', '.sector-bars', '.sec-chart',
   '.tni-monthly-bar-chart', '.bank-earnings-chart', '.tni-leveraged-drawdown__timeline',
-  '.mh-graph', '.tni-etf-visual', '.tni-mini-chart', '.pc-plot', '.upro-pair-chart', '.tni-heatmap-flat', '[data-tni-chart]',
+  '.mh-graph', '.xu-lead-chart', '.tni-etf-visual', '.tni-mini-chart', '.pc-plot', '.upro-pair-chart', '.tni-heatmap-flat', '[data-tni-chart]',
 ].join(',')
 const media = '.tni-r-share-study img,svg,canvas,figure img,article img,main img,[role="img"]'
 const skip = 'a,button,header.site-header,footer,aside[role="dialog"],dialog,.tni-chart-tools,.tni-r-study,.tni-r-hub-card,.tq-film,.video-figure,.tower-video,.bt-video,.tni-r-company-list'
@@ -75,7 +75,10 @@ export function chartInfo(el: Element) {
   const section = el.closest('section,article,figure')
   const chartLabel = el.getAttribute('aria-label') || el.querySelector('svg[aria-label]')?.getAttribute('aria-label')
   const caption = el.querySelector('figcaption strong,h3')?.textContent
-  const heading = section?.querySelector('h2,h3') || section?.parentElement?.closest('section')?.querySelector('h2,h3')
+  // The XLU study contains several charts under different headings.
+  const localHeading = el.matches('.xu-lead-chart') ? el.previousElementSibling : null
+  const heading = localHeading?.matches('h2,h3') ? localHeading :
+    section?.querySelector('h2,h3') || section?.parentElement?.closest('section')?.querySelector('h2,h3')
   const subject = clean(document.querySelector('h1')?.textContent) || document.title.split('|')[0].trim()
   const prefix = document.querySelector('.ap[data-symbol]')?.getAttribute('data-symbol') || subject.match(/\(([A-Z.]{1,6})\)/)?.[1]
   const strategy=el.closest('.tni-trade-lab')?.getAttribute('data-strategy')

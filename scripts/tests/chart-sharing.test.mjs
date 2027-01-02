@@ -53,6 +53,19 @@ test('article links keep the section and exclude private fields and preview path
   }
 })
 
+test('XLU rolling returns share the full chart and keep toolbar icons out of the plot', async () => {
+  const { candidates } = await server.ssrLoadModule('/src/chart-sharing/targets.ts')
+  const { RollingLead } = await server.ssrLoadModule('/src/pages/sectors/study/Utilities.jsx')
+  const { default: css } = await server.ssrLoadModule('/src/pages/sectors/study/Utilities.css?raw')
+  const periods = [[2000, 2, 1.8], [2001, 1.9, 2]]
+  const markup = renderToStaticMarkup(createElement(RollingLead, {periods, years:10, wins:1}))
+  const card = markup.match(/^<div class="([^"]+)"/)[1]
+  assert.ok(candidates.split(',').includes('.'+card), 'mount the toolbar after the card')
+  assert.match(markup, /class="xu-linechart"[^>]*><svg /)
+  assert.match(css, /\.xu-linechart\s*>\s*svg\s*\{/)
+  assert.doesNotMatch(css, /\.xu-linechart\s+svg\s*\{/)
+})
+
 function checkChartControls(html) {
   assert.doesNotMatch(html,/LinkedIn|Facebook|Post to X|tni-chart-social/)
   const labels=[...html.matchAll(/<button [^>]*aria-label="([^"]+)"/g)].map(m=>m[1].split(' ')[0])

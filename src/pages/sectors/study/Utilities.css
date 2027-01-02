@@ -44,7 +44,7 @@ html body main.ix-fund #article[data-sector-study] #xlu-overview .fast-heading h
 #article .xu-credits,#article .xu-axis{color:#4b6677;font-size:clamp(12px,2.6cqi,14px);line-height:1.5}
 #article .xu-axis{margin-top:8px}
 #article .xu-linechart{height:clamp(175px,34cqi,265px);position:relative;margin:12px 17px 44px 32px}
-#article .xu-linechart svg{position:absolute;width:100%;height:100%;overflow:visible;z-index:1}
+#article .xu-linechart > svg{position:absolute;width:100%;height:100%;overflow:visible;z-index:1}
 #article .xu-linechart .xu-rule{display:block;position:absolute;left:0;right:0;border-top:1px dashed #c6d6de}
 #article .xu-linechart .xu-rule:nth-of-type(2){border-top:1px solid #819caa}
 #article .xu-linechart .xu-rule b{position:absolute;right:calc(100% + 8px);top:0;transform:translateY(-50%);font-size:13px;color:var(--xu-quiet);font-weight:550}
