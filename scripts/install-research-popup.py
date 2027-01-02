@@ -24,7 +24,7 @@ def returns_download():
         values = {}
         for row in data["data"]:
             year = row["year"]
-            if year >= data["current_year"]["year"] or "YTD" in row["label"]:
+            if year > data["summary"]["end_year"] or "YTD" in row["label"]:
                 continue
             if year in values or not math.isfinite(row["value"]):
                 raise ValueError(f"Invalid {index} return in {year}")

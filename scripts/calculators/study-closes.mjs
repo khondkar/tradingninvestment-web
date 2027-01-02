@@ -57,7 +57,10 @@ export function studyQuote(quote) {
   if (!id) return quote
   const study=json('src/data/charts/'+id+'AnnualReturns.json')
   assert.equal(study.ticker,quote.symbol)
-  const through=study.current_year.through_date
+  const through=study.current_year?.through_date ?? study.latest_close?.date ??
+    (id==='nasdaq' ? json('src/data/market/nasdaq/metadata.json').last_date : undefined)
+  if (!through && study.current_year===null) return quote
+  assert.ok(through,quote.symbol+' missing annual close date')
   if (through<=quote.through) return quote
   return extendCloses(quote,through,dailyRows(quote.symbol,id))
 }

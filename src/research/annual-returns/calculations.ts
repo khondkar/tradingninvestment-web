@@ -13,8 +13,35 @@ export type AnnualReturnsCalculationDataset = {
     label: string
     return_pct: number
     through_date?: string
-  }
+  } | null
   data: AnnualReturnRow[]
+  summary?: { end_year: number }
+  latest_close?: { date: string }
+}
+
+// Between the final close and the first new trading session there is no YTD row.
+export function lastCompletedYear(dataset: AnnualReturnsCalculationDataset) {
+  if (dataset.current_year) return dataset.current_year.year - 1
+  return dataset.summary?.end_year ?? Math.max(...dataset.data.map(row => row.year))
+}
+
+export function annualThrough(dataset: AnnualReturnsCalculationDataset) {
+  return dataset.current_year?.through_date ?? dataset.latest_close?.date
+}
+
+// A benchmark can already have a full December close while an asset is still YTD.
+export function matchingBenchmarkReturns(
+  asset: AnnualReturnsCalculationDataset,
+  benchmark: AnnualReturnsCalculationDataset,
+) {
+  const end = Math.min(lastCompletedYear(asset), lastCompletedYear(benchmark))
+  const matches = new Map(benchmark.data.filter(row => row.year <= end).map(row => [row.year, row.value]))
+  const current = asset.current_year
+  const peer = benchmark.current_year
+  if (current?.through_date && current.year === peer?.year && current.through_date === peer.through_date) {
+    matches.set(current.year, peer.return_pct)
+  }
+  return matches
 }
 
 export type CompletedPeriodReturn = {
@@ -40,17 +67,12 @@ export function calculateCompletedPeriodReturn(
   // ==========================================================================
   // TNI ANNUAL RETURNS — COMPLETED PERIOD CALENDAR CONTINUITY
   //
-  // Require the exact N completed calendar years immediately preceding the
-  // current year. Missing years or duplicate years invalidate the period.
+  // Require the exact N completed calendar years ending at the last full year.
+  // Missing years or duplicate years invalidate the period.
   // ==========================================================================
 
-  const expectedStartYear =
-    dataset.current_year.year -
-    years
-
-  const expectedEndYear =
-    dataset.current_year.year -
-    1
+  const expectedEndYear = lastCompletedYear(dataset)
+  const expectedStartYear = expectedEndYear - years + 1
 
   const selectedYears =
     dataset.data

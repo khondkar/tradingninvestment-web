@@ -1,3 +1,4 @@
+import { matchingBenchmarkReturns } from '../../research/annual-returns/calculations'
 import {hasStudy} from '../../pages/sectors/study/registry'
 import {isSectorFund} from '../../research/sectorSymbol'
 import ChartEmbedAction, {embeddedChart} from './ChartEmbedAction'
@@ -43,12 +44,8 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
   const [view,setView] = useState<View>('All years')
   const complete = annual.data.slice().sort((a,b)=>a.year-b.year)
   const latest = annual.current_year
-  const partial = latest.year > complete.at(-1)!.year && methods.at(-1)?.is_ytd
-  const matches = new Map(benchmark.data.map(r=>[r.year,r.value]))
-  if (partial && latest.year===benchmark.current_year.year && latest.through_date &&
-      latest.through_date===benchmark.current_year.through_date) {
-    matches.set(latest.year, benchmark.current_year.return_pct)
-  }
+  const partial = latest && latest.year > complete.at(-1)!.year && methods.at(-1)?.is_ytd
+  const matches = matchingBenchmarkReturns(annual, benchmark)
   const bySign = view==='Gains' || view==='Losses'
   const selected = bySign ? complete.filter(r=>view==='Gains'?r.value>0:r.value<0)
     : view==='All years' ? complete : complete.slice(-parseInt(view))
@@ -109,7 +106,7 @@ export default function TqqqPriceReturns({config, annual, benchmark, methods, do
     </div>
     <ChartEmbedAction asset={symbol} chart="annual" png={hasStudy(symbol)?{
       symbol,slug,kind:'price',filter:view,benchmark:peerLabel,limits:[min,min+span],
-      through:latest.through_date?date(latest.through_date):undefined,
+      through:latest?.through_date?date(latest.through_date):undefined,
       rows:rows.map(r=>({...r,peer:matches.get(r.year)}))
     }:undefined}/>
     {!embeddedChart && <>

@@ -1,3 +1,4 @@
+import { annualThrough } from '../research/annual-returns/calculations'
 import ChartEmbedAction, {embeddedChart} from '../components/research/ChartEmbedAction'
 import ResearchUsage from '../components/research/ResearchUsage'
 import ArticlePrice from '../components/research/ArticlePrice'
@@ -136,6 +137,7 @@ export default function GenericAnnualReturnsPage({
   finalSection,
 }: GenericAnnualReturnsPageProps) {
   const isSP500 = config.slug === 'sp-500-returns'
+  const through = annualThrough(dataset) ?? assetAsOfDate
   const isDow = config.symbol === '^DJI'
   const useShortStockIntro = (config.categories.includes('stock') || config.symbol === 'SOXL' || config.symbol === 'SQQQ' || config.symbol === 'QQQM') && Boolean(adjustedReturnsThrough)
 
@@ -425,7 +427,7 @@ export default function GenericAnnualReturnsPage({
     // Kamal Khondkar -> Quant Researcher -> TradingNInvestment research.
     // ========================================================================
 
-    const linked = annualDataLinks(config,dataset.current_year.through_date)
+    const linked = annualDataLinks(config,through)
     const articleSchema = {
       ...linked.article,
       '@context':
@@ -514,7 +516,7 @@ export default function GenericAnnualReturnsPage({
       '@type':
         'Dataset',
       ...(researchUpdated && {'@id': canonicalUrl + '#dataset'}),
-      dateModified: dataset.current_year?.through_date ?? assetAsOfDate,
+      dateModified: through,
       name:
         buildAnnualReturnsDatasetName(
           config,
@@ -797,10 +799,9 @@ export default function GenericAnnualReturnsPage({
     useMemo(() => {
       return filteredData.filter(
         (row) =>
-          row.year <
-          dataset.current_year.year,
+          row.year <= dataset.summary.end_year,
       )
-    }, [filteredData])
+    }, [filteredData, dataset.summary.end_year])
 
   // ==========================================================================
   // TNI RETURN EXPLORER — DYNAMIC STATISTICS
@@ -891,7 +892,7 @@ export default function GenericAnnualReturnsPage({
     filteredData.find(
       (row) =>
         row.year ===
-        dataset.current_year.year,
+        dataset.current_year?.year,
     )
 
   // ==========================================================================
@@ -901,7 +902,7 @@ export default function GenericAnnualReturnsPage({
   const rangeSummary =
     `${activeStartYear}–${
       activeEndYear ===
-      dataset.current_year.year
+      dataset.current_year?.year
         ? dataset.current_year.label
         : activeEndYear
     }`
@@ -1145,8 +1146,8 @@ export default function GenericAnnualReturnsPage({
             }}>{returnMeasures}</span></>}
           </h1>
 
-          {!['TQQQ','NVDA','CAT','WMT','BA','DIS','KO','HD','CSCO','AVGO','META','MU','V','CVX','UNH'].includes(config.symbol)&&<ArticlePrice symbol={config.symbol} throughDate={dataset.current_year.through_date}/>}
-          {dataset.current_year.through_date && (
+          {!['TQQQ','NVDA','CAT','WMT','BA','DIS','KO','HD','CSCO','AVGO','META','MU','V','CVX','UNH'].includes(config.symbol)&&<ArticlePrice symbol={config.symbol} throughDate={through}/>}
+          {through && (
             <div
               style={{
                 margin: '10px 0 0',
@@ -1164,8 +1165,8 @@ export default function GenericAnnualReturnsPage({
               )}
               <span style={config.seo.researchUpdated ? {display:'inline-block',marginInline:'6px'} : undefined}>
                 {config.seo.researchUpdated ? 'Market data through ' : useShortStockIntro ? 'Price and total returns through the close on ' : config.symbol === '^DJI' || config.symbol === '^IXIC' ? 'Price returns through the close on ' : 'Annual return data through '}
-                <time dateTime={dataset.current_year.through_date}>
-                  {formatReturnDate(dataset.current_year.through_date)}
+                <time dateTime={through}>
+                  {formatReturnDate(through)}
                 </time>
               </span>
               {adjustedReturnsThrough && (
@@ -1321,18 +1322,18 @@ export default function GenericAnnualReturnsPage({
             ) : <>
               Historical {config.name} annual price-return
               statistics from {dataset.summary.start_year} to present, with the
-              current year reported separately as year-to-date.
+              latest completed year included in the historical figures.
             </>}{' '}
-            {dataset.current_year.through_date && (
+            {through && (
               <strong
                 style={{
                   color: '#123B73',
                   fontWeight: 700,
                 }}
               >
-                {useShortStockIntro
-                  ? `YTD through ${formatReturnDate(dataset.current_year.through_date)}.`
-                  : `(Market data through ${formatReturnDate(dataset.current_year.through_date)})`}
+                {useShortStockIntro && dataset.current_year
+                  ? `YTD through ${formatReturnDate(through)}.`
+                  : `(Market data through ${formatReturnDate(through)})`}
               </strong>
             )}
           </p>}
@@ -1406,7 +1407,7 @@ export default function GenericAnnualReturnsPage({
               detail={`${dataset.summary.worst_year.year}`}
             />
 
-            {!compact && !isDow && !isSP500 && <StatCard
+            {!compact && !isDow && !isSP500 && dataset.current_year && <StatCard
               label="Current Year Return"
               value={formatReturn(
                 dataset.current_year
@@ -2456,8 +2457,7 @@ export default function GenericAnnualReturnsPage({
                           background:
                             row.year ===
                             dataset
-                              .current_year
-                              .year
+                              .current_year?.year
                               ? '#fbfdff'
                               : '#ffffff',
                         }}
@@ -2476,8 +2476,7 @@ export default function GenericAnnualReturnsPage({
                             fontWeight:
                               row.year ===
                               dataset
-                                .current_year
-                                .year
+                                .current_year?.year
                                 ? 800
                                 : 650,
                           }}
@@ -2586,7 +2585,7 @@ export default function GenericAnnualReturnsPage({
                 1.6,
             }}
           >
-            The current year is reported as year-to-date (YTD). Historical
+            {dataset.current_year && "The current year is reported as year-to-date (YTD). "}Historical
             figures in this table are {config.name} price returns.
           </div>
         </section>
@@ -2638,8 +2637,7 @@ export default function GenericAnnualReturnsPage({
             {isSP500 || compact || isDow ? 'These figures reflect the completed years in your selection.' : (
               <>Statistics below update with the selected filters. Average,
               median, best and worst annual returns use completed calendar years
-              only, so the current YTD period does not distort historical annual
-              statistics.</>
+              only.</>
             )}
           </p>
 
@@ -2716,7 +2714,7 @@ export default function GenericAnnualReturnsPage({
               />
             )}
 
-            {filteredCurrentYear && (
+            {filteredCurrentYear && dataset.current_year && (
               <StatCard
                 label={
                   dataset

@@ -27,8 +27,12 @@ for (const [day, level] of csv(market + 'stock-sp500-tail.csv')) {
   if (day > lastDaily) sp.set(day, +level)
 }
 const quote = chart('sp500').latest_close
-if (sp.has(quote.date)) close(quote.close, sp.get(quote.date), 0.005)
-else sp.set(quote.date, quote.close)
+// The daily CSV and its tail can lag the final sessions in the drawdown series.
+const lastTail = [...sp.keys()].at(-1)
+for (const row of json('public/data/research/sp500-drawdowns.json').series) {
+  if (row.date > lastTail && row.date <= quote.date) sp.set(row.date, row.close)
+}
+close(quote.close, sp.get(quote.date), 0.005)
 const indexes = [sp,
   new Map(csv(market + 'dow/daily.csv').map(r => [r[0], +r[1]])),
   new Map(csv(market + 'nasdaq/daily.csv').map(r => [r[0], +r[4]]))]
@@ -45,13 +49,20 @@ test('all annual price returns, inflation adjustments and public downloads agree
   rows.forEach((r, i) => {
     assert.deepEqual(annual[i].slice(0,5).map(Number), [r.year, r.price_return, r.total_return, r.real_total_return, r.inflation])
     if (!r.is_ytd) close(r.real_total_return, (100 + r.total_return) / (1 + r.inflation / 100) - 100, .0002)
-    if (r.year >= 1928) close(r.price_return, 100 * (yearEnds.get(r.year) / yearEnds.get(r.year - 1) - 1), .0001)
+    if (r.year >= 1928) {
+      const level = r.is_ytd ? sp.get(r.data_through) : yearEnds.get(r.year)
+      close(r.price_return, 100 * (level / yearEnds.get(r.year - 1) - 1), .0001)
+    }
     if (r.year >= 2023 && cpi[r.inflation_through.slice(0,7)]) {
       close(r.inflation, 100 * (cpi[r.inflation_through.slice(0,7)] / cpi[(r.year - 1) + '-12'] - 1), .0001)
     }
   })
   close(quote.previous_close, sp.get(quote.previous_date), .005)
-  close(chart('sp500').current_year.return_pct, rows.at(-1).price_return, .005)
+  const prices = chart('sp500')
+  const lastPrice = prices.current_year ?? prices.data.at(-1)
+  // The return-methods table and price chart can have independent cutoffs.
+  assert.equal(lastPrice.year, Number(quote.date.slice(0, 4)))
+  close(prices.current_year?.return_pct ?? lastPrice.value, 100 * (sp.get(quote.date) / yearEnds.get(lastPrice.year - 1) - 1), .005)
 })
 
 test('reconstructed price, dividend, inflation and subsequent historical total returns reconcile with source tables', () => {
@@ -99,7 +110,8 @@ test('Compare and all four crisis periods use the same daily index levels in the
   const monthly = new Map()
   for (const p of prices) {
     const row = [p.sp500, p.dow, p.nasdaq]
-    indexes.forEach((series, i) => close(row[i], series.get(p.date), .000001))
+    // Supplemental S&P closes are published to four decimal places.
+    indexes.forEach((series, i) => close(row[i], series.get(p.date), i === 0 && p.date > lastTail ? .00005 : .000001))
     if (p.date >= '1971-12-01') monthly.set(p.date.slice(0,7), [p.date, ...row])
   }
   assert.deepEqual(comparison.monthly, [...monthly.values()])

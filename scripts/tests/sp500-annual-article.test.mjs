@@ -21,15 +21,16 @@ test('the S&P 500 article compares complete periods once, using the same dates a
     assert.equal(seo.title, originalTitle)
     assert.equal(seo.socialTitle, originalTitle)
     assert.ok(opening.includes('<h1>' + originalTitle.replaceAll('&', '&amp;') + '</h1>'))
-    assert.ok(opening.includes('dateTime="' + data.current_year.through_date + '"'))
+    assert.ok(opening.includes('dateTime="' + (data.current_year?.through_date ?? data.latest_close.date) + '"'))
     assert.doesNotMatch(opening, /total return|dividend return|dividend contribution| pp\b/i)
     assert.match(opening, /Price returns exclude dividends/)
-    const prices = [{ year: data.current_year.year, value: data.current_year.return_pct }, ...data.data.slice(-5).reverse()]
+    const prices = data.data.filter(r => r.year <= data.summary.end_year).slice(-5).reverse()
+    if (data.current_year) prices.unshift({ year: data.current_year.year, value: data.current_year.return_pct })
     const visible = Array.from(opening.matchAll(/<tr[^>]*><th scope="row">([\s\S]*?)<\/tr>/g), m => m[1])
     assert.equal(visible.length, prices.length)
     for (const [i, row] of prices.entries()) {
       assert.ok(visible[i].startsWith(String(row.year)))
-      assert.equal(visible[i].includes('YTD'), i === 0)
+      assert.equal(visible[i].includes('YTD'), row.year === data.current_year?.year)
       const values = Array.from(visible[i].matchAll(/<td[^>]*>(.*?)<\/td>/g), m => m[1].replace(/<[^>]+>/g, ''))
       assert.deepEqual(values, [(row.value > 0 ? '+' : '') + row.value.toFixed(2) + '%'])
     }
@@ -51,7 +52,7 @@ test('the S&P 500 article compares complete periods once, using the same dates a
     assert.doesNotMatch(html, /figure is the arithmetic average|requires a different calculation|YEAR VIEW|Historical Returns Research/)
     const rows = Array.from(table.matchAll(/<tr><th scope="row">(.*?)<\/tr>/g), m => m[1])
     assert.equal(rows.length, 4)
-    const end = data.current_year.year - 1
+    const end = data.summary.end_year
     for (const [i, years] of [3, 5, 10, 20].entries()) {
       const start = end - years + 1
       const values = data.data.filter(r => r.year >= start && r.year <= end).map(r => r.value)

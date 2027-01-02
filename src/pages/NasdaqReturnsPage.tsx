@@ -5,7 +5,7 @@ import nasdaqAnnualReturns from '../data/charts/nasdaqAnnualReturns.json'
 import nasdaqAdjustments from '../data/charts/nasdaqAdjustments.json'
 import sp500AnnualReturns from '../data/charts/sp500AnnualReturns.json'
 import { nasdaqAnnualReturnsConfig } from '../research/annual-returns/nasdaq'
-import { calculateCompletedPeriodReturn } from '../research/annual-returns/calculations'
+import { annualThrough, calculateCompletedPeriodReturn } from '../research/annual-returns/calculations'
 import { formatReturn, type AnnualReturnsPageData } from '../research/annual-returns/pageShared'
 import GenericAnnualReturnsPage from '../templates/GenericAnnualReturnsPage'
 import GenericHistoricalPriceChart from '../templates/GenericHistoricalPriceChart'
@@ -40,7 +40,9 @@ function NasdaqFAQ() {
   const {summary, current_year: latest} = dataset
   const items = [
     ['When does the Nasdaq Composite return history begin?', 'The daily closing series starts in February 1971. The first full calendar year is 1972.'],
-    ['What is the Nasdaq Composite return this year?', 'Its price return through ' + latest.through_date + ' was ' + formatReturn(latest.return_pct) + '.'],
+    latest
+      ? ['What is the Nasdaq Composite return this year?', 'Its price return through ' + latest.through_date + ' was ' + formatReturn(latest.return_pct) + '.']
+      : ['What was the Nasdaq Composite return in ' + summary.end_year + '?', 'The full-year price return was ' + formatReturn(dataset.data.find(row => row.year === summary.end_year)!.value) + '.'],
     ['What was the average annual return?', 'The average annual price return was ' + formatReturn(summary.average_annual_return_pct) + ' across the completed years from 1972 through ' + summary.end_year + '.'],
     ['Which years had the best and worst returns?', 'The highest price return was ' + formatReturn(summary.best_year.return_pct) + ' in ' + summary.best_year.year + '. The lowest was ' + formatReturn(summary.worst_year.return_pct) + ' in ' + summary.worst_year.year + '.'],
     ['How often did the Nasdaq finish higher?', summary.positive_years + ' of ' + summary.completed_years_analyzed + ' full calendar years had positive price returns.'],
@@ -70,7 +72,7 @@ export default function NasdaqReturnsPage() {
     benchmarkName="S&P 500"
     assetAsOfDate={risk.through}
     adjustedReturnsThrough={nasdaqAdjustments.years.at(-1)?.date}
-    benchmarkAsOfDate={sp500AnnualReturns.current_year.through_date}
+    benchmarkAsOfDate={annualThrough(sp500AnnualReturns)}
     beforeGrowthExplorer={<HistoricalChart />}
     afterAnnualChart={rows => <NasdaqDistribution method="price" rows={rows} />}
     afterMethodology={<NasdaqFAQ />}

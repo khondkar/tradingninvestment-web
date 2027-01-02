@@ -76,6 +76,7 @@ const indexResearchData: Record<
   "^GSPC": {
     config: sp500AnnualReturnsConfig,
     dataset: sp500AnnualReturns as AnnualReturnsPageData,
+    assetAsOfDate: sp500Metadata.last_date,
   },
   "^IXIC": {
     config: nasdaqAnnualReturnsConfig,

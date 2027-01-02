@@ -1,3 +1,5 @@
+import type { AnnualReturnsCalculationDataset } from './calculations'
+
 // ============================================================================
 // TNI ANNUAL RETURNS — SHARED PAGE TYPES / HELPERS / CARDS
 //
@@ -52,12 +54,8 @@ export type AnnualReturnsPageData = {
     }
   }
 
-  current_year: {
-    year: number
-    label: string
-    return_pct: number
-    through_date?: string
-  }
+  current_year: AnnualReturnsCalculationDataset['current_year']
+  latest_close?: { date: string }
 
   data: AnnualReturnRecord[]
 }

@@ -1,3 +1,4 @@
+import type { AnnualReturnsCalculationDataset } from '../annual-returns/calculations'
 import annual from '../../data/charts/sp500AnnualReturns.json'
 import dataset from '../../data/sp500-historical-return-methods.json'
 import { completeYears, fromInception, holdingPeriods, median, rolling, summarize } from './math'
@@ -10,7 +11,8 @@ export const latest = rows[rows.length - 1]
 // The same after-close snapshot used by the annual S&P 500 research run.
 // Total returns and CPI have their own through dates in the methods file.
 export const quote = annual.latest_close
-export const priceYtd = annual.current_year?.through_date === quote.date ? annual.current_year.return_pct : null
+const snapshot: AnnualReturnsCalculationDataset = annual
+export const priceYtd = snapshot.current_year?.through_date === quote.date ? snapshot.current_year.return_pct : null
 const marketDate = quote.date > latest.data_through ? quote.date : latest.data_through
 export const nominal = summarize(complete, 'total_return')
 export const real = summarize(complete, 'real_total_return')

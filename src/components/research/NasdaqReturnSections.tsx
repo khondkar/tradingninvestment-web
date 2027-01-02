@@ -1,7 +1,8 @@
 import { lazy, Suspense, useState, type ReactNode } from 'react'
 import series from 'virtual:nasdaq-history'
 import archive from '../../data/charts/nasdaqAdjustments.json'
-import prices from '../../data/charts/nasdaqAnnualReturns.json'
+import priceData from '../../data/charts/nasdaqAnnualReturns.json'
+import type { AnnualReturnsPageData } from '../../research/annual-returns/pageShared'
 import { adjustedReturns } from '../../research/annual-returns/nasdaqMeasures'
 import { IndexNavigation, ReturnChart, ReturnStatistics, ReturnTable, sectionIds, pct, type Method } from './IndexReturnControls'
 import { IndexDrawdown, IndexRecovery, date } from './IndexRiskSections'
@@ -29,7 +30,8 @@ const through = new Date(archive.throughMonth + '-01').toLocaleDateString('en-US
 const historyUrl = 'https://finance.yahoo.com/quote/%5EIXIC/history/'
 const page = 'nasdaq-historical-annual-returns'
 const downloads = declineDownloads('Nasdaq', page)
-const annual = [...prices.data.map(row=>({year:row.year, label:String(row.year), value:row.value})),
+const prices: AnnualReturnsPageData = priceData
+const annual = [...prices.data.filter(row => row.year <= prices.summary.end_year).map(row=>({year:row.year, label:String(row.year), value:row.value})),
   ...(prices.current_year ? [{year:prices.current_year.year,label:prices.current_year.label,value:prices.current_year.return_pct}] : [])]
   .reverse().map(r=>({...r, adjusted:rows.find(a=>a.year===r.year), adjustedDate:archive.years.find(a=>a.date.startsWith(String(r.year)))?.date}))
 

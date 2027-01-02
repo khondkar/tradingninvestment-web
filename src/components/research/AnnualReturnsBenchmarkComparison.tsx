@@ -1,3 +1,4 @@
+import { matchingBenchmarkReturns } from '../../research/annual-returns/calculations'
 import { useMemo, useState } from 'react'
 
 import {
@@ -43,24 +44,13 @@ export default function AnnualReturnsBenchmarkComparison({
   benchmarkAsOfDate,
 }: Props) {
   const comparison = useMemo(() => {
-    const currentYear =
-      assetDataset.current_year.year
-
-    const benchmarkByYear =
-      new Map(
-        benchmarkDataset.data.map(
-          (record) => [
-            record.year,
-            record.value,
-          ],
-        ),
-      )
+    const benchmarkByYear = matchingBenchmarkReturns(assetDataset, benchmarkDataset)
 
     const rows: ComparisonRow[] =
       assetDataset.data
         .filter(
           (record) =>
-            record.year < currentYear &&
+            record.year <= assetDataset.summary.end_year &&
             benchmarkByYear.has(
               record.year,
             ),
@@ -115,32 +105,15 @@ export default function AnnualReturnsBenchmarkComparison({
       outperformYears -
       underperformYears
 
-    const assetCurrent =
-      assetDataset.data.find(
-        (record) =>
-          record.year ===
-          currentYear,
-      )
-
-    const benchmarkCurrent =
-      benchmarkDataset.data.find(
-        (record) =>
-          record.year ===
-          currentYear,
-      )
-
+    const current = assetDataset.current_year
+    const peer = current && benchmarkByYear.get(current.year)
     const currentYearComparison =
-      assetCurrent &&
-      benchmarkCurrent
+      current && peer != null
         ? {
-            year: currentYear,
-            assetReturn:
-              assetCurrent.value,
-            benchmarkReturn:
-              benchmarkCurrent.value,
-            excessReturn:
-              assetCurrent.value -
-              benchmarkCurrent.value,
+            year: current.year,
+            assetReturn: current.return_pct,
+            benchmarkReturn: peer,
+            excessReturn: current.return_pct - peer,
           }
         : null
 
@@ -543,10 +516,7 @@ export default function AnnualReturnsBenchmarkComparison({
       >
         Comparison uses calendar-year
         price returns over the common
-        historical period. Current-year
-        YTD performance is shown
-        separately and is excluded from
-        completed-year statistics.
+        historical period. Partial years are excluded from completed-year statistics.
       </p>
     </section>
   )
