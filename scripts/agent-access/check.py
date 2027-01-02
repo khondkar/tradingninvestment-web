@@ -3,6 +3,8 @@ from collections import defaultdict
 from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 from urllib.robotparser import RobotFileParser
 from urllib.parse import parse_qsl, unquote, urljoin, urlsplit
 from xml.etree import ElementTree
@@ -12,7 +14,7 @@ import math
 import re
 import sys
 
-from publication_gate import PublicationGate
+from publication_gate import PublicationGate, ReviewRequired
 from research_mcp import verify_delivery
 from research_api import check_partial, finite, make_document, publish_api
 
@@ -458,6 +460,33 @@ def catalog_topics(dist, registry):
     return topics
 
 
+class PublisherApprovalPending(ValueError):
+    """Validated preview, still blocked until every publisher decision matches."""
+
+
+def verify_catalog(target_root, records, documents, readable):
+    target = local_path(target_root, CATALOG)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    data = {"schema_version": 1, "articles": records}
+    target.write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8")
+    require(read_json(target) == data, "published research catalog does not match the release")
+    publish_api(target_root, data, documents, ORIGIN, readable)
+    verify_delivery(target_root / "api/v1", data)
+
+
+def preview_catalog(dist, records, documents, readable):
+    # API generation writes discovery links into HTML. Keep every draft write
+    # outside dist. Only copy the documents touched by the API generator.
+    with TemporaryDirectory(prefix="tni-review-") as tmp:
+        preview = Path(tmp)
+        pages = [local_path(dist, r["url"]) / "index.html" for r in records]
+        for source in pages + [dist / "research/index.html", dist / "llms.txt", dist / "llms-full.txt"]:
+            target = preview / source.relative_to(dist.resolve())
+            target.parent.mkdir(parents=True, exist_ok=True)
+            copyfile(source, target)
+        verify_catalog(preview, records, documents, readable)
+
+
 def audit(dist, existing, *, publish=False, gate=None):
     folder = dist / "data/calculators"
     coverage = read_json(folder / "articles.json")
@@ -503,6 +532,7 @@ def audit(dist, existing, *, publish=False, gate=None):
     if gate:
         gate.check_routes(dist, routes, growth)
     errors, downloads = [], {}
+    pending = []
     records, documents = [], []
     strict = 0
     for url in sorted(routes):
@@ -533,7 +563,13 @@ def audit(dist, existing, *, publish=False, gate=None):
             if url in growth:
                 readable(growth[url]["guide"])
                 check_growth(dist, url, growth[url], links, listing, all_rows, page)
-            review = gate.review(dist, url, html, metadata, files) if gate else None
+            try:
+                review = gate.review(dist, url, html, metadata, files) if gate else None
+            except ReviewRequired as request:
+                # No waivers apply to a different or unsigned release. Run all
+                # evidence checks, then refuse publication even if they pass.
+                pending.append(request)
+                review = set()
             waived = review or set()
             checked = False
             if review is not None or path not in existing or page.kind or page.tools:
@@ -564,15 +600,18 @@ def audit(dist, existing, *, publish=False, gate=None):
         except (ValueError, KeyError, OSError, TypeError, csv.Error, OverflowError, ZeroDivisionError) as exc:
             errors.append(f"{url}: {exc}")
     if errors:
-        raise ValueError("\n".join(errors))
+        raise ValueError("\n".join(errors + [str(request) for request in pending]))
     require(not all_rows, "unexpected series in combined CSV")
+    if pending:
+        if publish:
+            preview_catalog(dist.resolve(), records, documents, readable)
+            print(f"Verified discovery, page evidence, calculator data and private API/MCP preview "
+                  f"for {len(records)} articles. No release published.", flush=True)
+            for request in pending:
+                print(f"TNI review ready | {request.url} | {request.version}", flush=True)
+        raise PublisherApprovalPending("\n".join(str(request) for request in pending))
     if publish:
-        target = local_path(dist, CATALOG)
-        data = {"schema_version": 1, "articles": records}
-        target.write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8")
-        require(read_json(target) == data, "published research catalog does not match the release")
-        publish_api(dist, read_json(target), documents, ORIGIN, readable)
-        verify_delivery(dist / "api/v1", data)
+        verify_catalog(dist, records, documents, readable)
         print(f"Published and verified {len(documents)} articles through API and MCP.")
     return (f"Verified {len(registry)} direct Research links and category paths. "
             f"Agent access passed for {len(routes)} articles ({strict} under the new release rules). "
@@ -582,5 +621,8 @@ def audit(dist, existing, *, publish=False, gate=None):
 if __name__ == "__main__":
     try:
         print(audit(ROOT / "dist", read_json(Path(__file__).with_name("existing-research.json")), publish=True, gate=PublicationGate()))
+    except PublisherApprovalPending as error:
+        sys.exit("Publisher approval required. Open scripts/agent-access/publisher.html locally "
+                 "and paste one TNI review ready line per release.\n" + str(error))
     except (OSError, ValueError, KeyError, TypeError, csv.Error) as error:
         sys.exit("Agent access check failed\n" + str(error))

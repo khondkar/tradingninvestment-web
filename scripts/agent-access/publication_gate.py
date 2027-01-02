@@ -49,11 +49,20 @@ def release_id(url, html, files):
     return digest(json.dumps(inputs, sort_keys=True, separators=(',', ':')))
 
 
+class ReviewRequired(ValueError):
+    """The publisher has not decided on this exact release."""
+
+    def __init__(self, url, version):
+        self.url, self.version = url, version
+        super().__init__(f"Publisher review missing or stale for {url} release {version}. "
+                         "Complete checks 01-10 or record specific publisher exceptions.")
+
+
 def decision(reviews, url, version):
     hint = f"{url} release {version}"
     record = reviews.get(url)
-    require(isinstance(record, dict) and record.get("release") == version,
-            f"Publisher review missing or stale for {hint}. Complete checks 01-10 or record specific publisher exceptions.")
+    if not isinstance(record, dict) or record.get("release") != version:
+        raise ReviewRequired(url, version)
     require(set(record) == {"publisher", "reviewer", "date", "release", "passed", "waived"},
             "incomplete publisher review for " + hint)
     for k in ("publisher", "reviewer"):

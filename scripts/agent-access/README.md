@@ -82,6 +82,19 @@ A successful build requires all ten pre-merge decisions. The publisher controls 
 4. A publisher may waive individual editorial requirements. Item 03 permits incomplete evidence markup and 08 permits missing custom examples. These exceptions leave `evidence_checked` false. A waiver cannot suppress broken data, incorrect published calculator examples, failed tests, privacy checks, invalid canonical URLs or catalog/API/MCP errors.
 5. Keep checks 11 and 12 open until the site is live. The IndexNow workflow verifies live Research, changed articles and dashboards, API records and downloads first. A mismatch stops notification. Verify public retrieval independently and record Google indexing status separately.
 
+### One publisher decision
+
+When a review is missing or stale, the build checks the draft with no inherited exceptions. It tests the catalog, API and MCP in a temporary directory. A successful preview prints one line per pending article in this format.
+
+`TNI review ready | https://tradingninvestment.com/example-study/ | <64-character release ID>`
+
+The build still stops. A preview does not approve a release. If technical checks fail, fix the reported problems first. The full checklist and the publisher's authority to record individual exceptions still apply.
+
+1. Open a trusted local copy of [publisher.html](publisher.html) from disk. It works offline. Paste the exact line for one article from the latest build and check the URL and release ID. Inspect the research and complete the human review, including the source, calculator, device and privacy checks in the [publication checklist](../../.github/pull_request_template.md).
+2. In the service's Render Environment settings, keep a private backup of the current `TNI_PUBLISHER_REVIEWS` value. Paste that existing JSON into the local form. Never share the value in chat, commits or logs. The form is for an existing review map. For initial setup, use the record format above.
+3. Enter your name as publisher. The reviewer defaults to you and the date defaults to today in UTC. Change them if needed. Add individual exceptions only with explicit check numbers and reasons. One **Approve and copy** action confirms every remaining check for this specific URL and release. It produces the existing JSON format, preserving other URLs.
+4. Replace only the review variable's value in Render. For several releases, use the last copied value as input for the next article so the decisions accumulate. Select **Save, rebuild, and deploy** once. The server independently validates every record and reruns the checks. Clear the clipboard after use.
+
 ### Private review sheet
 
 After a successful build, run `node scripts/agent-access/publication-review.mjs ../TNI-review.html nvda-returns` to create a local, printable checklist for each article. Use a fresh output filename for each build. The final article ID is optional and sets the initial selection. The sheet uses the same 12 items as the pull request template. It shows declared dates, tables and links without presuming human approval. Counts of marked sources can be lower than the number of links in the text.

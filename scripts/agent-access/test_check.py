@@ -1,6 +1,9 @@
 """Minimal builds exercise the same gate used at the end of npm run build."""
 import json
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
 import hashlib
 from publication_gate import CHECKS, PublicationGate, decision, release_id, unique
 from copy import deepcopy
@@ -9,7 +12,7 @@ from research_mcp import Library, Server, VERSION_KEY
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
-from check import audit, BASE, ORIGIN, CATALOG, Page, check_displayed_return
+from check import audit, BASE, ORIGIN, CATALOG, Page, PublisherApprovalPending, check_displayed_return
 
 URL = ORIGIN + "/test-study/"
 HTML = """<!doctype html><html><head><title>Investment costs</title>
@@ -85,6 +88,38 @@ class ReleaseTests(unittest.TestCase):
         file.write_text(value if isinstance(value, str) else json.dumps(value), encoding="utf-8")
 
 
+    def test_pending_review_validates_delivery_without_writing_to_the_site(self):
+        gate = PublicationGate()
+        gate.support.update(("/research/", "/research/etfs/"))
+        gate.reviews = {}
+        def snapshot():
+            return {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        before = snapshot()
+        output = StringIO()
+        with redirect_stdout(output), self.assertRaisesRegex(PublisherApprovalPending, "Publisher review missing"):
+            audit(self.root, {}, publish=True, gate=gate)
+        self.assertRegex(output.getvalue(), r"TNI review ready \| " + URL + r" \| [a-f0-9]{64}\n")
+        self.assertEqual(before, snapshot())
+        with patch("check.verify_delivery", side_effect=ValueError("invalid MCP data")):
+            output = StringIO()
+            with redirect_stdout(output), self.assertRaisesRegex(ValueError, "invalid MCP data"):
+                audit(self.root, {}, publish=True, gate=gate)
+            self.assertNotIn("TNI review ready", output.getvalue())
+        self.assertEqual(before, snapshot())
+
+    def test_pending_or_stale_review_does_not_hide_evidence_errors(self):
+        gate = PublicationGate()
+        gate.support.update(("/research/", "/research/etfs/"))
+        self.write("/test-study/index.html", HTML.replace("data-tni-method", "class"))
+        for reviews in ({}, {URL: {"release":"old", "waived":{"03":"previous decision"}}}):
+            gate.reviews = reviews
+            output = StringIO()
+            with redirect_stdout(output), self.assertRaisesRegex(ValueError, "missing visible data-tni-method"):
+                audit(self.root, {}, publish=True, gate=gate)
+            self.assertNotIn("TNI review ready", output.getvalue())
+            self.assertFalse((self.root / "api/v1").exists())
+
+    @patch("sys.stdout", new=StringIO())  # Keep test release IDs out of build logs.
     def test_new_release_requires_publisher_record_and_rejects_stale_decisions(self):
         gate = PublicationGate()
         gate.support.update(("/research/", "/research/etfs/"))
