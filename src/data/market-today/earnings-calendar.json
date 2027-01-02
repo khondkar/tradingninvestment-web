@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2027-01-01T18:53:43.853Z",
+  "generated_at_utc": "2027-01-02T03:31:41.480Z",
   "as_of": "2027-01-01",
   "history_start": "2026-11-11",
   "through": "2027-02-05",
@@ -2829,7 +2829,7 @@
       "eps_estimate": 0.71,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 7
+      "analysts": 9
     },
     {
       "ticker": "GE",
@@ -3330,10 +3330,10 @@
       "report_date": "2027-02-02",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 1.65,
+      "eps_estimate": 1.63,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 5
+      "analysts": 4
     },
     {
       "ticker": "CB",
