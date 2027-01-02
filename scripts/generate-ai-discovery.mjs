@@ -1,6 +1,7 @@
 import * as communication from '../src/pages/sectors/study/communication.mjs'
 import {reportPath,annualPath} from '../src/pages/sectors/spy/researchData.mjs'
 import {sectorPublications,indexFunds} from './sector-catalog.mjs'
+import {fundedLinks} from './funded-discovery.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -92,6 +93,7 @@ const llms = [
   '- [S&P 500 market breadth today](https://tradingninvestment.com/stock-market-breadth-today/) — Closing advance/decline counts, stocks above their moving averages, 52-week highs and lows, and sector ETF returns.',
   ...interactiveResearch,
   '',
+  ...fundedLinks,
   '## Published Research',
   '',
   ...sortedItems.map(
@@ -276,6 +278,8 @@ const full = [
   '## Interactive research and data',
   '',
   ...interactiveResearch,
+  '',
+  ...fundedLinks,
   '',
   ...sortedItems.flatMap(
     (item) => [

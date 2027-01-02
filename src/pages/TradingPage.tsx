@@ -1,3 +1,4 @@
+import { AccountPaths, AccountQuestions } from '../components/trading/AccountPaths'
 import OptionsBrokerage from '../components/trading/OptionsBrokerage'
 import RegularBrokerage from '../components/trading/RegularBrokerage'
 import { equityScanners } from '../components/market/ScannerLinks'
@@ -78,6 +79,7 @@ function TradingContent({path}:{path:string}) {
     <div className="tni-tr-hero-art" aria-hidden="true"/>
   </header>}
   <details className="tni-tr-mobile-sections"><summary>Trading sections <span aria-hidden="true">⌄</span></summary><nav aria-label="Trading section navigation"><TradingLinks active={path}/></nav></details>
+  {comparison && <AccountPaths path={path}/>}
   {comparison ?? <>
   {overview && !query && (
     <nav className="tni-tr-categories" aria-label="Explore Trading">
@@ -97,5 +99,6 @@ function TradingContent({path}:{path:string}) {
   {(overview||brokerage)&&!query&&<section className="tni-tr-section"><div className="tni-tr-section-title"><h2>{brokerage&&path!=='/trading/brokerage/'?route.title:'Brokerage'}</h2></div><p className="tni-tr-count">Compare stock, ETF and options brokers or explore funded accounts.</p><div className="tni-tr-tool-grid">{routes.slice(6).filter(r=>overview||path==='/trading/brokerage/'||path===r.path).map(r=><article className="tni-tr-broker" key={r.path}><span className="tni-tr-kicker">{r.path.endsWith('/funded-accounts/') ? 'DIRECTORY' : 'COMPARISON'}</span><h3>{r.title}</h3><p>{r.description}</p>{path!==r.path&&<a href={r.path}>View category →</a>}</article>)}</div></section>}
   <footer className="tni-tr-note">Educational research and tools. Historical results do not establish future trading performance.</footer>
   </>}
+  {comparison && <AccountQuestions path={path}/>}
  </main></div>
 }

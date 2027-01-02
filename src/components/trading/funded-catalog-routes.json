@@ -1,0 +1,611 @@
+[
+  {
+    "id": "10four",
+    "path": "/trading/brokerage/funded-accounts/10four/",
+    "title": "10FOUR",
+    "metaTitle": "10FOUR Account Fees, Drawdown & Payout Rules",
+    "description": "Compare 10FOUR account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "ai-prop",
+    "path": "/trading/brokerage/funded-accounts/ai-prop/",
+    "title": "AI Prop",
+    "metaTitle": "AI Prop Account Fees, Drawdown & Payout Rules",
+    "description": "Compare AI Prop account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "aifo-global",
+    "path": "/trading/brokerage/funded-accounts/aifo-global/",
+    "title": "AIFO Global",
+    "metaTitle": "AIFO Global Account Fees, Drawdown & Payout Rules",
+    "description": "Compare AIFO Global account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "alpha-funded",
+    "path": "/trading/brokerage/funded-accounts/alpha-funded/",
+    "title": "Alpha Funded",
+    "metaTitle": "Alpha Funded Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Alpha Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "alpinefunded",
+    "path": "/trading/brokerage/funded-accounts/alpinefunded/",
+    "title": "AlpineFunded",
+    "metaTitle": "AlpineFunded Account Fees, Drawdown & Payout Rules",
+    "description": "Compare AlpineFunded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "amadeux",
+    "path": "/trading/brokerage/funded-accounts/amadeux/",
+    "title": "Amadeux",
+    "metaTitle": "Amadeux Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Amadeux account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "apteros-trading",
+    "path": "/trading/brokerage/funded-accounts/apteros-trading/",
+    "title": "Apteros Trading",
+    "metaTitle": "Apteros Trading Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Apteros Trading account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "axis-funded",
+    "path": "/trading/brokerage/funded-accounts/axis-funded/",
+    "title": "Axis Funded",
+    "metaTitle": "Axis Funded Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Axis Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "ck-propfirm",
+    "path": "/trading/brokerage/funded-accounts/ck-propfirm/",
+    "title": "CK Propfirm",
+    "metaTitle": "CK Propfirm Account Fees, Drawdown & Payout Rules",
+    "description": "Compare CK Propfirm account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "clarity-traders",
+    "path": "/trading/brokerage/funded-accounts/clarity-traders/",
+    "title": "Clarity Traders",
+    "metaTitle": "Clarity Traders Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Clarity Traders account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "clickfunded",
+    "path": "/trading/brokerage/funded-accounts/clickfunded/",
+    "title": "Clickfunded",
+    "metaTitle": "Clickfunded Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Clickfunded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "coinprop",
+    "path": "/trading/brokerage/funded-accounts/coinprop/",
+    "title": "CoinProp",
+    "metaTitle": "CoinProp Account Fees, Drawdown & Payout Rules",
+    "description": "Compare CoinProp account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "core-funded",
+    "path": "/trading/brokerage/funded-accounts/core-funded/",
+    "title": "Core Funded",
+    "metaTitle": "Core Funded Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Core Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "drift-fund",
+    "path": "/trading/brokerage/funded-accounts/drift-fund/",
+    "title": "Drift Fund",
+    "metaTitle": "Drift Fund Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Drift Fund account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "emergeprofit",
+    "path": "/trading/brokerage/funded-accounts/emergeprofit/",
+    "title": "EmergeProfit",
+    "metaTitle": "EmergeProfit Account Fees, Drawdown & Payout Rules",
+    "description": "Compare EmergeProfit account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "epic-future-traders",
+    "path": "/trading/brokerage/funded-accounts/epic-future-traders/",
+    "title": "Epic Future Traders",
+    "metaTitle": "Epic Future Traders Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Epic Future Traders account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "equity-edge",
+    "path": "/trading/brokerage/funded-accounts/equity-edge/",
+    "title": "Equity Edge",
+    "metaTitle": "Equity Edge Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Equity Edge account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "everfunded",
+    "path": "/trading/brokerage/funded-accounts/everfunded/",
+    "title": "EverFunded",
+    "metaTitle": "EverFunded Account Fees, Drawdown & Payout Rules",
+    "description": "Compare EverFunded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "evertrader",
+    "path": "/trading/brokerage/funded-accounts/evertrader/",
+    "title": "EverTrader",
+    "metaTitle": "EverTrader Account Fees, Drawdown & Payout Rules",
+    "description": "Compare EverTrader account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "falcon-funded",
+    "path": "/trading/brokerage/funded-accounts/falcon-funded/",
+    "title": "Falcon Funded",
+    "metaTitle": "Falcon Funded Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Falcon Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "forexive",
+    "path": "/trading/brokerage/funded-accounts/forexive/",
+    "title": "FOREXIVE",
+    "metaTitle": "FOREXIVE Account Fees, Drawdown & Payout Rules",
+    "description": "Compare FOREXIVE account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "funded-academy",
+    "path": "/trading/brokerage/funded-accounts/funded-academy/",
+    "title": "Funded Academy",
+    "metaTitle": "Funded Academy Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Funded Academy account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "funded-with-forex",
+    "path": "/trading/brokerage/funded-accounts/funded-with-forex/",
+    "title": "Funded With Forex",
+    "metaTitle": "Funded With Forex Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Funded With Forex account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "funded-with-perps",
+    "path": "/trading/brokerage/funded-accounts/funded-with-perps/",
+    "title": "Funded With Perps",
+    "metaTitle": "Funded With Perps Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Funded With Perps account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "funded2",
+    "path": "/trading/brokerage/funded-accounts/funded2/",
+    "title": "Funded2",
+    "metaTitle": "Funded2 Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Funded2 account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "fundedbull",
+    "path": "/trading/brokerage/funded-accounts/fundedbull/",
+    "title": "FundedBull",
+    "metaTitle": "FundedBull Account Fees, Drawdown & Payout Rules",
+    "description": "Compare FundedBull account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "fundedhero",
+    "path": "/trading/brokerage/funded-accounts/fundedhero/",
+    "title": "FundedHero",
+    "metaTitle": "FundedHero Account Fees, Drawdown & Payout Rules",
+    "description": "Compare FundedHero account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "fundedsquad",
+    "path": "/trading/brokerage/funded-accounts/fundedsquad/",
+    "title": "FundedSquad",
+    "metaTitle": "FundedSquad Account Fees, Drawdown & Payout Rules",
+    "description": "Compare FundedSquad account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "fundyourfx",
+    "path": "/trading/brokerage/funded-accounts/fundyourfx/",
+    "title": "FundYourFX",
+    "metaTitle": "FundYourFX Account Fees, Drawdown & Payout Rules",
+    "description": "Compare FundYourFX account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "fx2-funding",
+    "path": "/trading/brokerage/funded-accounts/fx2-funding/",
+    "title": "FX2 Funding",
+    "metaTitle": "FX2 Funding Account Fees, Drawdown & Payout Rules",
+    "description": "Compare FX2 Funding account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "get-leveraged",
+    "path": "/trading/brokerage/funded-accounts/get-leveraged/",
+    "title": "Get Leveraged",
+    "metaTitle": "Get Leveraged Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Get Leveraged account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "hash-hedge",
+    "path": "/trading/brokerage/funded-accounts/hash-hedge/",
+    "title": "Hash Hedge",
+    "metaTitle": "Hash Hedge Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Hash Hedge account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "hybrid-funding",
+    "path": "/trading/brokerage/funded-accounts/hybrid-funding/",
+    "title": "Hybrid Funding",
+    "metaTitle": "Hybrid Funding Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Hybrid Funding account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "ic-funded",
+    "path": "/trading/brokerage/funded-accounts/ic-funded/",
+    "title": "IC Funded",
+    "metaTitle": "IC Funded Account Fees, Drawdown & Payout Rules",
+    "description": "Compare IC Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "ifunds",
+    "path": "/trading/brokerage/funded-accounts/ifunds/",
+    "title": "iFunds",
+    "metaTitle": "iFunds Account Fees, Drawdown & Payout Rules",
+    "description": "Compare iFunds account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "klein-funding",
+    "path": "/trading/brokerage/funded-accounts/klein-funding/",
+    "title": "Klein Funding",
+    "metaTitle": "Klein Funding Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Klein Funding account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "kraken-prop",
+    "path": "/trading/brokerage/funded-accounts/kraken-prop/",
+    "title": "Kraken Prop",
+    "metaTitle": "Kraken Prop Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Kraken Prop account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "level2markets",
+    "path": "/trading/brokerage/funded-accounts/level2markets/",
+    "title": "Level2Markets",
+    "metaTitle": "Level2Markets Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Level2Markets account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "lifeup-trading",
+    "path": "/trading/brokerage/funded-accounts/lifeup-trading/",
+    "title": "LifeUp Trading",
+    "metaTitle": "LifeUp Trading Account Fees, Drawdown & Payout Rules",
+    "description": "Compare LifeUp Trading account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "monevis",
+    "path": "/trading/brokerage/funded-accounts/monevis/",
+    "title": "Monevis",
+    "metaTitle": "Monevis Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Monevis account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "mubite",
+    "path": "/trading/brokerage/funded-accounts/mubite/",
+    "title": "Mubite",
+    "metaTitle": "Mubite Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Mubite account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "myfundedcapital",
+    "path": "/trading/brokerage/funded-accounts/myfundedcapital/",
+    "title": "MyFundedCapital",
+    "metaTitle": "MyFundedCapital Account Fees, Drawdown & Payout Rules",
+    "description": "Compare MyFundedCapital account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "myfundedperps",
+    "path": "/trading/brokerage/funded-accounts/myfundedperps/",
+    "title": "MyFundedPerps",
+    "metaTitle": "MyFundedPerps Account Fees, Drawdown & Payout Rules",
+    "description": "Compare MyFundedPerps account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "next-level-funded",
+    "path": "/trading/brokerage/funded-accounts/next-level-funded/",
+    "title": "Next Level Funded",
+    "metaTitle": "Next Level Funded Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Next Level Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "nextproptrader",
+    "path": "/trading/brokerage/funded-accounts/nextproptrader/",
+    "title": "Nextproptrader",
+    "metaTitle": "Nextproptrader Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Nextproptrader account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "nova-funded",
+    "path": "/trading/brokerage/funded-accounts/nova-funded/",
+    "title": "Nova Funded",
+    "metaTitle": "Nova Funded Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Nova Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "novixfund",
+    "path": "/trading/brokerage/funded-accounts/novixfund/",
+    "title": "Novixfund",
+    "metaTitle": "Novixfund Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Novixfund account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "nys-markets",
+    "path": "/trading/brokerage/funded-accounts/nys-markets/",
+    "title": "NYS Markets",
+    "metaTitle": "NYS Markets Account Fees, Drawdown & Payout Rules",
+    "description": "Compare NYS Markets account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "olbios-markets-technologies",
+    "path": "/trading/brokerage/funded-accounts/olbios-markets-technologies/",
+    "title": "Olbios Markets Technologies",
+    "metaTitle": "Olbios Markets Technologies Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Olbios Markets Technologies account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "phoenix-perpetuals",
+    "path": "/trading/brokerage/funded-accounts/phoenix-perpetuals/",
+    "title": "Phoenix Perpetuals",
+    "metaTitle": "Phoenix Perpetuals Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Phoenix Perpetuals account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "pinex-capital",
+    "path": "/trading/brokerage/funded-accounts/pinex-capital/",
+    "title": "PineX Capital",
+    "metaTitle": "PineX Capital Account Fees, Drawdown & Payout Rules",
+    "description": "Compare PineX Capital account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "pipcy",
+    "path": "/trading/brokerage/funded-accounts/pipcy/",
+    "title": "Pipcy",
+    "metaTitle": "Pipcy Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Pipcy account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "pipster",
+    "path": "/trading/brokerage/funded-accounts/pipster/",
+    "title": "Pipster",
+    "metaTitle": "Pipster Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Pipster account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "prop-hub",
+    "path": "/trading/brokerage/funded-accounts/prop-hub/",
+    "title": "Prop Hub",
+    "metaTitle": "Prop Hub Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Prop Hub account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "proped-capital",
+    "path": "/trading/brokerage/funded-accounts/proped-capital/",
+    "title": "PropEd Capital",
+    "metaTitle": "PropEd Capital Account Fees, Drawdown & Payout Rules",
+    "description": "Compare PropEd Capital account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "proplynq",
+    "path": "/trading/brokerage/funded-accounts/proplynq/",
+    "title": "PropLynq",
+    "metaTitle": "PropLynq Account Fees, Drawdown & Payout Rules",
+    "description": "Compare PropLynq account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "propr",
+    "path": "/trading/brokerage/funded-accounts/propr/",
+    "title": "Propr",
+    "metaTitle": "Propr Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Propr account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "propshoptrader",
+    "path": "/trading/brokerage/funded-accounts/propshoptrader/",
+    "title": "PropShopTrader",
+    "metaTitle": "PropShopTrader Account Fees, Drawdown & Payout Rules",
+    "description": "Compare PropShopTrader account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "propw",
+    "path": "/trading/brokerage/funded-accounts/propw/",
+    "title": "PropW",
+    "metaTitle": "PropW Account Fees, Drawdown & Payout Rules",
+    "description": "Compare PropW account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "propxp",
+    "path": "/trading/brokerage/funded-accounts/propxp/",
+    "title": "PropXP",
+    "metaTitle": "PropXP Account Fees, Drawdown & Payout Rules",
+    "description": "Compare PropXP account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "pumpkinvine",
+    "path": "/trading/brokerage/funded-accounts/pumpkinvine/",
+    "title": "PumpkinVine",
+    "metaTitle": "PumpkinVine Account Fees, Drawdown & Payout Rules",
+    "description": "Compare PumpkinVine account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "qats-prop",
+    "path": "/trading/brokerage/funded-accounts/qats-prop/",
+    "title": "QATS Prop",
+    "metaTitle": "QATS Prop Account Fees, Drawdown & Payout Rules",
+    "description": "Compare QATS Prop account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "savius",
+    "path": "/trading/brokerage/funded-accounts/savius/",
+    "title": "Savius",
+    "metaTitle": "Savius Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Savius account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "sharkfunded",
+    "path": "/trading/brokerage/funded-accounts/sharkfunded/",
+    "title": "SharkFunded",
+    "metaTitle": "SharkFunded Instant and Evaluation Account Fees & Rules",
+    "description": "Compare SharkFunded Bolt, Strike, Lite and Prime account fees by size. Check the listed drawdown, profit targets and payout conditions for each plan."
+  },
+  {
+    "id": "spiceprop",
+    "path": "/trading/brokerage/funded-accounts/spiceprop/",
+    "title": "SpiceProp",
+    "metaTitle": "SpiceProp Account Fees, Drawdown & Payout Rules",
+    "description": "Compare SpiceProp account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "sure-leverage-funding",
+    "path": "/trading/brokerage/funded-accounts/sure-leverage-funding/",
+    "title": "Sure Leverage Funding",
+    "metaTitle": "Sure Leverage Funding Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Sure Leverage Funding account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "sway-funded",
+    "path": "/trading/brokerage/funded-accounts/sway-funded/",
+    "title": "Sway Funded",
+    "metaTitle": "Sway Funded Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Sway Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "swissfirmup",
+    "path": "/trading/brokerage/funded-accounts/swissfirmup/",
+    "title": "SwissFirmup",
+    "metaTitle": "SwissFirmup Account Fees, Drawdown & Payout Rules",
+    "description": "Compare SwissFirmup account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "takecap-ft",
+    "path": "/trading/brokerage/funded-accounts/takecap-ft/",
+    "title": "TakeCap FT",
+    "metaTitle": "TakeCap FT Account Fees, Drawdown & Payout Rules",
+    "description": "Compare TakeCap FT account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "taurus-arena",
+    "path": "/trading/brokerage/funded-accounts/taurus-arena/",
+    "title": "Taurus Arena",
+    "metaTitle": "Taurus Arena Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Taurus Arena account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "tefs",
+    "path": "/trading/brokerage/funded-accounts/tefs/",
+    "title": "TEFS",
+    "metaTitle": "TEFS Account Fees, Drawdown & Payout Rules",
+    "description": "Compare TEFS account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "tentrade",
+    "path": "/trading/brokerage/funded-accounts/tentrade/",
+    "title": "TenTrade",
+    "metaTitle": "TenTrade Account Fees, Drawdown & Payout Rules",
+    "description": "Compare TenTrade account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "the-concept-trading",
+    "path": "/trading/brokerage/funded-accounts/the-concept-trading/",
+    "title": "The Concept Trading",
+    "metaTitle": "The Concept Trading Account Fees, Drawdown & Payout Rules",
+    "description": "Compare The Concept Trading account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "the-edge-funder",
+    "path": "/trading/brokerage/funded-accounts/the-edge-funder/",
+    "title": "The Edge Funder",
+    "metaTitle": "The Edge Funder Account Fees, Drawdown & Payout Rules",
+    "description": "Compare The Edge Funder account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "the-funded-room",
+    "path": "/trading/brokerage/funded-accounts/the-funded-room/",
+    "title": "The Funded Room",
+    "metaTitle": "The Funded Room Account Fees, Drawdown & Payout Rules",
+    "description": "Compare The Funded Room’s one-step, two-step and instant accounts. See fees by account size, loss limits and payout terms with dated sources."
+  },
+  {
+    "id": "tradeiators",
+    "path": "/trading/brokerage/funded-accounts/tradeiators/",
+    "title": "Tradeiators",
+    "metaTitle": "Tradeiators Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Tradeiators account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "traderfunder",
+    "path": "/trading/brokerage/funded-accounts/traderfunder/",
+    "title": "TraderFunder",
+    "metaTitle": "TraderFunder Account Fees, Drawdown & Payout Rules",
+    "description": "Compare TraderFunder account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "traderscale",
+    "path": "/trading/brokerage/funded-accounts/traderscale/",
+    "title": "TraderScale",
+    "metaTitle": "TraderScale Account Fees, Drawdown & Payout Rules",
+    "description": "Compare TraderScale account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "tradersyard",
+    "path": "/trading/brokerage/funded-accounts/tradersyard/",
+    "title": "TradersYard",
+    "metaTitle": "TradersYard Account Fees, Drawdown & Payout Rules",
+    "description": "Compare TradersYard account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "upscale",
+    "path": "/trading/brokerage/funded-accounts/upscale/",
+    "title": "Upscale",
+    "metaTitle": "Upscale Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Upscale account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "vanta-trading",
+    "path": "/trading/brokerage/funded-accounts/vanta-trading/",
+    "title": "Vanta Trading",
+    "metaTitle": "Vanta Trading Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Vanta Trading account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "vedex",
+    "path": "/trading/brokerage/funded-accounts/vedex/",
+    "title": "VEDEX",
+    "metaTitle": "VEDEX Account Fees, Drawdown & Payout Rules",
+    "description": "Compare VEDEX account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "venus-funded",
+    "path": "/trading/brokerage/funded-accounts/venus-funded/",
+    "title": "Venus Funded",
+    "metaTitle": "Venus Funded Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Venus Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "vest-markets",
+    "path": "/trading/brokerage/funded-accounts/vest-markets/",
+    "title": "Vest Markets",
+    "metaTitle": "Vest Markets Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Vest Markets account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "wemastertrade",
+    "path": "/trading/brokerage/funded-accounts/wemastertrade/",
+    "title": "WeMasterTrade",
+    "metaTitle": "WeMasterTrade Account Fees, Drawdown & Payout Rules",
+    "description": "Compare WeMasterTrade account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "wencrypto",
+    "path": "/trading/brokerage/funded-accounts/wencrypto/",
+    "title": "WenCrypto",
+    "metaTitle": "WenCrypto Account Fees, Drawdown & Payout Rules",
+    "description": "Compare WenCrypto account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  },
+  {
+    "id": "winbance",
+    "path": "/trading/brokerage/funded-accounts/winbance/",
+    "title": "Winbance",
+    "metaTitle": "Winbance Account Fees, Drawdown & Payout Rules",
+    "description": "Compare Winbance account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option."
+  }
+]

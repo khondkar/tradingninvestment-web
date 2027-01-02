@@ -1,0 +1,73 @@
+#tni-fund-study.fa-main .etfApp{
+ & .fa-guide-nav{
+   position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);
+   display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);
+   padding-block:5px;margin:0 0 18px;font-size:15px;font-weight:630
+ }
+ & .fa-guide-nav a,& .fa-guide-grid a,& .fa-plan-choices a{
+   display:flex;align-items:center;justify-content:center;gap:7px;
+   border-radius:12px;padding:8px 12px;min-height:44px;
+   line-height:1.24;text-decoration:none;transition:background .15s,color .15s;touch-action:manipulation
+ }
+ & .fa-guide-nav .fa-return{background:#ebf6f2;color:#00594c}
+ & .fa-guide-nav span{font-size:21px;line-height:1;font-weight:500}
+ & .fa-nearby{display:flex;align-items:center;gap:6px}
+ & .fa-nearby small{font-size:13px;color:var(--mid);font-weight:560;white-space:nowrap}
+ & .fa-featured{scroll-margin-top:120px;padding:1px 0 14px}
+ & .fa-featured-title{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:6px}
+ & .fa-featured-title h2{font-size:20px;letter-spacing:-.035em;margin-bottom:8px}
+ & .fa-featured-title details[open]{width:100%}
+ & .fa-featured-title summary{padding:7px 0 11px;color:#416171;font-size:14px;font-weight:600}
+ & .fa-featured-title p{font-size:14px;line-height:1.52;max-width:70ch;color:var(--mid);margin-bottom:12px}
+ & .fa-guide-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:12px;row-gap:3px}
+ & .fa-guide-grid a{font-size:15px;letter-spacing:-.02em;background:#f5f8f9;color:#15354b;justify-content:space-between;font-weight:655;padding:9px 13px}
+ & .fa-guide-grid span{color:#137466;font-weight:500;font-size:17px}
+ & .fa-plan-choices{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px;scroll-margin-top:172px}
+ & .fa-plan-choices a{font-size:15px;color:var(--mid);background:#f3f6f7;padding:10px 15px;letter-spacing:-.02em}
+ & .fa-plan-choices a[aria-current]{background:#005c50;color:white}
+ & .fa-guide-sources{border-block:1px solid var(--line);margin-top:28px;scroll-margin-top:170px}
+ & .fa-guide-sources>summary{font-size:17px;font-weight:665;cursor:pointer;padding:18px 0}
+ & .fa-guide-sources .fa-block{margin:10px 0 20px}
+ & :is(.fa-profile,.fa-worked,.rule-book,.rule-topic){scroll-margin-top:165px}
+ & .fa-profiletop{background:#f7fafb;border-color:#d9e5eb}
+ & .fa-summary{border-color:var(--line)}
+ & .fa-profile[hidden]{display:none}
+ & .fa-record:focus{outline:none}
+ & .fa-record:focus-visible{outline:2px solid var(--teal)}
+ & .fa-inline .rule-brief{padding:5px 0}
+ & .rule-decision .rule-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ & .rule-decision .rule-choices button{width:100%;height:100%;text-align:center;border-radius:13px}
+ & .rule-decision .rule-choices button:last-child{grid-column:auto}
+ & .rule-event .rule-source{display:inline-flex;flex-wrap:wrap;gap:3px}
+}
+@media(hover:hover){
+ #tni-fund-study.fa-main .etfApp :is(.fa-guide-nav,.fa-guide-grid,.fa-plan-choices) a:not([aria-current]):hover{
+   color:#00594e;background:#e3f2ed;text-decoration:none
+ }
+}
+@container explorer (max-width:870px){
+ #tni-fund-study.fa-main .etfApp{
+   & .fa-guide-grid{column-gap:6px}
+   & .fa-guide-grid a{font-size:14px;padding:8px;gap:2px}
+ }
+}
+@container explorer (max-width:685px){
+ #tni-fund-study.fa-main .etfApp{
+   & .fa-guide-grid,& .rule-decision .rule-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+   & .fa-guide-grid a{padding:9px 12px}
+   & .fa-guide-nav{font-size:14px;gap:3px;flex-wrap:wrap}
+   & .fa-guide-nav a{gap:4px;padding:7px}
+   & .fa-nearby{gap:2px}
+   & .fa-nearby small{font-size:12px}
+   & .fa-plan-choices{gap:5px}
+   & .fa-plan-choices a{padding:8px 11px;font-size:14px}
+   & .fa-guide-nav .fa-return{padding-inline:11px}
+ }
+}
+@container explorer (max-width:350px){
+ #tni-fund-study.fa-main .etfApp{
+   & .fa-nearby small{display:none}
+   & .fa-nearby a{padding:6px;font-size:13px}
+   & .fa-guide-grid a{padding-inline:8px;font-size:13px}
+ }
+}

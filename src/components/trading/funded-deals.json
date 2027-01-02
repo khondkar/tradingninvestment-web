@@ -1,0 +1,916 @@
+{
+  "checkedAt": "2027-01-02",
+  "directory": "https://www.propscorer.com/deals",
+  "offers": [
+    {
+      "firmId": "apex-trader-funding",
+      "brand": "Apex Trader Funding",
+      "code": "LEGACY5PACK",
+      "detail": "90% off a five-pack of legacy accounts. Check whether new buyers qualify.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "phidias-propfirm",
+      "brand": "Phidias Propfirm",
+      "code": "SCORER",
+      "detail": "90% claimed. The firm’s general offer differs.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "iq-capital",
+      "brand": "IQ Capital",
+      "code": "SCORER",
+      "detail": "80% off with a refund at the first payout. Refund conditions unconfirmed.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "top-one-futures",
+      "brand": "Top One Futures",
+      "code": "SCORER",
+      "detail": "Black Friday offer of up to 70%. Check current eligibility.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "funded-family-one",
+      "brand": "Funded Family One",
+      "code": "THANKS",
+      "detail": "Funded Futures Family: S2F Standard 60%, Prime and Premier+ 55%, Perps 45%. Velocity third account free with two purchases. Check availability under the new brand.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "my-funded-futures",
+      "brand": "My Funded Futures",
+      "code": "CLUB",
+      "detail": "50% off on the linked MyFundedFutures checkout. Check the selected plan and usage limit.",
+      "official": "https://myfundedfutures.com/challenge?coupon=CLUB&id=93",
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": null,
+      "brand": "PropEd Capital",
+      "code": "SCORER",
+      "detail": "55% off PropEd Capital plans.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "fundednext",
+      "brand": "FundedNext Futures",
+      "code": "SCORER",
+      "detail": "47% off a first FLEX purchase.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "goat-funded-trader",
+      "brand": "Goat Funded Futures",
+      "code": "BLACKFRIDAY60",
+      "detail": "Black Friday offer of 60% off futures plans.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "blusky-trading",
+      "brand": "BluSky Trading",
+      "code": "SPOOKY",
+      "detail": "$300 off the $50K Instant Sim account.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "blueberry-funded",
+      "brand": "Blueberry Futures",
+      "code": "HERV-857AF",
+      "detail": "60% off Blueberry Futures. Check referral conditions.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "tradeify",
+      "brand": "Tradeify",
+      "code": null,
+      "detail": "45% off $25K plans. No distinct coupon supplied.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": null,
+      "brand": "HyperTicks",
+      "code": "BLACK",
+      "detail": "50% off plus possible rewards.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "take-profit-trader",
+      "brand": "Take Profit Trader",
+      "code": "NOFEE40",
+      "detail": "40% off test subscriptions with PRO activation waived. Check the selected test.",
+      "official": "https://takeprofittrader.com/blog/sale",
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "the-trading-pit",
+      "brand": "The Trading Pit",
+      "code": "BF40",
+      "detail": "40% off eligible Futures Prime challenges.",
+      "official": "https://www.thetradingpit.com/mlp/black-friday-flash-sale",
+      "endsOn": "2026-11-30",
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "alpha-futures",
+      "brand": "Alpha Futures",
+      "code": "HERVE021136",
+      "detail": "40% off the paid account on $25K Zero.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": null,
+      "brand": "Redline Futures Funding",
+      "code": "CPI",
+      "detail": "50% off Electric and Gas accounts. New sales unconfirmed.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "blue-guardian",
+      "brand": "Blue Guardian Futures",
+      "code": "SCORER",
+      "detail": "35% off a Black Friday futures offer.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "ftmo",
+      "brand": "FTMO Futures",
+      "code": "PROPSCORER",
+      "detail": "30% off new $50K Growth or Pro accounts.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": null,
+      "brand": "Shark Futures",
+      "code": "SHARK60",
+      "detail": "60% off futures accounts, including $50K at about $64.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "ftuk",
+      "brand": "FTUK Futures",
+      "code": "RALLY30",
+      "detail": "30% off Futures, Instant and one- or two-step programs. Check drawdown and payout extras separately.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "topstep",
+      "brand": "Topstep",
+      "code": "2BILLION25",
+      "detail": "25% off eligible challenges or Trading Combines with a daily loss limit.",
+      "official": "https://www.topstep.com/2b-club-terms-and-conditions",
+      "endsOn": "2026-11-30",
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "aquafunded",
+      "brand": "AquaFunded Futures",
+      "code": "35OFF",
+      "detail": "35% off AquaFunded Futures.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": null,
+      "brand": "TradersYard Futures",
+      "code": "WELCOME30",
+      "detail": "30% off qualifying challenges. Confirm account eligibility.",
+      "official": "https://blog.tradersyard.com/blog-posts/prop-firm-challenge-discount-codes-2026-active-deals",
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "tradeday",
+      "brand": "TradeDay",
+      "code": null,
+      "detail": "$39 for $50K QuickPay. The firm has also shown different pricing. Check before purchase.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "uprofit",
+      "brand": "UProfit",
+      "code": "UPTBLACK",
+      "detail": "DAY 2.0 evaluations at 40% off, plus a possible 20% reduction. Stacking unconfirmed.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "hola-prime",
+      "brand": "Hola Prime",
+      "code": "SAVE20",
+      "detail": "20% off a Black Friday offer.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "traders-launch",
+      "brand": "Traders Launch",
+      "code": "TL30",
+      "detail": "30% off Traders Launch accounts.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "for-traders",
+      "brand": "For Traders",
+      "code": "SCORER",
+      "detail": "Limited offer of 25% off.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "phoenix-trader-funding",
+      "brand": "Phoenix Trader Funding",
+      "code": "REFERRAL10",
+      "detail": "10% off evaluations for eligible referrals.",
+      "official": null,
+      "endsOn": null,
+      "propScorer": true,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "topstep",
+      "brand": "Topstep",
+      "code": null,
+      "detail": "New customers using a friend’s referral code can get 50% off a first purchase.",
+      "official": "https://www.topstep.com/blog/friendsgiving-topstep-discount",
+      "endsOn": "2026-12-31",
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "apex-trader-funding",
+      "brand": "Apex Trader Funding",
+      "code": "SAVENOW",
+      "detail": "Apex lists this fallback coupon at checkout. Check savings and any activation offer separately.",
+      "official": "https://apextraderfunding.com/help-center/billing/coupon-codes/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "tradeify",
+      "brand": "Tradeify",
+      "code": "DEC",
+      "detail": "30% off Tradeify through 11:59 pm ET on December 31.",
+      "official": "https://tradeify.co/",
+      "endsOn": "2026-12-31",
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "earn2trade",
+      "brand": "Earn2Trade",
+      "code": "GOODBYE2026",
+      "detail": "Up to 60% off with activation waived.",
+      "official": "https://www.earn2trade.com/",
+      "endsOn": "2026-12-31",
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "tradeday",
+      "brand": "TradeDay",
+      "code": "SALE60",
+      "detail": "60% off with no activation. Check the selected account.",
+      "official": "https://www.tradeday.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "lucid-trading",
+      "brand": "Lucid Trading",
+      "code": "VAULT",
+      "detail": "Lucid lists this checkout code. The discount varies or is unspecified.",
+      "official": "https://lucidtrading.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2027-01-02",
+      "confirmation": "confirmed"
+    },
+    {
+      "firmId": "bulenox",
+      "brand": "Bulenox",
+      "code": null,
+      "detail": "Bulenox applies available savings automatically to Qualification, Fast Track and Momentum accounts.",
+      "official": "https://bulenox.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "elite-trader-funding",
+      "brand": "Elite Trader Funding",
+      "code": "SAVE25",
+      "detail": "25% off evaluations.",
+      "official": "https://go.elitetraderfunding.com/exclusive-deal",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "uprofit",
+      "brand": "UProfit",
+      "code": "UPTXMAS60",
+      "detail": "60% off the first 200 evaluations. Remaining availability unknown.",
+      "official": "https://uprofit.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "phidias-propfirm",
+      "brand": "Phidias Propfirm",
+      "code": null,
+      "detail": "Up to 60% off Phidias evaluations.",
+      "official": "https://phidiaspropfirm.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "top-one-futures",
+      "brand": "Top One Futures",
+      "code": "XMAS",
+      "detail": "50% off Ignite only. Elite ACCESS is a separate product.",
+      "official": "https://toponefutures.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "purdia-capital",
+      "brand": "Purdia Capital",
+      "code": "DEC40",
+      "detail": "Check the selected plan for the discount on this Purdia checkout code.",
+      "official": "https://purdia.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2027-01-02",
+      "confirmation": "confirmed"
+    },
+    {
+      "firmId": "legends-trading",
+      "brand": "Legends Trading",
+      "code": "LTG",
+      "detail": "80% off Apprentice ($185 to $37 for $50K), 45% off Elite. Check renewal cost.",
+      "official": "https://thelegendstrading.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "upcomers",
+      "brand": "Upcomers",
+      "code": null,
+      "detail": "A second account after the second reward. Eligibility conditions apply.",
+      "official": "https://www.upcomers.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "ftmo",
+      "brand": "FTMO",
+      "code": null,
+      "detail": "Eligible new customers can save 20% on a first challenge by referral.",
+      "official": "https://ftmo.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "fundingpips",
+      "brand": "FundingPips",
+      "code": null,
+      "detail": "2-Step Flex lists a 10% discount on the Phase 2 reset only.",
+      "official": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "alpha-capital-group",
+      "brand": "Alpha Capital Group",
+      "code": "ALPHA20",
+      "detail": "20% off accounts.",
+      "official": "https://alphacapitalgroup.uk/alpha-capital-discount-codes",
+      "endsOn": "2026-12-31",
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "alpha-capital-group",
+      "brand": "Alpha Capital Group",
+      "code": "10KFOR40",
+      "detail": "Qualifying $10K evaluation for $40.",
+      "official": "https://alphacapitalgroup.uk/alpha-capital-discount-codes",
+      "endsOn": "2026-12-31",
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "alpha-capital-group",
+      "brand": "Alpha Capital Group",
+      "code": "50KFOR97",
+      "detail": "$50K Direct account for $97.",
+      "official": "https://alphacapitalgroup.uk/alpha-capital-discount-codes",
+      "endsOn": "2026-12-31",
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "alpha-capital-group",
+      "brand": "Alpha Capital Group",
+      "code": "100KFOR197",
+      "detail": "$100K Direct account for $197.",
+      "official": "https://alphacapitalgroup.uk/alpha-capital-discount-codes",
+      "endsOn": "2026-12-31",
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "alpha-capital-group",
+      "brand": "Alpha Capital Group",
+      "code": "FUNDED40",
+      "detail": "40% off Direct accounts.",
+      "official": "https://alphacapitalgroup.uk/alpha-capital-discount-codes",
+      "endsOn": "2026-12-31",
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "alpha-capital-group",
+      "brand": "Alpha Capital Group",
+      "code": "BOGO",
+      "detail": "30% off Direct plus a second same-size account. Check the GMT cutoff.",
+      "official": "https://alphacapitalgroup.uk/alpha-capital-discount-codes",
+      "endsOn": "2027-01-01",
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "e8-markets",
+      "brand": "E8 Markets",
+      "code": "SANTA",
+      "detail": "E8 One $100K shown at $318 instead of $488.",
+      "official": "https://e8markets.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "fxify",
+      "brand": "FXIFY",
+      "code": "NEW27",
+      "detail": "27% off with free add-ons. Excludes Instant Lite and PNPL.",
+      "official": "https://fxify.com/",
+      "endsOn": "2027-01-12",
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "funded-trading-plus",
+      "brand": "Funded Trading Plus",
+      "code": "FTP35",
+      "detail": "35% off excluding Activation accounts. $100K 2-Step Classic drops from $649 to $421.85.",
+      "official": "https://www.fundedtradingplus.com/prop-trading-challenges/two-step",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "brightfunded",
+      "brand": "BrightFunded",
+      "code": "BRIGHT27",
+      "detail": "CFD challenges at 30% off plus an extra account on payout.",
+      "official": "https://brightfunded.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "brightfunded",
+      "brand": "BrightFunded Futures",
+      "code": "BRIGHT27",
+      "detail": "45% off BrightFunded Futures.",
+      "official": "https://brightfunded.com/futures",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "maven-trading",
+      "brand": "Maven Trading",
+      "code": "DIAMOND",
+      "detail": "5% off at Maven.",
+      "official": "https://maventrading.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "maven-trading",
+      "brand": "Maven Trading",
+      "code": "OMO",
+      "detail": "40% off Omo challenges only.",
+      "official": "https://maventrading.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "goat-funded-trader",
+      "brand": "Goat Funded Trader",
+      "code": "NEWYEAR50",
+      "detail": "Up to 50% off. Check plan exclusions.",
+      "official": "https://www.goatfundedtrader.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "blue-guardian",
+      "brand": "Blue Guardian",
+      "code": "NEWYEAR",
+      "detail": "40% off Blue Guardian. Confirm the market and account type.",
+      "official": "https://blueguardian.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "audacity-capital",
+      "brand": "Audacity Capital",
+      "code": null,
+      "detail": "Ability Challenge 14% off. $50K displayed at $283 instead of $329.",
+      "official": "https://audacity.capital/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "aquafunded",
+      "brand": "AquaFunded",
+      "code": "NEWYEAR",
+      "detail": "35% off at AquaFunded.",
+      "official": "https://www.aquafunded.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "ftuk",
+      "brand": "FTUK Futures",
+      "code": "FTUK30",
+      "detail": "New FTUK customers get 30% off a first purchase. Check the selected program.",
+      "official": "https://ftuk.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "for-traders",
+      "brand": "For Traders",
+      "code": "XMASBOGO",
+      "detail": "25% off plus a second qualifying account.",
+      "official": "https://fortraders.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "funding-traders",
+      "brand": "Funding Traders",
+      "code": "NEWYEAR",
+      "detail": "75% off at Funding Traders. Check eligible plans.",
+      "official": "https://fundingtraders.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "ment-funding",
+      "brand": "Ment Funding",
+      "code": "MENTMAX",
+      "detail": "40% off at Ment Funding.",
+      "official": "https://mentfunding.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "fundedhive",
+      "brand": "FundedHive",
+      "code": "WELCOME20",
+      "detail": "20% off for new traders.",
+      "official": "https://fundedhive.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "fundednext",
+      "brand": "FundedNext Futures",
+      "code": null,
+      "detail": "FundedNext Futures displays a $50K offer at $74.99 vs $141.99. Check challenge type before comparing with Rapid Pro.",
+      "official": "https://fundednext.com/futures",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "traders-launch",
+      "brand": "Traders Launch",
+      "code": "2027",
+      "detail": "30% off Traders Launch.",
+      "official": "https://www.traderslaunch.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "funded-futures-network",
+      "brand": "Funded Futures Network",
+      "code": "NEXUS",
+      "detail": "70% off Nexus accounts. MAX Standard $50K shown at $54.90 vs $183.",
+      "official": "https://fundedfuturesnetwork.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "goat-funded-trader",
+      "brand": "Goat Funded Futures",
+      "code": "NEWYEAR55",
+      "detail": "55% off GOAT Funded Futures plans.",
+      "official": "https://goatfundedfutures.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2027-01-02",
+      "confirmation": "confirmed"
+    },
+    {
+      "firmId": "hola-prime",
+      "brand": "Hola Prime Forex",
+      "code": "FLY20",
+      "detail": "20% off Hola Prime Fly challenges.",
+      "official": "https://holaprime.com/forex/2-step-fly/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2027-01-02",
+      "confirmation": "confirmed"
+    },
+    {
+      "firmId": "blueberry-funded",
+      "brand": "Blueberry Futures",
+      "code": "FUTURES60",
+      "detail": "60% off Blueberry Futures.",
+      "official": "https://blueberryfutures.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2027-01-02",
+      "confirmation": "confirmed"
+    },
+    {
+      "firmId": "fxify",
+      "brand": "FXIFY Futures",
+      "code": "DEC35",
+      "detail": "35% off Futureify plans in December.",
+      "official": "https://futureify.com/",
+      "endsOn": "2026-12-31",
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "fxify",
+      "brand": "FXIFY Futures",
+      "code": "WELCOME40",
+      "detail": "40% off the first Futureify challenge.",
+      "official": "https://futureify.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2027-01-02",
+      "confirmation": "confirmed"
+    },
+    {
+      "firmId": "tradeify",
+      "brand": "Tradeify FX",
+      "code": "DEC",
+      "detail": "40% off Tradeify FX.",
+      "official": "https://tradeifyfx.co/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "top-one-trader",
+      "brand": "Top One Trader",
+      "code": "XMAS",
+      "detail": "Up to 70% off. Check separate NOVA two-for-one conditions.",
+      "official": "https://toponetrader.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "blueberry-funded",
+      "brand": "Blueberry Funded",
+      "code": "PRIME50",
+      "detail": "New Prime users get 50% off one checkout.",
+      "official": "https://help.blueberryfunded.com/en/articles/12076542-how-to-apply-a-discount-code",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2027-01-02",
+      "confirmation": "confirmed"
+    },
+    {
+      "firmId": "blueberry-funded",
+      "brand": "Blueberry Funded",
+      "code": "PRIME30",
+      "detail": "30% off Prime for existing customers.",
+      "official": "https://help.blueberryfunded.com/en/articles/12076542-how-to-apply-a-discount-code",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2027-01-02",
+      "confirmation": "confirmed"
+    },
+    {
+      "firmId": "blueberry-funded",
+      "brand": "Blueberry Funded",
+      "code": "FLEX30",
+      "detail": "30% off Flex 1-Step.",
+      "official": "https://help.blueberryfunded.com/en/articles/12076542-how-to-apply-a-discount-code",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2027-01-02",
+      "confirmation": "confirmed"
+    },
+    {
+      "firmId": "blueberry-funded",
+      "brand": "Blueberry Funded",
+      "code": "BERRY22",
+      "detail": "22% off across programs.",
+      "official": "https://help.blueberryfunded.com/en/articles/12076542-how-to-apply-a-discount-code",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2027-01-02",
+      "confirmation": "confirmed"
+    },
+    {
+      "firmId": "orion-funded",
+      "brand": "Orion Funded",
+      "code": null,
+      "detail": "Winter pricing offers 55% off $10K and 25% off other programs.",
+      "official": "https://www.orionfunded.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "crypto-fund-trader",
+      "brand": "Crypto Fund Trader",
+      "code": "LASTONE",
+      "detail": "22% off through 23:59 UTC on December 31.",
+      "official": "https://cryptofundtrader.com/evaluation-process/",
+      "endsOn": "2026-12-31",
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "futureselite",
+      "brand": "FuturesElite",
+      "code": null,
+      "detail": "Multi-account bundles qualify for volume discounts.",
+      "official": "https://futureselite.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "trader2b",
+      "brand": "trader2B",
+      "code": null,
+      "detail": "Separate free $100K ToroChallenge. Check live account conditions.",
+      "official": "https://trader2b.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "sfx-funded",
+      "brand": "SFX Funded",
+      "code": "ROCKET27",
+      "detail": "50% off at SFX. $100K Pro shown at $219 and Flex at $179.",
+      "official": "https://sfxfunded.com/2-step-challenge",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "funded-trader-markets",
+      "brand": "Funded Trader Markets",
+      "code": null,
+      "detail": "2-Step Plus $25K displayed at $87 instead of $392.",
+      "official": "https://fundedtradermarkets.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "funded-trader-markets",
+      "brand": "Funded Trader Markets",
+      "code": "SANTA",
+      "detail": "First $5K account for $9.",
+      "official": "https://fundedtradermarkets.com/",
+      "endsOn": null,
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "firmId": "finotive-funding",
+      "brand": "Finotive Funding",
+      "code": "XMAS65",
+      "detail": "65% off Finotive plans. Check the final-day cutoff.",
+      "official": "https://finotivefunding.com/",
+      "endsOn": "2026-12-30",
+      "propScorer": false,
+      "checkedAt": "2026-12-30"
+    }
+  ]
+}

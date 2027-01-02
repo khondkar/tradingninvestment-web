@@ -1,0 +1,6190 @@
+{
+  "publisher": "Payout Junction",
+  "baseUrl": "https://payoutjunction.com/monthly/",
+  "checkedAt": "2027-01-02",
+  "fields": [
+    "totalUSD",
+    "transfers",
+    "rankByUSD"
+  ],
+  "months": [
+    {
+      "month": "2023-10",
+      "usd": 77668,
+      "count": 9,
+      "values": {
+        "myfundedfutures": [
+          77668,
+          9,
+          1
+        ]
+      }
+    },
+    {
+      "month": "2023-11",
+      "usd": 386163,
+      "count": 107,
+      "values": {
+        "fundingpips": [
+          196589,
+          50,
+          1
+        ],
+        "e8markets": [
+          67932,
+          18,
+          2
+        ],
+        "myfundedfutures": [
+          60906,
+          21,
+          3
+        ],
+        "alphacapitalgroup": [
+          40146,
+          6,
+          4
+        ],
+        "goatfundedtrader": [
+          15507,
+          8,
+          5
+        ],
+        "brightfunded": [
+          5083,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "month": "2023-12",
+      "usd": 5154995,
+      "count": 1654,
+      "values": {
+        "fundingpips": [
+          3696049,
+          1155,
+          1
+        ],
+        "e8markets": [
+          602142,
+          120,
+          2
+        ],
+        "the5ers": [
+          427042,
+          188,
+          3
+        ],
+        "goatfundedtrader": [
+          162566,
+          95,
+          4
+        ],
+        "myfundedfutures": [
+          110007,
+          44,
+          5
+        ],
+        "brightfunded": [
+          83401,
+          37,
+          6
+        ],
+        "alphacapitalgroup": [
+          45261,
+          10,
+          7
+        ],
+        "elite-trader-funding": [
+          24794,
+          2,
+          8
+        ],
+        "tradeday": [
+          3735,
+          3,
+          9
+        ]
+      }
+    },
+    {
+      "month": "2024-01",
+      "usd": 10418461,
+      "count": 4402,
+      "values": {
+        "fundingpips": [
+          6495447,
+          2716,
+          1
+        ],
+        "e8markets": [
+          1031430,
+          212,
+          2
+        ],
+        "alphacapitalgroup": [
+          835128,
+          564,
+          3
+        ],
+        "blueguardian": [
+          549981,
+          158,
+          4
+        ],
+        "aquafunded": [
+          326645,
+          86,
+          5
+        ],
+        "goatfundedtrader": [
+          260153,
+          141,
+          6
+        ],
+        "myfundedfutures": [
+          238196,
+          64,
+          7
+        ],
+        "instantfunding": [
+          225686,
+          241,
+          8
+        ],
+        "the5ers": [
+          145360,
+          61,
+          9
+        ],
+        "brightfunded": [
+          132547,
+          69,
+          10
+        ],
+        "elite-trader-funding": [
+          120864,
+          51,
+          11
+        ],
+        "toponetrader": [
+          35749,
+          12,
+          12
+        ],
+        "tradeday": [
+          21275,
+          27,
+          13
+        ]
+      }
+    },
+    {
+      "month": "2024-02",
+      "usd": 10241774,
+      "count": 4615,
+      "values": {
+        "fundingpips": [
+          4875201,
+          2063,
+          1
+        ],
+        "alphacapitalgroup": [
+          1091347,
+          606,
+          2
+        ],
+        "blueguardian": [
+          1018184,
+          359,
+          3
+        ],
+        "e8markets": [
+          737238,
+          186,
+          4
+        ],
+        "myfundedfutures": [
+          689073,
+          154,
+          5
+        ],
+        "instantfunding": [
+          502365,
+          667,
+          6
+        ],
+        "brightfunded": [
+          374095,
+          138,
+          7
+        ],
+        "aquafunded": [
+          341908,
+          114,
+          8
+        ],
+        "the5ers": [
+          189960,
+          83,
+          9
+        ],
+        "goatfundedtrader": [
+          179537,
+          119,
+          10
+        ],
+        "elite-trader-funding": [
+          148840,
+          53,
+          11
+        ],
+        "tradeday": [
+          54309,
+          56,
+          12
+        ],
+        "fundednext": [
+          24745,
+          10,
+          13
+        ],
+        "toponetrader": [
+          13889,
+          5,
+          14
+        ],
+        "fxify": [
+          1083,
+          2,
+          15
+        ]
+      }
+    },
+    {
+      "month": "2024-03",
+      "usd": 16244666,
+      "count": 6572,
+      "values": {
+        "fundingpips": [
+          7444879,
+          3063,
+          1
+        ],
+        "fxify": [
+          1522549,
+          517,
+          2
+        ],
+        "alphacapitalgroup": [
+          1384379,
+          678,
+          3
+        ],
+        "fundednext": [
+          1201299,
+          280,
+          4
+        ],
+        "myfundedfutures": [
+          920886,
+          234,
+          5
+        ],
+        "blueguardian": [
+          832338,
+          346,
+          6
+        ],
+        "e8markets": [
+          815100,
+          205,
+          7
+        ],
+        "brightfunded": [
+          491824,
+          207,
+          8
+        ],
+        "elite-trader-funding": [
+          393203,
+          166,
+          9
+        ],
+        "aquafunded": [
+          374615,
+          125,
+          10
+        ],
+        "instantfunding": [
+          269776,
+          439,
+          11
+        ],
+        "the5ers": [
+          219686,
+          79,
+          12
+        ],
+        "goatfundedtrader": [
+          176372,
+          140,
+          13
+        ],
+        "toponetrader": [
+          109005,
+          29,
+          14
+        ],
+        "tradeday": [
+          88756,
+          64,
+          15
+        ]
+      }
+    },
+    {
+      "month": "2024-04",
+      "usd": 21816676,
+      "count": 8483,
+      "values": {
+        "fundingpips": [
+          8767521,
+          3505,
+          1
+        ],
+        "alphacapitalgroup": [
+          2837080,
+          909,
+          2
+        ],
+        "fundednext": [
+          2201851,
+          524,
+          3
+        ],
+        "fxify": [
+          2165522,
+          767,
+          4
+        ],
+        "myfundedfutures": [
+          1471173,
+          420,
+          5
+        ],
+        "blueguardian": [
+          915189,
+          422,
+          6
+        ],
+        "e8markets": [
+          786387,
+          222,
+          7
+        ],
+        "elite-trader-funding": [
+          461508,
+          198,
+          8
+        ],
+        "brightfunded": [
+          440959,
+          230,
+          9
+        ],
+        "aquafunded": [
+          434334,
+          194,
+          10
+        ],
+        "instantfunding": [
+          393613,
+          658,
+          11
+        ],
+        "the5ers": [
+          312799,
+          97,
+          12
+        ],
+        "goatfundedtrader": [
+          232979,
+          190,
+          13
+        ],
+        "alpha-funded": [
+          153441,
+          14,
+          14
+        ],
+        "toponetrader": [
+          134363,
+          38,
+          15
+        ],
+        "tradeday": [
+          107957,
+          95,
+          16
+        ]
+      }
+    },
+    {
+      "month": "2024-05",
+      "usd": 24914290,
+      "count": 9834,
+      "values": {
+        "fundingpips": [
+          9197643,
+          3659,
+          1
+        ],
+        "alphacapitalgroup": [
+          3492423,
+          1128,
+          2
+        ],
+        "fxify": [
+          2938811,
+          1006,
+          3
+        ],
+        "myfundedfutures": [
+          2423182,
+          785,
+          4
+        ],
+        "fundednext": [
+          2260264,
+          629,
+          5
+        ],
+        "blueguardian": [
+          982401,
+          529,
+          6
+        ],
+        "the5ers": [
+          772510,
+          325,
+          7
+        ],
+        "e8markets": [
+          521002,
+          194,
+          8
+        ],
+        "elite-trader-funding": [
+          423951,
+          162,
+          9
+        ],
+        "aquafunded": [
+          411856,
+          245,
+          10
+        ],
+        "instantfunding": [
+          389527,
+          617,
+          11
+        ],
+        "brightfunded": [
+          339849,
+          173,
+          12
+        ],
+        "goatfundedtrader": [
+          185669,
+          156,
+          13
+        ],
+        "toponetrader": [
+          184663,
+          61,
+          14
+        ],
+        "alpha-funded": [
+          142045,
+          20,
+          15
+        ],
+        "toptiertrader": [
+          139874,
+          20,
+          16
+        ],
+        "tradeday": [
+          108619,
+          125,
+          17
+        ]
+      }
+    },
+    {
+      "month": "2024-06",
+      "usd": 24049509,
+      "count": 10445,
+      "values": {
+        "fundingpips": [
+          9281280,
+          4695,
+          1
+        ],
+        "alphacapitalgroup": [
+          3607656,
+          1045,
+          2
+        ],
+        "fxify": [
+          3057740,
+          1021,
+          3
+        ],
+        "fundednext": [
+          2161886,
+          649,
+          4
+        ],
+        "myfundedfutures": [
+          1611107,
+          581,
+          5
+        ],
+        "the5ers": [
+          1240788,
+          635,
+          6
+        ],
+        "e8markets": [
+          738901,
+          237,
+          7
+        ],
+        "blueguardian": [
+          560617,
+          366,
+          8
+        ],
+        "brightfunded": [
+          302991,
+          181,
+          9
+        ],
+        "instantfunding": [
+          278178,
+          396,
+          10
+        ],
+        "elite-trader-funding": [
+          228935,
+          121,
+          11
+        ],
+        "toptiertrader": [
+          217687,
+          44,
+          12
+        ],
+        "goatfundedtrader": [
+          181072,
+          143,
+          13
+        ],
+        "aquafunded": [
+          167618,
+          135,
+          14
+        ],
+        "alpha-funded": [
+          163792,
+          28,
+          15
+        ],
+        "tradeday": [
+          128265,
+          119,
+          16
+        ],
+        "toponetrader": [
+          120994,
+          49,
+          17
+        ]
+      }
+    },
+    {
+      "month": "2024-07",
+      "usd": 24737289,
+      "count": 10414,
+      "values": {
+        "fundingpips": [
+          5706706,
+          2895,
+          1
+        ],
+        "alphacapitalgroup": [
+          4019261,
+          1378,
+          2
+        ],
+        "fxify": [
+          3740895,
+          1174,
+          3
+        ],
+        "fundednext": [
+          3152196,
+          850,
+          4
+        ],
+        "myfundedfutures": [
+          2967685,
+          1234,
+          5
+        ],
+        "the5ers": [
+          1456533,
+          727,
+          6
+        ],
+        "e8markets": [
+          913964,
+          330,
+          7
+        ],
+        "blueguardian": [
+          563312,
+          413,
+          8
+        ],
+        "toptiertrader": [
+          470353,
+          76,
+          9
+        ],
+        "instantfunding": [
+          322545,
+          552,
+          10
+        ],
+        "brightfunded": [
+          267967,
+          149,
+          11
+        ],
+        "alpha-funded": [
+          258322,
+          41,
+          12
+        ],
+        "goatfundedtrader": [
+          229416,
+          188,
+          13
+        ],
+        "toponetrader": [
+          186793,
+          63,
+          14
+        ],
+        "elite-trader-funding": [
+          177998,
+          117,
+          15
+        ],
+        "aquafunded": [
+          136011,
+          107,
+          16
+        ],
+        "tradeday": [
+          112813,
+          90,
+          17
+        ],
+        "traderscale": [
+          54520,
+          30,
+          18
+        ]
+      }
+    },
+    {
+      "month": "2024-08",
+      "usd": 25358491,
+      "count": 10821,
+      "values": {
+        "fundingpips": [
+          4747036,
+          2312,
+          1
+        ],
+        "myfundedfutures": [
+          4403826,
+          2368,
+          2
+        ],
+        "alphacapitalgroup": [
+          4067722,
+          1321,
+          3
+        ],
+        "fundednext": [
+          3549275,
+          903,
+          4
+        ],
+        "fxify": [
+          2851220,
+          935,
+          5
+        ],
+        "the5ers": [
+          1732714,
+          842,
+          6
+        ],
+        "e8markets": [
+          1226079,
+          399,
+          7
+        ],
+        "blueguardian": [
+          547852,
+          380,
+          8
+        ],
+        "toptiertrader": [
+          373197,
+          63,
+          9
+        ],
+        "toponetrader": [
+          303348,
+          71,
+          10
+        ],
+        "goatfundedtrader": [
+          297968,
+          212,
+          11
+        ],
+        "instantfunding": [
+          268657,
+          511,
+          12
+        ],
+        "brightfunded": [
+          229700,
+          127,
+          13
+        ],
+        "alpha-funded": [
+          210839,
+          47,
+          14
+        ],
+        "aquafunded": [
+          179022,
+          113,
+          15
+        ],
+        "traderscale": [
+          141466,
+          49,
+          16
+        ],
+        "elite-trader-funding": [
+          114565,
+          90,
+          17
+        ],
+        "tradeday": [
+          92104,
+          75,
+          18
+        ],
+        "phidiaspropfirm": [
+          18900,
+          2,
+          19
+        ],
+        "fundedtradermarkets": [
+          3000,
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "month": "2024-09",
+      "usd": 24898110,
+      "count": 11295,
+      "values": {
+        "myfundedfutures": [
+          6240140,
+          3496,
+          1
+        ],
+        "fundingpips": [
+          4049175,
+          1827,
+          2
+        ],
+        "fundednext": [
+          3267531,
+          915,
+          3
+        ],
+        "alphacapitalgroup": [
+          3260023,
+          1284,
+          4
+        ],
+        "fxify": [
+          2591347,
+          838,
+          5
+        ],
+        "the5ers": [
+          1751371,
+          857,
+          6
+        ],
+        "e8markets": [
+          1236896,
+          450,
+          7
+        ],
+        "blueguardian": [
+          460558,
+          315,
+          8
+        ],
+        "toptiertrader": [
+          393639,
+          66,
+          9
+        ],
+        "goatfundedtrader": [
+          322046,
+          273,
+          10
+        ],
+        "instantfunding": [
+          265556,
+          441,
+          11
+        ],
+        "brightfunded": [
+          258863,
+          135,
+          12
+        ],
+        "alpha-funded": [
+          202158,
+          51,
+          13
+        ],
+        "aquafunded": [
+          166692,
+          106,
+          14
+        ],
+        "toponetrader": [
+          126569,
+          63,
+          15
+        ],
+        "traderscale": [
+          118795,
+          44,
+          16
+        ],
+        "elite-trader-funding": [
+          66302,
+          72,
+          17
+        ],
+        "tradeday": [
+          46706,
+          39,
+          18
+        ],
+        "phidiaspropfirm": [
+          23715,
+          6,
+          19
+        ],
+        "fundedtradermarkets": [
+          16124,
+          4,
+          20
+        ],
+        "tradeify-futures": [
+          13150,
+          6,
+          21
+        ],
+        "alphafutures": [
+          12881,
+          5,
+          22
+        ],
+        "tradersyard": [
+          7875,
+          2,
+          23
+        ]
+      }
+    },
+    {
+      "month": "2024-10",
+      "usd": 31049578,
+      "count": 15136,
+      "values": {
+        "fundednext": [
+          7239480,
+          3353,
+          1
+        ],
+        "myfundedfutures": [
+          6892831,
+          4081,
+          2
+        ],
+        "fundingpips": [
+          4333334,
+          2104,
+          3
+        ],
+        "fxify": [
+          2726442,
+          897,
+          4
+        ],
+        "alphacapitalgroup": [
+          2255272,
+          1040,
+          5
+        ],
+        "the5ers": [
+          2071417,
+          1003,
+          6
+        ],
+        "e8markets": [
+          1480049,
+          638,
+          7
+        ],
+        "tradeify-futures": [
+          841248,
+          231,
+          8
+        ],
+        "blueguardian": [
+          581124,
+          285,
+          9
+        ],
+        "goatfundedtrader": [
+          507942,
+          393,
+          10
+        ],
+        "toptiertrader": [
+          376534,
+          67,
+          11
+        ],
+        "instantfunding": [
+          326771,
+          415,
+          12
+        ],
+        "brightfunded": [
+          280104,
+          143,
+          13
+        ],
+        "traderscale": [
+          205865,
+          73,
+          14
+        ],
+        "aquafunded": [
+          184074,
+          97,
+          15
+        ],
+        "toponetrader": [
+          180817,
+          43,
+          16
+        ],
+        "phidiaspropfirm": [
+          173222,
+          52,
+          17
+        ],
+        "elite-trader-funding": [
+          118939,
+          76,
+          18
+        ],
+        "alpha-funded": [
+          102976,
+          43,
+          19
+        ],
+        "tradeday": [
+          84559,
+          72,
+          20
+        ],
+        "alphafutures": [
+          63755,
+          17,
+          21
+        ],
+        "fundedtradermarkets": [
+          17152,
+          10,
+          22
+        ],
+        "tradersyard": [
+          5650,
+          2,
+          23
+        ],
+        "holaprime": [
+          20,
+          1,
+          24
+        ]
+      }
+    },
+    {
+      "month": "2024-11",
+      "usd": 31125292,
+      "count": 15817,
+      "values": {
+        "myfundedfutures": [
+          7133742,
+          4869,
+          1
+        ],
+        "fundednext": [
+          7000713,
+          3827,
+          2
+        ],
+        "fundingpips": [
+          3486419,
+          1579,
+          3
+        ],
+        "tradeify-futures": [
+          2429821,
+          550,
+          4
+        ],
+        "fxify": [
+          2187951,
+          714,
+          5
+        ],
+        "the5ers": [
+          1906146,
+          922,
+          6
+        ],
+        "alphacapitalgroup": [
+          1821344,
+          827,
+          7
+        ],
+        "e8markets": [
+          1644575,
+          702,
+          8
+        ],
+        "phidiaspropfirm": [
+          467368,
+          112,
+          9
+        ],
+        "goatfundedtrader": [
+          429161,
+          337,
+          10
+        ],
+        "blueguardian": [
+          414891,
+          256,
+          11
+        ],
+        "brightfunded": [
+          305767,
+          148,
+          12
+        ],
+        "toptiertrader": [
+          261432,
+          56,
+          13
+        ],
+        "instantfunding": [
+          253993,
+          325,
+          14
+        ],
+        "traderscale": [
+          205233,
+          95,
+          15
+        ],
+        "elite-trader-funding": [
+          202746,
+          82,
+          16
+        ],
+        "funded-family-one": [
+          197365,
+          25,
+          17
+        ],
+        "alpha-funded": [
+          189029,
+          48,
+          18
+        ],
+        "aquafunded": [
+          185772,
+          111,
+          19
+        ],
+        "toponetrader": [
+          113891,
+          49,
+          20
+        ],
+        "savius": [
+          113566,
+          32,
+          21
+        ],
+        "tradeday": [
+          76312,
+          59,
+          22
+        ],
+        "alphafutures": [
+          44799,
+          8,
+          23
+        ],
+        "futureselite": [
+          19416,
+          39,
+          24
+        ],
+        "fundedtradermarkets": [
+          17700,
+          13,
+          25
+        ],
+        "blusky-pro": [
+          16054,
+          31,
+          26
+        ],
+        "tradersyard": [
+          87,
+          1,
+          27
+        ]
+      }
+    },
+    {
+      "month": "2024-12",
+      "usd": 32671757,
+      "count": 15794,
+      "values": {
+        "tradeify-futures": [
+          6368343,
+          1292,
+          1
+        ],
+        "fundednext": [
+          6161369,
+          3976,
+          2
+        ],
+        "myfundedfutures": [
+          5583514,
+          3407,
+          3
+        ],
+        "fundingpips": [
+          3460596,
+          1492,
+          4
+        ],
+        "the5ers": [
+          2463996,
+          1245,
+          5
+        ],
+        "fxify": [
+          1580361,
+          532,
+          6
+        ],
+        "e8markets": [
+          1446197,
+          794,
+          7
+        ],
+        "alphacapitalgroup": [
+          1428671,
+          693,
+          8
+        ],
+        "phidiaspropfirm": [
+          548440,
+          163,
+          9
+        ],
+        "funded-family-one": [
+          442180,
+          84,
+          10
+        ],
+        "goatfundedtrader": [
+          423429,
+          363,
+          11
+        ],
+        "blueguardian": [
+          381802,
+          316,
+          12
+        ],
+        "brightfunded": [
+          377507,
+          191,
+          13
+        ],
+        "aquafunded": [
+          235839,
+          173,
+          14
+        ],
+        "elite-trader-funding": [
+          229725,
+          125,
+          15
+        ],
+        "instantfunding": [
+          222996,
+          265,
+          16
+        ],
+        "traderscale": [
+          213377,
+          85,
+          17
+        ],
+        "toptiertrader": [
+          208647,
+          55,
+          18
+        ],
+        "savius": [
+          173679,
+          45,
+          19
+        ],
+        "alpha-funded": [
+          145667,
+          62,
+          20
+        ],
+        "blusky-pro": [
+          111516,
+          150,
+          21
+        ],
+        "toponetrader": [
+          97895,
+          80,
+          22
+        ],
+        "futureselite": [
+          90307,
+          57,
+          23
+        ],
+        "alphafutures": [
+          74701,
+          20,
+          24
+        ],
+        "tradeday": [
+          52860,
+          43,
+          25
+        ],
+        "goatfundedfutures": [
+          52800,
+          20,
+          26
+        ],
+        "fundedtradermarkets": [
+          39170,
+          28,
+          27
+        ],
+        "breakout": [
+          33674,
+          35,
+          28
+        ],
+        "legends-trading": [
+          22500,
+          3,
+          29
+        ]
+      }
+    },
+    {
+      "month": "2025-01",
+      "usd": 33440987,
+      "count": 17651,
+      "values": {
+        "fundednext": [
+          5665714,
+          4012,
+          1
+        ],
+        "myfundedfutures": [
+          5411955,
+          3510,
+          2
+        ],
+        "tradeify-futures": [
+          4113273,
+          993,
+          3
+        ],
+        "fundingpips": [
+          3104025,
+          1373,
+          4
+        ],
+        "the5ers": [
+          2688570,
+          1368,
+          5
+        ],
+        "alphacapitalgroup": [
+          1770594,
+          853,
+          6
+        ],
+        "e8markets": [
+          1760976,
+          933,
+          7
+        ],
+        "breakout": [
+          1617941,
+          1144,
+          8
+        ],
+        "fxify": [
+          1594393,
+          676,
+          9
+        ],
+        "funded-family-one": [
+          999350,
+          144,
+          10
+        ],
+        "phidiaspropfirm": [
+          808469,
+          251,
+          11
+        ],
+        "blueguardian": [
+          504570,
+          329,
+          12
+        ],
+        "toptiertrader": [
+          449066,
+          68,
+          13
+        ],
+        "instantfunding": [
+          364254,
+          358,
+          14
+        ],
+        "goatfundedtrader": [
+          360151,
+          387,
+          15
+        ],
+        "brightfunded": [
+          325352,
+          205,
+          16
+        ],
+        "elite-trader-funding": [
+          276850,
+          101,
+          17
+        ],
+        "traderscale": [
+          263219,
+          84,
+          18
+        ],
+        "aquafunded": [
+          251084,
+          188,
+          19
+        ],
+        "savius": [
+          219351,
+          45,
+          20
+        ],
+        "toponetrader": [
+          207339,
+          84,
+          21
+        ],
+        "blusky-pro": [
+          156028,
+          220,
+          22
+        ],
+        "alpha-funded": [
+          121189,
+          72,
+          23
+        ],
+        "futureselite": [
+          112796,
+          93,
+          24
+        ],
+        "tradeday": [
+          83554,
+          65,
+          25
+        ],
+        "alphafutures": [
+          80926,
+          26,
+          26
+        ],
+        "fundedtradermarkets": [
+          57775,
+          37,
+          27
+        ],
+        "legends-trading": [
+          38421,
+          17,
+          28
+        ],
+        "goatfundedfutures": [
+          32800,
+          14,
+          29
+        ],
+        "tradersyard": [
+          1002,
+          1,
+          30
+        ]
+      }
+    },
+    {
+      "month": "2025-02",
+      "usd": 33986115,
+      "count": 17443,
+      "values": {
+        "fundednext": [
+          6346889,
+          4297,
+          1
+        ],
+        "tradeify-futures": [
+          5355171,
+          1401,
+          2
+        ],
+        "myfundedfutures": [
+          4588372,
+          2990,
+          3
+        ],
+        "fundingpips": [
+          3004345,
+          1315,
+          4
+        ],
+        "the5ers": [
+          2904852,
+          1390,
+          5
+        ],
+        "e8markets": [
+          1786646,
+          887,
+          6
+        ],
+        "breakout": [
+          1490222,
+          1003,
+          7
+        ],
+        "alphacapitalgroup": [
+          1449495,
+          772,
+          8
+        ],
+        "fxify": [
+          1321212,
+          539,
+          9
+        ],
+        "funded-family-one": [
+          1025133,
+          172,
+          10
+        ],
+        "phidiaspropfirm": [
+          773744,
+          310,
+          11
+        ],
+        "blueguardian": [
+          616427,
+          390,
+          12
+        ],
+        "toptiertrader": [
+          505899,
+          64,
+          13
+        ],
+        "goatfundedtrader": [
+          412010,
+          449,
+          14
+        ],
+        "instantfunding": [
+          317151,
+          325,
+          15
+        ],
+        "toponetrader": [
+          291603,
+          115,
+          16
+        ],
+        "aquafunded": [
+          268782,
+          164,
+          17
+        ],
+        "brightfunded": [
+          227337,
+          93,
+          18
+        ],
+        "blusky-pro": [
+          205695,
+          233,
+          19
+        ],
+        "savius": [
+          175294,
+          40,
+          20
+        ],
+        "elite-trader-funding": [
+          168374,
+          110,
+          21
+        ],
+        "alpha-funded": [
+          148533,
+          77,
+          22
+        ],
+        "futureselite": [
+          135924,
+          86,
+          23
+        ],
+        "alphafutures": [
+          127565,
+          36,
+          24
+        ],
+        "traderscale": [
+          119957,
+          37,
+          25
+        ],
+        "tradeday": [
+          85953,
+          59,
+          26
+        ],
+        "fundedtradermarkets": [
+          69190,
+          50,
+          27
+        ],
+        "goatfundedfutures": [
+          34701,
+          23,
+          28
+        ],
+        "legends-trading": [
+          28223,
+          15,
+          29
+        ],
+        "holaprime": [
+          1413,
+          1,
+          30
+        ]
+      }
+    },
+    {
+      "month": "2025-03",
+      "usd": 37128677,
+      "count": 19500,
+      "values": {
+        "fundednext": [
+          6891834,
+          4819,
+          1
+        ],
+        "tradeify-futures": [
+          6131720,
+          1579,
+          2
+        ],
+        "myfundedfutures": [
+          4926130,
+          3429,
+          3
+        ],
+        "the5ers": [
+          3352676,
+          1632,
+          4
+        ],
+        "fundingpips": [
+          2470065,
+          1023,
+          5
+        ],
+        "e8markets": [
+          2094108,
+          712,
+          6
+        ],
+        "alphacapitalgroup": [
+          1848461,
+          947,
+          7
+        ],
+        "funded-family-one": [
+          1661979,
+          244,
+          8
+        ],
+        "breakout": [
+          1661962,
+          1373,
+          9
+        ],
+        "blueguardian": [
+          917155,
+          531,
+          10
+        ],
+        "toptiertrader": [
+          653180,
+          83,
+          11
+        ],
+        "phidiaspropfirm": [
+          641057,
+          353,
+          12
+        ],
+        "fxify": [
+          563007,
+          297,
+          13
+        ],
+        "blusky-pro": [
+          492635,
+          571,
+          14
+        ],
+        "goatfundedtrader": [
+          365262,
+          412,
+          15
+        ],
+        "aquafunded": [
+          339061,
+          244,
+          16
+        ],
+        "elite-trader-funding": [
+          335329,
+          150,
+          17
+        ],
+        "instantfunding": [
+          319919,
+          355,
+          18
+        ],
+        "toponetrader": [
+          299501,
+          125,
+          19
+        ],
+        "alpha-funded": [
+          167654,
+          115,
+          20
+        ],
+        "alphafutures": [
+          164156,
+          54,
+          21
+        ],
+        "brightfunded": [
+          158357,
+          86,
+          22
+        ],
+        "savius": [
+          158320,
+          44,
+          23
+        ],
+        "futureselite": [
+          114888,
+          118,
+          24
+        ],
+        "tradeday": [
+          113332,
+          69,
+          25
+        ],
+        "fundedtradermarkets": [
+          111342,
+          56,
+          26
+        ],
+        "traderscale": [
+          102059,
+          44,
+          27
+        ],
+        "legends-trading": [
+          43321,
+          16,
+          28
+        ],
+        "goatfundedfutures": [
+          29860,
+          17,
+          29
+        ],
+        "tradersyard": [
+          346,
+          2,
+          30
+        ]
+      }
+    },
+    {
+      "month": "2025-04",
+      "usd": 43730635,
+      "count": 22654,
+      "values": {
+        "fundednext": [
+          8604988,
+          6060,
+          1
+        ],
+        "tradeify-futures": [
+          6522226,
+          1872,
+          2
+        ],
+        "myfundedfutures": [
+          4834579,
+          3339,
+          3
+        ],
+        "fundingpips": [
+          4274722,
+          1702,
+          4
+        ],
+        "the5ers": [
+          4077028,
+          1878,
+          5
+        ],
+        "alphacapitalgroup": [
+          2281844,
+          1023,
+          6
+        ],
+        "breakout": [
+          2161795,
+          1870,
+          7
+        ],
+        "e8markets": [
+          1865115,
+          520,
+          8
+        ],
+        "toponefutures": [
+          1629769,
+          323,
+          9
+        ],
+        "funded-family-one": [
+          1390359,
+          251,
+          10
+        ],
+        "toptiertrader": [
+          768759,
+          95,
+          11
+        ],
+        "blueguardian": [
+          714001,
+          487,
+          12
+        ],
+        "phidiaspropfirm": [
+          685617,
+          401,
+          13
+        ],
+        "elite-trader-funding": [
+          476287,
+          219,
+          14
+        ],
+        "fxify": [
+          442236,
+          245,
+          15
+        ],
+        "blusky-pro": [
+          406819,
+          468,
+          16
+        ],
+        "goatfundedtrader": [
+          368100,
+          485,
+          17
+        ],
+        "instantfunding": [
+          331913,
+          379,
+          18
+        ],
+        "aquafunded": [
+          328551,
+          253,
+          19
+        ],
+        "toponetrader": [
+          270450,
+          119,
+          20
+        ],
+        "alpha-funded": [
+          223973,
+          123,
+          21
+        ],
+        "alphafutures": [
+          198991,
+          80,
+          22
+        ],
+        "fundedtradermarkets": [
+          163475,
+          88,
+          23
+        ],
+        "brightfunded": [
+          142755,
+          76,
+          24
+        ],
+        "traderscale": [
+          117784,
+          58,
+          25
+        ],
+        "futureselite": [
+          106252,
+          85,
+          26
+        ],
+        "tradeday": [
+          104825,
+          64,
+          27
+        ],
+        "savius": [
+          79468,
+          21,
+          28
+        ],
+        "legends-trading": [
+          76247,
+          28,
+          29
+        ],
+        "goatfundedfutures": [
+          52028,
+          31,
+          30
+        ],
+        "orionfunded": [
+          14836,
+          5,
+          31
+        ],
+        "holaprime": [
+          11214,
+          5,
+          32
+        ],
+        "tradersyard": [
+          3630,
+          1,
+          33
+        ]
+      }
+    },
+    {
+      "month": "2025-05",
+      "usd": 47958983,
+      "count": 24151,
+      "values": {
+        "fundednext": [
+          9052098,
+          6419,
+          1
+        ],
+        "tradeify-futures": [
+          7754270,
+          2221,
+          2
+        ],
+        "toponefutures": [
+          5264449,
+          1185,
+          3
+        ],
+        "myfundedfutures": [
+          4836675,
+          3534,
+          4
+        ],
+        "the5ers": [
+          4201064,
+          1877,
+          5
+        ],
+        "fundingpips": [
+          3912835,
+          1628,
+          6
+        ],
+        "breakout": [
+          3014196,
+          2059,
+          7
+        ],
+        "alphacapitalgroup": [
+          1762893,
+          902,
+          8
+        ],
+        "e8markets": [
+          1453868,
+          387,
+          9
+        ],
+        "funded-family-one": [
+          1329301,
+          330,
+          10
+        ],
+        "phidiaspropfirm": [
+          743165,
+          426,
+          11
+        ],
+        "blusky-pro": [
+          481558,
+          509,
+          12
+        ],
+        "blueguardian": [
+          396409,
+          324,
+          13
+        ],
+        "goatfundedtrader": [
+          384410,
+          557,
+          14
+        ],
+        "fxify": [
+          376433,
+          192,
+          15
+        ],
+        "elite-trader-funding": [
+          372718,
+          210,
+          16
+        ],
+        "toptiertrader": [
+          345453,
+          77,
+          17
+        ],
+        "aquafunded": [
+          290496,
+          217,
+          18
+        ],
+        "instantfunding": [
+          271235,
+          377,
+          19
+        ],
+        "alphafutures": [
+          235036,
+          90,
+          20
+        ],
+        "brightfunded": [
+          223112,
+          101,
+          21
+        ],
+        "toponetrader": [
+          201047,
+          89,
+          22
+        ],
+        "alpha-funded": [
+          192515,
+          54,
+          23
+        ],
+        "fundedtradermarkets": [
+          183457,
+          89,
+          24
+        ],
+        "savius": [
+          181184,
+          44,
+          25
+        ],
+        "tradeday": [
+          145682,
+          63,
+          26
+        ],
+        "traderscale": [
+          143039,
+          45,
+          27
+        ],
+        "futureselite": [
+          80650,
+          76,
+          28
+        ],
+        "holaprime": [
+          46974,
+          23,
+          29
+        ],
+        "goatfundedfutures": [
+          32554,
+          17,
+          30
+        ],
+        "legends-trading": [
+          26163,
+          10,
+          31
+        ],
+        "orionfunded": [
+          19778,
+          17,
+          32
+        ],
+        "tradersyard": [
+          3628,
+          1,
+          33
+        ],
+        "neomaaa-funds": [
+          640,
+          1,
+          34
+        ]
+      }
+    },
+    {
+      "month": "2025-06",
+      "usd": 40071550,
+      "count": 21774,
+      "values": {
+        "fundednext": [
+          7247170,
+          5759,
+          1
+        ],
+        "tradeify-futures": [
+          6956764,
+          2089,
+          2
+        ],
+        "myfundedfutures": [
+          4854238,
+          3429,
+          3
+        ],
+        "the5ers": [
+          3915908,
+          1704,
+          4
+        ],
+        "fundingpips": [
+          3571353,
+          1508,
+          5
+        ],
+        "toponefutures": [
+          3090249,
+          780,
+          6
+        ],
+        "breakout": [
+          1870414,
+          1598,
+          7
+        ],
+        "alphacapitalgroup": [
+          1497374,
+          826,
+          8
+        ],
+        "e8markets": [
+          1045735,
+          310,
+          9
+        ],
+        "funded-family-one": [
+          889315,
+          260,
+          10
+        ],
+        "phidiaspropfirm": [
+          837827,
+          452,
+          11
+        ],
+        "blusky-pro": [
+          503239,
+          550,
+          12
+        ],
+        "elite-trader-funding": [
+          441507,
+          257,
+          13
+        ],
+        "aquafunded": [
+          429824,
+          198,
+          14
+        ],
+        "blueguardian": [
+          370307,
+          321,
+          15
+        ],
+        "goatfundedtrader": [
+          356830,
+          563,
+          16
+        ],
+        "alphafutures": [
+          322323,
+          120,
+          17
+        ],
+        "toptiertrader": [
+          260140,
+          50,
+          18
+        ],
+        "fxify": [
+          256716,
+          184,
+          19
+        ],
+        "brightfunded": [
+          213947,
+          86,
+          20
+        ],
+        "instantfunding": [
+          206438,
+          215,
+          21
+        ],
+        "toponetrader": [
+          162191,
+          83,
+          22
+        ],
+        "fundedtradermarkets": [
+          162024,
+          82,
+          23
+        ],
+        "futureselite": [
+          123209,
+          79,
+          24
+        ],
+        "tradeday": [
+          107719,
+          85,
+          25
+        ],
+        "alpha-funded": [
+          87795,
+          48,
+          26
+        ],
+        "legends-trading": [
+          72132,
+          32,
+          27
+        ],
+        "savius": [
+          54327,
+          10,
+          28
+        ],
+        "traderscale": [
+          53214,
+          24,
+          29
+        ],
+        "holaprime": [
+          39488,
+          21,
+          30
+        ],
+        "orionfunded": [
+          35216,
+          20,
+          31
+        ],
+        "goatfundedfutures": [
+          23895,
+          14,
+          32
+        ],
+        "neomaaa-funds": [
+          12722,
+          17,
+          33
+        ]
+      }
+    },
+    {
+      "month": "2025-07",
+      "usd": 46130887,
+      "count": 27286,
+      "values": {
+        "tradeify-futures": [
+          9839700,
+          2937,
+          1
+        ],
+        "fundednext": [
+          8007371,
+          7518,
+          2
+        ],
+        "myfundedfutures": [
+          6197068,
+          4410,
+          3
+        ],
+        "fundingpips": [
+          3717939,
+          1687,
+          4
+        ],
+        "breakout": [
+          3375197,
+          2587,
+          5
+        ],
+        "the5ers": [
+          3278482,
+          1599,
+          6
+        ],
+        "toponefutures": [
+          2453946,
+          767,
+          7
+        ],
+        "alphacapitalgroup": [
+          1525085,
+          973,
+          8
+        ],
+        "e8markets": [
+          1024731,
+          301,
+          9
+        ],
+        "phidiaspropfirm": [
+          847387,
+          449,
+          10
+        ],
+        "elite-trader-funding": [
+          681470,
+          377,
+          11
+        ],
+        "tradeday": [
+          526132,
+          478,
+          12
+        ],
+        "blusky-pro": [
+          491851,
+          490,
+          13
+        ],
+        "goatfundedtrader": [
+          485768,
+          678,
+          14
+        ],
+        "funded-family-one": [
+          449570,
+          166,
+          15
+        ],
+        "alphafutures": [
+          434481,
+          184,
+          16
+        ],
+        "aquafunded": [
+          354748,
+          200,
+          17
+        ],
+        "blueguardian": [
+          338924,
+          303,
+          18
+        ],
+        "brightfunded": [
+          283172,
+          129,
+          19
+        ],
+        "toptiertrader": [
+          272623,
+          69,
+          20
+        ],
+        "fxify": [
+          254430,
+          199,
+          21
+        ],
+        "fundedtradermarkets": [
+          216462,
+          94,
+          22
+        ],
+        "instantfunding": [
+          212823,
+          245,
+          23
+        ],
+        "futureselite": [
+          148276,
+          105,
+          24
+        ],
+        "toponetrader": [
+          143308,
+          79,
+          25
+        ],
+        "alpha-funded": [
+          117856,
+          54,
+          26
+        ],
+        "holaprime": [
+          114527,
+          55,
+          27
+        ],
+        "orionfunded": [
+          111020,
+          52,
+          28
+        ],
+        "savius": [
+          69557,
+          19,
+          29
+        ],
+        "traderscale": [
+          53041,
+          21,
+          30
+        ],
+        "neomaaa-funds": [
+          42525,
+          28,
+          31
+        ],
+        "legends-trading": [
+          31347,
+          16,
+          32
+        ],
+        "goatfundedfutures": [
+          18306,
+          11,
+          33
+        ],
+        "tradersyard": [
+          7764,
+          5,
+          34
+        ],
+        "yrm-prop": [
+          4000,
+          1,
+          35
+        ]
+      }
+    },
+    {
+      "month": "2025-08",
+      "usd": 49556419,
+      "count": 30213,
+      "values": {
+        "fundednext": [
+          11269872,
+          9784,
+          1
+        ],
+        "tradeify-futures": [
+          9311441,
+          2952,
+          2
+        ],
+        "myfundedfutures": [
+          6559863,
+          5068,
+          3
+        ],
+        "fundingpips": [
+          3647708,
+          1505,
+          4
+        ],
+        "the5ers": [
+          3425506,
+          1560,
+          5
+        ],
+        "breakout": [
+          3356378,
+          2407,
+          6
+        ],
+        "toponefutures": [
+          1953780,
+          687,
+          7
+        ],
+        "alphacapitalgroup": [
+          1636828,
+          977,
+          8
+        ],
+        "e8markets": [
+          1317640,
+          308,
+          9
+        ],
+        "elite-trader-funding": [
+          908365,
+          475,
+          10
+        ],
+        "tradeday": [
+          636893,
+          626,
+          11
+        ],
+        "alphafutures": [
+          506299,
+          267,
+          12
+        ],
+        "phidiaspropfirm": [
+          487380,
+          298,
+          13
+        ],
+        "funded-family-one": [
+          483164,
+          172,
+          14
+        ],
+        "blusky-pro": [
+          471048,
+          504,
+          15
+        ],
+        "goatfundedtrader": [
+          433280,
+          784,
+          16
+        ],
+        "aquafunded": [
+          363110,
+          193,
+          17
+        ],
+        "blueguardian": [
+          339615,
+          258,
+          18
+        ],
+        "brightfunded": [
+          304021,
+          176,
+          19
+        ],
+        "fundedtradermarkets": [
+          293526,
+          125,
+          20
+        ],
+        "instantfunding": [
+          262535,
+          251,
+          21
+        ],
+        "fxify": [
+          244465,
+          170,
+          22
+        ],
+        "holaprime": [
+          225736,
+          104,
+          23
+        ],
+        "toponetrader": [
+          167480,
+          91,
+          24
+        ],
+        "futureselite": [
+          167070,
+          134,
+          25
+        ],
+        "alpha-funded": [
+          165047,
+          60,
+          26
+        ],
+        "toptiertrader": [
+          161278,
+          48,
+          27
+        ],
+        "savius": [
+          121435,
+          31,
+          28
+        ],
+        "orionfunded": [
+          105495,
+          79,
+          29
+        ],
+        "traderscale": [
+          81450,
+          29,
+          30
+        ],
+        "neomaaa-funds": [
+          70384,
+          34,
+          31
+        ],
+        "legends-trading": [
+          30891,
+          19,
+          32
+        ],
+        "goatfundedfutures": [
+          27848,
+          24,
+          33
+        ],
+        "tradersyard": [
+          14882,
+          5,
+          34
+        ],
+        "yrm-prop": [
+          4500,
+          3,
+          35
+        ],
+        "fundedhive": [
+          204,
+          5,
+          36
+        ]
+      }
+    },
+    {
+      "month": "2025-09",
+      "usd": 51720165,
+      "count": 32285,
+      "values": {
+        "fundednext": [
+          14715159,
+          10987,
+          1
+        ],
+        "tradeify-futures": [
+          9913170,
+          3205,
+          2
+        ],
+        "myfundedfutures": [
+          6424765,
+          6053,
+          3
+        ],
+        "fundingpips": [
+          3882909,
+          1652,
+          4
+        ],
+        "the5ers": [
+          3367568,
+          1588,
+          5
+        ],
+        "breakout": [
+          2638434,
+          1977,
+          6
+        ],
+        "alphacapitalgroup": [
+          1702919,
+          1027,
+          7
+        ],
+        "e8markets": [
+          1238162,
+          346,
+          8
+        ],
+        "tradeday": [
+          705841,
+          706,
+          9
+        ],
+        "elite-trader-funding": [
+          682078,
+          381,
+          10
+        ],
+        "alphafutures": [
+          672763,
+          361,
+          11
+        ],
+        "funded-family-one": [
+          578715,
+          177,
+          12
+        ],
+        "goatfundedtrader": [
+          563257,
+          913,
+          13
+        ],
+        "phidiaspropfirm": [
+          479196,
+          324,
+          14
+        ],
+        "blueguardian": [
+          422542,
+          295,
+          15
+        ],
+        "toponefutures": [
+          374903,
+          170,
+          16
+        ],
+        "blusky-pro": [
+          370314,
+          403,
+          17
+        ],
+        "aquafunded": [
+          362989,
+          197,
+          18
+        ],
+        "brightfunded": [
+          315723,
+          146,
+          19
+        ],
+        "fundedtradermarkets": [
+          245293,
+          105,
+          20
+        ],
+        "instantfunding": [
+          244553,
+          231,
+          21
+        ],
+        "fxify": [
+          227753,
+          237,
+          22
+        ],
+        "toptiertrader": [
+          221709,
+          69,
+          23
+        ],
+        "traderscale": [
+          217614,
+          36,
+          24
+        ],
+        "holaprime": [
+          213479,
+          105,
+          25
+        ],
+        "alpha-funded": [
+          189176,
+          66,
+          26
+        ],
+        "toponetrader": [
+          185883,
+          131,
+          27
+        ],
+        "futureselite": [
+          170231,
+          163,
+          28
+        ],
+        "neomaaa-funds": [
+          123452,
+          50,
+          29
+        ],
+        "orionfunded": [
+          95472,
+          71,
+          30
+        ],
+        "savius": [
+          74328,
+          28,
+          31
+        ],
+        "goatfundedfutures": [
+          39338,
+          20,
+          32
+        ],
+        "yrm-prop": [
+          22565,
+          13,
+          33
+        ],
+        "legends-trading": [
+          20170,
+          12,
+          34
+        ],
+        "fundedhive": [
+          11515,
+          35,
+          35
+        ],
+        "tradersyard": [
+          6226,
+          5,
+          36
+        ]
+      }
+    },
+    {
+      "month": "2025-10",
+      "usd": 71740493,
+      "count": 41559,
+      "values": {
+        "fundednext": [
+          23304212,
+          15088,
+          1
+        ],
+        "tradeify-futures": [
+          10854947,
+          3467,
+          2
+        ],
+        "myfundedfutures": [
+          7989605,
+          7240,
+          3
+        ],
+        "fundingpips": [
+          5494944,
+          2107,
+          4
+        ],
+        "the5ers": [
+          3858847,
+          1705,
+          5
+        ],
+        "breakout": [
+          3432418,
+          2408,
+          6
+        ],
+        "alphacapitalgroup": [
+          2415098,
+          1258,
+          7
+        ],
+        "e8markets": [
+          1750902,
+          414,
+          8
+        ],
+        "funded-family-one": [
+          1569220,
+          407,
+          9
+        ],
+        "toponefutures": [
+          1406504,
+          608,
+          10
+        ],
+        "tradeday": [
+          1072202,
+          1033,
+          11
+        ],
+        "alphafutures": [
+          1022386,
+          549,
+          12
+        ],
+        "goatfundedtrader": [
+          1020175,
+          1201,
+          13
+        ],
+        "elite-trader-funding": [
+          893383,
+          622,
+          14
+        ],
+        "aquafunded": [
+          567637,
+          350,
+          15
+        ],
+        "blueguardian": [
+          539568,
+          357,
+          16
+        ],
+        "blusky-pro": [
+          448447,
+          512,
+          17
+        ],
+        "instantfunding": [
+          438572,
+          316,
+          18
+        ],
+        "phidiaspropfirm": [
+          426048,
+          256,
+          19
+        ],
+        "fxify": [
+          399663,
+          303,
+          20
+        ],
+        "toptiertrader": [
+          397793,
+          73,
+          21
+        ],
+        "toponetrader": [
+          379101,
+          229,
+          22
+        ],
+        "fundedtradermarkets": [
+          364170,
+          147,
+          23
+        ],
+        "brightfunded": [
+          324526,
+          172,
+          24
+        ],
+        "holaprime": [
+          254257,
+          97,
+          25
+        ],
+        "alpha-funded": [
+          167881,
+          87,
+          26
+        ],
+        "futureselite": [
+          165565,
+          114,
+          27
+        ],
+        "neomaaa-funds": [
+          153272,
+          86,
+          28
+        ],
+        "orionfunded": [
+          131384,
+          76,
+          29
+        ],
+        "legends-trading": [
+          122900,
+          34,
+          30
+        ],
+        "savius": [
+          115728,
+          35,
+          31
+        ],
+        "yrm-prop": [
+          97946,
+          52,
+          32
+        ],
+        "traderscale": [
+          90797,
+          27,
+          33
+        ],
+        "tradersyard": [
+          44883,
+          36,
+          34
+        ],
+        "fundedhive": [
+          14974,
+          81,
+          35
+        ],
+        "goatfundedfutures": [
+          10538,
+          12,
+          36
+        ]
+      }
+    },
+    {
+      "month": "2025-11",
+      "usd": 79139361,
+      "count": 43128,
+      "values": {
+        "fundednext": [
+          26709614,
+          15985,
+          1
+        ],
+        "tradeify-futures": [
+          13053855,
+          4061,
+          2
+        ],
+        "myfundedfutures": [
+          10812118,
+          7693,
+          3
+        ],
+        "the5ers": [
+          5106523,
+          2065,
+          4
+        ],
+        "fundingpips": [
+          4370205,
+          1813,
+          5
+        ],
+        "breakout": [
+          3236364,
+          2208,
+          6
+        ],
+        "alphacapitalgroup": [
+          1968561,
+          1071,
+          7
+        ],
+        "toponefutures": [
+          1509970,
+          626,
+          8
+        ],
+        "e8markets": [
+          1471332,
+          319,
+          9
+        ],
+        "funded-family-one": [
+          1278906,
+          417,
+          10
+        ],
+        "alphafutures": [
+          1277100,
+          761,
+          11
+        ],
+        "tradeday": [
+          1161773,
+          1129,
+          12
+        ],
+        "goatfundedtrader": [
+          1004179,
+          1360,
+          13
+        ],
+        "aquafunded": [
+          604279,
+          308,
+          14
+        ],
+        "blueguardian": [
+          592960,
+          420,
+          15
+        ],
+        "phidiaspropfirm": [
+          499827,
+          264,
+          16
+        ],
+        "legends-trading": [
+          448452,
+          135,
+          17
+        ],
+        "blusky-pro": [
+          413655,
+          350,
+          18
+        ],
+        "elite-trader-funding": [
+          395778,
+          335,
+          19
+        ],
+        "brightfunded": [
+          394861,
+          196,
+          20
+        ],
+        "toponetrader": [
+          356030,
+          190,
+          21
+        ],
+        "fxify": [
+          345600,
+          205,
+          22
+        ],
+        "fundedtradermarkets": [
+          333377,
+          159,
+          23
+        ],
+        "toptiertrader": [
+          295412,
+          62,
+          24
+        ],
+        "instantfunding": [
+          291729,
+          237,
+          25
+        ],
+        "alpha-funded": [
+          200934,
+          90,
+          26
+        ],
+        "orionfunded": [
+          172686,
+          111,
+          27
+        ],
+        "neomaaa-funds": [
+          147540,
+          92,
+          28
+        ],
+        "futureselite": [
+          147235,
+          122,
+          29
+        ],
+        "holaprime": [
+          133488,
+          52,
+          30
+        ],
+        "traderscale": [
+          113435,
+          26,
+          31
+        ],
+        "savius": [
+          97296,
+          39,
+          32
+        ],
+        "yrm-prop": [
+          88718,
+          43,
+          33
+        ],
+        "fundedhive": [
+          48031,
+          124,
+          34
+        ],
+        "tradersyard": [
+          35350,
+          41,
+          35
+        ],
+        "goatfundedfutures": [
+          22188,
+          19,
+          36
+        ]
+      }
+    },
+    {
+      "month": "2025-12",
+      "usd": 66895263,
+      "count": 38173,
+      "values": {
+        "fundednext": [
+          19225679,
+          11790,
+          1
+        ],
+        "tradeify-futures": [
+          13347874,
+          4765,
+          2
+        ],
+        "myfundedfutures": [
+          9049311,
+          6511,
+          3
+        ],
+        "the5ers": [
+          3626774,
+          1706,
+          4
+        ],
+        "fundingpips": [
+          3561743,
+          1713,
+          5
+        ],
+        "breakout": [
+          3231914,
+          2122,
+          6
+        ],
+        "alphafutures": [
+          1685368,
+          863,
+          7
+        ],
+        "alphacapitalgroup": [
+          1660040,
+          1030,
+          8
+        ],
+        "e8markets": [
+          1233859,
+          335,
+          9
+        ],
+        "toponefutures": [
+          990757,
+          492,
+          10
+        ],
+        "tradeday": [
+          968148,
+          876,
+          11
+        ],
+        "goatfundedtrader": [
+          961464,
+          1567,
+          12
+        ],
+        "funded-family-one": [
+          824001,
+          268,
+          13
+        ],
+        "phidiaspropfirm": [
+          768331,
+          383,
+          14
+        ],
+        "legends-trading": [
+          683523,
+          220,
+          15
+        ],
+        "blueguardian": [
+          603228,
+          380,
+          16
+        ],
+        "aquafunded": [
+          540847,
+          438,
+          17
+        ],
+        "blusky-pro": [
+          469904,
+          425,
+          18
+        ],
+        "brightfunded": [
+          434121,
+          214,
+          19
+        ],
+        "fxify": [
+          359070,
+          247,
+          20
+        ],
+        "toponetrader": [
+          289319,
+          241,
+          21
+        ],
+        "fundedtradermarkets": [
+          273259,
+          140,
+          22
+        ],
+        "orionfunded": [
+          250271,
+          185,
+          23
+        ],
+        "elite-trader-funding": [
+          238618,
+          220,
+          24
+        ],
+        "yrm-prop": [
+          221732,
+          113,
+          25
+        ],
+        "instantfunding": [
+          206762,
+          180,
+          26
+        ],
+        "toptiertrader": [
+          203190,
+          56,
+          27
+        ],
+        "futureselite": [
+          183212,
+          146,
+          28
+        ],
+        "savius": [
+          173618,
+          46,
+          29
+        ],
+        "holaprime": [
+          156848,
+          59,
+          30
+        ],
+        "alpha-funded": [
+          138424,
+          87,
+          31
+        ],
+        "traderscale": [
+          101398,
+          25,
+          32
+        ],
+        "neomaaa-funds": [
+          77881,
+          49,
+          33
+        ],
+        "fundedhive": [
+          76227,
+          198,
+          34
+        ],
+        "tradersyard": [
+          60729,
+          64,
+          35
+        ],
+        "goatfundedfutures": [
+          17820,
+          19,
+          36
+        ]
+      }
+    },
+    {
+      "month": "2026-01",
+      "usd": 74801562,
+      "count": 44673,
+      "values": {
+        "fundednext": [
+          21100902,
+          14851,
+          1
+        ],
+        "tradeify-futures": [
+          15923191,
+          6517,
+          2
+        ],
+        "myfundedfutures": [
+          11134801,
+          7562,
+          3
+        ],
+        "the5ers": [
+          4037759,
+          1845,
+          4
+        ],
+        "fundingpips": [
+          3647190,
+          1890,
+          5
+        ],
+        "breakout": [
+          2524371,
+          1503,
+          6
+        ],
+        "alphafutures": [
+          2466134,
+          1214,
+          7
+        ],
+        "alphacapitalgroup": [
+          2247738,
+          1337,
+          8
+        ],
+        "e8markets": [
+          1492080,
+          399,
+          9
+        ],
+        "tradeday": [
+          1032942,
+          861,
+          10
+        ],
+        "goatfundedtrader": [
+          956545,
+          1553,
+          11
+        ],
+        "funded-family-one": [
+          796634,
+          260,
+          12
+        ],
+        "toponefutures": [
+          719408,
+          401,
+          13
+        ],
+        "aquafunded": [
+          608756,
+          438,
+          14
+        ],
+        "legends-trading": [
+          561264,
+          177,
+          15
+        ],
+        "blueguardian": [
+          533444,
+          393,
+          16
+        ],
+        "fundedtradermarkets": [
+          511900,
+          326,
+          17
+        ],
+        "phidiaspropfirm": [
+          486338,
+          293,
+          18
+        ],
+        "blusky-pro": [
+          439744,
+          365,
+          19
+        ],
+        "orionfunded": [
+          436224,
+          287,
+          20
+        ],
+        "toponetrader": [
+          414002,
+          241,
+          21
+        ],
+        "brightfunded": [
+          407723,
+          246,
+          22
+        ],
+        "fxify": [
+          404543,
+          227,
+          23
+        ],
+        "instantfunding": [
+          275261,
+          188,
+          24
+        ],
+        "yrm-prop": [
+          274097,
+          140,
+          25
+        ],
+        "elite-trader-funding": [
+          228916,
+          208,
+          26
+        ],
+        "fundedhive": [
+          198926,
+          439,
+          27
+        ],
+        "savius": [
+          150616,
+          52,
+          28
+        ],
+        "futureselite": [
+          132655,
+          127,
+          29
+        ],
+        "holaprime": [
+          123163,
+          50,
+          30
+        ],
+        "toptiertrader": [
+          122769,
+          57,
+          31
+        ],
+        "traderscale": [
+          111791,
+          36,
+          32
+        ],
+        "nys-markets": [
+          102526,
+          28,
+          33
+        ],
+        "tradersyard": [
+          67720,
+          66,
+          34
+        ],
+        "alpha-funded": [
+          63955,
+          44,
+          35
+        ],
+        "neomaaa-funds": [
+          55682,
+          34,
+          36
+        ],
+        "goatfundedfutures": [
+          9848,
+          17,
+          37
+        ],
+        "ylostrading": [
+          5,
+          1,
+          38
+        ]
+      }
+    },
+    {
+      "month": "2026-02",
+      "usd": 76647157,
+      "count": 44397,
+      "values": {
+        "tradeify-futures": [
+          20308150,
+          9524,
+          1
+        ],
+        "fundednext": [
+          15201628,
+          10701,
+          2
+        ],
+        "myfundedfutures": [
+          12541493,
+          7421,
+          3
+        ],
+        "the5ers": [
+          4704903,
+          2122,
+          4
+        ],
+        "breakout": [
+          3591394,
+          1840,
+          5
+        ],
+        "fundingpips": [
+          3201772,
+          1600,
+          6
+        ],
+        "alphacapitalgroup": [
+          2411028,
+          1460,
+          7
+        ],
+        "alphafutures": [
+          2006067,
+          943,
+          8
+        ],
+        "e8markets": [
+          1703225,
+          461,
+          9
+        ],
+        "goatfundedtrader": [
+          1308390,
+          2115,
+          10
+        ],
+        "tradeday": [
+          1149112,
+          953,
+          11
+        ],
+        "funded-family-one": [
+          980566,
+          320,
+          12
+        ],
+        "toponefutures": [
+          619580,
+          318,
+          13
+        ],
+        "fxify": [
+          594855,
+          311,
+          14
+        ],
+        "fundedtradermarkets": [
+          588306,
+          348,
+          15
+        ],
+        "blueguardian": [
+          559997,
+          514,
+          16
+        ],
+        "ylostrading": [
+          466741,
+          194,
+          17
+        ],
+        "blusky-pro": [
+          465454,
+          361,
+          18
+        ],
+        "aquafunded": [
+          451285,
+          379,
+          19
+        ],
+        "legends-trading": [
+          430288,
+          168,
+          20
+        ],
+        "phidiaspropfirm": [
+          422064,
+          244,
+          21
+        ],
+        "brightfunded": [
+          377294,
+          205,
+          22
+        ],
+        "orionfunded": [
+          364168,
+          260,
+          23
+        ],
+        "instantfunding": [
+          341174,
+          209,
+          24
+        ],
+        "yrm-prop": [
+          226148,
+          124,
+          25
+        ],
+        "holaprime": [
+          218828,
+          82,
+          26
+        ],
+        "toponetrader": [
+          208509,
+          161,
+          27
+        ],
+        "futureselite": [
+          198012,
+          138,
+          28
+        ],
+        "alpha-funded": [
+          172868,
+          154,
+          29
+        ],
+        "fundedhive": [
+          165946,
+          350,
+          30
+        ],
+        "elite-trader-funding": [
+          157540,
+          182,
+          31
+        ],
+        "toptiertrader": [
+          137803,
+          44,
+          32
+        ],
+        "savius": [
+          116507,
+          40,
+          33
+        ],
+        "nys-markets": [
+          85317,
+          23,
+          34
+        ],
+        "traderscale": [
+          63437,
+          25,
+          35
+        ],
+        "tradersyard": [
+          45040,
+          64,
+          36
+        ],
+        "neomaaa-funds": [
+          29942,
+          16,
+          37
+        ],
+        "tradeify-perps": [
+          16279,
+          6,
+          38
+        ],
+        "goatfundedfutures": [
+          16047,
+          17,
+          39
+        ]
+      }
+    },
+    {
+      "month": "2026-03",
+      "usd": 85953554,
+      "count": 52446,
+      "values": {
+        "tradeify-futures": [
+          24122628,
+          14198,
+          1
+        ],
+        "myfundedfutures": [
+          14857617,
+          7630,
+          2
+        ],
+        "fundednext": [
+          14557947,
+          10547,
+          3
+        ],
+        "the5ers": [
+          5694198,
+          2458,
+          4
+        ],
+        "fundingpips": [
+          3250606,
+          1770,
+          5
+        ],
+        "breakout": [
+          3212931,
+          1637,
+          6
+        ],
+        "alphacapitalgroup": [
+          2782823,
+          1822,
+          7
+        ],
+        "alphafutures": [
+          2571553,
+          1143,
+          8
+        ],
+        "e8markets": [
+          1809580,
+          523,
+          9
+        ],
+        "goatfundedtrader": [
+          1587713,
+          2890,
+          10
+        ],
+        "funded-family-one": [
+          1270766,
+          434,
+          11
+        ],
+        "toponefutures": [
+          993065,
+          587,
+          12
+        ],
+        "tradeday": [
+          970742,
+          820,
+          13
+        ],
+        "ylostrading": [
+          895935,
+          404,
+          14
+        ],
+        "fundedtradermarkets": [
+          762069,
+          478,
+          15
+        ],
+        "blueguardian": [
+          631353,
+          673,
+          16
+        ],
+        "aquafunded": [
+          577048,
+          471,
+          17
+        ],
+        "blusky-pro": [
+          511897,
+          458,
+          18
+        ],
+        "orionfunded": [
+          499856,
+          365,
+          19
+        ],
+        "brightfunded": [
+          485707,
+          261,
+          20
+        ],
+        "phidiaspropfirm": [
+          479091,
+          253,
+          21
+        ],
+        "fxify": [
+          439214,
+          295,
+          22
+        ],
+        "holaprime": [
+          386042,
+          170,
+          23
+        ],
+        "instantfunding": [
+          361463,
+          237,
+          24
+        ],
+        "legends-trading": [
+          350662,
+          160,
+          25
+        ],
+        "alpha-funded": [
+          278131,
+          351,
+          26
+        ],
+        "fundedhive": [
+          236134,
+          493,
+          27
+        ],
+        "yrm-prop": [
+          225139,
+          134,
+          28
+        ],
+        "toponetrader": [
+          223169,
+          163,
+          29
+        ],
+        "futureselite": [
+          201742,
+          149,
+          30
+        ],
+        "tradeify-perps": [
+          125630,
+          36,
+          31
+        ],
+        "elite-trader-funding": [
+          124095,
+          166,
+          32
+        ],
+        "toptiertrader": [
+          102900,
+          27,
+          33
+        ],
+        "goatfundedfutures": [
+          85764,
+          64,
+          34
+        ],
+        "savius": [
+          83180,
+          35,
+          35
+        ],
+        "nys-markets": [
+          62839,
+          20,
+          36
+        ],
+        "traderscale": [
+          44163,
+          17,
+          37
+        ],
+        "neomaaa-funds": [
+          43518,
+          29,
+          38
+        ],
+        "tradersyard": [
+          41323,
+          59,
+          39
+        ],
+        "hyrotrader": [
+          13321,
+          19,
+          40
+        ]
+      }
+    },
+    {
+      "month": "2026-04",
+      "usd": 77357443,
+      "count": 49726,
+      "values": {
+        "tradeify-futures": [
+          23605035,
+          14119,
+          1
+        ],
+        "myfundedfutures": [
+          13391159,
+          7061,
+          2
+        ],
+        "fundednext": [
+          11229307,
+          9138,
+          3
+        ],
+        "the5ers": [
+          4401290,
+          1901,
+          4
+        ],
+        "fundingpips": [
+          3549100,
+          1743,
+          5
+        ],
+        "alphacapitalgroup": [
+          2343145,
+          1587,
+          6
+        ],
+        "alphafutures": [
+          2309085,
+          1227,
+          7
+        ],
+        "breakout": [
+          2182860,
+          1303,
+          8
+        ],
+        "goatfundedtrader": [
+          1697099,
+          3484,
+          9
+        ],
+        "e8markets": [
+          1562776,
+          506,
+          10
+        ],
+        "funded-family-one": [
+          1226565,
+          497,
+          11
+        ],
+        "toponefutures": [
+          897940,
+          526,
+          12
+        ],
+        "tradeday": [
+          817394,
+          728,
+          13
+        ],
+        "holaprime": [
+          788734,
+          379,
+          14
+        ],
+        "ylostrading": [
+          774484,
+          383,
+          15
+        ],
+        "orionfunded": [
+          597328,
+          381,
+          16
+        ],
+        "fundedtradermarkets": [
+          537889,
+          355,
+          17
+        ],
+        "blueguardian": [
+          531002,
+          637,
+          18
+        ],
+        "fxify": [
+          516712,
+          347,
+          19
+        ],
+        "aquafunded": [
+          463998,
+          436,
+          20
+        ],
+        "brightfunded": [
+          425436,
+          250,
+          21
+        ],
+        "alpha-funded": [
+          393350,
+          311,
+          22
+        ],
+        "phidiaspropfirm": [
+          389442,
+          180,
+          23
+        ],
+        "yrm-prop": [
+          385280,
+          206,
+          24
+        ],
+        "blusky-pro": [
+          341700,
+          323,
+          25
+        ],
+        "legends-trading": [
+          322096,
+          130,
+          26
+        ],
+        "instantfunding": [
+          223760,
+          156,
+          27
+        ],
+        "fundedhive": [
+          207333,
+          461,
+          28
+        ],
+        "toponetrader": [
+          194513,
+          163,
+          29
+        ],
+        "goatfundedfutures": [
+          161172,
+          108,
+          30
+        ],
+        "elite-trader-funding": [
+          157703,
+          151,
+          31
+        ],
+        "futureselite": [
+          156822,
+          126,
+          32
+        ],
+        "tradeify-perps": [
+          88964,
+          26,
+          33
+        ],
+        "fundedseat": [
+          85627,
+          54,
+          34
+        ],
+        "toptiertrader": [
+          68693,
+          16,
+          35
+        ],
+        "nys-markets": [
+          62819,
+          88,
+          36
+        ],
+        "savius": [
+          62011,
+          29,
+          37
+        ],
+        "tradersyard": [
+          57742,
+          63,
+          38
+        ],
+        "hyrotrader": [
+          51793,
+          87,
+          39
+        ],
+        "traderscale": [
+          46719,
+          16,
+          40
+        ],
+        "neomaaa-funds": [
+          45006,
+          36,
+          41
+        ],
+        "propr": [
+          6561,
+          8,
+          42
+        ]
+      }
+    },
+    {
+      "month": "2026-05",
+      "usd": 86602812,
+      "count": 54730,
+      "values": {
+        "tradeify-futures": [
+          30683438,
+          18702,
+          1
+        ],
+        "myfundedfutures": [
+          14211193,
+          7270,
+          2
+        ],
+        "fundednext": [
+          10530444,
+          8067,
+          3
+        ],
+        "alphafutures": [
+          4717276,
+          2124,
+          4
+        ],
+        "the5ers": [
+          3683635,
+          1904,
+          5
+        ],
+        "fundingpips": [
+          3499466,
+          1726,
+          6
+        ],
+        "breakout": [
+          2206760,
+          1328,
+          7
+        ],
+        "alphacapitalgroup": [
+          2082210,
+          1465,
+          8
+        ],
+        "goatfundedtrader": [
+          1690660,
+          3298,
+          9
+        ],
+        "funded-family-one": [
+          1458464,
+          614,
+          10
+        ],
+        "e8markets": [
+          1401166,
+          492,
+          11
+        ],
+        "holaprime": [
+          1069475,
+          559,
+          12
+        ],
+        "toponefutures": [
+          810918,
+          443,
+          13
+        ],
+        "tradeday": [
+          796932,
+          635,
+          14
+        ],
+        "ylostrading": [
+          769435,
+          406,
+          15
+        ],
+        "blueguardian": [
+          613441,
+          661,
+          16
+        ],
+        "phidiaspropfirm": [
+          560741,
+          312,
+          17
+        ],
+        "fundedtradermarkets": [
+          546456,
+          291,
+          18
+        ],
+        "blusky-pro": [
+          475859,
+          339,
+          19
+        ],
+        "aquafunded": [
+          467728,
+          354,
+          20
+        ],
+        "orionfunded": [
+          441667,
+          348,
+          21
+        ],
+        "fundedseat": [
+          417988,
+          345,
+          22
+        ],
+        "alpha-funded": [
+          415678,
+          283,
+          23
+        ],
+        "brightfunded": [
+          385375,
+          249,
+          24
+        ],
+        "fxify": [
+          339981,
+          289,
+          25
+        ],
+        "goatfundedfutures": [
+          301588,
+          201,
+          26
+        ],
+        "legends-trading": [
+          283789,
+          129,
+          27
+        ],
+        "fundedhive": [
+          240102,
+          533,
+          28
+        ],
+        "yrm-prop": [
+          201969,
+          134,
+          29
+        ],
+        "instantfunding": [
+          194397,
+          139,
+          30
+        ],
+        "nys-markets": [
+          172523,
+          207,
+          31
+        ],
+        "futureselite": [
+          154926,
+          109,
+          32
+        ],
+        "toponetrader": [
+          147805,
+          124,
+          33
+        ],
+        "elite-trader-funding": [
+          143160,
+          140,
+          34
+        ],
+        "hyrotrader": [
+          124660,
+          209,
+          35
+        ],
+        "hypernova": [
+          61950,
+          55,
+          36
+        ],
+        "tradeify-perps": [
+          59975,
+          29,
+          37
+        ],
+        "savius": [
+          52666,
+          23,
+          38
+        ],
+        "traderscale": [
+          49120,
+          18,
+          39
+        ],
+        "propr": [
+          43588,
+          113,
+          40
+        ],
+        "tradersyard": [
+          36999,
+          23,
+          41
+        ],
+        "neomaaa-funds": [
+          33885,
+          30,
+          42
+        ],
+        "toptiertrader": [
+          23323,
+          10,
+          43
+        ]
+      }
+    },
+    {
+      "month": "2026-06",
+      "usd": 101449731,
+      "count": 65638,
+      "values": {
+        "tradeify-futures": [
+          35810555,
+          22245,
+          1
+        ],
+        "myfundedfutures": [
+          13175198,
+          7641,
+          2
+        ],
+        "fundednext": [
+          11650344,
+          8892,
+          3
+        ],
+        "alphafutures": [
+          7139564,
+          3150,
+          4
+        ],
+        "breakout": [
+          4925192,
+          2871,
+          5
+        ],
+        "fundingpips": [
+          4870198,
+          2319,
+          6
+        ],
+        "the5ers": [
+          3317083,
+          1728,
+          7
+        ],
+        "funded-family-one": [
+          2131363,
+          979,
+          8
+        ],
+        "alphacapitalgroup": [
+          2122274,
+          1539,
+          9
+        ],
+        "holaprime": [
+          1834432,
+          1132,
+          10
+        ],
+        "goatfundedtrader": [
+          1816759,
+          3823,
+          11
+        ],
+        "e8markets": [
+          1347582,
+          487,
+          12
+        ],
+        "toponefutures": [
+          1040832,
+          503,
+          13
+        ],
+        "ylostrading": [
+          814897,
+          396,
+          14
+        ],
+        "futureselite": [
+          810073,
+          386,
+          15
+        ],
+        "fundedtradermarkets": [
+          800424,
+          444,
+          16
+        ],
+        "blueguardian": [
+          763744,
+          900,
+          17
+        ],
+        "tradeday": [
+          744231,
+          567,
+          18
+        ],
+        "goatfundedfutures": [
+          667612,
+          404,
+          19
+        ],
+        "phidiaspropfirm": [
+          525153,
+          277,
+          20
+        ],
+        "blusky-pro": [
+          476256,
+          410,
+          21
+        ],
+        "aquafunded": [
+          461031,
+          384,
+          22
+        ],
+        "fundedseat": [
+          460375,
+          366,
+          23
+        ],
+        "alpha-funded": [
+          445117,
+          300,
+          24
+        ],
+        "brightfunded": [
+          382450,
+          255,
+          25
+        ],
+        "instantfunding": [
+          342607,
+          190,
+          26
+        ],
+        "fxify": [
+          328663,
+          299,
+          27
+        ],
+        "orionfunded": [
+          253608,
+          235,
+          28
+        ],
+        "fundedhive": [
+          253452,
+          590,
+          29
+        ],
+        "legends-trading": [
+          229725,
+          141,
+          30
+        ],
+        "nys-markets": [
+          202848,
+          337,
+          31
+        ],
+        "hyrotrader": [
+          201548,
+          283,
+          32
+        ],
+        "toponetrader": [
+          171602,
+          139,
+          33
+        ],
+        "tradeify-perps": [
+          165513,
+          37,
+          34
+        ],
+        "yrm-prop": [
+          149634,
+          128,
+          35
+        ],
+        "elite-trader-funding": [
+          139153,
+          127,
+          36
+        ],
+        "hypernova": [
+          135452,
+          106,
+          37
+        ],
+        "propr": [
+          133241,
+          525,
+          38
+        ],
+        "savius": [
+          58798,
+          19,
+          39
+        ],
+        "traderscale": [
+          52301,
+          23,
+          40
+        ],
+        "toptiertrader": [
+          47992,
+          16,
+          41
+        ],
+        "tradersyard": [
+          32198,
+          27,
+          42
+        ],
+        "neomaaa-funds": [
+          17386,
+          16,
+          43
+        ],
+        "vanta-trading": [
+          1271,
+          2,
+          44
+        ]
+      }
+    },
+    {
+      "month": "2026-07",
+      "usd": 106713006,
+      "count": 72867,
+      "values": {
+        "tradeify-futures": [
+          38849671,
+          23135,
+          1
+        ],
+        "fundednext": [
+          14986276,
+          12288,
+          2
+        ],
+        "myfundedfutures": [
+          13425008,
+          8356,
+          3
+        ],
+        "fundingpips": [
+          3823082,
+          1891,
+          4
+        ],
+        "breakout": [
+          3748776,
+          2639,
+          5
+        ],
+        "the5ers": [
+          3624670,
+          1733,
+          6
+        ],
+        "funded-family-one": [
+          2701063,
+          1746,
+          7
+        ],
+        "alphafutures": [
+          2562772,
+          1166,
+          8
+        ],
+        "blueguardian": [
+          2494635,
+          1881,
+          9
+        ],
+        "alphacapitalgroup": [
+          2327635,
+          1623,
+          10
+        ],
+        "goatfundedtrader": [
+          2118131,
+          4545,
+          11
+        ],
+        "futureselite": [
+          1878326,
+          865,
+          12
+        ],
+        "holaprime": [
+          1663021,
+          1026,
+          13
+        ],
+        "e8markets": [
+          1394924,
+          496,
+          14
+        ],
+        "toponefutures": [
+          1083707,
+          526,
+          15
+        ],
+        "tradeday": [
+          1069112,
+          888,
+          16
+        ],
+        "fundedtradermarkets": [
+          813474,
+          526,
+          17
+        ],
+        "blusky-pro": [
+          797201,
+          687,
+          18
+        ],
+        "phidiaspropfirm": [
+          718635,
+          463,
+          19
+        ],
+        "ylostrading": [
+          710065,
+          339,
+          20
+        ],
+        "fundedseat": [
+          629596,
+          497,
+          21
+        ],
+        "goatfundedfutures": [
+          502584,
+          326,
+          22
+        ],
+        "aquafunded": [
+          441881,
+          405,
+          23
+        ],
+        "fxify": [
+          426063,
+          296,
+          24
+        ],
+        "legends-trading": [
+          410269,
+          191,
+          25
+        ],
+        "fundedhive": [
+          402172,
+          887,
+          26
+        ],
+        "alpha-funded": [
+          368541,
+          245,
+          27
+        ],
+        "brightfunded": [
+          342025,
+          248,
+          28
+        ],
+        "instantfunding": [
+          274940,
+          204,
+          29
+        ],
+        "upscale": [
+          255840,
+          152,
+          30
+        ],
+        "orionfunded": [
+          236350,
+          210,
+          31
+        ],
+        "tradeify-perps": [
+          203264,
+          46,
+          32
+        ],
+        "toponetrader": [
+          199416,
+          152,
+          33
+        ],
+        "hyrotrader": [
+          192330,
+          275,
+          34
+        ],
+        "propr": [
+          189972,
+          764,
+          35
+        ],
+        "nys-markets": [
+          189245,
+          461,
+          36
+        ],
+        "vest": [
+          187405,
+          280,
+          37
+        ],
+        "hypernova": [
+          136309,
+          154,
+          38
+        ],
+        "elite-trader-funding": [
+          107607,
+          111,
+          39
+        ],
+        "toptiertrader": [
+          61311,
+          22,
+          40
+        ],
+        "savius": [
+          60105,
+          36,
+          41
+        ],
+        "traderscale": [
+          38177,
+          22,
+          42
+        ],
+        "tradersyard": [
+          35003,
+          26,
+          43
+        ],
+        "yrm-prop": [
+          22292,
+          22,
+          44
+        ],
+        "neomaaa-funds": [
+          6860,
+          8,
+          45
+        ],
+        "vanta-trading": [
+          3265,
+          8,
+          46
+        ]
+      }
+    },
+    {
+      "month": "2026-08",
+      "usd": 107700779,
+      "count": 74632,
+      "values": {
+        "tradeify-futures": [
+          36504238,
+          21929,
+          1
+        ],
+        "fundednext": [
+          15346332,
+          13176,
+          2
+        ],
+        "myfundedfutures": [
+          14165504,
+          8529,
+          3
+        ],
+        "breakout": [
+          6688510,
+          3984,
+          4
+        ],
+        "blueguardian": [
+          5363688,
+          2898,
+          5
+        ],
+        "fundingpips": [
+          3653158,
+          1844,
+          6
+        ],
+        "the5ers": [
+          3188297,
+          1655,
+          7
+        ],
+        "funded-family-one": [
+          2257791,
+          1546,
+          8
+        ],
+        "goatfundedtrader": [
+          1886723,
+          3708,
+          9
+        ],
+        "alphacapitalgroup": [
+          1877316,
+          1364,
+          10
+        ],
+        "futureselite": [
+          1487810,
+          738,
+          11
+        ],
+        "e8markets": [
+          1431112,
+          479,
+          12
+        ],
+        "holaprime": [
+          1141198,
+          784,
+          13
+        ],
+        "fundedtradermarkets": [
+          1000035,
+          660,
+          14
+        ],
+        "toponefutures": [
+          978981,
+          737,
+          15
+        ],
+        "propr": [
+          886320,
+          1589,
+          16
+        ],
+        "blusky-pro": [
+          836313,
+          776,
+          17
+        ],
+        "alphafutures": [
+          744872,
+          412,
+          18
+        ],
+        "tradeday": [
+          726437,
+          733,
+          19
+        ],
+        "phidiaspropfirm": [
+          725598,
+          454,
+          20
+        ],
+        "fundedseat": [
+          659854,
+          458,
+          21
+        ],
+        "legends-trading": [
+          565274,
+          332,
+          22
+        ],
+        "ylostrading": [
+          495599,
+          277,
+          23
+        ],
+        "alpha-funded": [
+          494776,
+          472,
+          24
+        ],
+        "goatfundedfutures": [
+          465696,
+          330,
+          25
+        ],
+        "vanta-trading": [
+          418031,
+          52,
+          26
+        ],
+        "brightfunded": [
+          417727,
+          319,
+          27
+        ],
+        "aquafunded": [
+          401162,
+          403,
+          28
+        ],
+        "nys-markets": [
+          379524,
+          1321,
+          29
+        ],
+        "hypernova": [
+          330377,
+          295,
+          30
+        ],
+        "fxify": [
+          271646,
+          212,
+          31
+        ],
+        "fundedhive": [
+          237868,
+          605,
+          32
+        ],
+        "hyrotrader": [
+          225714,
+          277,
+          33
+        ],
+        "orionfunded": [
+          195802,
+          179,
+          34
+        ],
+        "instantfunding": [
+          194248,
+          133,
+          35
+        ],
+        "toponetrader": [
+          180671,
+          162,
+          36
+        ],
+        "upscale": [
+          164485,
+          139,
+          37
+        ],
+        "elite-trader-funding": [
+          163272,
+          172,
+          38
+        ],
+        "vest": [
+          149793,
+          319,
+          39
+        ],
+        "tradeify-perps": [
+          119160,
+          31,
+          40
+        ],
+        "toptiertrader": [
+          117159,
+          54,
+          41
+        ],
+        "tradersyard": [
+          49037,
+          34,
+          42
+        ],
+        "traderscale": [
+          46500,
+          16,
+          43
+        ],
+        "savius": [
+          45116,
+          24,
+          44
+        ],
+        "yrm-prop": [
+          12922,
+          12,
+          45
+        ],
+        "neomaaa-funds": [
+          9133,
+          9,
+          46
+        ]
+      }
+    },
+    {
+      "month": "2026-09",
+      "usd": 120826051,
+      "count": 85460,
+      "values": {
+        "tradeify-futures": [
+          39898912,
+          24158,
+          1
+        ],
+        "fundednext": [
+          18045239,
+          14965,
+          2
+        ],
+        "myfundedfutures": [
+          15843830,
+          9917,
+          3
+        ],
+        "breakout": [
+          8711964,
+          5489,
+          4
+        ],
+        "blueguardian": [
+          6164128,
+          3254,
+          5
+        ],
+        "the5ers": [
+          3597500,
+          1898,
+          6
+        ],
+        "fundingpips": [
+          3559187,
+          1960,
+          7
+        ],
+        "funded-family-one": [
+          2451997,
+          1980,
+          8
+        ],
+        "alphacapitalgroup": [
+          2097166,
+          1626,
+          9
+        ],
+        "goatfundedtrader": [
+          1699445,
+          3366,
+          10
+        ],
+        "e8markets": [
+          1535971,
+          575,
+          11
+        ],
+        "futureselite": [
+          1306253,
+          628,
+          12
+        ],
+        "fundedtradermarkets": [
+          1221109,
+          853,
+          13
+        ],
+        "toponefutures": [
+          1073565,
+          904,
+          14
+        ],
+        "blusky-pro": [
+          1051904,
+          960,
+          15
+        ],
+        "propr": [
+          1027651,
+          1680,
+          16
+        ],
+        "holaprime": [
+          1007168,
+          671,
+          17
+        ],
+        "vest": [
+          982808,
+          1290,
+          18
+        ],
+        "ylostrading": [
+          773766,
+          452,
+          19
+        ],
+        "tradeday": [
+          769692,
+          772,
+          20
+        ],
+        "alphafutures": [
+          677272,
+          490,
+          21
+        ],
+        "hypernova": [
+          617553,
+          717,
+          22
+        ],
+        "phidiaspropfirm": [
+          609813,
+          353,
+          23
+        ],
+        "nys-markets": [
+          556654,
+          1562,
+          24
+        ],
+        "aquafunded": [
+          550192,
+          595,
+          25
+        ],
+        "alpha-funded": [
+          506041,
+          586,
+          26
+        ],
+        "brightfunded": [
+          498034,
+          502,
+          27
+        ],
+        "legends-trading": [
+          466286,
+          298,
+          28
+        ],
+        "goatfundedfutures": [
+          444358,
+          301,
+          29
+        ],
+        "fxify": [
+          431413,
+          310,
+          30
+        ],
+        "fundedseat": [
+          408799,
+          306,
+          31
+        ],
+        "hyrotrader": [
+          307356,
+          322,
+          32
+        ],
+        "upscale": [
+          266927,
+          200,
+          33
+        ],
+        "toponetrader": [
+          258422,
+          164,
+          34
+        ],
+        "vanta-trading": [
+          224611,
+          95,
+          35
+        ],
+        "orionfunded": [
+          208752,
+          195,
+          36
+        ],
+        "fundedhive": [
+          191585,
+          509,
+          37
+        ],
+        "tradeify-perps": [
+          147298,
+          44,
+          38
+        ],
+        "instantfunding": [
+          132658,
+          107,
+          39
+        ],
+        "elite-trader-funding": [
+          128384,
+          144,
+          40
+        ],
+        "myfundedperps": [
+          124445,
+          151,
+          41
+        ],
+        "toptiertrader": [
+          96527,
+          30,
+          42
+        ],
+        "traderscale": [
+          74588,
+          26,
+          43
+        ],
+        "savius": [
+          39722,
+          24,
+          44
+        ],
+        "tradersyard": [
+          30832,
+          22,
+          45
+        ],
+        "neomaaa-funds": [
+          6165,
+          6,
+          46
+        ],
+        "yrm-prop": [
+          2111,
+          3,
+          47
+        ]
+      }
+    },
+    {
+      "month": "2026-10",
+      "usd": 153845514,
+      "count": 124936,
+      "values": {
+        "tradeify-futures": [
+          50273721,
+          31504,
+          1
+        ],
+        "vest": [
+          21315768,
+          23609,
+          2
+        ],
+        "fundednext": [
+          19202748,
+          15908,
+          3
+        ],
+        "myfundedfutures": [
+          17284479,
+          13928,
+          4
+        ],
+        "breakout": [
+          6866085,
+          4834,
+          5
+        ],
+        "blueguardian": [
+          5592635,
+          3319,
+          6
+        ],
+        "the5ers": [
+          3787229,
+          2203,
+          7
+        ],
+        "funded-family-one": [
+          3187099,
+          3451,
+          8
+        ],
+        "fundingpips": [
+          2905929,
+          1597,
+          9
+        ],
+        "goatfundedtrader": [
+          1707286,
+          3412,
+          10
+        ],
+        "alphacapitalgroup": [
+          1593272,
+          1300,
+          11
+        ],
+        "toponefutures": [
+          1586186,
+          1381,
+          12
+        ],
+        "e8markets": [
+          1436112,
+          526,
+          13
+        ],
+        "myfundedperps": [
+          1434149,
+          3478,
+          14
+        ],
+        "futureselite": [
+          1293836,
+          671,
+          15
+        ],
+        "blusky-pro": [
+          1223749,
+          953,
+          16
+        ],
+        "propr": [
+          1221318,
+          1550,
+          17
+        ],
+        "fundedtradermarkets": [
+          1187247,
+          999,
+          18
+        ],
+        "nys-markets": [
+          921501,
+          2168,
+          19
+        ],
+        "hypernova": [
+          921048,
+          649,
+          20
+        ],
+        "tradeday": [
+          825661,
+          882,
+          21
+        ],
+        "ylostrading": [
+          817799,
+          497,
+          22
+        ],
+        "legends-trading": [
+          711006,
+          534,
+          23
+        ],
+        "holaprime": [
+          710207,
+          624,
+          24
+        ],
+        "alphafutures": [
+          676674,
+          501,
+          25
+        ],
+        "alpha-funded": [
+          631680,
+          439,
+          26
+        ],
+        "tradeify-fx": [
+          586827,
+          328,
+          27
+        ],
+        "aquafunded": [
+          534517,
+          568,
+          28
+        ],
+        "phidiaspropfirm": [
+          512414,
+          296,
+          29
+        ],
+        "brightfunded": [
+          460628,
+          537,
+          30
+        ],
+        "goatfundedfutures": [
+          379460,
+          279,
+          31
+        ],
+        "hyrotrader": [
+          377374,
+          456,
+          32
+        ],
+        "fxify": [
+          315406,
+          251,
+          33
+        ],
+        "upscale": [
+          271224,
+          195,
+          34
+        ],
+        "orionfunded": [
+          204069,
+          207,
+          35
+        ],
+        "vanta-trading": [
+          197234,
+          86,
+          36
+        ],
+        "fundedhive": [
+          156426,
+          445,
+          37
+        ],
+        "toponetrader": [
+          149567,
+          118,
+          38
+        ],
+        "toptiertrader": [
+          77982,
+          33,
+          39
+        ],
+        "tradeify-perps": [
+          66117,
+          22,
+          40
+        ],
+        "instantfunding": [
+          57759,
+          49,
+          41
+        ],
+        "savius": [
+          51121,
+          28,
+          42
+        ],
+        "elite-trader-funding": [
+          48448,
+          60,
+          43
+        ],
+        "traderscale": [
+          47473,
+          25,
+          44
+        ],
+        "tradersyard": [
+          27262,
+          23,
+          45
+        ],
+        "neomaaa-funds": [
+          7270,
+          8,
+          46
+        ],
+        "yrm-prop": [
+          2510,
+          5,
+          47
+        ]
+      }
+    },
+    {
+      "month": "2026-11",
+      "usd": 195576411,
+      "count": 168319,
+      "values": {
+        "vest": [
+          49426088,
+          49674,
+          1
+        ],
+        "tradeify-futures": [
+          46020455,
+          30294,
+          2
+        ],
+        "fundednext": [
+          21444108,
+          19475,
+          3
+        ],
+        "myfundedfutures": [
+          21107838,
+          19094,
+          4
+        ],
+        "breakout": [
+          10740426,
+          6495,
+          5
+        ],
+        "alpha-funded": [
+          4717227,
+          1688,
+          6
+        ],
+        "blueguardian": [
+          4123177,
+          3441,
+          7
+        ],
+        "fundingpips": [
+          3784875,
+          1746,
+          8
+        ],
+        "the5ers": [
+          3664080,
+          2343,
+          9
+        ],
+        "myfundedperps": [
+          2568048,
+          6810,
+          10
+        ],
+        "toponefutures": [
+          2477837,
+          2189,
+          11
+        ],
+        "fundedtradermarkets": [
+          2301288,
+          2317,
+          12
+        ],
+        "futureselite": [
+          1930286,
+          833,
+          13
+        ],
+        "hypernova": [
+          1807348,
+          1621,
+          14
+        ],
+        "tradeify-fx": [
+          1608590,
+          723,
+          15
+        ],
+        "alphacapitalgroup": [
+          1595962,
+          1263,
+          16
+        ],
+        "e8markets": [
+          1553423,
+          655,
+          17
+        ],
+        "goatfundedtrader": [
+          1507178,
+          3521,
+          18
+        ],
+        "blusky-pro": [
+          1469665,
+          1121,
+          19
+        ],
+        "nys-markets": [
+          1437221,
+          2700,
+          20
+        ],
+        "funded-family-one": [
+          1310400,
+          1603,
+          21
+        ],
+        "propr": [
+          965916,
+          1480,
+          22
+        ],
+        "tradeday": [
+          952087,
+          1031,
+          23
+        ],
+        "phidiaspropfirm": [
+          772340,
+          473,
+          24
+        ],
+        "alphafutures": [
+          740385,
+          463,
+          25
+        ],
+        "ylostrading": [
+          692538,
+          430,
+          26
+        ],
+        "holaprime": [
+          624246,
+          645,
+          27
+        ],
+        "brightfunded": [
+          594930,
+          560,
+          28
+        ],
+        "aquafunded": [
+          527252,
+          599,
+          29
+        ],
+        "legends-trading": [
+          477102,
+          371,
+          30
+        ],
+        "goatfundedfutures": [
+          372914,
+          264,
+          31
+        ],
+        "upscale": [
+          366926,
+          232,
+          32
+        ],
+        "fxify": [
+          312810,
+          256,
+          33
+        ],
+        "hyrotrader": [
+          302072,
+          412,
+          34
+        ],
+        "orionfunded": [
+          239774,
+          208,
+          35
+        ],
+        "toponetrader": [
+          231191,
+          212,
+          36
+        ],
+        "fundedhive": [
+          215826,
+          643,
+          37
+        ],
+        "vanta-trading": [
+          202284,
+          140,
+          38
+        ],
+        "instantfunding": [
+          89897,
+          66,
+          39
+        ],
+        "tradersyard": [
+          73855,
+          51,
+          40
+        ],
+        "traderscale": [
+          66628,
+          30,
+          41
+        ],
+        "toptiertrader": [
+          47314,
+          13,
+          42
+        ],
+        "elite-trader-funding": [
+          46029,
+          62,
+          43
+        ],
+        "savius": [
+          37015,
+          23,
+          44
+        ],
+        "tradeify-perps": [
+          19596,
+          37,
+          45
+        ],
+        "neomaaa-funds": [
+          9669,
+          10,
+          46
+        ],
+        "fundedseat": [
+          293,
+          2,
+          47
+        ]
+      }
+    },
+    {
+      "month": "2026-12",
+      "usd": 230690420,
+      "count": 209766,
+      "values": {
+        "vest": [
+          69485805,
+          66783,
+          1
+        ],
+        "tradeify-futures": [
+          43375577,
+          32084,
+          2
+        ],
+        "fundednext": [
+          23537824,
+          20411,
+          3
+        ],
+        "breakout": [
+          20760562,
+          11243,
+          4
+        ],
+        "myfundedfutures": [
+          18423395,
+          18466,
+          5
+        ],
+        "alpha-funded": [
+          8286366,
+          2788,
+          6
+        ],
+        "myfundedperps": [
+          4191981,
+          13806,
+          7
+        ],
+        "the5ers": [
+          3517174,
+          2186,
+          8
+        ],
+        "futureselite": [
+          3498431,
+          1160,
+          9
+        ],
+        "fundingpips": [
+          3151401,
+          1780,
+          10
+        ],
+        "toponefutures": [
+          3037323,
+          2707,
+          11
+        ],
+        "blueguardian": [
+          2915583,
+          2324,
+          12
+        ],
+        "fundedtradermarkets": [
+          2002774,
+          2866,
+          13
+        ],
+        "hypernova": [
+          1913062,
+          1532,
+          14
+        ],
+        "goatfundedtrader": [
+          1858786,
+          6810,
+          15
+        ],
+        "iq-capital": [
+          1835465,
+          972,
+          16
+        ],
+        "e8markets": [
+          1830469,
+          1196,
+          17
+        ],
+        "alphacapitalgroup": [
+          1688024,
+          1329,
+          18
+        ],
+        "tradeify-fx": [
+          1654886,
+          1532,
+          19
+        ],
+        "blusky-pro": [
+          1510118,
+          1400,
+          20
+        ],
+        "tradeday": [
+          1114552,
+          1349,
+          21
+        ],
+        "nys-markets": [
+          1077764,
+          2920,
+          22
+        ],
+        "phidiaspropfirm": [
+          957892,
+          525,
+          23
+        ],
+        "ylostrading": [
+          925664,
+          548,
+          24
+        ],
+        "propr": [
+          901631,
+          1480,
+          25
+        ],
+        "tradeify-perps": [
+          729248,
+          3207,
+          26
+        ],
+        "funded-family-one": [
+          653281,
+          695,
+          27
+        ],
+        "brightfunded": [
+          648873,
+          694,
+          28
+        ],
+        "alphafutures": [
+          603780,
+          371,
+          29
+        ],
+        "goatfundedfutures": [
+          560716,
+          390,
+          30
+        ],
+        "holaprime": [
+          543459,
+          678,
+          31
+        ],
+        "aquafunded": [
+          507636,
+          667,
+          32
+        ],
+        "legends-trading": [
+          448612,
+          331,
+          33
+        ],
+        "fxify": [
+          421541,
+          299,
+          34
+        ],
+        "upscale": [
+          419197,
+          301,
+          35
+        ],
+        "vanta-trading": [
+          400622,
+          212,
+          36
+        ],
+        "toponetrader": [
+          311990,
+          235,
+          37
+        ],
+        "hyrotrader": [
+          303263,
+          485,
+          38
+        ],
+        "orionfunded": [
+          192918,
+          219,
+          39
+        ],
+        "fundedhive": [
+          183715,
+          534,
+          40
+        ],
+        "instantfunding": [
+          117626,
+          74,
+          41
+        ],
+        "tradersyard": [
+          74376,
+          59,
+          42
+        ],
+        "savius": [
+          34419,
+          21,
+          43
+        ],
+        "elite-trader-funding": [
+          30890,
+          46,
+          44
+        ],
+        "traderscale": [
+          20207,
+          24,
+          45
+        ],
+        "toptiertrader": [
+          19615,
+          15,
+          46
+        ],
+        "neomaaa-funds": [
+          11924,
+          12,
+          47
+        ]
+      }
+    }
+  ]
+}

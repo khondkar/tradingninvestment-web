@@ -172,7 +172,7 @@
     "companyId": "ftmo",
     "name": "FTMO",
     "market": "Forex/CFD",
-    "order": 1,
+    "order": 22,
     "priority": "First launch"
   },
   {
@@ -180,7 +180,7 @@
     "companyId": "the5ers",
     "name": "The5ers",
     "market": "Forex/CFD",
-    "order": 2,
+    "order": 23,
     "priority": "First launch"
   },
   {
@@ -188,7 +188,7 @@
     "companyId": "fundednext",
     "name": "FundedNext",
     "market": "Forex/CFD",
-    "order": 3,
+    "order": 24,
     "priority": "First launch"
   },
   {
@@ -196,7 +196,7 @@
     "companyId": "fundingpips",
     "name": "FundingPips",
     "market": "Forex/CFD",
-    "order": 4,
+    "order": 25,
     "priority": "First launch"
   },
   {
@@ -204,7 +204,7 @@
     "companyId": "alpha-capital-group",
     "name": "Alpha Capital Group",
     "market": "Forex/CFD",
-    "order": 5,
+    "order": 26,
     "priority": "First launch"
   },
   {
@@ -212,7 +212,7 @@
     "companyId": "e8-markets",
     "name": "E8 Markets",
     "market": "Forex/CFD",
-    "order": 6,
+    "order": 27,
     "priority": "First launch"
   },
   {
@@ -220,7 +220,7 @@
     "companyId": "fxify",
     "name": "FXIFY",
     "market": "Forex/CFD",
-    "order": 7,
+    "order": 28,
     "priority": "First launch"
   },
   {
@@ -228,7 +228,7 @@
     "companyId": "funded-trading-plus",
     "name": "Funded Trading Plus",
     "market": "Forex/CFD",
-    "order": 8,
+    "order": 29,
     "priority": "First launch"
   },
   {
@@ -236,7 +236,7 @@
     "companyId": "funderpro",
     "name": "FunderPro",
     "market": "Forex/CFD",
-    "order": 9,
+    "order": 30,
     "priority": "First launch"
   },
   {
@@ -244,7 +244,7 @@
     "companyId": "brightfunded",
     "name": "BrightFunded",
     "market": "Forex/CFD",
-    "order": 10,
+    "order": 31,
     "priority": "First launch"
   },
   {
@@ -252,7 +252,7 @@
     "companyId": "maven-trading",
     "name": "Maven Trading",
     "market": "Forex/CFD",
-    "order": 11,
+    "order": 32,
     "priority": "Expansion"
   },
   {
@@ -260,7 +260,7 @@
     "companyId": "goat-funded-trader",
     "name": "Goat Funded Trader",
     "market": "Forex/CFD",
-    "order": 12,
+    "order": 33,
     "priority": "Expansion"
   },
   {
@@ -268,7 +268,7 @@
     "companyId": "blue-guardian",
     "name": "Blue Guardian",
     "market": "Forex/CFD",
-    "order": 13,
+    "order": 34,
     "priority": "Expansion"
   },
   {
@@ -276,7 +276,7 @@
     "companyId": "audacity-capital",
     "name": "Audacity Capital",
     "market": "Forex/CFD",
-    "order": 14,
+    "order": 35,
     "priority": "Expansion"
   },
   {
@@ -284,7 +284,7 @@
     "companyId": "city-traders-imperium",
     "name": "City Traders Imperium",
     "market": "Forex/CFD",
-    "order": 15,
+    "order": 36,
     "priority": "Expansion"
   },
   {
@@ -292,7 +292,7 @@
     "companyId": "fintokei",
     "name": "Fintokei",
     "market": "Forex/CFD",
-    "order": 16,
+    "order": 37,
     "priority": "Expansion"
   },
   {
@@ -300,7 +300,7 @@
     "companyId": "lux-trading-firm",
     "name": "Lux Trading Firm",
     "market": "Forex/CFD",
-    "order": 17,
+    "order": 38,
     "priority": "Expansion"
   },
   {
@@ -308,7 +308,7 @@
     "companyId": "instant-funding",
     "name": "Instant Funding",
     "market": "Forex/CFD",
-    "order": 18,
+    "order": 39,
     "priority": "Expansion"
   },
   {
@@ -316,7 +316,7 @@
     "companyId": "aquafunded",
     "name": "AquaFunded",
     "market": "Forex/CFD",
-    "order": 19,
+    "order": 40,
     "priority": "Expansion"
   },
   {
@@ -324,7 +324,7 @@
     "companyId": "pipfarm",
     "name": "PipFarm",
     "market": "Forex/CFD",
-    "order": 20,
+    "order": 41,
     "priority": "Expansion"
   },
   {
@@ -332,7 +332,7 @@
     "companyId": "ftuk",
     "name": "FTUK",
     "market": "Forex/CFD",
-    "order": 21,
+    "order": 42,
     "priority": "Expansion"
   },
   {
@@ -340,7 +340,7 @@
     "companyId": "for-traders",
     "name": "For Traders",
     "market": "Forex/CFD",
-    "order": 22,
+    "order": 43,
     "priority": "Expansion"
   },
   {
@@ -348,7 +348,7 @@
     "companyId": "dna-funded",
     "name": "DNA Funded",
     "market": "Forex/CFD",
-    "order": 23,
+    "order": 44,
     "priority": "Expansion"
   },
   {
@@ -356,7 +356,7 @@
     "companyId": "atlas-funded",
     "name": "Atlas Funded",
     "market": "Forex/CFD",
-    "order": 24,
+    "order": 45,
     "priority": "Expansion"
   },
   {
@@ -364,7 +364,7 @@
     "companyId": "funding-traders",
     "name": "Funding Traders",
     "market": "Forex/CFD",
-    "order": 25,
+    "order": 46,
     "priority": "Expansion"
   },
   {
@@ -372,7 +372,7 @@
     "companyId": "ment-funding",
     "name": "Ment Funding",
     "market": "Forex/CFD",
-    "order": 26,
+    "order": 47,
     "priority": "Expansion"
   },
   {
@@ -380,7 +380,7 @@
     "companyId": "qt-funded",
     "name": "QT Funded",
     "market": "Forex/CFD",
-    "order": 27,
+    "order": 48,
     "priority": "Expansion"
   },
   {
@@ -388,7 +388,7 @@
     "companyId": "lark-funding",
     "name": "Lark Funding",
     "market": "Forex/CFD",
-    "order": 28,
+    "order": 49,
     "priority": "Expansion"
   },
   {
@@ -396,7 +396,7 @@
     "companyId": "ofp-funding",
     "name": "OFP Funding",
     "market": "Forex/CFD",
-    "order": 29,
+    "order": 50,
     "priority": "Expansion"
   },
   {
@@ -404,7 +404,7 @@
     "companyId": "fundedhive",
     "name": "FundedHive",
     "market": "Forex/CFD",
-    "order": 30,
+    "order": 51,
     "priority": "Expansion"
   },
   {
@@ -412,7 +412,7 @@
     "companyId": "upcomers",
     "name": "Upcomers",
     "market": "Forex/CFD",
-    "order": 31,
+    "order": 52,
     "priority": "Expansion"
   },
   {
@@ -420,7 +420,7 @@
     "companyId": "ftmo",
     "name": "FTMO Futures",
     "market": "Futures",
-    "order": 21,
+    "order": 53,
     "priority": "Program verification pending"
   },
   {
@@ -428,7 +428,7 @@
     "companyId": "fundednext",
     "name": "FundedNext Futures",
     "market": "Futures",
-    "order": 22,
+    "order": 54,
     "priority": "Program verification pending"
   },
   {
@@ -436,7 +436,664 @@
     "companyId": "e8-markets",
     "name": "E8 Futures",
     "market": "Futures",
-    "order": 23,
+    "order": 55,
     "priority": "Program verification pending"
+  },
+  {
+    "id": "traders-launch",
+    "companyId": "traders-launch",
+    "name": "Traders Launch",
+    "market": "Futures",
+    "order": 56,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "the5ers-futures",
+    "companyId": "the5ers",
+    "name": "The5ers Futures",
+    "market": "Futures",
+    "order": 57,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "brightfunded-futures",
+    "companyId": "brightfunded",
+    "name": "BrightFunded Futures",
+    "market": "Futures",
+    "order": 58,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "funded-futures-network",
+    "companyId": "funded-futures-network",
+    "name": "Funded Futures Network",
+    "market": "Futures",
+    "order": 59,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "goat-funded-futures",
+    "companyId": "goat-funded-trader",
+    "name": "Goat Funded Futures",
+    "market": "Futures",
+    "order": 60,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "funded-family-one",
+    "companyId": "funded-family-one",
+    "name": "Funded Family One",
+    "market": "Futures",
+    "order": 61,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "hola-prime",
+    "companyId": "hola-prime",
+    "name": "Hola Prime",
+    "market": "Futures",
+    "order": 62,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "blueberry-futures",
+    "companyId": "blueberry-funded",
+    "name": "Blueberry Futures",
+    "market": "Futures",
+    "order": 63,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "blueberry-accelerated",
+    "companyId": "blueberry-funded",
+    "name": "Blueberry Futures Accelerated",
+    "market": "Futures",
+    "order": 64,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "aquafunded-futures",
+    "companyId": "aquafunded",
+    "name": "AquaFunded Futures",
+    "market": "Futures",
+    "order": 65,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "ftuk-futures",
+    "companyId": "ftuk",
+    "name": "FTUK Futures",
+    "market": "Futures",
+    "order": 66,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "atlas-funded-futures",
+    "companyId": "atlas-funded",
+    "name": "Atlas Funded Futures",
+    "market": "Futures",
+    "order": 67,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "iq-capital",
+    "companyId": "iq-capital",
+    "name": "IQ Capital",
+    "market": "Futures",
+    "order": 68,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "blue-guardian-futures",
+    "companyId": "blue-guardian",
+    "name": "Blue Guardian Futures",
+    "market": "Futures",
+    "order": 69,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "ylos-trading",
+    "companyId": "ylos-trading",
+    "name": "Ylos Trading",
+    "market": "Futures",
+    "order": 70,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "fxify-futures",
+    "companyId": "fxify",
+    "name": "FXIFY Futures",
+    "market": "Futures",
+    "order": 71,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "fxify-direct",
+    "companyId": "fxify",
+    "name": "FXIFY Futures Direct",
+    "market": "Futures",
+    "order": 72,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "tradefundrr",
+    "companyId": "tradefundrr",
+    "name": "TradeFundrr",
+    "market": "Futures",
+    "order": 73,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "tradeify-fx",
+    "companyId": "tradeify",
+    "name": "Tradeify FX",
+    "market": "Forex/CFD",
+    "order": 74,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "top-one-trader",
+    "companyId": "top-one-trader",
+    "name": "Top One Trader",
+    "market": "Forex/CFD",
+    "order": 75,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "blueberry-funded",
+    "companyId": "blueberry-funded",
+    "name": "Blueberry Funded",
+    "market": "Forex/CFD",
+    "order": 76,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "atmosfunded",
+    "companyId": "atmosfunded",
+    "name": "AtmosFunded",
+    "market": "Forex/CFD",
+    "order": 77,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "atmos-instant",
+    "companyId": "atmosfunded",
+    "name": "AtmosFunded Instant",
+    "market": "Forex/CFD",
+    "order": 78,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "wsfunded",
+    "companyId": "wsfunded",
+    "name": "WSFunded",
+    "market": "Forex/CFD",
+    "order": 79,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "moneta-funded",
+    "companyId": "moneta-funded",
+    "name": "Moneta Funded",
+    "market": "Forex/CFD",
+    "order": 80,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "hola-prime-forex",
+    "companyId": "hola-prime",
+    "name": "Hola Prime Forex",
+    "market": "Forex/CFD",
+    "order": 81,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "orion-funded",
+    "companyId": "orion-funded",
+    "name": "Orion Funded",
+    "market": "Forex/CFD",
+    "order": 82,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "orion-zero",
+    "companyId": "orion-funded",
+    "name": "Orion Funded Zero",
+    "market": "Forex/CFD",
+    "order": 83,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "thinkcapital",
+    "companyId": "thinkcapital",
+    "name": "ThinkCapital",
+    "market": "Forex/CFD",
+    "order": 84,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "bem-funding",
+    "companyId": "bem-funding",
+    "name": "BEM Funding",
+    "market": "Forex/CFD",
+    "order": 85,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "rzr-funded",
+    "companyId": "rzr-funded",
+    "name": "RZR Funded",
+    "market": "Forex/CFD",
+    "order": 86,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "the-trading-pit-cfd",
+    "companyId": "the-trading-pit",
+    "name": "The Trading Pit CFDs",
+    "market": "Forex/CFD",
+    "order": 87,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "nordic-funder",
+    "companyId": "nordic-funder",
+    "name": "Nordic Funder",
+    "market": "Forex/CFD",
+    "order": 88,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "crypto-fund-trader",
+    "companyId": "crypto-fund-trader",
+    "name": "Crypto Fund Trader",
+    "market": "Crypto",
+    "order": 89,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "trade-the-pool",
+    "companyId": "trade-the-pool",
+    "name": "Trade The Pool",
+    "market": "Stocks",
+    "order": 90,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "hyrotrader",
+    "companyId": "hyrotrader",
+    "name": "HyroTrader",
+    "market": "Crypto",
+    "order": 91,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "breakout",
+    "companyId": "breakout",
+    "name": "Breakout",
+    "market": "Crypto",
+    "order": 92,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "orion-select",
+    "companyId": "orion-funded",
+    "name": "Orion Funded Select",
+    "market": "Forex/CFD",
+    "order": 93,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "axi-select",
+    "companyId": "axi-select",
+    "name": "Axi Select",
+    "market": "Forex/CFD",
+    "order": 94,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "elite-trader-funding-one",
+    "companyId": "elite-trader-funding",
+    "name": "Elite Trader Funding · 1 Step",
+    "market": "Futures",
+    "order": 95,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "elite-trader-funding-static",
+    "companyId": "elite-trader-funding",
+    "name": "Elite Trader Funding · Static",
+    "market": "Futures",
+    "order": 96,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "elite-trader-funding-direct",
+    "companyId": "elite-trader-funding",
+    "name": "Elite Trader Funding · Direct",
+    "market": "Futures",
+    "order": 97,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "leeloo-trading",
+    "companyId": "leeloo-trading",
+    "name": "Leeloo Trading",
+    "market": "Futures",
+    "order": 98,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "futureselite",
+    "companyId": "futureselite",
+    "name": "FuturesElite",
+    "market": "Futures",
+    "order": 99,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "funderpro-futures",
+    "companyId": "funderpro-futures",
+    "name": "FunderPro Futures",
+    "market": "Futures",
+    "order": 100,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "phoenix-trader-funding",
+    "companyId": "phoenix-trader-funding",
+    "name": "Phoenix Trader Funding",
+    "market": "Futures",
+    "order": 101,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "the-futures-desk",
+    "companyId": "the-futures-desk",
+    "name": "The Futures Desk",
+    "market": "Futures",
+    "order": 102,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "trader2b",
+    "companyId": "trader2b",
+    "name": "trader2B",
+    "market": "Stocks",
+    "order": 103,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "bitfunded",
+    "companyId": "bitfunded",
+    "name": "Bitfunded",
+    "market": "Crypto",
+    "order": 104,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "velotrade",
+    "companyId": "velotrade",
+    "name": "Velotrade",
+    "market": "Crypto",
+    "order": 105,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "tradeify-forge",
+    "companyId": "tradeify",
+    "name": "Tradeify · Forge 247",
+    "market": "Crypto",
+    "order": 106,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "apex-eod",
+    "companyId": "apex-trader-funding",
+    "name": "Apex · EOD",
+    "market": "Futures",
+    "order": 107,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "onefunded",
+    "companyId": "onefunded",
+    "name": "OneFunded",
+    "market": "Forex/CFD",
+    "order": 108,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "fundedelite",
+    "companyId": "fundedelite",
+    "name": "FundedElite",
+    "market": "Forex/CFD",
+    "order": 109,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "fundedfirm",
+    "companyId": "fundedfirm",
+    "name": "FundedFirm",
+    "market": "Forex/CFD",
+    "order": 110,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "rebelsfunding",
+    "companyId": "rebelsfunding",
+    "name": "RebelsFunding",
+    "market": "Forex/CFD",
+    "order": 111,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "rebelsfunding-silver",
+    "companyId": "rebelsfunding",
+    "name": "RebelsFunding · Silver",
+    "market": "Forex/CFD",
+    "order": 112,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "rebelsfunding-gold",
+    "companyId": "rebelsfunding",
+    "name": "RebelsFunding · Gold",
+    "market": "Forex/CFD",
+    "order": 113,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "sfx-funded",
+    "companyId": "sfx-funded",
+    "name": "SFX Funded",
+    "market": "Forex/CFD",
+    "order": 114,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "sfx-flex",
+    "companyId": "sfx-funded",
+    "name": "SFX Funded · Flex",
+    "market": "Forex/CFD",
+    "order": 115,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "tx3-funding",
+    "companyId": "tx3-funding",
+    "name": "TX3 Funding",
+    "market": "Forex/CFD",
+    "order": 116,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "funded-trader-markets",
+    "companyId": "funded-trader-markets",
+    "name": "Funded Trader Markets",
+    "market": "Forex/CFD",
+    "order": 117,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "finotive-funding",
+    "companyId": "finotive-funding",
+    "name": "Finotive Funding",
+    "market": "Forex/CFD",
+    "order": 118,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "sabiotrade",
+    "companyId": "sabiotrade",
+    "name": "SabioTrade",
+    "market": "Forex/CFD",
+    "order": 119,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "hantec-trader",
+    "companyId": "hantec-trader",
+    "name": "Hantec Trader",
+    "market": "Forex/CFD",
+    "order": 120,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "atfunded",
+    "companyId": "atfunded",
+    "name": "ATFunded",
+    "market": "Forex/CFD",
+    "order": 121,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "darwinex-zero",
+    "companyId": "darwinex-zero",
+    "name": "Darwinex Zero",
+    "market": "Forex/CFD",
+    "order": 122,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "bitfunded-single",
+    "companyId": "bitfunded",
+    "name": "Bitfunded · 1-Step",
+    "market": "Crypto",
+    "order": 123,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "ftmo-one",
+    "companyId": "ftmo",
+    "name": "FTMO · 1-Step",
+    "market": "Forex/CFD",
+    "order": 124,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "fundednext-one",
+    "companyId": "fundednext",
+    "name": "FundedNext · Stellar 1-Step",
+    "market": "Forex/CFD",
+    "order": 125,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "cti-one",
+    "companyId": "city-traders-imperium",
+    "name": "City Traders Imperium · 1-Step",
+    "market": "Forex/CFD",
+    "order": 126,
+    "priority": "Expansion",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "id": "fundednext-instant",
+    "companyId": "fundednext",
+    "name": "FundedNext · Stellar Instant",
+    "market": "Forex/CFD",
+    "order": 127,
+    "priority": "Expansion",
+    "addedAt": "2026-12-30"
+  },
+  {
+    "id": "goat-instant",
+    "companyId": "goat-funded-trader",
+    "name": "Goat Funded Trader · Instant GOAT",
+    "market": "Forex/CFD",
+    "order": 128,
+    "priority": "Expansion",
+    "addedAt": "2026-12-30"
   }
 ]

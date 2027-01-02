@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { assertPublic, origin, readMap, sha, writeMap } from './search-sitemap.mjs'
+import { assertPublic, fundedMapName, fundedSitemap, origin, readMap, sha, writeMap } from './search-sitemap.mjs'
 
 // Some historical charts and the scanner load their data after hydration.
 const chartFiles = {
@@ -79,6 +79,7 @@ async function finalize() {
   const today = new Date().toISOString().slice(0, 10)
   const result = updateMap([...source.keys()], previous, today, path => readFileSync('dist' + path + 'index.html', 'utf8'))
   writeFileSync(file, writeMap(result, revision))
+  writeFileSync(resolve('dist', fundedMapName), fundedSitemap(result))
   const chip = '/ai-chip-stocks-vs-dot-com-crash/'
   if (result.has(chip)) writeFileSync('dist/sitemap-sox-research.xml', writeMap(new Map([[chip, result.get(chip)]])))
   console.log('Checked ' + result.size + ' public pages for unique titles, descriptions, canonicals and content dates.')

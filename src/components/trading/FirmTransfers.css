@@ -1,0 +1,95 @@
+#tni-fund-study.fa-main .etfApp {
+  & #firm-transfers,& .fa-payout-target {display:block;scroll-margin-top:112px}
+  & .fa-guide-nav a.fa-jump-pay {
+    background:#006859;color:white;border-radius:12px;min-height:44px;
+    padding-inline:17px;font-size:15px;white-space:nowrap;
+  }
+  & .fa-guide-nav a.fa-jump-pay:is(:focus-visible,:hover) {background:#004f44;color:white}
+  & .rule-book .fa-payout-inline {
+    display:grid;gap:4px;justify-items:start;text-align:left;color:#435e6e;
+    background:#f1f8f6;border-radius:15px;margin:6px 0 14px;padding:15px 18px;
+    font:510 14px/1.45 var(--sv-font,system-ui);text-decoration:none;
+    & b {font-size:clamp(22px,3vw,30px);line-height:1.3;font-weight:670;color:#10273a;letter-spacing:-.035em}
+    & b span {font-size:15px;font-weight:560;letter-spacing:-.01em;display:inline-block}
+    & strong {font-size:15px;color:#006859;margin-top:5px;font-weight:640}
+  }
+  & .rule-book a.fa-payout-inline:is(:hover,:focus-visible) {background:#e5f4ef}
+  @media(max-width:580px) {
+    & .fa-guide-nav {gap:2px;font-size:13px}
+    & .fa-guide-nav a.fa-return,& .fa-guide-nav a.fa-jump-pay,& .fa-guide-nav>a:last-child {padding-inline:7px;font-size:13px}
+    & .fa-guide-nav .fa-nearby {gap:0}
+    & .fa-guide-nav .fa-nearby a {font-size:0;gap:0;min-width:42px}
+    & .fa-guide-nav .fa-nearby a span {font-size:25px}
+    & #firm-transfers,& .fa-payout-target {scroll-margin-top:84px}
+    & .rule-book .fa-payout-inline {padding:12px 14px;font-size:13px}
+  }
+  @media(max-width:390px) {
+    & .fa-guide-nav .fa-nearby small {display:none}
+    & .fa-guide-nav>a:last-child {max-width:78px;line-height:1.15;text-align:center}
+    & .fa-guide-nav a.fa-return {padding-inline:4px}
+  }
+}
+#tni-fund-study.fa-main .etfApp :is(#firm-transfers, #fa-response .ft-study, #fa-response .ds-plan-transfers) {
+  & .fa-transfer-card, & .fa-transfer-empty {
+    --pt-text:#10273a;
+    --pt-ink:#006858;
+    --pt-muted:#4a6170;
+    --pt-line:#dce7e7;
+    color:var(--pt-text);
+    padding:20px 0 15px;
+    margin:0;
+    background:#fff;
+    border:0;
+    border-bottom:1px solid var(--pt-line);
+    border-radius:0;
+    font:500 14px/1.48 var(--sv-font,system-ui);
+    text-align:left;
+    letter-spacing:-.01em;
+    box-shadow:none;
+    container: payout-card / inline-size;
+  }
+  & .fa-transfer-empty {
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;
+    padding-block:16px;color:var(--pt-muted);
+    & b {font-weight:650;color:var(--pt-text)}
+  }
+  & .fa-transfer-head {
+    display:flex;align-items:baseline;justify-content:space-between;gap:3px 12px;flex-wrap:wrap;
+    color:var(--pt-muted);
+    & strong {color:var(--pt-text);font:660 21px/1.3 var(--sv-display,system-ui);letter-spacing:-.034em}
+    & strong span {color:var(--pt-ink);font-weight:590}
+  }
+  & .fa-transfer-values {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+    margin:14px 0;color:var(--pt-muted);
+    & > div {display:flex;flex-direction:column;justify-content:center;border-radius:15px;background:#f5f8f9}
+    & > div:not(:has(a)){padding:12px 16px}
+    & > div:has(a):nth-child(2){background:#edf8f5}
+    & a {color:var(--pt-muted);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:12px 16px;text-decoration:none;min-height:48px;border-radius:15px;background:transparent;font:inherit;transition:background-color .15s}
+    & a:is(:focus-visible,:hover){background:#e1f2ed;text-decoration:none}
+    & b {font:660 clamp(18px,3.4cqi,34px)/1.21 var(--sv-display,system-ui);letter-spacing:-.045em;color:var(--pt-text);white-space:nowrap}
+    & div:nth-child(2) a b{color:var(--pt-ink)}
+    & a span:first-child::after {content:' ↗';color:var(--pt-ink)}
+  }
+  & .fa-transfer-caption {
+    color:var(--pt-muted);font-size:13px;max-width:100%;
+    & > div {display:flex;flex-wrap:wrap;gap:0 20px}
+    & a {display:inline-flex;align-items:center;font:610 14px/1.3 var(--sv-font,system-ui);color:var(--pt-ink);min-height:44px;padding:0;text-underline-offset:4px}
+    & a:hover{text-decoration:underline}
+  }
+  @container payout-card (max-width:615px) {
+    & .fa-transfer-head strong{font-size:19px}
+    & .fa-transfer-values {
+      grid-template-columns:1fr;gap:4px;font-size:13px;
+      & > div:not(:has(a)), & a {display:grid;grid-template-columns:1fr auto;align-items:center;padding:9px 12px;gap:0 7px}
+      & b {font-size:21px;grid-area:1/2/3/3;text-align:right}
+      & span {grid-column:1}
+    }
+    & .fa-transfer-caption > div {gap:0 13px}
+    & .fa-transfer-caption a {font-size:13px}
+  }
+  @container payout-card (max-width:340px) {
+    & .fa-transfer-values b {font-size:18px}
+    & .fa-transfer-values {font-size:12px}
+  }
+}

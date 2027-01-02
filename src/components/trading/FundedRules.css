@@ -1,0 +1,101 @@
+#tni-fund-study.fa-main .etfApp {
+  & :is(.rule-book,#program-results,.rule-ask){scroll-margin-top:100px}
+  & .rule-ask{margin:10px 0 12px;text-align:left}
+  & :is(.rule-questions,.rule-choices){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+  & .rule-link,& .rule-brief a{font-weight:680;color:#006a5a;text-decoration:none}
+  & .rule-questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  & .rule-questions button,& .rule-choices button{padding:10px 12px;min-height:43px;font-size:14px;font-weight:610;line-height:1.25;color:#14354b;border:1px solid #d8e4eb;background:white;border-radius:24px;text-align:left;transition:background .15s,border-color .15s}
+  & .rule-questions button{text-align:center;border-radius:14px}
+  & :is(.rule-choices,.rule-questions) button:is(:hover,[aria-pressed=true]){background:#e8f5f1;border-color:#7ab5a7;color:#025a50}
+  & :is(.rule-choices,.rule-questions) button[aria-pressed=true]{color:white;background:#006b5e}
+  & .rule-demo{margin-top:6px}
+  & .rule-demo>summary,& .rule-topic summary{cursor:pointer;font-size:16px;font-weight:665;line-height:1.35;letter-spacing:-.02em;display:flex;align-items:center;gap:12px;min-height:48px;padding:12px 0;color:#102a40}
+  & .rule-demo>summary span,& .rule-topic summary span{font-size:13px;line-height:1.4;margin-left:auto;font-weight:580;letter-spacing:0;color:#496175}
+  & .rule-demo>summary span{color:var(--teal);white-space:nowrap}
+  & :is(.rule-demo,.rule-topic)>summary::after{content:'+';color:var(--teal);font-size:21px;font-weight:500}
+  & :is(.rule-demo,.rule-topic)[open]>summary::after{content:'−'}
+  & .rule-topic{border-bottom:1px solid #dce6ec}
+  & .rule-topic dl{margin:0 0 12px}
+  & .rule-topic dl>div{display:grid;grid-template-columns:minmax(140px,28%) 1fr;gap:12px;padding:12px 0;border-top:1px solid #e7eef1}
+  & .rule-topic dt{font-weight:570;color:var(--mid)}
+  & .rule-topic dd{margin:0;font-weight:600}
+  & .rule-book{padding:24px 0;text-align:left;line-height:1.5;overflow-wrap:anywhere;font-size:15px}
+  & .rule-eyebrow{color:var(--teal);font-weight:670;font-size:14px;letter-spacing:-.01em}
+  & .rule-book h3,& .rule-try h3{font:740 clamp(24px,3.1cqw,33px)/1.12 ETF1,Arial,sans-serif;letter-spacing:-.045em;color:#10283d;margin:9px 0 17px}
+  & .rule-book h3:not(:first-of-type){margin-top:28px}
+  & .rule-event{display:grid;grid-template-columns:minmax(166px,27%) 1fr;gap:16px;border-top:1px solid #dde7ee;padding:16px 0}
+  & .rule-event b,& .rule-event small,& .rule-brief b{display:block}
+  & .rule-event small{font-weight:560;color:#455e70;margin-top:3px;font-size:13px}
+  & .is-hard {--outcome:#9d3246}
+  & :is(.is-pause,.is-soft){--outcome:#895208}
+  & .is-review{--outcome:#674994}
+  & .rule-event b,& .rule-brief b,& .rule-verdict h3{color:var(--outcome,#006557)}
+  & .rule-event strong{font-size:17px;letter-spacing:-.02em}
+  & .rule-event p,& .rule-try p,& .rule-topic p,& .rule-caveat{font-size:15px;color:#354e62;font-weight:485;line-height:1.52;margin:4px 0 8px}
+  & .rule-caveat{font-size:14px;color:#4f6678;margin:6px 0 14px}
+  & .rule-try{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;border:1px solid #d9e6ea;border-radius:18px;padding:clamp(16px,3cqw,34px);background:#fff;margin:6px 0 20px;align-items:center}
+  & .rule-try label{display:block;font-weight:620;font-size:14px;margin:19px 0 10px}
+  & .rule-try input[type=range]{appearance:auto;-webkit-appearance:auto;width:100%;margin:7px 0 0;accent-color:#007560;cursor:pointer;min-height:32px}
+  & .rule-choices button{font-variant-numeric:tabular-nums;padding:9px 13px}
+  & .rule-verdict{border-left:1px solid #dfe7ec;padding-left:24px}
+  & .rule-verdict strong{font:760 clamp(40px,6cqw,67px)/1.1 ETF1,Arial,sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums;color:var(--ink)}
+  & .rule-verdict h3{color:var(--outcome)}
+  & .rule-source,& .rule-link{display:block;width:fit-content;font-size:13px;font-weight:630;color:#006c60;line-height:1.4;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+  & .rule-link{font-size:16px;margin-top:14px}
+  & .rule-compare+.rule-compare{border-top:1px solid var(--line);padding-top:8px}
+  & .rules-view .fa-row{grid-template-columns:38px minmax(155px,1fr) minmax(0,2.6fr) 36px}
+  & .rule-brief{font-size:14px;line-height:1.5;font-weight:510}
+  & .rule-brief a{display:inline-block;margin-left:8px;padding:5px 0}
+  & .slices{flex-wrap:wrap;gap:8px}
+  & .types{max-width:100%;flex-wrap:wrap}
+  & .rule-ask :focus-visible,& .rule-book :focus-visible{outline:3px solid #337fbd;outline-offset:3px}
+}
+@container explorer (max-width:700px){
+ #tni-fund-study.fa-main .etfApp{
+   & .rule-questions{display:grid;grid-template-columns:1fr 1fr}
+   & .rule-questions button{font-size:13px;border-radius:13px;height:100%;padding:10px 11px}
+
+   & .rules-view .fa-row{grid-template-columns:1fr 1fr}
+   & .rule-brief{grid-column:1/-1}
+   & .rule-event,& .rule-try,& .rule-topic dl>div{grid-template-columns:1fr;gap:6px}
+   & .rule-event small{margin:0}
+   & .rule-event>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+   & .rule-topic summary span{font-size:12px;text-align:right;max-width:87px}
+   & .rule-verdict{border:0;border-top:1px solid var(--line);padding:14px 0 0}
+   & .rule-choices button{font-size:13px;flex:1;text-align:center;padding:8px 5px}
+   & .rule-choices{gap:4px}
+   & .types button{padding:10px 9px;font-size:13px;min-height:42px}
+   & .rule-source{padding:10px 0}
+ }
+}
+@container explorer (min-width:1100px){#tni-fund-study.fa-main .etfApp .rule-questions{grid-template-columns:repeat(6,1fr)}}
+
+#tni-fund-study.fa-main .etfApp{
+ & .rule-decision{margin:12px 0 26px}
+ & .rule-answer,& .rule-eod{border:1px solid #d8e4ea;border-radius:18px;padding:clamp(15px,2.4cqw,27px);margin:13px 0 10px;background:#fff}
+ & :is(.rule-answer,.rule-eod) h3{font:735 clamp(22px,2.55cqw,29px)/1.12 ETF1,"Segoe UI",sans-serif;letter-spacing:-.04em;margin:0 0 12px}
+ & .rule-fact{display:grid;grid-template-columns:minmax(155px,26%) minmax(0,1fr);gap:14px;border-top:1px solid #e6edf1;padding:12px 0 5px;line-height:1.45;font-size:15px;color:#163147}
+ & .rule-fact>b{color:#456075;font-weight:610}
+ & .rule-open-items{padding:4px 0;color:#405b6c;font-size:15px}
+ & .rule-open-items summary{color:#754809;font-weight:630;padding:9px 0;cursor:pointer}
+ & .rule-open-items span{padding:3px 9px;border-radius:12px;background:#faf2df;font-size:13px}
+ & .rule-open-items ul{list-style:disc;margin:10px 0 10px 22px}
+ & .rule-eod p,& .rule-open-items p{font-size:15px;line-height:1.5;margin:0 0 14px}
+ & .rule-decision .rule-choices button{font-size:14px}
+}
+@container explorer (max-width:660px){
+ #tni-fund-study.fa-main .etfApp{
+  & .rule-fact{grid-template-columns:minmax(0,1fr);gap:5px}
+  & .rule-decision .rule-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  & .rule-decision .rule-choices button{height:100%;font-size:13px;padding:9px;border-radius:13px}
+ }
+}
+
+#tni-fund-study.fa-main .etfApp .fa-core-filter{
+ text-align:left;margin-top:6px;
+ & button{color:#315369;display:flex;align-items:center;gap:9px;min-height:44px;text-align:left;font-size:14px;font-weight:560;line-height:1.3;padding:4px 0}
+ & button span{border-radius:6px;border:1.5px solid #83a2ae;display:grid;place-items:center;box-sizing:border-box;width:18px;height:18px;flex:none}
+ & button[aria-pressed=true] span{background:#006c5d;border-color:#006c5d;color:white}
+ & button:is([aria-pressed=true],:hover){color:#006458}
+}

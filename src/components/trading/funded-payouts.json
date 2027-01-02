@@ -1,0 +1,641 @@
+{
+  "asOf": "2027-01-02T16:56:33Z",
+  "source": "https://payoutjunction.com/alltime",
+  "methodology": "https://payoutjunction.com/methodology",
+  "records": [
+    {
+      "id": "tradeify-futures",
+      "brand": "Tradeify Futures",
+      "profile": "https://payoutjunction.com/firms/tradeify-futures",
+      "totalUSD": 519191256,
+      "transactions": 282813,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "tradeify"
+      ]
+    },
+    {
+      "id": "fundednext",
+      "brand": "FundedNext",
+      "profile": "https://payoutjunction.com/firms/fundednext",
+      "totalUSD": 382958027,
+      "transactions": 277381,
+      "methods": [
+        "Rise",
+        "Direct Crypto"
+      ],
+      "programIds": [
+        "fundednext",
+        "fundednext-futures",
+        "fundednext-one",
+        "fundednext-instant"
+      ]
+    },
+    {
+      "id": "myfundedfutures",
+      "brand": "MyFundedFutures",
+      "profile": "https://payoutjunction.com/firms/myfundedfutures",
+      "totalUSD": 297063397,
+      "transactions": 201953,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "my-funded-futures"
+      ]
+    },
+    {
+      "id": "fundingpips",
+      "brand": "FundingPips",
+      "profile": "https://payoutjunction.com/firms/fundingpips",
+      "totalUSD": 163647136,
+      "transactions": 74008,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "fundingpips"
+      ]
+    },
+    {
+      "id": "vest",
+      "brand": "Vest",
+      "profile": "https://payoutjunction.com/firms/vest",
+      "totalUSD": 146069200,
+      "transactions": 145346,
+      "methods": [
+        "Direct Crypto"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "breakout",
+      "brand": "Breakout",
+      "profile": "https://payoutjunction.com/firms/breakout",
+      "totalUSD": 108405536,
+      "transactions": 68489,
+      "methods": [
+        "Direct Crypto"
+      ],
+      "programIds": [
+        "breakout"
+      ]
+    },
+    {
+      "id": "the5ers",
+      "brand": "The5ers",
+      "profile": "https://payoutjunction.com/firms/the5ers",
+      "totalUSD": 105745328,
+      "transactions": 51135,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "the5ers",
+        "the5ers-futures"
+      ]
+    },
+    {
+      "id": "alphacapitalgroup",
+      "brand": "AlphaCapitalGroup",
+      "profile": "https://payoutjunction.com/firms/alphacapitalgroup",
+      "totalUSD": 76873501,
+      "transactions": 40863,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "alpha-capital-group"
+      ]
+    },
+    {
+      "id": "e8markets",
+      "brand": "E8Markets",
+      "profile": "https://payoutjunction.com/firms/e8markets",
+      "totalUSD": 49794061,
+      "transactions": 17289,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "e8-markets",
+        "e8-futures"
+      ]
+    },
+    {
+      "id": "blueguardian",
+      "brand": "BlueGuardian",
+      "profile": "https://payoutjunction.com/firms/blueguardian",
+      "totalUSD": 44446851,
+      "transactions": 29563,
+      "methods": [
+        "Rise",
+        "Direct Crypto"
+      ],
+      "programIds": [
+        "blue-guardian",
+        "blue-guardian-futures"
+      ]
+    },
+    {
+      "id": "fxify",
+      "brand": "FXIFY",
+      "profile": "https://payoutjunction.com/firms/fxify",
+      "totalUSD": 36551745,
+      "transactions": 15289,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "fxify",
+        "fxify-futures",
+        "fxify-direct"
+      ]
+    },
+    {
+      "id": "alphafutures",
+      "brand": "AlphaFutures",
+      "profile": "https://payoutjunction.com/firms/alphafutures",
+      "totalUSD": 34138962,
+      "transactions": 16645,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "alpha-futures"
+      ]
+    },
+    {
+      "id": "toponefutures",
+      "brand": "TopOneFutures",
+      "profile": "https://payoutjunction.com/firms/toponefutures",
+      "totalUSD": 34027955,
+      "transactions": 16894,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "top-one-futures"
+      ]
+    },
+    {
+      "id": "funded-family-one",
+      "brand": "Funded Family One",
+      "profile": "https://payoutjunction.com/firms/funded-family-one",
+      "totalUSD": 33549543,
+      "transactions": 17246,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "funded-family-one"
+      ]
+    },
+    {
+      "id": "goatfundedtrader",
+      "brand": "GoatFundedTrader",
+      "profile": "https://payoutjunction.com/firms/goatfundedtrader",
+      "totalUSD": 30411491,
+      "transactions": 55724,
+      "methods": [
+        "Rise",
+        "Direct Crypto"
+      ],
+      "programIds": [
+        "goat-funded-trader",
+        "goat-instant"
+      ]
+    },
+    {
+      "id": "alpha-funded",
+      "brand": "AlphaFunded",
+      "profile": "https://payoutjunction.com/firms/alpha-funded",
+      "totalUSD": 20262977,
+      "transactions": 8948,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "tradeday",
+      "brand": "TradeDay",
+      "profile": "https://payoutjunction.com/firms/tradeday",
+      "totalUSD": 17660723,
+      "transactions": 16343,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "tradeday"
+      ]
+    },
+    {
+      "id": "phidiaspropfirm",
+      "brand": "PhidiasPropFirm",
+      "profile": "https://payoutjunction.com/firms/phidiaspropfirm",
+      "totalUSD": 16427336,
+      "transactions": 8649,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "phidias-propfirm"
+      ]
+    },
+    {
+      "id": "fundedtradermarkets",
+      "brand": "FundedTraderMarkets",
+      "profile": "https://payoutjunction.com/firms/fundedtradermarkets",
+      "totalUSD": 14947702,
+      "transactions": 11764,
+      "methods": [
+        "Rise",
+        "Direct Crypto"
+      ],
+      "programIds": [
+        "funded-trader-markets"
+      ]
+    },
+    {
+      "id": "futureselite",
+      "brand": "FuturesElite",
+      "profile": "https://payoutjunction.com/firms/futureselite",
+      "totalUSD": 14878469,
+      "transactions": 7382,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "futureselite"
+      ]
+    },
+    {
+      "id": "blusky-pro",
+      "brand": "BluSky.Pro",
+      "profile": "https://payoutjunction.com/firms/blusky-pro",
+      "totalUSD": 14641771,
+      "transactions": 13570,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "blusky-trading"
+      ]
+    },
+    {
+      "id": "brightfunded",
+      "brand": "BrightFunded",
+      "profile": "https://payoutjunction.com/firms/brightfunded",
+      "totalUSD": 12695715,
+      "transactions": 7978,
+      "methods": [
+        "Direct Crypto"
+      ],
+      "programIds": [
+        "brightfunded",
+        "brightfunded-futures"
+      ]
+    },
+    {
+      "id": "aquafunded",
+      "brand": "AquaFunded",
+      "profile": "https://payoutjunction.com/firms/aquafunded",
+      "totalUSD": 12085807,
+      "transactions": 10100,
+      "methods": [
+        "Rise",
+        "Direct Crypto"
+      ],
+      "programIds": [
+        "aquafunded",
+        "aquafunded-futures"
+      ]
+    },
+    {
+      "id": "holaprime",
+      "brand": "HolaPrime",
+      "profile": "https://payoutjunction.com/firms/holaprime",
+      "totalUSD": 11316359,
+      "transactions": 7327,
+      "methods": [
+        "Rise",
+        "Direct Crypto"
+      ],
+      "programIds": [
+        "hola-prime",
+        "hola-prime-forex"
+      ]
+    },
+    {
+      "id": "elite-trader-funding",
+      "brand": "Elite Trader Funding",
+      "profile": "https://payoutjunction.com/firms/elite-trader-funding",
+      "totalUSD": 10058326,
+      "transactions": 6341,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "elite-trader-funding",
+        "elite-trader-funding-one",
+        "elite-trader-funding-static",
+        "elite-trader-funding-direct"
+      ]
+    },
+    {
+      "id": "instantfunding",
+      "brand": "Instantfunding",
+      "profile": "https://payoutjunction.com/firms/instantfunding",
+      "totalUSD": 9793336,
+      "transactions": 10748,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "instant-funding"
+      ]
+    },
+    {
+      "id": "myfundedperps",
+      "brand": "MyFundedPerps",
+      "profile": "https://payoutjunction.com/firms/myfundedperps",
+      "totalUSD": 8532485,
+      "transactions": 24683,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "ylostrading",
+      "brand": "YlosTrading",
+      "profile": "https://payoutjunction.com/firms/ylostrading",
+      "totalUSD": 8136928,
+      "transactions": 4327,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "ylos-trading"
+      ]
+    },
+    {
+      "id": "toptiertrader",
+      "brand": "TX3 Funding",
+      "profile": "https://payoutjunction.com/firms/toptiertrader",
+      "totalUSD": 7899253,
+      "transactions": 1598,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "tx3-funding"
+      ]
+    },
+    {
+      "id": "toponetrader",
+      "brand": "TopOneTrader",
+      "profile": "https://payoutjunction.com/firms/toponetrader",
+      "totalUSD": 7265456,
+      "transactions": 4179,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "top-one-trader"
+      ]
+    },
+    {
+      "id": "legends-trading",
+      "brand": "Legends Trading",
+      "profile": "https://payoutjunction.com/firms/legends-trading",
+      "totalUSD": 6900662,
+      "transactions": 3519,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "legends-trading"
+      ]
+    },
+    {
+      "id": "hypernova",
+      "brand": "Hypernova",
+      "profile": "https://payoutjunction.com/firms/hypernova",
+      "totalUSD": 6044519,
+      "transactions": 5209,
+      "methods": [
+        "Direct Crypto"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "propr",
+      "brand": "Propr",
+      "profile": "https://payoutjunction.com/firms/propr",
+      "totalUSD": 5394784,
+      "transactions": 9226,
+      "methods": [
+        "Direct Crypto"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "nys-markets",
+      "brand": "NYS Markets",
+      "profile": "https://payoutjunction.com/firms/nys-markets",
+      "totalUSD": 5125536,
+      "transactions": 11880,
+      "methods": [
+        "Rise",
+        "Direct Crypto"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "orionfunded",
+      "brand": "OrionFunded",
+      "profile": "https://payoutjunction.com/firms/orionfunded",
+      "totalUSD": 4811391,
+      "transactions": 3712,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": [
+        "orion-funded",
+        "orion-zero",
+        "orion-select"
+      ]
+    },
+    {
+      "id": "goatfundedfutures",
+      "brand": "GoatFundedFutures",
+      "profile": "https://payoutjunction.com/firms/goatfundedfutures",
+      "totalUSD": 4362985,
+      "transactions": 2943,
+      "methods": [
+        "Rise",
+        "Direct Crypto"
+      ],
+      "programIds": [
+        "goat-funded-futures"
+      ]
+    },
+    {
+      "id": "tradeify-fx",
+      "brand": "Tradeify FX",
+      "profile": "https://payoutjunction.com/firms/tradeify-fx",
+      "totalUSD": 3882770,
+      "transactions": 2640,
+      "methods": [
+        "Rise",
+        "Direct Crypto"
+      ],
+      "programIds": [
+        "tradeify-fx"
+      ]
+    },
+    {
+      "id": "traderscale",
+      "brand": "TraderScale",
+      "profile": "https://payoutjunction.com/firms/traderscale",
+      "totalUSD": 3057454,
+      "transactions": 1111,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "upscale",
+      "brand": "Upscale",
+      "profile": "https://payoutjunction.com/firms/upscale",
+      "totalUSD": 2861134,
+      "transactions": 2038,
+      "methods": [
+        "Direct Crypto"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "fundedhive",
+      "brand": "FundedHive",
+      "profile": "https://payoutjunction.com/firms/fundedhive",
+      "totalUSD": 2843576,
+      "transactions": 6937,
+      "methods": [
+        "Direct Crypto"
+      ],
+      "programIds": [
+        "fundedhive"
+      ]
+    },
+    {
+      "id": "fundedseat",
+      "brand": "FundedSeat",
+      "profile": "https://payoutjunction.com/firms/fundedseat",
+      "totalUSD": 2662532,
+      "transactions": 2028,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "savius",
+      "brand": "Savius",
+      "profile": "https://payoutjunction.com/firms/savius",
+      "totalUSD": 2598428,
+      "transactions": 833,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "iq-capital",
+      "brand": "IQ Capital",
+      "profile": "https://payoutjunction.com/firms/iq-capital",
+      "programIds": [
+        "iq-capital"
+      ],
+      "totalUSD": 2121822,
+      "transactions": 1103,
+      "methods": [
+        "Rise"
+      ]
+    },
+    {
+      "id": "hyrotrader",
+      "brand": "HyroTrader",
+      "profile": "https://payoutjunction.com/firms/hyrotrader",
+      "totalUSD": 2108529,
+      "transactions": 2841,
+      "methods": [
+        "Direct Crypto"
+      ],
+      "programIds": [
+        "hyrotrader"
+      ]
+    },
+    {
+      "id": "yrm-prop",
+      "brand": "YRM Prop",
+      "profile": "https://payoutjunction.com/firms/yrm-prop",
+      "totalUSD": 1941561,
+      "transactions": 1133,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "tradeify-perps",
+      "brand": "Tradeify Perps",
+      "profile": "https://payoutjunction.com/firms/tradeify-perps",
+      "totalUSD": 1762058,
+      "transactions": 3596,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "vanta-trading",
+      "brand": "Vanta Trading",
+      "profile": "https://payoutjunction.com/firms/vanta-trading",
+      "totalUSD": 1447318,
+      "transactions": 595,
+      "methods": [
+        "Direct Crypto"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "neomaaa-funds",
+      "brand": "NeomAAA Funds",
+      "profile": "https://payoutjunction.com/firms/neomaaa-funds",
+      "totalUSD": 904855,
+      "transactions": 571,
+      "methods": [
+        "Rise"
+      ],
+      "programIds": []
+    },
+    {
+      "id": "tradersyard",
+      "brand": "TradersYard",
+      "profile": "https://payoutjunction.com/firms/tradersyard",
+      "totalUSD": 764368,
+      "transactions": 684,
+      "methods": [
+        "Rise",
+        "Direct Crypto"
+      ],
+      "programIds": []
+    }
+  ]
+}

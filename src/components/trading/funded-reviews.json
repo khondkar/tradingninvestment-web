@@ -1,0 +1,933 @@
+{
+  "checkedAt": "2026-12-30",
+  "trustpilot": {
+    "topstep": {
+      "url": "https://www.trustpilot.com/review/topstep.com",
+      "score": 3.5,
+      "count": 15539
+    },
+    "apex-trader-funding": {
+      "url": "https://www.trustpilot.com/review/apextraderfunding.com",
+      "score": 4.2,
+      "count": 22445
+    },
+    "my-funded-futures": {
+      "url": "https://www.trustpilot.com/review/myfundedfutures.com",
+      "score": 4.9,
+      "count": 23920
+    },
+    "tradeify": {
+      "url": "https://www.trustpilot.com/review/tradeify.co",
+      "score": 4.6,
+      "count": 8616
+    },
+    "take-profit-trader": {
+      "url": "https://www.trustpilot.com/review/takeprofittrader.com",
+      "score": 4.4,
+      "count": 11663
+    },
+    "earn2trade": {
+      "url": "https://www.trustpilot.com/review/www.earn2trade.com",
+      "score": 4.5,
+      "count": 5183
+    },
+    "tradeday": {
+      "url": "https://www.trustpilot.com/review/tradeday.com",
+      "score": 4.5,
+      "count": 1480
+    },
+    "alpha-futures": {
+      "url": "https://www.trustpilot.com/review/alpha-futures.com",
+      "score": 4.3,
+      "count": 6425
+    },
+    "lucid-trading": {
+      "url": "https://www.trustpilot.com/review/lucidtrading.com",
+      "score": 4.5,
+      "count": 9419
+    },
+    "bulenox": {
+      "url": "https://www.trustpilot.com/review/bulenox.com",
+      "score": 4.6,
+      "count": 1877
+    },
+    "oneup-trader": {
+      "url": "https://www.trustpilot.com/review/oneuptrader.com",
+      "score": 4.7,
+      "count": 2871
+    },
+    "elite-trader-funding": {
+      "url": "https://www.trustpilot.com/review/elitetraderfunding.com",
+      "score": 3.6,
+      "count": 1193
+    },
+    "uprofit": {
+      "url": "https://www.trustpilot.com/review/www.uprofit.com",
+      "score": 3.3,
+      "count": 6560
+    },
+    "blusky-trading": {
+      "url": "https://www.trustpilot.com/review/blusky.pro",
+      "score": 4.6,
+      "count": 1038
+    },
+    "phidias-propfirm": {
+      "url": "https://www.trustpilot.com/review/www.phidiaspropfirm.com",
+      "score": 2.8,
+      "count": 350
+    },
+    "top-one-futures": {
+      "url": "https://www.trustpilot.com/review/toponefutures.com",
+      "score": 4.8,
+      "count": 6061
+    },
+    "purdia-capital": {
+      "url": "https://www.trustpilot.com/review/purdia.com",
+      "score": 3,
+      "count": 105
+    },
+    "legends-trading": {
+      "url": "https://www.trustpilot.com/review/thelegendstrading.com",
+      "score": 3.8,
+      "count": 303
+    },
+    "day-traders": {
+      "url": "https://www.trustpilot.com/review/daytraders.com",
+      "score": 4.6,
+      "count": 579
+    },
+    "the-trading-pit": {
+      "url": "https://www.trustpilot.com/review/thetradingpit.com",
+      "status": "withheld"
+    },
+    "ftmo": {
+      "url": "https://www.trustpilot.com/review/ftmo.com",
+      "score": 4.8,
+      "count": 61129
+    },
+    "the5ers": {
+      "url": "https://www.trustpilot.com/review/the5ers.com",
+      "score": 4.7,
+      "count": 48836
+    },
+    "fundednext": {
+      "url": "https://www.trustpilot.com/review/fundednext.com",
+      "score": 4.5,
+      "count": 87696
+    },
+    "fundingpips": {
+      "url": "https://www.trustpilot.com/review/fundingpips.com",
+      "score": 4.5,
+      "count": 79742
+    },
+    "alpha-capital-group": {
+      "url": "https://www.trustpilot.com/review/alphacapitalgroup.uk",
+      "status": "withheld"
+    },
+    "e8-markets": {
+      "url": "https://www.trustpilot.com/review/e8markets.com",
+      "status": "withheld"
+    },
+    "fxify": {
+      "url": "https://www.trustpilot.com/review/fxify.com",
+      "score": 4.3,
+      "count": 6928
+    },
+    "funded-trading-plus": {
+      "url": "https://www.trustpilot.com/review/fundedtradingplus.com",
+      "status": "withheld"
+    },
+    "funderpro": {
+      "url": "https://www.trustpilot.com/review/funderpro.com",
+      "status": "withheld"
+    },
+    "brightfunded": {
+      "url": "https://www.trustpilot.com/review/brightfunded.com",
+      "status": "withheld"
+    },
+    "maven-trading": {
+      "url": "https://www.trustpilot.com/review/maventrading.com",
+      "status": "withheld"
+    },
+    "goat-funded-trader": {
+      "url": "https://www.trustpilot.com/review/goatfundedtrader.com",
+      "status": "withheld"
+    },
+    "blue-guardian": {
+      "url": "https://www.trustpilot.com/review/blueguardian.com",
+      "status": "withheld"
+    },
+    "audacity-capital": {
+      "url": "https://www.trustpilot.com/review/audacity.capital",
+      "status": "withheld"
+    },
+    "city-traders-imperium": {
+      "url": "https://www.trustpilot.com/review/citytradersimperium.com",
+      "score": 4.3,
+      "count": 1646
+    },
+    "fintokei": {
+      "url": "https://www.trustpilot.com/review/fintokei.com",
+      "score": 4.4,
+      "count": 1542
+    },
+    "lux-trading-firm": {
+      "url": "https://www.trustpilot.com/review/luxtradingfirm.com",
+      "score": 3.7,
+      "count": 609
+    },
+    "instant-funding": {
+      "url": "https://www.trustpilot.com/review/instantfunding.com",
+      "status": "withheld"
+    },
+    "aquafunded": {
+      "url": "https://www.trustpilot.com/review/aquafunded.com",
+      "status": "withheld"
+    },
+    "pipfarm": {
+      "url": "https://www.trustpilot.com/review/pipfarm.com",
+      "status": "withheld"
+    },
+    "ftuk": {
+      "url": "https://www.trustpilot.com/review/ftuk.com",
+      "score": 3.9,
+      "count": 816
+    },
+    "for-traders": {
+      "url": "https://www.trustpilot.com/review/fortraders.com",
+      "status": "withheld"
+    },
+    "dna-funded": {
+      "url": "https://www.trustpilot.com/review/dnafunded.com",
+      "status": "closed",
+      "snapshot": "2026-12-29"
+    },
+    "atlas-funded": {
+      "url": "https://www.trustpilot.com/review/atlasfunded.com",
+      "score": 3.8,
+      "count": 2603
+    },
+    "funding-traders": {
+      "url": "https://www.trustpilot.com/review/fundingtraders.com",
+      "status": "withheld"
+    },
+    "ment-funding": {
+      "url": "https://www.trustpilot.com/review/www.mentfunding.com",
+      "score": 4.7,
+      "count": 244
+    },
+    "qt-funded": {
+      "url": "https://www.trustpilot.com/review/quanttekel.com",
+      "score": 3.4,
+      "count": 13468
+    },
+    "lark-funding": {
+      "url": "https://www.trustpilot.com/review/larkfunding.com",
+      "score": 4.3,
+      "count": 520
+    },
+    "ofp-funding": {
+      "url": "https://www.trustpilot.com/review/ofpfunding.com",
+      "status": "withheld"
+    },
+    "fundedhive": {
+      "url": "https://www.trustpilot.com/review/fundedhive.com",
+      "status": "withheld"
+    },
+    "upcomers": {
+      "url": "https://www.trustpilot.com/review/upcomers.com",
+      "status": "withheld"
+    },
+    "traders-launch": {
+      "url": "https://www.trustpilot.com/review/traderslaunch.com",
+      "score": 4.4,
+      "count": 84
+    },
+    "funded-futures-network": {
+      "url": "https://www.trustpilot.com/review/fundedfuturesnetwork.com",
+      "score": 3.3,
+      "count": 589
+    },
+    "funded-family-one": {
+      "url": "https://www.trustpilot.com/review/fundedfuturesfamily.com",
+      "score": 4.1,
+      "count": 4181
+    },
+    "hola-prime": {
+      "url": "https://www.trustpilot.com/review/holaprime.com",
+      "score": 4.6,
+      "count": 4761
+    },
+    "iq-capital": {
+      "url": "https://www.trustpilot.com/review/iqcapital.io",
+      "score": 4.6,
+      "count": 778
+    },
+    "ylos-trading": {
+      "url": "https://www.trustpilot.com/review/ylostrading.com",
+      "score": 4.7,
+      "count": 1105
+    },
+    "tradefundrr": {
+      "url": "https://www.trustpilot.com/review/tradefundrr.com",
+      "score": 4.4,
+      "count": 89
+    },
+    "top-one-trader": {
+      "url": "https://www.trustpilot.com/review/toponetrader.com",
+      "status": "withheld"
+    },
+    "blueberry-funded": {
+      "url": "https://www.trustpilot.com/review/blueberryfunded.com",
+      "status": "withheld"
+    },
+    "atmosfunded": {
+      "url": "https://www.trustpilot.com/review/atmosfunded.com",
+      "status": "withheld"
+    },
+    "wsfunded": {
+      "url": "https://www.trustpilot.com/review/wsfunded.com",
+      "score": 4.2,
+      "count": 5502
+    },
+    "moneta-funded": {
+      "url": "https://www.trustpilot.com/review/monetafunded.com",
+      "score": 4.5,
+      "count": 306
+    },
+    "orion-funded": {
+      "url": "https://www.trustpilot.com/review/orionfunded.com",
+      "score": 4.6,
+      "count": 2551
+    },
+    "thinkcapital": {
+      "url": "https://www.trustpilot.com/review/thinkcapital.com",
+      "status": "withheld"
+    },
+    "bem-funding": {
+      "url": "https://www.trustpilot.com/review/bemfunding.com",
+      "status": "withheld"
+    },
+    "rzr-funded": {
+      "url": "https://www.trustpilot.com/review/rzrfunded.com",
+      "score": 4.4,
+      "count": 960
+    },
+    "nordic-funder": {
+      "url": "https://www.trustpilot.com/review/nordicfunder.com",
+      "score": 2.6,
+      "count": 56
+    },
+    "crypto-fund-trader": {
+      "url": "https://www.trustpilot.com/review/cryptofundtrader.com",
+      "status": "withheld"
+    },
+    "trade-the-pool": {
+      "url": "https://www.trustpilot.com/review/tradethepool.com",
+      "score": 4.5,
+      "count": 1106
+    },
+    "hyrotrader": {
+      "url": "https://www.trustpilot.com/review/hyrotrader.com",
+      "score": 4.1,
+      "count": 293
+    },
+    "breakout": {
+      "url": "https://www.trustpilot.com/review/breakoutprop.com",
+      "score": 4.6,
+      "count": 1440
+    },
+    "leeloo-trading": {
+      "url": "https://www.trustpilot.com/review/leelootrading.com",
+      "score": 3.1,
+      "count": 605
+    },
+    "futureselite": {
+      "url": "https://www.trustpilot.com/review/futureselite.com",
+      "status": "withheld"
+    },
+    "funderpro-futures": {
+      "url": "https://ca.trustpilot.com/review/funderprofutures.com",
+      "score": 3.9,
+      "count": 12,
+      "snapshot": "2026-12-28"
+    },
+    "phoenix-trader-funding": {
+      "url": "https://www.trustpilot.com/review/phoenixtraderfunding.com",
+      "score": 4.5,
+      "count": 267
+    },
+    "the-futures-desk": {
+      "url": "https://www.trustpilot.com/review/thefuturesdesk.com",
+      "score": 4.6,
+      "count": 453
+    },
+    "trader2b": {
+      "url": "https://www.trustpilot.com/review/trader2b.com",
+      "score": 3.3,
+      "count": 82,
+      "snapshot": "2026-12-29"
+    },
+    "bitfunded": {
+      "url": "https://www.trustpilot.com/review/bitfunded.com",
+      "score": 4.3,
+      "count": 223
+    },
+    "velotrade": {
+      "url": "https://www.trustpilot.com/review/velotrade.com",
+      "status": "withheld"
+    },
+    "onefunded": {
+      "url": "https://www.trustpilot.com/review/onefunded.com",
+      "status": "withheld"
+    },
+    "fundedelite": {
+      "url": "https://www.trustpilot.com/review/fundedelite.com",
+      "status": "withheld"
+    },
+    "fundedfirm": {
+      "url": "https://www.trustpilot.com/review/fundedfirm.com",
+      "status": "withheld"
+    },
+    "rebelsfunding": {
+      "url": "https://www.trustpilot.com/review/rebelsfunding.com",
+      "score": 4.3,
+      "count": 3062
+    },
+    "sfx-funded": {
+      "url": "https://www.trustpilot.com/review/sfxfunded.com",
+      "status": "withheld"
+    },
+    "tx3-funding": {
+      "url": "https://www.trustpilot.com/review/www.tx3funding.com",
+      "score": 2.9,
+      "count": 4295
+    },
+    "funded-trader-markets": {
+      "url": "https://www.trustpilot.com/review/fundedtradermarkets.com",
+      "status": "withheld"
+    },
+    "finotive-funding": {
+      "url": "https://www.trustpilot.com/review/finotivefunding.com",
+      "status": "withheld"
+    },
+    "sabiotrade": {
+      "url": "https://www.trustpilot.com/review/sabiotrade.com",
+      "status": "withheld"
+    },
+    "atfunded": {
+      "url": "https://www.trustpilot.com/review/atfunded.com",
+      "score": 4.3,
+      "count": 67
+    },
+    "darwinex-zero": {
+      "url": "https://www.trustpilot.com/review/darwinexzero.com",
+      "score": 4.2,
+      "count": 395
+    },
+    "goat-funded-futures": {
+      "url": "https://www.trustpilot.com/review/goatfundedfutures.com",
+      "status": "withheld"
+    },
+    "blueberry-futures": {
+      "url": "https://www.trustpilot.com/review/blueberryfutures.com",
+      "score": 3.4,
+      "count": 8
+    },
+    "tradeify-fx": {
+      "url": "https://www.trustpilot.com/review/www.tradeifyfx.co",
+      "score": 4.4,
+      "count": 263
+    }
+  },
+  "match": {
+    "the5ers": {
+      "url": "https://propfirmmatch.com/prop-firms/the-5-ers",
+      "score": 4.7,
+      "count": 1536
+    },
+    "crypto-fund-trader": {
+      "url": "https://propfirmmatch.com/prop-firms/crypto-fund-trader",
+      "score": 4.1,
+      "count": 115
+    },
+    "e8-markets": {
+      "url": "https://propfirmmatch.com/prop-firms/e8-markets",
+      "score": 4.8,
+      "count": 517
+    },
+    "tradeify-fx": {
+      "url": "https://propfirmmatch.com/prop-firms/tradeify-fx",
+      "below": 20
+    },
+    "aquafunded": {
+      "url": "https://propfirmmatch.com/prop-firms/aquafunded",
+      "score": 4.4,
+      "count": 357
+    },
+    "top-one-trader": {
+      "url": "https://propfirmmatch.com/prop-firms/top-one-trader",
+      "score": 4.4,
+      "count": 253
+    },
+    "maven-trading": {
+      "url": "https://propfirmmatch.com/prop-firms/maven-trading",
+      "score": 4.2,
+      "count": 813
+    },
+    "blueberry-funded": {
+      "url": "https://propfirmmatch.com/prop-firms/blueberry-funded",
+      "score": 4.1,
+      "count": 640
+    },
+    "fintokei": {
+      "url": "https://propfirmmatch.com/prop-firms/fintokei",
+      "below": 20
+    },
+    "atmosfunded": {
+      "url": "https://propfirmmatch.com/prop-firms/atmos-funded",
+      "score": 4.6,
+      "count": 61
+    },
+    "wsfunded": {
+      "url": "https://propfirmmatch.com/prop-firms/wsfunded",
+      "score": 3.9,
+      "count": 67
+    },
+    "moneta-funded": {
+      "url": "https://propfirmmatch.com/prop-firms/moneta-funded",
+      "score": 4.8,
+      "count": 162
+    },
+    "ftmo": {
+      "url": "https://propfirmmatch.com/prop-firms/ftmo/reviews",
+      "score": 4.5,
+      "count": 223
+    },
+    "audacity-capital": {
+      "url": "https://propfirmmatch.com/prop-firms/audacity-capital",
+      "score": 4,
+      "count": 122
+    },
+    "city-traders-imperium": {
+      "url": "https://propfirmmatch.com/prop-firms/city-traders-imperium",
+      "score": 4.3,
+      "count": 57
+    },
+    "instant-funding": {
+      "url": "https://propfirmmatch.com/prop-firms/instant-funding",
+      "score": 4,
+      "count": 378
+    },
+    "for-traders": {
+      "url": "https://propfirmmatch.com/prop-firms/for-traders",
+      "score": 4.5,
+      "count": 317
+    },
+    "hola-prime-forex": {
+      "url": "https://propfirmmatch.com/prop-firms/hola-prime",
+      "score": 4.4,
+      "count": 220
+    },
+    "orion-funded": {
+      "url": "https://propfirmmatch.com/prop-firms/orion-funded",
+      "below": 20
+    },
+    "funded-trading-plus": {
+      "url": "https://propfirmmatch.com/prop-firms/funded-trading-plus",
+      "score": 4.4,
+      "count": 82
+    },
+    "thinkcapital": {
+      "url": "https://propfirmmatch.com/prop-firms/thinkcapital",
+      "score": 4.1,
+      "count": 65
+    },
+    "bem-funding": {
+      "url": "https://propfirmmatch.com/prop-firms/bem-funding",
+      "score": 4.8,
+      "count": 44
+    },
+    "rzr-funded": {
+      "url": "https://propfirmmatch.com/prop-firms/rzr-funded",
+      "score": 4.1,
+      "count": 63
+    },
+    "lark-funding": {
+      "url": "https://propfirmmatch.com/prop-firms/lark-funding",
+      "score": 4.5,
+      "count": 97
+    },
+    "ment-funding": {
+      "url": "https://propfirmmatch.com/prop-firms/ment-funding",
+      "below": 20
+    },
+    "the-trading-pit-cfd": {
+      "url": "https://propfirmmatch.com/prop-firms/the-trading-pit",
+      "score": 3.8,
+      "count": 53
+    },
+    "axi-select": {
+      "url": "https://propfirmmatch.com/prop-firms/axi-select",
+      "below": 20
+    },
+    "nordic-funder": {
+      "url": "https://propfirmmatch.com/prop-firms/nordic-funder",
+      "below": 20
+    },
+    "fundednext": {
+      "url": "https://propfirmmatch.com/prop-firms/fundednext",
+      "score": 4.3,
+      "count": 949
+    },
+    "fundingpips": {
+      "url": "https://propfirmmatch.com/prop-firms/funding-pips",
+      "score": 4.1,
+      "count": 1289
+    },
+    "alpha-capital-group": {
+      "url": "https://propfirmmatch.com/prop-firms/alpha-capital-group",
+      "score": 4.4,
+      "count": 1184
+    },
+    "goat-funded-trader": {
+      "url": "https://propfirmmatch.com/prop-firms/goat-funded-trader",
+      "score": 3.9,
+      "count": 1374
+    },
+    "brightfunded": {
+      "url": "https://propfirmmatch.com/prop-firms/brightfunded",
+      "score": 4.3,
+      "count": 152
+    },
+    "finotive-funding": {
+      "url": "https://propfirmmatch.com/prop-firms/finotive-funding",
+      "score": 4,
+      "count": 205
+    },
+    "fxify": {
+      "url": "https://propfirmmatch.com/prop-firms/fxify",
+      "score": 4,
+      "count": 136
+    },
+    "fundedelite": {
+      "url": "https://propfirmmatch.com/prop-firms/fundedelite",
+      "score": 4.4,
+      "count": 217
+    },
+    "ftmo-futures": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/ftmo-futures",
+      "below": 10,
+      "snapshot": "2026-12-29"
+    },
+    "day-traders": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/daytraders",
+      "score": 4.7,
+      "count": 12,
+      "snapshot": "2026-12-29"
+    },
+    "trade-the-pool": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/trade-the-pool",
+      "below": 10,
+      "snapshot": "2026-12-29"
+    },
+    "earn2trade": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/earn2trade",
+      "score": 4.3,
+      "count": 35,
+      "snapshot": "2026-12-29"
+    },
+    "top-one-futures": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/top-one-futures",
+      "score": 4.7,
+      "count": 112,
+      "snapshot": "2026-12-29"
+    },
+    "e8-futures": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/e8-futures",
+      "score": 4.7,
+      "count": 22,
+      "snapshot": "2026-12-29"
+    },
+    "the-trading-pit": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/the-trading-pit-futures",
+      "score": 4.3,
+      "count": 12,
+      "snapshot": "2026-12-29"
+    },
+    "tradeday": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/tradeday",
+      "score": 4.5,
+      "count": 19,
+      "snapshot": "2026-12-29"
+    },
+    "aquafunded-futures": {
+      "url": "https://propfirmmatch.com/futures/all-prop-firms?show=all&tab=all",
+      "score": 3.8,
+      "count": 89,
+      "snapshot": "2026-12-29"
+    },
+    "the5ers-futures": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/the5ers-futures",
+      "below": 10,
+      "snapshot": "2026-12-29"
+    },
+    "ylos-trading": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/ylos-trading",
+      "below": 10,
+      "snapshot": "2026-12-29"
+    },
+    "traders-launch": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/traders-launch",
+      "score": 4.8,
+      "count": 75,
+      "snapshot": "2026-12-29"
+    },
+    "blueberry-futures": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/blueberry-futures",
+      "below": 10,
+      "snapshot": "2026-12-29"
+    },
+    "funded-family-one": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/funded-family-one",
+      "score": 3.3,
+      "count": 94,
+      "snapshot": "2026-12-29"
+    },
+    "hola-prime": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/hola-prime-futures",
+      "below": 10,
+      "snapshot": "2026-12-29"
+    },
+    "blusky-trading": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/blusky",
+      "below": 10,
+      "snapshot": "2026-12-29"
+    },
+    "legends-trading": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/legends-trading",
+      "below": 10,
+      "snapshot": "2026-12-29"
+    },
+    "tradeify": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/tradeify",
+      "score": 4.5,
+      "count": 230,
+      "snapshot": "2026-12-29"
+    },
+    "lucid-trading": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/lucid-trading",
+      "score": 4.4,
+      "count": 186,
+      "snapshot": "2026-12-29"
+    },
+    "my-funded-futures": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/my-funded-futures",
+      "score": 4.6,
+      "count": 269,
+      "snapshot": "2026-12-29"
+    },
+    "fundednext-futures": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/fundednext-futures",
+      "score": 4.4,
+      "count": 107,
+      "snapshot": "2026-12-29"
+    },
+    "take-profit-trader": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/take-profit-trader",
+      "score": 3.3,
+      "count": 22,
+      "snapshot": "2026-12-29"
+    },
+    "goat-funded-futures": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/goat-funded-futures",
+      "score": 3.6,
+      "count": 30,
+      "snapshot": "2026-12-29"
+    },
+    "futureselite": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/futureselite",
+      "score": 3.6,
+      "count": 30,
+      "snapshot": "2026-12-29"
+    },
+    "brightfunded-futures": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/brightfunded-futures",
+      "below": 10,
+      "snapshot": "2026-12-29"
+    },
+    "topstep": {
+      "url": "https://propfirmmatch.com/futures/prop-firms/topstep",
+      "score": 4.4,
+      "count": 145,
+      "snapshot": "2026-12-29"
+    }
+  },
+  "myfxbook": {
+    "moneta-funded": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/monetafunded/3306854%2C1",
+      "score": 4.6,
+      "count": 102
+    },
+    "rebelsfunding": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/rebelsfunding/3244194%2C1",
+      "score": 4.7,
+      "count": 9
+    },
+    "goat-funded-trader": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/goatfundedtrader/3237197%2C1",
+      "score": 4,
+      "count": 8
+    },
+    "trade-the-pool": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/tradethepool/3269329%2C1",
+      "score": 4.7,
+      "count": 8
+    },
+    "funding-traders": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/fundingtraders/3255709%2C1",
+      "score": 4.4,
+      "count": 76
+    },
+    "the5ers": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/5ers/2985966%2C1",
+      "score": 4.4,
+      "count": 37
+    },
+    "onefunded": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/onefunded/3286434%2C1",
+      "score": 4.7,
+      "count": 177
+    },
+    "funded-trading-plus": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/funded-trading-plus/3110450%2C1",
+      "score": 5,
+      "count": 2
+    },
+    "ftmo": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/ftmo/2985948%2C1",
+      "score": 4.4,
+      "count": 19
+    },
+    "topstep": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/topstep/2985946%2C1",
+      "score": 5,
+      "count": 1
+    },
+    "breakout": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/breakoutprop/3303858%2C1",
+      "score": 3,
+      "count": 2
+    },
+    "atmosfunded": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/atmos/3238246%2C1",
+      "score": 4.7,
+      "count": 22
+    },
+    "e8-markets": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/e8markets/3303865%2C1",
+      "score": 4.8,
+      "count": 94
+    },
+    "funderpro": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/funderpro/3284939%2C1",
+      "score": 4.7,
+      "count": 88
+    },
+    "the-trading-pit-cfd": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/trading-pit/2985994%2C1",
+      "score": 4.6,
+      "count": 98
+    },
+    "upcomers": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/upcomers/3331623%2C1",
+      "score": 4.4,
+      "count": 210
+    },
+    "fundednext": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/fundednext/3023057%2C1",
+      "score": 4.4,
+      "count": 109
+    },
+    "sabiotrade": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/sabiotrade/3130704%2C1",
+      "score": 4.4,
+      "count": 34
+    },
+    "dna-funded": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/dnafunded/3183470%2C1",
+      "score": 4.4,
+      "count": 29
+    },
+    "fundedfirm": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/fundedfirm/3286157%2C1",
+      "score": 4.7,
+      "count": 17
+    },
+    "axi-select": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/axi/3303921%2C1",
+      "score": 4.5,
+      "count": 20
+    },
+    "fundingpips": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/fundingpips/3251272%2C1",
+      "score": 4.2,
+      "count": 35
+    },
+    "funded-trader-markets": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/fundedtradermarkets/3176685%2C1",
+      "score": 4.7,
+      "count": 5
+    },
+    "fintokei": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/fintokei/3154429%2C1",
+      "score": 4.7,
+      "count": 1
+    },
+    "pipfarm": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/pipfarm/3169623%2C1",
+      "score": 5,
+      "count": 1
+    },
+    "atlas-funded": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/atlasfunded/3288712%2C1",
+      "score": 3.7,
+      "count": 1
+    },
+    "ftuk": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/ftuk/2985979%2C1",
+      "score": 2.7,
+      "count": 2
+    },
+    "audacity-capital": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/audacity-capital/2985988%2C1",
+      "score": 2.5,
+      "count": 3
+    },
+    "qt-funded": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/qtfunded/3303934%2C1",
+      "score": 1,
+      "count": 1
+    },
+    "ofp-funding": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/ofpfunding/3169624%2C1",
+      "score": 2.3,
+      "count": 3
+    },
+    "brightfunded": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/brightfunded/3214189%2C1",
+      "score": 1,
+      "count": 1
+    },
+    "hola-prime-forex": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/holaprime/3191741%2C1",
+      "score": 4.3,
+      "count": 39
+    },
+    "for-traders": {
+      "url": "https://www.myfxbook.com/reviews/prop-trading-firms/fortraders/3303930%2C1",
+      "score": 2,
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,82 @@
+#tni-fund-study.fa-main .etfApp #fa-response .ft-open{background:none;border:none;color:#006250;cursor:pointer;font-size:inherit;font-weight:650;min-height:34px;padding:4px 2px}
+#tni-fund-study.fa-main .etfApp #fa-response .ft-open:hover{text-decoration:underline}
+#tni-fund-study.fa-main .etfApp #verified-payouts{scroll-margin-top:72px}
+#tni-fund-study.fa-main .etfApp #fa-response .ph-switch button{min-width:0;line-height:1.2;min-height:40px;white-space:normal}
+#tni-fund-study.fa-main .etfApp #fa-response .ph-switch button:disabled{opacity:.55;cursor:default}
+#tni-fund-study.fa-main .etfApp #fa-response .ft-analytics{
+  container:ft / inline-size;
+  & .ft-choose,& .ft-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  & .ft-choose label{min-width:0;display:block}
+  & .ft-choose label>span,& .ft-values>div>span{display:flex;align-items:center;gap:8px;color:#294358;font-size:14px;font-weight:620;line-height:1.25;margin-bottom:6px}
+  & .ft-key{display:inline-block;flex:none;width:20px;border-top:3px solid #006d5c}
+  & :is(.ft-values>div,.ft-choose label):nth-child(2) .ft-key{border-top:3px dashed #3064a7}
+  & .ft-choose select{width:100%;min-width:0;font:610 17px/1.3 var(--sv-font);color:#112d41;background:#fff;border:1px solid #bbcbd5;border-radius:10px;padding:9px;min-height:45px;text-overflow:ellipsis;cursor:pointer}
+  & .ft-choose label{position:relative}
+  & .ft-choose label:after{position:absolute;content:"";height:7px;width:7px;border:solid #1d495d;border-width:0 2px 2px 0;transform:rotate(45deg);right:14px;bottom:20px;pointer-events:none}
+  & .ft-choose label select{appearance:none;padding-right:29px}
+  & .ft-story{margin:19px 0 12px;min-height:90px}
+  & .ft-story h2{font-size:clamp(26px,4.1cqw,36px);margin:0}
+  & .ft-story p.sv-deck{font-size:16px;margin:7px 0 0}
+  & .ft-controls,& .ft-range,& .ft-axis-title,& .ft-footer,& .ft-nav{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  & .ft-controls{flex-wrap:wrap;gap:9px}
+  & .ft-range{gap:4px}
+  & .ft-range button,& .ft-nav button{background:transparent;color:#244557;font:600 14px var(--sv-font);min-height:38px;padding:6px 12px;border:0;border-radius:9px;cursor:pointer}
+  & .ft-range button[aria-pressed=true]{background:#dceee9;color:#005749}
+  & .ft-range button:hover,& .ft-nav button:enabled:hover{background:#e0ebef}
+  & .ft-axis-title{margin:17px 0 10px;color:#3a5262;font-size:14px}
+  & .ft-axis-title strong{color:#163448}
+  & .ft-values{border-block:1px solid #d7e0e8;padding:14px 0}
+  & .ft-values>div>span{margin:0 0 4px}
+  & .ft-values>div+div{border-left:1px solid #d7e0e8;padding-left:22px}
+  & .ft-values>div>div{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap}
+  & .ft-values strong{color:#006756;font-size:clamp(22px,3.9cqw,33px);line-height:1.2;letter-spacing:-.03em}
+  & .ft-values>div+div strong{color:#285891}
+  & .ft-na{color:#506679}
+  & .ft-delta{font-weight:660;color:#006252}
+  & .ft-delta[data-down=true]{color:#aa3d2c}
+  & .ft-plot{height:clamp(182px,30cqw,258px);position:relative;margin:25px 13px 36px 62px}
+  & .ft-cross{position:absolute;inset-block:0;border-left:1px solid #7c97a7;pointer-events:none}
+  & .ft-line,& .ft-line svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  & .ft-line i{width:6px;height:6px;background:currentColor;position:absolute;transform:translate(-50%,-50%);border-radius:50%}
+  & .ft-line i[data-on=true]{width:13px;height:13px;box-sizing:border-box;border:2px solid white;box-shadow:0 0 0 1px currentColor}
+  & .ft-tick{position:absolute;top:calc(100% + 9px);font-size:13px;font-weight:550;color:#385368;white-space:nowrap}
+  & .ft-plot input[type=range]{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;margin:0;border:0;opacity:0;cursor:crosshair;appearance:none;touch-action:pan-y}
+  & .ft-plot input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+  & .ft-plot input::-moz-range-thumb{width:1px;border:0}
+  & .ft-plot:has(:focus-visible){outline:2px solid #21678b;outline-offset:6px}
+  & .ft-nav{justify-content:center;font-size:14px;gap:12px;margin-bottom:12px}
+  & .ft-nav strong{min-width:80px;text-align:center}
+  & .ft-nav button{font-size:18px;background:#fff;border:1px solid #d4dfe7}
+  & .ft-nav button:disabled{cursor:default;opacity:.45}
+  & .ft-matrix>div{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:9px;padding:10px 0;border-top:1px solid #dde5eb;font-size:15px;text-align:right;font-weight:600}
+  & .ft-matrix>div>:first-child{text-align:left;color:#345165;font-weight:500}
+  & .ft-matrix b{line-height:1.27;align-self:end;color:#006454}
+  & .ft-matrix b:last-child{color:#285891}
+  & .ft-caption,& .ft-footer{font-size:14px;color:#425a6b;line-height:1.5;margin-top:10px}
+  & .ft-footer{flex-wrap:wrap;font-weight:620}
+  @container ft (max-width:620px){
+    & .ft-choose,& .ft-values{gap:9px}
+    & .ft-choose select{font-size:15px;padding:8px 3px}
+    & .ft-choose label>span,& .ft-values>div>span{font-size:13px;gap:5px}
+    & .ft-key{width:14px}
+    & .ft-choose label select{padding-left:7px;padding-right:22px;font-size:14px}
+    & .ft-choose label:after{right:10px}
+    & .ft-story{min-height:111px;margin:15px 0 9px}
+    & .ft-story h2{font-size:clamp(22px,6.7cqw,28px);text-wrap:balance}
+    & .ft-story p.sv-deck{font-size:14px}
+    & .ft-controls .sv-options{width:100%;margin:0}
+    & .ft-controls .sv-options button{flex:auto;font-size:13px;padding-inline:3px}
+    & .ft-range{width:100%}
+    & .ft-range button{flex:1;min-height:35px;font-size:13px}
+    & .ft-axis-title{font-size:13px;margin-top:12px}
+    & .ft-values{padding:11px 0;font-size:13px}
+    & .ft-values>div+div{padding-left:10px}
+    & .ft-values>div>div{display:grid;gap:3px}
+    & .ft-values strong{font-size:clamp(20px,6.3cqw,26px)}
+    & .ft-plot{margin-left:50px;margin-right:7px}
+    & .ft-plot .sv-grid span>span,& .ft-tick{font-size:11px}
+    & .ft-line i{width:5px;height:5px}
+    & .ft-caption,& .ft-footer,& .ft-matrix>div{font-size:13px}
+    & .ft-matrix>div{gap:5px;line-height:1.35}
+  }
+}

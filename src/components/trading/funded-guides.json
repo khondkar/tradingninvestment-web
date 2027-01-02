@@ -1,0 +1,1264 @@
+{
+  "topstep": {
+    "question": "When does the $49 Topstep plan cost less?",
+    "answer": "One month of Standard plus the Express activation fee comes to $198. The no-activation option costs $95 for that month. If you need four monthly payments before qualifying, Standard costs $345 including activation versus $380. The crossover is the fourth payment, excluding resets and optional data.",
+    "fields": [
+      "fee",
+      "activation"
+    ]
+  },
+  "apex-trader-funding": {
+    "question": "Can a winning trade tighten the $50K loss limit?",
+    "answer": "Yes. The intraday trail counts unrealized gains. If a position rises $600 and closes up only $100, you give back $500 from its peak. That is a quarter of the initial $2,000 loss allowance while the trail is moving. Separately, the performance account requires a $52,600 balance for payout eligibility.",
+    "fields": [
+      "drawdown",
+      "maxLoss",
+      "target",
+      "payoutLimits"
+    ]
+  },
+  "my-funded-futures": {
+    "question": "What changes when Rapid moves to simulated funding?",
+    "answer": "The drawdown begins following intraday gains instead of end-of-day results. A profitable close can hide a breach earlier in the session. Daily payout access also depends on the $2,100 buffer and a $500 minimum request.",
+    "fields": [
+      "drawdown",
+      "payout",
+      "payoutLimits"
+    ]
+  },
+  "tradeify": {
+    "question": "How large can the best day be at a $3,000 target?",
+    "answer": "On the 40% Select option, $1,200 is 40% of $3,000. A best day of $1,500 would require $3,750 in total profit to bring its share down to 40%. Three sessions alone do not settle the consistency test.",
+    "fields": [
+      "target",
+      "consistency",
+      "days"
+    ]
+  },
+  "take-profit-trader": {
+    "question": "What would a first-month pass cost on the $50K EOD Test?",
+    "answer": "One $209 EOD payment and the $130 PRO activation fee total $339 at list price. A second monthly payment raises that to $548. These examples exclude promotions, resets and extras. PRO uses simulated trading. Its daily withdrawal option applies to profits above the $2,000 buffer.",
+    "fields": [
+      "fee",
+      "activation",
+      "payout",
+      "account"
+    ]
+  },
+  "earn2trade": {
+    "question": "How does the daily limit affect the GAU50 account?",
+    "answer": "A $1,100 daily limit represents 55% of the $2,000 maximum loss allowance. A single session can hit its limit while the account still has room under the overall rule. The profit share also varies around the $2,250 threshold.",
+    "fields": [
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "split"
+    ]
+  },
+  "tradeday": {
+    "question": "Does passing in three days unlock a withdrawal?",
+    "answer": "No. Three days is the minimum for the Fast Pass evaluation. The $50K Funded Sim account requires five qualifying days of at least $150 each and a 45% consistency check. Requests start at $250. For accounts opened from July 26, 2026, the maximum per cycle is 50% of the account balance, capped at $1,500.",
+    "fields": [
+      "days",
+      "consistency",
+      "payout",
+      "payoutLimits"
+    ]
+  },
+  "alpha-futures": {
+    "question": "What changes after passing Alpha Futures Standard?",
+    "answer": "The $50K account adds a $1,000 daily loss limit after qualification. The consistency rule moves from 50% to 40%. For each withdrawal request, five winning days of at least $200 are required, with up to four requests per month.",
+    "fields": [
+      "dailyLoss",
+      "consistency",
+      "payout"
+    ]
+  },
+  "lucid-trading": {
+    "question": "Do five $150 winning days qualify for a LucidFlex payout?",
+    "answer": "Five $150 days with no other gains or losses produce $750. Half is $375, below the $500 minimum request. A trader needs at least $1,000 of eligible profit to request $500 under the half-profit rule. The $2,000 request cap and other conditions still apply.",
+    "fields": [
+      "payout",
+      "payoutLimits",
+      "split"
+    ]
+  },
+  "bulenox": {
+    "question": "How much loss room does $143 buy on Momentum?",
+    "answer": "The $50K trailing account pairs a $3,000 target with a $2,000 trailing limit. That makes the target 1.5 times the initial loss allowance. The one-time fee covers the transition to Master, but the evaluation window lasts 30 calendar days.",
+    "fields": [
+      "fee",
+      "maxLoss",
+      "target",
+      "evaluation",
+      "activation"
+    ]
+  },
+  "oneup-trader": {
+    "question": "Why can the $75 Standard plan cost $150?",
+    "answer": "The first $75 covers one subscription month. Approval adds another $75 on the $50K account. A first-month pass therefore totals $150 before extras. The ten trading days still have to fit within the billing window to avoid another monthly payment.",
+    "fields": [
+      "fee",
+      "activation",
+      "days",
+      "reset"
+    ]
+  },
+  "elite-trader-funding": {
+    "question": "How should I compare EOD with 1 Step?",
+    "answer": "Elite lists an end-of-day option and a separate trailing 1 Step plan. Confirm the EOD plan’s current loss allowance and when breaches are checked. The earlier $50K rules link no longer resolved during this review.",
+    "fields": [
+      "account",
+      "drawdown"
+    ],
+    "also": [
+      "elite-trader-funding-one"
+    ]
+  },
+  "uprofit": {
+    "question": "Where is the loss floor on ONE 50K?",
+    "answer": "Subtracting the $1,000 static limit from $50,000 puts the floor at $49,000. If the balance reaches $51,000, the distance to that fixed floor is $2,000. The $2,500 target and the position limit remain separate requirements.",
+    "fields": [
+      "drawdown",
+      "maxLoss",
+      "target",
+      "contracts"
+    ]
+  },
+  "blusky-trading": {
+    "question": "Can I keep the same position size after passing Orbit?",
+    "answer": "On $50K, the limit falls from five minis in evaluation to two in simulated funding, a 60% reduction. A 40% consistency test also begins. If you reset during evaluation, the original 30-day clock continues.",
+    "fields": [
+      "contracts",
+      "consistency",
+      "reset"
+    ]
+  },
+  "phidias-propfirm": {
+    "question": "What is the difference between the first and fifth payouts?",
+    "answer": "For $1,000 of eligible profit, a 75% split gives the trader $750. At 100% the same eligible amount yields $1,000. The $50K payout cap and funded consistency rule still apply even when the trader share reaches 100%.",
+    "fields": [
+      "split",
+      "consistency",
+      "payoutLimits"
+    ]
+  },
+  "top-one-futures": {
+    "question": "What does the $50K Elite ACCESS account cost if I pass on my second try?",
+    "answer": "The $39 evaluation and $189 activation cost $228 if you pass the first time. Buying a second evaluation before passing brings the total to $267. Using one $35 evaluation reset instead brings it to $263. These examples include one activation and exclude taxes and optional extras.",
+    "fields": [
+      "fee",
+      "activation",
+      "reset"
+    ]
+  },
+  "purdia-capital": {
+    "question": "What does passing the $100K Pro Evaluation unlock?",
+    "answer": "The $6,000 target is twice the initial $3,000 trailing loss allowance. Passing leads to a $130 activation payment and a simulated funded account. Eligibility for a live account comes after meeting a separate set of funded-stage conditions.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "activation",
+      "account"
+    ]
+  },
+  "legends-trading": {
+    "question": "How much does the first month cost at list price?",
+    "answer": "One $185 subscription payment plus $99 activation totals $284 for a first-month pass, before extras. The Apprentice plan lists four days. Confirm the timing before relying on a one-day promotion. The Master payout schedule and consistency rules still determine when money can be requested.",
+    "fields": [
+      "fee",
+      "activation",
+      "days",
+      "payout"
+    ]
+  },
+  "day-traders": {
+    "question": "Will two qualifying days clear the $50K EOD target?",
+    "answer": "Two days at the $200 qualifying minimum contribute $400, leaving $2,600 of the $3,000 profit target. The daily loss limit is $1,250 and the initial end-of-day drawdown allowance is $2,000. All three measurements matter.",
+    "fields": [
+      "target",
+      "days",
+      "maxLoss",
+      "dailyLoss"
+    ]
+  },
+  "the-trading-pit": {
+    "question": "How much can a trader request on Futures Prime?",
+    "answer": "With $3,000 of eligible profits, the 50% rule puts the request ceiling at $1,500. At $6,000 it would be $3,000 before the $2,500 cap. The weekly window and five qualifying days are additional conditions.",
+    "fields": [
+      "payout",
+      "payoutLimits",
+      "dailyLoss"
+    ]
+  },
+  "ftmo": {
+    "question": "Can FTMO’s daily loss limit stop a challenge before the overall limit?",
+    "answer": "Yes. At an illustrative $100,000 starting balance, 5% is $5,000 for the day versus $10,000 overall. The first and second phase targets are $10,000 and $5,000 respectively. Each phase has its own four-day minimum.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "dailyLoss",
+      "days"
+    ]
+  },
+  "the5ers": {
+    "question": "What counts as a profitable day on High Stakes?",
+    "answer": "On the $2,500 example, 0.5% equals $12.50. A day that earns $10 adds to profit but falls short of that threshold. Three days at exactly $12.50 produce $37.50 toward the $250 phase-one target.",
+    "fields": [
+      "days",
+      "target",
+      "split"
+    ]
+  },
+  "fundednext": {
+    "question": "What does a $6K Stellar 2-Step challenge require in dollars?",
+    "answer": "The 8% target translates to $480 in phase one and the 5% target to $300 in phase two. The starting equivalents of the daily and total loss limits are $300 and $600. Budget for five trading days in each phase under the base rules.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "dailyLoss",
+      "days"
+    ]
+  },
+  "fundingpips": {
+    "question": "Does the phase-two target fall by half on Flex?",
+    "answer": "The selected 80% reward option goes from 10% to 8%. On an illustrative $10,000 balance that is $1,000 followed by $800. The daily limit uses the higher opening balance or equity. The 95% reward variant has separate conditions.",
+    "fields": [
+      "target",
+      "dailyLoss",
+      "split",
+      "days"
+    ]
+  },
+  "alpha-capital-group": {
+    "question": "What happens when equity exceeds the closing balance?",
+    "answer": "On Alpha Pro 6%, if the end-of-day balance is $50,000 and equity is $51,000, the higher number sets the 3% calculation. That gives $1,530 in daily allowance. The overall 6% drawdown remains static, and each phase requires three days.",
+    "fields": [
+      "target",
+      "dailyLoss",
+      "drawdown",
+      "days"
+    ]
+  },
+  "e8-markets": {
+    "question": "Which limit can bind first on E8 One?",
+    "answer": "On the displayed $100K configuration, a $4,000 loss in a single day reaches the daily limit before the $6,000 overall limit. After qualification, the 40% best-day test means a $1,200 best day needs at least $3,000 in total profit to fit.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "dailyLoss",
+      "consistency"
+    ]
+  },
+  "fxify": {
+    "question": "Why is the second FXIFY Pro phase harder in dollar terms?",
+    "answer": "Its profit target rises from 4% to 8%. For a hypothetical $50,000 balance that means $2,000 followed by $4,000. The first two withdrawal caps use the lower of 5% and $8,000, which would be $2,500 on that balance.",
+    "fields": [
+      "target",
+      "payoutLimits",
+      "payout"
+    ]
+  },
+  "funded-trading-plus": {
+    "question": "What happens if one day earns half the evaluation profit?",
+    "answer": "A $1,000 best day on $2,000 of total profit represents 50%. During evaluation the limit is 35%, so total profit would need to reach at least $2,857.15 for that day to fit. The consistency limit changes to 50% after qualification.",
+    "fields": [
+      "target",
+      "consistency",
+      "dailyLoss"
+    ]
+  },
+  "funderpro": {
+    "question": "What could the 90% add-on change on a $5K Classic account?",
+    "answer": "On $500 of eligible funded profit, the base 80% share is $400 and the optional 90% share is $450. The difference is $50 before add-on costs. Both challenge phases still require four trading days each.",
+    "fields": [
+      "target",
+      "days",
+      "split",
+      "payout"
+    ]
+  },
+  "brightfunded": {
+    "question": "When does the first Classic payout clock start?",
+    "answer": "The standard 30-day clock begins with the first funded trade. Evaluation days do not count toward it. After that, the standard cycle is 14 days. The two evaluation phases each require at least five trading days.",
+    "fields": [
+      "payout",
+      "days",
+      "maxLoss",
+      "dailyLoss"
+    ]
+  },
+  "maven-trading": {
+    "question": "What are the dollar limits on Maven’s $2,000 plan?",
+    "answer": "The first target is $160 and the second is $100. At the starting balance, the daily limit is $80 and the full loss allowance is $160. The quoted $19 entry price covers a different size from the $50K price shown alongside it.",
+    "fields": [
+      "fee",
+      "target",
+      "maxLoss",
+      "dailyLoss"
+    ]
+  },
+  "goat-funded-trader": {
+    "question": "Does the same withdrawal cap apply to a $5K account?",
+    "answer": "The $5,000 exception uses 4% for the first two requests, or $200. Applying 6% would give $300 and overstate the cap by $100. A new funded account also has a four-day requirement.",
+    "fields": [
+      "payoutLimits",
+      "payout",
+      "days"
+    ]
+  },
+  "blue-guardian": {
+    "question": "Can a $300 payout use either withdrawal method?",
+    "answer": "A $300 eligible request clears the $100 crypto minimum but falls short of the $500 Rise minimum. Choosing the faster payout cycle changes the timing. Check the withdrawal channel separately.",
+    "fields": [
+      "payoutLimits",
+      "payout",
+      "split"
+    ]
+  },
+  "city-traders-imperium": {
+    "question": "How do the two targets compare with the $39 fee?",
+    "answer": "On $2,500, the phase targets translate to $250 and $125. These are evaluation milestones. The first funded payout request has a separate seven-day timetable. Each phase also requires three profitable days.",
+    "fields": [
+      "fee",
+      "target",
+      "payout",
+      "days"
+    ]
+  },
+  "fintokei": {
+    "question": "Does hitting the ProTrader target automatically finish the phase?",
+    "answer": "A trader must also complete three trading days and close all positions while still meeting the target. The 8% first target falls to 6% in phase two. A separate open-trade risk rule can trigger warnings even before a loss limit is breached.",
+    "fields": [
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "days",
+      "restrictions"
+    ]
+  },
+  "lux-trading-firm": {
+    "question": "How does account size change the Lux 1-Step target?",
+    "answer": "At $100,000 the target is $10,000 against $6,000 of loss room. At $1 million it is $150,000 against $60,000. That lifts the target from about 1.67 to 2.5 times the loss allowance. The fee refund follows passing and risk approval.",
+    "fields": [
+      "fee",
+      "target",
+      "maxLoss",
+      "refund"
+    ]
+  },
+  "instant-funding": {
+    "question": "What happens to the One-Phase Lite floor after a $400 gain?",
+    "answer": "On a $10,000 example the initial 6% allowance is $600. A new closed balance high of $10,400 moves the trailing floor to $9,800. A later loss leaves the raised floor in place. The first on-demand withdrawal has a 1.5% minimum.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "drawdown",
+      "payoutLimits"
+    ]
+  },
+  "aquafunded": {
+    "question": "Which days count on the Standard two-step challenge?",
+    "answer": "At an illustrative $10,000 starting balance, each qualifying day needs at least $50 in profit. Three such days contribute $150 toward the $800 first target. The first-payout add-on changes the wait from 14 to seven days.",
+    "fields": [
+      "dailyLoss",
+      "target",
+      "days",
+      "payout"
+    ]
+  },
+  "pipfarm": {
+    "question": "Which Classic rules apply to the two-stage route?",
+    "answer": "Baseline targets are 9% then 6%. On $10,000 that means $900 followed by $600, with a $900 overall loss allowance and a $300 daily allowance before upgrades. A trading day requires a closing transaction.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "dailyLoss",
+      "days"
+    ]
+  },
+  "ftuk": {
+    "question": "Can I still buy the FTUK Two-Step Forex plan?",
+    "answer": "FTUK stopped selling this plan on September 14, 2026. Existing customers keep the terms of their original purchase. Check your agreement before using the targets and payout rules below.",
+    "fields": [
+      "evaluation",
+      "target",
+      "payout"
+    ]
+  },
+  "for-traders": {
+    "question": "Can the same trade size carry over to a Master account?",
+    "answer": "Forex leverage falls from 1:125 to 1:30. For $30,000 of exposure, the simple margin equivalent rises from $240 to $1,000, before broker adjustments. Master also restricts new trades around high-impact news.",
+    "fields": [
+      "leverage",
+      "news",
+      "payout",
+      "payoutLimits"
+    ]
+  },
+  "dna-funded": {
+    "question": "What would fail a $5K Single Phase evaluation?",
+    "answer": "The static 6% allowance is $300, putting the initial floor at $4,700. The 5% daily limit starts at $250, so it can bind first. The schedule also changes copy trading, hedging and high-frequency trading permissions after evaluation.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "dailyLoss",
+      "restrictions"
+    ]
+  },
+  "atlas-funded": {
+    "question": "Do the three evaluation days count toward Atlas payouts?",
+    "answer": "The evaluation and funded clocks are separate. The funded side needs five days of at least 0.5%. For a $10,000 example that is $50 on each qualifying day. The $100 withdrawal minimum is another condition.",
+    "fields": [
+      "target",
+      "days",
+      "payoutLimits"
+    ]
+  },
+  "funding-traders": {
+    "question": "How do the Pro10 targets change at $100K?",
+    "answer": "The first phase requires $10,000, the second $5,000. Both phases require four trading days. A 5% daily limit calculated on a $102,000 starting-day balance would be $5,100. That daily figure can change as the balance moves.",
+    "fields": [
+      "target",
+      "dailyLoss",
+      "days"
+    ]
+  },
+  "ment-funding": {
+    "question": "Can the whole profit be taken out on the first request?",
+    "answer": "Ment requires a cushion above the initial balance after withdrawal. A $1,000 eligible distribution at the base 75% share gives $750 to the trader. The amount eligible for distribution must be determined after accounting for the cushion.",
+    "fields": [
+      "split",
+      "payout",
+      "payoutLimits"
+    ]
+  },
+  "qt-funded": {
+    "question": "How much of a strong month fits within the QT Two cap?",
+    "answer": "A 5% cycle cap represents $500 on a $10,000 example. Even $800 in profit would leave the cycle ceiling at $500 before other payout conditions. The funded account also needs four days earning at least 0.5% each.",
+    "fields": [
+      "target",
+      "payout",
+      "payoutLimits"
+    ]
+  },
+  "lark-funding": {
+    "question": "What does a fixed loss floor mean on Lark’s 1-Step Career plan?",
+    "answer": "The 7% static limit on a $10,000 Career evaluation gives a $9,300 floor. If equity rises to $10,400, the distance to that fixed floor becomes $1,100. The 10% target is reached at $11,000 in floating equity.",
+    "fields": [
+      "drawdown",
+      "maxLoss",
+      "days",
+      "news"
+    ]
+  },
+  "ofp-funding": {
+    "question": "Does instant funding mean the entire profit is payable?",
+    "answer": "There is no evaluation target on this variant. The 20% consistency condition still matters. A $400 best day accounts for 20% of $2,000 total profit, but 40% of $1,000. Check this calculation before applying the headline profit split.",
+    "fields": [
+      "target",
+      "dailyLoss",
+      "consistency",
+      "split"
+    ]
+  },
+  "fundedhive": {
+    "question": "How much is due beyond the $19 access fee?",
+    "answer": "If the funded fee starts at $49, the two listed amounts together start at $68. The risk category can raise the second charge. The 10% target and three profitable days still apply to the evaluation.",
+    "fields": [
+      "fee",
+      "days",
+      "target"
+    ]
+  },
+  "audacity-capital": {
+    "question": "How much does the risk allowance shrink after phase one?",
+    "answer": "At $10,000 the overall allowance falls from $1,500 to $1,000, and the daily allowance from $750 to $500. Both shrink by one third. The profit target falls by half, from $1,000 to $500.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "dailyLoss",
+      "days"
+    ]
+  },
+  "fundednext-futures": {
+    "question": "What changes after a one-day Rapid Pro pass?",
+    "answer": "A one-day pass is possible in evaluation. Once funded, a $400 best day needs at least $1,000 of total profit to come within the 40% rule. That is twice the separate $500 cycle profit minimum.",
+    "fields": [
+      "consistency",
+      "days",
+      "payoutLimits"
+    ]
+  },
+  "ftmo-futures": {
+    "question": "Does FTMO Futures Growth still require four qualifying days?",
+    "answer": "The purchase cutoff is December 22, 2026 at 4 am ET. For new Growth purchases from that point, the best day can contribute at most 40% of cycle profit. A $600 best day therefore needs at least $1,500 in total profit. Earlier evaluations and existing simulated accounts retain the four qualifying days rule. Live accounts are unaffected.",
+    "fields": [
+      "consistency",
+      "payout",
+      "payoutLimits",
+      "liveStage"
+    ]
+  },
+  "e8-futures": {
+    "question": "What can interrupt the Signature Futures payout cycle?",
+    "answer": "On $50K, the 0.3% qualifying-day threshold corresponds to $150. After the first request, the plan calls for five profitable days between payouts. Also check the $2,000 buffer and the four-payout lifetime limit.",
+    "fields": [
+      "payout",
+      "payoutLimits",
+      "consistency"
+    ]
+  },
+  "upcomers": {
+    "question": "Is $1,000 enough to unlock a $100K Vanguard CFD payout?",
+    "answer": "It meets the 1% cycle target by itself. The account also needs six days earning at least $500 each and a best day within 20% of profit. Even one $500 day is 50% of $1,000, so the distribution of returns matters.",
+    "fields": [
+      "days",
+      "payoutLimits",
+      "consistency"
+    ]
+  },
+  "upcomers-futures": {
+    "question": "Can a trader withdraw the full $6,000 Vanguard Futures target?",
+    "answer": "A 6% target on $100,000 is $6,000. The initial request is capped at $1,200, just one fifth of that amount. The cap rises in later cycles. The 20% consistency condition applies even without a minimum day count.",
+    "fields": [
+      "target",
+      "payoutLimits",
+      "consistency"
+    ]
+  },
+  "traders-launch": {
+    "question": "How much of the EOD target can one session supply?",
+    "answer": "On this $100K example, 40% of the $2,000 target is $800. Two sessions at that level contribute $1,600 and leave $400. The initial $1,000 drawdown allowance is half the size of the profit target.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "consistency"
+    ]
+  },
+  "the5ers-futures": {
+    "question": "How does DayTrade change in the Pro stage?",
+    "answer": "On $50K the target falls from $3,000 to $2,000 while a $1,250 daily pause begins. Five $150 qualifying days add up to $750. The plan ties reimbursement of the purchase fee to the third payout.",
+    "fields": [
+      "target",
+      "dailyLoss",
+      "days",
+      "refund"
+    ]
+  },
+  "brightfunded-futures": {
+    "question": "What does 40% mean on a BrightCore evaluation?",
+    "answer": "At exactly $3,000 profit, the largest day can account for $1,200. The evaluation consistency test ends after passing. The separate $2,000 standard payout cap on $50K still affects withdrawals.",
+    "fields": [
+      "consistency",
+      "target",
+      "payoutLimits"
+    ]
+  },
+  "funded-futures-network": {
+    "question": "Can two winning days meet the STEADY consistency rule?",
+    "answer": "Two equal winning days each contribute 50%, within a 52% limit. A $600 day and a $400 day put the best day at 60%. The funded payout test separately requires five winning days.",
+    "fields": [
+      "days",
+      "payout",
+      "consistency"
+    ]
+  },
+  "goat-funded-futures": {
+    "question": "How much daily loss room is added after funding?",
+    "answer": "A 2.5% daily limit on the $50K example starts at $1,250. The evaluation has no daily limit, but its $2,000 maximum loss still applies. The two stages therefore allow different day-to-day swings.",
+    "fields": [
+      "dailyLoss",
+      "maxLoss",
+      "target"
+    ]
+  },
+  "funded-family-one": {
+    "question": "How much can a single day contribute to RAW’s target?",
+    "answer": "At $4,000 net profit, a $2,000 best day represents exactly half. The $1,000 soft daily limit is a separate control. The $48,000 overall floor sits $2,000 below the $50,000 starting balance.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "dailyLoss",
+      "consistency"
+    ]
+  },
+  "hola-prime": {
+    "question": "What does the 3% loss allowance mean on a $100K account?",
+    "answer": "The starting allowance is $3,000 against a $6,000 profit target. The target is twice the size of that allowance. Positions must also be closed for the weekend on the futures plan.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "holding"
+    ]
+  },
+  "blueberry-futures": {
+    "question": "How much does one reset add to the Ascent evaluation?",
+    "answer": "At $50K, the $245 monthly list price plus one $125 reset totals $370 before discounts. Ascent uses an end-of-day limit and requires at least two days. Accelerated has a different reset price and trailing rule.",
+    "fields": [
+      "fee",
+      "drawdown",
+      "days",
+      "reset"
+    ],
+    "also": [
+      "blueberry-accelerated"
+    ]
+  },
+  "aquafunded-futures": {
+    "question": "What changes between 40% and 50% consistency?",
+    "answer": "At $3,000 total profit the two limits allow a best day of $1,200 or $1,500. On Flex Daily Loss, the separate $1,200 daily loss limit can close the account. Check which Flex option you selected.",
+    "fields": [
+      "consistency",
+      "dailyLoss",
+      "target"
+    ]
+  },
+  "ftuk-futures": {
+    "question": "Do five $250 days cover the FLEX buffer?",
+    "answer": "Five minimum days contribute $1,250. From a zero-profit start that leaves $750 to reach the $2,000 buffer, before any withdrawal. The smallest request is $500, and funded trading has a $1,000 soft daily limit.",
+    "fields": [
+      "payout",
+      "payoutLimits",
+      "dailyLoss"
+    ]
+  },
+  "atlas-funded-futures": {
+    "question": "What can a trader request after five winning days?",
+    "answer": "If eligible profit is $2,400, the half-profit rule limits the request to $1,200 before other restrictions. The absence of a best-day test on Apex payout cycles leaves the five-day condition in place.",
+    "fields": [
+      "payout",
+      "days",
+      "consistency"
+    ]
+  },
+  "iq-capital": {
+    "question": "Which limit matters first on the $50K IQ Capital challenge?",
+    "answer": "A $1,300 daily limit uses 65% of the original $2,000 loss allowance. Starting from a fresh account, a $1,200 loss would leave $100 under the daily rule and $800 under the overall rule before any trail adjustment.",
+    "fields": [
+      "target",
+      "dailyLoss",
+      "maxLoss"
+    ]
+  },
+  "blue-guardian-futures": {
+    "question": "When does the Elite consistency test begin?",
+    "answer": "There is no minimum evaluation duration. Once funded, a $600 best day needs at least $1,500 in aggregate profit to fit the 40% threshold. The earliest request window opens three days after the first funded trade.",
+    "fields": [
+      "consistency",
+      "days",
+      "payout"
+    ]
+  },
+  "ylos-trading": {
+    "question": "What changes when Ylos activates a Standard account?",
+    "answer": "The drawdown begins following intraday results after activation. During evaluation the reference moves at day end. The funded best-day rule also means a $1,000 best day calls for at least $2,500 total profit at the 40% threshold.",
+    "fields": [
+      "drawdown",
+      "consistency",
+      "restrictions"
+    ]
+  },
+  "fxify-futures": {
+    "question": "How much would a Flex attempt and one reset cost?",
+    "answer": "At $50K the $179 purchase plus an $89 reset totals $268. An additional reset would take the total to $357 before extras. Passing the evaluation still leaves identity checks and signing the funding agreement.",
+    "fields": [
+      "fee",
+      "reset",
+      "evaluation"
+    ]
+  },
+  "fxify-direct": {
+    "question": "What does the Direct payout range allow on $50K?",
+    "answer": "Requests run from $500 to $2,000. Under the 25% limit, a $750 best day needs at least $3,000 in total profit. The request cap can therefore be lower than the profit needed for consistency.",
+    "fields": [
+      "fee",
+      "payoutLimits",
+      "consistency",
+      "split"
+    ]
+  },
+  "tradefundrr": {
+    "question": "How do the two $50K loss limits interact?",
+    "answer": "The $1,000 daily limit is half of the original $2,000 trailing allowance. At the $3,000 evaluation target, the 40% best-day threshold equals $1,200. Both risk limits and the profit distribution affect the outcome.",
+    "fields": [
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "consistency"
+    ]
+  },
+  "tradeify-fx": {
+    "question": "Why can phase two take longer than phase one?",
+    "answer": "On an illustrative $10,000 account the targets rise from $500 to $1,000. The 3% daily loss rule starts at $300. Once funded, the daily request option has a 3% limit and a separate full-request cycle runs every two weeks.",
+    "fields": [
+      "target",
+      "payout",
+      "dailyLoss"
+    ]
+  },
+  "top-one-trader": {
+    "question": "Do three minimum profitable days meet the payout minimum?",
+    "answer": "At 0.5% per day, three qualifying days produce 1.5% before losses. The minimum request threshold is 3% of starting balance. On a $10,000 example those amounts are $150 and $300.",
+    "fields": [
+      "payoutLimits",
+      "days",
+      "split"
+    ]
+  },
+  "blueberry-funded": {
+    "question": "How can open positions affect the Flex limit?",
+    "answer": "The 12% maximum includes open losses. On a $10,000 starting balance the initial overall allowance is $1,200. The daily allowance starts at $300 if opening balance and equity are equal, and uses the higher figure if they diverge.",
+    "fields": [
+      "target",
+      "dailyLoss",
+      "maxLoss"
+    ]
+  },
+  "atmosfunded": {
+    "question": "What must a trader complete on the two-step route?",
+    "answer": "Each phase requires three trading days. On a hypothetical $10,000 account the phase targets are $1,000 and $500. The Standard evaluation has no consistency test, unlike the separate Instant plan.",
+    "fields": [
+      "days",
+      "consistency",
+      "target"
+    ],
+    "also": [
+      "atmos-instant"
+    ]
+  },
+  "atmos-instant": {
+    "question": "What replaces the evaluation target on Instant?",
+    "answer": "The funded consistency limit is 20%. A $300 best day therefore needs at least $1,500 total profit to fit. The loss allowances also tighten to 3% daily and 5% overall on this route.",
+    "fields": [
+      "consistency",
+      "dailyLoss",
+      "maxLoss"
+    ]
+  },
+  "wsfunded": {
+    "question": "What does a $2,500 Stellar account allow?",
+    "answer": "The first target is $200 and the second is $125. A 4% daily limit starts at $100. The static 12% maximum represents $300, three times the initial daily allowance.",
+    "fields": [
+      "target",
+      "dailyLoss",
+      "maxLoss"
+    ]
+  },
+  "moneta-funded": {
+    "question": "Which Moneta phase has the higher target?",
+    "answer": "Phase two requires 10%, double the first phase’s 5%. On an illustrative $10,000 account the targets are $500 and $1,000. Under the selected 4% daily option the overall loss allowance is $800.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "split"
+    ]
+  },
+  "hola-prime-forex": {
+    "question": "What changes in the second Fly phase?",
+    "answer": "The 8% target stays the same, while phase two adds a 50% consistency test. At $800 total profit that would allow a best day of $400. The 6% evaluation loss limit is separate.",
+    "fields": [
+      "target",
+      "consistency",
+      "maxLoss"
+    ]
+  },
+  "orion-funded": {
+    "question": "What distinguishes Swing from Orion Zero?",
+    "answer": "Swing has two targets, 8% and 5%, with a static maximum loss rule. Overnight and weekend holding are permitted. Zero skips those targets but uses a trailing limit, which can move as trading results change.",
+    "fields": [
+      "target",
+      "drawdown",
+      "holding"
+    ],
+    "also": [
+      "orion-zero"
+    ]
+  },
+  "orion-zero": {
+    "question": "Is every dollar of Orion Zero profit available for withdrawal?",
+    "answer": "On a hypothetical $10,000 account, the first $300 of profit stays in the account as a buffer. With $500 profit that leaves $200 above the buffer before splits and other conditions. A separate 20% best-day rule applies.",
+    "fields": [
+      "payout",
+      "payoutLimits",
+      "consistency"
+    ]
+  },
+  "thinkcapital": {
+    "question": "What changes after passing Dual Step Swing?",
+    "answer": "The overall loss allowance widens from 7% to 8%. On $10,000 that is $100 of additional room. The daily rule is 4% of initial balance, and Swing permits weekend positions.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "dailyLoss",
+      "holding"
+    ]
+  },
+  "bem-funding": {
+    "question": "What changes over the weekend on a BEM account?",
+    "answer": "Evaluation allows weekend holding. Funded weekend positions are limited to crypto. The daily drawdown resets at 22:00 UTC, so a trade carried through that time can span two risk periods.",
+    "fields": [
+      "dailyLoss",
+      "holding",
+      "days"
+    ]
+  },
+  "rzr-funded": {
+    "question": "Is a profitable open trade enough to pass Enhanced?",
+    "answer": "Positions must be closed to qualify for phase two. Each stage also requires three profitable days of at least 0.5%. Daily loss is recalculated at server midnight using the higher of equity and balance.",
+    "fields": [
+      "days",
+      "dailyLoss",
+      "restrictions"
+    ]
+  },
+  "the-trading-pit-cfd": {
+    "question": "When can CFD Prime profits be requested?",
+    "answer": "The cited Prime terms allow requests every 14 days for profit above $100. Exactly $100 would fall short of that wording. The CFD program uses a static drawdown, while Futures Prime trails at day end.",
+    "fields": [
+      "payout",
+      "payoutLimits",
+      "drawdown"
+    ],
+    "also": [
+      "the-trading-pit"
+    ]
+  },
+  "nordic-funder": {
+    "question": "How much does the optional profit split change a payout?",
+    "answer": "On $1,000 of eligible profit the difference between 80% and 90% is $100 before the add-on cost. Assessments start at $25. Check the chosen track’s price and conditions separately.",
+    "fields": [
+      "split",
+      "payout",
+      "fee"
+    ]
+  },
+  "crypto-fund-trader": {
+    "question": "How do the limits translate on the $5K crypto plan?",
+    "answer": "An 8% first target equals $400 and a 5% second target equals $250. The starting daily allowance is $250 against a $500 static maximum. Qualification leads to a simulated funded stage.",
+    "fields": [
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "account"
+    ]
+  },
+  "trade-the-pool": {
+    "question": "How much is the daily pause on $5K of buying power?",
+    "answer": "The 2% pause corresponds to $100. The overall allowance is $200, and the target is $300. Even if the target is reached sooner, the plan requires at least ten positions.",
+    "fields": [
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "days"
+    ]
+  },
+  "hyrotrader": {
+    "question": "How many trading days does the two-step route require?",
+    "answer": "Four days per phase means eight across the two evaluations, even if the first target is met early. The second target falls from 10% to 5%. On $1,000 in eligible funded profit, the starting 80% share would be $800.",
+    "fields": [
+      "target",
+      "days",
+      "split"
+    ]
+  },
+  "breakout": {
+    "question": "How does the $400 Classic evaluation compare with its risk limits?",
+    "answer": "On the $50K plan the target is $5,000. The initial daily allowance is $1,500 and the overall maximum is $3,000. The $50 withdrawal minimum is measured after applying the profit split.",
+    "fields": [
+      "fee",
+      "target",
+      "maxLoss",
+      "dailyLoss",
+      "payoutLimits"
+    ]
+  },
+  "orion-select": {
+    "question": "How do three separate Select targets work?",
+    "answer": "Select states a 5% target for each of three phases. At an illustrative $10,000 size that is a separate $500 hurdle each time. Assess every phase independently, with a 5% overall loss limit.",
+    "fields": [
+      "target",
+      "days",
+      "maxLoss"
+    ]
+  },
+  "axi-select": {
+    "question": "Does a $500 deposit earn a share of Seed profits?",
+    "answer": "Axi requires personal capital, 20 closed trades and an Edge Score of at least 50 for Seed. The allocation account has a 7% progression target, but Seed pays a 0% share. The next stage lists 40%. Money in the personal trading account is at risk.",
+    "fields": [
+      "fee",
+      "target",
+      "split",
+      "restrictions"
+    ]
+  },
+  "blueberry-accelerated": {
+    "question": "How much cheaper is a reset on Accelerated?",
+    "answer": "At $50K the reset costs $79 versus $125 on Ascent, a $46 difference. A month of Accelerated at list price plus one reset costs $263. Its trailing rule and one-day minimum also differ from Ascent.",
+    "fields": [
+      "fee",
+      "reset",
+      "days",
+      "drawdown"
+    ],
+    "also": [
+      "blueberry-futures"
+    ]
+  },
+  "elite-trader-funding-one": {
+    "question": "Which activation choice costs less over three months?",
+    "answer": "At $87 a month, three activation payments total $261. That is $84 more than the $177 one-time option. Two monthly payments total $174. These comparisons exclude the separate $197 monthly evaluation price.",
+    "fields": [
+      "fee",
+      "activation",
+      "maxLoss"
+    ]
+  },
+  "elite-trader-funding-static": {
+    "question": "Where is the floor on the $10K Static account?",
+    "answer": "The $500 maximum loss sets a fixed $9,500 floor. At a $10,400 balance the distance to that floor is $900. Although the plan has no separate daily loss limit, a single session can still reach the fixed floor.",
+    "fields": [
+      "target",
+      "maxLoss",
+      "dailyLoss"
+    ]
+  },
+  "elite-trader-funding-direct": {
+    "question": "What does the $747 direct purchase skip?",
+    "answer": "The evaluation is waived. The funded account still lists a $5,100 target and 15 qualifying days before payout eligibility. On a $50K example that target is 10.2% of the nominal balance.",
+    "fields": [
+      "fee",
+      "evaluation",
+      "target",
+      "payout"
+    ]
+  },
+  "leeloo-trading": {
+    "question": "Does $3,000 on day two qualify for Turbo?",
+    "answer": "The $50K evaluation also requires ten trading days. A trader who reaches the target on day two still has eight trading days to complete while protecting the trailing limit.",
+    "fields": [
+      "evaluation",
+      "target",
+      "maxLoss",
+      "drawdown",
+      "dailyLoss"
+    ]
+  },
+  "futureselite": {
+    "question": "Does the Nitro loss floor move the same way after passing?",
+    "answer": "During evaluation, the floor moves at the end of the day. In the funded stage, an intraday high can move the floor before the close. Both $50K examples start with $2,000 of room.",
+    "fields": [
+      "evaluation",
+      "target",
+      "maxLoss",
+      "drawdown",
+      "dailyLoss"
+    ]
+  },
+  "funderpro-futures": {
+    "question": "Can one day deliver half the Beginner target?",
+    "answer": "On $50K the 6% target is $3,000. A $1,500 best day is half that amount. To bring its share down to 40%, total profit must reach $3,750 if that day stays the largest.",
+    "fields": [
+      "evaluation",
+      "target",
+      "consistency",
+      "payoutLimits",
+      "drawdown"
+    ]
+  },
+  "phoenix-trader-funding": {
+    "question": "How much of a Starter target fits into one day?",
+    "answer": "At $1,500 total evaluation profit, a 50% consistency limit gives $750 for the largest day. The two-day minimum and the withdrawal rules are separate tests.",
+    "fields": [
+      "evaluation",
+      "target",
+      "maxLoss",
+      "drawdown",
+      "dailyLoss"
+    ]
+  },
+  "the-futures-desk": {
+    "question": "Is the Static Mini assessment target available to withdraw?",
+    "answer": "The $2,000 figure is an assessment target. The next stage has its own $1,000 buffer requirement before the withdrawal stage begins.",
+    "fields": [
+      "evaluation",
+      "target",
+      "maxLoss",
+      "drawdown",
+      "dailyLoss"
+    ]
+  },
+  "trader2b": {
+    "question": "How much risk does $25,000 of buying power allow?",
+    "answer": "The daily loss allowance is $200. That is 0.8% of buying power and one fifth of the $1,000 maximum drawdown. Check both limits before sizing a position.",
+    "fields": [
+      "evaluation",
+      "target",
+      "maxLoss",
+      "dailyLoss",
+      "consistency"
+    ]
+  },
+  "bitfunded": {
+    "question": "What tightens in the second Bitfunded phase?",
+    "answer": "For 100,000 USDT of starting capital the loss allowance goes from 10,000 to 8,000 USDT. The 5% daily limit remains a separate constraint.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "split"
+    ]
+  },
+  "velotrade": {
+    "question": "Can an open gain affect tomorrow’s daily loss limit?",
+    "answer": "If equity is $10,400 at the reset and balance is $10,000, the higher reference is $10,400. A 5% daily allowance on that figure is $520.",
+    "fields": [
+      "evaluation",
+      "dailyLoss",
+      "drawdown",
+      "holding",
+      "news"
+    ]
+  },
+  "tradeify-forge": {
+    "question": "Is the whole Forge 247 profit available on the daily option?",
+    "answer": "With $2,600 profit and a $2,000 buffer, $600 sits above the buffer before any split or additional conditions. The daily cap alone does not determine the amount available.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "split",
+      "payout"
+    ]
+  },
+  "apex-eod": {
+    "question": "Can an end-of-day threshold fail an Apex account intraday?",
+    "answer": "Yes. The prior close sets the threshold for the session. Touching it while trading ends the attempt even if prices subsequently recover. The $1,000 daily limit is a separate test.",
+    "fields": [
+      "evaluation",
+      "target",
+      "maxLoss",
+      "drawdown",
+      "dailyLoss"
+    ]
+  },
+  "onefunded": {
+    "question": "What changes on a $100K Core challenge?",
+    "answer": "The exposure cap per trade idea drops to 2%, or $2,000. The $100K evaluation also carries a 50% consistency test, so choosing a larger account changes more than the dollar amounts.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "days"
+    ]
+  },
+  "fundedelite": {
+    "question": "Do 0.5% days count for a LITE payout?",
+    "answer": "Three days at 0.5% each meet the evaluation day requirement. Once funded, the qualifying threshold rises to 1% on each of three days per payout cycle.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "drawdown"
+    ]
+  },
+  "fundedfirm": {
+    "question": "When is the FundedFirm challenge fee returned?",
+    "answer": "The refund is linked to the fourth reward. Even if the split reaches 100% on the third, the fee still remains out of pocket at that point.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "days"
+    ]
+  },
+  "rebelsfunding": {
+    "question": "Can one strong month clear the Copper evaluation?",
+    "answer": "Copper sets a separate 5% objective in each of four phases. A large return in the first phase cannot satisfy a later phase’s target.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "maxLoss"
+    ]
+  },
+  "rebelsfunding-silver": {
+    "question": "What changes between Copper and Silver?",
+    "answer": "Silver has two phase targets of 8% and 5%. Its first hurdle is higher than Copper’s 5% per phase, while both list the same daily and overall drawdown percentages.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "maxLoss"
+    ]
+  },
+  "rebelsfunding-gold": {
+    "question": "Does the absence of a Gold daily limit continue after evaluation?",
+    "answer": "The daily rule changes at the RCF stage. A trader who qualified without a daily limit then needs to watch a separate 4% daily allowance.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "maxLoss"
+    ]
+  },
+  "sfx-funded": {
+    "question": "Does a new high move the Pro loss floor?",
+    "answer": "On a hypothetical $50,000 Pro account the 12% static floor is $44,000. A higher balance leaves this floor in place. Other rules can still restrict trading.",
+    "fields": [
+      "evaluation",
+      "target",
+      "maxLoss",
+      "drawdown",
+      "account"
+    ]
+  },
+  "sfx-flex": {
+    "question": "How does SFX Flex differ from Pro?",
+    "answer": "Flex offers daily reward requests and no daily loss limit. Both targets are higher than Pro’s, and the overall loss floor still applies.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "drawdown",
+      "payout"
+    ]
+  },
+  "tx3-funding": {
+    "question": "Does TX3 Flex give unlimited time to get five qualifying days?",
+    "answer": "Each phase has a 30-day window. Five small gains below 0.5% would leave the profitable-day condition unmet, even if every trade closed in profit.",
+    "fields": [
+      "evaluation",
+      "maxLoss",
+      "drawdown",
+      "dailyLoss",
+      "days"
+    ]
+  },
+  "funded-trader-markets": {
+    "question": "Is the overall loss allowance the only threshold on 2-Step Plus?",
+    "answer": "Check Shield Risk Protocol status separately. Where it applies, 1% of $100,000 is $1,000 in open losses, much less than the overall $10,000 drawdown.",
+    "fields": [
+      "evaluation",
+      "target",
+      "maxLoss",
+      "drawdown",
+      "restrictions"
+    ]
+  },
+  "finotive-funding": {
+    "question": "Do two trades in the same currency pair get separate limits?",
+    "answer": "The floating loss rule groups positions by symbol. On $10,000 the combined 2% allowance is $200, so two positions losing $110 each exceed it.",
+    "fields": [
+      "evaluation",
+      "days",
+      "restrictions"
+    ]
+  },
+  "sabiotrade": {
+    "question": "Why can the SabioTrade floor rise when its allowance is fixed?",
+    "answer": "Using the published 6% example on $10,000, the allowance is $600. A peak closed balance of $10,800 brings the equity floor to $10,200. Check the terms of the purchased plan.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "drawdown"
+    ]
+  },
+  "hantec-trader": {
+    "question": "How do the two EnhancedX targets compare?",
+    "answer": "On a hypothetical $25,000 balance the two phase targets would be $2,000 and $1,000. This example uses the Thai offer. Regional parameters can differ.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "drawdown"
+    ]
+  },
+  "atfunded": {
+    "question": "Can floating profit count toward the Legacy target?",
+    "answer": "The phase targets use closed positions. A trader showing an 8% gain on open trades still needs to check realized profit and the rest of the phase requirements.",
+    "fields": [
+      "evaluation",
+      "target",
+      "restrictions"
+    ]
+  },
+  "darwinex-zero": {
+    "question": "Does placing 25 orders finish calibration?",
+    "answer": "The platform measures risk-equivalent decisions over a minimum of 15 trading days. Twenty-five orders in one day cannot satisfy that time requirement or guarantee an allocation.",
+    "fields": [
+      "evaluation",
+      "days",
+      "restrictions"
+    ]
+  },
+  "bitfunded-single": {
+    "question": "What is the trade-off for one phase at Bitfunded?",
+    "answer": "The single target is 10% and the overall loss limit is 6%. The first phase of the two-step route has an 8% target and a 10% loss limit.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "split"
+    ]
+  },
+  "ftmo-one": {
+    "question": "Does FTMO use the same daily limit on both routes?",
+    "answer": "On $100,000 of initial simulated capital the 1-Step daily allowance is $3,000. The 2-Step daily allowance is $5,000. Check the overall floor separately.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "drawdown"
+    ]
+  },
+  "fundednext-one": {
+    "question": "Does a one-day 10% gain pass Stellar 1-Step?",
+    "answer": "The one-phase route still requires at least two trading days. A first-day target hit alone leaves the trading-day condition outstanding.",
+    "fields": [
+      "evaluation",
+      "target",
+      "dailyLoss",
+      "maxLoss",
+      "days"
+    ]
+  },
+  "cti-one": {
+    "question": "What is the initial room on a $50K CTI 1-Step example?",
+    "answer": "Five percent of $50,000 is $2,500, compared with a $4,000 target. The trailing rule can reduce available room after gains. Verify the current floor before trading.",
+    "fields": [
+      "evaluation",
+      "target",
+      "maxLoss",
+      "drawdown",
+      "split"
+    ]
+  },
+  "fundednext-instant": {
+    "question": "Does a $2,000 Stellar Instant account pay out as soon as it gains $40?",
+    "answer": "A $40 gain on $2,000 is 2%. That falls in the 14-day reward window. The on-demand threshold would be $100 in growth at the end-of-day check. Verification and reward rules still apply.",
+    "fields": [
+      "evaluation",
+      "payout",
+      "split"
+    ]
+  },
+  "goat-instant": {
+    "question": "Are five profitable days enough to claim an Instant GOAT reward?",
+    "answer": "With five equal winning days and no other profit, each day contributes 20%. That exceeds the 15% limit. A $300 best day requires at least $2,000 of period profit, even if five days already qualify.",
+    "fields": [
+      "days",
+      "consistency",
+      "payout"
+    ]
+  }
+}

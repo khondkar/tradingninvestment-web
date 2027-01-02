@@ -1,0 +1,88 @@
+#tni-fund-study.fa-main .etfApp {
+ & .fa-ask{margin:16px auto 8px;max-width:860px}
+ & .fa-ask form{display:flex;align-items:center;gap:9px;border:1px solid #a6beba;border-radius:24px;padding:8px 10px 8px 19px;box-shadow:0 3px 13px #1139480c;color:#294759;background:white}
+ & .fa-ask form:focus-within{outline:2px solid #087b69;outline-offset:2px}
+ & .fa-ask form input{flex:1;font-size:17px;min-height:44px;color:var(--ink);outline:none}
+ & .fa-ask form input::-webkit-search-cancel-button{display:none}
+ & .fa-ask input::placeholder{opacity:1;color:#496372}
+ & .fa-ask form button{font-size:23px;border-radius:50%;height:42px;width:42px}
+ & .fa-ask button[type=submit]{color:#fff;background:#005d51}
+ & .fa-prompts,.fa-starters{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:12px}
+ & .fa-prompts button{min-height:42px;border-radius:20px;border:1px solid #cbdedb;font-weight:600;font-size:14px;padding:7px 13px;color:#153748}
+ & .fa-prompts button:hover,& .fa-narrow .filters:hover{background:#eaf6f3}
+ & .fa-prompts button[aria-pressed=true]{background:#005c50;color:#fff;border-color:transparent}
+ & .fa-features button{display:flex;align-items:center;justify-content:center;gap:7px;padding-inline:12px;letter-spacing:-.015em}
+ & .fa-features button b{font-size:13px;line-height:22px;min-width:22px;border-radius:7px;background:#e6f3ef;color:#00584f;font-variant-numeric:tabular-nums}
+ & .fa-more-prompts{width:100%;text-align:center;margin-top:5px}
+ & .fa-more-prompts summary{color:#14574e;font-size:14px;font-weight:650;min-height:36px;padding:8px}
+ & .fa-more-prompts .fa-prompts{margin:2px 0 12px}
+ & .fa-chart.atlas{background:#fcf7eb;border:1px solid #e0d8c6;box-shadow:none}
+ & .fa-chart .lead h2{line-height:1.12;letter-spacing:-.035em}
+ & .fa-chart .lead p{color:#334c5b}
+ & .fa-chart .radial{border-color:#dedbcc}
+ & .fa-chart .legend button{border-color:#dfddce}
+ & .fa-library{margin:36px auto;max-width:860px}
+ & .fa-library h2{font:700 clamp(23px,3.1cqw,32px)/1.15 ETF1,sans-serif;letter-spacing:-.03em;margin:0 0 15px}
+ & .fa-library details{border-top:1px solid var(--line)}
+ & .fa-library summary{padding:15px 0;font-size:17px;line-height:1.35;font-weight:650}
+ & .fa-library article{border-top:1px solid var(--line);padding-block:14px}
+ & .fa-library p{margin:8px 0 16px;line-height:1.5;color:#385263}
+ & .fa-feature-rule{font-size:15px;line-height:1.48;margin-top:5px;max-width:80ch;overflow-wrap:anywhere}
+ & .fa-feature-rule a{font-weight:650;color:#005d58;font-size:13px;display:inline-block}
+ & .fa-match-note{padding:14px 16px;background:#f3f9f7;border-top:1px solid #d7e7e3}
+ & .fa-match-note strong{color:#005b50}
+ & .fa-starters{margin-top:5px;color:#496273;font-size:14px;gap:0 12px}
+ & .fa-starters button,.fa-matches button,.fa-samples button{color:var(--deep);min-height:40px}
+ & .fa-starters button:hover,.fa-samples button:hover,.fa-matches button:hover{text-decoration:underline}
+ & #fa-response{max-width:860px;margin:auto;scroll-margin-top:100px;outline:none}
+ & .fa-matches,.fa-trace,.fa-narrow{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+ & .fa-matches{font-size:14px;color:#334d5e;overflow-wrap:anywhere}
+ & .fa-narrow{margin:18px 0 5px;border-top:1px solid var(--line);padding-top:14px}
+ & .fa-narrow .filters{min-height:43px;border:1px solid var(--line);border-radius:12px;padding:7px 16px}
+ & .fa-narrow .region{display:flex;align-items:stretch}
+ & .fa-deeper{margin:6px 0 11px}
+ & .fa-deeper>button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;width:100%;text-align:left;padding:6px 10px;color:var(--deep);font-size:15px}
+ & .fa-deeper>button span{font-size:20px}
+ & .fa-brief{border:1px solid #dcd6c4;border-radius:18px;background:#fcf7eb;padding:clamp(16px,3cqw,27px);margin-bottom:16px;line-height:1.47;overflow-wrap:anywhere}
+ & .fa-brief h2{font:730 clamp(24px,3.1cqw,34px)/1.14 ETF1,sans-serif;letter-spacing:-.04em;margin:5px 0 7px}
+ & .fa-brief em{font-style:normal;color:#006d56}
+ & .fa-eyeline{letter-spacing:.055em;font-size:13px;color:#006456;text-transform:uppercase;font-weight:700}
+ & .fa-brief p{font-size:16px;color:#30495b;margin:6px 0}
+ & .fa-months{display:flex;align-items:center;gap:6px;margin:15px 0;flex-wrap:wrap}
+ & .fa-months strong{margin-right:10px}
+ & .fa-months button{border:1px solid #ced4cc;border-radius:11px;min-width:44px;min-height:44px;background:white}
+ & .fa-months button[aria-pressed=true]{background:var(--deep);color:#fff}
+ & .fa-costrow{margin:11px 0}
+ & .fa-costrow>div:first-child{display:flex;gap:7px;align-items:baseline}
+ & .fa-costrow span{font-size:14px;color:#3b5766}
+ & .fa-costrow strong{font-size:22px;letter-spacing:-.02em;margin-left:auto}
+ & .fa-line{display:flex;background:#e8e5d9;border-radius:4px;height:10px;overflow:hidden}
+ & .fa-line i{border-radius:inherit}
+ & .fa-trace{border-top:1px solid #d6d5c8;margin-top:10px;padding-top:12px;font-size:14px}
+ & .fa-brief summary{padding:8px 0;color:#174b59;font-size:14px;font-weight:650}
+ & .fa-samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;margin:12px 0 0}
+ & .fa-samples article{padding-top:11px;border-top:1px solid #dbd8cb}
+ & .fa-samples article>a:first-child{font-size:19px}
+ & .fa-samples small{display:block;color:#41566b;font-size:14px}
+ & .fa-brief a.fa-cite{font-size:13px;display:inline-block;color:#154d60}
+ @container explorer (max-width:700px){
+   & .fa-ask form{padding:6px 7px 6px 13px;gap:6px;border-radius:19px}
+   & .fa-ask form input{font-size:16px}
+   & .fa-ask form svg{display:none}
+   & .fa-prompts{display:grid;grid-template-columns:1fr 1fr}
+   & .fa-prompts button{padding:5px 4px;font-size:14px;border-radius:13px}
+   & .fa-prompts button:last-child{grid-column:1/-1}
+   & .fa-features button{justify-content:space-between;gap:3px;padding-inline:10px}
+   & .fa-features button:last-child{justify-content:center;gap:8px}
+   & .fa-starters{font-size:13px}
+   & .fa-starters button:nth-of-type(n+4){display:none}
+   & .fa-narrow .region{width:100%;justify-content:space-between}
+   & .fa-narrow .region button{flex:1;padding-inline:2px}
+   & .fa-narrow .filters{font-size:14px;padding:4px 10px}
+   & .fa-months strong{width:100%}
+   & .fa-months button{min-width:0;flex:1}
+   & .fa-costrow>div:first-child{flex-wrap:wrap;gap:1px 7px}
+   & .fa-costrow span{order:3;width:100%;margin-bottom:4px}
+   & .fa-brief p{font-size:15px}
+ }
+}
