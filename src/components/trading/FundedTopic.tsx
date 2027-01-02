@@ -1,3 +1,4 @@
+import {monthlyFees,scenarioInput} from './fundedScenarios'
 import {Evidence} from './FundedReading'
 import { useEffect, useState } from 'react'
 import { Reviews } from './FundedReviews'
@@ -6,7 +7,7 @@ import { content } from './fundedTopicContent'
 import { dateLabel, differentSize, firmCount, hasEod, hrefFor, orderPrograms, reviewed, root, sizes, value, type Program } from './fundedDirectory'
 import { allFields, getMetric, research } from './fundedMetrics'
 import { PayoutChart } from './FundedPayouts'
-import { activationFor, quoteFor, topstepOptions } from './fundedRules'
+import { activationFor, quoteFor } from './fundedRules'
 import './FundedTopic.css'
 
 const labels=new Map<string,string>(allFields)
@@ -24,10 +25,10 @@ export function GuideLink({guide,input=''}:{guide:Guide;input?:string}){
 }
 const usd=(n:number)=>'$'+n.toLocaleString('en-US')
 function FloorExample(){
-  const [gain,setGain]=useState(1000),[closed,setClosed]=useState(200)
+  const [gain,setGain]=useState(()=>scenarioInput('gain',1000,0,1900,50)),[closed,setClosed]=useState(()=>scenarioInput('close',Math.min(200,gain),0,gain,50))
   const step=(label:string,n:number,max:number,change:(v:number)=>void)=><label>{label} <b>{usd(50000+n)}</b>
     <input type="range" min={0} max={max} step={50} value={n} onChange={e=>change(Number(e.target.value))}/></label>
-  return <div className="fg-cost">
+  return <div id="example-floor" className="fg-cost">
     <div className="fg-scenarios">
       <button type="button" onClick={()=>{setGain(1500);setClosed(0)}}>Try a $1,500 gain that closes flat</button>
       <button type="button" onClick={()=>{setGain(1000);setClosed(200)}}>Reset</button>
@@ -42,10 +43,9 @@ function FloorExample(){
   </div>
 }
 function MonthlyCost(){
-  const [months,setMonths]=useState(4)
-  const standard=Number(topstepOptions[0][1].slice(1))*months+Number(value('topstep','activation').match(/\d+/)![0])
-  const noActivation=Number(topstepOptions[0][2].slice(1))*months
-  return <div className="fg-cost">
+  const [months,setMonths]=useState(()=>scenarioInput('months',4,1,12))
+  const {standard,noActivation}=monthlyFees(months)
+  return <div id="example-fees" className="fg-cost">
     <label>Monthly payments before passing <b>{months}</b>
       <input type="range" min="1" max="12" step="1" value={months} onChange={e=>setMonths(Number(e.target.value))}/>
     </label>
@@ -61,7 +61,7 @@ function GuideExample({guide}:{guide:Guide}){
     {guide.key==='zero'?<MonthlyCost/>:guide.key==='eod'?<FloorExample/>:<table><caption>{guide.title}</caption><thead><tr>{copy.columns.map(c=><th key={c} scope="col">{c}</th>)}</tr></thead>
       <tbody>{copy.comparison.map(([first,...rest])=><tr key={first}><th scope="row">{first}</th>{rest.map((v,i)=><td key={i}>{v}</td>)}</tr>)}</tbody></table>}
     <p>{copy.takeaway}</p>
-    {guide.key==='tier'&&<details><summary>Calculate Topstep costs for 1 to 12 monthly payments</summary><MonthlyCost/></details>}
+    {guide.key==='tier'&&<details open={scenarioInput('months',0,1,12)>0}><summary>Calculate Topstep costs for 1 to 12 monthly payments</summary><MonthlyCost/></details>}
     <details>
       <summary>Check the sources and dates</summary>
       {references(guide).map(r=><a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer">{r.name} ↗ <small>{dateLabel(r.date)}</small></a>)}

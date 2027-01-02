@@ -1,3 +1,4 @@
+import {guideExample} from '../components/trading/fundedScenarios'
 import {StartHere} from '../components/trading/StartHere'
 import {budgetExample,BudgetLens,readBudget,syncBudget} from '../components/trading/BudgetLens'
 import {FeaturedLens,featureDefaults,readSpot,syncSpot,featuredSelection} from '../components/trading/FeaturedLens'
@@ -622,6 +623,7 @@ export default function FundedAccountsPage({path=root}:{path?:string}){
   const [barView,setBarView]=useState('all')
   const [homeVisit,setHomeVisit]=useState(0)
   const guide=guideFor(path)
+  const example=guideExample(path)
   const catalogPage=catalogRoute(path)
   const firm=programs.find(p=>p.id===p.companyId&&path===root+p.id+'/')
   const firmInfo=useMemo(()=>firm&&firmPageData(firm.id),[firm])
@@ -726,7 +728,7 @@ export default function FundedAccountsPage({path=root}:{path?:string}){
   }
   return <div id="fa-start" className="tni-market-layout fa-layout">
     <aside className="tni-market-sidebar"><p>TRADING</p><nav aria-label="Trading sections"><ScannerLinks/><TradingLinks active={root}/></nav></aside>
-    <main data-tni-revision="2027-01-02" data-tni-research="data" data-tni-calculators={path===root?"budget":"none"} id="tni-fund-study" className="fa-main" data-featured-guide={featuredGuide?'':undefined} onClick={goHome}
+    <main data-tni-revision="2027-01-02" data-tni-research="data" data-tni-calculators={path===root?"budget":example?.key??"none"} id="tni-fund-study" className="fa-main" data-featured-guide={featuredGuide?'':undefined} onClick={goHome}
       onClickCapture={e=>{lastButton.current=e.target instanceof Element?e.target.closest('button'):null}}>
       <ScannerBar view={barView} article={firm?.name??guide?.label??catalogPage?.title} sections={sectionsNav}>
         <ScannerLinks/><TradingLinks active={root}/>
@@ -757,6 +759,7 @@ export default function FundedAccountsPage({path=root}:{path?:string}){
           <summary>How to verify these numbers</summary>
           <p data-tni-method="">We match fees and trading rules to the named plan and account size. Each source has its own review date. Tracked payments come from Payout Junction where available.</p>
           <p data-tni-limitations="">Terms can change. Missing fees are unknown. A tracked transfer cannot establish how likely a trader is to receive a payout. Verify eligibility and payout conditions directly with the firm.</p>
+          {example&&<p><a data-tni-example={example.key} href={path+"?"+new URLSearchParams(example.inputs)+"#example-"+example.key}>{example.label}</a> · <output data-tni-result={example.key}>{example.result}</output></p>}
           {path===root&&<p>For two $50K futures evaluation attempts and one activation, the list-price comparison finds <output data-tni-result="budget">{budgetExample(programs).result}</output>. <a data-tni-example="budget" href={root+'?'+new URLSearchParams(budgetExample(programs).inputs)+'#fa-response'}>Open the $200 budget example</a></p>}
           <a href={path+'programs.json'}>Download the programs and sources (JSON)</a>
         </details>

@@ -1118,3 +1118,23 @@ test('guide payouts match the public data by listing, window and selected plan',
     }
   }
 })
+
+test('funded scenarios have restorable URLs and matching initial HTML results',async()=>{
+  const {guideExample}=await server.ssrLoadModule('/src/components/trading/fundedScenarios.ts')
+  const {budgetExample}=await server.ssrLoadModule('/src/components/trading/BudgetLens.tsx')
+  const programs=JSON.parse(fs.readFileSync('src/components/trading/funded-programs.json','utf8'))
+  for(const slug of ['', '50k-funded-trading-accounts/', 'prop-firms-with-no-activation-fee/', 'take-profit-trader/', 'eod-drawdown-prop-firms/']){
+    const path=mod.root+slug
+    const scenario=slug?guideExample(path):{...budgetExample(programs),key:'budget'}
+    const html=render(path)
+    assert.ok(html.includes('data-tni-calculators="'+scenario.key+'"'),path)
+    const target=slug?'example-'+scenario.key:'fa-response'
+    const query=new URLSearchParams(scenario.inputs).toString().replaceAll('&','&amp;')
+    assert.ok(html.includes('href="'+path+'?'+query+'#'+target+'"'),path)
+    assert.ok(html.includes('id="'+target+'"'),path)
+    assert.ok(html.includes('data-tni-result="'+scenario.key+'">'+scenario.result+'</output>'),path)
+    if(scenario.key==='floor')assert.equal(scenario.result,'The EOD trail leaves $1,500 more room at this close.')
+    if(scenario.key==='daily')assert.equal(scenario.result,'Reset required')
+    if(scenario.key==='fees')assert.equal(scenario.result,'Standard $394 · No activation $475')
+  }
+})

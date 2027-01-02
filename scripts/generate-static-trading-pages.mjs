@@ -13,10 +13,11 @@ routes.push(...JSON.parse(fs.readFileSync(path.join(root,'src/components/trading
 routes.push(...JSON.parse(fs.readFileSync(path.join(root,'src/components/trading/funded-topics.json'),'utf8')))
 routes.push(...JSON.parse(fs.readFileSync(path.join(root,'src/components/trading/funded-catalog-routes.json'),'utf8')))
 const server=await createServer({root,server:{middlewareMode:true,hmr:false},appType:'custom',logLevel:'error'})
-let TradingPage, pageData, fundedRoot, budgetExample
+let TradingPage, pageData, fundedRoot, budgetExample, guideExample
 try {
  const {registerCatalog}=await server.ssrLoadModule('/src/components/trading/catalogResearch.ts')
  registerCatalog(JSON.parse(fs.readFileSync(path.join(root,'public/trading/brokerage/funded-accounts/account-options.json'),'utf8')))
+ guideExample=(await server.ssrLoadModule('/src/components/trading/fundedScenarios.ts')).guideExample
  budgetExample=(await server.ssrLoadModule('/src/components/trading/BudgetLens.tsx')).budgetExample
  TradingPage=(await server.ssrLoadModule('/src/pages/TradingPage.tsx')).default
  pageData=(await server.ssrLoadModule('/src/components/trading/fundedTopics.ts')).pageData
@@ -48,6 +49,11 @@ for(const route of routes){
    if(route.path===fundedRoot){
      feed.as_of=feed.reviewAsOf
      feed.examples={budget:budgetExample(JSON.parse(fs.readFileSync(path.join(root,'src/components/trading/funded-programs.json'),'utf8')))}
+   }
+   const sample=guideExample(route.path)
+   if(sample){
+     feed.as_of=feed.quickAnswer.sources.map(s=>s.date).sort().at(-1)
+     feed.examples={[sample.key]:{inputs:sample.inputs,result:sample.result}}
    }
    const canonical='https://tradingninvestment.com'+route.path
    const article={'@context':'https://schema.org','@type':'Article',headline:route.metaTitle??route.title,

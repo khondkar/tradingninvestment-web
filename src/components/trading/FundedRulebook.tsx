@@ -1,3 +1,4 @@
+import {scenarioInput} from './fundedScenarios'
 import { useEffect, useState } from 'react'
 import programs from './funded-programs.json'
 import { allFields, getMetric } from './fundedMetrics'
@@ -16,10 +17,10 @@ function Source({url,date,id}:{url:string;date:string;id?:string}){
   return <a className="rule-source" href={url} target="_blank" rel="noopener noreferrer">{id&&sourceNameFor(id)+' · '}Source ↗ · <time dateTime={date}>{dateLabel(date)}</time></a>
 }
 function Scenario(){
-  const [balance,setBalance]=useState(50000)
+  const [balance,setBalance]=useState(()=>scenarioInput('balance',50000,49500,50500))
   const status=dailyOutcome(balance)
   const t=rulesFor('take-profit-trader').find(r=>r.kind===status)!
-  return <div className="rule-try">
+  return <div id="example-daily" className="rule-try">
     <div>
       <span className="rule-eyebrow">Take Profit Trader · $50K EOD Test</span>
       <h3>What happens if I lose $1,000 today?</h3>
