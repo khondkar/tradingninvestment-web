@@ -50,17 +50,24 @@ function segment(i){
 }
 function StockMap({data,plot,amount,plain,controls}){
  const {profile,stocks}=data
+ const {symbol,key}=profile
+ const xlc=symbol==='XLC'
  const breakdown=holdingContrast(stocks)
+ if(xlc){
+  breakdown.alphabet=true
+  breakdown.small=stocks.filter(s=>s.ticker==='GOOGL'||s.ticker==='GOOG')
+  breakdown.combined=breakdown.small.reduce((v,r)=>v+r.weight,0)
+ }
  const {ordered,largest,small,combined,total}=breakdown
  const [picked,select]=useState(null)
- const positions=[{name:largest.name,value:largest.weight,stocks:[largest],color:'#007d69'},{name:'8 smallest stocks',value:combined,stocks:small,color:'#3c5ec2'}]
+ const positions=[{name:xlc?'Meta Platforms':largest.name,value:largest.weight,stocks:[largest],color:'#007d69'},{name:xlc?'Alphabet':'8 smallest stocks',value:combined,stocks:small,color:'#3c5ec2'}]
  const dollars=w=>amount?usd(amount*w/100):'—'
  const quote=r=>r.name+' · '+r.weight.toFixed(2)+'%'+(amount?' · '+dollars(r.weight):'')
- const topTwo=ordered[0].weight+ordered[1].weight
+ const topTwo=largest.weight+(xlc?combined:ordered[1].weight)
  const rows=[['Company','Ticker','Weight %','Exposure USD','As of'],...ordered.map(r=>[r.name,r.ticker,r.weight.toFixed(6),(amount*r.weight/100).toFixed(2),profile.holdDate])]
  return <>
   <div className="xc-grid xu-map">
-   <svg ref={plot} viewBox="0 0 470 470" role="group" aria-label="All 30 XLU stocks by weight. NextEra Energy in green and the eight smallest positions in blue.">
+   <svg ref={plot} viewBox="0 0 470 470" role="group" aria-label={xlc?'All 22 XLC stocks by weight. Meta in green and both Alphabet share classes in blue.':'All 30 XLU stocks by weight. NextEra Energy in green and the eight smallest positions in blue.'}>
     {holdingTiles(breakdown).map(({stock,x,y,w,h,size,fill,text})=>
      <g key={stock.ticker} aria-label={quote(stock)} role={plain?'img':'button'} tabIndex={plain?undefined:0}
        onPointerEnter={()=>select(stock)} onClick={()=>select(stock)} onFocus={()=>select(stock)}
@@ -78,18 +85,18 @@ function StockMap({data,plot,amount,plain,controls}){
    </svg>
    <div className="xc-break">
     {controls}
-    <div className="xu-map-value" aria-live="polite">{picked?quote(picked):plain?'XLU stock weights':'Select any stock to see your exposure.'}</div>
+    <div className="xu-map-value" aria-live="polite">{picked?quote(picked):plain?symbol+' stock weights':'Select any stock to see your exposure.'}</div>
     {positions.map(({name,value,stocks:parts,color})=><div className="xu-position" key={name}>
      <div><strong>{name}</strong><span>{value.toFixed(2)}%</span><b style={{color}}>{dollars(value)}</b></div>
      <div aria-hidden="true">{parts.map(r=><i key={r.ticker} style={{backgroundColor:color,width:(r.weight/largest.weight*100)+'%'}}/>)}</div>
     </div>)}
-    <p data-tni-finding="">NextEra Energy and Southern Company together accounted for <b>{topTwo.toFixed(2)}%</b>{amount&&<> of the fund, or <b>{dollars(topTwo)}</b> of {usd(amount,amount%1?2:0)}</>}.</p>
-    {amount&&<div className="xu-impact">If NextEra alone fell 10%, this investment would lose about <strong>{dollars(largest.weight/10)}</strong>, assuming everything else held steady.</div>}
-    <a className="xc-next" href={plain?'#xlu-growth':'#xlu-dividend-adjusted-return'}>How did {amount?usd(amount,amount%1?2:0):'the same amount'} grow in XLU and SPY? →</a>
+    <p data-tni-finding="">{xlc?'Meta and Alphabet':'NextEra Energy and Southern Company'} together accounted for <b>{topTwo.toFixed(2)}%</b>{amount&&<> of the fund, or <b>{dollars(topTwo)}</b> of {usd(amount,amount%1?2:0)}</>}.</p>
+    {amount&&<div className="xu-impact">If {xlc?'Meta':'NextEra'} alone fell 10%, this investment would lose about <strong>{dollars(largest.weight/10)}</strong>, assuming everything else held steady.</div>}
+    <a className="xc-next" href={plain&&!xlc?'#xlu-growth':'#'+key+'-dividend-adjusted-return'}>How did {amount?usd(amount,amount%1?2:0):'the same amount'} grow in {symbol} and SPY? →</a>
    </div>
   </div>
-  <div className="xc-foot">The 30 stocks made up {total.toFixed(2)}% of XLU’s assets. We added the eight smallest stock weights before rounding. Weights change over time. <a data-tni-source="" href={profile.holdings}>State Street · {date(profile.holdDate)}</a></div>
-  {!plain&&amount&&<ChartTools symbol="XLU" plot={plot} rows={rows} file="stock-weights" title="What does XLU own?" note={usd(amount,amount%1?2:0)+' in XLU · '+date(profile.holdDate)} source="State Street · Fund weights"><a href="#xlu-fundamentals">Compare valuation and earnings →</a></ChartTools>}
+  <div className="xc-foot">The {stocks.length} stocks made up {total.toFixed(2)}% of {symbol}’s assets. {xlc?'The blue tiles show Alphabet’s two share classes. The Top 2, 5 and 10 views combine share classes by company.':'We added the eight smallest stock weights before rounding.'} Weights change over time. <a data-tni-source="" href={profile.holdings}>State Street · {date(profile.holdDate)}</a></div>
+  {!plain&&amount&&<ChartTools symbol={symbol} plot={plot} rows={rows} file="stock-weights" title={'What does '+symbol+' own?'} note={usd(amount,amount%1?2:0)+' in '+symbol+' · '+date(profile.holdDate)} source="State Street · Fund weights"><a href={'#'+key+'-fundamentals'}>Compare valuation and earnings →</a></ChartTools>}
  </>
 }
 
@@ -99,18 +106,18 @@ export function Exposure({data,plain=false,edit={amount:10000}}){
  const utilities=symbol==='XLU'
  const issuers=companies(stocks)
  const {amount}=edit
- const [mode,select]=useState(utilities?0:2),[hover,focus]=useState(null)
+ const [mode,select]=useState(0),[hover,focus]=useState(null)
  const limit=mode||2
  const plot=useRef(null)
  const {groups,total,groupAt}=holdingGroups(issuers,limit)
  const selected=groups[hover],weight=selected?.weight??total
  const net=groups.reduce((n,g)=>n+g.weight,0)
  const dollars=w=>amount?usd(amount*w/100,amount<=10000?2:0):'—'
- const title=!mode?'How much goes to NextEra?':limit===2?(utilities?'Two utilities make up a fifth of XLU':'Two companies. Nearly half of XLC.'):'The top '+limit+' companies in '+symbol
+ const title=!mode?(utilities?'How much goes to NextEra?':'How much of XLC goes to Meta and Alphabet?'):limit===2?(utilities?'Two utilities make up a fifth of XLU':'Two companies. Nearly half of XLC.'):'The top '+limit+' companies in '+symbol
  const rows=[['Company','Tickers','Weight %','Exposure USD','As of'],...groups.map(g=>[g.name,g.tickers.join(' + '),g.weight.toFixed(6),(amount*g.weight/100).toFixed(2),profile.holdDate])]
- const controls=!plain&&<div className="xc-switch">{(utilities?[0,2,5,10]:[2,5,10]).map(n=><button key={n} type="button" aria-pressed={mode===n} onClick={()=>{select(n);focus(null)}}>{n?'Top '+n:'All 30'}</button>)}</div>
+ const controls=!plain&&<div className="xc-switch">{[0,2,5,10].map(n=><button key={n} type="button" aria-pressed={mode===n} onClick={()=>{select(n);focus(null)}}>{n?'Top '+n:'All '+stocks.length}</button>)}</div>
  let start=0
- return <section className="xc-card" id={plain?(utilities?"xlu-stock-map":undefined):key+"-holdings"} data-no-chart-share="" aria-label={symbol+" company weights"}>
+ return <section className="xc-card" id={plain?key+"-stock-map":key+"-holdings"} data-no-chart-share="" aria-label={symbol+" company weights"}>
   <div className="xc-row"><h2>{title}</h2>{!plain&&<Amount {...edit}/>}</div>
   {!mode?<StockMap {...{data,plot,amount,plain,controls}}/>:<>
   <div className="xc-grid">

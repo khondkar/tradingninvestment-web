@@ -128,66 +128,66 @@ html body main.ix-fund #article[data-sector-study] #xlu-overview .fast-heading h
 #article #xlu-overview .xuf-hits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
 #article #xlu-overview .xuf-hits a{color:#10495a;display:flex;justify-content:space-between;align-items:center;gap:7px;min-height:43px;border-bottom:1px solid #ebf0f3;font-size:15px;font-weight:560;text-decoration:none;line-height:1.35;padding:6px}
 #article #xlu-overview .xuf-hits a:hover,#article #xlu-overview .xuf summary:hover{background:#edf6f4;color:#006453}
-#article #xlu-compare .xup-pairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:4px 0 19px;padding:4px;border-radius:14px;background:#edf2f6}
-#article #xlu-compare .xup-pairs a{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:58px;color:#294761;font-size:16px;font-weight:680;line-height:1.35;text-decoration:none;letter-spacing:-.2px;border-radius:11px;text-align:center}
-#article #xlu-compare .xup-pairs a[aria-current]{box-shadow:0 1px 6px #0b263524;background:white;color:#006755}
-#article #xlu-compare .xup-pairs a:hover{color:#006755}
-#article #xlu-compare .xup-pairs small{font-size:13px;font-weight:500;color:#425f71}
-#article #xlu-compare #xlu-compare-custom[aria-current]{background:#006b5b;color:white}
-#article #xlu-compare #xlu-compare-custom[aria-current] small{color:white}
-#article #xlu-compare .ix-tickers{background:white;border:1px solid #dbe5ec;color:#182f45;border-radius:15px;margin:12px 0 18px;padding:16px;overflow:visible}
-#article #xlu-compare .xup-edit-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px;line-height:1.4;font-size:15px}
-#article #xlu-compare .xup-edit-head strong{white-space:nowrap;color:#006b59;background:#e6f5f2;padding:3px 9px;border-radius:20px;font-size:14px;font-variant-numeric:tabular-nums}
-#article #xlu-compare .ix-token{background:#f3f6f9;border:1px solid #d7e3eb;min-height:44px;border-radius:10px}
-#article #xlu-compare .ix-tickers :is(.ix-field,.ix-add){border-radius:10px;min-height:44px}
-#article #xlu-compare .ix-tickers .ix-add{color:white;background:#006b5b}
-#article #xlu-compare .ix-tickers .ix-status{margin-top:12px;font-size:14px;line-height:1.35}
-#article #xlu-compare .ix-tickers .ix-menu{z-index:18;background:white;max-height:228px}
-#article #xlu-compare .ix-tickers .ix-menu button{min-height:44px}
-#article #xlu-compare .ix-tickers .ix-menu button[aria-selected=true]{background:#e6f5f2}
-#article #xlu-compare .ix-tickers .ix-reset{min-height:44px;padding-inline:8px}
-#article #xlu-compare .ix-tickers .ix-token button{min-height:42px;width:34px}
+#article :is(#xlu-compare,#xlc-compare) .xup-pairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:4px 0 19px;padding:4px;border-radius:14px;background:#edf2f6}
+#article :is(#xlu-compare,#xlc-compare) .xup-pairs a{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:58px;color:#294761;font-size:16px;font-weight:680;line-height:1.35;text-decoration:none;letter-spacing:-.2px;border-radius:11px;text-align:center}
+#article :is(#xlu-compare,#xlc-compare) .xup-pairs a[aria-current]{box-shadow:0 1px 6px #0b263524;background:white;color:#006755}
+#article :is(#xlu-compare,#xlc-compare) .xup-pairs a:hover{color:#006755}
+#article :is(#xlu-compare,#xlc-compare) .xup-pairs small{font-size:13px;font-weight:500;color:#425f71}
+#article :is(#xlu-compare,#xlc-compare) :is(#xlc-compare-custom,#xlu-compare-custom)[aria-current]{background:#006b5b;color:white}
+#article :is(#xlu-compare,#xlc-compare) :is(#xlc-compare-custom,#xlu-compare-custom)[aria-current] small{color:white}
+#article :is(#xlu-compare,#xlc-compare) .ix-tickers{background:white;border:1px solid #dbe5ec;color:#182f45;border-radius:15px;margin:12px 0 18px;padding:16px;overflow:visible}
+#article :is(#xlu-compare,#xlc-compare) .xup-edit-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px;line-height:1.4;font-size:15px}
+#article :is(#xlu-compare,#xlc-compare) .xup-edit-head strong{white-space:nowrap;color:#006b59;background:#e6f5f2;padding:3px 9px;border-radius:20px;font-size:14px;font-variant-numeric:tabular-nums}
+#article :is(#xlu-compare,#xlc-compare) .ix-token{background:#f3f6f9;border:1px solid #d7e3eb;min-height:44px;border-radius:10px}
+#article :is(#xlu-compare,#xlc-compare) .ix-tickers :is(.ix-field,.ix-add){border-radius:10px;min-height:44px}
+#article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-add{color:white;background:#006b5b}
+#article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-status{margin-top:12px;font-size:14px;line-height:1.35}
+#article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-menu{z-index:18;background:white;max-height:228px}
+#article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-menu button{min-height:44px}
+#article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-menu button[aria-selected=true]{background:#e6f5f2}
+#article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-reset{min-height:44px;padding-inline:8px}
+#article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-token button{min-height:42px;width:34px}
 @media(max-width:760px){
- #article #xlu-compare .xup-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
- #article #xlu-compare #xlu-compare-custom{grid-column:1/-1;flex-direction:row;gap:10px;min-height:44px}
- #article #xlu-compare #xlu-compare-custom small{display:inline;font-size:13px}
- #article #xlu-compare .ix-tickers{padding:12px}
- #article #xlu-compare .xup-edit-head{font-size:14px}
- #article #xlu-compare .ix-tickers .ix-search{flex:1 1 100%;max-width:none}
- #article #xlu-compare .ix-tickers .ix-reset{min-height:38px;padding-block:6px}
+ #article :is(#xlu-compare,#xlc-compare) .xup-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #article :is(#xlu-compare,#xlc-compare) :is(#xlc-compare-custom,#xlu-compare-custom){grid-column:1/-1;flex-direction:row;gap:10px;min-height:44px}
+ #article :is(#xlu-compare,#xlc-compare) :is(#xlc-compare-custom,#xlu-compare-custom) small{display:inline;font-size:13px}
+ #article :is(#xlu-compare,#xlc-compare) .ix-tickers{padding:12px}
+ #article :is(#xlu-compare,#xlc-compare) .xup-edit-head{font-size:14px}
+ #article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-search{flex:1 1 100%;max-width:none}
+ #article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-reset{min-height:38px;padding-block:6px}
 }
-#article #xlu-compare .xup-result{padding:8px 0 14px;display:flex;flex-direction:column;gap:8px}
-#article #xlu-compare .xup-result>strong{font-size:clamp(20px,2.4vw,27px);line-height:1.2;letter-spacing:-.03em;font-weight:720;color:#102d42;text-wrap:balance}
-#article #xlu-compare .xup-result>span{display:flex;gap:6px 28px;flex-wrap:wrap;font-size:17px;line-height:1.35;color:#006d5b;font-weight:620;font-variant-numeric:tabular-nums}
-#article #xlu-compare .xup-result>span>span+span{color:#2e5fa4}
-#article #xlu-compare .xup-result small,#article #xlu-compare .xup-note{font-size:14px;color:#425e72}
+#article :is(#xlu-compare,#xlc-compare) .xup-result{padding:8px 0 14px;display:flex;flex-direction:column;gap:8px}
+#article :is(#xlu-compare,#xlc-compare) .xup-result>strong{font-size:clamp(20px,2.4vw,27px);line-height:1.2;letter-spacing:-.03em;font-weight:720;color:#102d42;text-wrap:balance}
+#article :is(#xlu-compare,#xlc-compare) .xup-result>span{display:flex;gap:6px 28px;flex-wrap:wrap;font-size:17px;line-height:1.35;color:#006d5b;font-weight:620;font-variant-numeric:tabular-nums}
+#article :is(#xlu-compare,#xlc-compare) .xup-result>span>span+span{color:#2e5fa4}
+#article :is(#xlu-compare,#xlc-compare) .xup-result small,#article :is(#xlu-compare,#xlc-compare) .xup-note{font-size:14px;color:#425e72}
 @media(max-width:640px){
  #article #xlu-overview .xuf-hits{grid-template-columns:1fr}
  #article #xlu-overview .xuf{gap:6px}
  #article #xlu-overview .xuf summary,#article #xlu-overview .xuf .xuf-shortcut{padding-inline:6px;font-size:14px}
- #article #xlu-compare .xup-pairs{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:0 0 12px}
- #article #xlu-compare .xup-pairs a{font-size:14px;min-height:44px}
- #article #xlu-compare .xup-pairs small{display:none}
- #article #xlu-compare .xup-result>span{font-size:15px;column-gap:16px}
+ #article :is(#xlu-compare,#xlc-compare) .xup-pairs{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:0 0 12px}
+ #article :is(#xlu-compare,#xlc-compare) .xup-pairs a{font-size:14px;min-height:44px}
+ #article :is(#xlu-compare,#xlc-compare) .xup-pairs small{display:none}
+ #article :is(#xlu-compare,#xlc-compare) .xup-result>span{font-size:15px;column-gap:16px}
 }
-#article #xlu-compare .xup-gap{margin:22px 0 15px;padding:18px 0 10px;border-top:1px solid #dce6ec;color:#173149;font-variant-numeric:tabular-nums}
-#article #xlu-compare .xup-gap figcaption{display:grid;gap:6px;font-size:16px;line-height:1.45;color:#263d50}
-#article #xlu-compare .xup-gap figcaption strong{font-size:21px;line-height:1.25;letter-spacing:-.03em;color:#0e2539}
-#article #xlu-compare :is(.xup-readout,.xup-range,.xup-scale){display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px;color:#41586d}
-#article #xlu-compare .xup-readout{margin:14px 0 4px;font-size:16px}
-#article #xlu-compare .xup-range{margin:10px 0 0;color:#233f54}
-#article #xlu-compare .xup-plot{position:relative;margin:0 5px;height:124px}
-#article #xlu-compare .xup-plot svg{display:block;width:100%;height:100%}
-#article #xlu-compare .xup-plot i{position:absolute;top:0;bottom:0;width:1px;background:#8096a7}
-#article #xlu-compare .xup-plot b{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;border:2px solid white;border-radius:50%;box-sizing:content-box}
-#article #xlu-compare .xup-plot input{position:absolute;inset:0;min-width:0;width:100%;height:100%;margin:0;opacity:0;cursor:crosshair;touch-action:pan-y}
-#article #xlu-compare .xup-plot:focus-within{outline:2px solid #2f64af;outline-offset:3px}
+#article :is(#xlu-compare,#xlc-compare) .xup-gap{margin:22px 0 15px;padding:18px 0 10px;border-top:1px solid #dce6ec;color:#173149;font-variant-numeric:tabular-nums}
+#article :is(#xlu-compare,#xlc-compare) .xup-gap figcaption{display:grid;gap:6px;font-size:16px;line-height:1.45;color:#263d50}
+#article :is(#xlu-compare,#xlc-compare) .xup-gap figcaption strong{font-size:21px;line-height:1.25;letter-spacing:-.03em;color:#0e2539}
+#article :is(#xlu-compare,#xlc-compare) :is(.xup-readout,.xup-range,.xup-scale){display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px;color:#41586d}
+#article :is(#xlu-compare,#xlc-compare) .xup-readout{margin:14px 0 4px;font-size:16px}
+#article :is(#xlu-compare,#xlc-compare) .xup-range{margin:10px 0 0;color:#233f54}
+#article :is(#xlu-compare,#xlc-compare) .xup-plot{position:relative;margin:0 5px;height:124px}
+#article :is(#xlu-compare,#xlc-compare) .xup-plot svg{display:block;width:100%;height:100%}
+#article :is(#xlu-compare,#xlc-compare) .xup-plot i{position:absolute;top:0;bottom:0;width:1px;background:#8096a7}
+#article :is(#xlu-compare,#xlc-compare) .xup-plot b{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;border:2px solid white;border-radius:50%;box-sizing:content-box}
+#article :is(#xlu-compare,#xlc-compare) .xup-plot input{position:absolute;inset:0;min-width:0;width:100%;height:100%;margin:0;opacity:0;cursor:crosshair;touch-action:pan-y}
+#article :is(#xlu-compare,#xlc-compare) .xup-plot:focus-within{outline:2px solid #2f64af;outline-offset:3px}
 @media(max-width:640px){
- #article #xlu-compare .xup-scale{gap:3px;font-size:12px}
- #article #xlu-compare .xup-range{font-size:13px}
+ #article :is(#xlu-compare,#xlc-compare) .xup-scale{gap:3px;font-size:12px}
+ #article :is(#xlu-compare,#xlc-compare) .xup-range{font-size:13px}
 }
 @media print{#article #xlu-overview .xuf{display:none}}
-#article[data-fund-symbol=XLU] :is(#xlu-peer-study,#xlu-peer-years,#xlu-peer-risk,#xlu-peer-method,#xlu-compare-custom){scroll-margin-top:130px}
+#article[data-fund-symbol=XLU] :is(#xlu-peer-study,#xlu-peer-years,#xlu-peer-risk,#xlu-peer-method,:is(#xlc-compare-custom,#xlu-compare-custom)){scroll-margin-top:130px}
 #article[data-fund-symbol=XLU] .xup-evidence{margin:36px 0;padding:24px 0 10px;border-block:1px solid #dce6ec;background:white}
 #article[data-fund-symbol=XLU] .xup-evidence h3{font-size:clamp(22px,3vw,29px);line-height:1.22;margin:0 0 14px;color:#112d42;letter-spacing:-.025em}
 #article[data-fund-symbol=XLU] .xup-evidence h4{font-size:20px;margin:26px 0 10px;line-height:1.3;color:#112d42;letter-spacing:-.02em}
@@ -197,19 +197,19 @@ html body main.ix-fund #article[data-sector-study] #xlu-overview .fast-heading h
 #article[data-fund-symbol=XLU] .xup-evidence li{margin:8px 0;line-height:1.55}
 #article[data-fund-symbol=XLU] .xup-evidence .xup-cite{font-size:15px;line-height:1.5;color:#405970}
 @media(max-width:640px){
- #article #xlu-compare .ix-tickers{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head head" "chips chips" "status reset"}
- #article #xlu-compare .ix-tickers .xup-edit-head{grid-area:head}
- #article #xlu-compare .ix-tickers .ix-line{display:contents}
- #article #xlu-compare .ix-tickers .ix-chips{grid-area:chips}
- #article #xlu-compare .ix-tickers:has(.ix-search){grid-template-areas:"head head" "chips chips" "search search" "status reset"}
- #article #xlu-compare .ix-tickers .ix-search{grid-area:search;margin-top:10px}
- #article #xlu-compare .ix-tickers .ix-reset{grid-area:reset;align-self:center;margin-top:6px}
- #article #xlu-compare .ix-tickers .ix-status{grid-area:status;font-size:13px;margin:8px 0 0;align-self:center}
- #article #xlu-compare .ix-tickers :is(.ix-import,.ix-error){grid-column:1/-1}
+ #article :is(#xlu-compare,#xlc-compare) .ix-tickers{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head head" "chips chips" "status reset"}
+ #article :is(#xlu-compare,#xlc-compare) .ix-tickers .xup-edit-head{grid-area:head}
+ #article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-line{display:contents}
+ #article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-chips{grid-area:chips}
+ #article :is(#xlu-compare,#xlc-compare) .ix-tickers:has(.ix-search){grid-template-areas:"head head" "chips chips" "search search" "status reset"}
+ #article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-search{grid-area:search;margin-top:10px}
+ #article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-reset{grid-area:reset;align-self:center;margin-top:6px}
+ #article :is(#xlu-compare,#xlc-compare) .ix-tickers .ix-status{grid-area:status;font-size:13px;margin:8px 0 0;align-self:center}
+ #article :is(#xlu-compare,#xlc-compare) .ix-tickers :is(.ix-import,.ix-error){grid-column:1/-1}
  #article[data-fund-symbol=XLU] .xup-evidence .tq-table :is(th,td){white-space:normal;font-size:12px;line-height:1.3;padding:10px 4px}
  #article[data-fund-symbol=XLU] .xup-evidence .tq-table{min-width:0}
  #article[data-fund-symbol=XLU] .xup-evidence ol{padding-left:22px}
 }
-#article #xlu-compare h2.xup-custom-title{font-size:15px;letter-spacing:0;line-height:1.35;margin:10px 0 0;font-weight:600;color:#416077}
-#article #xlu-compare h2.xup-custom-title+.xup-result{padding-top:5px}
-#article #xlu-compare .xup-result small{line-height:1.5}
+#article :is(#xlu-compare,#xlc-compare) h2.xup-custom-title{font-size:15px;letter-spacing:0;line-height:1.35;margin:10px 0 0;font-weight:600;color:#416077}
+#article :is(#xlu-compare,#xlc-compare) h2.xup-custom-title+.xup-result{padding-top:5px}
+#article :is(#xlu-compare,#xlc-compare) .xup-result small{line-height:1.5}

@@ -22,7 +22,7 @@ function gap(v:number,unit:string,places:number){
 
 export default function Fundamentals({symbol,plain=false}:{symbol:SymbolKey,plain?:boolean}){
   const [peer,choose]=useState<SymbolKey>(symbol==='SPY'?'XLE':'SPY')
-  if(symbol==='XLU')return <UtilitiesSnapshot plain={plain}/>
+  if(symbol==='XLU'||symbol==='XLC')return <UtilitiesSnapshot symbol={symbol} plain={plain}/>
   const primary=funds[symbol], secondary=funds[peer]
   const period=formatDate(snapshot.issuerDate), quoteDate=formatDate(snapshot.peObserved)
   const id=symbol.toLowerCase()+'-fundamentals'

@@ -27,7 +27,7 @@ export function joinPrices(calendar,levels,tickers){
 export function createFundList(data){
  const {symbol,peers}=data.profile
  const pair=[symbol,data.profile.benchmark??'SPY'],defaults=['XLC','XLU'].includes(symbol)?[symbol,...peers,pair[1]]:[...pair,...peers]
- const utility=symbol==='XLU'
+ const utility=symbol==='XLU'||symbol==='XLC'
  const levels=new Map(defaults.map(t=>[t,new Map(data[t].map(([day,,p])=>[day,p]))]))
  const calendar=data[symbol].map(r=>r[0])
  const extra=data.peerPrices
@@ -36,8 +36,8 @@ export function createFundList(data){
  }
  const base=[...new Set([...defaults,...levels.keys(),...library])].sort((a,b)=>order(a)-order(b)||a.localeCompare(b))
  const join=tickers=>joinPrices(calendar,levels,tickers)
- const normal=join(extra?['SPY','VOO','IVV','SPYM']:symbol==='XLU'?[symbol,'VPU']:defaults),basic=join(pair)
- const customStart=utility?join(['XLU','VPU','FUTY']):basic
+ const normal=join(extra?['SPY','VOO','IVV','SPYM']:utility?[symbol,peers[0]]:defaults),basic=join(pair)
+ const customStart=utility?join([symbol,...peers]):basic
  const fixed=utility?customStart.tickers.slice(0,2):pair
  return function useFundList(){
   const [standard,setStandard]=useState(null)
@@ -104,7 +104,8 @@ export function FundTickers({list,palette,label,onReset}){
  const [input,write]=useState(''),[error,warn]=useState(''),[open,show]=useState(false),[highlight,point]=useState(-1)
  const id=useId(),field=useRef(null)
  const term=input.trim().toUpperCase()
- const utility=tickers[0]==='XLU'
+ const utility=tickers[0]==='XLU'||tickers[0]==='XLC'
+ const optional=tickers[0]==='XLU'?'FUTY':'FCOM'
  const full=tickers.length>=limit
  const matches=useMemo(()=>available.filter(t=>!tickers.includes(t)&&t.startsWith(term)).sort((a,b)=>Number(b===term)-Number(a===term)),[available,term,tickers])
  const custom=term&&!available.includes(term)&&/^[A-Z0-9][A-Z0-9.-]{0,14}$/.test(term)&&term!=='CASH'
@@ -145,7 +146,7 @@ export function FundTickers({list,palette,label,onReset}){
    <span>{editing?pair.join(' and ')+' stay on the chart.':'Choose Custom to add up to 5 stocks or ETFs to '+pair.join(' and ')+'.'}</span>
   </div>}
   {utility&&editing&&<div className="xup-edit-head">
-   <span>XLU and VPU stay on the chart. {full?'You can change the other three.':tickers.includes('FUTY')?'Replace FUTY or add a stock or ETF.':'Add up to three stocks or ETFs.'}</span>
+   <span>{tickers[0]} and {tickers[1]} stay on the chart. {full?'You can change the other three.':tickers.includes(optional)?'Replace '+optional+' or add a stock or ETF.':'Add up to three stocks or ETFs.'}</span>
    <strong>{tickers.length} of {limit}</strong>
   </div>}
   <div className="ix-line">

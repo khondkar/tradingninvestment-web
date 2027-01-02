@@ -1,4 +1,6 @@
 import {useEffect,useRef,useState,cloneElement} from 'react'
+import PortfolioStories,{StudyLinks} from '../study/PortfolioStories'
+import {portfolioRevision} from '../study/portfolioMeta.mjs'
 import {StudyToolbar,useStudyLocation,useTabPress,useCompact,primary,jump,ResearchApps} from './StudyToolbar'
 export {ToolHeader} from './StudyToolbar'
 import {Growth} from './Growth'
@@ -143,8 +145,8 @@ export default function SpyStudy({data,series,details,price,board,reference,sign
  const fromTab=new URLSearchParams(where==='crisis-test'?location.search:'').get('fromTab')
  const origin=where==='crisis-test'&&Object.hasOwn(byId,fromTab)&&fromTab!=='crisis-test'?byId[fromTab]:null
  const apps=<ResearchApps ticker={data.profile.symbol}/>
- return <main className="tni-annual-page xlf-page dow-board ix-fund sr-page">
-  <div><article id="article" data-spy-study="" className="sr-article" {...tabPress} onClick={e=>{
+ return <main data-tni-revision={portfolioRevision} className="tni-annual-page xlf-page dow-board ix-fund sr-page">
+  <div><article id="article" data-spy-study="" data-tni-research="data" data-tni-calculators="growth tilt stress purchase simulation" className="sr-article" {...tabPress} onClick={e=>{
    const fundLink=e.target.closest('a[data-etf-study]')
    if(fundLink&&primary(e)){
     e.preventDefault()
@@ -157,6 +159,7 @@ export default function SpyStudy({data,series,details,price,board,reference,sign
   }}>
    <StudyToolbar symbol="SPY" title={data.profile.title} active={main?active:where} {...{series,details,compact,where,apps,routes,copyView,copied}}/>
    <ObservationDates data={data}/>
+   <StudyLinks symbol="SPY"/>
    <div id="board">
     <div className="sr-story sr-ui" data-no-chart-share="" hidden={!main}>
      <StudyContext.Provider value={{...shared,stock,openStock,closeStock}}><Exposure stocks={data.stocks} profile={data.profile}/></StudyContext.Provider>
@@ -181,6 +184,7 @@ export default function SpyStudy({data,series,details,price,board,reference,sign
      <div className="sr-advanced" hidden={!tool}><StudyContext.Provider value={shared}>{board&&cloneElement(board,{guidedNext:tool&&where!=='compare'?guide(where):null})}</StudyContext.Provider></div>
      {where==='quote'&&guide('quote')}
     </div>
+    <PortfolioStories symbol="SPY"/>
     {main&&signup}
     <div className="sr-reference">{cloneElement(reference,{afterData:guide('chart-data')})}{guide('return-drawdown-recovery-faq-heading')}{footer}</div>
    </div>

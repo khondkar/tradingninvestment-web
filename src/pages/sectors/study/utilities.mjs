@@ -26,12 +26,19 @@ export function holdingTiles(contrast){
    for(const stock of group){
     const rw=w*stock.weight/weight
     const first=stock===largest,last=small.includes(stock)
-    const size=first?50:Math.floor(Math.min(28,rw*.91/(stock.ticker.length*.74+.2),rh*.48))
+    const size=first?50:Math.floor(Math.min(28,rw*.91/(stock.ticker.length*.74+.2),rh*(contrast.alphabet ? .56 : .48)))
     tiles.push({stock,x:left,y,w:rw,h:rh,size,fill:first?'#007d69':last?'#3c5ec2':'#dce7ee',text:first||last?'white':'#435e73'})
     left+=rw
    }
    y+=rh
   }
+ }
+ // In XLC, place both Alphabet share classes together below Meta.
+ if(contrast.alphabet){
+  const width=470,left=width*sum(ordered.slice(0,3))/total,height=4.68*total
+  stack([[largest],ordered.slice(1,3)],0,0,left,height)
+  stack([[3,6],[6,9],[9,12],[12,15],[15,18],[18,ordered.length]].map(([a,b])=>ordered.slice(a,b)),left,0,width-left,height)
+  return tiles
  }
  const width=470,left=width*sum(ordered.slice(0,6))/total,height=4.68*total
  stack([[largest],ordered.slice(1,3),ordered.slice(3,6)],0,0,left,height)

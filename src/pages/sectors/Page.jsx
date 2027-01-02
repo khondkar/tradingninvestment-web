@@ -1,4 +1,6 @@
 import {utilitiesStudy} from './study/utilities.mjs'
+import PortfolioStories from './study/PortfolioStories'
+import {portfolioRevision} from './study/portfolioMeta.mjs'
 import {RecoveryTable,Income,QuickAnswers,RollingLead,OverviewLink} from './study/Utilities.jsx'
 import Fundamentals from './Fundamentals'
 import makeCompare from './Compare.jsx'
@@ -157,7 +159,7 @@ function Curve({records,keys,labels,loss=false,amount=10000}){
  const paths=useMemo(()=>lines.map(row=>row.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')),[lines,compact])
  return <div className="curve"><div className="readout"><strong>{date(records[idx].date)}</strong>{keys.map((k,i)=><span style={{color:palette[i]}} key={k}>{labels[i]} <b>{label(lines[i][idx])}</b></span>)}</div>
  <svg role="img" aria-label={labels.join(' and ')+(loss?' daily drawdowns':' growth of '+cash(amount,amount%1?2:0))} viewBox={'0 0 '+W+' '+(B+40)} onPointerLeave={e=>{if(e.pointerType==='mouse')pick(null)}} onPointerMove={e=>{let b=e.currentTarget.getBoundingClientRect();pick(Math.round(Math.max(0,Math.min(1,((e.clientX-b.left)/b.width*W-L)/(R-L)))*(records.length-1)))}}>
- {[0,.25,.5,.75,1].map(f=>{let n=min+(max-min)*f;return <g key={f}><text x={L-9} y={y(n)+5} fontSize="15" textAnchor="end" fill="#425969">{!loss&&Math.abs(n)>99999?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:1}).format(n):label(n)}</text><line x1={L} x2={R} y1={y(n)} y2={y(n)} stroke={symbol==='XLU'?'#dfe3e8':'#dfd8c7'}/></g>})}
+ {[0,.25,.5,.75,1].map(f=>{let n=min+(max-min)*f;return <g key={f}><text x={L-9} y={y(n)+5} fontSize="15" textAnchor="end" fill="#425969">{!loss&&Math.abs(n)>99999?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:1}).format(n):label(n)}</text><line x1={L} x2={R} y1={y(n)} y2={y(n)} stroke={guided?'#dfe3e8':'#dfd8c7'}/></g>})}
  {!loss&&<line x1={L} x2={R} y1={y(amount)} y2={y(amount)} stroke="#507281" strokeDasharray="4 5"/>}
  {paths.map((p,i)=><polyline key={keys[i]} points={p} fill="none" stroke={palette[i]} strokeWidth={i===0?2.6:1.75} strokeLinejoin="round"/>)}
  <line x1={x(idx)} x2={x(idx)} y1={18} y2={B} stroke="#67879c" strokeDasharray="2 4"/>
@@ -248,6 +250,7 @@ function Research({plain}){
  <p>With dividends reinvested, $10,000 at the end of {startYear-1} became <strong>{cash(end)} in {symbol}</strong> versus <strong>{cash(spyEnd)} in SPY</strong> at the end of {sorted.at(-1).year}. {!utility&&<>In December {startYear-1} purchasing power, the {symbol} balance was worth {cash(end*cpi[(startYear-1)+'-12']/cpi['2025-12'])}.</>}</p>
  <details><summary>See {windowWins.length===1?'the period':'all '+windowWins.length+' periods'}</summary><div className="tq-content tq-scroll"><table className="tq-table"><caption>Annualized total returns, measured at calendar year-end</caption><thead><tr><th>Years</th><th>{symbol}</th><th>SPY</th><th>Lead</th></tr></thead><tbody>{windowWins.map(([y,a,b])=><tr key={y}><th>{y}–{y+windowYears-1}</th><td>{pct(100*(a**(1/windowYears)-1))}</td><td>{pct(100*(b**(1/windowYears)-1))}</td><td>{fmt(100*(a**(1/windowYears)-b**(1/windowYears)))} pts</td></tr>)}</tbody></table></div></details>
  <p>{windowWins.length>1?'Adjacent periods share '+(windowYears-1)+' years of data. ':'Only one complete ten-year period is available. '}{symbol} returns follow the fund’s actual historical portfolio. Applying the current holdings to earlier years would give a different result.</p>
+ {guided&&<PortfolioStories symbol={symbol}/>}
  {plain&&studyView?.fees}
  <Reference peer={utility?.peer} ChartGuide={studyView?.ChartGuide} {...{plain,methods,real,stocks,rows,data,date,compare:chartCompare,mc,checkpoints,sample}}/>
  <h2 id={dashboard?slug+"-faq-heading":undefined}>{symbol} questions and data</h2>
@@ -286,7 +289,7 @@ function Board(){
 // Share the actual chart components with the three interactive iframe routes.
 function embed(id){
  const chart=embedChart(id)
- return symbol==='XLU'?<div className="xu-embed">{chart}</div>:chart
+ return guided?<div className="xu-embed">{chart}</div>:chart
 }
 
 function embedChart(id){
@@ -315,8 +318,8 @@ function Page(){
  // The initial render keeps the tables, chart images and anchors available without JavaScript.
  const [plain,setPlain]=useState(true)
  useEffect(()=>setPlain(false),[])
- return <main data-tni-revision={symbol==='XLU'?publication.publishedAt:undefined} className={dashboard?"tni-annual-page xlf-page dow-board ix-fund":"tni-annual-page xlf-page"}>
-  <div><article id="article" {...(guided?{'data-tni-research':'data','data-tni-calculators':'growth exposure fees investment recovery backtest optimizer simulation'}:{})} data-fund-symbol={symbol} data-sector-study={dashboard?"":undefined}>
+ return <main data-tni-revision={guided?portfolioRevision:undefined} className={dashboard?"tni-annual-page xlf-page dow-board ix-fund":"tni-annual-page xlf-page"}>
+  <div><article id="article" {...(guided?{'data-tni-research':'data','data-tni-calculators':'growth exposure fees investment recovery backtest optimizer simulation tilt stress'}:{})} data-fund-symbol={symbol} data-sector-study={dashboard?"":undefined}>
    {studyView?<studyView.Header plain={plain}><Intro/></studyView.Header>:<section style={{marginBottom:30}}>
     <h1 className="tni-sp500-research-title">{title}</h1>
     <div className="xlf-dates">Research updated <time dateTime="2026-12-23">Dec 23, 2026</time> · Prices and holdings through <time dateTime={through}>{date(through)}</time></div>
