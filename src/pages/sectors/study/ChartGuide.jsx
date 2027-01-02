@@ -81,10 +81,10 @@ export function createChartGuide({data,summary,points,spyPoints,date,fmt,cash}){
    </section>
    <section id={investment.id}>
     <h3>{investment.title}</h3>
-    <p>The default example invests $10,000 in each fund at the {date(total.begin)} close and measures the results on {date(total.through)}. Reinvestment changed the ending {symbol} balance by <strong>{cash(total.balance-results[0].balance)}</strong> compared with the original shares alone.</p>
+    <p>The default example invests $10,000 in each fund at the {date(total.begin)} close and measures the results on {date(total.through)}. Reinvestment changed the ending {symbol} balance by <strong>{cash(total.balance-results[0].balance,symbol==='XLU'?2:0)}</strong> compared with the original shares alone.{symbol==='XLU'&&' The difference uses the unrounded balances.'}</p>
     <Snapshot caption={'Value of $10,000 over '+total.years+' full years'} labels={['Measure',symbol,'SPY']}
      rows={['Price only','Reinvested','Real total'].flatMap((label,i)=>[
-      [label,cash(results[i].balance),cash(benchmark[i].balance)],
+      [label,cash(results[i].balance,symbol==='XLU'?2:0),cash(benchmark[i].balance,symbol==='XLU'?2:0)],
       [label+' per year',pct(results[i].annual),pct(benchmark[i].annual)]
      ])}/>
     <p>Real total shows what the reinvested balance could buy in December {summary.start-1} dollars. It uses the US Consumer Price Index for All Urban Consumers (CPI-U). Annualized return is the constant yearly growth rate that connects the starting and ending values. The example assumes no deposits, withdrawals, personal taxes or trading costs.</p>
@@ -101,4 +101,3 @@ export function createChartGuide({data,summary,points,spyPoints,date,fmt,cash}){
   </details>
  }
 }
-

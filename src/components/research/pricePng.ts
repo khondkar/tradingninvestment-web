@@ -19,6 +19,8 @@ export async function pricePng({symbol,points,line,min,max}:PricePng,slug:string
   if(points.length<2||!line||!Number.isFinite(min)||!Number.isFinite(max)||min<=0||max<min)
     throw Error('Invalid closing prices')
   const [first,start]=points[0],[last,close]=points.at(-1)!
+  const neutral=symbol==='XLU'
+  const paper=neutral?'#ffffff':'#fbf6eb'
   const change=100*(close/start-1)
   const color=change<0?'#b33840':'#007561'
   const canvas=document.createElement('canvas')
@@ -35,10 +37,10 @@ export async function pricePng({symbol,points,line,min,max}:PricePng,slug:string
     ctx.fillText(label,x,y)
   }
   const rule=(y:number,x=48,width=1104)=>{
-    ctx.fillStyle='#d9d6c9'
+    ctx.fillStyle=neutral?'#dfe3e8':'#d9d6c9'
     ctx.fillRect(x,y,width,1.5)
   }
-  ctx.fillStyle='#fbf6eb'
+  ctx.fillStyle=paper
   ctx.fillRect(0,0,1200,675)
   text(symbol+'  /  '+(studyFor(symbol)?.sector??'ETF').toUpperCase(),48,44,20,green,700)
   ctx.drawImage(await tniChartLogo(),889,23,42,42)
@@ -87,7 +89,7 @@ export async function pricePng({symbol,points,line,min,max}:PricePng,slug:string
     ctx.arc(p.x,p.y,p===ending?8:6,0,2*Math.PI)
     ctx.fillStyle=color
     ctx.fill()
-    ctx.strokeStyle='#fbf6eb'
+    ctx.strokeStyle=paper
     ctx.stroke()
   }
   const middle=Math.round((points.length-1)/2)

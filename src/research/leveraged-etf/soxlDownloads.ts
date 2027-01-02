@@ -48,7 +48,8 @@ export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport, 
     ctx.font = weight + ' ' + size + 'px Arial, sans-serif'
     ctx.fillText(value, x, y, max)
   }
-  box(0,0,width,ctx.canvas.height,page.endsWith('-stock-price-return-holdings-and-backtests')?'#fbf6ea':'#ffffff')
+  const warmPaper=page.endsWith('-stock-price-return-holdings-and-backtests') && page!=='xlu-stock-price-return-holdings-and-backtests'
+  box(0,0,width,ctx.canvas.height,warmPaper?'#fbf6ea':'#ffffff')
   if(!market)box(0,0,width,9,'#16796a')
   text(report.title,margin,66,46,700,ink,'left',inner-(logo?380:215))
   text(report.subtitle,margin,123,26,400,muted,'left',inner-(logo?380:180))
@@ -102,7 +103,7 @@ export function drawReport(ctx: CanvasRenderingContext2D, report: ExportReport, 
   const limit = bars && Math.max(0.001,...bars.values.map(Math.abs))
   table.forEach((row,i) => {
     const top = tableTop + i*rowHeight
-    box(margin,top,inner,rowHeight,i===0 ? ink : page.endsWith('-stock-price-return-holdings-and-backtests') ? (i%2 ? '#f2ebdc' : '#fbf6ea') : i%2 ? '#f0f5fa' : '#ffffff')
+    box(margin,top,inner,rowHeight,i===0 ? ink : warmPaper ? (i%2 ? '#f2ebdc' : '#fbf6ea') : i%2 ? '#f0f5fa' : '#ffffff')
     let start = margin
     row.forEach((cell,j) => {
       const w = inner*widths[j]

@@ -230,12 +230,16 @@ for (const { symbol, path: route } of sectorPublications) {
   const f = snapshot.funds[symbol]
   const key = symbol.toLowerCase()
   researchDetails.set(route, [
-    ...(symbol==='XLC'?[
-      'XLC ETF holdings, annual returns from 2019, fund expenses and recovery dates (JSON) '+siteOrigin+communication.reportPath,
-      'Annual price, total and real returns with individual data dates (CSV) '+siteOrigin+communication.annualPath,
-      'XLC vs VOX, FCOM and SPY '+siteOrigin+route+'#xlc-compare',
-      'Company exposure at $25,000 '+siteOrigin+route+'?amount=25000#xlc-holdings',
-      ...communication.xlcExamples(sectorFile('xlc.json'),sectorFile('indexdata/years/xlc.json'),sectorFile('entries/xlc.json').charts)
+    ...(symbol==='XLU'?[
+      'Income from 100 XLU shares in 2026, before tax '+siteOrigin+route+'#xlu-income',
+      'XLU recovery dates with reinvestment, cash saved and price alone '+siteOrigin+route+'#xlu-three-paths',
+    ]:[]),
+    ...(['XLC','XLU'].includes(symbol)?[
+      symbol+' ETF holdings, annual returns from '+(symbol==='XLU'?1999:2019)+', fund expenses and recovery dates (JSON) '+siteOrigin+communication.sectorPaths(key).reportPath,
+      'Annual price, total and real returns with individual data dates (CSV) '+siteOrigin+communication.sectorPaths(key).annualPath,
+      (symbol==='XLU'?'XLU vs VPU, FUTY and SPY ':'XLC vs VOX, FCOM and SPY ')+siteOrigin+route+'#'+key+'-compare',
+      'Company exposure at $25,000 '+siteOrigin+route+'?amount=25000#'+key+'-holdings',
+      ...communication.sectorExamples(sectorFile(key+'.json'),sectorFile('indexdata/years/'+key+'.json'),sectorFile('entries/'+key+'.json').charts)
         .map(file=>'Calculator inputs and results ('+file.as_of+') '+siteOrigin+file.path),
     ]:[]),
     'Fundamentals: ' + siteOrigin + route + '#' + key + '-fundamentals',

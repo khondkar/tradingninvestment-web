@@ -9,6 +9,9 @@ export type HomepagePlacement = 'none' | 'regular' | 'featured'
 export type PublicationOptions = { homepagePlacement?: HomepagePlacement; image?: string; socialImage?: string; socialImageAlt?: string }
 export const publicationSettings = {
   ...Object.fromEntries([...sectors.map(f=>({...f,...f.card})),...dowCards,spacex].map(f=>[f.path,{homepagePlacement:'regular',image:f.image,socialImageAlt:f.imageAlt}])),
+  ...Object.fromEntries(sectors.flatMap(f=>f.researchCard && f.card ? [[f.path,{
+    homepagePlacement:'regular',image:f.researchCard.image,socialImage:f.card.image,socialImageAlt:f.card.imageAlt
+  }]] : [])),
   ...settings,
 } as Record<string, PublicationOptions>
 export const publicationImages = generatedImages as Record<string, string>
@@ -22,6 +25,7 @@ export const getPublicationImage = (path: string, slug: string, source?: string)
 // A study can use different artwork in a listing and in a social preview.
 // Match the displayed asset before using a description from another context.
 const imageDescriptions: Record<string, string> = {
+  ...Object.fromEntries(sectors.flatMap(f=>f.researchCard ? [[f.researchCard.image,f.researchCard.imageAlt]] : [])),
   [nasdaqOpenPublication.image]: chartAlt,
   [paydayPublication.image]: paydaySocial.imageAlt,
   '/images/research/tni-iphone-launch-stock-performance.webp':

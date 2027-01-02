@@ -1,0 +1,78 @@
+/* The utility study keeps a single, unobstructed navigation row. */
+#article[data-fund-symbol=XLU] #xlu-overview{padding-top:0}
+html body main.ix-fund #article[data-fund-symbol=XLU][data-sector-study] #xlu-overview .fast-heading h1.tni-sp500-research-title{
+  font-size:clamp(32px,4.2vw,46px)!important;letter-spacing:-.048em!important;line-height:1.12!important
+}
+#article[data-fund-symbol=XLU] #xlu-overview .xu-name{margin-bottom:15px;align-items:center}
+#article[data-fund-symbol=XLU] #xlu-overview .xu-price{font-size:14px;line-height:1.4;font-weight:500;color:#476074;letter-spacing:0;text-transform:none;text-align:right}
+#article[data-fund-symbol=XLU] #xlu-overview .xu-price strong{font-size:16px;color:var(--xu-ink)}
+#article[data-fund-symbol=XLU] #xlu-overview .xu-edition{display:flex;align-items:center;justify-content:flex-start;gap:10px 16px;margin:13px 0 18px!important;padding:0;border:0;font-size:14px;color:#44586d}
+#article[data-fund-symbol=XLU] #xlu-overview .xu-edition details{background:none;position:static;display:block;margin:0;padding:0;border:0;max-width:100%;min-width:0}
+#article[data-fund-symbol=XLU] #xlu-overview .xu-edition summary{display:flex;align-items:center;gap:8px;color:#006858;list-style:none;padding:0;margin:0;font-size:14px;line-height:1.45;font-weight:650;cursor:pointer}
+#article[data-fund-symbol=XLU] #xlu-overview .xu-edition summary::-webkit-details-marker{display:none}
+#article[data-fund-symbol=XLU] #xlu-overview .xu-edition details summary:after{content:'';display:inline-block;height:6px;width:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.6px 1.6px 0;margin-top:-4px}
+#article[data-fund-symbol=XLU] #xlu-overview .xu-edition details[open] summary:after{transform:rotate(225deg);margin-top:4px}
+#article[data-fund-symbol=XLU] #xlu-overview .xu-edition summary span{color:#425768;font-weight:500}
+#article[data-fund-symbol=XLU] #xlu-overview .xu-edition details[open]{order:4;flex-basis:100%;background:#f6f7f9;border-radius:12px;padding:15px;box-sizing:border-box}
+#article[data-fund-symbol=XLU] #xlu-overview .sf-facts-body{position:static;width:auto;max-width:100%;background:none;text-align:left;border:none;box-shadow:none;padding:15px 0 0}
+#article[data-fund-symbol=XLU] .xu-cutoffs dl{margin:12px 0}
+#article[data-fund-symbol=XLU] .xu-cutoffs dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--tni-rule)}
+#article[data-fund-symbol=XLU] .xu-cutoffs dd{margin:0;white-space:nowrap;color:var(--xu-ink);font-weight:650}
+#article[data-fund-symbol=XLU] #xlu-overview .xu-opening p{margin:0!important;max-width:825px;font-size:clamp(17px,1.8vw,21px)!important;line-height:1.45!important;text-wrap:pretty}
+html body main.ix-fund #article[data-sector-study][data-fund-symbol=XLU] #board .tq-board .nm-tools{
+ background:white;box-shadow:none;padding:0;margin:0 0 14px;border:0;border-bottom:1px solid #dfe3e8;border-radius:0;top:var(--tq-top,0px)
+}
+html body main.ix-fund #article[data-sector-study][data-fund-symbol=XLU] #board .tq-board .nm-tools .qn-strip{
+ display:flex;flex-wrap:nowrap;justify-content:space-between;gap:4px;align-items:center
+}
+html body main.ix-fund #article[data-sector-study][data-fund-symbol=XLU] #board .tq-board .nm-tools .qn-strip :is(a,button){
+ flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-size:clamp(14px,1.46vw,16px);letter-spacing:-.025em;min-height:48px;background:transparent;color:#385168;gap:4px;border-radius:0;padding:0 4px;font-weight:600;border:0;border-bottom:3px solid transparent
+}
+html body main.ix-fund #article[data-sector-study][data-fund-symbol=XLU] #board .tq-board .nm-tools .qn-strip :is(.nm-glyph,.tn-hint){display:none}
+html body main.ix-fund #article[data-sector-study][data-fund-symbol=XLU] #board .tq-board .nm-tools .qn-strip :is(a[aria-current],a:hover,.xu-home){color:#006d60}
+html body main.ix-fund #article[data-sector-study][data-fund-symbol=XLU] #board .tq-board .nm-tools .qn-strip a[aria-current]{border-bottom-color:#007563;font-weight:700}
+html body main.ix-fund #article[data-sector-study][data-fund-symbol=XLU] #board .tq-board .nm-tools .qn-strip .qn-more{background:#eef4f5;color:#00574d;border-radius:9px;padding:0 12px;border:0;min-height:38px}
+html body main.ix-fund #article[data-sector-study][data-fund-symbol=XLU] #board .tq-board .nm-tools .qn-strip .qn-more:is(.qn-in-more,[aria-expanded=true]){background:#006b5c;color:white}
+#article[data-fund-symbol=XLU] #board .xu-workhead:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-6px 0 12px;font-size:14px;color:#47607b}
+#article[data-fund-symbol=XLU] #board .xu-workhead a{display:flex;align-items:center;min-height:40px;font-weight:660;color:#006556;text-decoration:none}
+#article[data-fund-symbol=XLU] #board .xu-next{display:block;padding:28px 0 16px;margin:12px 0}
+#article[data-fund-symbol=XLU] #board .xu-next h2{font-size:clamp(23px,2.5vw,29px);letter-spacing:-.035em;margin:0 0 12px}
+#article[data-fund-symbol=XLU] #board .xu-next a{display:flex;align-items:center;gap:18px;justify-content:space-between;min-height:48px;padding:6px 2px;text-decoration:none;color:#005f54;font-size:17px;line-height:1.35;font-weight:580;border-top:1px solid var(--tni-rule)}
+#article[data-fund-symbol=XLU] #board .xu-next a:hover{text-decoration:underline}
+#article[data-fund-symbol=XLU] #board .xu-next a span{font-size:21px}
+#article[data-fund-symbol=XLU] #board :is(.xu-study,#xlu-growth,#xlu-annual-table,#xlu-recovery-study){scroll-margin-top:calc(var(--tq-top,0px) + 76px)}
+#article[data-fund-symbol=XLU] #board .xc-row h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.038em}
+@media(max-width:760px){
+ #article[data-fund-symbol=XLU] #xlu-overview .xu-edition{gap:7px 15px;font-size:13px;margin:13px 0!important}
+ #article[data-fund-symbol=XLU] #xlu-overview .xu-edition time{padding:0 0 0 12px;border-right:0}
+ #article[data-fund-symbol=XLU] #xlu-overview .xu-name>span:first-child{font-size:12px;letter-spacing:1px}
+ #article[data-fund-symbol=XLU] #xlu-overview .xu-edition .sf-facts summary>span{display:none}
+ #article[data-fund-symbol=XLU] #xlu-overview .xu-price{font-size:12px}
+ #article[data-fund-symbol=XLU] #xlu-overview .xu-price strong{font-size:14px}
+ #article[data-fund-symbol=XLU] #xlu-overview .xu-name>span:after{content:none}
+ html body main.ix-fund #article[data-sector-study][data-fund-symbol=XLU] #board .tq-board .nm-tools .qn-strip :is(a,button){font-size:clamp(13px,3.65vw,16px);padding:0 1px;gap:3px;min-height:48px}
+ html body main.ix-fund #article[data-sector-study][data-fund-symbol=XLU] #board .tq-board .nm-tools .qn-strip .qn-more{padding:0 7px;gap:3px}
+ html body main.ix-fund #article[data-sector-study][data-fund-symbol=XLU] #board .tq-board .nm-tools .qn-strip .xu-home span{display:none}
+ html body main.ix-fund #article[data-sector-study][data-fund-symbol=XLU] #board .tq-board .nm-tools .qn-strip .xu-home{min-width:30px}
+ #article[data-fund-symbol=XLU] #board .xu-next a{font-size:16px}
+}
+@media(max-width:360px){
+ #article[data-fund-symbol=XLU] #xlu-overview .xu-name>span:first-child{font-size:10px;letter-spacing:.15px}
+ #article[data-fund-symbol=XLU] #xlu-overview .xu-edition time{font-size:12px;padding-left:8px}
+}
+html body main.ix-fund #article[data-sector-study][data-fund-symbol=XLU] #board .tq-board .nm-tools .qn-strip a[aria-current]{
+ background:#fff!important;color:#006656!important;border-bottom:3px solid #007360!important;box-shadow:none!important
+}
+#article[data-fund-symbol=XLU] #xlu-overview .xu-edition summary b{white-space:nowrap}
+#article[data-fund-symbol=XLU] .xu-edition details[open] .sf-facts-body{display:block}
+#article[data-fund-symbol=XLU] #board .xu-home span{font-size:14px}
+#article[data-fund-symbol=XLU] #board .xu-workhead .xu-annual{color:#006858;font-weight:600}
+@media(max-width:760px){
+ html body main.ix-fund #article[data-fund-symbol=XLU] #xlu-overview .xu-edition .sf-facts summary>span{display:none!important}
+ html body main.ix-fund #article[data-fund-symbol=XLU] #xlu-overview .xu-edition details summary{padding:4px 0!important;min-width:0!important;width:auto!important;display:flex!important;gap:7px!important}
+ html body main.ix-fund #article[data-fund-symbol=XLU] #xlu-overview .xu-edition details{width:auto!important;min-width:0!important}
+ #article[data-fund-symbol=XLU] #xlu-overview .xu-edition{row-gap:6px!important}
+}
+@media(max-width:360px){
+ html body main.ix-fund #article[data-fund-symbol=XLU][data-sector-study] #xlu-overview .fast-heading h1.tni-sp500-research-title{font-size:27px!important}
+}

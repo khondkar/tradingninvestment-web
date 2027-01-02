@@ -26,7 +26,8 @@ export function joinPrices(calendar,levels,tickers){
 // Keep the article's own prices, and load only the individual histories readers add.
 export function createFundList(data){
  const {symbol,peers}=data.profile
- const pair=[symbol,data.profile.benchmark??'SPY'],defaults=symbol==='XLC'?[symbol,...peers,pair[1]]:[...pair,...peers]
+ const pair=[symbol,data.profile.benchmark??'SPY'],defaults=['XLC','XLU'].includes(symbol)?[symbol,...peers,pair[1]]:[...pair,...peers]
+ const utility=symbol==='XLU'
  const levels=new Map(defaults.map(t=>[t,new Map(data[t].map(([day,,p])=>[day,p]))]))
  const calendar=data[symbol].map(r=>r[0])
  const extra=data.peerPrices
@@ -35,19 +36,21 @@ export function createFundList(data){
  }
  const base=[...new Set([...defaults,...levels.keys(),...library])].sort((a,b)=>order(a)-order(b)||a.localeCompare(b))
  const join=tickers=>joinPrices(calendar,levels,tickers)
- const normal=join(extra?['SPY','VOO','IVV','SPYM']:defaults),basic=join(pair)
+ const normal=join(extra?['SPY','VOO','IVV','SPYM']:symbol==='XLU'?[symbol,'VPU']:defaults),basic=join(pair)
+ const customStart=utility?join(['XLU','VPU','FUTY']):basic
+ const fixed=utility?customStart.tickers.slice(0,2):pair
  return function useFundList(){
   const [standard,setStandard]=useState(null)
   const [custom,setCustom]=useState(null)
   const [editing,setEditing]=useState(false)
-  const selection=editing?(custom||basic):standard
-  const limit=editing?pair.length+extraLimit:5
+  const selection=editing?(custom||customStart):standard
+  const limit=editing&&!utility?pair.length+extraLimit:5
   const [available,setAvailable]=useState(base)
   const [pending,setPending]=useState('')
   const loading=useRef(false)
-  async function change(next,file){
+  async function change(next,file,selectPair=false){
    if(loading.current)return false
-   if(next.length>limit||next[0]!==symbol||(editing&&next[1]!==pair[1])||new Set(next).size!==next.length)throw Error('Choose different tickers within the comparison limit.')
+   if(next.length>limit||next[0]!==symbol||(editing&&!selectPair&&next[1]!==fixed[1])||new Set(next).size!==next.length)throw Error('Choose different tickers within the comparison limit.')
    loading.current=true
    try{
     const target=next.find(t=>!levels.has(t))
@@ -73,7 +76,8 @@ export function createFundList(data){
     }
     const set=join(next)
     if(file)setAvailable(old=>[...old,target])
-    if(editing)setCustom(set)
+    if(selectPair){setEditing(false);setStandard(set)}
+    else if(editing)setCustom(set)
     else setStandard(set)
     return true
    }catch(e){
@@ -81,7 +85,11 @@ export function createFundList(data){
     throw e
    }finally{setPending('');loading.current=false}
   }
-  const reset=()=>{setCustom(null);setStandard(null);setEditing(false)}
+  const reset=()=>{
+   if(utility&&editing){setCustom(null);return}
+   if(!utility)setCustom(null)
+   setStandard(null);setEditing(false)
+  }
   function applyGroup(keys){
    if(loading.current||keys[0]!==symbol||keys.length>5||!keys.every(t=>levels.has(t)))return
    setStandard(join(keys));setEditing(false)
@@ -96,6 +104,7 @@ export function FundTickers({list,palette,label,onReset}){
  const [input,write]=useState(''),[error,warn]=useState(''),[open,show]=useState(false),[highlight,point]=useState(-1)
  const id=useId(),field=useRef(null)
  const term=input.trim().toUpperCase()
+ const utility=tickers[0]==='XLU'
  const full=tickers.length>=limit
  const matches=useMemo(()=>available.filter(t=>!tickers.includes(t)&&t.startsWith(term)).sort((a,b)=>Number(b===term)-Number(a===term)),[available,term,tickers])
  const custom=term&&!available.includes(term)&&/^[A-Z0-9][A-Z0-9.-]{0,14}$/.test(term)&&term!=='CASH'
@@ -125,7 +134,7 @@ export function FundTickers({list,palette,label,onReset}){
   }
  }
  return <div className="ix-tickers" role="group" aria-label={label+' tickers'}>
-  {label==='Compare'&&<div className="ix-mode">
+  {label==='Compare'&&!utility&&<div className="ix-mode">
    <div role="group" aria-label="Comparison mode">
     <button type="button" aria-pressed={!editing} disabled={!!pending} onClick={()=>{clear();setEditing(false)}}>Standard</button>
     <button type="button" aria-pressed={editing} disabled={!!pending} onClick={()=>{clear();setEditing(true)}}>
@@ -134,6 +143,10 @@ export function FundTickers({list,palette,label,onReset}){
     </button>
    </div>
    <span>{editing?pair.join(' and ')+' stay on the chart.':'Choose Custom to add up to 5 stocks or ETFs to '+pair.join(' and ')+'.'}</span>
+  </div>}
+  {utility&&editing&&<div className="xup-edit-head">
+   <span>XLU and VPU stay on the chart. {full?'You can change the other three.':tickers.includes('FUTY')?'Replace FUTY or add a stock or ETF.':'Add up to three stocks or ETFs.'}</span>
+   <strong>{tickers.length} of {limit}</strong>
   </div>}
   <div className="ix-line">
    <div className="ix-chips">
@@ -158,7 +171,7 @@ export function FundTickers({list,palette,label,onReset}){
    </div>}
    <button type="button" className="ix-reset" disabled={!!pending} onClick={()=>{reset();clear();onReset?.()}}>Reset</button>
   </div>
-  <div className="ix-status" role="status">{pending?'Loading '+pending+'…':(editing?(tickers.length-2)+' of '+extraLimit+' added':tickers.length+' of '+limit+' tickers')+(full?' · Replace or remove a ticker to add another.':' · Shared across Compare and Risk')}
+  <div className="ix-status" role="status">{pending?'Loading '+pending+'…':utility&&editing?(full?'Five tickers selected. Remove or replace one to change the lineup.':(tickers.length-2)+' of 3 editable tickers selected · Shared with Risk'):(editing?(tickers.length-2)+' of '+extraLimit+' added':tickers.length+' of '+limit+' tickers')+(full?' · Replace or remove a ticker to add another.':' · Shared across Compare and Risk')}
    {rows.at(-1).date!==last&&<> · Latest shared close {date(rows.at(-1).date)}</>}
   </div>
   {tickers[0]==="SPY"&&label!=="Compare"&&<EtfStudies tickers={tickers}/>}{!full&&custom&&!matches.length&&<div className="ix-import">{term} isn’t in the library. Add a CSV with the header <b>Date,{term}</b> and daily adjusted closes. Your file stays in this tab.

@@ -24,7 +24,8 @@ export async function comparisonPng({slug,chosen,sample,amount,loss,palette,titl
  const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:amount%1||amount<100?2:0})
  const format=v=>loss?v.toFixed(2)+'%':money.format(v)
  const short=v=>Math.abs(v)>=1e6?'$'+new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2}).format(v):format(v)
- rect(0,0,1200,720,'#fffaf0')
+ const neutral=slug==='xlu-stock-price-return-holdings-and-backtests'
+ rect(0,0,1200,720,neutral?'#ffffff':'#fffaf0')
  rect(0,0,1200,88,'#102b46')
  text(title,38,57,38,'white',750)
  text(period,1160,54,22,'#aeecdc',650,'right')
@@ -53,7 +54,7 @@ export async function comparisonPng({slug,chosen,sample,amount,loss,palette,titl
   const j=Math.round(last*i/labels)
   text(sample[j].date,x(j),610,17,muted,600,i===0?'left':i===labels?'right':'center')
  }
- rect(34,640,1132,1,'#d1ccba')
+ rect(34,640,1132,1,neutral?'#dfe3e8':'#d1ccba')
  const logo=new Image()
  logo.src=document.querySelector('link[rel="icon"]')?.href||'/favicon.svg'
  await logo.decode()

@@ -2,6 +2,7 @@ import {useState} from 'react'
 import TableDisclosure from '../../components/research/TableDisclosure'
 import snapshot from './fundamentals.json'
 import './fundamentals.css'
+import UtilitiesSnapshot from './study/UtilitiesSnapshot'
 
 const {funds}=snapshot
 type SymbolKey=keyof typeof funds
@@ -21,6 +22,7 @@ function gap(v:number,unit:string,places:number){
 
 export default function Fundamentals({symbol,plain=false}:{symbol:SymbolKey,plain?:boolean}){
   const [peer,choose]=useState<SymbolKey>(symbol==='SPY'?'XLE':'SPY')
+  if(symbol==='XLU')return <UtilitiesSnapshot plain={plain}/>
   const primary=funds[symbol], secondary=funds[peer]
   const period=formatDate(snapshot.issuerDate), quoteDate=formatDate(snapshot.peObserved)
   const id=symbol.toLowerCase()+'-fundamentals'

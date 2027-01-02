@@ -26,7 +26,7 @@ function ordinary(event) {
 }
 export default function SectorMenu({ fund, active, children, label, navProps, crashYear }) {
     const prefix = '#'+fund.key+'-';
-    const hints = { ...defaultHints, compare: (fund.symbol==='XLC'?[...fund.peers,'SPY','Custom']:['SPY',...fund.peers,'Custom']).join(' · '), fundamentals: 'Forward P/E · P/B · EPS growth' };
+    const hints = { ...defaultHints, compare: (['XLC','XLU'].includes(fund.symbol)?[...fund.peers,'SPY','Custom']:['SPY',...fund.peers,'Custom']).join(' · '), fundamentals: 'Forward P/E · P/B · EPS growth' };
     const root = useRef(null);
     const button = useRef(null);
     const [compact, setCompact] = useState(() => window.innerWidth <= 760);
@@ -68,7 +68,9 @@ export default function SectorMenu({ fund, active, children, label, navProps, cr
         const key = child.props.href.replace(prefix, '');
         items.set(group(key), child.props);
     }
-    const visible = fund.symbol === 'XLC'
+    const xlu=fund.symbol==='XLU'
+    const visible = xlu ? compact?['holdings','returns','compare']:['holdings','returns','compare','fundamentals','risk']
+        : fund.symbol==='XLC'
         ? ['holdings','compare','returns','risk','strategy-lab','trading-lab'].slice(0,compact?5:6)
         : compact ? phone : desktop;
     const insideMore = !visible.includes(group(active));
@@ -192,13 +194,14 @@ export default function SectorMenu({ fund, active, children, label, navProps, cr
                     close();
                 item.onClick(event);
                 const board = root.current?.closest('.tq-board');
-                if (selected && board && board.getBoundingClientRect().top < -12)
+                if (xlu && board)requestAnimationFrame(()=>board.scrollIntoView({block:'start',behavior:'instant'}));
+                else if (selected && board && board.getBoundingClientRect().top < -12)
                     board.scrollIntoView({ block: 'start', behavior: 'instant' });
             }}>
-      {secondary ? <><span className="qn-item-name">{captions[id]}</span>
+      {secondary ? <><span className="qn-item-name">{xlu&&id==='returns'?'Growth':captions[id]}</span>
         <span id={menuId + '-' + id} className="qn-item-hint">{compact ? { holdings: "Weights by company", returns: "Price · Total · Real", compare: "Funds & stocks", risk: "Metrics & calculator", "strategy-lab": "Backtest · Simulate", "trading-lab": "Signals & trade plans", drawdown: "Losses from peaks", recovery: "Time to break even", video: "Payment history", fundamentals: "Fees & valuation" }[id] : hints[id]}</span>
         <span className="qn-tick" aria-hidden="true">{selected ? '✓' : '›'}</span>
-      </> : <><Mark name={id}/><span>{captions[id]}</span>{groups[id] && !compact && <svg className="tn-hint" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>}</>}
+      </> : <><Mark name={id}/><span>{xlu&&id==='returns'?'Growth':captions[id]}</span>{groups[id] && !compact && <svg className="tn-hint" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>}</>}
     </a>;
     }
     function jump(event) {
@@ -224,8 +227,10 @@ export default function SectorMenu({ fund, active, children, label, navProps, cr
         keyboard(e); }} onPointerLeave={event => { navProps.onPointerLeave?.(event); if (event.pointerType !== 'touch')
         leaveSoon(); }}>
     <div className="qn-strip">
+            {xlu&&<a href="#xlu-overview" className="xu-home" aria-label="Back to the XLU study" onClick={jump}><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 17V3M3 10l7-7 7 7"/></svg><span>XLU</span></a>}
       {visible.map(key => link(key))}
-      <button ref={button} type="button" className={'qn-more' + (insideMore ? ' qn-in-more' : '')} aria-controls={menuId} aria-expanded={open} aria-label={insideMore ? 'All tabs, current section ' + captions[group(active)] : 'All tabs'} onPointerEnter={event => {
+      {xlu&&!compact&&<><a href="#xlu-annual-table" onClick={jump}>By year</a><a href="#xlu-recovery-study" onClick={jump}>Recovery</a></>}
+      <button ref={button} type="button" className={'qn-more' + (insideMore ? ' qn-in-more' : '')} aria-controls={menuId} aria-expanded={open} aria-label={xlu?(compact?'More':'All tools'):insideMore ? 'All tabs, current section ' + captions[group(active)] : 'All tabs'} onPointerEnter={event => {
             if (event.pointerType === 'touch' || event.buttons)
                 return;
             fly.hide();
@@ -237,7 +242,7 @@ export default function SectorMenu({ fund, active, children, label, navProps, cr
         close();
     else
         pin(); }}>
-        <Mark name="all"/><span>All tabs</span><svg className="nm-chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        <Mark name="all"/><span>{xlu?(compact?'More':'All tools'):'All tabs'}</span><svg className="nm-chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
       </button>
     </div>
     <ToolMenu prefix={prefix} menu={fly} id={flyId} caption={captions[fly.tool]}/><div className="qn-choices" id={menuId} ref={list} hidden={!open} onPointerEnter={clear} onFocus={() => { if (mode === 'hover')
@@ -245,6 +250,7 @@ export default function SectorMenu({ fund, active, children, label, navProps, cr
       <div className="qn-grid qn-directory">{directory.map(id => link(id, true))}</div>
       <div className="qn-extra">Quick links</div>
       <div className="qn-grid qn-sub">
+        {xlu&&<><a href="#xlu-annual-table" onClick={jump}>Returns by year</a><a href="#xlu-income" onClick={jump}>Cash dividends</a></>}
         <a href={items.get('returns')?.href} onClick={jump}>Investment calculator</a>
         <a href={prefix + 'recovery-study'} onClick={jump}>{crashYear} crash study</a>
         <a href={prefix + 'custom-backtest'} onClick={jump}>Portfolio backtest</a>
@@ -254,5 +260,6 @@ export default function SectorMenu({ fund, active, children, label, navProps, cr
       </div>
     </div>
  </nav>
- {compact && group(active) === 'trading-lab' ? <TradeShortcuts prefix={prefix}/> : compact && group(active) === 'strategy-lab' ? null : <StudyBar slug={fund.slug} prefix={prefix} active={active} compact={compact} shown={shown} caption={captions[shown]} hint={description}/>}</>;
+ {xlu&&<StudyBar prefix={prefix} anchorsOnly/>}
+ {xlu?<div className="xu-workhead" hidden={active==='holdings'}><a href="#xlu-overview">← Back to study</a>{group(active)==='returns'?<a className="xu-annual" href="#xlu-annual-table">Returns by year ↓</a>:<span>{captions[group(active)]}</span>}</div>:compact && group(active) === 'trading-lab' ? <TradeShortcuts prefix={prefix}/> : compact && group(active) === 'strategy-lab' ? null : <StudyBar slug={fund.slug} prefix={prefix} active={active} compact={compact} shown={shown} caption={captions[shown]} hint={description}/>}</>;
 }

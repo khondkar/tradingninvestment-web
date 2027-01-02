@@ -18,7 +18,7 @@
     "predev": "node scripts/enforce-research-privacy.mjs --source && node scripts/build-dow-boards.mjs && node scripts/generate-performance-data.mjs",
     "check:performance": "node scripts/check-performance-data.mjs && node scripts/check-performance-budget.mjs",
     "check:agent-access": "python3 scripts/agent-access/check.py",
-    "test:publication": "npm run test:agent-access && node --test scripts/tests/annual-cutoffs.test.mjs scripts/tests/spy-agent.test.mjs scripts/tests/spy-publication.test.mjs scripts/tests/xlc-publication.test.mjs scripts/tests/nvda-page.test.mjs scripts/tests/search-index.test.mjs scripts/tests/research-metadata.test.mjs && node scripts/calculators/verify.mjs",
+    "test:publication": "npm run test:agent-access && node --test scripts/tests/annual-cutoffs.test.mjs scripts/tests/spy-agent.test.mjs scripts/tests/spy-publication.test.mjs scripts/tests/xlc-publication.test.mjs scripts/tests/xlu-publication.test.mjs scripts/tests/nvda-page.test.mjs scripts/tests/search-index.test.mjs scripts/tests/research-metadata.test.mjs && node scripts/calculators/verify.mjs",
     "test:agent-access": "python3 -B scripts/agent-access/test_check.py",
     "research:mcp": "python3 -B scripts/agent-access/research_mcp.py",
     "calculators:verify": "node --test scripts/calculators/verify.mjs",

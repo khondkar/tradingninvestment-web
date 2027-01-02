@@ -4,10 +4,13 @@ export const assets=['XLF','KRE','SPY','Cash']
 export const mixText=(p,labels=assets)=>p.mix.map((v,i)=>v?Number(v.toFixed(2))+'% '+labels[i]:'').filter(Boolean).join('  /  ')
 export const primary=({plan,years,block,seed})=>plan.start===10000&&plan.deposit===0&&plan.mix[0]===100&&years===10&&block===6&&seed===43210
 export const altText=({plan,years,result,labels})=>mixText(plan,labels)+' Monte Carlo simulation over '+years+' '+(years===1?'year':'years')+' with '+money(plan.start)+' initially and '+money(plan.deposit)+' monthly. Median '+money(result.final[0])+', middle 80% from '+money(result.final[1])+' to '+money(result.final[2])+'.'
-const ink='#102a3c',cream='#fbf6ea',sea='#006d5e',slate='#425969',blue='#254e89',clay='#ab4b2b'
+const ink='#102a3c',sea='#006d5e',slate='#425969',blue='#254e89',clay='#ab4b2b'
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 export function drawFan(opts,logo,log=false){
  const {plan,years,block,seed,result,labels=assets,sample='Jul 2006 – Nov 2026'}=opts
+ const neutral=labels[0]==='XLU'
+ const paper=neutral?'#ffffff':'#fbf6ea'
+ const rule=neutral?'#dfe3e8':'#d9d7c9'
  const {points,final,below,paid,count}=result
  const title=plan.mix[0]===100?labels[0]:'Portfolio'
  const startX=135,endX=1070,top=251,bottom=705
@@ -22,12 +25,12 @@ export function drawFan(opts,logo,log=false){
  const y=v=>bottom-(bottom-top)*((log?Math.log10(v):v)-lower)/(upper-lower)
  const short=v=>v>=1e9?'$'+Number((v/1e9).toPrecision(3))+'B':v>=1e6?'$'+Number((v/1e6).toPrecision(3))+'M':v>=1000?'$'+Number((v/1e3).toPrecision(3))+'k':money(v)
  const path=fn=>points.map((d,i)=>x(i).toFixed(2)+','+y(fn(d)).toFixed(2))
- let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 932" width="2160" height="1398" role="img" aria-label="'+escape(altText(opts))+'"><rect width="1440" height="932" fill="'+cream+'"/>'
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 932" width="2160" height="1398" role="img" aria-label="'+escape(altText(opts))+'"><rect width="1440" height="932" fill="'+paper+'"/>'
  const txt=(x,y,text,size,col=ink,weight=500,anchor='start',font='Arial, sans-serif',extra='')=>{
   s+='<text x="'+x+'" y="'+y+'" font-family="'+font+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'" fill="'+col+'" '+extra+'>'+escape(text)+'</text>'
  }
- const line=(x1,y1,x2,y2,color='#d9d7c9',width=1.4,dash='none')=>{s+='<path fill="none" stroke="'+color+'" d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
- const dot=(u,v,r,col)=>{s+='<circle cx="'+u+'" cy="'+v+'" r="'+r+'" fill="'+col+'" stroke="'+cream+'" stroke-width="3"/>'}
+ const line=(x1,y1,x2,y2,color=rule,width=1.4,dash='none')=>{s+='<path fill="none" stroke="'+color+'" d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+ const dot=(u,v,r,col)=>{s+='<circle cx="'+u+'" cy="'+v+'" r="'+r+'" fill="'+col+'" stroke="'+paper+'" stroke-width="3"/>'}
  const fill=(a,b,col)=>{s+='<polygon fill="'+col+'" points="'+path(a).concat(path(b).reverse()).join(' ')+'"/>'}
  const curve=(j,color,width,dash='none')=>{s+='<polyline fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+dash+'" points="'+path(d=>d.values[j]).join(' ')+'"/>'}
  txt(62,55,plan.mix[0]===100?(opts.sector??'Financial').toUpperCase()+(opts.stock?' / STOCK RESEARCH':['SPY','QQQ'].includes(labels[0])?' / ETF RESEARCH':' SELECT SECTOR SPDR ETF'):'PORTFOLIO RESEARCH',22,sea,700,'start','Arial, sans-serif','letter-spacing="2.1"')
@@ -41,7 +44,7 @@ export function drawFan(opts,logo,log=false){
  for(let i=0;i<=tickCount;i++){
   const level=log?10**(lower+(upper-lower)*i/tickCount):step*i
   const v=y(level)
-  line(startX,v,endX,v,i?'#dbd9cc':'#b5bab2',i?1.3:2,i?'5 6':'none')
+  line(startX,v,endX,v,neutral?(i?rule:'#b6bfc9'):(i?'#dbd9cc':'#b5bab2'),i?1.3:2,i?'5 6':'none')
   txt(startX-17,v+7,short(level),21,slate,500,'end')
  }
  const tickN=years===1?4:years===3?3:5

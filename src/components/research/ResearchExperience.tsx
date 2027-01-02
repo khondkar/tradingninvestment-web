@@ -56,14 +56,14 @@ function StudyCard({ item, eager = false, enlarge = false }: { item: ResearchIte
   const [broken, setBroken] = useState(false)
   const category = researchTopics.find((topic) => topic.id === getResearchTopics(item)[0])?.name || 'Research'
   const card = item.path === marketCapPublication.path ? marketCapCard : undefined
-  const image = item.symbol === 'IWM'
+  const image = item.researchCard?.image ?? (item.symbol === 'IWM'
     ? '/images/social/research/iwm-returns-tni-og.png'
-    : item.image?.startsWith('/') || item.image?.startsWith('https://') ? item.image : undefined
-  const alt = image ? getPublicationImageAlt(item.path, image, item.title) : ''
+    : item.image?.startsWith('/') || item.image?.startsWith('https://') ? item.image : undefined)
+  const alt = item.researchCard?.imageAlt ?? (image ? getPublicationImageAlt(item.path, image, item.title) : '')
   const body = <>
       <span className="tni-r-kicker">{card?.label ?? category}</span>
-      <h3>{card?.title ?? item.title}</h3>
-      <p>{card?.description ?? item.description}</p>
+      <h3>{item.researchCard?.title ?? card?.title ?? item.title}</h3>
+      <p>{item.researchCard?.description ?? card?.description ?? item.description}</p>
       <span className="tni-r-card-footer">{card?.action ?? 'Explore study'} <span aria-hidden="true">↗</span></span>
   </>
   if (enlarge && image && !broken) {
