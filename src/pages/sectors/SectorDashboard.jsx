@@ -16,6 +16,7 @@ import {Exposure,Expenses,Downloads,useExposure,Amount} from './study/Communicat
 import {FirstLook} from './study/FirstLook.jsx'
 import SectorMenu from './study/Menu.jsx'
 import {StudyLinks} from './study/Flyout.jsx'
+import {StudyLinks as PortfolioLinks} from './study/PortfolioStories'
 import {CompareEmbed} from './CompareShare.jsx'
 import makeCompare from './FundCompare.jsx'
 import {createFundList,FundTickers} from './FundTickers.jsx'
@@ -86,6 +87,7 @@ export function dashboard({data,charts,volume,publication,quote,series,rows,rang
 
     </div>
     <UtilitiesFind study={utility} plain={plain}/>
+    <PortfolioLinks symbol={symbol}/>
   </section>
   return <section className={guided?"sf-start xc-start":"sf-start"}>
     <div className="fast-heading"><h1 className="tni-sp500-research-title">{publication.title}</h1>{details}</div>
@@ -94,6 +96,7 @@ export function dashboard({data,charts,volume,publication,quote,series,rows,rang
      <span>Holdings · {date(profile.holdDate)}</span>
      <a href="/about/#kamal-khondkar" rel="author">Kamal Khondkar</a>
     </div>:<FirstLook data={data} summary={summary}/>}
+    {guided&&<PortfolioLinks symbol={symbol}/>}
     {!guided&&<div id="intro" className="tq-intro" data-no-chart-share="">{children}</div>}
    </section>
  }

@@ -99,7 +99,7 @@ export default function ResearchBoard({nextSteps,guidedNext,signup,signupBelowTa
         'spy-annual-returns':'spy-price-return',
         'qqq-historical-annual-returns':'qqq-price-return'
       }
-      const hash=symbol==='XLU'&&/^xlu-compare-(vpu|futy|xle|spy|custom)$/.test(requested)?'xlu-compare':symbol==='XLU'&&requested==='xlu-growth'?'xlu-dividend-adjusted-return':(symbol==='QQQ'||symbol==='SPY')?(legacy[requested]??requested):requested==='ant-history-metrics'?'ant-risk':requested
+      const hash=symbol==='XLU'&&/^xlu-compare-(vpu|futy|xle|spy|custom)$/.test(requested)?'xlu-compare':symbol==='XLC'&&/^xlc-compare-(vox|fcom|xlk|spy|custom)$/.test(requested)?'xlc-compare':symbol==='XLU'&&requested==='xlu-growth'?'xlu-dividend-adjusted-return':(symbol==='QQQ'||symbol==='SPY')?(legacy[requested]??requested):requested==='ant-history-metrics'?'ant-risk':requested
       if(!hash||(symbol==='XLU'&&hash==='xlu-overview')){setActive(defaultPanel);return}
       const target=document.getElementById(hash)
       if(hash===prefix+'market-tools'&&target){

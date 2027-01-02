@@ -1,3 +1,4 @@
+import UtilitiesSnapshot from './study/UtilitiesSnapshot'
 import {useState} from 'react'
 import {date} from '../../components/research/IndexRiskSections'
 const usd=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD'})
@@ -26,15 +27,16 @@ export function Holdings({profile,stocks,edit}){
  {!selected.length&&<p>No matching positions in the top {mode}.</p>}
  <p className="tq-muted">Exposure estimates use rounded weights. Holdings change over time. <a href={issuer}>View the full portfolio at the issuer ↗</a></p></section>
 }
-function ReferenceTable({profile:p}){
+function ReferenceTable({profile:p,secondary}){
  const {key,symbol,fee,pe,forward,sector,aum,count,inception,issuer}=p
  const rows=[['Index',sector,'Benchmark tracked by the fund'],['Expense ratio',expense(fee),usd(100*fee)+' annually on a constant $10,000 balance'],['Forward P/E',forward.toFixed(2)+'×','Based on estimated earnings'],['Trailing P/E',pe.toFixed(2)+'×','Based on reported earnings'],['Assets','$'+aum.toFixed(2)+' billion','Total assets in the fund'],['Holdings',count.toLocaleString('en-US'),'Reported positions, including share classes'],['Launch date',inception,'First day of the fund']]
- return <section id={key+'-fundamentals'} className="tq-content"><div className="tq-heading"><h2>{symbol} fundamentals</h2><a href={issuer}>Fund website ↗</a></div>
+ return <section id={secondary?'spy-fund-profile':key+'-fundamentals'} className="tq-content"><div className="tq-heading"><h2>{symbol} {secondary?'fund facts':'fundamentals'}</h2><a href={issuer}>Fund website ↗</a></div>
  <div className="tq-scroll"><table className="tq-table dow-values"><caption>Fund facts and valuation · {date(p.valuationDate??"2026-12-24")}</caption><thead><tr><th>Measure</th><th>{symbol}</th><th>What it measures</th></tr></thead><tbody>{rows.map(([n,v,d])=><tr key={n}><th>{n}</th><td><b>{v}</b></td><td>{d}</td></tr>)}</tbody></table></div>
  <p className="tq-note">{symbol==='SPY'&&<>State Street provides the expense ratio and forward P/E. The equity count includes separate share classes. Portfolio weights are dated {date(p.holdDate)}. </>}Fund expenses are already reflected in historical performance. The calculator excludes investor taxes and brokerage costs. <a href={'https://stockanalysis.com/etf/'+key+'/'}>Source · Stock Analysis</a></p></section>
 }
 
 export function Fundamentals({profile:p,stocks}){
+ if(p.symbol==='SPY')return <><UtilitiesSnapshot symbol="SPY" plain={!stocks}/><details><summary>SPY fund profile and earlier valuation snapshot</summary><ReferenceTable profile={p} secondary/></details></>
  if(!stocks||stocks.length<10)return <ReferenceTable profile={p}/>
  const {key,symbol,fee,pe,forward,sector,aum,count,inception,issuer,source,holdDate,name}=p
  const balance=10000

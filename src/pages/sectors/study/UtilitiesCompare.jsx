@@ -1,12 +1,13 @@
 import {useEffect,useId,useMemo,useRef,useState} from 'react'
 import {date} from '../../../components/research/IndexRiskSections'
 
-const pairs={VPU:'Vanguard utilities',FUTY:'Fidelity utilities',XLE:'Energy',SPY:'S&P 500',Custom:'Up to 5 tickers'}
-const peers=Object.keys(pairs)
-const pairId=t=>'xlu-compare-'+t.toLowerCase()
+const choices={XLU:{VPU:'Vanguard utilities',FUTY:'Fidelity utilities',XLE:'Energy',SPY:'S&P 500',Custom:'Up to 5 tickers'},
+ XLC:{VOX:'Vanguard',FCOM:'Fidelity',XLK:'Technology',SPY:'S&P 500',Custom:'Up to 5 tickers'}}
 const money=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2})
 
 export function UtilitiesPairs({list}){
+ const symbol=list.tickers[0],pairs=choices[symbol],peers=Object.keys(pairs)
+ const pairId=t=>symbol.toLowerCase()+'-compare-'+t.toLowerCase()
  const [notice,warn]=useState('')
  const current=useRef(list)
  current.current=list
@@ -17,7 +18,7 @@ export function UtilitiesPairs({list}){
   if(!peer||active.pending)return
   if(peer==='Custom'){active.setEditing(true);return}
   if(!active.editing&&active.tickers.length===2&&active.tickers[1]===peer)return
-  try{await active.change(['XLU',peer],undefined,true)}
+  try{await active.change([symbol,peer],undefined,true)}
   catch{warn('Could not load '+peer+'. The chart still shows the previous selection.')}
  }
  useEffect(()=>{
@@ -27,13 +28,13 @@ export function UtilitiesPairs({list}){
   return ()=>window.removeEventListener('hashchange',follow)
  },[])
  return <>
-  <nav className="xup-pairs" aria-label="Compare XLU with another fund">
+  <nav className="xup-pairs" aria-label={'Compare '+symbol+' with another fund'}>
    {peers.map(t=><a key={t} href={'#'+pairId(t)} id={pairId(t)} aria-current={chosen===t?'true':undefined}
     aria-disabled={!!list.pending} onClick={e=>{
       if(e.ctrlKey||e.altKey||e.shiftKey||e.metaKey)return
       if(list.pending){e.preventDefault();return}
       if(location.hash===e.currentTarget.hash){e.preventDefault();select(t)}
-    }}>{t==='Custom'?'Custom':'XLU vs '+t}<small>{pairs[t]}</small></a>)}
+    }}>{t==='Custom'?'Custom':symbol+' vs '+t}<small>{pairs[t]}</small></a>)}
   </nav>
   {(notice||list.pending)&&<div className="xup-note" role="status">{notice||'Loading '+list.pending+'…'}</div>}
  </>

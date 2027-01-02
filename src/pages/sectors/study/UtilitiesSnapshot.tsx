@@ -6,7 +6,6 @@ const {funds}=snapshot
 type Ticker=keyof typeof funds
 type Metric='forwardPE'|'pb'|'pe'|'growth'
 const tickers=Object.keys(funds) as Ticker[]
-const choices=tickers.filter(t=>t!=='XLU')
 const metrics:Record<Metric,[string,string]>={
   forwardPE:['Forward P/E','Price per dollar of forecast earnings'],
   pb:['Price / book (P/B)','Price per dollar of book value'],
@@ -45,19 +44,20 @@ function wedge(a:number,b:number,outer:number){
   ].join(' ')
 }
 
-type WheelProps={field:Metric,peer:Ticker,plain:boolean,choose:(t:Ticker)=>void}
-function SectorWheel({field,peer,plain,choose}:WheelProps){
+type WheelProps={symbol:Ticker,field:Metric,peer:Ticker,plain:boolean,choose:(t:Ticker)=>void}
+function SectorWheel({symbol,field,peer,plain,choose}:WheelProps){
   const ordered=rankBy(field)
-  const rank=ordered.indexOf('XLU')+1
+  const rank=symbol==='SPY'?null:ordered.indexOf(symbol)+1
   const step=sweep/ordered.length
   const ceiling=maxValue(field)
-  const xlu=show(field,funds.XLU[field])
-  const description='XLU ranks '+ordinal(rank)+' of 11 sectors from lowest to highest '+views[field]+'. Outer arc, XLU '+xlu+'. Inner arc, '+peer+' '+show(field,funds[peer][field])+'.'
+  const primary=show(field,funds[symbol][field])
+  const position=rank===null?'Market benchmark':ordinal(rank)+' of 11 sectors'
+  const description=symbol+' · '+position+' · '+views[field]+'. Outer arc, '+symbol+' '+primary+'. Inner arc, '+peer+' '+show(field,funds[peer][field])+'.'
   return <svg className="xf-wheel" viewBox="-237 -237 474 463" role={plain?'img':'group'} aria-label={description}>
     <title>{description}</title>
     {ordered.map((t,j)=>{
       const mid=start+(j+.5)*step
-      const fixed=t==='XLU',selected=t===peer
+      const fixed=t===symbol,selected=t===peer
       const [x,y]=xy(fixed||selected?191:187,mid)
       const value=show(field,funds[t][field])
       const label=t+' · '+funds[t].name+', '+value+', '+ordinal(j+1)+' of 11 sectors'
@@ -76,7 +76,7 @@ function SectorWheel({field,peer,plain,choose}:WheelProps){
       </g>
     })}
     <g aria-hidden="true">
-      {(['XLU',peer] as Ticker[]).map((t,j)=>{
+      {([symbol,peer] as Ticker[]).map((t,j)=>{
         const r=j===0?132:112, ratio=funds[t][field]/ceiling
         const track='M'+xy(r,start)+' '+arc(r,start,start+sweep)
         return <g key={j} fill="none" strokeLinecap="round" strokeWidth="13">
@@ -85,9 +85,9 @@ function SectorWheel({field,peer,plain,choose}:WheelProps){
             d={track} pathLength="1" strokeDasharray={ratio+' 1'}/>
         </g>
       })}
-      <text y="-40" className="xf-core-symbol" fill="#007763">XLU</text>
-      <text y="9" className="xf-core-value" fill="#102a42">{xlu}</text>
-      <text y="40" className="xf-core-rank" fill="#415a70">{ordinal(rank)} of 11 sectors</text>
+      <text y="-40" className="xf-core-symbol" fill="#007763">{symbol}</text>
+      <text y="9" className="xf-core-value" fill="#102a42">{primary}</text>
+      <text y="40" className="xf-core-rank" fill="#415a70">{position}</text>
       <text x="-34" y="170" className="xf-end" fill="#48637b">LOW</text>
       <text x="34" y="170" className="xf-end" fill="#48637b">HIGH</text>
       <path d="M0 156V173" stroke="#aec1cf" strokeWidth="1.5"/>
@@ -95,8 +95,8 @@ function SectorWheel({field,peer,plain,choose}:WheelProps){
   </svg>
 }
 
-function Comparison({field,peer,plain,select}:{field:Metric,peer:Ticker,plain:boolean,select:(m:Metric)=>void}){
-  const a=funds.XLU[field],b=funds[peer][field]
+function Comparison({symbol,field,peer,plain,select}:{symbol:Ticker,field:Metric,peer:Ticker,plain:boolean,select:(m:Metric)=>void}){
+  const a=funds[symbol][field],b=funds[peer][field]
   const growth=field==='growth'
   const spread=growth?Math.abs(a-b).toFixed(2)+' percentage points':Math.abs(100*(a/b-1)).toFixed(1)+'%'
   const name={forwardPE:'forward P/E',pe:'P/E',pb:'price-to-book ratio',growth:'estimated EPS growth'}[field]
@@ -104,9 +104,9 @@ function Comparison({field,peer,plain,select}:{field:Metric,peer:Ticker,plain:bo
   return <div className="xf-story">
     <div className="xf-kicker">{field==='pe'?'Stock Analysis':'State Street'} · {formatDate(field==='pe'?snapshot.peObserved:snapshot.issuerDate)}</div>
     <div aria-live="polite" aria-atomic="true">
-      <h3>XLU’s {name} was <em>{spread} {a<b?'below':'above'}</em> {peer}’s</h3>
+      <h3>{symbol}’s {name} was <em>{spread} {a<b?'below':'above'}</em> {peer}’s</h3>
       <div className="xf-pair">
-        {(['XLU',peer] as Ticker[]).map((t,j)=><div key={t} className="xf-fund">
+        {([symbol,peer] as Ticker[]).map((t,j)=><div key={t} className="xf-fund">
           <span className="xf-swatch" aria-hidden="true"/>
           <div><strong>{t}</strong><small>{funds[t].name}</small></div>
           <b>{show(field,funds[t][field])}</b>
@@ -116,9 +116,9 @@ function Comparison({field,peer,plain,select}:{field:Metric,peer:Ticker,plain:bo
     </div>
     <div className="xf-reading">{growth?
       <>Analysts estimate growth in earnings per share over 3–5 years. Dividends and changing valuations also affect ETF returns.</>:
-      field==='pb'?<>Investors paid ${a.toFixed(2)} per dollar of book value in XLU and ${b.toFixed(2)} in {peer}. Asset intensity varies across sectors.</>:
-      field==='forwardPE'&&peer==='SPY'?<>The 3–5 year earnings growth estimate for XLU was <b>{show('growth',funds.XLU.growth)}</b>, less than half SPY’s <b>{show('growth',funds.SPY.growth)}</b>.</>:
-      <>Investors paid ${a.toFixed(2)} per dollar of {field==='forwardPE'?'forecast ':''}earnings in XLU and ${b.toFixed(2)} in {peer}.</>}
+      field==='pb'?<>Investors paid ${a.toFixed(2)} per dollar of book value in {symbol} and ${b.toFixed(2)} in {peer}. Asset intensity varies across sectors.</>:
+      field==='forwardPE'&&symbol==='XLU'&&peer==='SPY'?<>The 3–5 year earnings growth estimate for XLU was <b>{show('growth',funds[symbol].growth)}</b>, less than half SPY’s <b>{show('growth',funds.SPY.growth)}</b>.</>:
+      <>Investors paid ${a.toFixed(2)} per dollar of {field==='forwardPE'?'forecast ':''}earnings in {symbol} and ${b.toFixed(2)} in {peer}.</>}
     </div>
     {!plain&&<button className="xf-explore" type="button" onClick={()=>select(next)}>
       {growth?'How much did investors pay for earnings?':'How fast could earnings grow?'} <span aria-hidden="true">→</span>
@@ -126,22 +126,25 @@ function Comparison({field,peer,plain,select}:{field:Metric,peer:Ticker,plain:bo
   </div>
 }
 
-export default function UtilitiesSnapshot({plain}:{plain:boolean}){
-  const [peer,choose]=useState<Ticker>('SPY')
+export default function UtilitiesSnapshot({plain,symbol='XLU'}:{plain:boolean,symbol?:'XLU'|'SPY'|'XLC'}){
+  const choices=tickers.filter(t=>t!==symbol)
+  const initial=symbol==='SPY'?'XLC':'SPY'
+  const id=symbol.toLowerCase()+'-fundamentals'
+  const [peer,choose]=useState<Ticker>(initial)
   const [field,select]=useState<Metric>('forwardPE')
-  const x=funds.XLU,y=funds[peer]
+  const x=funds[symbol],y=funds[peer]
   const rows=(Object.keys(metrics) as Metric[]).map(k=>({
     field:k,label:metrics[k][0],hint:metrics[k][1],a:x[k],b:y[k],display:(v:number)=>show(k,v)
   }))
-  const csv=[['Metric','XLU',peer,'Date','Source'],...rows.map(r=>[r.label,r.display(r.a),r.display(r.b),r.field==='pe'?snapshot.peObserved:snapshot.issuerDate,r.field==='pe'?'Stock Analysis':'State Street'])].map(row=>row.map(s=>'"'+s+'"').join(',')).join('\r\n')
-  return <section id="xlu-fundamentals" className="xu-fund" aria-labelledby="xu-heading">
+  const csv=[['Metric',symbol,peer,'Date','Source'],...rows.map(r=>[r.label,r.display(r.a),r.display(r.b),r.field==='pe'?snapshot.peObserved:snapshot.issuerDate,r.field==='pe'?'Stock Analysis':'State Street'])].map(row=>row.map(s=>'"'+s+'"').join(',')).join('\r\n')
+  return <section id={id} className="xu-fund" aria-labelledby={id+'-title'}>
     <div className="xf-head">
-      <h2 id="xu-heading">XLU fundamentals</h2>
+      <h2 id={id+'-title'}>{symbol} fundamentals</h2>
       <div className="xf-tools">
         {!plain&&<label>Compare <select value={peer} onChange={e=>choose(e.target.value as Ticker)}>
           {choices.map(t=><option key={t} value={t}>{t} · {funds[t].name}</option>)}
         </select></label>}
-        <a download={'XLU-vs-'+peer+'-fundamentals.csv'} href={'data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+csv)} aria-label={'Download XLU and '+peer+' fundamentals as CSV'}>↓ CSV</a>
+        <a download={symbol+'-vs-'+peer+'-fundamentals.csv'} href={'data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+csv)} aria-label={'Download '+symbol+' and '+peer+' fundamentals as CSV'}>↓ CSV</a>
       </div>
     </div>
     <div className="xf-board">
@@ -152,12 +155,12 @@ export default function UtilitiesSnapshot({plain}:{plain:boolean}){
       </div>}
       <div className="xf-graphic">
         <div className="xf-figure">
-          <SectorWheel {...{field,peer,choose,plain}}/>
+          <SectorWheel {...{symbol,field,peer,choose,plain}}/>
           <div className="xf-direction">{plain?'11 sectors':'Select a sector'} · Low to high clockwise
-            {!plain&&peer!=='SPY'&&<button type="button" onClick={()=>choose('SPY')}>Reset to SPY</button>}
+            {!plain&&peer!==initial&&<button type="button" onClick={()=>choose(initial)}>Reset to {initial}</button>}
           </div>
         </div>
-        <Comparison {...{field,peer,plain,select}}/>
+        <Comparison {...{symbol,field,peer,plain,select}}/>
       </div>
       <div className="xf-legend">
         <span>Comparison arcs · 0 to {show(field,maxValue(field))} {field==='growth'?'estimated growth':views[field]}
@@ -165,9 +168,9 @@ export default function UtilitiesSnapshot({plain}:{plain:boolean}){
         <span><img src="/favicon.svg" width="20" height="20" alt="" aria-hidden="true"/>TradingNInvestment</span>
       </div>
     </div>
-    <table aria-label={'XLU and '+peer+' fund fundamentals'}>
-      <caption className="xf-hidden">Valuation ratios and estimated earnings growth. The difference is XLU minus {peer}. Growth differences are in percentage points.</caption>
-      <thead><tr><th scope="col"><span className="xf-full">Valuation &amp; earnings</span><span className="xf-short">Metric</span></th><th scope="col">XLU</th><th scope="col">{peer}</th><th scope="col"><span className="xf-full">XLU − {peer}</span><span className="xf-short">Gap</span></th></tr></thead>
+    <table aria-label={symbol+' and '+peer+' fund fundamentals'}>
+      <caption className="xf-hidden">Valuation ratios and estimated earnings growth. The difference is {symbol} minus {peer}. Growth differences are in percentage points.</caption>
+      <thead><tr><th scope="col"><span className="xf-full">Valuation &amp; earnings</span><span className="xf-short">Metric</span></th><th scope="col">{symbol}</th><th scope="col">{peer}</th><th scope="col"><span className="xf-full">{symbol} − {peer}</span><span className="xf-short">Gap</span></th></tr></thead>
       <tbody>{rows.map(r=>{
         const delta=r.a-r.b
         return <tr key={r.field} data-current={field===r.field}>
@@ -178,18 +181,18 @@ export default function UtilitiesSnapshot({plain}:{plain:boolean}){
       })}</tbody>
     </table>
     <div className="xf-sources">
-      <div>Forward P/E, P/B and EPS growth · State Street, <time dateTime={snapshot.issuerDate}>{formatDate(snapshot.issuerDate)}</time> · <a data-tni-source="" href={funds.XLU.source}>XLU ↗</a> · <a href={funds[peer].source}>{peer} ↗</a></div>
-      <div>P/E · Stock Analysis, observed <time data-tni-cutoff="" dateTime={snapshot.peObserved}>{formatDate(snapshot.peObserved)}</time> · <a data-tni-source="" href={quote('XLU')}>XLU ↗</a> · <a href={quote(peer)}>{peer} ↗</a></div>
+      <div>Forward P/E, P/B and EPS growth · State Street, <time dateTime={snapshot.issuerDate}>{formatDate(snapshot.issuerDate)}</time> · <a data-tni-source="" href={funds[symbol].source}>{symbol} ↗</a> · <a href={funds[peer].source}>{peer} ↗</a></div>
+      <div>P/E · Stock Analysis, observed <time data-tni-cutoff="" dateTime={snapshot.peObserved}>{formatDate(snapshot.peObserved)}</time> · <a data-tni-source="" href={quote(symbol)}>{symbol} ↗</a> · <a href={quote(peer)}>{peer} ↗</a></div>
     </div>
     <details><summary>How did we rank the sectors?</summary>
-      <p>On {formatDate(snapshot.issuerDate)}, XLU traded at {show('forwardPE',funds.XLU.forwardPE)} forecast earnings, {Math.abs(100*(funds.XLU.forwardPE/funds.SPY.forwardPE-1)).toFixed(1)}% below SPY’s {show('forwardPE',funds.SPY.forwardPE)}. XLU had the {ordinal(rankBy('forwardPE').indexOf('XLU')+1)} lowest forward P/E among the 11 Select Sector SPDR funds. A lower multiple alone does not establish that a fund is undervalued.</p>
-      <a className="xf-all" download="XLU-11-sectors-and-SPY.csv" href={'data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+sourcesCSV)}>Download all 11 sectors, SPY and sources (CSV) ↓</a>
+      <p>On {formatDate(snapshot.issuerDate)}, {symbol} traded at {show('forwardPE',x.forwardPE)} forecast earnings. {symbol==='SPY'?'SPY is the market benchmark.':symbol+' had the '+ordinal(rankBy('forwardPE').indexOf(symbol)+1)+' lowest forward P/E among the 11 Select Sector SPDR funds.'} A lower multiple alone does not establish that a fund is undervalued.</p>
+      <a className="xf-all" download={symbol+'-11-sectors-and-SPY.csv'} href={'data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+sourcesCSV)}>Download all 11 sectors, SPY and sources (CSV) ↓</a>
       <p>Read clockwise from the lower left. The eleven Select Sector SPDR funds are sorted from lowest to highest {views[field]}. Equal segments show rank, not portfolio weights. SPY tracks the broader market and is excluded from the sector ranking.</p>
-      <p>The green outer arc shows XLU and the blue inner arc shows {peer}. Both start at zero. A full sweep equals the largest {views[field]} among the eleven funds and SPY ({show(field,maxValue(field))}). Compare angles, since the arcs have different radii.</p>
-      <p>For valuation multiples, the headline shows the percentage difference relative to {peer} using (XLU ÷ {peer} − 1) × 100. Growth differences are in percentage points.</p>
+      <p>The green outer arc shows {symbol} and the blue inner arc shows {peer}. Both start at zero. A full sweep equals the largest {views[field]} among the eleven funds and SPY ({show(field,maxValue(field))}). Compare angles, since the arcs have different radii.</p>
+      <p>For valuation multiples, the headline shows the percentage difference relative to {peer} using ({symbol} ÷ {peer} − 1) × 100. Growth differences are in percentage points.</p>
       <p>EPS means earnings per share. State Street reports the mean 3–5 year estimate for the underlying holdings. Revisions to these estimates can change the comparison.</p>
-      <p>Forward P/E uses next fiscal year’s estimated earnings. Price to book uses reported book value. Stock Analysis supplies the separate P/E figure and may use a different method. The gap is XLU minus {peer}, in multiples or percentage points (pp).</p>
+      <p>Forward P/E uses next fiscal year’s estimated earnings. Price to book uses reported book value. Stock Analysis supplies the separate P/E figure and may use a different method. The gap is {symbol} minus {peer}, in multiples or percentage points (pp).</p>
     </details>
-    {!plain&&<a className="xc-next" href="#xlu-compare">Compare XLU vs VPU, FUTY, XLE and SPY →</a>}
+    {!plain&&<a className="xc-next" href={'#'+symbol.toLowerCase()+'-compare'}>Compare {symbol} with {symbol==='XLU'?'VPU, FUTY, XLE and SPY':symbol==='XLC'?'VOX, FCOM, XLK and SPY':'other ETFs'} →</a>}
   </section>
 }

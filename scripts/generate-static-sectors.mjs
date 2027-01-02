@@ -1,4 +1,5 @@
 import {filesForSpy} from './spy-agent-files.mjs'
+import {portfolioTopics,portfolioRevision} from '../src/pages/sectors/study/portfolioMeta.mjs'
 import {dailyPath,periodsPath,simulationPath,guidePath} from '../src/pages/sectors/spy/agentData.mjs'
 import {utilitiesStudy} from '../src/pages/sectors/study/utilities.mjs'
 import * as communication from '../src/pages/sectors/study/communication.mjs'
@@ -37,7 +38,7 @@ try {
   await prepareApp(route)
   const markup = renderToString(React.createElement(App, { pathname: route }))
   const anchor=key+'-fundamentals'
-  const {funds,issuerDate,peObserved}=symbol==='XLU'?utilitiesSnapshot:defaultSnapshot
+  const {funds,issuerDate,peObserved}=['XLU','XLC','SPY'].includes(symbol)?utilitiesSnapshot:defaultSnapshot
   const fund=funds[symbol]
   if(debut){
     for (const id of ['spcx-ipo','spcx-fundamentals','spcx-data','spcx-sources','spcx-returns']){
@@ -45,7 +46,13 @@ try {
     }
   }else{
     const table=markup.split('<section id="'+anchor+'"')[1]?.split('</section>')[0]??''
-    for(const required of indexFund?['<table','Forward P/E','Trailing P/E','Expense ratio',publication.issuer]:stock?['<table','Forward P/E','Price / book','Trailing P/E','EPS growth forecast','https://stockanalysis.com/stocks/'+key+'/statistics/']:['<table','<th scope="row">Forward P/E','Price / book (P/B)','<th scope="row">P/E','Est. EPS growth',
+    if(symbol==='SPY'){
+      const profile=markup.split('<section id="spy-fund-profile"')[1]?.split('</section>')[0]??''
+      for(const required of ['<table','Forward P/E','Trailing P/E','Expense ratio',publication.issuer]){
+        if(!profile.includes(required))throw Error('Missing SPY fund facts '+required)
+      }
+    }
+    for(const required of indexFund&&symbol!=='SPY'?['<table','Forward P/E','Trailing P/E','Expense ratio',publication.issuer]:stock?['<table','Forward P/E','Price / book','Trailing P/E','EPS growth forecast','https://stockanalysis.com/stocks/'+key+'/statistics/']:['<table','<th scope="row">Forward P/E','Price / book (P/B)','<th scope="row">P/E','Est. EPS growth',
         fund.forwardPE.toFixed(2)+'×',fund.pb.toFixed(2)+'×',fund.pe.toFixed(2)+'×',fund.growth.toFixed(2)+'%',
         issuerDate,peObserved,fund.source,'https://stockanalysis.com/etf/'+key+'/']) {
       if (!table.includes(required)) throw Error(symbol+' missing HTML fundamentals: '+required)
@@ -118,6 +125,28 @@ try {
       schema.dateModified=[schema.dateModified??'',report.as_of.market].sort().at(-1)
     }
     const home=origin+route
+    const stress=read('indexdata/'+key+'-portfolio-stress.json')
+    const dataPath='/data/'+key+'-portfolio-stress.json'
+    const topics=portfolioTopics(symbol)
+    if(stress.answers){
+      const external=links=>links.map(l=>l.url).filter(url=>url.startsWith('https://'))
+      schema.citation=[...new Set(stress.answers.flatMap(a=>external(a.links)).concat(stress.sources))]
+      schema.abstract=stress.answers.find(a=>a.topic==='overlap').description
+      for(const {id,name,description,links} of stress.answers){
+        if(!markup.includes('id="'+id+'"'))throw Error('Missing visible answer '+id)
+        schema.hasPart.push({'@type':'WebPageElement','@id':home+'#'+id,name,description,citation:external(links)})
+      }
+    }
+    if(!markup.includes('href="'+dataPath+'"')||!topics.every(t=>markup.includes('id="'+t.id+'"')))throw Error('Missing '+symbol+' portfolio study')
+    fs.writeFileSync(path.join(root,'dist',dataPath),JSON.stringify(stress)+'\n')
+    schema.dateModified=[schema.dateModified,portfolioRevision].sort().at(-1)
+    schema.hasPart.push(...topics.map(({id,name})=>({'@type':'WebPageElement','@id':home+'#'+id,name})),{
+      '@type':'Dataset','@id':home+'#'+key+'-portfolio-data',url:home+'#'+topics[0].id,
+      name:symbol+' portfolio drawdowns and '+stress.crisis.fund+' historical stress test',
+      description:'SPY allocations, annualized returns, volatility, peak-to-recovery dates and paired ten-year simulations with and without 2008.'+(symbol==='XLC'?' Historical crisis results use pre-2018 VOX telecom returns. XLC started in 2018.':''),
+      creator:publisher,license:origin+'/research-license/',citation:stress.sources,
+      distribution:[{'@type':'DataDownload',contentUrl:origin+dataPath,encodingFormat:'application/json'}],
+    })
     const downloads=[[sector?communication.sectorPaths(key).reportPath:reportPath,'application/json',JSON.stringify(report,null,2)], [sector?communication.sectorPaths(key).annualPath:annualPath,'text/csv',annualCsv(report.annual)]]
     if(sector){
       for(const {path:href,...example} of communication.sectorExamples(read(key+'.json'),read('indexdata/years/'+key+'.json'),read('entries/'+key+'.json').charts)){
@@ -145,7 +174,7 @@ try {
     const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
       ['TradingNInvestment',origin+'/'],['Research',origin+'/research/'],[symbol,home]
     ].map(([name,item],i)=>({'@type':'ListItem',name,item,position:i+1}))}
-    const links=distribution.map(d=>'<link rel="alternate" type="'+d.encodingFormat+'" href="'+d.contentUrl+'">').join('\n')
+    const links=[...distribution,{encodingFormat:'application/json',contentUrl:origin+dataPath}].map(d=>'<link rel="alternate" type="'+d.encodingFormat+'" href="'+d.contentUrl+'">').join('\n')
     html=html.replace('</head>',links+'\n<script type="application/ld+json">'+JSON.stringify(crumbs)+'</script>\n</head>')
   }
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'dist/.vite/manifest.json'), 'utf8'))

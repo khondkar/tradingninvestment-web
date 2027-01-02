@@ -225,8 +225,10 @@ const researchDetails = new Map([
 
 // Use the same dated observations as the HTML and the interactive comparison.
 const sectorFile = file => JSON.parse(fs.readFileSync(path.join(root, 'src/pages/sectors', file), 'utf8'))
-const snapshot = sectorFile('fundamentals.json')
+const originalSnapshot = sectorFile('fundamentals.json')
+const comparisonSnapshot = sectorFile('study/xlu-fundamentals.json')
 for (const { symbol, path: route } of sectorPublications) {
+  const snapshot = ['XLU','XLC'].includes(symbol)?comparisonSnapshot:originalSnapshot
   const f = snapshot.funds[symbol]
   const key = symbol.toLowerCase()
   researchDetails.set(route, [
@@ -265,6 +267,19 @@ researchDetails.set(spyRoute, [
   'SPY, VOO, IVV and SPYM expenses '+siteOrigin+spyRoute+'#spy-expense-data',
   'Investment example '+siteOrigin+spyRoute+'?amount=10000&start=2016&end=2025&view=total#spy-growth',
 ])
+
+for(const {symbol,path:route} of [spy,...sectorPublications.filter(p=>['XLU','XLC'].includes(p.symbol))]){
+  const key=symbol.toLowerCase()
+  if(symbol!=='XLU'){
+    const study=sectorFile('indexdata/'+key+'-portfolio-stress.json')
+    researchDetails.get(route).push(...study.answers.map(a=>a.name+' '+siteOrigin+route+'#'+a.id))
+  }
+  researchDetails.get(route).push(
+    'SPY portfolio weights, drawdowns, annual returns, volatility, income and recovery dates '+siteOrigin+route+'#'+key+'-portfolio-impact',
+    (symbol==='XLC'?'VOX telecom history before XLC launched':'Historical '+symbol+' returns')+' and paired simulations with and without 2008 '+siteOrigin+route+'#'+key+'-stress-2008',
+    'Portfolio and stress test inputs and results (JSON) '+siteOrigin+'/data/'+key+'-portfolio-stress.json',
+  )
+}
 
 const full = [
   '# TradingNInvestment Research Corpus',

@@ -49,3 +49,21 @@ for(const key of Object.keys(registered)){
 }
 const {library}=read('public/data/portfolio-lab/index.json')
 write('tickers',Object.keys(library).filter(t=>t!=='CASH').sort())
+
+// Only compact chart values enter the client. Keep the full matched observations
+// in the downloadable files generated alongside each article.
+const {resilienceStudy}=await import('./etf-resilience.mjs')
+const {fundAnswers}=await import('./etf-answers.mjs')
+const valuation=read(path+'study/xlu-fundamentals.json')
+const inputs=[read(path+'indexdata/spy.json'),read(path+'xlu.json'),read(path+'xlc.json')]
+const studies={}
+for(const symbol of ['SPY','XLU','XLC']){
+  const {view,download}=resilienceStudy(symbol,...inputs)
+  if(symbol!=='XLU'){
+    const years=read(path+'indexdata/years/'+symbol.toLowerCase()+'.json')
+    view.answers=download.answers=fundAnswers(symbol==='SPY'?inputs[0]:inputs[2],inputs[0],inputs[2],years.history??years,valuation)
+  }
+  studies[symbol]=view
+  write(symbol.toLowerCase()+'-portfolio-stress',download)
+}
+write('portfolio-studies',studies)

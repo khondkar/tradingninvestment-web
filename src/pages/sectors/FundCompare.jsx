@@ -16,7 +16,7 @@ const pct=n=>(n>0?'+':'')+n.toFixed(2)+'%'
 const display=new Intl.ListFormat('en-US',{style:'long',type:'conjunction'})
 return function Compare({palette,Curve,period,FromCalculator,list,investment,amountControl}){
  const {tickers:chosen,rows:history}=list
- const utility=symbol==='XLU'
+ const utility=symbol==='XLU'||symbol==='XLC'
  const amount=investment??period?.amount??10000
  const format=v=>amount%1||amount<100?'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):money(v)
  const growth='Growth of '+format(amount)
@@ -44,7 +44,7 @@ return function Compare({palette,Curve,period,FromCalculator,list,investment,amo
  },[chosen,sample,amount,gaps])
  return <section className="tq-content" data-no-chart-share="" id={key+'-compare'}>
   {utility&&<UtilitiesPairs list={list}/>}
-  <h2 className={utility&&list.editing?'xup-custom-title':undefined}>{list.editing?'Custom comparison':utility&&chosen.length===2?'XLU vs '+chosen[1]:chosen.length>1?symbol+' vs. '+display.format(chosen.slice(1)):symbol+' performance'}</h2>
+  <h2 className={utility&&list.editing?'xup-custom-title':undefined}>{list.editing?'Custom comparison':utility&&chosen.length===2?symbol+' vs '+chosen[1]:chosen.length>1?symbol+' vs. '+display.format(chosen.slice(1)):symbol+' performance'}</h2>
   {utility&&chosen.length>2&&<GroupFinding results={results} first={first} amount={amount} loss={view==='Drawdown'} last={last} through={period&&actual==='Selected'?period.through:data.profile.through}/>}
   {actual==='Selected'&&<FromCalculator period={{...period,amount}}/>}
   {amountControl}
@@ -64,7 +64,7 @@ return function Compare({palette,Curve,period,FromCalculator,list,investment,amo
    {results.funds.map((f,i)=><tr key={f.symbol}><th scope="row" style={{color:palette[i]}}>{f.symbol}</th><td>{utility?f.value.toLocaleString('en-US',{style:'currency',currency:'USD'}):format(f.value)}</td><td>{pct(f.change)}</td><td className="tq-down">{pct(f.loss)}</td><td>{date(f.low)}</td><td>{f.recovery?date(f.recovery):f.loss<0?'Open':'—'}</td></tr>)}
   </tbody></table></div>
   <p className="tq-note">Comparisons use only dates with an adjusted close for every selected fund. A shorter series can move both the start and end of the chart. {leveraged&&'Leveraged and inverse funds reset frequently. Compounding can cause longer-term performance to differ from a simple multiple of the index.'}</p>
-  {utility&&list.editing&&<p><a href="#xlu-peer-study">How did XLU, VPU and FUTY compare each year? →</a></p>}
+  {symbol==='XLU'&&list.editing&&<p><a href="#xlu-peer-study">How did XLU, VPU and FUTY compare each year? →</a></p>}
   <a href={'#'+key+'-calculator'}>Try your own amount and dates →</a></section>
 }
 

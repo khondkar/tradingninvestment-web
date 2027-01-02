@@ -1,132 +1,132 @@
-#article #xlu-fundamentals{
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund{
   --ink:#102e42;--muted:#486374;--line:#dbe5e9;--sun:#007763;--mint:#345ac3;
   container:utilities / inline-size;max-width:100%;color:var(--ink);background:white;
   font:500 16px/1.4 'Instrument Sans',Arial,sans-serif;font-variant-numeric:tabular-nums;
   margin:0 auto;scroll-margin-top:100px;text-align:left
 }
-#xlu-fundamentals *{box-sizing:border-box}
-#xlu-fundamentals :is(.xf-head,.xf-tools,.xf-tools label,.xf-tools a,.xf-legend,.xf-legend span){
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund *{box-sizing:border-box}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund :is(.xf-head,.xf-tools,.xf-tools label,.xf-tools a,.xf-legend,.xf-legend span){
   display:flex;align-items:center;gap:10px
 }
-#xlu-fundamentals :is(.xf-head,.xf-legend){justify-content:space-between}
-#xlu-fundamentals .xf-head{margin:0 0 16px;flex-wrap:wrap}
-#article #xlu-fundamentals h2{font:750 clamp(24px,3.5cqi,32px)/1.12 'Instrument Sans',Arial,sans-serif!important;letter-spacing:-1.1px!important;color:var(--ink)!important;margin:0!important}
-#xlu-fundamentals .xf-tools label{font-size:14px;font-weight:600;color:var(--muted)}
-#article #xlu-fundamentals :is(select,.xf-tools a){
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund :is(.xf-head,.xf-legend){justify-content:space-between}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-head{margin:0 0 16px;flex-wrap:wrap}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund h2{font:750 clamp(24px,3.5cqi,32px)/1.12 'Instrument Sans',Arial,sans-serif!important;letter-spacing:-1.1px!important;color:var(--ink)!important;margin:0!important}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tools label{font-size:14px;font-weight:600;color:var(--muted)}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund :is(select,.xf-tools a){
   font:700 14px/1.1 'Instrument Sans',Arial,sans-serif;color:#123449;background:white;
   border:1px solid #bdcfd7;border-radius:8px;min-height:41px;cursor:pointer;
   padding:0 12px;box-shadow:0 1px 2px #001e3210;text-decoration:none;gap:6px
 }
-#article #xlu-fundamentals :is(select,.xf-tools a):hover{border-color:#007668;background:#f3fcfa}
-#xlu-fundamentals .xf-board{border:1px solid var(--line);border-radius:18px;background:#fff;padding:0 clamp(14px,3cqi,32px);print-color-adjust:exact}
-#article #xlu-fundamentals button{appearance:none;font:inherit;cursor:pointer;box-shadow:none;background:none;border:0;padding:0;margin:0;border-radius:0;text-transform:none;letter-spacing:normal;color:inherit}
-#article #xlu-fundamentals select{width:clamp(145px,24cqi,210px)}
-#xlu-fundamentals .xf-tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#edf2f6;border-radius:13px;padding:4px;margin-top:21px}
-#article #xlu-fundamentals .xf-tabs button{font-size:clamp(14px,1.85cqi,17px);font-weight:650;border-radius:10px;min-height:41px;color:#395168}
-#article #xlu-fundamentals .xf-tabs button:hover{color:var(--sun)}
-#article #xlu-fundamentals .xf-tabs button[aria-pressed=true]{color:#005e50;box-shadow:0 1px 5px #102e4224,0 0 0 1px #102e4208;background:white}
-#article #xlu-fundamentals button:focus-visible{outline:2px solid #06725e;outline-offset:2px}
-#xlu-fundamentals .xf-graphic{display:grid;grid-template-columns:53fr 42fr;align-items:center;gap:4.2cqi;padding:20px 0 8px}
-#xlu-fundamentals .xf-figure{width:100%;max-width:495px;justify-self:center;text-align:center}
-#xlu-fundamentals .xf-wheel{display:block;width:100%;height:auto;overflow:visible;text-anchor:middle}
-#xlu-fundamentals .xf-wheel text{font-family:'Instrument Sans',Arial,sans-serif;pointer-events:none;user-select:none}
-#xlu-fundamentals .xf-symbol{font-size:18px;font-weight:760;letter-spacing:-.4px}
-#xlu-fundamentals .xf-value{font-size:16px;font-weight:540;letter-spacing:-.3px}
-#xlu-fundamentals .xf-core-symbol{font-size:21px;font-weight:760;letter-spacing:1px}
-#xlu-fundamentals .xf-core-value{font-size:42px;font-weight:740;letter-spacing:-1.25px}
-#xlu-fundamentals .xf-core-rank{font-size:18px;font-weight:590;letter-spacing:-.25px}
-#xlu-fundamentals .xf-end{font-size:14px;font-weight:720;letter-spacing:.7px}
-#xlu-fundamentals .xf-pick{outline:none;cursor:pointer;touch-action:manipulation}
-#xlu-fundamentals .xf-pick:is(:focus-visible,:hover) path{stroke:#244d9d;stroke-width:2.75}
-#xlu-fundamentals .xf-pick:focus-visible path{stroke:#071d35;stroke-dasharray:6 3;stroke-width:4}
-#xlu-fundamentals .xf-direction{color:var(--muted);font-size:13px;line-height:1.35;min-height:40px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:12px}
-#xlu-fundamentals .xf-tab-short{display:none}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund :is(select,.xf-tools a):hover{border-color:#007668;background:#f3fcfa}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-board{border:1px solid var(--line);border-radius:18px;background:#fff;padding:0 clamp(14px,3cqi,32px);print-color-adjust:exact}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund button{appearance:none;font:inherit;cursor:pointer;box-shadow:none;background:none;border:0;padding:0;margin:0;border-radius:0;text-transform:none;letter-spacing:normal;color:inherit}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund select{width:clamp(145px,24cqi,210px)}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#edf2f6;border-radius:13px;padding:4px;margin-top:21px}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tabs button{font-size:clamp(14px,1.85cqi,17px);font-weight:650;border-radius:10px;min-height:41px;color:#395168}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tabs button:hover{color:var(--sun)}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tabs button[aria-pressed=true]{color:#005e50;box-shadow:0 1px 5px #102e4224,0 0 0 1px #102e4208;background:white}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund button:focus-visible{outline:2px solid #06725e;outline-offset:2px}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-graphic{display:grid;grid-template-columns:53fr 42fr;align-items:center;gap:4.2cqi;padding:20px 0 8px}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-figure{width:100%;max-width:495px;justify-self:center;text-align:center}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-wheel{display:block;width:100%;height:auto;overflow:visible;text-anchor:middle}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-wheel text{font-family:'Instrument Sans',Arial,sans-serif;pointer-events:none;user-select:none}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-symbol{font-size:18px;font-weight:760;letter-spacing:-.4px}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-value{font-size:16px;font-weight:540;letter-spacing:-.3px}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-core-symbol{font-size:21px;font-weight:760;letter-spacing:1px}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-core-value{font-size:42px;font-weight:740;letter-spacing:-1.25px}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-core-rank{font-size:18px;font-weight:590;letter-spacing:-.25px}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-end{font-size:14px;font-weight:720;letter-spacing:.7px}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-pick{outline:none;cursor:pointer;touch-action:manipulation}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-pick:is(:focus-visible,:hover) path{stroke:#244d9d;stroke-width:2.75}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-pick:focus-visible path{stroke:#071d35;stroke-dasharray:6 3;stroke-width:4}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-direction{color:var(--muted);font-size:13px;line-height:1.35;min-height:40px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:12px}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tab-short{display:none}
 @media(prefers-reduced-motion:no-preference){
-  #xlu-fundamentals .xf-arc{transition:stroke-dasharray .16s cubic-bezier(.2,.7,.15,1)}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-arc{transition:stroke-dasharray .16s cubic-bezier(.2,.7,.15,1)}
 }
-#xlu-fundamentals .xf-kicker{color:var(--muted);font-size:13px;font-weight:570;margin:0 0 11px}
-#article #xlu-fundamentals .xf-story h3{font:740 clamp(23px,3.25cqi,34px)/1.14 'Instrument Sans',Arial,sans-serif!important;letter-spacing:-.04em!important;color:var(--ink)!important;margin:0!important;text-wrap:balance}
-#article #xlu-fundamentals .xf-story em{color:var(--sun);font-style:normal}
-#xlu-fundamentals .xf-pair{margin:20px 0 16px;border-block:1px solid var(--line)}
-#xlu-fundamentals .xf-fund{display:grid;grid-template-columns:13px 1fr auto;gap:10px;align-items:center;padding:12px 0;color:var(--sun)}
-#xlu-fundamentals .xf-fund+.xf-fund{color:var(--mint);border-top:1px solid var(--line)}
-#xlu-fundamentals .xf-swatch{background:currentColor;width:12px;height:12px;border-radius:100%}
-#xlu-fundamentals .xf-fund strong{font-size:17px;line-height:1.15}
-#xlu-fundamentals .xf-fund small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
-#xlu-fundamentals .xf-fund b{font-size:clamp(21px,3cqi,30px);letter-spacing:-.04em}
-#article #xlu-fundamentals .xf-reading{color:#354f65;line-height:1.5;font-size:clamp(15px,1.85cqi,18px);text-wrap:pretty}
-#article #xlu-fundamentals button.xf-explore,#article #xlu-fundamentals .xf-direction button{color:#006d5a;font-weight:650;min-height:39px}
-#article #xlu-fundamentals button.xf-explore{margin-top:4px}
-#article #xlu-fundamentals :is(button.xf-explore,.xf-direction button):hover{text-decoration:underline}
-#xlu-fundamentals .xf-legend{padding:13px 0;border-top:1px solid #d7e3eb;color:#506579;font-size:13px}
-#xlu-fundamentals .xf-legend span:first-child{flex-wrap:wrap;row-gap:0}
-#xlu-fundamentals .xf-legend span:last-child{gap:6px;color:var(--ink);font-weight:700}
-#article #xlu-fundamentals :is(.xf-all,.xc-next){display:inline-block;margin:10px 0;color:var(--sun);font-weight:660}
-#article #xlu-fundamentals table{width:100%;border-collapse:collapse;table-layout:fixed;margin:9px 0 0;background:white;border:0;min-width:0}
-#article #xlu-fundamentals :is(td,th,tr){color:var(--ink);border:0;background:none;white-space:normal;line-height:1.32}
-#article #xlu-fundamentals :is(th,td){padding:12px 13px;text-align:right;border-bottom:1px solid var(--line);font-size:16px;font-weight:650}
-#article #xlu-fundamentals tr>:first-child{text-align:left;width:46%}
-#article #xlu-fundamentals thead th{font-size:14px;font-weight:700;color:var(--muted)}
-#article #xlu-fundamentals th small{display:block;font-weight:450;font-size:13px;color:var(--muted);margin-top:2px}
-#article #xlu-fundamentals tr>:nth-child(2){color:var(--sun)}
-#article #xlu-fundamentals tr>:nth-child(3){color:var(--mint)}
-#article #xlu-fundamentals td{font-size:clamp(16px,2.3cqi,21px);font-weight:700;letter-spacing:-.4px;white-space:nowrap}
-#article #xlu-fundamentals td:last-child{font-size:clamp(14px,1.9cqi,18px);color:var(--muted);font-weight:550}
-#article #xlu-fundamentals tr[data-current=true]{background:#f1f8fa}
-#article #xlu-fundamentals tr[data-current=true] th{box-shadow:inset 3px 0 #138979}
-#xlu-fundamentals .xf-sources{margin:14px 0 6px;color:var(--muted);font-size:13px;line-height:1.75}
-#xlu-fundamentals .xf-sources a{color:#085f78;font-weight:650}
-#article #xlu-fundamentals summary{color:#125674;font-weight:650;font-size:15px;padding:8px 0;cursor:pointer}
-#article #xlu-fundamentals details p{font-size:15px!important;line-height:1.6!important;color:var(--muted)!important}
-#article #xlu-fundamentals .xf-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
-#xlu-fundamentals .xf-short{display:none}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-kicker{color:var(--muted);font-size:13px;font-weight:570;margin:0 0 11px}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-story h3{font:740 clamp(23px,3.25cqi,34px)/1.14 'Instrument Sans',Arial,sans-serif!important;letter-spacing:-.04em!important;color:var(--ink)!important;margin:0!important;text-wrap:balance}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-story em{color:var(--sun);font-style:normal}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-pair{margin:20px 0 16px;border-block:1px solid var(--line)}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-fund{display:grid;grid-template-columns:13px 1fr auto;gap:10px;align-items:center;padding:12px 0;color:var(--sun)}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-fund+.xf-fund{color:var(--mint);border-top:1px solid var(--line)}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-swatch{background:currentColor;width:12px;height:12px;border-radius:100%}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-fund strong{font-size:17px;line-height:1.15}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-fund small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-fund b{font-size:clamp(21px,3cqi,30px);letter-spacing:-.04em}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-reading{color:#354f65;line-height:1.5;font-size:clamp(15px,1.85cqi,18px);text-wrap:pretty}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund button.xf-explore,#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-direction button{color:#006d5a;font-weight:650;min-height:39px}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund button.xf-explore{margin-top:4px}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund :is(button.xf-explore,.xf-direction button):hover{text-decoration:underline}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-legend{padding:13px 0;border-top:1px solid #d7e3eb;color:#506579;font-size:13px}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-legend span:first-child{flex-wrap:wrap;row-gap:0}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-legend span:last-child{gap:6px;color:var(--ink);font-weight:700}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund :is(.xf-all,.xc-next){display:inline-block;margin:10px 0;color:var(--sun);font-weight:660}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund table{width:100%;border-collapse:collapse;table-layout:fixed;margin:9px 0 0;background:white;border:0;min-width:0}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund :is(td,th,tr){color:var(--ink);border:0;background:none;white-space:normal;line-height:1.32}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund :is(th,td){padding:12px 13px;text-align:right;border-bottom:1px solid var(--line);font-size:16px;font-weight:650}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund tr>:first-child{text-align:left;width:46%}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund thead th{font-size:14px;font-weight:700;color:var(--muted)}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund th small{display:block;font-weight:450;font-size:13px;color:var(--muted);margin-top:2px}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund tr>:nth-child(2){color:var(--sun)}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund tr>:nth-child(3){color:var(--mint)}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund td{font-size:clamp(16px,2.3cqi,21px);font-weight:700;letter-spacing:-.4px;white-space:nowrap}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund td:last-child{font-size:clamp(14px,1.9cqi,18px);color:var(--muted);font-weight:550}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund tr[data-current=true]{background:#f1f8fa}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund tr[data-current=true] th{box-shadow:inset 3px 0 #138979}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-sources{margin:14px 0 6px;color:var(--muted);font-size:13px;line-height:1.75}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-sources a{color:#085f78;font-weight:650}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund summary{color:#125674;font-weight:650;font-size:15px;padding:8px 0;cursor:pointer}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund details p{font-size:15px!important;line-height:1.6!important;color:var(--muted)!important}
+#article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-short{display:none}
 @container utilities (max-width:700px){
-  #xlu-fundamentals .xf-head{gap:12px;margin-bottom:12px}
-  #xlu-fundamentals .xf-tools{justify-content:space-between;width:100%}
-  #xlu-fundamentals .xf-tools,#xlu-fundamentals .xf-tools label{gap:5px}
-  #xlu-fundamentals .xf-tools label{font-size:13px}
-  #article #xlu-fundamentals :is(select,.xf-tools a){padding-inline:6px;font-size:13px}
-  #article #xlu-fundamentals select{width:clamp(122px,49cqi,215px)}
-  #xlu-fundamentals .xf-tabs{margin-top:14px;grid-template-columns:1.25fr .7fr 1.1fr 1fr}
-  #article #xlu-fundamentals .xf-tabs button{font-size:clamp(12px,3.85cqi,15px);line-height:1.13;padding:4px 3px}
-  #xlu-fundamentals .xf-graphic{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:15px 0 12px}
-  #xlu-fundamentals .xf-story,#xlu-fundamentals .xf-story>[aria-live]{display:contents}
-  #xlu-fundamentals .xf-figure{align-self:center;max-width:420px}
-  #xlu-fundamentals .xf-kicker{order:-2;margin-bottom:6px;text-align:center;font-size:12px}
-  #article #xlu-fundamentals .xf-story h3{order:-1;font-size:clamp(20px,6cqi,27px)!important;margin-bottom:12px!important;text-align:center}
-  #xlu-fundamentals .xf-direction{font-size:12px}
-  #xlu-fundamentals .xf-pair{display:grid;grid-template-columns:1fr 1fr;margin:14px 0 12px}
-  #xlu-fundamentals .xf-fund{display:flex;flex-direction:column;gap:2px;text-align:center;position:relative;padding:10px 3px}
-  #xlu-fundamentals .xf-fund+.xf-fund{border:0;border-left:1px solid var(--line)}
-  #xlu-fundamentals .xf-fund strong{font-size:15px}
-  #xlu-fundamentals .xf-fund strong:before{content:'';display:inline-block;background:currentColor;border-radius:100%;width:10px;height:10px;margin-right:5px}
-  #xlu-fundamentals .xf-swatch{display:none}
-  #xlu-fundamentals .xf-fund small{font-size:12px}
-  #xlu-fundamentals .xf-fund b{margin-top:auto}
-  #article #xlu-fundamentals button.xf-explore{align-self:flex-start}
-  #xlu-fundamentals .xf-legend{font-size:13px}
-  #xlu-fundamentals .xf-legend span:last-child{display:none}
-  #xlu-fundamentals .xf-full{display:none}
-  #xlu-fundamentals .xf-short{display:inline}
-  #article #xlu-fundamentals :is(th,td){padding:13px 4px;font-size:clamp(12px,3.7cqi,16px)}
-  #article #xlu-fundamentals tr>:first-child{width:35%;padding-left:7px}
-  #article #xlu-fundamentals tr>:last-child{width:25%;font-size:clamp(11.5px,3.5cqi,15px)}
-  #article #xlu-fundamentals th small{display:none}
-  #article #xlu-fundamentals thead th{font-size:clamp(11px,3.3cqi,14px)}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-head{gap:12px;margin-bottom:12px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tools{justify-content:space-between;width:100%}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tools,:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tools label{gap:5px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tools label{font-size:13px}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund :is(select,.xf-tools a){padding-inline:6px;font-size:13px}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund select{width:clamp(122px,49cqi,215px)}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tabs{margin-top:14px;grid-template-columns:1.25fr .7fr 1.1fr 1fr}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tabs button{font-size:clamp(12px,3.85cqi,15px);line-height:1.13;padding:4px 3px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-graphic{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:15px 0 12px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-story,:is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-story>[aria-live]{display:contents}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-figure{align-self:center;max-width:420px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-kicker{order:-2;margin-bottom:6px;text-align:center;font-size:12px}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-story h3{order:-1;font-size:clamp(20px,6cqi,27px)!important;margin-bottom:12px!important;text-align:center}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-direction{font-size:12px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-pair{display:grid;grid-template-columns:1fr 1fr;margin:14px 0 12px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-fund{display:flex;flex-direction:column;gap:2px;text-align:center;position:relative;padding:10px 3px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-fund+.xf-fund{border:0;border-left:1px solid var(--line)}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-fund strong{font-size:15px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-fund strong:before{content:'';display:inline-block;background:currentColor;border-radius:100%;width:10px;height:10px;margin-right:5px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-swatch{display:none}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-fund small{font-size:12px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-fund b{margin-top:auto}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund button.xf-explore{align-self:flex-start}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-legend{font-size:13px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-legend span:last-child{display:none}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-full{display:none}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-short{display:inline}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund :is(th,td){padding:13px 4px;font-size:clamp(12px,3.7cqi,16px)}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund tr>:first-child{width:35%;padding-left:7px}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund tr>:last-child{width:25%;font-size:clamp(11.5px,3.5cqi,15px)}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund th small{display:none}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund thead th{font-size:clamp(11px,3.3cqi,14px)}
 }
 @container utilities (max-width:424px){
-  #xlu-fundamentals .xf-tab-short{display:inline}
-  #xlu-fundamentals .xf-tab-name{display:none}
-  #xlu-fundamentals .xf-tabs{grid-template-columns:1.25fr .8fr .8fr 1.15fr}
-  #article #xlu-fundamentals .xf-tabs button{font-size:clamp(13px,4cqi,15px)}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tab-short{display:inline}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tab-name{display:none}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tabs{grid-template-columns:1.25fr .8fr .8fr 1.15fr}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-tabs button{font-size:clamp(13px,4cqi,15px)}
 }
 @container utilities (max-width:390px){
-  #xlu-fundamentals .xf-figure{width:calc(100% + 21px)}
-  #xlu-fundamentals .xf-symbol{font-size:19px}
-  #xlu-fundamentals .xf-value{font-size:17px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-figure{width:calc(100% + 21px)}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-symbol{font-size:19px}
+  :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund .xf-value{font-size:17px}
 }
 @container utilities (max-width:335px){
-  #article #xlu-fundamentals tr>:first-child{width:32%}
-  #article #xlu-fundamentals tr>:last-child{width:26%}
-  #article #xlu-fundamentals :is(td,th){padding-inline:1px}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund tr>:first-child{width:32%}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund tr>:last-child{width:26%}
+  #article :is(#xlu-fundamentals,#xlc-fundamentals,#spy-fundamentals).xu-fund :is(td,th){padding-inline:1px}
 }
