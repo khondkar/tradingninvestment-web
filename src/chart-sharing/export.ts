@@ -25,7 +25,7 @@ export async function capture(el: Element, paper: string) {
     style:{ maxHeight:'none', maxWidth:'none', overflow:'visible', margin:'0', transform:'none',
       ...(el.matches('.tni-trade-chart')?{background:night?'#0e1c30':paper}:{}),
       ...(prices?{width:w+'px',minWidth:w+'px',tableLayout:'fixed'}:{}) },
-    filter:node => node===el || !(node instanceof Element) || node.matches('.vq-matrix > button') ||
+    filter:node => node===el || !(node instanceof Element) || node.matches('.vq-matrix > button,.xu-lead-chart .xu-point > button') ||
       !node.matches(excluded+',.mr-writer,.vq-switch,.vq-observed,.mmm-charts .de-controls,.mmm-charts .dow-adjust-chart figcaption label'),
     // Restore relative bar positions when the narrow mobile table is exported wider.
     onCloneNode:copy=>{
