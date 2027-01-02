@@ -44,7 +44,6 @@ const fundedResearch: ResearchItem[] = [...tradingRoutes.filter(r=>r.path===scan
 }))
 
 export const researchItems: ResearchItem[] = ([
-  ...fundedResearch,
   {
     ...xlf, name: 'Financial Select Sector SPDR ETF', symbol: 'XLF',
     categories: ['etf', 'sp500', 'comparison', 'drawdowns'], kind: 'article',
@@ -109,6 +108,7 @@ export const researchItems: ResearchItem[] = ([
     publishedAt: '2026-10-18',
   },
   ...additionalPublications,
+  ...fundedResearch,
 ] satisfies ResearchItem[]).filter(item => isArticlePublic(item.path))
 
 // Source metadata is retained for the build-time image audit; final image paths
