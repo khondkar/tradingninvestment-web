@@ -154,7 +154,7 @@ const dealGroups={
   Verified:{color:'#007365',note:'The firm published these offers. Confirm the price at checkout.'},
   'Not verified':{color:'#376da4',note:'We couldn’t verify the exact terms of these offers with the firms.'},
   Expired:{color:'#b34831',note:'The listed deadline has passed. These are historical offers.'},
-  Recheck:{color:'#99620d',note:'These offers were checked at least seven days ago. Check the latest terms with the firm.'},
+  'Previously verified':{color:'#99620d',note:'The latest check failed or the confirmation is seven days old. Check the current terms with the firm.'},
 }
 export function OfferChart({offers,active,choose}:{offers:Deal[];active:string;choose:(s:DealGroup|'All')=>void}){
   const [hover,setHover]=useState<number|null>(null)

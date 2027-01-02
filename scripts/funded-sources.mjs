@@ -105,9 +105,19 @@ export function reviewOffers(old, observations, today=day()){
     seen.add(o)
     assert(!o.endsOn||o.endsOn>=obs.snapshot,'Expired deal cannot be renewed')
     assert(['confirmed','ended','review'].includes(obs.status),'Unknown deal status')
-    o.checkedAt=obs.snapshot
+    assert(!o.lastAttemptAt||obs.snapshot>=o.lastAttemptAt,'Stale offer attempt')
+    if(obs.status==='review'){
+      // A failed check must never replace a firm's last successful confirmation.
+      o.checkedAt??=old.checkedAt
+      o.lastAttemptAt=obs.snapshot
+      o.checkIssue=obs.reason==='Unavailable'?'unavailable':'terms'
+    }else{
+      delete o.lastAttemptAt
+      delete o.checkIssue
+      o.checkedAt=obs.snapshot
+      if(obs.snapshot>next.checkedAt)next.checkedAt=obs.snapshot
+    }
     o.confirmation=obs.status
-    if(obs.snapshot>next.checkedAt)next.checkedAt=obs.snapshot
   }
   if(next.checkedAt>old.checkedAt)for(const o of next.offers)o.checkedAt??=old.checkedAt
   return next

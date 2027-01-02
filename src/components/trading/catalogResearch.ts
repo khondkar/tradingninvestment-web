@@ -45,7 +45,7 @@ export const transfersFor=(id:string)=>{
   const record=paid.records.find(r=>r.id===(id==='vest-markets'?'vest':id))
   return record?{...record,asOf:paid.asOf,source:'Payout Junction',methodology:paid.methodology}:null
 }
-export const method='Each option is a plan, size and fee configuration from a dated provider snapshot. Entry fees exclude unlisted costs. A blank field means unknown. Prices can change and a listing does not establish current availability.'
+export const method='Each option is a plan, size and fee configuration from a dated provider snapshot. Entry fees exclude unlisted costs. The firm’s schedule takes precedence for an exact tier. Conflicting directory quotes stay separate. A blank field means unknown. Prices can change and a listing does not establish current availability.'
 export const payoutScope='These are transfers associated with the brand across tracked wallets. Bank payments are outside this dataset. Transfers can include operating expenses and do not establish a plan’s payout rate or future payouts.'
 export const unique=<T,>(a:T[])=>[...new Set(a)]
 export function sources(rows:Offer[]){

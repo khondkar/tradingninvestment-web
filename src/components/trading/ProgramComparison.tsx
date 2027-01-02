@@ -8,7 +8,7 @@ import { activationFor, alertLabels, kinds, quoteFor, rulesFor, type Kind } from
 import { allFields, getMetric, research } from './fundedMetrics'
 import { simulateCost, simulationNote, type Adjustments } from './fundedCostModel'
 import { attemptCost, modelNote, usd } from './fundedDecisions'
-import { dealData } from './fundedDeals'
+import { dealData, offerDate } from './fundedDeals'
 import { methodology, payoutFor, payoutNote, payoutPeriod, payoutWindow, periodNames, type WindowKey } from './payoutEvidence'
 import { evaluationScale } from './FundedGuide'
 import { reviewFor, reviewMethod } from './reviewEvidence'
@@ -298,7 +298,7 @@ export function ProgramComparison({chosen,change,close,start,pickSecond=false}:P
         <details className="cx-detail"><summary>Check a checkout price</summary>
           {rows.map((p,i)=><div key={p.id}><b>{p.name} · Brand offers</b>
             {offers[i].length?offers[i].map((o,j)=><div key={j+'-'+o.brand+'-'+o.code}><p>{o.brand} · {o.code||'No code'} · {o.status}</p>
-              <p>{o.detail}</p><DealCheck o={o}/></div>):<p>No recorded offer.</p>}
+              <small>{offerDate(o)}</small><p>{o.detail}</p><DealCheck o={o}/></div>):<p>No recorded offer.</p>}
           </div>)}
         </details>
     </>

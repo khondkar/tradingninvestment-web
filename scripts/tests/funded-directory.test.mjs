@@ -183,7 +183,7 @@ test('rating bands count each scored listing once and separate single-site ratin
   assert.doesNotMatch(html,/NaN|Infinity/)
 })
 test('offer squares identify individual deals with a single keyboard entry point',async()=>{
-  const offers=['Verified','Not verified','Expired','Recheck','Verified','Verified','Not verified'].map((status,i)=>({
+  const offers=['Verified','Not verified','Expired','Previously verified','Verified','Verified','Not verified'].map((status,i)=>({
     status,brand:'Firm '+(i%3),detail:'Deal '+i,code:i===0?'FIRST':null
   }))
   const html=renderToStaticMarkup(createElement(OfferChart,{offers,active:'All',choose:()=>{}}))
@@ -606,11 +606,11 @@ test('offer sources, expiry and firm-level separation',async()=>{
   const byCode=code=>info.offers.find(o=>o.code===code)
   assert.equal(byCode('2BILLION25').status,'Expired')
   assert.equal(byCode('BF40').status,'Expired')
-  assert.equal(byCode('CLUB').status,byCode('CLUB').confirmation==='ended'?'Expired':byCode('CLUB').confirmation==='review'?'Recheck':'Verified')
+  assert.equal(byCode('CLUB').status,byCode('CLUB').confirmation==='ended'?'Expired':byCode('CLUB').checkedAt>'2026-12-30'?'Not verified':byCode('CLUB').confirmation==='review'&&(!byCode('CLUB').lastAttemptAt||byCode('CLUB').lastAttemptAt<='2026-12-30')?'Previously verified':'Verified')
   assert.equal(byCode('LEGACY5PACK').status,'Not verified')
   const club=byCode('CLUB')
   const after=dealData(undefined,new Date(Math.max(Date.parse('2027-01-07'),Date.parse(club.checkedAt)+7*86400000)).toISOString().slice(0,10))
-  assert.equal(after.offers.find(o=>o.code==='CLUB').status,club.confirmation==='ended'?'Expired':'Recheck')
+  assert.equal(after.offers.find(o=>o.code==='CLUB').status,club.confirmation==='ended'?'Expired':'Previously verified')
   assert.equal(after.offers.find(o=>o.code==='ALPHA20').status,'Expired')
   const only=fundedData(select({query:'Topstep'})).deals.offers
   assert(only.length&&only.every(o=>o.firmId==='topstep'))
@@ -1137,4 +1137,62 @@ test('funded scenarios have restorable URLs and matching initial HTML results',a
     if(scenario.key==='daily')assert.equal(scenario.result,'Reset required')
     if(scenario.key==='fees')assert.equal(scenario.result,'Standard $394 · No activation $475')
   }
+})
+
+test('an unsuccessful check immediately removes verification but preserves the last confirmed date',async()=>{
+  const {reviewOffers}=await import('../funded-sources.mjs')
+  const {dealStatus,offerCaveat}=await server.ssrLoadModule('/src/components/trading/fundedDeals.ts')
+  const old={checkedAt:'2027-01-02',offers:[{official:'https://example.org/offer',brand:'Test',code:'ONE',detail:'First purchase',endsOn:null,confirmation:'confirmed'}]}
+  const item=old.offers[0]
+  const pending={...item,snapshot:'2027-01-02',status:'review',reason:'Unavailable'}
+  const first=reviewOffers(old,[pending],pending.snapshot)
+  assert.equal(first.offers[0].checkedAt,old.checkedAt)
+  assert.equal(first.offers[0].checkIssue,'unavailable')
+  const retry=reviewOffers(first,[{...pending,snapshot:'2027-01-03',reason:'Exact terms need review'}],'2027-01-03')
+  assert.equal(retry.offers[0].lastAttemptAt,'2027-01-03')
+  assert.equal(retry.offers[0].checkedAt,'2027-01-02')
+  assert.equal(retry.offers[0].checkIssue,'terms')
+  for(const data of [first,retry]){
+    const o=data.offers[0],status=dealStatus(o,o.lastAttemptAt)
+    assert.equal(status,'Previously verified')
+    assert.match(offerCaveat({...o,status}),/couldn’t/)
+  }
+  assert.throws(()=>reviewOffers(retry,[{...pending,status:'confirmed'}],'2027-01-03'),/Stale/)
+  const renewed=reviewOffers(retry,[{...item,status:'confirmed',snapshot:'2027-01-04'}],'2027-01-04').offers[0]
+  assert.equal(renewed.checkedAt,'2027-01-04')
+  assert.equal(renewed.lastAttemptAt,undefined)
+  assert.equal(renewed.checkIssue,undefined)
+  assert.equal(dealStatus(renewed,'2027-01-04'),'Verified')
+  assert.equal(dealStatus(renewed,'2027-01-11'),'Previously verified')
+  assert.equal(dealStatus({...renewed,endsOn:'2027-01-10'},'2027-01-11'),'Expired')
+  assert.equal(dealStatus({...renewed,official:null},'2027-01-11'),'Not verified')
+})
+test('offer exports keep failed attempts distinct from successful matches',async()=>{
+  const {dealData}=await server.ssrLoadModule('/src/components/trading/fundedDeals.ts')
+  const data=dealData()
+  for(const offer of data.offers){
+    if(!offer.official)assert.equal(offer.lastConfirmedAt,null)
+    if(!offer.lastAttemptAt)continue
+    assert(offer.lastAttemptAt>=offer.checkedAt)
+    assert.equal(offer.lastConfirmedAt,offer.checkedAt)
+    assert(['Previously verified','Expired'].includes(offer.status))
+    assert(['unavailable','terms'].includes(offer.checkIssue))
+  }
+})
+test('firm evidence precedes directories without splicing fees or choosing an unconfirmed winner',async()=>{
+  const {listedFee,feeSources,FeeEvidence}=await server.ssrLoadModule('/src/components/trading/FeeEvidence.tsx')
+  const q={provider:'mint',source:'https://example.org/one',price:150,activation:49,currency:'USD',billing:'one-time',date:'2027-01-01'}
+  const row={...q,status:'conflict',checks:[{...q,source:'https://example.org/two',provider:'vs',billing:'monthly',price:180,activation:0,match:false}]}
+  for(const k of ['price','activation','billing'])assert.equal(listedFee(row,k),'Varies')
+  const before=JSON.stringify(row)
+  const firm={...q,provider:'tni',date:'2026-12-31',source:'https://example.org/firm',price:165,activation:null,match:false}
+  const full={...row,checks:[...row.checks,firm]}
+  assert.equal(feeSources(full)[0],firm)
+  assert.equal(listedFee(full,'price'),'$165')
+  assert.equal(listedFee(full,'activation'),'Unknown')
+  const html=renderToStaticMarkup(createElement(FeeEvidence,{row:full}))
+  assert(html.indexOf(firm.source)<html.indexOf(q.source))
+  for(const q of feeSources(full))assert(html.includes(q.source))
+  assert.match(html,/One time/);assert.match(html,/Monthly/);assert.match(html,/Unknown/)
+  assert.equal(JSON.stringify(row),before)
 })

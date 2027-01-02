@@ -3,7 +3,7 @@ import {useEffect,useRef,useState,type CSSProperties,type MouseEventHandler} fro
 import {dateLabel,hrefFor,type Program} from './fundedDirectory'
 import programs from './funded-programs.json'
 import {research} from './fundedMetrics'
-import {checked,dealData,sourcePage} from './fundedDeals'
+import {checked,dealData,sourcePage,offerDate,offerCaveat} from './fundedDeals'
 import {DealCheck,offerExample} from './ResearchTools'
 
 type Offer=ReturnType<typeof dealData>['offers'][number]
@@ -13,7 +13,7 @@ type Props={query:string;filters:Filters;update:(f:Filters)=>void;clear:()=>void
 const groups={
   Verified:{color:'#007b69',slug:'verified',note:'The firm published the offer. Check eligibility and the final price at checkout.'},
   'Not verified':{color:'#396ab4',slug:'unverified',note:'We couldn’t confirm these exact terms with the firm.'},
-  Recheck:{color:'#a16412',slug:'recheck',note:'These terms need a fresh check. Confirm availability with the firm.'},
+  'Previously verified':{color:'#92560d',slug:'recheck',note:'The firm advertised these terms earlier. Confirm them again before paying.'},
   Expired:{color:'#be5039',slug:'expired',note:'The listed deadline has passed. These offers are here for reference.'},
 }
 const order=Object.keys(groups) as Status[]
@@ -101,7 +101,7 @@ function headline(s:Study,f:Filters){
   if(f.source==='missing')return numberOf(s.missing.length,'firm')+' without an offer on file'
   if(f.status==='All')return numberOf(s.rows.length,'offer')+' from '+numberOf(firmCount(s.rows),'firm')
   if(f.status==='Not verified')return numberOf(s.rows.length,'unverified offer')
-  if(f.status==='Recheck')return numberOf(s.rows.length,'offer')+' to recheck'
+  if(f.status==='Previously verified')return numberOf(s.rows.length,'offer')+' to recheck'
   return numberOf(s.rows.length,f.status.toLowerCase()+' offer')
 }
 function featured(s:Study,f:Filters){
@@ -126,7 +126,7 @@ function DealChart({s,f,update}:{s:Study;f:Filters;update:Props['update']}){
       </svg>
       <div className="dl-centre" aria-hidden="true">
         {item?<><strong>{item.brand}</strong><span style={{color:groups[item.status].color}}>{item.code||item.status}</span></>:
-          <><b>{percent(count,s.dots.length)}</b><span style={{color:groups[main].color}}>{main==='Recheck'?'To recheck':main}</span></>}
+          <><b>{percent(count,s.dots.length)}</b><span style={{color:groups[main].color}}>{main}</span></>}
       </div>
       {s.dots.map((o,i)=>{
         const {x,y,size}=positions[i],enabled=f.status==='All'||o.status===f.status
@@ -215,8 +215,8 @@ function OfferDialog({s,filters,update,selected,toggle,compare}:{s:Study}&Pick<P
         <h2 id="dl-name">{o.brand}</h2>
         <OfferTerms o={o}/>
         {o.code&&(o.status==='Verified'?<Coupon code={o.code} key={o.key}/>:<strong className="dl-ref">Listed code · {o.code}</strong>)}
-        <div className="dl-date">Checked {dateLabel(o.checkedAt)}{o.endsOn?' · '+(o.status==='Expired'?'Ended ':'Ends ')+dateLabel(o.endsOn):' · No deadline listed'}</div>
-        <p className="dl-caveat">{groups[o.status].note}</p>
+        <div className="dl-date">{offerDate(o)}{o.endsOn?' · '+(o.status==='Expired'?'Ended ':'Ends ')+dateLabel(o.endsOn):' · No deadline listed'}</div>
+        <p className="dl-caveat">{offerCaveat(o)||groups[o.status].note}</p>
         <DealCheck o={o} key={o.key}/>
         <div className="dl-actions">
           {source&&<a href={source} target="_blank" rel="noopener noreferrer">{o.official?'Firm terms':'Check firm'} ↗</a>}
@@ -235,8 +235,8 @@ function OfferDialog({s,filters,update,selected,toggle,compare}:{s:Study}&Pick<P
 }
 
 function exportRows(s:Study){
-  const cells=[['Firm','Status','Offer','Code','Deadline','Checked','Status as of','Firm terms','Directory listing','Example plan','Regular entry USD','Discounted entry USD'],
-    ...s.rows.map(o=>[o.brand,o.status,o.detail,o.code,o.endsOn,o.checkedAt,s.date,o.official,o.listing,o.price?.plan,o.price?.list,o.price?.deal])]
+  const cells=[['Firm','Status','Offer','Code','Deadline','Checked','Last confirmed','Last failed check','Check issue','Status as of','Firm terms','Directory listing','Example plan','Regular entry USD','Discounted entry USD'],
+    ...s.rows.map(o=>[o.brand,o.status,o.detail,o.code,o.endsOn,o.checkedAt,o.lastConfirmedAt,o.lastAttemptAt,o.checkIssue,s.date,o.official,o.listing,o.price?.plan,o.price?.list,o.price?.deal])]
   return cells.map(row=>row.map(v=>'"'+(v||'').replaceAll('"','""')+'"').join(',')).join('\r\n')
 }
 async function chartPNG(s:Study,f:Filters,query:string){
@@ -265,18 +265,18 @@ async function chartPNG(s:Study,f:Filters,query:string){
     }else{c.fillStyle=color;c.beginPath();c.arc(x,y,size/2,0,2*Math.PI);c.fill()}
   })
   text(percent(parts.find(p=>p.status===focus)?.items.length||0,s.dots.length),180,188,45,ink,'center',163)
-  text(focus,180,216,19,groups[focus].color,'center')
+  text(focus,180,216,18,groups[focus].color,'center',180)
   c.restore()
   text('Status',558,228,21,muted);text('Offers',952,228,21,muted,'right');text('Share',1145,228,21,muted,'right')
   parts.forEach((p,i)=>{
     const y=296+i*83
     c.fillStyle=quiet;c.fillRect(558,y-47,590,1)
     c.fillStyle=p.color;c.beginPath();c.arc(568,y-10,10,0,Math.PI*2);c.fill()
-    text(p.status,597,y,29,p.active?ink:muted);text(String(p.items.length),952,y,34,p.active?p.color:muted,'right')
+    text(p.status,597,y,27,p.active?ink:muted,'left',286);text(String(p.items.length),952,y,34,p.active?p.color:muted,'right')
     text(percent(p.items.length,s.dots.length),1145,y,28,muted,'right')
   })
   text('One '+(useSlices(n)?'slice':'dot')+' per offer. Shares use '+numberOf(n,'matching offer')+'.'+(f.status==='All'?'':' The selected status is highlighted.'),52,647,22,muted,'left',1090,500)
-  text('Verified means the firm published the terms. Confirm the price at checkout.',52,679,22,muted,'left',1090,500)
+  text('Previously verified offers need a fresh check. Always confirm the price at checkout.',52,679,22,muted,'left',1090,500)
   c.fillStyle=quiet;c.fillRect(52,708,1096,2)
   const logo=new Image();logo.src='/favicon.svg';await logo.decode()
   c.drawImage(logo,52,730,37,37);text('TradingNInvestment',102,757,23)
@@ -307,7 +307,7 @@ function Result({o,open}:{o:Item;open:()=>void}){
       </span>
       <span className="dl-brief">
         {o.price?o.price.plan:o.detail}
-        {o.endsOn&&<small>{o.status==='Expired'?'Ended ':'Ends '}{dateLabel(o.endsOn)}</small>}
+        <small>{offerDate(o)}{o.endsOn?' · '+(o.status==='Expired'?'Ended ':'Ends ')+dateLabel(o.endsOn):''}</small>
       </span>
       {o.price?<PublishedEntry price={o.price}/>:<span className="dl-code">{o.code||'Terms'}</span>}
       <span className="dl-go" aria-hidden="true">›</span>
@@ -340,14 +340,15 @@ export function Deals({query,filters:f,update,selected,toggle,clear,compare}:Pro
       <div className="dl-switch" role="group" aria-label="Offer coverage">
         <button aria-pressed={standard} onClick={()=>change(dealDefaults)}>All <b>{s.all}</b></button>
         <button aria-pressed={!none&&f.source==='all'&&f.status==='Verified'} onClick={()=>change({...dealDefaults,status:'Verified'})}>Verified <b>{s.verified}</b></button>
-        <button aria-pressed={!none&&f.source==='priced'} onClick={()=>change({...dealDefaults,source:'priced'})}>With prices <b>{s.priced}</b></button>
+        {s.priced||f.source==='priced'?<button aria-pressed={!none&&f.source==='priced'} onClick={()=>change({...dealDefaults,source:'priced'})}>With prices <b>{s.priced}</b></button>:
+          <button aria-pressed={!none&&f.status==='Previously verified'} onClick={()=>change({...dealDefaults,status:'Previously verified'})}>Earlier <b>{s.parts.find(p=>p.status==='Previously verified')?.items.length??0}</b></button>}
         <button aria-expanded={filters} aria-controls="dl-options" data-active={extra} onClick={()=>showFilters(!filters)}>More</button>
       </div>
       {!!s.dots.length&&<button type="button" className="dl-chart-toggle" aria-expanded={chart}
         aria-controls="dl-coverage" onClick={()=>showChart(!chart)}><StatusRing s={s}/>Chart</button>}
     </div>
     <div id="dl-options" role="group" aria-label="More offer filters" hidden={!filters}>
-      {(['Not verified','Recheck','Expired'] as const).map(status=><button key={status}
+      {(['Not verified','Previously verified','Expired'] as const).map(status=><button key={status}
         aria-pressed={f.source==='all'&&f.status===status} onClick={()=>change({...dealDefaults,status})}>{status}</button>)}
       <button aria-pressed={f.source==='propscorer'} onClick={()=>change({...dealDefaults,source:'propscorer'})}>PropScorer · {s.directory}</button>
       <button aria-pressed={none} onClick={()=>change({...dealDefaults,source:'missing'})}>No offer on file · {s.missing.length}</button>
@@ -361,6 +362,7 @@ export function Deals({query,filters:f,update,selected,toggle,clear,compare}:Pro
         f.source==='priced'?numberOf(count,'offer')+' with regular and discounted entry fees.':
         extra?(f.source==='propscorer'?'PropScorer · ':'')+headline(s,f):
         f.status==='Verified'?'Firm-published offers. Confirm the price at checkout.':
+        f.status==='All'&&!s.priced?'Earlier offers need a fresh check. Only verified offers count toward savings examples.':
         s.priced?'Entry fees shown first. Activation may cost extra.':headline(s,f)}</p>
       {(query||extra)&&<button onClick={()=>{showFilters(false);clear()}}>Reset filters</button>}
     </div>
@@ -379,8 +381,8 @@ export function Deals({query,filters:f,update,selected,toggle,clear,compare}:Pro
     <details className="dl-note"><summary>How we check offers</summary>
       <p>With prices shows verified examples where the firm lists both the regular and discounted entry fee for the same account. These figures exclude activation, renewals, add-ons and taxes. Open an offer to see conditions and check the total.</p>
       <p>Each dot or slice represents one offer. A firm can have several offers. The percentages use all offers matching your search and source. The separate list of firms without offers doesn’t affect the chart.</p>
-      <p>Verified means the firm published the terms when we checked. We haven’t tested checkout. Not verified means we couldn’t confirm the exact terms. PropScorer is a listing source and can include either status.</p>
-      <p>As of {dateLabel(s.date)}, offers past their stated deadline are marked expired. We use UTC calendar dates. After seven days, other previously verified offers need a new check. Offers can end earlier.</p>
+      <p>Verified means we matched the terms to a firm announcement. Previously verified means the latest check failed or the confirmation is seven days old. We exclude those offers from savings examples. Not verified means we have no firm confirmation. We haven’t tested checkout.</p>
+      <p>As of {dateLabel(s.date)}, offers past their stated deadline are marked expired. We use UTC calendar dates. Offers can end earlier.</p>
       <p>Codes may be referral codes. Confirm the plan, deadline, renewal price and eligibility with the firm. Scanner prices exclude discounts.</p>
       <a href={sourcePage} target="_blank" rel="noopener noreferrer">PropScorer directory ↗</a>
     </details>

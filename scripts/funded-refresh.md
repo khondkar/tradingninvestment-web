@@ -10,7 +10,15 @@ Use Node 24 from the site root. The local Codex schedule runs `work/funded-navig
 | daily | First successful run each UTC day | Refresh validated Payout Junction tables, closed months and three account directories. Check the cited pricing and trading rule pages for changes. |
 | weekly | First run of each UTC week | Compare firm and plan IDs to the last weekly baseline and import authorized review observations. |
 
-Use `--mode=all` to force every source or `--mode=deals`, `--mode=daily` or `--mode=weekly` for an individual check. A separate GitHub workflow is ready for the default branch. Its three jobs run at six-hour intervals, daily at 09:37 UTC and Mondays at 10:47 UTC. Each has its own review branch. It requires permission to create pull requests and leaves every merge to the editor.
+Use `--mode=all` to force every source or `--mode=deals`, `--mode=daily` or `--mode=weekly` for an individual check. The local schedule checks the review copy only. An editor must approve and publish revised evidence separately. The production website does not update from a local refresh by itself.
+
+## Reading the results
+
+- **Verified** means a firm announcement matched the exact terms when checked. It does not guarantee eligibility or a checkout price.
+- **Previously verified** means the latest attempt could not confirm a previously published offer or the confirmation is at least seven days old. The feed keeps `lastConfirmedAt` separate from `lastAttemptAt` and `checkIssue`. A later exact match clears the failed attempt. The existing `dealStatus=recheck` link opens this group.
+- **Not verified** means there is no firm confirmation on file. **Expired** takes precedence after an inclusive UTC deadline or a cancellation.
+- Only verified promotions may provide an example discount or a copy button. The ordinary account cost calculator always excludes promotions.
+- Read each catalog quote together with its `checks`. For the same tier, display the dated TNI observation of firm terms first. Directory-only disagreements show the differing fields separately. Never combine an entry quote with a different source’s activation fee. Disputed catalog costs are excluded from totals.
 
 ## Verification and recovery
 

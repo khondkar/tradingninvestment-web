@@ -113,14 +113,18 @@ async function monitor(stage,prior,scope,next){
   report.unavailable=result.failed
   if(result.failed.length)report.warnings.push(result.failed.length+' official URLs unavailable. No dates advanced for those pages.')
   if(scope.deals){
-    const observations=[],pending=[]
+    const observations=[],pending=[],unconfirmed=[]
     for(const o of active){
       const text=result.visible.get(o.official)
       if(text&&officialConfirms(o,text))observations.push({...o,status:'confirmed',snapshot:today})
-      else pending.push({brand:o.brand,code:o.code,official:o.official,reason:!text?'Unavailable':'Exact terms need review'})
+      else{
+        const reason=!text?'Unavailable':'Exact terms need review'
+        pending.push({brand:o.brand,code:o.code,official:o.official,reason})
+        unconfirmed.push({...o,status:'review',reason,snapshot:today})
+      }
     }
-    const updated=reviewOffers(old,observations,today)
-    if(observations.length)write(file,updated)
+    const updated=reviewOffers(old,[...observations,...unconfirmed],today)
+    if(active.length)write(file,updated)
     report.topics.deals={total:old.offers.length,expired:old.offers.filter(o=>o.confirmation==='ended'||(o.endsOn&&o.endsOn<today)).length,
       confirmed:observations.map(o=>[o.brand,o.code]),pending}
     if(active.length&&!active.some(o=>result.visible.has(o.official)))report.errors.push('All official deal pages unavailable')

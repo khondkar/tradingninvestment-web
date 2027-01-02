@@ -1,3 +1,4 @@
+import {offerDate,offerCaveat} from './fundedDeals'
 import { useEffect } from 'react'
 import { kamalResearchAuthor } from '../../research/author'
 import { dateLabel, root } from './fundedDirectory'
@@ -63,11 +64,12 @@ function OfferEvidence({firmInfo}:{firmInfo:FirmInfo}){
       {deals.offers.map((o,i)=><li key={i}>
         <strong>{o.brand}{o.code?' · '+o.code:''}</strong> · {o.status}
         <p>{o.detail}</p>
-        <small>Checked {formatDay(o.checkedAt)} · {o.endsOn?<>End date {formatDay(o.endsOn)}</>:'No end date on file'}</small>
+        <small>{offerDate(o)} · {o.endsOn?<>End date {formatDay(o.endsOn)}</>:'No end date on file'}</small>
         <div className="fa-method-links">
           {o.official&&<a href={o.official} target="_blank" rel="noopener noreferrer">{o.officialSourceName} · official offer ↗</a>}
           {o.listing&&<a href={o.listing} target="_blank" rel="noopener noreferrer">{o.listingSourceName} · listing ↗</a>}
         </div>
+        {offerCaveat(o)&&<p>{offerCaveat(o)}</p>}
         {!o.official&&<small>No confirmation from {o.brand} on file.</small>}
       </li>)}
     </ul>}

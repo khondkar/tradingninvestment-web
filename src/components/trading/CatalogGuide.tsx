@@ -5,6 +5,7 @@ import index from './funded-option-index.json'
 import type { Offer } from './AccountCatalog'
 import { aliases,byline,initialRows,method,noteFor,origin,payoutScope,sources,transfersFor,unique,type Brand } from './catalogResearch'
 import './CatalogGuide.css'
+import {FeeEvidence,feeSources,hasGap,listedFee} from './FeeEvidence'
 import {lookupNames,findFirmName} from './firmSearch'
 import {catalogReading,defaultOption as selectDefault,optionOrder as order} from './fundedReader'
 import {ReadingNote} from './FundedReading'
@@ -130,7 +131,7 @@ function Figure({all,pick,active}:{all:Offer[];pick:(o:Offer)=>void;active:Offer
       <div className="cg-focus" aria-live="polite">
         <small>{label(active)} · {amount(active.size)} nominal</small>
         <strong>{listed(active)}</strong>
-        <dl>{[['Activation',fee(active.activation,active.currency)],['Profit target',value(active,'target')],['Daily loss',value(active,'daily')],['Drawdown',value(active,'drawdown')],['Trader share',active.split||'Not stated']].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl>{[['Activation',listedFee(active,'activation')],['Profit target',value(active,'target')],['Daily loss',value(active,'daily')],['Drawdown',value(active,'drawdown')],['Trader share',active.split||'Not stated']].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <Caption r={active}/>
       </div>
     </div>
@@ -139,19 +140,19 @@ function Figure({all,pick,active}:{all:Offer[];pick:(o:Offer)=>void;active:Offer
 }
 
 function Rules({item:r}:{item:Offer}){
-  const checks=[r,...r.checks]
+  const checks=feeSources(r)
   const fields=[
     ['Markets',r.markets?.replaceAll('|',' · ')],['Funded stage',r.funding],['Platform',r.platform],['Profit target',value(r,'target')],
     ['Daily loss',value(r,'daily')],['Drawdown',value(r,'drawdown')],['Loss calculation',r.method],
     ['Trading days',r.days],['Consistency',r.consistency],['Trader share',r.split],['Payout conditions',r.payout],
-    ['Activation fee',fee(r.activation,r.currency)],['Reset fee',fee(r.reset,r.currency)]
+    ['Activation fee',listedFee(r,'activation')],['Reset fee',fee(r.reset,r.currency)]
   ]
   return <div className="cg-terms">
+    {hasGap(r)&&<FeeEvidence row={r}/>}
     <dl>{fields.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v||'Not stated'}</dd></div>)}</dl>
     {r.termSources?.map(s=><p key={s.url+s.date}><a href={s.url}>Firm source · {s.fields.join(', ')} · {dateLabel(s.date)} ↗</a></p>)}
     {r.note&&<p>{r.note}</p>}
-    {r.status==='conflict'&&<p className="cg-warning">Price sources disagree. Confirm the exact fee with the firm.</p>}
-    {checks.map((o,i)=><p key={i}><a href={o.source} target="_blank" rel="noopener noreferrer">{index.providers[o.provider].name} · {dateLabel(o.date)} ↗</a> · {fee(o.price,o.currency)} {o.billing}</p>)}
+    {!hasGap(r)&&checks.map((o,i)=><p key={i}><a href={o.source} target="_blank" rel="noopener noreferrer">{index.providers[o.provider].name} · {dateLabel(o.date)} ↗</a> · {fee(o.price,o.currency)} {o.billing}</p>)}
   </div>
 }
 export function CatalogGuide({brand}:{brand:Brand}){
@@ -216,7 +217,7 @@ export function CatalogGuide({brand}:{brand:Brand}){
     <ReadingNote data={catalogReading(all,active)} brand={{id:brand.id,name:brand.title}}/>
     {note?<section className="cg-note"><h2>{note.question}</h2><p>{note.answer}</p><small><a href={note.source}>{note.label} ↗</a> · Checked {dateLabel(note.checkedAt)}</small></section>:
       <p className="cg-note">{brand.title} has {all.length} listed {all.length===1?'configuration':'configurations'} covering {sizes.length===1?'a nominal size of '+amount(sizes[0]):sizes.length+' nominal sizes from '+amount(sizes[0])+' to '+amount(sizes.at(-1)!)}. These are dated third-party listings. Check current terms with the firm before purchasing.</p>}
-    {disputed>0&&<p className="cg-warning">Sources disagree on {disputed} {disputed===1?'price':'prices'}. See both quotes under each affected option.</p>}
+    {disputed>0&&<p className="cg-warning">Sources disagree on {disputed} {disputed===1?'price':'prices'}. Open each affected option to compare the dated quotes.</p>}
     {selector}
     <Figure all={all} pick={pick} active={active}/>
     <section id="terms"><h2>Loss limits and trading rules</h2>

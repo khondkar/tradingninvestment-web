@@ -51,7 +51,7 @@ export function firmVerification(data:Feed){
   for(const o of offers){
     if(o.status==='Verified')offerCounts.verified++
     else if(o.status==='Expired')offerCounts.expired++
-    else if(o.status==='Recheck')offerCounts.recheck++
+    else if(o.status==='Previously verified')offerCounts.recheck++
     else offerCounts.unverified++
   }
   const planLinks=plans.map(p=>({label:p.plan,url:base+'#program-'+p.programId}))
@@ -117,7 +117,7 @@ export function firmVerification(data:Feed){
       dates:dates(offers.map(o=>o.checkedAt)),sourceLabel:dealPublishers||'No offer source on file',
       method:[
         'For '+name+', we identify the publisher of each offer. Only the firm can confirm a promotion. A directory listing alone remains unverified. A published code may still be limited to certain products, regions or new customers.',
-        ...(offers.length?['Status calculated on '+dateLabel(deals.statusAsOf)+' UTC. A confirmed offer needs another check after seven days or if flagged for review. A stated end date is inclusive in UTC. A cancellation can end the offer earlier.']:['We have no matching promotion on file. This does not rule out a discount at checkout.']),
+        ...(offers.length?['Status calculated on '+dateLabel(deals.statusAsOf)+' UTC. Previously verified offers could not be reconfirmed or were last confirmed at least seven days ago. A stated end date is inclusive in UTC. A cancellation can end the offer earlier.']:['We have no matching promotion on file. This does not rule out a discount at checkout.']),
         'Confirm the code, first charge and renewal price at checkout. Our standard fee examples exclude promotions.'
       ],
       sources:unique(offers.flatMap(o=>sourceLinks([[o.officialSourceName+' · official offer',o.official],['PropScorer listing',o.listing]])))

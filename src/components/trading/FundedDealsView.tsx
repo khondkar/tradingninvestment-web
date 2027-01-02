@@ -2,13 +2,13 @@ import { useState } from 'react'
 import { dateLabel, hrefFor } from './fundedDirectory'
 import programs from './funded-programs.json'
 import { research } from './fundedMetrics'
-import { dealData, checked, sourcePage, dealNote } from './fundedDeals'
+import { dealData, checked, sourcePage, dealNote, offerDate, offerCaveat } from './fundedDeals'
 import './FundedOffers.css'
 import { OfferChart, ChartHeader } from './ScannerViews'
 
 const normalized=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
 type Deal=ReturnType<typeof dealData>['offers'][number]
-const labels=['All','Verified','Not verified','PropScorer','Expired','Recheck','No offer on file'] as const
+const labels=['All','Verified','Not verified','PropScorer','Expired','Previously verified','No offer on file'] as const
 function Coupon({code}:{code:string}){
   const [status,show]=useState('Copy')
   return <button className="fp-code" type="button" onClick={async()=>{
@@ -42,7 +42,7 @@ export function Deals({query,selected=[],toggle}:{query:string;selected?:string[
       </div>
     </div>
     <div className="fp-switch" role="group" aria-label="Offer status or source">
-      {labels.map(k=>(k!=='Recheck'||count(k)||filter===k)?<button key={k} type="button" aria-pressed={filter===k} onClick={()=>setFilter(k)}>{k} · {count(k)}</button>:null)}
+      {labels.map(k=>(k!=='Previously verified'||count(k)||filter===k)?<button key={k} type="button" aria-pressed={filter===k} onClick={()=>setFilter(k)}>{k} · {count(k)}</button>:null)}
     </div>
     <details><summary>Sources and price checks</summary><p>{firms.length} scanner firms · {offers.filter(o=>!o.firmId).length} additional deal listings. <b>Not verified</b> means we could not confirm the exact offer with the firm. Check the final price before paying.</p><p>{dealNote} Dates follow the firm’s stated deadline when available. The scanner flags expired offers by calendar day in UTC and asks for another check after seven days. Offers can end earlier.</p>
       <a href={sourcePage} target="_blank" rel="noopener noreferrer">PropScorer deals ↗</a> · {offers.filter(o=>o.propScorer).length} listings reviewed. Codes may be referral codes.</details>
@@ -57,7 +57,7 @@ export function Deals({query,selected=[],toggle}:{query:string;selected?:string[
           {plan?<a href={hrefFor(plan)}>Firm profile →</a>:<small>Deal only</small>}
           {plan&&toggle&&<button type="button" className="pc-inline" aria-label={'Compare '+plan.name+' · '+research[plan.id].plan} aria-pressed={selected.includes(plan.id)} onClick={()=>toggle(plan.id)}>{selected.includes(plan.id)?'✓ Selected':'+ Compare plan'}</button>}
         </div>
-        <div>{o?<>{o.detail}
+        <div>{o?<>{o.detail}<div><small>{offerDate(o)} {offerCaveat(o)}</small></div>
           <div className="fp-links">
             {o.endsOn&&<b>{status==='Expired'?'Ended ':'Ends '}{dateLabel(o.endsOn)}</b>}
             {o.official&&<a href={o.official} target="_blank" rel="noopener noreferrer">{o.officialSourceName} · official offer ↗</a>}

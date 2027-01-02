@@ -79,7 +79,7 @@ export function catalogReading(rows:Offer[],active?:Offer):Reading{
   const interval=r.billing==='monthly'?'monthly':r.billing==='one-time'?'one-time':'listed'
   const compared=sample?[peers[0],peers.at(-1)!]:[r]
   const [low,high]=compared
-  const answer=r.status==='conflict'?'Providers disagree on the entry price. Check both quotes before budgeting.':
+  const answer=r.status==='conflict'?'Sources disagree on fees or billing. Compare the quotes before budgeting.':
     sample?'The '+interval+' entry fees range from '+price(low)+' for '+optionLabel(low)+' to '+price(high)+' for '+optionLabel(high)+'.':
     'The '+interval+' entry fee for '+optionLabel(r)+' is listed at '+price(r)+'.'
   const payLater=compared.some(o=>/pay later|pay after|deferred/i.test(optionLabel(o)))

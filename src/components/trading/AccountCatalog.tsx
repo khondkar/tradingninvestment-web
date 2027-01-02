@@ -5,6 +5,7 @@ import index from './funded-option-index.json'
 import { matchesOffer, normalizeOffer as plain } from './offerSearch'
 import { root, dateLabel } from './fundedDirectory'
 import './AccountCatalog.css'
+import {FeeEvidence,feeSources,feeValue,hasGap,listedFee} from './FeeEvidence'
 
 type Provider=keyof typeof index.providers
 type Quote={provider:Provider;source:string;date:string;price:number;currency:string;billing:string|null;activation:number|null}
@@ -47,7 +48,7 @@ const size=(n:number)=>n>=1e6?fmt(n/1e6)+'M':n>=1000?fmt(n/1000)+'K':fmt(n)
 const symbols:Record<string,string>={USD:'$',GBP:'£',EUR:'€'}
 const fee=(n:number|null,o:Quote)=>n==null?'Unknown':symbols[o.currency]?symbols[o.currency]+fmt(n):fmt(n)+' '+o.currency
 const price=(o:Quote)=>fee(o.price,o)+(o.billing==='monthly'?' / mo':'')
-const direct=(o:Offer)=>o.provider==='tni'||o.status==='matched'&&o.checks.some(c=>c.provider==='tni')
+const direct=(o:Offer)=>o.status!=='conflict'&&(o.provider==='tni'||o.status==='matched'&&o.checks.some(c=>c.provider==='tni'))
 const unique=(a:string[])=>[...new Set(a)]
 export function CatalogLink({firm,query='',enter}:{firm?:string;query?:string;enter?:()=>void}){
   const items=firm?index.firms.filter(r=>r.id===firm):query?index.firms.filter(r=>plain(query)&&(plain(r.name).includes(plain(query))||plain(r.id).includes(plain(query))||plain(aliases[r.id]||"").includes(plain(query)))):index.firms
@@ -75,18 +76,19 @@ function total(o:Offer){
 }
 function terms(o:Offer){
   return [
-    ['Market',labels(o)],['Evaluation',o.model],['Funded stage',stages[o.funding||'unknown']],['Size',fmt(o.size)],['Entry fee',price(o)],['Billing',o.billing],
-    ['Activation',fee(o.activation,o)],['Entry + activation',total(o)],['Reset',fee(o.reset,o)],['Profit target',o.target],['Daily loss',o.daily],
+    ['Market',labels(o)],['Evaluation',o.model],['Funded stage',stages[o.funding||'unknown']],['Size',fmt(o.size)],['Entry fee',listedFee(o,'price')],['Billing',listedFee(o,'billing')],
+    ['Activation',listedFee(o,'activation')],['Entry + activation',total(o)],['Reset',fee(o.reset,o)],['Profit target',o.target],['Daily loss',o.daily],
     ['Max drawdown',o.drawdown],['Drawdown type',o.method],['Minimum days',o.days],['Consistency',o.consistency],
     ['Trader share',o.split],['Payout terms',o.payout],['Platforms',o.platform],['US access',o.us]
   ]
 }
 function Details({row:o}:{row:Offer}){
   return <div className="ac-details">
+    {hasGap(o)&&<FeeEvidence row={o}/>}
     {o.note&&<p><strong>{o.note}</strong></p>}
     <dl>{terms(o).map(([label,v])=><div key={label}><dt>{label}</dt><dd>{v||'Unknown'}</dd></div>)}</dl>
-    <div className="ac-evidence"><b>{o.status==='conflict'?'Sources disagree. Confirm at checkout.':'Price sources'}</b>
-      {[o,...o.checks].map((r,i)=><div key={i}><Source row={r}/><span>{price(r)}{i===0&&o.termSources?.some(s=>s.fields.includes('activation'))?'':' · Activation '+fee(r.activation,r)}</span></div>)}
+    <div className="ac-evidence">{!hasGap(o)&&<b>Price sources</b>}
+      {!hasGap(o)&&feeSources(o).map(r=><div key={r.provider}><Source row={r}/><span>{price(r)}{r===o&&o.termSources?.some(s=>s.fields.includes('activation'))?'':' · Activation '+fee(r.activation,r)}</span></div>)}
       <RuleSources row={o}/>
       {o.ruleSource&&<a target="_blank" rel="noopener noreferrer" href={o.ruleSource}>Additional firm rules ↗</a>}
       {o.stageSource&&<div><a target="_blank" rel="noopener noreferrer" href={o.stageSource}>Funded stage ↗</a></div>}
@@ -103,14 +105,14 @@ function SideBySide({rows,toggle}:{rows:Offer[];toggle:(o:Offer)=>void}){
     <div className="ac-grid" style={{gridTemplateColumns:'repeat('+rows.length+', minmax(0,1fr))'}}>
       {rows.map(o=><div key={o.id}><button onClick={()=>toggle(o)} aria-label={'Remove '+o.firm+' '+o.plan}>Remove ×</button><b>{o.firm}</b><span>{o.plan} {o.variant}</span></div>)}
       {facts[0].flatMap(([label],i)=>[<strong key={'h'+i}>{label}</strong>,...rows.map((o,j)=><div key={o.id+i}>{facts[j][i][1]||'Unknown'}</div>)])}
-      <strong>Evidence</strong>{rows.map(o=><div key={o.id}><b>{status[o.status]}</b>{[o,...o.checks].map(r=><span key={r.provider}><Source row={r}/> · {price(r)}</span>)}<RuleSources row={o}/>{o.note&&<span>{o.note}</span>}</div>)}
+      <strong>Evidence</strong>{rows.map(o=><div key={o.id}><b>{status[o.status]}</b>{feeSources(o).map(r=><span key={r.provider}><Source row={r}/> · {feeValue(r,'price')} · {feeValue(r,'billing')} · Activation {feeValue(r,'activation')}</span>)}<RuleSources row={o}/>{o.note&&<span>{o.note}</span>}</div>)}
     </div>
   </div>
 }
 function Method(){
   return <details className="ac-method"><summary>How prices are checked · Data sources</summary>
     <p>One option is a distinct plan, size and fee configuration. Related brands are grouped. The size is nominal buying power, not the amount at risk. Prices use the published fee currency. Monthly fees recur. Taxes, extensions, optional extras and discounts can change checkout totals.</p>
-    <p>“Entry matches” means two records agree on entry price and any billing and activation terms both supply. “One source” is a directory listing. “TNI source” uses a firm schedule reviewed by TradingNInvestment. “Check price” means sources differ. Missing charges stay unknown. Only the separate total cost tool ranks comparable scenarios.</p>
+    <p>“Entry matches” means two records agree on entry price and any billing and activation terms both supply. “One source” is a directory listing. “TNI source” uses a firm schedule reviewed by TradingNInvestment. “Check price” means sources differ. We show the dated firm schedule first for an exact tier. If only directories disagree, we show “Varies” for the disputed amount. Missing charges stay unknown. Only the separate total cost tool ranks comparable scenarios.</p>
     <p>TradingNInvestment combined, filtered and classified data from <a href={index.providers.mint.url}>PropFirmMint (propfirmmint.com)</a> and <a href={index.providers.vs.url}>PropFirmVS</a> under <a href={index.providers.mint.license}>CC BY 4.0</a>, with additional entries and checks from <a href={index.providers.center.url}>Prop Firm Center</a> and TNI research. Dates are source snapshots. Check current rules and availability with the firm.</p>
     <p>{index.profiled} of the {index.profileTotal} firm guides have sized offers here. The other guides cover different pricing models or earlier brands.</p>
     {index.profileOnly.map(({id,name})=>{
@@ -160,7 +162,7 @@ export function AccountCatalog({query,f,change,clear}:{query:string;f:OfferFilte
     (!f.brand||o.firmId===f.brand)&&(!f.tier||Number(f.tier)===o.size)&&(!f.unit||o.currency===f.unit)&&
     (!f.asset||(o.markets||'unknown').split('|').includes(f.asset))&&(!f.path||(o.model||'Unknown')===f.path)&&
     (!f.funding||(o.funding||'unknown')===f.funding)&&(!f.loss||lossType(o)===f.loss)&&
-    (!f.cycle||o.billing===f.cycle)&&(!f.proof||(f.proof==='direct'?direct(o):f.proof===o.status))&&
+    (!f.cycle||feeSources(o).every(r=>!r.billing||r.billing===f.cycle)&&feeSources(o).some(r=>r.billing===f.cycle))&&(!f.proof||(f.proof==='direct'?direct(o):f.proof===o.status))&&
     (!f.activation||(f.activation==='unknown'?o.activation==null:o.status!=='conflict'&&(f.activation==='zero'?o.activation===0:(o.activation??0)>0)))&&
     (!query||matchesOffer(o,query,labels(o),size(o.size)))
   )||[],[rows,f,query])
@@ -199,7 +201,7 @@ export function AccountCatalog({query,f,change,clear}:{query:string;f:OfferFilte
       {field('proof','Entry price',[['direct','TNI checked'],['matched','Two sources agree'],['listed','One source'],['conflict','Check price']],'All sources')}
       </div>
     </details>
-    <div className="ac-shortcuts">{quick('tier','50000','50K')}{quick('path','Direct / instant','Instant')}{quick('activation','zero','No activation fee')}{quick('cycle','one-time','One-time fee')}</div>
+    <div className="ac-shortcuts">{quick('proof','conflict','Check price')}{quick('tier','50000','50K')}{quick('path','Direct / instant','Instant')}{quick('activation','zero','No activation fee')}{quick('cycle','one-time','One-time fee')}</div>
     <div className="ac-summary"><span><b>{fmt(checked)}</b> TNI checked</span><span><b>{fmt(concordant)}</b> other matches</span><span><b>{fmt(filtered.length-checked-concordant-conflict)}</b> single source</span><span><b>{fmt(conflict)}</b> check price</span></div>
     <p className="ac-caption">Entry and activation fees are separate. “Other matches” counts entry fees that agree across directories without a TNI check.</p>
     <Method/>
@@ -210,8 +212,8 @@ export function AccountCatalog({query,f,change,clear}:{query:string;f:OfferFilte
         <label className="ac-pick"><input type="checkbox" checked={picked.includes(o)} disabled={picked.length===3&&!picked.includes(o)}
           onChange={e=>{setPickBox(e.currentTarget);toggle(o)}} aria-label={'Compare '+o.firm+' '+o.plan+' '+(o.variant||'')+' '+size(o.size)}/></label>
         <details><summary className="ac-row"><span/><span className="ac-name"><b>{o.firm}</b><small>{o.plan}{o.variant?' · '+o.variant:''}</small></span>
-          <span className="ac-size">{size(o.size)}</span><span className="ac-price">{price(o)}{o.promotional&&<small>First purchase</small>}</span>
-          <span className="ac-act"><small>Activation </small>{fee(o.activation,o)}</span>
+          <span className="ac-size">{size(o.size)}</span><span className="ac-price">{listedFee(o,'price')}{o.promotional&&<small>First purchase</small>}</span>
+          <span className="ac-act"><small>Activation </small>{listedFee(o,'activation')}</span>
           <span className="ac-badge" data-state={o.status}>{status[o.status]}</span></summary>
           <Details row={o}/>
         </details>

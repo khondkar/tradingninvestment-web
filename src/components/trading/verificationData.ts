@@ -117,7 +117,7 @@ export const verificationSections=[
     dates:dealDates,sourceLabel:'Firm campaigns and PropScorer',
     method:[
       'We use PropScorer to identify offers and check the specific promotion against a firm source. “Verified” means the firm published the offer. Your location, product, prior purchases or checkout configuration can change eligibility. Verify the final amount and renewal price at checkout.',
-      'An offer without firm confirmation stays unverified. A confirmed offer is flagged for another check after seven days or when it needs review. Dated offers expire after the stated end date, inclusive, using the UTC calendar for the scanner. A known cancellation can end an offer sooner. The status calculation can change before a source is checked again.'
+      'An offer without firm confirmation stays unverified. Previously verified offers need a new check because the latest attempt failed or seven days have passed. We preserve the last confirmation date and leave them out of savings examples. Dated offers expire after the stated end date, inclusive, using the UTC calendar for the scanner. A known cancellation can end an offer sooner. The status calculation can change before a source is checked again.'
     ],
     sources:sourceLinks([['PropScorer deals',sourcePage],[(exampleOffer?.brand??'Firm')+' · offer example',exampleOffer?.official]])
   }

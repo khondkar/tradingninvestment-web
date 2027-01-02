@@ -88,6 +88,7 @@ export function pageData(path:string){
   if(path===root)return {...fundedData(),quickAnswer:intro,cryptoAnswer:crypto,researchIndex:domain+root+'research-index.json',verification:scannerVerification,catalogProfiles:routesWithData,firmReviews:reviewIds.map(id=>({firmId:id,url:domain+root+id+'/',data:domain+root+id+'/programs.json'})),accountCatalog:{
     data:domain+accountIndex.url,asOf:accountIndex.asOf,firmCount:accountIndex.firmCount,optionCount:accountIndex.optionCount,
     firmsWithGuides:accountIndex.profiled,matchingFees:accountIndex.matched,disputed:accountIndex.disputed,
+    quotePolicy:'Read the option and its checks together. Prefer provider tni for an exact firm tier. Other providers are dated directories. Never mix fees across records. A conflict excludes the option from catalog totals. Null fees are unknown.',
     scope:'Distinct plan, size and fee configurations. Overlaps with the profiled programs. Do not add these counts or assume a listing is verified.'
   },guides:guides.map(g=>({title:g.title,question:content[g.key].question,url:domain+g.path,data:domain+g.path+'programs.json'}))}
   const firm=programs.find(p=>root+p.companyId+'/'===path)

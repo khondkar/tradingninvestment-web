@@ -5,7 +5,7 @@ import { usd, priceGap, costNote, type OptionCost } from './fundedDecisions'
 import type { simulateCost } from './fundedCostModel'
 import type { evaluationScale } from './FundedGuide'
 import type { reviewFor } from './reviewEvidence'
-import { checked, type dealData } from './fundedDeals'
+import { checked, offerDate, type dealData } from './fundedDeals'
 import './CompareBrief.css'
 
 type Plans = { rows: Program[] }
@@ -158,7 +158,7 @@ export function PayoutBrief({rows}:Plans){
 }
 
 type Offers=ReturnType<typeof dealData>['offers']
-const statuses=['Verified','Not verified','Recheck','Expired'] as const
+const statuses=['Verified','Not verified','Previously verified','Expired'] as const
 export function DealBrief({rows,offers,adjust}:Plans&{offers:Offers[];adjust:()=>void}){
   const [choice,set]=useState<string>('Verified')
   const shown=statuses.filter(status=>offers.some(list=>list.some(o=>o.status===status)))
@@ -175,14 +175,14 @@ export function DealBrief({rows,offers,adjust}:Plans&{offers:Offers[];adjust:()=
         return <div key={p.id}><Label p={p} i={i}/>
           {list.length===0?<p>{offers[i].length?'None in this category':'No offer on file'}</p>:
             list.map((o,j)=><div key={j} className="cb-offer">
-              {o.code&&<b>{o.code}</b>}<p>{o.detail}</p>
+              {o.code&&<b>{o.code}</b>}<p>{o.detail}</p><small>{offerDate(o)}</small>
               {o.endsOn&&<small>{active==='Expired'?'Ended ':'Ends '}{dateLabel(o.endsOn)}</small>}
               {(o.official||o.listing)&&<a className="cb-cite" href={o.official||o.listing!} target="_blank" rel="noopener noreferrer">{o.official?'Firm terms':'PropScorer'} ↗</a>}
             </div>)}
         </div>
       })}
     </div>
-    <p className="cb-hint">Verified means published by the firm. Checkout hasn’t been tested. Confirm the exact plan and date before entering savings in Costs. No offer is applied automatically.</p>
+    <p className="cb-hint">Previously verified offers need a fresh check. Checkout hasn’t been tested. Confirm the exact plan and date before entering savings in Costs. No offer is applied automatically.</p>
   </section>
 }
 
