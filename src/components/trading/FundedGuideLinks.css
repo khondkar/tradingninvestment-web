@@ -1,0 +1,29 @@
+#tni-fund-study.fa-main .fa-guide-links {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px 24px;
+  margin:12px 0 22px;
+  font-size:clamp(14px,1.35vw,16px);
+  line-height:1.45;
+}
+#tni-fund-study.fa-main .fa-guide-links a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:#00695b;
+  font-weight:570;
+  text-underline-offset:4px;
+}
+#tni-fund-study.fa-main .fa-guide-links a[href*="view=featured"] {
+  margin-left:auto;
+  background:#edf7f4;
+  padding:8px 15px;
+  border-radius:14px;
+}
+#tni-fund-study.fa-main .fa-guide-links a:is(:hover,:focus-visible){text-decoration:underline}
+@media(max-width:680px) {
+  #tni-fund-study.fa-main .fa-guide-links{gap:3px 12px}
+  #tni-fund-study.fa-main .fa-guide-links a:first-child{flex-basis:100%}
+  #tni-fund-study.fa-main .fa-guide-links a[href*="view=featured"]{margin-left:0}
+}

@@ -1,4 +1,7 @@
 {
+  "/trading/brokerage/funded-accounts/": {
+    "homepagePlacement": "regular"
+  },
   "/xlf-stock-price-return-holdings-and-backtests/": {
     "homepagePlacement": "regular",
     "image": "/images/social/xlf-895-days.png",

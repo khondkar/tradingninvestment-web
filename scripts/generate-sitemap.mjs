@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
-import { assertPublic, readMap, writeMap } from './search-sitemap.mjs'
+import { assertPublic, fundedMapName, fundedSitemap, readMap, writeMap } from './search-sitemap.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -35,6 +35,8 @@ const paths = [
   ...marketTodayPaths,
   ...JSON.parse(fs.readFileSync(path.join(root, 'src/components/trading/routes.json'), 'utf8')).map(route => route.path),
   ...JSON.parse(fs.readFileSync(path.join(root, 'src/components/trading/funded-routes.json'), 'utf8')).map(route => route.path),
+  ...JSON.parse(fs.readFileSync(path.join(root, 'src/components/trading/funded-topics.json'), 'utf8')).map(route => route.path),
+  ...JSON.parse(fs.readFileSync(path.join(root, 'src/components/trading/funded-catalog-routes.json'), 'utf8')).map(route => route.path),
   ...researchItems.map((item) => item.path),
   ...researchHubs.map((hub) => hub.path),
 ]
@@ -45,4 +47,5 @@ const file = path.join(root, 'public', 'sitemap.xml')
 const previous = fs.existsSync(file) ? readMap(fs.readFileSync(file, 'utf8')) : new Map()
 const pages = new Map(uniquePaths.map(url => [url, previous.get(url)]))
 fs.writeFileSync(file, writeMap(pages))
+fs.writeFileSync(path.join(root, 'public', fundedMapName), fundedSitemap(pages))
 console.log(`TNI sitemap generated: ${pages.size} URLs`)

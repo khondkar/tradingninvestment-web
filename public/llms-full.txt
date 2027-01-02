@@ -12,6 +12,70 @@ Each research item below has one canonical public URL.
 - [Sentiment data (JSON)](https://tradingninvestment.com/stock-market-today/market-sentiment/sentiment-summary.json) and [study counts (CSV)](https://tradingninvestment.com/stock-market-today/market-sentiment/sentiment-results.csv) — Cite the reading timestamp separately from the study period.
 - [Historical stock return calculator](https://tradingninvestment.com/average-stock-market-return/?start=1970&end=1985&amount=50000#rolling-returns) — Inclusive calendar years and starting dollars. Change start, end and amount to share a calculation.
 
+## Funded trading accounts
+
+- [Funded Account Scanner](https://tradingninvestment.com/trading/brokerage/funded-accounts/) — Compare entry fees, loss rules and payout conditions. Distinguish catalog listings from detailed profiles.
+- [Funded research index](https://tradingninvestment.com/trading/brokerage/funded-accounts/research-index.json) — Questions, sources with individual dates, limitations and links to each HTML page and JSON file.
+- [Futures evaluations](https://tradingninvestment.com/trading/brokerage/funded-accounts/best-futures-prop-firms/) — Qualification, activation, drawdown and the first payout.
+- [Tracked payouts](https://tradingninvestment.com/trading/brokerage/funded-accounts/prop-firm-payouts/) — Wallet transfers do not establish a trader’s chance of being paid.
+
+
+## $50K Prop Firm Evaluation Costs and Activation Fees
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/50k-funded-trading-accounts/
+Type: article
+Subject: $50K Funded Trading Accounts and Evaluations
+Description: Compare $50,000 prop firm evaluations with a quoted fee for this size. Check monthly and one-time prices, $0 activation options and drawdown.
+
+## 10FOUR Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/10four/
+Type: article
+Subject: 10FOUR
+Description: Compare 10FOUR account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## 180 Prop Firms | Funded Account Scanner & Fees
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/
+Type: article
+Subject: Prop Firm Comparison & Funded Account Scanner
+Description: Compare funded trading accounts by cost, drawdown and payout rules. Find instant funding and copy trading options.
+
+## AI Prop Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/ai-prop/
+Type: article
+Subject: AI Prop
+Description: Compare AI Prop account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## AIFO Global Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/aifo-global/
+Type: article
+Subject: AIFO Global
+Description: Compare AIFO Global account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Alpha Capital Group Targets, Loss Limits & Drawdown
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/alpha-capital-group/
+Type: article
+Subject: Alpha Capital Group
+Description: Alpha Capital Group · Alpha Pro 6%. What happens when equity exceeds the closing balance? See the calculation and official rules.
+
+## Alpha Funded Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/alpha-funded/
+Type: article
+Subject: Alpha Funded
+Description: Compare Alpha Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Alpha Futures Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/alpha-futures/
+Type: article
+Subject: Alpha Futures
+Description: Alpha Futures · Standard · $50K. What changes after passing Alpha Futures Standard? See the calculation and official rules.
+
 ## Alphabet (GOOGL) Stock Returns
 
 URL: https://tradingninvestment.com/googl-stock-returns/
@@ -19,6 +83,20 @@ Type: annual
 Subject: Alphabet Inc.
 Symbol: GOOGL
 Description: Explore Alphabet GOOGL historical returns, long-term performance, growth of $10,000, rolling performance, and comparison with the S&P 500.
+
+## AlpineFunded Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/alpinefunded/
+Type: article
+Subject: AlpineFunded
+Description: Compare AlpineFunded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Amadeux Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/amadeux/
+Type: article
+Subject: Amadeux
+Description: Compare Amadeux account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
 
 ## Amazon (AMZN) Stock Returns
 
@@ -68,6 +146,13 @@ Subject: Anthropic IPO
 Symbol: ANT
 Description: Three of 15 IPOs gained from their offer price but fell from their opening trade. Compare debut returns, entry prices and Anthropic’s financial risks.
 
+## Apex Trader Funding Intraday Drawdown & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/apex-trader-funding/
+Type: article
+Subject: Apex Trader Funding
+Description: Apex Trader Funding · Intraday Trail · $50K Standard. Can a winning trade tighten the $50K loss limit? See the calculation and official rules.
+
 ## Apple (AAPL) Returns, Drawdowns and Recovery
 
 URL: https://tradingninvestment.com/aapl-stock-yearly-return/
@@ -75,6 +160,20 @@ Type: annual
 Subject: Apple Inc.
 Symbol: AAPL
 Description: How far did AAPL fall from its peak, and how long did recovery take? Compare annual returns since 1981, with dividends and after inflation.
+
+## Apteros Trading Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/apteros-trading/
+Type: article
+Subject: Apteros Trading
+Description: Compare Apteros Trading account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## AquaFunded Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/aquafunded/
+Type: article
+Subject: AquaFunded
+Description: FX/CFD and Futures trading at AquaFunded. Explore 2-Step Standard and Flex evaluation · $50K. See account terms, review dates and official sources.
 
 ## Are AI chip stocks following the dot-com crash?
 
@@ -92,6 +191,34 @@ Subject: AMD and Nvidia
 Symbol: AMD
 Description: TNI’s 15-day stock forecast rates AMD and Nvidia HOLD. See why Nvidia’s Quant Agent signaled BUY and what the price trends show for both stocks.
 
+## ATFunded Legacy | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/atfunded/
+Type: article
+Subject: ATFunded
+Description: ATFunded Legacy · two phases. Can floating profit count toward the Legacy target? See the rules, dated sources and terms to check before paying.
+
+## Atlas Funded Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/atlas-funded/
+Type: article
+Subject: Atlas Funded
+Description: FX/CFD and Futures trading at Atlas Funded. Explore Two-Step and Atlas Apex · futures. See account terms, review dates and official sources.
+
+## AtmosFunded Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/atmosfunded/
+Type: article
+Subject: AtmosFunded
+Description: FX/CFD trading at AtmosFunded. Explore 2-Step Standard and Instant Funding. See account terms, review dates and official sources.
+
+## Audacity Capital Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/audacity-capital/
+Type: article
+Subject: Audacity Capital
+Description: Audacity Capital · Ability Challenge · 2-Step. How much does the risk allowance shrink after phase one? See the calculation and official rules.
+
 ## Average Stock Market Return (1872–present) — What 10.88% Hides
 
 URL: https://tradingninvestment.com/average-stock-market-return/
@@ -99,7 +226,7 @@ Type: article
 Subject: U.S. Stock Market
 Symbol: SP500
 Description: 9.24% a year, or 6.96% after inflation. See U.S. stock returns with dividends reinvested over the last 150+ years (1872–present). Why was the average 10.88%?
-Market data updated 2026-12-27.
+Market data updated 2026-12-31.
 What was the average annual U.S. stock market return? With dividends reinvested, the arithmetic average was 10.88% across 154 complete calendar years. A single investment compounded at 9.24% a year, or 6.96% after inflation. The 1872–present series shows year-to-date figures separately.
 What did $10,000 grow to over the last full decade? Over the most recent ten complete calendar years, $10,000 grew to $33,492 from price changes alone and $39,506 with dividends reinvested. After inflation, the latter bought what $28,773 bought at the start.
 How often did a ten-year gain fail to keep up with inflation? In 13 of 145 overlapping ten-year periods, an investor ended with more dollars but less purchasing power. The calculation includes reinvested dividends and excludes taxes and fees.
@@ -112,6 +239,69 @@ Rolling 1, 5, 10, 15, 20 and 30-year loss frequencies https://tradingninvestment
 Sources and calculation methods https://tradingninvestment.com/average-stock-market-return/#methodology-sources-verification
 Annual data (CSV) https://tradingninvestment.com/data/sp500-historical-return-methods.csv
 Complete rolling periods (CSV) https://tradingninvestment.com/data/us-stock-market-rolling-returns.csv
+
+## Axi Select Seed Deposit & Allocation Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/axi-select/
+Type: article
+Subject: Axi Select
+Description: Check the Seed deposit and allocation requirements for Axi Select. Compare this broker program with funded trading evaluations.
+
+## Axis Funded Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/axis-funded/
+Type: article
+Subject: Axis Funded
+Description: Compare Axis Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## BEM Funding Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/bem-funding/
+Type: article
+Subject: BEM Funding
+Description: BEM Funding · Classic · Normal. What changes over the weekend on a BEM account? See the calculation and official rules.
+
+## Best Forex Prop Firms Compared by Targets & Drawdown
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/best-forex-prop-firms/
+Type: article
+Subject: Best Forex Prop Firms by Challenge Rules
+Description: Compare forex and CFD challenges. See how a two-phase target works, what a daily loss limit covers and when rewards become available.
+
+## Best Futures Prop Firms Compared by Cost & Risk
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/best-futures-prop-firms/
+Type: article
+Subject: Best Futures Prop Firms for Your Trading Style
+Description: Compare futures evaluations by drawdown, cost and payout rules. See why two $50K accounts with the same loss limit can behave differently.
+
+## Bitfunded 2-Step | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/bitfunded/
+Type: article
+Subject: Bitfunded
+Description: Bitfunded 2-Step · USDT. What tightens in the second Bitfunded phase? See the rules, dated sources and terms to check before paying.
+
+## Blue Guardian Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/blue-guardian/
+Type: article
+Subject: Blue Guardian
+Description: FX/CFD and Futures trading at Blue Guardian. Explore 2-Step Standard and Elite · futures. See account terms, review dates and official sources.
+
+## Blueberry Funded Fees, Targets & Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/blueberry-funded/
+Type: article
+Subject: Blueberry Funded
+Description: FX/CFD and Futures trading at Blueberry Funded. Explore Flex 1-Step, Ascent · $50K, and Accelerated · $50K. See account terms, review dates and official sources.
+
+## BluSky Trading Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/blusky-trading/
+Type: article
+Subject: BluSky Trading
+Description: BluSky Trading · Orbit · $50K. Can I keep the same position size after passing Orbit? See the calculation and official rules.
 
 ## Boeing Stock More Than Doubled. Why Was $10,000 Still Worth $4,662?
 
@@ -133,6 +323,20 @@ Daily adjusted closes CSV (USD, not returns) from 2011-09-29 to 2026-12-23: http
 Data license: https://tradingninvestment.com/research-license/
 Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. https://tradingninvestment.com/ba-stock-price-returns-risk-backtests/#ba-trading-lab
 Compare BA with SPY, DIA, XLI, ITA, XAR and PPA on matched dates. https://tradingninvestment.com/ba-stock-price-returns-risk-backtests/#ba-compare
+
+## Breakout Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/breakout/
+Type: article
+Subject: Breakout
+Description: Breakout · 1-Step Classic · $50K. How does the $400 Classic evaluation compare with its risk limits? See the calculation and official rules.
+
+## BrightFunded Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/brightfunded/
+Type: article
+Subject: BrightFunded
+Description: FX/CFD and Futures trading at BrightFunded. Explore 2-Step Classic and BrightCore · $50K. See account terms, review dates and official sources.
 
 ## Broadcom (AVGO) Stock Price, Returns, Risk & Backtests
 
@@ -156,6 +360,13 @@ Annual returns CSV (percentages with separate CPI dates): https://tradingninvest
 Daily adjusted closes CSV (USD): https://tradingninvestment.com/data/avgo-comparison.csv
 Data license: https://tradingninvestment.com/research-license/
 
+## Bulenox Fees, Targets & Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/bulenox/
+Type: article
+Subject: Bulenox
+Description: Bulenox · Momentum · $50K trailing. How much loss room does $143 buy on Momentum? See the calculation and official rules.
+
 ## Caterpillar (CAT) Stock Price, Returns, Risk & Backtests
 
 URL: https://tradingninvestment.com/cat-stock-price-returns-risk-backtests/
@@ -163,12 +374,19 @@ Type: annual
 Subject: Caterpillar
 Symbol: CAT
 Description: See Caterpillar stock returns by year since 1981, drawdowns and recoveries. Backtest CAT, XLI and DIA, optimize weights and run Monte Carlo simulations.
-Research updated 2026-12-20. Strategy examples use market data through 2026-12-18.
+Research updated 2026-12-20. Strategy examples use market data through 2026-12-29.
 Strategy Lab: https://tradingninvestment.com/cat-stock-price-returns-risk-backtests/#cat-strategy-lab
 Caterpillar price history in this study starts on 1980-01-02. The financial crisis case study compares price recovery with reinvested dividends. Matched CAT, XLI and DIA histories start on 2010-02-11.
 Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across CAT, XLI, DIA and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
 Worked examples: https://tradingninvestment.com/cat-stock-price-returns-risk-backtests/#cat-strategy-examples
-Price and total returns through 2026-12-21. Inflation-adjusted returns through 2026-11-30.
+Price and total returns through 2026-12-29. Inflation-adjusted returns through 2026-11-30.
+
+## Cheapest Funded Trading Accounts by Entry Fee
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/cheapest-funded-trading-accounts/
+Type: article
+Subject: Cheapest Funded Trading Accounts by Entry Fee
+Description: Sort published USD entry quotes by price and filter by account size. Compare monthly fees, activation charges and the cost of a second attempt.
 
 ## Cisco (CSCO) Stock Price, Returns, Risk & Backtests
 
@@ -192,6 +410,34 @@ Annual returns CSV (percentages with separate CPI dates): https://tradingninvest
 Daily adjusted closes CSV (USD): https://tradingninvestment.com/data/csco-comparison.csv
 Data license: https://tradingninvestment.com/research-license/
 
+## City Traders Imperium Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/city-traders-imperium/
+Type: article
+Subject: City Traders Imperium
+Description: City Traders Imperium · 2-Step · $2.5K entry plan. How do the two targets compare with the $39 fee? See the calculation and official rules.
+
+## CK Propfirm Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/ck-propfirm/
+Type: article
+Subject: CK Propfirm
+Description: Compare CK Propfirm account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Clarity Traders Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/clarity-traders/
+Type: article
+Subject: Clarity Traders
+Description: Compare Clarity Traders account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Clickfunded Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/clickfunded/
+Type: article
+Subject: Clickfunded
+Description: Compare Clickfunded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
 ## Coca-Cola (KO) Stock Price, Returns, Risk & Backtests
 
 URL: https://tradingninvestment.com/ko-stock-price-returns-risk-backtests/
@@ -213,6 +459,48 @@ Compare KO, SPY, DIA, XLP, VDC, PBJ, VIG from 2006-05-02 through 2026-12-21. htt
 Annual returns CSV (percentages with separate CPI dates): https://tradingninvestment.com/data/ko-annual-returns.csv
 Daily adjusted closes CSV (USD): https://tradingninvestment.com/data/ko-comparison.csv
 Data license: https://tradingninvestment.com/research-license/
+
+## CoinProp Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/coinprop/
+Type: article
+Subject: CoinProp
+Description: Compare CoinProp account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Core Funded Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/core-funded/
+Type: article
+Subject: Core Funded
+Description: Compare Core Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Crypto Fund Trader Fees, Targets & Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/crypto-fund-trader/
+Type: article
+Subject: Crypto Fund Trader
+Description: Crypto Fund Trader · 2-Phase · $5K. How do the limits translate on the $5K crypto plan? See the calculation and official rules.
+
+## Daily Payout Prop Firms, Buffers & Withdrawal Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/daily-payout-prop-firms/
+Type: article
+Subject: Prop Firms With Daily Payout Options
+Description: Compare daily payout requests, minimum balances and holdbacks. See how much profit a $50K Rapid account needs before a first request.
+
+## Darwinex Zero Calibration | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/darwinex-zero/
+Type: article
+Subject: Darwinex Zero
+Description: Darwinex Zero Calibration · allocation pathway. Does placing 25 orders finish calibration? See the rules, dated sources and terms to check before paying.
+
+## Day Traders Targets, Loss Limits & Drawdown
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/day-traders/
+Type: article
+Subject: Day Traders
+Description: Day Traders · EOD Evaluation · $50K. Will two qualifying days clear the $50K EOD target? See the calculation and official rules.
 
 ## Disney (DIS) Stock Price, Returns, Risk & Backtests
 
@@ -236,6 +524,13 @@ Annual returns CSV (percentages with separate CPI dates): https://tradingninvest
 Daily adjusted closes CSV (USD): https://tradingninvestment.com/data/dis-comparison.csv
 Data license: https://tradingninvestment.com/research-license/
 
+## DNA Funded Targets, Loss Limits & Drawdown
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/dna-funded/
+Type: article
+Subject: DNA Funded
+Description: DNA Funded · Single Phase · $5K. What would fail a $5K Single Phase evaluation? See the calculation and official rules.
+
 ## Does the Doji Candlestick Really Work? A 26-Year SPY Study
 
 URL: https://tradingninvestment.com/research/doji-candlestick-spy-26-year-study/
@@ -252,6 +547,300 @@ Subject: Dow Jones Industrial Average
 Symbol: DJIA
 Description: The Dow fell 89% after the 1929 crash. Explore 100 years of interactive charts, historical prices, yearly returns, market crashes and recovery times.
 
+## Drift Fund Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/drift-fund/
+Type: article
+Subject: Drift Fund
+Description: Compare Drift Fund account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## E8 Markets Review | E8 One vs. Signature Futures
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/e8-markets/
+Type: article
+Subject: E8 Markets
+Description: Test E8 One’s 40% best-day rule with sample profits. Compare daily loss limits, fees and payout conditions with E8 Signature Futures.
+
+## Earn2Trade Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/earn2trade/
+Type: article
+Subject: Earn2Trade
+Description: Earn2Trade · Gauntlet Mini · GAU50. How does the daily limit affect the GAU50 account? See the calculation and official rules.
+
+## Elite Trader Funding Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/elite-trader-funding/
+Type: article
+Subject: Elite Trader Funding
+Description: Compare Elite Trader Funding’s 1 Step, Static, EOD and Direct to Funded accounts. Check drawdowns, fees and payout requirements.
+
+## EmergeProfit Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/emergeprofit/
+Type: article
+Subject: EmergeProfit
+Description: Compare EmergeProfit account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## EOD vs. Intraday Drawdown Calculator & Prop Firm Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/eod-drawdown-prop-firms/
+Type: article
+Subject: EOD vs. Intraday Drawdown Calculator
+Description: Test how an intraday high and a closing balance change a $50K loss floor. Compare end-of-day drawdown rules by evaluation and funded stage.
+
+## Epic Future Traders Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/epic-future-traders/
+Type: article
+Subject: Epic Future Traders
+Description: Compare Epic Future Traders account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Equity Edge Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/equity-edge/
+Type: article
+Subject: Equity Edge
+Description: Compare Equity Edge account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## EverFunded Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/everfunded/
+Type: article
+Subject: EverFunded
+Description: Compare EverFunded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## EverTrader Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/evertrader/
+Type: article
+Subject: EverTrader
+Description: Compare EverTrader account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Falcon Funded Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/falcon-funded/
+Type: article
+Subject: Falcon Funded
+Description: Compare Falcon Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Finotive Funding 2-Step Challenge | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/finotive-funding/
+Type: article
+Subject: Finotive Funding
+Description: Finotive Funding 2-Step Challenge · $10K. Do two trades in the same currency pair get separate limits? See the rules, dated sources and terms to check before paying.
+
+## Fintokei Targets, Loss Limits & Profit Share
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/fintokei/
+Type: article
+Subject: Fintokei
+Description: Fintokei · ProTrader. Does hitting the ProTrader target automatically finish the phase? See the calculation and official rules.
+
+## For Traders Review | Classic Forex vs. Master Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/for-traders/
+Type: article
+Subject: For Traders
+Description: See how margin changes when For Traders Classic Forex leverage falls from 1:125 to 1:30. Compare Challenge and Master rules, fees and payouts.
+
+## FOREXIVE Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/forexive/
+Type: article
+Subject: FOREXIVE
+Description: Compare FOREXIVE account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## FTMO Account Rules, Fees & Payouts | 1-Step, 2-Step and Futures
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/ftmo/
+Type: article
+Subject: FTMO
+Description: Compare FTMO 1-Step, 2-Step and Futures Growth. Check profit targets, daily and maximum loss limits, trading restrictions and payout conditions by plan.
+
+## FTUK Review | FLEX Futures Payouts and Forex Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/ftuk/
+Type: article
+Subject: FTUK
+Description: See why five qualifying days may fall short of a first FTUK FLEX Futures payout. Check the $50K buffer, daily limit and separate legacy Forex rules.
+
+## Funded Academy Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/funded-academy/
+Type: article
+Subject: Funded Academy
+Description: Compare Funded Academy account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Funded Family One Targets, Loss Limits & Drawdown
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/funded-family-one/
+Type: article
+Subject: Funded Family One
+Description: Funded Family One · RAW · $50K (formerly Funded Futures Family). How much can a single day contribute to RAW’s target?
+
+## Funded Futures Network Drawdown, Payouts & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/funded-futures-network/
+Type: article
+Subject: Funded Futures Network
+Description: Funded Futures Network · STEADY. Can two winning days meet the STEADY consistency rule? See the calculation and official rules.
+
+## Funded Trader Markets 2-Step Plus | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/funded-trader-markets/
+Type: article
+Subject: Funded Trader Markets
+Description: Funded Trader Markets 2-Step Plus. Is the overall loss allowance the only threshold on 2-Step Plus? See the rules, dated sources and terms to check before paying.
+
+## Funded Trading Plus Targets, Loss Limits & Drawdown
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/funded-trading-plus/
+Type: article
+Subject: Funded Trading Plus
+Description: Funded Trading Plus · 2-Step Classic. What happens if one day earns half the evaluation profit? See the calculation and official rules.
+
+## Funded With Forex Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/funded-with-forex/
+Type: article
+Subject: Funded With Forex
+Description: Compare Funded With Forex account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Funded With Perps Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/funded-with-perps/
+Type: article
+Subject: Funded With Perps
+Description: Compare Funded With Perps account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Funded2 Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/funded2/
+Type: article
+Subject: Funded2
+Description: Compare Funded2 account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## FundedBull Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/fundedbull/
+Type: article
+Subject: FundedBull
+Description: Compare FundedBull account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## FundedElite LITE 2-Step | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/fundedelite/
+Type: article
+Subject: FundedElite
+Description: FundedElite LITE 2-Step · default settings. Do 0.5% days count for a LITE payout? See the rules, dated sources and terms to check before paying.
+
+## FundedFirm 2-Step Challenge | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/fundedfirm/
+Type: article
+Subject: FundedFirm
+Description: FundedFirm 2-Step Challenge. When is the FundedFirm challenge fee returned? See the rules, dated sources and terms to check before paying.
+
+## FundedHero Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/fundedhero/
+Type: article
+Subject: FundedHero
+Description: Compare FundedHero account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## FundedHive Fees, Targets & Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/fundedhive/
+Type: article
+Subject: FundedHive
+Description: FundedHive · Pay From Profits · 1-Step. How much is due beyond the $19 access fee? See the calculation and official rules.
+
+## FundedNext Stellar 2-Step & Rapid Pro Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/fundednext/
+Type: article
+Subject: FundedNext
+Description: Compare Stellar Instant, Stellar 1-Step and 2-Step with FundedNext Futures. See loss limits, account sizes and conditions for rewards.
+
+## FundedSquad Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/fundedsquad/
+Type: article
+Subject: FundedSquad
+Description: Compare FundedSquad account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## FunderPro Futures Beginner Challenge | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/funderpro-futures/
+Type: article
+Subject: FunderPro Futures
+Description: FunderPro Futures Beginner Challenge. Can one day deliver half the Beginner target? See the rules, dated sources and terms to check before paying.
+
+## FunderPro Review | Classic Fees, Targets and Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/funderpro/
+Type: article
+Subject: FunderPro
+Description: Compare both phases of the FunderPro Classic $5K challenge. See what changes in the profit target, daily loss limit, minimum days and payout split.
+
+## Funding Traders Fees, Targets & Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/funding-traders/
+Type: article
+Subject: Funding Traders
+Description: Funding Traders · 2-Step Pro10 · $100K. How do the Pro10 targets change at $100K? See the calculation and official rules.
+
+## FundingPips Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/fundingpips/
+Type: article
+Subject: FundingPips
+Description: FundingPips · 2-Step Flex · 80% reward option. Does the phase-two target fall by half on Flex? See the calculation and official rules.
+
+## FundYourFX Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/fundyourfx/
+Type: article
+Subject: FundYourFX
+Description: Compare FundYourFX account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## FuturesElite Nitro | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/futureselite/
+Type: article
+Subject: FuturesElite
+Description: FuturesElite Nitro · $50K. Does the Nitro loss floor move the same way after passing? See the rules, dated sources and terms to check before paying.
+
+## FX2 Funding Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/fx2-funding/
+Type: article
+Subject: FX2 Funding
+Description: Compare FX2 Funding account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## FXIFY Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/fxify/
+Type: article
+Subject: FXIFY
+Description: FX/CFD and Futures trading at FXIFY. Explore 2 Phase Pro, Flex · $50K, and Direct · $50K. See account terms, review dates and official sources.
+
+## Get Leveraged Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/get-leveraged/
+Type: article
+Subject: Get Leveraged
+Description: Compare Get Leveraged account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Goat Funded Trader Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/goat-funded-trader/
+Type: article
+Subject: Goat Funded Trader
+Description: See how Instant GOAT differs from 2-Step Standard and Goat Funded Futures. Check profitable days, drawdown limits and payout conditions.
+
 ## Goldman Sachs (GS) Stock Returns Since 2000
 
 URL: https://tradingninvestment.com/gs-stock-returns/
@@ -260,6 +849,13 @@ Subject: Goldman Sachs
 Symbol: GS
 Description: GS fell 60.76% in 2008 and doubled in 2009. When did investors break even? Compare annual returns since 2000 and drawdowns against the S&P 500.
 
+## Hantec Trader EnhancedX | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/hantec-trader/
+Type: article
+Subject: Hantec Trader
+Description: Hantec Trader EnhancedX · regional offer. How do the two EnhancedX targets compare? See the rules, dated sources and terms to check before paying.
+
 ## Has the Nasdaq started its next leg down?
 
 URL: https://tradingninvestment.com/nasdaq-dead-cat-bounce-december-7-2026/
@@ -267,6 +863,20 @@ Type: article
 Subject: Nasdaq Composite
 Symbol: IXIC
 Description: The Nasdaq opened below Friday’s low after a 9.65% rebound. See the three downside levels, the bear-market threshold and the close that would favor buyers.
+
+## Hash Hedge Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/hash-hedge/
+Type: article
+Subject: Hash Hedge
+Description: Compare Hash Hedge account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Hola Prime Targets, Loss Limits & Drawdown
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/hola-prime/
+Type: article
+Subject: Hola Prime
+Description: Futures and FX/CFD trading at Hola Prime. Explore Prime Futures · 1-Step and 2-Step Fly. See account terms, review dates and official sources.
 
 ## Home Depot (HD) Stock Price, Returns, Risk & Backtests
 
@@ -334,6 +944,20 @@ Annual returns CSV (percentages with separate CPI dates): https://tradingninvest
 Daily adjusted closes CSV (USD): https://tradingninvestment.com/data/cvx-comparison.csv
 Data license: https://tradingninvestment.com/research-license/
 
+## Hybrid Funding Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/hybrid-funding/
+Type: article
+Subject: Hybrid Funding
+Description: Compare Hybrid Funding account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## HyroTrader Fees, Targets & Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/hyrotrader/
+Type: article
+Subject: HyroTrader
+Description: HyroTrader · Two-Step. How many trading days does the two-step route require? See the calculation and official rules.
+
 ## IBM Earnings Prediction: First 30 Minutes, Hourly Returns and Full-Day Outlook
 
 URL: https://tradingninvestment.com/research/ibm-earnings-prediction-october-2026/
@@ -350,6 +974,34 @@ Subject: International Business Machines Corporation
 Symbol: IBM
 Description: Explore IBM stock historical returns, long-term performance, growth of $10,000, rolling performance, and comparison with the S&P 500.
 
+## IC Funded Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/ic-funded/
+Type: article
+Subject: IC Funded
+Description: Compare IC Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## iFunds Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/ifunds/
+Type: article
+Subject: iFunds
+Description: Compare iFunds account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Instant Funding Prop Firms With No Evaluation
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/instant-funding-prop-firms/
+Type: article
+Subject: Instant Funding Prop Firms Without an Evaluation
+Description: Find plans that skip the trading challenge. Compare loss limits, payout conditions and what $100 of growth means on a $2,000 Stellar Instant account.
+
+## Instant Funding Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/instant-funding/
+Type: article
+Subject: Instant Funding
+Description: Instant Funding · One Phase Clarity. What happens to the Clarity floor after a $400 gain? See the calculation and official rules.
+
 ## iPhone Launch & Stock Performance (2007–2026)
 
 URL: https://tradingninvestment.com/new-iphone-release-apple-stock-price-history/
@@ -357,6 +1009,13 @@ Type: article
 Subject: Apple Inc.
 Symbol: AAPL
 Description: Interactive AAPL versus S&P 500 announcement returns, excess performance, and historical iPhone sales research.
+
+## IQ Capital Fees, Targets & Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/iq-capital/
+Type: article
+Subject: IQ Capital
+Description: IQ Capital · Futures · $50K Challenge. Which limit matters first on the $50K IQ Capital challenge? See the calculation and official rules.
 
 ## Is Berkshire Really Safer Than the S&P 500?
 
@@ -406,6 +1065,69 @@ Subject: JPMorgan vs. Goldman Sachs Earnings Research
 Symbol: GS
 Description: Original research comparing 46 JPMorgan and Goldman Sachs earnings announcements from 2021 to 2026, including EPS expectations, revenue, and early stock-price reactions.
 
+## Klein Funding Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/klein-funding/
+Type: article
+Subject: Klein Funding
+Description: Compare Klein Funding account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Kraken Prop Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/kraken-prop/
+Type: article
+Subject: Kraken Prop
+Description: Compare Kraken Prop account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Lark Funding Fees, Loss Limits & Drawdown
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/lark-funding/
+Type: article
+Subject: Lark Funding
+Description: Lark Funding · 1-Step Career. What does a fixed loss floor mean on Lark’s 1-Step Career plan? See the calculation and official rules.
+
+## Leeloo Trading Turbo | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/leeloo-trading/
+Type: article
+Subject: Leeloo Trading
+Description: Leeloo Trading Turbo · $50K. Does $3,000 on day two qualify for Turbo? See the rules, dated sources and terms to check before paying.
+
+## Legends Trading Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/legends-trading/
+Type: article
+Subject: Legends Trading
+Description: Legends Trading · Apprentice · $50K. How much does the first month cost at list price? See the calculation and official rules.
+
+## Level2Markets Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/level2markets/
+Type: article
+Subject: Level2Markets
+Description: Compare Level2Markets account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## LifeUp Trading Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/lifeup-trading/
+Type: article
+Subject: LifeUp Trading
+Description: Compare LifeUp Trading account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Lucid Trading LucidFlex Payout & Drawdown Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/lucid-trading/
+Type: article
+Subject: Lucid Trading
+Description: Lucid Trading · LucidFlex · $50K. Do five $150 winning days qualify for a LucidFlex payout? See the calculation and official rules.
+
+## Lux Trading Firm Review | 1-Step Targets and Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/lux-trading-firm/
+Type: article
+Subject: Lux Trading Firm
+Description: Compare the $100K, $400K and $1M Lux Trading Firm 1-Step evaluations. See how profit targets change relative to the fixed loss allowance.
+
 ## Magic Doji or Myth and How to Use Doji for Stock Trading
 
 URL: https://tradingninvestment.com/magic-doji-or-myth-and-how-to-use-doji-for-stock-trading/
@@ -413,6 +1135,20 @@ Type: article
 Subject: Doji Candlestick
 Symbol: DOJI
 Description: See how a Doji candlestick forms, compare bullish and bearish chart examples, and explore what happened after 676 Doji patterns in 26 years of SPY data.
+
+## Maven Trading Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/maven-trading/
+Type: article
+Subject: Maven Trading
+Description: Maven Trading · 2-Step · $2K entry plan. What are the dollar limits on Maven’s $2,000 plan? See the calculation and official rules.
+
+## Ment Funding Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/ment-funding/
+Type: article
+Subject: Ment Funding
+Description: Ment Funding · Forex 1-Step · $25K–$1M tiers. Can the whole profit be taken out on the first request? See the calculation and official rules.
 
 ## Meta Platforms (META) Stock Price, Returns, Risk & Backtests
 
@@ -466,6 +1202,20 @@ Subject: Microsoft Corporation
 Symbol: MSFT
 Description: Explore Microsoft (MSFT) stock returns by year, historical performance, 5-year and 10-year returns, positive and negative years, major gains and declines, and current-year performance.
 
+## Moneta Funded Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/moneta-funded/
+Type: article
+Subject: Moneta Funded
+Description: Moneta Funded · 2-Step · 4% daily loss option. Which Moneta phase has the higher target? See the calculation and official rules.
+
+## Monevis Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/monevis/
+Type: article
+Subject: Monevis
+Description: Compare Monevis account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
 ## Morgan Stanley (MS) Stock Returns
 
 URL: https://tradingninvestment.com/ms-stock-returns/
@@ -473,6 +1223,34 @@ Type: annual
 Subject: Morgan Stanley
 Symbol: MS
 Description: Explore Morgan Stanley MS historical returns, dividends, long-term performance, growth of $10,000, rolling returns, and comparison with the S&P 500.
+
+## Mubite Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/mubite/
+Type: article
+Subject: Mubite
+Description: Compare Mubite account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## My Funded Futures Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/my-funded-futures/
+Type: article
+Subject: My Funded Futures
+Description: My Funded Futures · Rapid · $50K. What changes when Rapid moves to simulated funding? See the calculation and official rules.
+
+## MyFundedCapital Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/myfundedcapital/
+Type: article
+Subject: MyFundedCapital
+Description: Compare MyFundedCapital account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## MyFundedPerps Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/myfundedperps/
+Type: article
+Subject: MyFundedPerps
+Description: Compare MyFundedPerps account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
 
 ## Nasdaq AI Stock Crash 2026 vs. the 2000 Dot-Com Bubble
 
@@ -506,6 +1284,20 @@ Subject: Nasdaq Composite
 Symbol: IXIC
 Description: Original TNI research on the 2026 Nasdaq selloff, semiconductor stock drawdowns, SOXL daily leverage risk and historical market corrections.
 
+## Next Level Funded Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/next-level-funded/
+Type: article
+Subject: Next Level Funded
+Description: Compare Next Level Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Nextproptrader Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/nextproptrader/
+Type: article
+Subject: Nextproptrader
+Description: Compare Nextproptrader account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
 ## Nike (NKE) Stock Returns
 
 URL: https://tradingninvestment.com/nke-stock-returns/
@@ -513,6 +1305,27 @@ Type: annual
 Subject: NIKE, Inc.
 Symbol: NKE
 Description: Explore Nike NKE historical returns, long-term performance, growth of $10,000, rolling performance, and comparison with the S&P 500.
+
+## Nordic Funder Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/nordic-funder/
+Type: article
+Subject: Nordic Funder
+Description: Nordic Funder · FX & CFDs · assessment range. How much does the optional profit split change a payout? See the calculation and official rules.
+
+## Nova Funded Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/nova-funded/
+Type: article
+Subject: Nova Funded
+Description: Compare Nova Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Novixfund Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/novixfund/
+Type: article
+Subject: Novixfund
+Description: Compare Novixfund account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
 
 ## NVDL ETF: Performance, Holdings & NVDL vs NVDA
 
@@ -522,6 +1335,111 @@ Subject: GraniteShares 2x Long NVDA Daily ETF
 Symbol: NVDL
 Description: Research NVDL ETF performance, holdings, historical returns, growth of $10,000, drawdowns, and NVDL vs NVDA using independent TNI analysis.
 
+## NYS Markets Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/nys-markets/
+Type: article
+Subject: NYS Markets
+Description: Compare NYS Markets account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## OFP Funding Targets, Loss Limits & Profit Share
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/ofp-funding/
+Type: article
+Subject: OFP Funding
+Description: OFP Funding · Instant Classic · 5% Daily variant. Does instant funding mean the entire profit is payable? See the calculation and official rules.
+
+## Olbios Markets Technologies Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/olbios-markets-technologies/
+Type: article
+Subject: Olbios Markets Technologies
+Description: Compare Olbios Markets Technologies account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## On-Demand Payout Prop Firms | Daily vs Weekly
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/on-demand-payout-prop-firms/
+Type: article
+Subject: On-Demand, Daily and Weekly Prop Firm Payouts
+Description: Compare fast payout options by the first eligible request, recurring window and additional conditions. Check buffers, qualifying days and add-ons.
+
+## One-Time Fee Prop Firms With & Without Activation Fees
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/one-time-fee-prop-firms/
+Type: article
+Subject: One-Time Fee Prop Firms
+Description: Find evaluations with a single entry payment. Separate $0 activation plans from post-pass charges, expirations, reset fees and extensions.
+
+## OneFunded Core Challenge | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/onefunded/
+Type: article
+Subject: OneFunded
+Description: OneFunded Core Challenge. What changes on a $100K Core challenge? See the rules, dated sources and terms to check before paying.
+
+## OneUp Trader Fees, Targets & Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/oneup-trader/
+Type: article
+Subject: OneUp Trader
+Description: OneUp Trader · Standard evaluation · $50K. Why can the $75 Standard plan cost $150? See the calculation and official rules.
+
+## Orion Funded Targets, Loss Limits & Drawdown
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/orion-funded/
+Type: article
+Subject: Orion Funded
+Description: FX/CFD trading at Orion Funded. Explore Orion Swing, Orion Zero, and Orion Select. See account terms, review dates and official sources.
+
+## Phidias Propfirm Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/phidias-propfirm/
+Type: article
+Subject: Phidias Propfirm
+Description: Phidias Propfirm · Premium · $50K. What is the difference between the first and fifth payouts? See the calculation and official rules.
+
+## Phoenix Perpetuals Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/phoenix-perpetuals/
+Type: article
+Subject: Phoenix Perpetuals
+Description: Compare Phoenix Perpetuals account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Phoenix Trader Funding Classic Starter | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/phoenix-trader-funding/
+Type: article
+Subject: Phoenix Trader Funding
+Description: Phoenix Trader Funding Classic Starter · $25K. How much of a Starter target fits into one day? See the rules, dated sources and terms to check before paying.
+
+## PineX Capital Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/pinex-capital/
+Type: article
+Subject: PineX Capital
+Description: Compare PineX Capital account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Pipcy Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/pipcy/
+Type: article
+Subject: Pipcy
+Description: Compare Pipcy account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## PipFarm Targets, Loss Limits & Drawdown
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/pipfarm/
+Type: article
+Subject: PipFarm
+Description: PipFarm · Classic · two-stage. Which Classic rules apply to the two-stage route? See the calculation and official rules.
+
+## Pipster Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/pipster/
+Type: article
+Subject: Pipster
+Description: Compare Pipster account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
 ## Procter & Gamble (PG) Stock Price, Dividends & Backtests
 
 URL: https://tradingninvestment.com/pg-stock-price-returns-risk-backtests/
@@ -529,6 +1447,97 @@ Type: article
 Subject: Procter & Gamble
 Symbol: PG
 Description: Compare Procter & Gamble (PG) returns since 1962 with SPY, DIA and XLP. Explore dividends, valuation, risk, drawdowns and portfolio backtests.
+
+## Prop Firms That Allow Copy Trading Across Accounts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/prop-firms-that-allow-copy-trading/
+Type: article
+Subject: Prop Firms That Allow Copy Trading
+Description: Check who must own each account, whether sizes need to match and which stages permit a trade copier. Read the source for each program.
+
+## Prop Firms With No Activation Fee Compared
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/prop-firms-with-no-activation-fee/
+Type: article
+Subject: Prop Firms With No Activation Fee
+Description: Find $0 activation plans and separate purchase options. Test when a higher subscription costs more than paying to activate after passing.
+
+## Prop Firms With No Consistency Rule by Stage
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/prop-firms-without-consistency-rules/
+Type: article
+Subject: Prop Firms Without a Consistency Rule
+Description: Find where a best-day rule does not apply. Separate evaluation and funded stages and check which trading-day and withdrawal conditions remain.
+
+## Prop Hub Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/prop-hub/
+Type: article
+Subject: Prop Hub
+Description: Compare Prop Hub account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## PropEd Capital Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/proped-capital/
+Type: article
+Subject: PropEd Capital
+Description: Compare PropEd Capital account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## PropLynq Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/proplynq/
+Type: article
+Subject: PropLynq
+Description: Compare PropLynq account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Propr Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/propr/
+Type: article
+Subject: Propr
+Description: Compare Propr account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## PropShopTrader Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/propshoptrader/
+Type: article
+Subject: PropShopTrader
+Description: Compare PropShopTrader account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## PropW Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/propw/
+Type: article
+Subject: PropW
+Description: Compare PropW account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## PropXP Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/propxp/
+Type: article
+Subject: PropXP
+Description: Compare PropXP account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## PumpkinVine Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/pumpkinvine/
+Type: article
+Subject: PumpkinVine
+Description: Compare PumpkinVine account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Purdia Capital Fees, Targets & Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/purdia-capital/
+Type: article
+Subject: Purdia Capital
+Description: Purdia Capital · Pro Evaluation · $100K. What does passing the $100K Pro Evaluation unlock? See the calculation and official rules.
+
+## QATS Prop Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/qats-prop/
+Type: article
+Subject: QATS Prop
+Description: Compare QATS Prop account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
 
 ## QLD fell 83%. How long did it take to recover?
 
@@ -570,6 +1579,27 @@ Subject: Invesco NASDAQ 100 ETF
 Symbol: QQQM
 Description: QQQM lost 33.03% in 2022 and gained 53.88% in 2023. When did it recover? Compare holdings, fees, trading volume and total returns with QQQ, IQQQ, VUG and SCHG.
 
+## QT Funded Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/qt-funded/
+Type: article
+Subject: QT Funded
+Description: QT Funded · QT Two. How much of a strong month fits within the QT Two cap? See the calculation and official rules.
+
+## RebelsFunding Copper | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/rebelsfunding/
+Type: article
+Subject: RebelsFunding
+Description: RebelsFunding Copper. Can one strong month clear the Copper evaluation? See the rules, dated sources and terms to check before paying.
+
+## RZR Funded Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/rzr-funded/
+Type: article
+Subject: RZR Funded
+Description: RZR Funded · Enhanced · 2-Step. Is a profitable open trade enough to pass Enhanced? See the calculation and official rules.
+
 ## S&P 500 Monthly Returns | Chart and Table Since 1928
 
 URL: https://tradingninvestment.com/sp-500-monthly-returns/
@@ -586,6 +1616,13 @@ Subject: S&P 500
 Symbol: ^GSPC
 Description: See S&P 500 price returns by year since 1928 and the latest YTD return. Compare the index with the Dow and Nasdaq, then explore drawdowns and recoveries.
 
+## SabioTrade Assessment | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/sabiotrade/
+Type: article
+Subject: SabioTrade
+Description: SabioTrade Assessment · standard terms, check plan exceptions. Why can the SabioTrade floor rise when its allowance is fixed? See the rules, dated sources and terms to check before paying.
+
 ## Salesforce (CRM) Stock Returns
 
 URL: https://tradingninvestment.com/crm-stock-returns/
@@ -593,6 +1630,27 @@ Type: annual
 Subject: Salesforce, Inc.
 Symbol: CRM
 Description: Explore Salesforce CRM historical returns, long-term performance, growth of $10,000, rolling performance, and comparison with the S&P 500.
+
+## Savius Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/savius/
+Type: article
+Subject: Savius
+Description: Compare Savius account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## SFX Funded 2-Step Pro | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/sfx-funded/
+Type: article
+Subject: SFX Funded
+Description: SFX Funded 2-Step Pro. Does a new high move the Pro loss floor? See the rules, dated sources and terms to check before paying.
+
+## SharkFunded Instant and Evaluation Account Fees & Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/sharkfunded/
+Type: article
+Subject: SharkFunded
+Description: Compare SharkFunded Bolt, Strike, Lite and Prime account fees by size. Check the listed drawdown, profit targets and payout conditions for each plan.
 
 ## SNXX Leveraged ETF: Performance, Returns & Risk vs. SNDK
 
@@ -618,6 +1676,13 @@ Subject: SpaceX
 Symbol: SPCX
 Description: A $10,000 SpaceX IPO allocation grew to $11,493. Buying at the first close left $9,640 on Dec 24, 2026. Test your entry and compare SPCX with SPY.
 
+## SpiceProp Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/spiceprop/
+Type: article
+Subject: SpiceProp
+Description: Compare SpiceProp account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
 ## SPY or QQQ in 2027? What If You Bought January’s Winner and Held It?
 
 URL: https://tradingninvestment.com/stock-market-prediction-january-2027/
@@ -633,6 +1698,12 @@ Type: annual
 Subject: SPDR S&P 500 ETF Trust
 Symbol: SPY
 Description: $10,000 grew to $39,466 in SPY with dividends reinvested from 2016 to 2025. If you bought after a 10% drop in 2020 or 2022, how long until you broke even?
+SPY data dates, assumptions and calculator inputs (HTML) https://tradingninvestment.com/data/spy/
+SPY daily prices and dividend-adjusted levels (CSV) https://tradingninvestment.com/data/spy-daily.csv
+SPY investment factors for all annual periods (CSV) https://tradingninvestment.com/data/spy-investment-periods.csv
+Monte Carlo monthly inputs and default percentiles (JSON) https://tradingninvestment.com/data/spy-simulation.json
+September 2008 purchase https://tradingninvestment.com/spy-return-drawdown-recovery/?amount=10000&buy=2008-09-15#spy-crisis-test
+Monthly deposits https://tradingninvestment.com/spy-return-drawdown-recovery/?mcStart=10000&deposit=250&years=10&block=6&seed=43210&mix=100,0,0&every=1#spy-monte-carlo
 Annual price, total and real returns since 1994. Use the observation dates for each series, including partial years.
 Returns, holdings, expense ratios and two historical recovery tests (JSON) https://tradingninvestment.com/data/spy-research.json
 Annual returns with separate observation dates (CSV) https://tradingninvestment.com/data/spy-yearly-returns.csv
@@ -672,6 +1743,62 @@ Subject: Dow Jones Industrial Average
 Symbol: ^DJI
 Description: Total return with dividends averaged 11.15% for the Dow (1929–2025). Which peak took 25 years to regain? Compare 7.11% on price alone and 7.85% after inflation.
 
+## Sure Leverage Funding Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/sure-leverage-funding/
+Type: article
+Subject: Sure Leverage Funding
+Description: Compare Sure Leverage Funding account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Sway Funded Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/sway-funded/
+Type: article
+Subject: Sway Funded
+Description: Compare Sway Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## SwissFirmup Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/swissfirmup/
+Type: article
+Subject: SwissFirmup
+Description: Compare SwissFirmup account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Take Profit Trader $50K EOD Fees, Drawdown & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/take-profit-trader/
+Type: article
+Subject: Take Profit Trader
+Description: Compare Take Profit Trader’s $50K EOD evaluation and PRO fees, see how the daily loss limit works and check the buffer for a first withdrawal.
+
+## TakeCap FT Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/takecap-ft/
+Type: article
+Subject: TakeCap FT
+Description: Compare TakeCap FT account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Taurus Arena Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/taurus-arena/
+Type: article
+Subject: Taurus Arena
+Description: Compare Taurus Arena account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## TEFS Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/tefs/
+Type: article
+Subject: TEFS
+Description: Compare TEFS account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## TenTrade Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/tentrade/
+Type: article
+Subject: TenTrade
+Description: Compare TenTrade account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
 ## Tesla (TSLA) Stock Returns
 
 URL: https://tradingninvestment.com/tsla-stock-returns/
@@ -679,6 +1806,34 @@ Type: annual
 Subject: Tesla, Inc.
 Symbol: TSLA
 Description: Explore Tesla TSLA historical returns, long-term performance, growth of $10,000, rolling performance, and comparison with the S&P 500.
+
+## The Concept Trading Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/the-concept-trading/
+Type: article
+Subject: The Concept Trading
+Description: Compare The Concept Trading account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## The Edge Funder Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/the-edge-funder/
+Type: article
+Subject: The Edge Funder
+Description: Compare The Edge Funder account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## The Funded Room Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/the-funded-room/
+Type: article
+Subject: The Funded Room
+Description: Compare The Funded Room’s one-step, two-step and instant accounts. See fees by account size, loss limits and payout terms with dated sources.
+
+## The Futures Desk Static Mini | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/the-futures-desk/
+Type: article
+Subject: The Futures Desk
+Description: The Futures Desk Static Mini · Assessment. Is the Static Mini assessment target available to withdraw? See the rules, dated sources and terms to check before paying.
 
 ## The Nasdaq Fell 13.48%. How Does Today’s AI Sell-Off Compare With the Dot-Com Crash?
 
@@ -688,12 +1843,61 @@ Subject: Nasdaq Composite
 Symbol: IXIC
 Description: The Nasdaq fell 13.48% from its October high. Compare 10 AI and semiconductor stocks with 10 dot-com leaders and track both Nasdaq cycles on one chart.
 
+## The Trading Pit Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/the-trading-pit/
+Type: article
+Subject: The Trading Pit
+Description: Futures and FX/CFD trading at The Trading Pit. Explore Futures Prime · $50K and CFD Prime. See account terms, review dates and official sources.
+
+## The5ers High Stakes & Futures DayTrade Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/the5ers/
+Type: article
+Subject: The5ers
+Description: FX/CFD and Futures trading at The5ers. Explore High Stakes · $2.5K entry plan and DayTrade · $50K. See account terms, review dates and official sources.
+
+## ThinkCapital Targets, Loss Limits & Drawdown
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/thinkcapital/
+Type: article
+Subject: ThinkCapital
+Description: ThinkCapital · Dual Step · Swing. What changes after passing Dual Step Swing? See the calculation and official rules.
+
 ## Top 10 U.S. Companies by Market Cap, Decade by Decade (1929–2026)
 
 URL: https://tradingninvestment.com/top-10-us-companies-by-market-cap-by-decade/
 Type: article
 Subject: U.S. market leaders
 Description: Explore U.S. market cap rankings from 1929 to 2026. Compare five-year stock returns, maximum drawdowns and recovery dates before and after each ranking.
+
+## Top One Futures Fees, Targets & Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/top-one-futures/
+Type: article
+Subject: Top One Futures
+Description: Top One Futures · Elite ACCESS. What does the $39 ACCESS price leave out? See the calculation and official rules.
+
+## Top One Trader Targets, Loss Limits & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/top-one-trader/
+Type: article
+Subject: Top One Trader
+Description: Top One Trader · 2-Step Pro v2. Do three minimum profitable days meet the payout minimum? See the calculation and official rules.
+
+## Topstep $50K Fees, Break-Even Costs & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/topstep/
+Type: article
+Subject: Topstep
+Description: Topstep · Trading Combine · $50K Standard. When does the $49 Topstep plan cost less? See the calculation and official rules.
+
+## Topstep vs Apex Trader Funding | $50K Rules & Costs
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/topstep-vs-apex/
+Type: article
+Subject: Topstep vs. Apex Trader Funding
+Description: Compare Topstep and Apex $50K evaluations side by side. Check trailing drawdown, activation costs and winning-day requirements for a first payout.
 
 ## TQQQ Returns by Year, YTD, Holdings & Backtests
 
@@ -702,7 +1906,7 @@ Type: annual
 Subject: ProShares UltraPro QQQ
 Symbol: TQQQ
 Description: Check TQQQ returns and holdings. Backtest TQQQ, QLD and QQQ, model pre-2010 crashes, run Monte Carlo simulations and optimize portfolio weights.
-Research updated 2026-12-20. Strategy examples use market data through 2026-12-18.
+Research updated 2026-12-20. Strategy examples use market data through 2026-12-31.
 Strategy Lab: https://tradingninvestment.com/tqqq-returns/#tqqq-strategy-lab
 Before the fund launched on 2010-02-09, results are hypothetical. The pre-2010 model resets 3× Nasdaq-100 exposure daily and accounts for fund expenses and borrowing at the federal funds rate plus a spread.
 Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across TQQQ, QLD, QQQ and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
@@ -715,6 +1919,76 @@ Type: article
 Subject: QQQ, QLD and TQQQ
 Symbol: TQQQ
 Description: With $500 a month, the TQQQ dip buyer finished $57,567 ahead in one decade. Why did monthly investing win 67 of 82 rolling 10-year tests?
+
+## Trade The Pool Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/trade-the-pool/
+Type: article
+Subject: Trade The Pool
+Description: Trade The Pool · FLEX Edge · $5K buying power. How much is the daily pause on $5K of buying power? See the calculation and official rules.
+
+## TradeDay Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/tradeday/
+Type: article
+Subject: TradeDay
+Description: TradeDay Fast Pass · $50K. Compare the one-time fee, end-of-day drawdown and five qualifying days needed before requesting a payout.
+
+## TradeFundrr Fees, Targets & Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/tradefundrr/
+Type: article
+Subject: TradeFundrr
+Description: TradeFundrr · Growth Plus · $50K. How do the two $50K loss limits interact? See the calculation and official rules.
+
+## Tradeiators Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/tradeiators/
+Type: article
+Subject: Tradeiators
+Description: Compare Tradeiators account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Tradeify Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/tradeify/
+Type: article
+Subject: Tradeify
+Description: Futures and FX/CFD trading at Tradeify. Explore Select · $50K · 40% consistency and Classic · 2-Step. See account terms, review dates and official sources.
+
+## trader2B ToroChallenge | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/trader2b/
+Type: article
+Subject: trader2B
+Description: trader2B ToroChallenge · $25K buying power. How much risk does $25,000 of buying power allow? See the rules, dated sources and terms to check before paying.
+
+## TraderFunder Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/traderfunder/
+Type: article
+Subject: TraderFunder
+Description: Compare TraderFunder account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Traders Launch Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/traders-launch/
+Type: article
+Subject: Traders Launch
+Description: Traders Launch · EOD · $100K · 80% option. How much of the EOD target can one session supply? See the calculation and official rules.
+
+## TraderScale Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/traderscale/
+Type: article
+Subject: TraderScale
+Description: Compare TraderScale account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## TradersYard Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/tradersyard/
+Type: article
+Subject: TradersYard
+Description: Compare TradersYard account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
 
 ## Trading Setups for Bearish and Bullish Gravestone Doji
 
@@ -732,6 +2006,20 @@ Subject: Direxion Daily TSLA Bull 2X Shares
 Symbol: TSLL
 Description: Independent research on TSLL performance, historical returns, growth of $10,000, drawdowns and TSLL vs TSLA.
 
+## TX3 Funding Flex | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/tx3-funding/
+Type: article
+Subject: TX3 Funding
+Description: TX3 Funding Flex · rules from Aug 24, 2026. Does TX3 Flex give unlimited time to get five qualifying days? See the rules, dated sources and terms to check before paying.
+
+## Upcomers Fees, Targets & Payouts
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/upcomers/
+Type: article
+Subject: Upcomers
+Description: FX/CFD and Futures trading at Upcomers. Explore Vanguard CFD · Instant · $100K example and Vanguard Futures · Instant · $100K example. See account terms, review dates and official sources.
+
 ## UPRO vs TQQQ vs SPY: Returns, Drawdowns and Recovery
 
 URL: https://tradingninvestment.com/upro-etf/
@@ -739,6 +2027,62 @@ Type: annual
 Subject: ProShares UltraPro S&P500
 Symbol: UPRO
 Description: Compare UPRO, TQQQ and SPY over matching dates: historical returns, maximum drawdowns and time from the low to recovery.
+
+## UProfit Fees, Targets & Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/uprofit/
+Type: article
+Subject: UProfit
+Description: UProfit · ONE · $50K. Where is the loss floor on ONE 50K? See the calculation and official rules.
+
+## Upscale Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/upscale/
+Type: article
+Subject: Upscale
+Description: Compare Upscale account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Vanta Trading Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/vanta-trading/
+Type: article
+Subject: Vanta Trading
+Description: Compare Vanta Trading account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## VEDEX Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/vedex/
+Type: article
+Subject: VEDEX
+Description: Compare VEDEX account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Velotrade 2-Step Classic | Trading Rules & Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/velotrade/
+Type: article
+Subject: Velotrade
+Description: Velotrade 2-Step Classic. Can an open gain affect tomorrow’s daily loss limit? See the rules, dated sources and terms to check before paying.
+
+## Venus Funded Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/venus-funded/
+Type: article
+Subject: Venus Funded
+Description: Compare Venus Funded account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## Verified Prop Firm Payouts by Firm & Transfer Count
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/prop-firm-payouts/
+Type: article
+Subject: Prop Firm Payouts Tracked on the Blockchain
+Description: Compare on-chain transfer totals and counts by brand using Payout Junction. Check the source, coverage and withdrawal rules for linked plans.
+
+## Vest Markets Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/vest-markets/
+Type: article
+Subject: Vest Markets
+Description: Compare Vest Markets account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
 
 ## Visa (V) Stock Price, Returns, Risk & Backtests
 
@@ -783,6 +2127,20 @@ Data license: https://tradingninvestment.com/research-license/
 Trading Lab tests moving average crossovers and cup-with-handle breakouts on daily bars. https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-trading-lab
 Compare WMT with SPY, DIA, XRT, IWD, IWN and XLP on matched dates. https://tradingninvestment.com/wmt-stock-price-returns-risk-backtests/#wmt-compare
 
+## WeMasterTrade Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/wemastertrade/
+Type: article
+Subject: WeMasterTrade
+Description: Compare WeMasterTrade account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## WenCrypto Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/wencrypto/
+Type: article
+Subject: WenCrypto
+Description: Compare WenCrypto account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
 ## What Did 3M’s Dividend Cut Cost Shareholders?
 
 URL: https://tradingninvestment.com/mmm-stock-price-returns-risk-backtests/
@@ -814,16 +2172,48 @@ Type: annual
 Subject: NVIDIA
 Symbol: NVDA
 Description: NVIDIA fell 89.72% from its 2002 high. Buyers at the 2007 peak faced a smaller loss and a longer wait. See what happened to $10,000 in each decline.
-Research updated 2026-12-22. Strategy examples use market data through 2026-12-21.
+Research updated 2026-12-30. Strategy examples use market data through 2026-12-29.
 Strategy Lab: https://tradingninvestment.com/nvda-returns/#nvda-strategy-lab
 NVIDIA trading history begins on 1999-01-22. The dot-com and 2008 crisis studies use actual adjusted stock closes. Matched NVDA, SMH and QQQ portfolio history begins on 2010-03-11.
 Portfolio backtests support monthly deposits and optional monthly, quarterly or annual rebalancing across NVDA, SMH, QQQ and cash. Monte Carlo simulations resample historical months in blocks. The optimizer tests portfolio weights on a later period.
 Worked examples: https://tradingninvestment.com/nvda-returns/#nvda-strategy-examples
-Price and total returns through 2026-12-21. Inflation-adjusted returns through 2026-11-30.
+Price and total returns through 2026-12-29. Inflation-adjusted returns through 2026-11-30.
 NVDA took 1,775 calendar days to recover from its 2002 high, 3,131 days from its 2007 high and 542 days from its 2021 high. These price returns exclude dividends. https://tradingninvestment.com/nvda-returns/#nvda-study
 NVDA Trading Lab tests moving average crossovers and cup-with-handle breakouts with optional stops and targets. https://tradingninvestment.com/nvda-returns/#nvda-trading-lab
 Compare NVDA with SMH, SOXX, XLK, QQQ, SPY and DIA using dividend-adjusted closes. CSV https://tradingninvestment.com/data/nvda-comparison.csv
 NVIDIA vs. Enron and the SEC investigations: https://tradingninvestment.com/nvda-returns/#nvda-video
+
+## Winbance Account Fees, Drawdown & Payout Rules
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/winbance/
+Type: article
+Subject: Winbance
+Description: Compare Winbance account sizes and listed fees. Check profit targets, daily loss limits, payout conditions and dated sources for each option.
+
+## WSFunded Fees, Targets & Loss Limits
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/wsfunded/
+Type: article
+Subject: WSFunded
+Description: WSFunded · Stellar · $2.5K. What does a $2,500 Stellar account allow? See the calculation and official rules.
+
+## XLC holdings, returns and recovery times
+
+URL: https://tradingninvestment.com/xlc-stock-price-return-holdings-and-backtests/
+Type: article
+Subject: Communication Services Select Sector SPDR ETF
+Symbol: XLC
+Description: See how much XLC invests in Meta and Alphabet. Compare XLC with VOX, FCOM and SPY on fees, dividend reinvestment, annual returns, drawdowns and recovery.
+XLC ETF holdings, annual returns from 2019, fund expenses and recovery dates (JSON) https://tradingninvestment.com/data/xlc-research.json
+Annual price, total and real returns with individual data dates (CSV) https://tradingninvestment.com/data/xlc-yearly-returns.csv
+XLC vs VOX, FCOM and SPY https://tradingninvestment.com/xlc-stock-price-return-holdings-and-backtests/#xlc-compare
+Company exposure at $25,000 https://tradingninvestment.com/xlc-stock-price-return-holdings-and-backtests/?amount=25000#xlc-holdings
+Calculator inputs and results (2026-12-28) https://tradingninvestment.com/data/xlc-holdings-example.json
+Calculator inputs and results (2026-12-29) https://tradingninvestment.com/data/xlc-performance-examples.json
+Calculator inputs and results (2026-11-30) https://tradingninvestment.com/data/xlc-simulation-example.json
+Fundamentals: https://tradingninvestment.com/xlc-stock-price-return-holdings-and-backtests/#xlc-fundamentals
+State Street (2026-12-22): forward P/E 15.19x, P/B 3.58x, estimated 3–5 year EPS growth 18.64%. https://www.ssga.com/us/en/individual/etfs/state-street-communication-services-select-sector-spdr-etf-xlc
+Stock Analysis (observed 2026-12-23): P/E 16.81x. https://stockanalysis.com/etf/xlc/
 
 ## XLE Returns by Year, YTD, Holdings & Backtests
 
@@ -877,6 +2267,26 @@ Fundamentals: https://tradingninvestment.com/xlp-stock-price-return-holdings-and
 State Street (2026-12-22): forward P/E 20.87x, P/B 4.92x, estimated 3–5 year EPS growth 9.19%. https://www.ssga.com/us/en/individual/etfs/state-street-consumer-staples-select-sector-spdr-etf-xlp
 Stock Analysis (observed 2026-12-23): P/E 23.92x. https://stockanalysis.com/etf/xlp/
 
+## XLU holdings, dividends and returns by year
+
+URL: https://tradingninvestment.com/xlu-stock-price-return-holdings-and-backtests/
+Type: article
+Subject: Utilities Select Sector SPDR ETF
+Symbol: XLU
+Description: Explore XLU ETF holdings, dividends and returns since 1999. XLU closed 2026 at $42.62 and returned 2.76% with dividends reinvested. Compare XLU with VPU and SPY.
+Income from 100 XLU shares in 2026, before tax https://tradingninvestment.com/xlu-stock-price-return-holdings-and-backtests/#xlu-income
+XLU recovery dates with reinvestment, cash saved and price alone https://tradingninvestment.com/xlu-stock-price-return-holdings-and-backtests/#xlu-three-paths
+XLU ETF holdings, annual returns from 1999, fund expenses and recovery dates (JSON) https://tradingninvestment.com/data/xlu-research.json
+Annual price, total and real returns with individual data dates (CSV) https://tradingninvestment.com/data/xlu-yearly-returns.csv
+XLU vs VPU, FUTY and SPY https://tradingninvestment.com/xlu-stock-price-return-holdings-and-backtests/#xlu-compare
+Company exposure at $25,000 https://tradingninvestment.com/xlu-stock-price-return-holdings-and-backtests/?amount=25000#xlu-holdings
+Calculator inputs and results (2026-12-30) https://tradingninvestment.com/data/xlu-holdings-example.json
+Calculator inputs and results (2026-12-31) https://tradingninvestment.com/data/xlu-performance-examples.json
+Calculator inputs and results (2026-12-31) https://tradingninvestment.com/data/xlu-simulation-example.json
+Fundamentals: https://tradingninvestment.com/xlu-stock-price-return-holdings-and-backtests/#xlu-fundamentals
+State Street (2026-12-22): forward P/E 18.12x, P/B 2.13x, estimated 3–5 year EPS growth 9.63%. https://www.ssga.com/us/en/individual/etfs/state-street-utilities-select-sector-spdr-etf-xlu
+Stock Analysis (observed 2026-12-23): P/E 18.34x. https://stockanalysis.com/etf/xlu/
+
 ## XLV Returns by Year Since 1999, Holdings, Risk & Recovery
 
 URL: https://tradingninvestment.com/xlv-stock-price-return-holdings-and-backtests/
@@ -898,3 +2308,10 @@ Description: Explore XLY holdings and returns since 1998. Compare consumer discr
 Fundamentals: https://tradingninvestment.com/xly-stock-price-return-holdings-and-backtests/#xly-fundamentals
 State Street (2026-12-22): forward P/E 23.68x, P/B 5.71x, estimated 3–5 year EPS growth 21.11%. https://www.ssga.com/us/en/individual/etfs/state-street-consumer-discretionary-select-sector-spdr-etf-xly
 Stock Analysis (observed 2026-12-23): P/E 26.87x. https://stockanalysis.com/etf/xly/
+
+## Ylos Trading Fees, Drawdown & Evaluation
+
+URL: https://tradingninvestment.com/trading/brokerage/funded-accounts/ylos-trading/
+Type: article
+Subject: Ylos Trading
+Description: Ylos Trading · Standard evaluation · $50K. What changes when Ylos activates a Standard account? See the calculation and official rules.

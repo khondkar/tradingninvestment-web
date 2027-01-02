@@ -1,0 +1,1946 @@
+{
+  "topstep": [
+    {
+      "kind": "pause",
+      "stage": "Combine · optional limit",
+      "trigger": "Hit the daily loss limit set at checkout",
+      "result": "Positions close and trading stops for the session. This limit alone leaves the account eligible.",
+      "source": "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Trading Combine",
+      "trigger": "Touch the maximum loss limit, including open losses",
+      "result": "Positions close. Funding eligibility ends until you reset, even if the final fill is above the limit.",
+      "source": "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Express Funded",
+      "trigger": "Reach the maximum loss limit",
+      "result": "The account closes. A Combine reset does not restore an Express account.",
+      "source": "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "Trading Combine",
+      "trigger": "Your best day exceeds 55% of the Trading Combine profit target",
+      "result": "The target increases. Divide your best day by 0.55 to find the new total required. A $1,800 best day raises the $50K Combine target from $3,000 to about $3,273.",
+      "source": "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "apex-trader-funding": [
+    {
+      "kind": "hard",
+      "stage": "Intraday evaluation",
+      "trigger": "Touch the trailing threshold during a trade",
+      "result": "Open positions are liquidated and the evaluation fails. A later recovery cannot undo the breach.",
+      "source": "https://apextraderfunding.com/help-center/evaluation-accounts/ea/intraday-trailing-drawdown-evaluations/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "apex-eod": [
+    {
+      "kind": "hard",
+      "stage": "EOD evaluation",
+      "trigger": "Touch the floor set for this session",
+      "result": "The evaluation fails immediately. End of day describes when the floor moves, not when it is enforced.",
+      "source": "https://apextraderfunding.com/help-center/eod-accounts/eod-evaluations/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "pause",
+      "stage": "EOD evaluation",
+      "trigger": "Reach the daily limit without touching the overall floor",
+      "result": "Positions close and trading pauses until the next session.",
+      "source": "https://apextraderfunding.com/help-center/additional-helpful-items/daily-loss-limit-explained/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "my-funded-futures": [
+    {
+      "kind": "hard",
+      "stage": "Rapid evaluation",
+      "trigger": "Breach maximum drawdown",
+      "result": "The attempt fails. A paid reset can restart the evaluation.",
+      "source": "https://myfundedfutures.com/plans/rapid",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Rapid Sim Funded",
+      "trigger": "Breach maximum drawdown",
+      "result": "The funded account closes and cannot be reset. A new evaluation is needed.",
+      "source": "https://myfundedfutures.com/plans/rapid",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Rapid",
+      "trigger": "Carry a position overnight",
+      "result": "Holding through the session close breaches the account.",
+      "source": "https://myfundedfutures.com/plans/rapid",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "tradeify": [
+    {
+      "kind": "hard",
+      "stage": "Select evaluation",
+      "trigger": "Net liquidation value touches the trailing floor",
+      "result": "The account fails, even intraday. An open loss counts before you exit.",
+      "source": "https://help.tradeify.co/en/articles/10495897-rules-trailing-max-drawdowns",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "Select evaluation",
+      "trigger": "Best day exceeds the selected consistency cap",
+      "result": "Keep trading until total profit supports that day. Consistency alone does not fail the attempt.",
+      "source": "https://help.tradeify.co/en/articles/10468320-rules-consistency-rule",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "take-profit-trader": [
+    {
+      "kind": "pause",
+      "stage": "EOD Test · $50K",
+      "trigger": "Hit the $1,000 daily limit at or above the starting balance",
+      "result": "Positions close. Trading resumes next trading day if no other limit was breached.",
+      "source": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "EOD Test · $50K",
+      "trigger": "Hit that daily limit below the starting balance",
+      "result": "The attempt fails and a reset is needed. The balance at the trigger changes the outcome.",
+      "source": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Test",
+      "trigger": "Reach the minimum account balance",
+      "result": "The account fails immediately. Track the current trailing floor as well as the daily limit.",
+      "source": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "earn2trade": [
+    {
+      "kind": "hard",
+      "stage": "Gauntlet Mini",
+      "trigger": "Reach the daily loss limit",
+      "result": "Open losses and commissions count. The attempt ends and a reset is required.",
+      "source": "https://help.earn2trade.com/en/articles/5941958-what-are-the-evaluation-rules",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Gauntlet Mini",
+      "trigger": "Trade outside approved hours",
+      "result": "Close positions and orders by 3:50 pm CT or the applicable earlier cutoff. A violation fails the attempt.",
+      "source": "https://help.earn2trade.com/en/articles/5941958-what-are-the-evaluation-rules",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "Gauntlet Mini",
+      "trigger": "A day exceeds 30% of total profit",
+      "result": "The consistency target remains unmet. More qualifying profit can resolve it.",
+      "source": "https://help.earn2trade.com/en/articles/5941958-what-are-the-evaluation-rules",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "tradeday": [
+    {
+      "kind": "hard",
+      "stage": "Evaluation",
+      "trigger": "Break a trading rule, including the maximum drawdown",
+      "result": "The evaluation fails. A new one-time purchase is required to try again.",
+      "source": "https://www.tradeday.com/rules-and-fees",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "kind": "gate",
+      "stage": "Evaluation",
+      "trigger": "A single day exceeds the consistency percentage",
+      "result": "The required profit increases to that day’s profit divided by the allowed share.",
+      "source": "https://www.tradeday.com/rules-and-fees",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "alpha-futures": [
+    {
+      "kind": "hard",
+      "stage": "Standard evaluation",
+      "trigger": "Breach the evaluation rules",
+      "result": "The current attempt ends. The firm offers paid evaluation resets.",
+      "source": "https://alpha-futures.com/product/standard",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "lucid-trading": [
+    {
+      "kind": "hard",
+      "stage": "LucidFlex",
+      "trigger": "Reach the maximum loss limit",
+      "result": "Touching the limit breaches the account. Check the current floor before opening a new position.",
+      "source": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "oneup-trader": [
+    {
+      "kind": "hard",
+      "stage": "Evaluation",
+      "trigger": "Touch trailing drawdown",
+      "result": "The limit follows the account high. Touching the floor breaches the account.",
+      "source": "https://blog.oneuptrader.com/announcements/oneup-trader-trailing-drawdown/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "blusky-trading": [
+    {
+      "kind": "hard",
+      "stage": "Orbit · $50K evaluation",
+      "trigger": "Fall to the current minimum balance during the session",
+      "result": "The evaluation fails. The floor updates after the close, but it can be hit while you are trading.",
+      "source": "https://help.blusky.pro/en/articles/12434059-evaluation-rules",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "Orbit · consistency checks",
+      "trigger": "Exceed the best-day cap at a qualifying checkpoint",
+      "result": "Qualification or payout waits for the ratio to recover. This check does not apply in the first evaluation.",
+      "source": "https://help.blusky.pro/en/articles/16300866-orbit-plans-two-phases-faster-payouts",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "top-one-futures": [
+    {
+      "kind": "hard",
+      "stage": "Elite ACCESS evaluation",
+      "trigger": "Equity reaches the EOD drawdown floor",
+      "result": "The account breaches immediately even though the reference updates only at day end.",
+      "source": "https://help.toponefutures.com/en/articles/14595016-elite-access-accounts-overview",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "soft",
+      "stage": "Elite ACCESS funded",
+      "trigger": "Hit the funded daily loss limit",
+      "result": "The firm classifies this separately as a soft breach. Confirm the unlock time on the account.",
+      "source": "https://help.toponefutures.com/en/articles/14595016-elite-access-accounts-overview",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "the-trading-pit": [
+    {
+      "kind": "pause",
+      "stage": "Prime evaluation",
+      "trigger": "Fall below the daily drawdown floor",
+      "result": "The firm closes open trades and pauses the account until the next trading day at 4:05 pm CT.",
+      "source": "https://www.thetradingpit.com/futures",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Futures Prime",
+      "trigger": "Equity falls below the maximum drawdown floor",
+      "result": "The account closes automatically. A daily trading pause is a separate rule.",
+      "source": "https://www.thetradingpit.com/trading-rules",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "upcomers-futures": [
+    {
+      "kind": "hard",
+      "stage": "Vanguard Futures",
+      "trigger": "Go 14 calendar days without trading activity",
+      "result": "The account closes. The inactivity clock begins at purchase and resets on a closed trade.",
+      "source": "https://help.upcomers.com/en/articles/15729214-vanguard-futures-instant-funding-complete-rules-and-overview",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "review",
+      "stage": "Vanguard Futures",
+      "trigger": "Exceed 1.5% of initial size in realized loss on a trade",
+      "result": "The firm can close the account even when the rest of the account is profitable.",
+      "source": "https://help.upcomers.com/en/articles/15729214-vanguard-futures-instant-funding-complete-rules-and-overview",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "Vanguard payout",
+      "trigger": "Best day exceeds 20% of qualifying profit",
+      "result": "A payout must wait until all profit and consistency requirements are met.",
+      "source": "https://help.upcomers.com/en/articles/15729214-vanguard-futures-instant-funding-complete-rules-and-overview",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "ftmo": [
+    {
+      "kind": "review",
+      "stage": "Standard · after evaluation",
+      "trigger": "A trade executes during a restricted news window on an affected symbol",
+      "result": "Even a stop or take-profit can trigger a violation. FTMO may terminate the account. Swing is exempt.",
+      "source": "https://ftmo.com/en/faq/can-i-trade-news/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "2-Step · FTMO Account",
+      "trigger": "Request a reward before day 14 or while orders are open",
+      "result": "Wait until eligible, close positions and cancel pending orders before submitting the request.",
+      "source": "https://ftmo.com/en/faq/how-do-i-withdraw-my-profits/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "2-Step · both phases",
+      "trigger": "Breach either overall or daily loss limit",
+      "result": "The platform closes trades and the account fails. Equity includes open positions.",
+      "source": "https://ftmo.com/en/faq/what-are-the-trading-objectives/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "2-Step · evaluation",
+      "trigger": "Meet the target before completing the trading days",
+      "result": "The minimum days remain outstanding. Continue to meet every other trading objective.",
+      "source": "https://ftmo.com/en/faq/what-are-the-trading-objectives/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "ftmo-one": [
+    {
+      "kind": "hard",
+      "stage": "1-Step",
+      "trigger": "Breach the maximum daily or total loss limit",
+      "result": "The account fails and open trades close. The overall floor trails using end-of-day balances.",
+      "source": "https://ftmo.com/en/faq/what-are-the-trading-objectives/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "1-Step",
+      "trigger": "Best day exceeds half the sum of profitable days",
+      "result": "More positive trading days can reduce this share. The ratio alone does not terminate the account.",
+      "source": "https://ftmo.com/en/trading-objectives/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "ftmo-futures": [
+    {
+      "kind": "soft",
+      "stage": "Growth · simulated funded",
+      "trigger": "Reach the daily loss limit",
+      "result": "Growth uses a soft daily limit here. The evaluation has no daily limit. Check the separate overall floor.",
+      "source": "https://ftmo.com/en/futures/faq/how-do-the-growth-and-pro-products-differ/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Growth evaluation",
+      "trigger": "Account equity touches the end-of-day trailing maximum drawdown floor",
+      "result": "The evaluation fails even if the breach is intraday. Open profit or loss and commissions count.",
+      "source": "https://ftmo.com/en/futures/trading-objectives-and-rules/?plan=growth",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "the5ers": [
+    {
+      "kind": "hard",
+      "stage": "High Stakes",
+      "trigger": "Breach daily or overall drawdown",
+      "result": "Either limit terminates the account. Floating equity can alter the next daily reference.",
+      "source": "https://the5ers.com/faqs/what-is-the-drawdown-rule-for-high-stakes/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "fundednext": [
+    {
+      "kind": "hard",
+      "stage": "Stellar CFDs",
+      "trigger": "Exceed the daily or overall loss limit",
+      "result": "Trading is blocked even if only the daily threshold was crossed. A funded breach requires starting again.",
+      "source": "https://help.fundednext.com/en/articles/9941519-daily-loss-limit-vs-maximum-loss-limit",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "fundednext-one": [
+    {
+      "kind": "hard",
+      "stage": "Stellar CFDs",
+      "trigger": "Exceed the daily or overall loss limit",
+      "result": "Trading is blocked even if only the daily threshold was crossed. A funded breach requires starting again.",
+      "source": "https://help.fundednext.com/en/articles/9941519-daily-loss-limit-vs-maximum-loss-limit",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "fundednext-futures": [
+    {
+      "kind": "hard",
+      "stage": "Futures · challenge and funded",
+      "trigger": "Reach the maximum loss limit on an open position",
+      "result": "The account breaches immediately. A later bounce in the trade does not restore it.",
+      "source": "https://helpfutures.fundednext.com/en/articles/17230292-daily-loss-limit-and-maximum-loss-limit-at-fundednext-futures",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "Rapid Pro · funded",
+      "trigger": "Best day exceeds 40% of profit or the cycle has less than $500",
+      "result": "Wait until both tests are met. The minimum withdrawal is $250.",
+      "source": "https://helpfutures.fundednext.com/en/articles/18568699-fundednext-futures-rapid-pro",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "review",
+      "stage": "Rapid Pro funded",
+      "trigger": "At least 40% of cycle profits come from trades closed within 10 seconds",
+      "result": "The firm deducts all micro-scalping profits for the cycle. This rule alone does not close the account.",
+      "source": "https://helpfutures.fundednext.com/en/articles/18568699-fundednext-futures-rapid-pro",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "alpha-capital-group": [
+    {
+      "kind": "hard",
+      "stage": "Qualified · Alpha Pro",
+      "trigger": "Exceed lot exposure a second time",
+      "result": "The qualified account is disabled and the performance fee is forfeited. Overlapping orders can count separately.",
+      "source": "https://help.alphacapitalgroup.uk/en/articles/11378706-alpha-pro-6",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "funded-trading-plus": [
+    {
+      "kind": "hard",
+      "stage": "Both phases and FT+ Trader",
+      "trigger": "Lose more than 3% on one instrument",
+      "result": "Same-symbol positions count together. The account closes even if overall loss remains within limits.",
+      "source": "https://help.fundedtradingplus.com/2-step-classic-program-information/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Evaluation and funded",
+      "trigger": "Reach the daily or overall drawdown threshold",
+      "result": "Equity or closed balance can trigger account closure.",
+      "source": "https://help.fundedtradingplus.com/hard-rules-account-breaches/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "brightfunded": [
+    {
+      "kind": "hard",
+      "stage": "Classic · purchased before Nov 16, 2026",
+      "trigger": "Violate the legacy inactivity rule",
+      "result": "The old program treats inactivity as a hard breach. Check the purchase date before applying this rule.",
+      "source": "https://help.brightfunded.com/en/articles/14284844-brightfunded-2-step-classic",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "goat-funded-trader": [
+    {
+      "kind": "hard",
+      "stage": "2-Step Standard",
+      "trigger": "Breach the static 10% maximum loss",
+      "result": "The firm treats this as a hard breach. The overall floor is tied to the initial balance.",
+      "source": "https://help.goatfundedtrader.com/2-step-standard.html",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "lux-trading-firm": [
+    {
+      "kind": "review",
+      "stage": "Evaluation",
+      "trigger": "Repeatedly enter without a stop loss",
+      "result": "Repeated violations can fail the evaluation. Set the stop before entering the market.",
+      "source": "https://luxtradingfirm.com/1-step-evaluation-prop-firm/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Lux Trading · prohibited trading",
+      "trigger": "Generate more than 2,500 server messages in a 24-hour period",
+      "result": "The firm or broker can classify this as prohibited high-frequency trading and terminate the account.",
+      "source": "https://luxtradingfirm.com/rules-of-engagement-3/",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "aquafunded": [
+    {
+      "kind": "hard",
+      "stage": "2-Step Standard",
+      "trigger": "Exceed daily or total drawdown",
+      "result": "Both limits are hard breaches. Open losses count toward the static floor.",
+      "source": "https://help.aquafunded.com/en/articles/15281226-2-step-standard",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "ment-funding": [
+    {
+      "kind": "hard",
+      "stage": "Forex 1-Step",
+      "trigger": "Go 30 days without opening or closing a trade",
+      "result": "The inactivity rule breaches the account. Monitor the last qualifying action as well as losses.",
+      "source": "https://mentfunding.com/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "qt-funded": [
+    {
+      "kind": "soft",
+      "stage": "QT Two · funded",
+      "trigger": "First 1% floating-loss violation",
+      "result": "The first event is a soft breach. The combined open loss across positions is what counts.",
+      "source": "https://support.qtfunded.com/support/articles/9000000000002-qt-two",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "QT Two · funded",
+      "trigger": "Second floating-loss violation or missing stop",
+      "result": "A repeat is a hard breach. A position without a stop after 60 seconds can trigger a hard breach on its own.",
+      "source": "https://support.qtfunded.com/support/articles/9000000000002-qt-two",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "upcomers": [
+    {
+      "kind": "hard",
+      "stage": "Vanguard CFD",
+      "trigger": "Exceed the 2% single-trade loss cap",
+      "result": "The account closes. The limit uses initial account size.",
+      "source": "https://help.upcomers.com/en/articles/12959391-vanguard-cfd-instant-funding-program",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "e8-futures": [
+    {
+      "kind": "pause",
+      "stage": "Signature · funded",
+      "trigger": "Reach the 2% daily limit",
+      "result": "Trading stops for the session. Both open and realized losses count.",
+      "source": "https://helpfutures.e8markets.com/en/articles/11755943-e8-signature",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "traders-launch": [
+    {
+      "kind": "pause",
+      "stage": "EOD evaluation",
+      "trigger": "Hit the session profit cap",
+      "result": "Open positions close and trading pauses until the next session. This profit cap does not apply in SimFunded.",
+      "source": "https://www.traderslaunch.com/pricing",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Futures · end-of-day drawdown",
+      "trigger": "Equity including open profit or loss touches or crosses the drawdown floor",
+      "result": "The account fails immediately. End-of-day describes when the floor moves, not when it is enforced.",
+      "source": "https://traderslaunch.com/faq",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "brightfunded-futures": [
+    {
+      "kind": "soft",
+      "stage": "BrightCore · both stages",
+      "trigger": "Hedge for the first time",
+      "result": "A soft breach is recorded. If two of your accounts hedge each other, each receives a strike.",
+      "source": "https://futures-help.brightfunded.com/en/articles/17507355-trading-rules-at-a-glance",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "BrightCore · both stages",
+      "trigger": "Repeat hedging on the same account",
+      "result": "The second violation is a hard breach. Copying other traders is independently prohibited.",
+      "source": "https://futures-help.brightfunded.com/en/articles/17507355-trading-rules-at-a-glance",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "BrightCore",
+      "trigger": "Too much winning profit comes from very short trades",
+      "result": "More than half of winning profit must come from trades held over 15 seconds. This can block passing or payouts.",
+      "source": "https://futures-help.brightfunded.com/en/articles/17507334-brightcore-complete-guide",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "funded-family-one": [
+    {
+      "kind": "soft",
+      "stage": "RAW evaluation",
+      "trigger": "Reach the $1,000 daily limit",
+      "result": "The firm calls it a soft breach. The $48,000 static floor is a separate rule.",
+      "source": "https://intercom.help/funded-futures-family/en/articles/19011284-raw-evaluation",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "ftuk-futures": [
+    {
+      "kind": "pause",
+      "stage": "FLEX funded",
+      "trigger": "Hit the funded daily limit",
+      "result": "Trading pauses for the rest of the day and open positions may close. This daily rule starts after evaluation.",
+      "source": "https://faq.ftuk.com/en/articles/17589497-flex-futures-daily-loss-limit",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "FLEX Futures",
+      "trigger": "Close the day below the maximum loss floor",
+      "result": "The account terminates. An intraday dip alone does not trigger this end-of-day rule.",
+      "source": "https://faq.ftuk.com/en/articles/17589498-flex-futures-maximum-loss-limit-eod",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "blue-guardian-futures": [
+    {
+      "kind": "pause",
+      "stage": "Elite · when a daily limit applies",
+      "trigger": "Hit the daily loss limit",
+      "result": "Open trades close. The account unlocks at the 5 pm New York rollover if no hard rule was breached.",
+      "source": "https://blueguardian.com/blogs/blue-guardian-futures-elite-vs-zero",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Elite evaluation and funded",
+      "trigger": "Hit the overall trailing drawdown limit",
+      "result": "The account fails. The separate daily loss limit only pauses trading until 5 pm New York. Reset and funded reactivation terms differ.",
+      "source": "https://blueguardian.com/faq/articles/18426760-elite-account-rules",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "tradeify-fx": [
+    {
+      "kind": "hard",
+      "stage": "Classic 2-Step",
+      "trigger": "Live equity drops below the daily or overall floor",
+      "result": "An open loss can breach the account before the position is closed.",
+      "source": "https://help.tradeifyfx.co/en/articles/16976039-classic-2-step-guide",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "blueberry-funded": [
+    {
+      "kind": "hard",
+      "stage": "Flex 1-Step",
+      "trigger": "Touch either the daily or total floor",
+      "result": "Open losses count immediately. A recovery before closing the trade cannot cancel the breach.",
+      "source": "https://help.blueberryfunded.com/en/articles/16390472-what-are-the-rules-on-a-flex-1-step-account",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "soft",
+      "stage": "Flex 1-Step · per phase",
+      "trigger": "First automatic 1% trade-idea event",
+      "result": "Positions close and the account continues with a strike. Deliberately splitting losses may lead directly to closure.",
+      "source": "https://help.blueberryfunded.com/en/articles/16390472-what-are-the-rules-on-a-flex-1-step-account",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Flex 1-Step · per phase",
+      "trigger": "Second 1% trade-idea event in the same phase",
+      "result": "The account closes. The strike count starts over on moving to the next phase.",
+      "source": "https://help.blueberryfunded.com/en/articles/16390472-what-are-the-rules-on-a-flex-1-step-account",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "rzr-funded": [
+    {
+      "kind": "hard",
+      "stage": "Enhanced · funded only",
+      "trigger": "Combined open losses exceed 3% of starting balance",
+      "result": "The account breaches. This open-risk condition does not apply in the challenge.",
+      "source": "https://help.rzrfunded.com/en/support/solutions/articles/158000470342-enhanced-2-step-",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "nordic-funder": [
+    {
+      "kind": "hard",
+      "stage": "Assessment",
+      "trigger": "Breach daily or maximum drawdown",
+      "result": "The assessment ends and the fee is not refunded. A new attempt requires another purchase.",
+      "source": "https://nordicfunder.com/how-it-works/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "trade-the-pool": [
+    {
+      "kind": "hard",
+      "stage": "Day trading evaluation",
+      "trigger": "Reach the maximum drawdown",
+      "result": "The account terminates. The overall allowance is separate from the daily pause.",
+      "source": "https://tradethepool.com/the-program/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "pause",
+      "stage": "FLEX day trading",
+      "trigger": "Reach the daily pause threshold",
+      "result": "Trading stops for the rest of the day and resumes the next trading day if still eligible.",
+      "source": "https://tradethepool.com/fundamental/how-does-a-prop-firm-work/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "axi-select": [
+    {
+      "kind": "pause",
+      "stage": "Allocation account",
+      "trigger": "Exceed the 7% allocation loss limit",
+      "result": "The program places the account on hold in quarantine. This is not a routine overnight reset.",
+      "source": "https://help.axi.com/en-US/axiv2--axicorp-prod/article/U867AjmW-axi-",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "sabiotrade": [
+    {
+      "kind": "hard",
+      "stage": "Assessment",
+      "trigger": "More than 30 consecutive days without opening a trade",
+      "result": "The account breaches under the inactivity rule.",
+      "source": "https://sabiotrade.com/terms",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "Assessment",
+      "trigger": "Reach the profit target without meeting consistency",
+      "result": "Continue until both requirements are met.",
+      "source": "https://sabiotrade.com/terms",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "onefunded": [
+    {
+      "kind": "hard",
+      "stage": "Core",
+      "trigger": "Breach an account loss rule",
+      "result": "The account closes. A new challenge is needed to start over.",
+      "source": "https://onefunded.com/how-it-works/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "finotive-funding": [
+    {
+      "kind": "soft",
+      "stage": "Challenge",
+      "trigger": "Exceed permitted notional volume",
+      "result": "The firm records a strike and can reset a profitable account. This is separate from symbol-level floating loss.",
+      "source": "https://finotivefunding.com/rules?plan=challenge-two-step&size=10000",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "day-traders": [
+    {
+      "kind": "hard",
+      "stage": "EOD evaluation",
+      "trigger": "Balance touches the drawdown level",
+      "result": "The account closes and cannot be reset.",
+      "source": "https://daytraders.com/help/articles/17704094-rule-violations-and-account-status",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "pause",
+      "stage": "EOD evaluation",
+      "trigger": "Reach the daily loss limit alone",
+      "result": "Positions close. Trading can resume at 6 pm ET.",
+      "source": "https://daytraders.com/help/articles/17704094-rule-violations-and-account-status",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "fxify": [
+    {
+      "kind": "hard",
+      "stage": "2 Phase Pro",
+      "trigger": "Place no trade for 60 consecutive calendar days",
+      "result": "The account breaches for inactivity.",
+      "source": "https://fxify.com/faqs/all-faqs/two-phase-pro/2-phase-pro-whats-the-max-and-minimum-trading-days-is-there-a-specific-time-window-to-complete-the-profit-targets/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "fintokei": [
+    {
+      "kind": "hard",
+      "stage": "ProTrader",
+      "trigger": "Equity drops below the daily floor",
+      "result": "The account terminates. A temporary intraday loss can trigger the rule.",
+      "source": "https://support.fintokei.com/en/articles/6538826-how-are-the-daily-loss-limit-and-maximum-loss-limit-calculated",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "pipfarm": [
+    {
+      "kind": "hard",
+      "stage": "Classic",
+      "trigger": "Equity drops below the daily limit",
+      "result": "The account breaches, even if a trade has not been closed.",
+      "source": "https://help.pipfarm.com/en/articles/3317481-max-daily-loss-rule-explained",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "for-traders": [
+    {
+      "kind": "hard",
+      "stage": "Classic · Challenge and Master",
+      "trigger": "No qualifying trade closed within 30 days",
+      "result": "The firm closes the account for inactivity.",
+      "source": "https://help.fortraders.com/en/articles/9259881-do-you-have-any-inactivity-rule",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "lark-funding": [
+    {
+      "kind": "hard",
+      "stage": "Career evaluation",
+      "trigger": "Hit the maximum loss threshold",
+      "result": "Reaching the limit on balance or equity ends the ability to trade this account.",
+      "source": "https://helpdesk.larkfunding.com/en/articles/12853883-1-step-career-evaluation-details",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "atlas-funded-futures": [
+    {
+      "kind": "pause",
+      "stage": "Futures",
+      "trigger": "Reach the daily loss limit alone",
+      "result": "Positions close and the platform locks trading until the reset.",
+      "source": "https://help.atlasfunded.com/futures-daily-loss",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Futures",
+      "trigger": "Equity also falls below the maximum loss floor",
+      "result": "The overall breach ends the account even if the daily lockout triggers at the same time.",
+      "source": "https://help.atlasfunded.com/futures-daily-loss",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "tradefundrr": [
+    {
+      "kind": "hard",
+      "stage": "Growth Plus",
+      "trigger": "Breach the daily loss limit",
+      "result": "This path fails on the daily breach. Express has a different first-event policy.",
+      "source": "https://bryce.tradefundrr.com/pages/pricing",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "atmosfunded": [
+    {
+      "kind": "hard",
+      "stage": "Account risk",
+      "trigger": "Breach the applicable daily loss limit",
+      "result": "The account closes. Check the limit for the specific account type.",
+      "source": "https://help.atmosfunded.com/en/articles/12381211-drawdowns-loss-limits-how-they-work",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "atmos-instant": [
+    {
+      "kind": "hard",
+      "stage": "Account risk",
+      "trigger": "Breach the applicable daily loss limit",
+      "result": "The account closes. Check the limit for the specific account type.",
+      "source": "https://help.atmosfunded.com/en/articles/12381211-drawdowns-loss-limits-how-they-work",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "wsfunded": [
+    {
+      "kind": "hard",
+      "stage": "Account risk",
+      "trigger": "Violate the daily or total drawdown limit",
+      "result": "The account closes immediately under the firm’s loss rules.",
+      "source": "https://wsfunded.com/en/faq",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "thinkcapital": [
+    {
+      "kind": "hard",
+      "stage": "Dual Step",
+      "trigger": "Balance or equity reaches the daily breach level",
+      "result": "An open position can cause a hard breach before the end of the trading day.",
+      "source": "https://www.thinkcapital.com/tc-faqs/dual-step-program/how-is-the-daily-simulated-drawdown-calculated-in-the-dual-step-swing-challenge-funded/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "bem-funding": [
+    {
+      "kind": "hard",
+      "stage": "Classic Normal",
+      "trigger": "Exceed maximum drawdown",
+      "result": "Any amount beyond the maximum terminates the account.",
+      "source": "https://bemfunding.com/faq/bem-classic-normal/what-is-the-maximum-drawdown",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "breakout": [
+    {
+      "kind": "hard",
+      "stage": "Classic",
+      "trigger": "Reach either equity limit, even briefly",
+      "result": "Trades close and the account is forfeited. Unrealized losses count.",
+      "source": "https://www.breakoutprop.com/article/mastering-drawdown-a-guide-to-equity-limits-at-breakout/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "fundedelite": [
+    {
+      "kind": "hard",
+      "stage": "LITE evaluation",
+      "trigger": "Breach the daily or maximum loss limit",
+      "result": "The firm closes the account automatically.",
+      "source": "https://faq.fundedelite.com/en/articles/17437262-how-is-the-max-loss-limit-calculated",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "funderpro-futures": [
+    {
+      "kind": "pause",
+      "stage": "Beginner · funded",
+      "trigger": "Reach the funded daily pause level",
+      "result": "Trading stops for the rest of the day. The challenge has no such daily pause.",
+      "source": "https://support.funderprofutures.com/en/articles/709491-everything-you-need-to-know-about-the-beginner-challenge",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "pause",
+      "stage": "Beginner funded",
+      "trigger": "Reach the daily 2% pause level",
+      "result": "Trading pauses for the rest of the day. This alone does not fail the account.",
+      "source": "https://support.funderprofutures.com/en/articles/709491-everything-you-need-to-know-about-the-beginner-challenge",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "trader2b": [
+    {
+      "kind": "pause",
+      "stage": "ToroChallenge",
+      "trigger": "Reach the daily loss cap",
+      "result": "Trading pauses for the remainder of the day. Check the overall drawdown separately.",
+      "source": "https://trader2b.com/get-funded/rules/0/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "rebelsfunding": [
+    {
+      "kind": "hard",
+      "stage": "Evaluation and RCF",
+      "trigger": "Breach an applicable drawdown limit",
+      "result": "The affected phase or account ends. Waiting for a daily reset cannot reactivate it.",
+      "source": "https://www.rebelsfunding.com/faq/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "rebelsfunding-silver": [
+    {
+      "kind": "hard",
+      "stage": "Evaluation and RCF",
+      "trigger": "Breach an applicable drawdown limit",
+      "result": "The affected phase or account ends. Waiting for a daily reset cannot reactivate it.",
+      "source": "https://www.rebelsfunding.com/faq/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "rebelsfunding-gold": [
+    {
+      "kind": "hard",
+      "stage": "Evaluation and RCF",
+      "trigger": "Breach an applicable drawdown limit",
+      "result": "The affected phase or account ends. Waiting for a daily reset cannot reactivate it.",
+      "source": "https://www.rebelsfunding.com/faq/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "funded-trader-markets": [
+    {
+      "kind": "soft",
+      "stage": "Evaluation · when Shield applies",
+      "trigger": "First Shield Risk Protocol violation",
+      "result": "The evaluation continues with a recorded violation. Check your specific add-on terms.",
+      "source": "https://fundedtradermarkets.com/faq/category/2-step-plus-evaluation",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Evaluation · when Shield applies",
+      "trigger": "Second Shield Risk Protocol violation",
+      "result": "The evaluation fails on the second event.",
+      "source": "https://fundedtradermarkets.com/faq/category/2-step-plus-evaluation",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "velotrade": [
+    {
+      "kind": "hard",
+      "stage": "Classic 2-Step",
+      "trigger": "Breach the static drawdown floor",
+      "result": "The account closes. Total drawdown is distinct from the daily limit.",
+      "source": "https://velotrade.com/tools/prop-trading-drawdown-calculator",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "uprofit": [
+    {
+      "kind": "hard",
+      "stage": "Account terms",
+      "trigger": "Use a prohibited VPN or virtual server",
+      "result": "UProfit’s terms allow closure of linked accounts and forfeiture of accumulated profit. Check the access policy before connecting.",
+      "source": "https://uprofit.com/terms-and-conditions",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "phidias-propfirm": [
+    {
+      "kind": "hard",
+      "stage": "Premium CASH · funded",
+      "trigger": "Liquidation after a drawdown breach",
+      "result": "The firm offers a single paid reset on this funded path. Do not assume repeated resets are available.",
+      "source": "https://helpcenter.phidiaspropfirm.com/help/regles-compte-premium?locale=en",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "purdia-capital": [
+    {
+      "kind": "hard",
+      "stage": "Evaluation",
+      "trigger": "Breach risk parameters without resetting",
+      "result": "The attempt fails and cannot advance to funding.",
+      "source": "https://purdia.com/knowledgebase/general/funding-process/evaluation-phase/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "legends-trading": [
+    {
+      "kind": "hard",
+      "stage": "Master stage only",
+      "trigger": "Exceed the end-of-day maximum drawdown",
+      "result": "The account is liquidated. A paid reset is needed to continue on that account.",
+      "source": "https://thelegendstrading.com/plans",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "funderpro": [
+    {
+      "kind": "hard",
+      "stage": "Challenge and funded",
+      "trigger": "Breach either daily or maximum drawdown",
+      "result": "Equity can trigger account closure even when the limit is calculated from balance.",
+      "source": "https://support.funderpro.com/en/articles/377860-what-is-the-drawdown-rule-and-how-does-it-apply-to-funded-account-challenges",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "instant-funding": [
+    {
+      "kind": "soft",
+      "stage": "One-Phase Lite · funded",
+      "trigger": "Open losses exceed 2% of the initial balance for the first time",
+      "result": "The system closes trades and reduces the split to 50%. The account remains active.",
+      "source": "https://instantfunding.com/help/one-phase-clarity/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "One-Phase Lite · funded",
+      "trigger": "Repeat the open-loss violation",
+      "result": "The second breach closes the account permanently.",
+      "source": "https://instantfunding.com/help/one-phase-clarity/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "ftuk": [
+    {
+      "kind": "hard",
+      "stage": "Forex",
+      "trigger": "Violate overall or daily drawdown or reach 30 days of inactivity",
+      "result": "FTUK treats these events as account breaches. A review can also follow banned trading practices.",
+      "source": "https://faq.ftuk.com/en/articles/12339790-what-are-account-breaches",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "atlas-funded": [
+    {
+      "kind": "soft",
+      "stage": "Funded · Atlas Protector",
+      "trigger": "Net floating losses first reach 2% of initial balance",
+      "result": "All positions close. This counts as the first event.",
+      "source": "https://help.atlasfunded.com/atlas-protector",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Funded · Atlas Protector",
+      "trigger": "Reach the same floating-loss threshold again",
+      "result": "The account breaches on the second event.",
+      "source": "https://help.atlasfunded.com/atlas-protector",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "review",
+      "stage": "Two-Step · before purchase",
+      "trigger": "Atlas’s comparison lists 9% for the first phase, while its plan guide lists 8%.",
+      "result": "Confirm the target and price on the same order. The comparison price is excluded from the scanner’s quotes.",
+      "source": "https://www.atlasfunded.com/compare/atlas-funded-vs-funding-pips",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "funded-futures-network": [
+    {
+      "kind": "gate",
+      "stage": "Purchased or reset from Oct 22, 2026",
+      "trigger": "Over 30% of trades in the session last five seconds or less",
+      "result": "Profit on those short winning trades is excluded from payout for that session. This event alone leaves the account open.",
+      "source": "https://fundedfuturesnetwork.com/faq",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Purchased before Oct 22, 2026 · no later reset",
+      "trigger": "Over 30% of trades in the session last five seconds or less",
+      "result": "The older terms fail the account and forfeit profits. Verify the last reset date.",
+      "source": "https://fundedfuturesnetwork.com/faq",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "goat-funded-futures": [
+    {
+      "kind": "hard",
+      "stage": "EOD · both stages",
+      "trigger": "Breach the trailing maximum drawdown",
+      "result": "The account closes immediately. The floor stops rising when it reaches the initial balance.",
+      "source": "https://help.goatfundedfutures.com/en/articles/14095302-eod-challenge-specifications-rules-and-payouts",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "pause",
+      "stage": "EOD · funded",
+      "trigger": "Fall below the daily loss limit alone",
+      "result": "Positions are liquidated and trading pauses until the next trading day.",
+      "source": "https://help.goatfundedfutures.com/en/articles/14095302-eod-challenge-specifications-rules-and-payouts",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "EOD",
+      "trigger": "Go 14 consecutive days without a trade",
+      "result": "The account closes without a fee refund.",
+      "source": "https://help.goatfundedfutures.com/en/articles/14095302-eod-challenge-specifications-rules-and-payouts",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "blueberry-futures": [
+    {
+      "kind": "hard",
+      "stage": "Ascent · evaluation",
+      "trigger": "Open equity falls below the current floor, even intraday",
+      "result": "The challenge fails. Only the calculation waits for the close. On $50K the initial floor is $48,000.",
+      "source": "https://help.blueberryfutures.com/en/articles/12891015-drawdown-types-eod-vs-trailing-explained",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "review",
+      "stage": "Futures accounts",
+      "trigger": "Share access with a service that trades on your behalf",
+      "result": "The firm may close the account and cancel profits. Obtain its consent before using proprietary automation.",
+      "source": "https://help.blueberryfutures.com/en/articles/11196005-what-trading-behaviors-are-prohibited",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "blueberry-accelerated": [
+    {
+      "kind": "hard",
+      "stage": "Accelerated · evaluation",
+      "trigger": "Equity falls below the live trailing floor",
+      "result": "The challenge fails. A $51,000 equity peak on the $50K account raises the floor to $49,000 even if the gain was never closed.",
+      "source": "https://help.blueberryfutures.com/en/articles/12891015-drawdown-types-eod-vs-trailing-explained",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "review",
+      "stage": "Futures accounts",
+      "trigger": "Share access with a service that trades on your behalf",
+      "result": "The firm may close the account and cancel profits. Obtain its consent before using proprietary automation.",
+      "source": "https://help.blueberryfutures.com/en/articles/11196005-what-trading-behaviors-are-prohibited",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "aquafunded-futures": [
+    {
+      "kind": "hard",
+      "stage": "Flex Daily Loss · both stages",
+      "trigger": "Balance or equity reaches the daily floor",
+      "result": "The account closes permanently. On $50K this version measures $1,200 below the last session close. Verify the Flex variant.",
+      "source": "https://www.aquafunded.com/help/futures/models/flex-daily-loss",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "iq-capital": [
+    {
+      "kind": "hard",
+      "stage": "Challenge",
+      "trigger": "Close below the trailing drawdown line",
+      "result": "The account closes. The reference can move as the balance grows.",
+      "source": "https://www.iqcapital.io/general-rules",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "ylos-trading": [
+    {
+      "kind": "review",
+      "stage": "Trading hours",
+      "trigger": "Hold past the allowed session close",
+      "result": "If the account fails because a trade stayed open, YLOS resets the accumulated balance to zero.",
+      "source": "https://help.ylostrading.com/portal/en/kb/articles/what-time-can-i-trade-on-ylos",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "top-one-trader": [
+    {
+      "kind": "soft",
+      "stage": "2-Step PRO v2",
+      "trigger": "Incur a qualifying soft violation",
+      "result": "The affected trades close. The help center lists a limit of eight soft breaches across stages. Check the current cap before another trade.",
+      "source": "https://help.toponetrader.com/en/articles/8318258-what-are-the-soft-breach-and-hard-breach-rules",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "2-Step PRO v2",
+      "trigger": "Breach daily or total drawdown",
+      "result": "The account is deactivated. A soft-breach allowance does not protect against a hard breach.",
+      "source": "https://help.toponetrader.com/en/articles/8318258-what-are-the-soft-breach-and-hard-breach-rules",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "moneta-funded": [
+    {
+      "kind": "hard",
+      "stage": "Account loss rules",
+      "trigger": "Violate the applicable drawdown rule",
+      "result": "The account terminates. The firm includes open positions and charges when assessing equity.",
+      "source": "https://www.monetafunded.com/general-rules/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "the-trading-pit-cfd": [
+    {
+      "kind": "hard",
+      "stage": "CFD challenge",
+      "trigger": "Reach the maximum drawdown limit",
+      "result": "The account is automatically closed. Check the separate daily loss calculation.",
+      "source": "https://www.thetradingpit.com/trading-rules",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "hyrotrader": [
+    {
+      "kind": "hard",
+      "stage": "Two-Step",
+      "trigger": "Breach the program’s risk limits",
+      "result": "The simulated account closes. Check the daily and overall limits independently.",
+      "source": "https://www.hyrotrader.com/blog/crypto-scalping/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "phoenix-trader-funding": [
+    {
+      "kind": "hard",
+      "stage": "Classic evaluation",
+      "trigger": "Close below the end-of-day loss floor",
+      "result": "The attempt fails. The reference moves at the end of the day.",
+      "source": "https://labs.phoenixtraderfunding.com/answers/what-is-a-breached-account",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "fundedfirm": [
+    {
+      "kind": "hard",
+      "stage": "2-Step",
+      "trigger": "Equity reaches the fixed maximum loss floor",
+      "result": "The account breaches at that level. Earlier profits do not move the fixed reference.",
+      "source": "https://www.fundedfirm.com/two-step-challenge",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "blue-guardian": [
+    {
+      "kind": "soft",
+      "stage": "Guardian Shield · 2-Step Standard",
+      "trigger": "First 2% floating-loss event",
+      "result": "The trader share falls to 50% under the recorded terms.",
+      "source": "https://help.blueguardian.com/en/articles/14062291-2-step-standard-rules",
+      "checkedAt": "2026-10-18"
+    },
+    {
+      "kind": "hard",
+      "stage": "Guardian Shield · 2-Step Standard",
+      "trigger": "Second floating-loss event",
+      "result": "The recorded terms treat the repeat as a breach.",
+      "source": "https://help.blueguardian.com/en/articles/14062291-2-step-standard-rules",
+      "checkedAt": "2026-10-18"
+    }
+  ],
+  "leeloo-trading": [
+    {
+      "kind": "gate",
+      "stage": "Turbo evaluation",
+      "trigger": "Hit the profit target before trading ten days",
+      "result": "Qualification still requires ten traded days without hitting the maximum drawdown.",
+      "source": "https://support.leelootrading.com/kb/a200/leeloo-turbo-accounts-no-activation-fee.aspx",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "futureselite": [
+    {
+      "kind": "hard",
+      "stage": "Nitro · evaluation",
+      "trigger": "Finish the session below the loss floor",
+      "result": "Open positions count at the close. Dipping below during the session is permitted if you recover by the close.",
+      "source": "https://futureselite.com/faq/nitro-drawdown-end-of-day-then-intraday",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Nitro · Sim Funded",
+      "trigger": "Drop below the live floor even briefly",
+      "result": "An open gain can raise the floor immediately. On $50K it stops rising at $50,100. A recovery after breach does not save the account.",
+      "source": "https://futureselite.com/faq/nitro-drawdown-end-of-day-then-intraday",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "Nitro · $50K funded",
+      "trigger": "Balance below $52,600",
+      "result": "The first payout balance is still unmet. The request cap is separate from this minimum.",
+      "source": "https://futureselite.com/faq/nitro-rules-at-a-glance",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "the-futures-desk": [
+    {
+      "kind": "gate",
+      "stage": "Static Mini",
+      "trigger": "Pass the assessment with no funded buffer yet",
+      "result": "The next stage requires a $1,000 buffer before withdrawals.",
+      "source": "https://members.thefuturesdesk.com/static-plans-framer",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Assessment or funded",
+      "trigger": "Use a prohibited trading practice as defined in the agreement",
+      "result": "The agreement provides for immediate account closure and can affect withdrawals from other accounts.",
+      "source": "https://www.thefuturesdesk.com/terms-conditions",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "bitfunded": [
+    {
+      "kind": "hard",
+      "stage": "Challenge",
+      "trigger": "Breach the daily or overall loss limit, including open losses",
+      "result": "Both disqualify the account. A daily breach also closes open trades. A new challenge is required to continue.",
+      "source": "https://www.bitfunded.com/frequently-asked-questions/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "review",
+      "stage": "Account access",
+      "trigger": "Create more than one user profile",
+      "result": "The firm can apply the violation across linked accounts.",
+      "source": "https://www.bitfunded.com/frequently-asked-questions/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "bitfunded-single": [
+    {
+      "kind": "hard",
+      "stage": "Challenge",
+      "trigger": "Breach the daily or overall loss limit, including open losses",
+      "result": "Both disqualify the account. A daily breach also closes open trades. A new challenge is required to continue.",
+      "source": "https://www.bitfunded.com/frequently-asked-questions/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "review",
+      "stage": "Account access",
+      "trigger": "Create more than one user profile",
+      "result": "The firm can apply the violation across linked accounts.",
+      "source": "https://www.bitfunded.com/frequently-asked-questions/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "tradeify-forge": [
+    {
+      "kind": "gate",
+      "stage": "Daily payout",
+      "trigger": "Less than $2,000 in the mandatory buffer",
+      "result": "Only profit above the filled buffer is eligible for withdrawal. The daily request cap is $1,500.",
+      "source": "https://tradeify.co/forge-247",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Forge 247 evaluation and funded",
+      "trigger": "Live equity falls below the trailing loss floor, initially $47,500 on $50K",
+      "result": "An open loss can breach the account before a trade closes. The floor rises with closed gains, even during the day.",
+      "source": "https://help.tradeify247.co/en/articles/17031085-one-step-daily-the-forge-guide",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "kind": "gate",
+      "stage": "Forge evaluation",
+      "trigger": "The best trading day exceeds 40% of total profit at the target",
+      "result": "Keep trading until the day is at most 40% of total profit. This alone does not fail the account.",
+      "source": "https://help.tradeify247.co/en/articles/17031085-one-step-daily-the-forge-guide",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "tx3-funding": [
+    {
+      "kind": "gate",
+      "stage": "Flex evaluation",
+      "trigger": "Complete fewer than five qualifying days",
+      "result": "Check the 30-day phase deadline. Profitable days below 0.5% do not count.",
+      "source": "https://help.tx3funding.com/forex/en/articles/12325993-introduction-to-the-flex-challenge",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "darwinex-zero": [
+    {
+      "kind": "gate",
+      "stage": "Calibration",
+      "trigger": "Place many trades in fewer than 15 trading days",
+      "result": "The minimum observation period and 25 risk-equivalent decisions are separate requirements.",
+      "source": "https://www.darwinexzero.com/blog/calibration-phase-explained",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "atfunded": [
+    {
+      "kind": "gate",
+      "stage": "Legacy",
+      "trigger": "Reach the phase goal only on paper",
+      "result": "Only closed profit counts toward the target.",
+      "source": "https://atfunded.com/es/faq/which-calendar-should-i-use/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "cti-one": [
+    {
+      "kind": "gate",
+      "stage": "1-Step",
+      "trigger": "Finish below the 8% target",
+      "result": "Funding requires the full target within a trailing loss limit of 5%.",
+      "source": "https://citytradersimperium.com/1-step-challenge/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "hantec-trader": [
+    {
+      "kind": "gate",
+      "stage": "EnhancedX · Thai offer",
+      "trigger": "Reach the first 8% objective",
+      "result": "The second phase still requires a separate 4% gain under the regional terms.",
+      "source": "https://get.htrader.com/enhancedx-th/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "sfx-funded": [
+    {
+      "kind": "gate",
+      "stage": "Pro",
+      "trigger": "Pass phase one at 7%",
+      "result": "Phase two has a separate 5% hurdle. The biweekly reward cycle belongs to the funded stage.",
+      "source": "https://sfxfunded.com/2-step-challenge",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "All SFX accounts · section 9.7",
+      "trigger": "Use a trading practice prohibited by the agreement",
+      "result": "SFX can terminate contracts across all of the trader’s accounts or apply other sanctions.",
+      "source": "https://sfxfunded.com/docs/terms-of-service",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "sfx-flex": [
+    {
+      "kind": "gate",
+      "stage": "Flex",
+      "trigger": "Reach 8% in phase one",
+      "result": "The next phase requires another 6% under its own rules. Daily reward eligibility comes later.",
+      "source": "https://sfxfunded.com/2-step-challenge",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "All SFX accounts · section 9.7",
+      "trigger": "Use a trading practice prohibited by the agreement",
+      "result": "SFX can terminate contracts across all of the trader’s accounts or apply other sanctions.",
+      "source": "https://sfxfunded.com/docs/terms-of-service",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "maven-trading": [
+    {
+      "kind": "gate",
+      "stage": "2-Step",
+      "trigger": "Meet the challenge requirements",
+      "result": "Positions close and trading is disabled while the account is reviewed.",
+      "source": "https://maventrading.com/challenges/2-step",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "2-Step challenge and simulated funded account",
+      "trigger": "Exceed the 4% daily loss or 8% static overall loss limit on the base plan",
+      "result": "Either breach fails the account. The daily reference is the higher of balance and equity at 00:00 UTC.",
+      "source": "https://maventrading.com/challenges/2-step",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "orion-funded": [
+    {
+      "kind": "gate",
+      "stage": "Swing evaluation",
+      "trigger": "Reach the target too early",
+      "result": "Four evaluation days are still required.",
+      "source": "https://www.orionfunded.com/faq/programs/challenge-phases",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "pause",
+      "stage": "Funded · reward request",
+      "trigger": "Submit a reward request",
+      "result": "Trading pauses until Orion responds. This is a processing hold, not a loss breach.",
+      "source": "https://www.orionfunded.com/faq/payouts/payout-request",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "orion-select": [
+    {
+      "kind": "gate",
+      "stage": "Select evaluation",
+      "trigger": "Reach the target too early",
+      "result": "The plan still requires at least four evaluation days.",
+      "source": "https://www.orionfunded.com/faq/programs/challenge-phases",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "pause",
+      "stage": "Funded · reward request",
+      "trigger": "Submit a reward request",
+      "result": "Trading pauses until Orion responds. This is a processing hold, not a loss breach.",
+      "source": "https://www.orionfunded.com/faq/payouts/payout-request",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "bulenox": [
+    {
+      "kind": "gate",
+      "stage": "Momentum",
+      "trigger": "Still short of the target near day 30",
+      "result": "The evaluation window runs for 30 calendar days. Check the deadline even on days you do not trade.",
+      "source": "https://bulenox.com/help-center/momentum",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "elite-trader-funding": [
+    {
+      "kind": "review",
+      "stage": "Simulated funded",
+      "trigger": "Finish a simulated stage",
+      "result": "Live selection is discretionary. Confirm the transfer conditions before counting on a live account.",
+      "source": "https://go.elitetraderfunding.com/futures-prop-firm",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "fundingpips": [
+    {
+      "kind": "hard",
+      "stage": "2-Step Flex · Phase 1 or 2",
+      "trigger": "Breach the daily or overall loss limit",
+      "result": "The attempt ends. The evaluation reset offer is available for seven calendar days after a risk violation.",
+      "source": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "Flex · 80% option",
+      "trigger": "Reach the target without a qualifying trading day",
+      "result": "The selected reward option requires at least one trading day. Other options can carry different conditions.",
+      "source": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex",
+      "checkedAt": "2026-10-18"
+    }
+  ],
+  "e8-markets": [
+    {
+      "kind": "hard",
+      "stage": "E8 One · daily drawdown enabled",
+      "trigger": "Breach the daily drawdown selected at checkout",
+      "result": "The account fails. Check whether your selected configuration includes this daily limit.",
+      "source": "https://help.e8markets.com/en/articles/13106558-all-product-overviews-e8-one-vs-e8-zero-vs-e8-pro-vs-e8-signature-vs-e8-classic",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "E8 One · funded",
+      "trigger": "Best day exceeds 40% of total profit",
+      "result": "The reported funded consistency threshold is unmet. A fast evaluation pass does not waive that condition.",
+      "source": "https://e8markets.com/e8-one",
+      "checkedAt": "2026-10-18"
+    }
+  ],
+  "audacity-capital": [
+    {
+      "kind": "gate",
+      "stage": "Ability Challenge",
+      "trigger": "Meet the profit target in fewer than four days",
+      "result": "Each phase requires four trading days. Count days separately for the two phases.",
+      "source": "https://audacity.capital/knowledge-center/ability-challenge/",
+      "checkedAt": "2026-10-18"
+    },
+    {
+      "kind": "hard",
+      "stage": "Inactivity rule",
+      "trigger": "Go more than 30 consecutive calendar days without qualifying trading activity",
+      "result": "The account is permanently terminated without a grace period.",
+      "source": "https://audacity.capital/terms-and-conditions/",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "city-traders-imperium": [
+    {
+      "kind": "hard",
+      "stage": "2-Step",
+      "trigger": "Equity or balance reaches the daily stop level",
+      "result": "The account is disqualified. Open losses count even before the position closes.",
+      "source": "https://citytradersimperium.com/helpcenter/articles/12878029-max-daily-drawdown-mdd/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "2-Step",
+      "trigger": "Reach the profit target in two winning days",
+      "result": "A third profitable day is still required for that phase.",
+      "source": "https://citytradersimperium.com/2-step-challenge/",
+      "checkedAt": "2026-10-18"
+    }
+  ],
+  "dna-funded": [
+    {
+      "kind": "gate",
+      "stage": "Single Phase",
+      "trigger": "Finish the target in fewer than three trading days",
+      "result": "The minimum day requirement remains. Check the separate minimum trade duration of 60 seconds.",
+      "source": "https://dnafunded.com/wp-content/uploads/2025/01/DNA-Funded-Schedule-of-Assessment.docx-4.pdf#page=2",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "funding-traders": [
+    {
+      "kind": "gate",
+      "stage": "Pro10 evaluation",
+      "trigger": "Hit a target before completing four days",
+      "result": "Each phase has a separate four-day requirement. Extra days in phase one cannot replace phase two.",
+      "source": "https://fundingtraders.com/blog/best-prop-firms-in-nigeria/",
+      "checkedAt": "2026-10-18"
+    },
+    {
+      "kind": "hard",
+      "stage": "All account stages",
+      "trigger": "Leave the account inactive for 30 days",
+      "result": "The firm terminates inactive accounts.",
+      "source": "https://app.fundingtraders.com/assets/documents/terms_of_service.pdf#page=9",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "ofp-funding": [
+    {
+      "kind": "gate",
+      "stage": "Instant Classic",
+      "trigger": "One day accounts for over 20% of gains",
+      "result": "The recorded consistency condition is unmet. Confirm the firm’s payout calculation and observation window.",
+      "source": "https://my.ofpfunding.com/files/Terms-and-Conditions-of-Business.pdf",
+      "checkedAt": "2026-10-18"
+    }
+  ],
+  "fundedhive": [
+    {
+      "kind": "gate",
+      "stage": "Pay From Profits",
+      "trigger": "Reach the target with two profitable days",
+      "result": "The plan still calls for a third profitable day.",
+      "source": "https://fundedhive.com/",
+      "checkedAt": "2026-10-18"
+    },
+    {
+      "kind": "hard",
+      "stage": "FundedHive terms · clause 9.2",
+      "trigger": "Commit a serious or repeated violation of the trading rules",
+      "result": "The account can be terminated and affected trading profits forfeited. A change in risk group is a separate outcome.",
+      "source": "https://fundedhive.com/terms",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "the5ers-futures": [
+    {
+      "kind": "pause",
+      "stage": "DayTrade · Pro only",
+      "trigger": "Reach the $1,250 daily pause on the $50K Pro account",
+      "result": "Trading stops until the next session. The evaluation does not have this daily pause.",
+      "source": "https://the5ers.com/futures-faqs/how-does-the-daily-pause-operate/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "DayTrade · $50K",
+      "trigger": "Finish a day below $150 profit",
+      "result": "It does not satisfy one of the five required qualifying days.",
+      "source": "https://the5ers.com/futures/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Futures evaluation",
+      "trigger": "No trades for 14 calendar days",
+      "result": "The evaluation is terminated for inactivity even though there is no deadline to reach the target.",
+      "source": "https://the5ers.com/futures-faqs/time-limit-for-evaluation-futures/",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "hola-prime": [
+    {
+      "kind": "hard",
+      "stage": "Prime Futures · 1-Step",
+      "trigger": "Breach the trailing maximum loss limit",
+      "result": "The plan fails. The end-of-day floor trails by 4%, or 3% for $100K and $150K. It stops at the starting balance.",
+      "source": "https://holaprime.com/futures/futures-trading-rules/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "Prime Futures",
+      "trigger": "Finish below the 6% evaluation target",
+      "result": "No minimum day count is listed. The profit target still applies.",
+      "source": "https://holaprime.com/futures/1-step-prime/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "fxify-futures": [
+    {
+      "kind": "review",
+      "stage": "Flex · failed evaluation",
+      "trigger": "Fail a Flex evaluation",
+      "result": "A paid reset is available within 60 days of failing. It restores the original balance.",
+      "source": "https://fxifyfutures.com/faqs/billing/what-is-fxify-futures-account-payment-structure/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "pause",
+      "stage": "Flex evaluation",
+      "trigger": "Reach the daily loss limit",
+      "result": "The account becomes read-only for the rest of that trading day.",
+      "source": "https://fxifyfutures.com/es/faqs/plan-flex/resumen-del-plan-flex/",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "kind": "pause",
+      "stage": "Simulated funded · $50K",
+      "trigger": "Reach the $1,000 daily loss limit",
+      "result": "Trading becomes read-only for the rest of the session. The overall loss limit is a separate account failure rule.",
+      "source": "https://futureify.com/faqs/general-rules/funded-account-parameters-overview/",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "kind": "hard",
+      "stage": "Flex evaluation and funded",
+      "trigger": "Balance reaches or drops below the trailing maximum loss floor",
+      "result": "The account closes. A failed evaluation is eligible for a paid reset within 60 days. The funded stage cannot be reset.",
+      "source": "https://futureify.com/faqs/general-rules/what-is-the-maximum-loss-limit-mll/",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "fxify-direct": [
+    {
+      "kind": "review",
+      "stage": "Direct · failed account",
+      "trigger": "Fail a Direct account",
+      "result": "The firm does not offer a reset on Direct. Continuing requires a new purchase.",
+      "source": "https://fxifyfutures.com/faqs/billing/what-is-fxify-futures-account-payment-structure/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "pause",
+      "stage": "Simulated funded · $50K",
+      "trigger": "Reach the $1,000 daily loss limit",
+      "result": "Trading becomes read-only for the rest of the session. The overall loss limit is a separate account failure rule.",
+      "source": "https://futureify.com/faqs/general-rules/funded-account-parameters-overview/",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "kind": "hard",
+      "stage": "Direct",
+      "trigger": "Balance reaches or drops below the trailing maximum loss floor",
+      "result": "Open positions close and the account is permanently deactivated. A new purchase is required to trade again.",
+      "source": "https://futureify.com/faqs/general-rules/what-is-the-maximum-loss-limit-mll/",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "hola-prime-forex": [
+    {
+      "kind": "gate",
+      "stage": "Fly · phase one",
+      "trigger": "Reach 8% in the first two trading days",
+      "result": "The first phase needs at least three days. Confirm which sessions count.",
+      "source": "https://holaprime.com/forex/2-step-fly/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "crypto-fund-trader": [
+    {
+      "kind": "hard",
+      "stage": "2-Phase · evaluation",
+      "trigger": "Break the daily or overall drawdown rule",
+      "result": "The firm deactivates the account and sends notice by email.",
+      "source": "https://cryptofundtrader.com/evaluation-process/",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "2-Phase",
+      "trigger": "Pass phase one",
+      "result": "The next step is a phase-two evaluation. Simulated funding comes only after passing that phase.",
+      "source": "https://cryptofundtrader.com/1-step-vs-2-step-prop-firm-challenge/",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "elite-trader-funding-one": [
+    {
+      "kind": "gate",
+      "stage": "Payout request",
+      "trigger": "Trade for fewer than 8 qualifying days",
+      "result": "The minimum payout day count remains unmet. Confirm how a day earns credit before counting elapsed sessions.",
+      "source": "https://go.elitetraderfunding.com/futures-prop-firm",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "1 Step · Elite",
+      "trigger": "Touch the trailing drawdown limit, including open losses",
+      "result": "The Elite account fails and no reward is due. A paid reset or a new evaluation is a separate decision.",
+      "source": "https://elitetraderfunding.app/help/how-the-1-step-plan-works",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "elite-trader-funding-static": [
+    {
+      "kind": "gate",
+      "stage": "Payout request",
+      "trigger": "Trade for fewer than 8 qualifying days",
+      "result": "The minimum payout day count remains unmet. Confirm how a day earns credit before counting elapsed sessions.",
+      "source": "https://go.elitetraderfunding.com/futures-prop-firm",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Static evaluation",
+      "trigger": "Touch the fixed minimum balance at any time",
+      "result": "The evaluation fails. A reset is required to retry that evaluation.",
+      "source": "https://elitetraderfunding.app/help/how-the-static-account-plan-works",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "elite-trader-funding-direct": [
+    {
+      "kind": "gate",
+      "stage": "Payout request",
+      "trigger": "Trade for fewer than 15 qualifying days",
+      "result": "The minimum payout day count remains unmet. Confirm how a day earns credit before counting elapsed sessions.",
+      "source": "https://go.elitetraderfunding.com/futures-prop-firm",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "hard",
+      "stage": "Direct to Funded · Elite Sim",
+      "trigger": "After reaching a 20% profit, lose at least 35% of total profits",
+      "result": "An audit or reward review can remove the account from Elite Sim and disqualify it from LIVE Elite. This overrides the original drawdown test.",
+      "source": "https://elitetraderfunding.app/help/how-the-dtf-plan-works",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "orion-zero": [
+    {
+      "kind": "gate",
+      "stage": "Zero · payout",
+      "trigger": "Request the first 3% of profit",
+      "result": "The first 3% stays as a safety buffer. Instant funding does not make all profit withdrawable.",
+      "source": "https://www.orionfunded.com/faq/payouts/payout-request",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "gate",
+      "stage": "Zero · payout cycle",
+      "trigger": "One day accounts for over 20% of cycle rewards",
+      "result": "The best-day condition is unmet. The profit share alone does not establish eligibility.",
+      "source": "https://www.orionfunded.com/docs/terms-and-conditions.pdf#page=6",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "kind": "pause",
+      "stage": "Funded · reward request",
+      "trigger": "Submit a reward request",
+      "result": "Trading pauses until Orion responds. This is a processing hold, not a loss breach.",
+      "source": "https://www.orionfunded.com/faq/payouts/payout-request",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "fundednext-instant": [
+    {
+      "kind": "hard",
+      "stage": "Stellar Instant",
+      "trigger": "Equity falls below the current trailing loss floor",
+      "result": "The account is breached even without a daily loss rule.",
+      "source": "https://help.fundednext.com/en/articles/17253243-stellar-instant-account",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "goat-instant": [
+    {
+      "kind": "hard",
+      "stage": "Instant GOAT",
+      "trigger": "Exceed the daily or trailing loss limit",
+      "result": "The firm closes the account.",
+      "source": "https://help.goatfundedtrader.com/instant-goat.html",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "kind": "gate",
+      "stage": "Instant GOAT",
+      "trigger": "Best day exceeds 15% of total profit",
+      "result": "A reward request is blocked until the ratio falls to 15% or less. This condition alone leaves the account open.",
+      "source": "https://help.goatfundedtrader.com/instant-goat.html",
+      "checkedAt": "2026-12-30"
+    }
+  ]
+}

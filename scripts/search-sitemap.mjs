@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
 export const origin = 'https://tradingninvestment.com'
+export const fundedMapName = 'sitemap-funded-accounts.xml'
+export const fundedRoot = '/trading/brokerage/funded-accounts/'
 export const sha = data => createHash('sha256').update(data).digest('hex').slice(0, 32)
 
 export function publicPath(url) {
@@ -39,6 +41,15 @@ export function writeMap(pages, release = '') {
     lines.push('  </url>')
   }
   return [...lines, '</urlset>', ''].join('\n')
+}
+
+// Reuse the main sitemap's approved URLs and content dates. This keeps the
+// site-wide discovery feed intact while allowing separate section reporting.
+export function fundedSitemap(pages) {
+  const section = new Map([...pages].filter(([path]) => path.startsWith(fundedRoot)))
+  if (!section.has(fundedRoot)) throw new Error('Missing funded account scanner in sitemap')
+  assertPublic(section.keys())
+  return writeMap(section)
 }
 
 export function assertPublic(paths) {

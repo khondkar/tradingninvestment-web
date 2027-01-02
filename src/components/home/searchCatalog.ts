@@ -1,7 +1,10 @@
+import catalogRoutes from '../trading/funded-catalog-routes.json'
+import firmAliases from '../trading/funded-aliases.json'
 import {isSectorFund,isDowBoard,isIndexFundBoard} from '../../research/sectorSymbol'
 import { researchHubs, researchItems } from '../../research/discovery'
 import trading from '../trading/routes.json'
 import funded from '../trading/funded-routes.json'
+import fundedTopics from '../trading/funded-topics.json'
 import { equityScanners } from '../market/ScannerLinks'
 
 type Destination = {
@@ -85,13 +88,17 @@ for (const page of pages) {
 }
 
 const paths = new Set<string>()
-const entries = [...shortcuts, ...equityScanners, ...trading, ...funded, ...pages, ...sections, ...researchHubs]
+const entries = [...shortcuts, ...equityScanners, ...trading, ...fundedTopics, ...funded, ...catalogRoutes, ...pages, ...sections, ...researchHubs]
   .filter(item => !paths.has(item.path) && paths.add(item.path))
   .map((item: Destination) => {
     const title = normalizeQuery(item.title)
     const name = normalizeQuery(item.name ?? '')
     const symbol = normalizeQuery(item.symbol ?? '')
     const names = (item.aliases ?? aliases[item.path] ?? []).map(normalizeQuery)
+    const alternative = item.path.startsWith('/trading/brokerage/funded-accounts/') && (firmAliases as Record<string,string>)[item.path.split('/').at(-2)!]
+    const headline = (item as Destination & {metaTitle?:string}).metaTitle
+    if (headline) names.push(normalizeQuery(headline))
+    if (alternative) names.push(normalizeQuery(alternative))
     const primary = item.primary === true
     const url = item.path.startsWith('/') ? normalizeQuery(item.path) : ''
     const keywords = primary ? 'stock price yearly returns history' : ''

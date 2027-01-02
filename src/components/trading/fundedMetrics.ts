@@ -1,9 +1,15 @@
 import raw from './funded-metrics.json'
-export type Metric = { value: string; source: string }
-export type Research = { plan: string; checkedAt: string; metrics: Record<string, Metric> }
-export const research: Record<string, Research> = raw
+export type Metric = { value: string; source: string; checkedAt?: string }
+// Additional list prices for the named plan use its fee and activation sources.
+// Only the prices apply at these sizes. Other rules stay tied to the example.
+type TierPrice = { billing:string; entry:number; activation:number }
+export type CostTerms = {reset?:string|Record<string,number|boolean>;deferred?:number;activationOnce?:number;renewalUnknown?:boolean}
+export type Research = { costTerms?:CostTerms; plan: string; checkedAt: string; legacy?: boolean; metrics: Record<string, Metric>; additionalPrices?:Record<string,TierPrice> }
+export const research: Record<string, Research> = raw as Record<string,Research>
 export const metricGroups = [
- { title: 'Pricing & account sizes', id: 'pricing', fields: [['sizes','Account sizes'],['fee','Evaluation / entry fee'],['activation','Activation fee'],['reset','Reset fee'],['refund','Fee refund'],['data','Market data fees']] },
+ { title: 'Funding stages & instruments', id: 'stages', fields: [['simStage','Simulated funded account'],['liveStage','Live account'],['instruments','Selected instruments']] },
+ { title: 'Plan options & account limits', id: 'options', fields: [['activationOption','Separate $0 activation option'],['capacity','Account or allocation limit'],['copying','Copying between your accounts']] },
+ { title: 'Pricing & account sizes', id: 'pricing', fields: [['sizes','Account sizes'],['fee','Evaluation / entry fee'],['activation','Activation fee'],['billing','Billing cycle'],['reset','Reset fee'],['refund','Fee refund'],['data','Market data fees']] },
  { title: 'Evaluation & risk limits', id: 'evaluation', fields: [['evaluation','Evaluation type'],['target','Profit targets'],['drawdown','Drawdown type'],['maxLoss','Maximum loss'],['dailyLoss','Daily loss limit'],['days','Minimum trading days'],['consistency','Consistency rule']] },
  { title: 'Profit share & payouts', id: 'payouts', fields: [['split','Trader profit share'],['payout','Payout frequency / eligibility'],['payoutLimits','Payout limits & buffer']] },
  { title: 'Platforms & trading rules', id: 'rules', fields: [['platforms','Trading platforms'],['contracts','Contract limits'],['leverage','Leverage'],['news','News trading'],['holding','Overnight / weekend'],['restrictions','Other trading restrictions'],['account','Account environment']] },

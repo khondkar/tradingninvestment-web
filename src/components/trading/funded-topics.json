@@ -1,0 +1,114 @@
+[
+  {
+    "key": "tier",
+    "path": "/trading/brokerage/funded-accounts/50k-funded-trading-accounts/",
+    "label": "$50K evaluations",
+    "title": "$50K Funded Trading Accounts and Evaluations",
+    "metaTitle": "$50K Prop Firm Evaluation Costs and Activation Fees",
+    "description": "Compare $50,000 prop firm evaluations with a quoted fee for this size. Check monthly and one-time prices, $0 activation options and drawdown."
+  },
+  {
+    "key": "eod",
+    "path": "/trading/brokerage/funded-accounts/eod-drawdown-prop-firms/",
+    "label": "EOD drawdown",
+    "title": "EOD vs. Intraday Drawdown Calculator",
+    "metaTitle": "EOD vs. Intraday Drawdown Calculator & Prop Firm Rules",
+    "description": "Test how an intraday high and a closing balance change a $50K loss floor. Compare end-of-day drawdown rules by evaluation and funded stage."
+  },
+  {
+    "key": "once",
+    "path": "/trading/brokerage/funded-accounts/one-time-fee-prop-firms/",
+    "label": "One-time fees",
+    "title": "One-Time Fee Prop Firms",
+    "metaTitle": "One-Time Fee Prop Firms With & Without Activation Fees",
+    "description": "Find evaluations with a single entry payment. Separate $0 activation plans from post-pass charges, expirations, reset fees and extensions."
+  },
+  {
+    "key": "fast",
+    "path": "/trading/brokerage/funded-accounts/on-demand-payout-prop-firms/",
+    "label": "On-demand & weekly",
+    "title": "On-Demand, Daily and Weekly Prop Firm Payouts",
+    "metaTitle": "On-Demand Payout Prop Firms | Daily vs Weekly",
+    "description": "Compare fast payout options by the first eligible request, recurring window and additional conditions. Check buffers, qualifying days and add-ons."
+  },
+  {
+    "key": "futures",
+    "path": "/trading/brokerage/funded-accounts/best-futures-prop-firms/",
+    "label": "Futures",
+    "title": "Best Futures Prop Firms for Your Trading Style",
+    "metaTitle": "Best Futures Prop Firms Compared by Cost & Risk",
+    "description": "Compare futures evaluations by drawdown, cost and payout rules. See why two $50K accounts with the same loss limit can behave differently."
+  },
+  {
+    "key": "forex",
+    "path": "/trading/brokerage/funded-accounts/best-forex-prop-firms/",
+    "label": "Forex & CFDs",
+    "title": "Best Forex Prop Firms by Challenge Rules",
+    "metaTitle": "Best Forex Prop Firms Compared by Targets & Drawdown",
+    "description": "Compare forex and CFD challenges. See how a two-phase target works, what a daily loss limit covers and when rewards become available."
+  },
+  {
+    "key": "instant",
+    "path": "/trading/brokerage/funded-accounts/instant-funding-prop-firms/",
+    "label": "Instant funding",
+    "title": "Instant Funding Prop Firms Without an Evaluation",
+    "metaTitle": "Instant Funding Prop Firms With No Evaluation",
+    "description": "Find plans that skip the trading challenge. Compare loss limits, payout conditions and what $100 of growth means on a $2,000 Stellar Instant account."
+  },
+  {
+    "key": "payouts",
+    "path": "/trading/brokerage/funded-accounts/prop-firm-payouts/",
+    "label": "Verified payouts",
+    "title": "Prop Firm Payouts Tracked on the Blockchain",
+    "metaTitle": "Verified Prop Firm Payouts by Firm & Transfer Count",
+    "description": "Compare on-chain transfer totals and counts by brand using Payout Junction. Check the source, coverage and withdrawal rules for linked plans."
+  },
+  {
+    "key": "zero",
+    "path": "/trading/brokerage/funded-accounts/prop-firms-with-no-activation-fee/",
+    "label": "No activation fee",
+    "title": "Prop Firms With No Activation Fee",
+    "metaTitle": "Prop Firms With No Activation Fee Compared",
+    "description": "Find $0 activation plans and separate purchase options. Test when a higher subscription costs more than paying to activate after passing."
+  },
+  {
+    "key": "copying",
+    "path": "/trading/brokerage/funded-accounts/prop-firms-that-allow-copy-trading/",
+    "label": "Copy trading",
+    "title": "Prop Firms That Allow Copy Trading",
+    "metaTitle": "Prop Firms That Allow Copy Trading Across Accounts",
+    "description": "Check who must own each account, whether sizes need to match and which stages permit a trade copier. Read the source for each program."
+  },
+  {
+    "key": "daily",
+    "path": "/trading/brokerage/funded-accounts/daily-payout-prop-firms/",
+    "label": "Daily payouts",
+    "title": "Prop Firms With Daily Payout Options",
+    "metaTitle": "Daily Payout Prop Firms, Buffers & Withdrawal Rules",
+    "description": "Compare daily payout requests, minimum balances and holdbacks. See how much profit a $50K Rapid account needs before a first request."
+  },
+  {
+    "key": "cost",
+    "path": "/trading/brokerage/funded-accounts/cheapest-funded-trading-accounts/",
+    "label": "Lowest fees",
+    "title": "Cheapest Funded Trading Accounts by Entry Fee",
+    "metaTitle": "Cheapest Funded Trading Accounts by Entry Fee",
+    "description": "Sort published USD entry quotes by price and filter by account size. Compare monthly fees, activation charges and the cost of a second attempt."
+  },
+  {
+    "key": "consistency",
+    "path": "/trading/brokerage/funded-accounts/prop-firms-without-consistency-rules/",
+    "label": "No consistency rule",
+    "title": "Prop Firms Without a Consistency Rule",
+    "metaTitle": "Prop Firms With No Consistency Rule by Stage",
+    "description": "Find where a best-day rule does not apply. Separate evaluation and funded stages and check which trading-day and withdrawal conditions remain."
+  },
+  {
+    "key": "versus",
+    "path": "/trading/brokerage/funded-accounts/topstep-vs-apex/",
+    "label": "Topstep vs. Apex",
+    "title": "Topstep vs. Apex Trader Funding",
+    "metaTitle": "Topstep vs Apex Trader Funding | $50K Rules & Costs",
+    "description": "Compare Topstep and Apex $50K evaluations side by side. Check trailing drawdown, activation costs and winning-day requirements for a first payout."
+  }
+]

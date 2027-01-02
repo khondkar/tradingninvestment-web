@@ -1,0 +1,143 @@
+/* The two market links share the account row on desktop. On narrow screens,
+   keep both questions visible without making the sticky bar any taller. */
+#tni-fund-study.fa-main .etfApp > .fa-research-row{
+  container:research / inline-size;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:8px 16px;margin:0 0 18px;padding:0 0 12px;border-bottom:1px solid #e3eaed;
+  font:600 15px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  & > .tni-account-paths{margin:0}
+  & > span{color:#486073;letter-spacing:-.01em}
+  & nav.fa-market-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+  & nav.fa-market-tools a{
+    display:flex;align-items:center;gap:11px;min-height:52px;border-radius:12px;
+    box-sizing:border-box;padding:6px 12px;text-align:left;touch-action:manipulation;
+    background:#f5f9f8;color:#10283e;text-decoration:none;letter-spacing:-.015em;
+    font:inherit;transition:background-color .16s;
+  }
+  & a[data-market-tool] svg{color:#00685b;flex:none}
+  & a[data-market-tool] svg:last-child{margin-left:auto;color:#50716d}
+  & a[data-market-tool] small{display:block;font-size:13px;color:#4b6372;font-weight:500;margin-top:2px}
+  & nav.fa-market-tools a:focus-visible{outline:3px solid #3677b8;outline-offset:2px}
+  @media(hover:hover){& nav.fa-market-tools a:hover{background:#e7f3ef}}
+  @container research (max-width:820px){
+    & > span{display:none}
+    & nav.fa-market-tools{width:100%;gap:6px}
+    & nav.fa-market-tools a{padding:7px 10px;gap:8px;font-size:14px}
+  }
+  @container research (max-width:405px){
+    & nav.fa-market-tools a{padding:6px 9px;gap:4px}
+    & a[data-market-tool] svg:first-child{display:none}
+  }
+  @container research (max-width:289px){
+    & a[data-market-tool] svg:last-child{display:none}
+  }
+}
+#tni-fund-study.fa-main .fa-way nav.fa-tools-menu{
+  border-top:1px solid #dfebea;padding-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px
+}
+#tni-fund-study.fa-main .fa-way nav.fa-tools-menu a{padding:4px 8px;justify-content:space-between;font-size:14px}
+/* One stable landmark for the directory, its tools and all article routes. */
+#tni-fund-study.fa-main {
+  --fa-bar-height:57px;
+  & > .fa-top.fa-way:first-child {
+    position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:flex-start;
+    max-width:1232px;gap:16px;padding:6px 2.5%;margin-bottom:15px;border-bottom:1px solid #dfe7eb;
+    background:rgba(255,255,255,.98);color:#445b6e;container:way / inline-size;
+    font:560 15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",sans-serif;
+    letter-spacing:-.014em;
+  }
+  & .fa-way :is(a,summary),& .etfApp a.fa-home {
+    display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;
+    font-weight:620;cursor:pointer;box-sizing:border-box;border-radius:11px;text-decoration:none;
+    color:#005e53;touch-action:manipulation;transition:background-color .14s;
+  }
+  & .fa-way summary{list-style:none}
+  & .fa-way summary::-webkit-details-marker{display:none}
+  & .fa-way :is(a,summary):focus-visible{outline:3px solid #2f779e;outline-offset:1px}
+  & .fa-way .fa-home,& .etfApp a.fa-home{background:#edf7f4;font-size:15px;flex:none;white-space:nowrap}
+  & .fa-way .fa-where{
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    padding-left:16px;border-left:1px solid #cddae0;min-width:0;
+  }
+  & .fa-way .fa-resume{margin-left:auto;white-space:nowrap;gap:0}
+  & .fa-way .fa-resume span:first-child{font-size:18px;margin-right:7px}
+  & .fa-way .fa-resume .fa-back-words{margin-right:.26em}
+  & .fa-way .fa-sections{flex:none;margin:0 0 0 auto;position:relative}
+  & #fa-quick:empty{display:none}
+  & #fa-quick{margin-left:auto}
+  & #fa-quick:not(:empty)+.fa-sections{margin-left:0}
+  & #fa-quick a{white-space:nowrap}
+  & #fa-quick svg{width:30px;color:#007965}
+  @container way (max-width:610px){
+    & .fa-where:has(+#fa-quick:not(:empty)){display:none}
+    & #fa-quick a{font-size:14px;gap:5px;padding:0 5px}
+    & #fa-quick svg{width:24px}
+  }
+  @container way (max-width:365px){
+    & #fa-quick svg{display:none}
+    & #fa-quick a{font-size:13px;padding-inline:2px}
+  }
+  & .fa-way .fa-resume+.fa-sections{margin-left:0}
+  & .fa-way .fa-sections>summary{color:#132f45}
+  & .fa-way .fa-section-sheet{
+    position:absolute;right:0;top:calc(100% + 5px);width:min(370px,98cqw);
+    max-height:calc(100dvh - var(--fa-bar-height) - 14px);overflow:auto;overscroll-behavior:contain;
+    background:white;border-radius:18px;border:1px solid #d6e1e5;
+    box-shadow:0 12px 38px #152f411c,0 2px 6px #152f410a;padding:12px;box-sizing:border-box;
+  }
+  & .fa-section-sheet nav:first-child,& .fa-section-sheet .fa-local-jumps{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
+  }
+  & .fa-section-sheet nav:first-child a{color:#18354b}
+  & .fa-section-sheet nav:first-child [aria-current],& .fa-sections[open]>summary{color:#005e53;background:#edf7f4}
+  & .fa-section-sheet :is(.fa-local-jumps,details,nav:last-child){border-top:1px solid #e0e8eb;margin:8px 0 0;padding-top:8px;font-size:14px}
+  & .fa-section-sheet details summary{justify-content:space-between;color:#314c61}
+  & .fa-section-sheet details summary::after{content:"+";font-size:18px}
+  & .fa-section-sheet details[open] summary::after{content:"−"}
+  & .fa-section-sheet nav:last-child{display:flex;gap:4px;flex-wrap:wrap;font-size:13px}
+  & .fa-section-sheet nav:last-child a{padding:0 6px}
+  & .fa-way :is(a,summary):hover,& .etfApp a.fa-home:hover{background:#deefeb;color:#004b43}
+  & .etfApp .fa-guide-nav{position:static}
+  & .etfApp :is(#program-results,#fa-response,#ds-navigation,#fa-methodology,#scanner-data,[id^="verify-"],[id^="rules-"],[id^="program-"],#fa-plans,#firm-overview,#guide-questions,#instruments),
+  & .etfApp .fa-ask #ds-navigation{scroll-margin-top:calc(var(--fa-bar-height) + 14px)}
+  & .etfApp .pc-top a.fa-home{font-size:14px}
+  & .etfApp dialog a.fa-home.fa-home-icon{
+    background:#edf7f4;color:#005e53;display:inline-flex;align-items:center;justify-content:center;
+    border:none;border-radius:12px;width:44px;height:44px;min-width:44px;flex:none;margin:0;padding:0;
+  }
+  & .etfApp dialog a.fa-home.fa-home-icon:hover{background:#deefeb}
+  & .etfApp dialog a.fa-home.fa-home-icon svg{width:19px;height:19px}
+  & .etfApp dialog.ut-dialog .ut-panel>.ut-line:first-child{
+    position:sticky;top:-6px;z-index:2;background:white;border-bottom:1px solid #e1ebed;
+  }
+  & .etfApp dialog.ut-dialog .ut-line:has(.fa-home) h2{font-size:clamp(16px,4vw,21px);margin:0}
+  & .etfApp dialog.nx-sheet header>.fa-home{order:-1}
+  @container comparison (max-width:800px){
+    & .etfApp .pc-top{flex-wrap:wrap}
+    & .etfApp .pc-top a.fa-home{order:-1;flex-basis:100%;min-height:40px;background:none;padding:0}
+  }
+  @media (max-width:680px){
+    & > .fa-top.fa-way:first-child{gap:8px;margin-bottom:10px}
+    & .etfApp dialog.nx-sheet header>span{display:none}
+    & .etfApp dialog.nx-sheet header{gap:5px}
+    & .etfApp dialog.ut-dialog{padding-inline:12px}
+    & .etfApp dialog :is(.ft-utils,.pr-toolbar,.np-exportbar,.rv-tools,.bf-tools,.dl-between):has(.fa-home){
+      padding-inline:8px;gap:4px;flex-wrap:wrap
+    }
+  }
+  @container way (max-width:620px){
+    & .fa-way .fa-home,& .fa-way .fa-where,& .fa-way .fa-resume{font-size:14px}
+    & .fa-way .fa-home{gap:6px;padding:0 10px}
+    & .fa-way .fa-where{padding-left:10px}
+    & .fa-way .fa-sections>summary{justify-content:center;width:44px;padding:0}
+    & .fa-way .fa-sections>summary span{display:none}
+    & .fa-way .fa-sections>summary svg{width:21px;height:21px}
+    & .fa-way .fa-resume{padding-inline:5px;text-transform:capitalize}
+    & .fa-way .fa-resume .fa-back-words{display:none}
+    & .fa-way .fa-section-sheet{padding:9px;font-size:14px}
+    & .fa-way .fa-section-sheet a{padding-inline:8px}
+  }
+  @container way (max-width:465px){
+    & .fa-way[data-resume] .fa-where{display:none}
+  }
+}

@@ -1,0 +1,228 @@
+/* Firm articles share the scanner's fonts, links and interactive controls. */
+#tni-fund-study.fa-main[data-featured-guide] {
+  --guide-line:#d5dde4;
+  --guide-soft:#f6f8fa;
+  --guide-ink:#112538;
+  --guide-muted:#4c6071;
+  --guide-face:ETF0,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --guide-display:ETF1,var(--guide-face);
+  & .fa-top,& .etfApp {max-width:1100px}
+  & .etfApp {
+    --line:var(--guide-line);
+    --mid:var(--guide-muted);
+    --ink:var(--guide-ink);
+    --sv-font:var(--guide-face);
+    --sv-display:var(--guide-display);
+    --gap:clamp(20px,3.2cqw,36px);
+    --pad:clamp(18px,3.5cqw,40px);
+    --edge:clamp(15px,2.1cqw,22px);
+    color:var(--ink);
+    font:450 16px/1.55 var(--guide-face);
+    letter-spacing:-.012em;
+    font-variant-numeric:tabular-nums;
+    & article {overflow-wrap:anywhere}
+    & article :is(h1,h2,h3) {text-wrap:balance}
+    & article :is(button,summary,a) {touch-action:manipulation}
+    & article a {font-weight:600;text-underline-offset:4px}
+    & .fa-guide-nav {padding-block:7px;margin:0;border-color:var(--line)}
+    & .fa-guide-nav .fa-return {background:var(--guide-soft)}
+    & .fa-guide-heading {padding-top:clamp(20px,3.1cqw,34px)}
+    & .fa-guide-heading h1 {
+      font:680 clamp(34px,5.5cqw,58px)/1.07 var(--guide-display);
+      letter-spacing:-.05em;color:var(--ink);
+    }
+    & .fa-byline {
+      display:flex;align-items:center;gap:8px 0;flex-wrap:wrap;
+      margin:10px 0 0;color:var(--mid);font-size:15px;
+      & > span {padding-right:17px}
+      & > span+span {border-left:1px solid var(--line);padding-left:17px}
+      & time {white-space:nowrap;font-weight:560;color:var(--ink)}
+    }
+    & :is(.fa-guide-checks,.fa-switch-plan)>summary {
+      display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:44px;
+      font-size:15px;font-weight:600;color:var(--teal);list-style:none;
+      &::-webkit-details-marker {display:none}
+      &::after {content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+    }
+    & :is(.fa-guide-checks,.fa-switch-plan)[open]>summary::after {transform:translateY(2px) rotate(225deg)}
+    & .fa-guide-checks {margin-left:auto;padding-right:3px}
+    & .fa-guide-checks[open] {flex-basis:100%}
+    & .fa-guide-checks>div {display:flex;gap:8px 24px;flex-wrap:wrap;margin-bottom:12px}
+    & .fa-guide-heading .fa-firm-note {
+      margin:0;padding:3px 0;column-gap:clamp(12px,3cqw,34px);
+      border-color:var(--line);font-family:var(--guide-face);
+    }
+
+    /* A single sheet for each section. Keep controls and metrics on the sheet. */
+    & :is(.fa-profiletop,.fp-card,.fr-profile,.fa-analysis,.rule-book,.fa-worked,.fa-stages),
+    & #firm-transfers,& .fa-sources-wrap #fa-methodology {
+      padding:var(--pad);margin:var(--gap) 0 0;background:white;
+      border:1px solid var(--line);border-radius:var(--edge);
+      box-shadow:0 4px 16px #172c4106;
+    }
+    & :is(.fa-profiletop h2,.fp-head h3,.fr-top h3,.fa-stage-title,.fa-worked h3,.rule-book>.rule-eyebrow) {
+      color:var(--ink);font:660 clamp(24px,3.15cqw,33px)/1.16 var(--guide-display);
+      letter-spacing:-.038em;margin:0;
+    }
+    & .fa-analysis {margin-top:var(--gap)}
+    & .fa-analysis h2 {font-weight:670;margin:10px 0 15px}
+    & .fa-analysis .fa-review-calc {padding-block:26px;border-block:1px solid var(--line)}
+    & .fa-analysis .fa-review-note {line-height:1.6}
+    & .fa-switch-plan {justify-self:end;grid-row:1;grid-column:2;max-width:100%;padding-right:3px}
+    & .fa-switch-plan[open] {grid-column:1/-1;justify-self:stretch}
+    & .fa-profiletop:has(.fa-switch-plan[open]) .kicker {display:none}
+    & .fa-plan-choices {margin:4px 0 16px;gap:8px}
+    & .fa-plan-choices a {font-weight:580;border:1px solid transparent}
+    & .fa-plan-choices a:not([aria-current]) {background:var(--guide-soft);border-color:var(--line);color:var(--ink)}
+    & .fa-plan-choices a:not([aria-current]):hover {border-color:#8fb5af}
+    & .fa-guide-links {margin:12px 0 0;font-size:15px;gap:0 22px}
+    & .fa-guide-links .ac-link {margin-left:auto}
+    & .fa-guide-return {display:inline-flex;align-items:center;min-height:44px}
+    & .fa-profile {margin:0}
+    & .fa-profile+.fa-profile {border:0;padding:0;margin:0}
+    & .fa-profiletop {margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+    & .fa-profiletop>:not(.kicker,.fa-switch-plan) {grid-column:1/-1}
+    & .fa-profiletop:has(.fa-switch-plan) {padding-top:calc(var(--pad) - 10px)}
+    & .fa-profiletop:has(.fa-switch-plan) .kicker {margin:0 8px 0 0}
+    & .fa-profiletop .kicker,& .fp-head small {font:590 14px/1.45 var(--guide-face);color:var(--teal);display:block;margin:0 0 8px}
+    & .fa-summary {
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;
+      margin:24px 0 20px;padding:22px 0;gap:22px;border-color:var(--line);
+      & div {min-width:0}
+      & > div {position:relative}
+      & small a {color:var(--mid);font-weight:550}
+      & small a span {color:var(--teal)}
+      & small a::after {content:'';position:absolute;inset:-5px;border-radius:8px}
+      & > div:is(:hover,:focus-within) :is(a,strong) {color:var(--teal)}
+      & small a:focus-visible::after {outline:2px solid #2877af}
+      & small {font-size:14px;font-weight:510;color:var(--mid)}
+      & b {display:block;font:590 17px/1.45 var(--guide-face);letter-spacing:-.018em}
+      & .fa-figure {color:var(--mid);font-size:15px;line-height:1.5}
+      & strong {display:block;margin-bottom:5px;font:650 clamp(22px,2.7cqw,29px)/1.22 var(--guide-display);letter-spacing:-.03em;color:var(--ink)}
+      & .fa-separator {display:none}
+    }
+    & .fa-profile>.fa-note {margin:12px 0 0;line-height:1.5}
+    & .fa-actions {gap:8px 14px}
+    & .fa-actions :is(a,button) {display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+    & .fa-actions .fa-pick-full {background:white;border-color:#9bbeb7}
+
+    /* A second transfer listing can be present for a different market. */
+    & #firm-transfers {
+      padding-block:0 6px;
+      & .fa-transfer-card,& .fa-transfer-empty {
+        border:0;padding:var(--pad) 0 0;background:none;
+        --pt-text:var(--ink);--pt-muted:var(--mid);--pt-line:var(--line);
+      }
+      & .fa-transfer-empty {padding-top:20px}
+      & .fa-transfer-card+.fa-transfer-card {border-top:1px solid var(--line);margin-top:12px}
+      & .fa-transfer-head strong {font:660 clamp(22px,3cqi,30px)/1.16 var(--guide-display)}
+      & .fa-transfer-values {margin:20px 0 16px;gap:10px}
+      & .fa-transfer-values>div {background:var(--guide-soft);border-radius:12px}
+      & .fa-transfer-values>div:has(a):nth-child(2) {background:var(--guide-soft)}
+      & .fa-transfer-caption {font-size:14px;line-height:1.55}
+    }
+    & .fd-stages {
+      grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;overflow:visible;
+      background:none;border:0;margin:22px 0 0;border-radius:0;
+      & div {background:white;border-top:1px solid var(--line);padding:16px 0 0;font-size:15px;line-height:1.55;gap:10px}
+      & b {font-size:18px;letter-spacing:-.025em;color:var(--ink)}
+      & a {font-size:14px}
+    }
+    & .fp-card {
+      font-size:16px;line-height:1.55;
+      & select {appearance:auto;border-color:#b4c3cd;padding:8px 12px;max-width:100%}
+      & a {color:var(--teal)}
+      & details {border-top:1px solid var(--line);margin-top:16px}
+      & summary {display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:50px;padding:14px 0;list-style:none;color:var(--ink);font:590 16px/1.42 var(--guide-face)}
+      & summary::-webkit-details-marker {display:none}
+      & summary::after {content:'+';font:480 23px/1 var(--guide-face);color:var(--teal)}
+      & details[open]>summary::after {content:'−'}
+      & .fp-terms {font-size:15px;gap:15px}
+      & .fp-links {padding:8px 0;gap:4px 18px}
+      & .fp-links a,& > a {display:inline-flex;align-items:center;min-height:36px}
+      & .fp-bill {
+        margin:22px 0 16px;padding:20px 0;border-color:var(--line);color:var(--mid);
+        font-size:15px;gap:10px;
+        & > div+div {border-color:var(--line);padding-left:clamp(14px,3cqw,34px)}
+        & b {font:660 clamp(22px,3.2cqw,34px)/1.2 var(--guide-display);letter-spacing:-.032em;color:var(--ink);margin-top:6px}
+        & > div:last-child b {color:var(--teal)}
+      }
+    }
+    & .fp-card p,& .fr-profile p,& .rule-event p,& .rule-caveat {font:450 15px/1.6 var(--guide-face);color:var(--mid);max-width:80ch}
+    & .fr-top strong {font:650 clamp(22px,3cqw,31px)/1.2 var(--guide-display);letter-spacing:-.033em;color:var(--teal)}
+    & .fr-sources {gap:20px 28px;margin:22px 0}
+    & .fr-site {border-color:var(--line);font-size:14px;gap:7px;padding-top:16px}
+    & .fr-site strong {font-size:17px;font-weight:620}
+    & .fr-track {background:#e9edf1;height:8px}
+    & .fr-method summary {min-height:44px;font-size:15px}
+    & .rule-decision {margin:22px 0 20px}
+    & .rule-decision .rule-choices button {min-height:48px;border-radius:12px;font-weight:565}
+    & .rule-answer {border:0;border-top:1px solid var(--line);border-radius:0;margin:24px 0 0;padding:24px 0 0}
+    & .rule-answer h3 {font-weight:650;letter-spacing:-.035em}
+    & .rule-event {padding:18px 0}
+    & .rule-topic summary {padding-block:17px;font-weight:590}
+    & .rule-open-items summary {color:var(--ink)}
+    & .rule-open-items span,& .fa-payment-figures,& .fa-outcome {background:var(--guide-soft);border-color:var(--line)}
+    & .fa-worked h3 {margin:8px 0 14px}
+    & .fa-worked p {font-weight:450;line-height:1.62}
+    & .fa-testlinks {padding:14px 0 0}
+    & .fa-guide-sources {border-color:var(--line);margin-top:var(--gap)}
+    & .fa-sources-wrap #fa-methodology {--src-line:var(--line)}
+  }
+}
+
+@container explorer (max-width:870px) {
+  #tni-fund-study.fa-main[data-featured-guide] .etfApp {
+    & .fa-summary {grid-template-columns:repeat(2,minmax(0,1fr))}
+    & .fa-byline {gap:5px 16px}
+    & .fa-byline>span,& .fa-byline>span+span {padding:0;border:0}
+    & .fa-byline>a {margin:0}
+    & .fa-guide-links .ac-link {margin:0}
+  }
+}
+@container explorer (max-width:660px) {
+  #tni-fund-study.fa-main[data-featured-guide] .etfApp {
+    & .fa-byline {display:grid;grid-template-columns:1fr auto;align-items:center;font-size:14px;margin-top:4px;gap:0 10px}
+    & .fa-guide-checks:not([open]) {grid-area:1/2}
+    & .fa-guide-checks[open] {grid-column:1/-1;width:100%}
+    & :is(.fa-guide-checks,.fa-switch-plan)>summary {font-size:14px}
+    & .fa-byline>span+span {grid-column:1/-1}
+    & .fa-guide-heading .fa-firm-note {column-gap:10px;padding:0}
+    & .fa-analysis .fa-review-calc {margin:18px 0;padding:17px 0}
+    & .fa-plan-choices {margin:6px 0 0;gap:6px}
+    & .fa-plan-choices a {text-align:center;flex:1 1 140px;min-width:0;padding:9px}
+    & .fa-guide-links {gap:0 15px;font-size:14px}
+    & .fa-profiletop {margin-top:14px}
+    & .fa-summary {margin:17px 0 14px;gap:17px 13px;padding:16px 0}
+    & .fa-summary small {font-size:13px}
+    & .fa-summary b {font-size:15px}
+    & .fa-summary .fa-figure {font-size:14px}
+    & .fa-summary strong {font-size:21px;margin-bottom:3px}
+    & .fa-actions {gap:4px 8px}
+    & .fa-actions button {flex:1 1 auto}
+    & .fa-actions a {margin:0 auto}
+    & #firm-transfers .fa-transfer-values {gap:5px;margin:14px 0}
+    & #firm-transfers .fa-transfer-caption {font-size:13px}
+    & .fp-card .fp-bill {grid-template-columns:1fr;gap:11px;margin:16px 0;padding:14px 0}
+    & .fp-card .fp-bill>div {display:flex;align-items:center;gap:10px;justify-content:space-between}
+    & .fp-card .fp-bill>div+div {border:0;padding:0}
+    & .fp-card .fp-bill b {margin:0;font-size:21px;text-align:right}
+    & .fp-card .fp-bill>div:last-child {border-top:1px solid var(--line);padding-top:12px}
+    & .fd-stages,& .fr-sources {grid-template-columns:1fr}
+    & .rule-decision .rule-choices button {padding:9px 6px;font-size:14px}
+    & .rule-topic summary {gap:7px;font-size:15px}
+    & .fa-worked.with-bars {grid-template-columns:minmax(0,1fr)}
+  }
+}
+@container explorer (max-width:390px) {
+  #tni-fund-study.fa-main[data-featured-guide] .etfApp {
+    & .fa-summary {gap:16px 12px}
+    & .fa-summary small {margin-bottom:2px}
+    & .fa-actions button {white-space:normal}
+    & .fa-guide-heading .fa-firm-note {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+    & .fa-guide-heading .fa-firm-note a:first-child {font-size:13px}
+  }
+}
+@container explorer (max-width:320px) {
+  #tni-fund-study.fa-main[data-featured-guide] .etfApp .fa-summary {grid-template-columns:1fr}
+}

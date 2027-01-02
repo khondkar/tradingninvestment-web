@@ -1,0 +1,64 @@
+#tni-fund-study.fa-main .etfApp{
+ & .fq-prices{background:#fcf7ec;margin-top:0;font-variant-numeric:tabular-nums;color:#112f43}
+ & .fq-prices button,& .fq-prices select{background:transparent;color:#095f58;cursor:pointer;font:inherit;font-weight:650;border:0;padding:0;min-height:40px}
+ & .fq-prices :is(select,button,summary,input):focus-visible{outline:2px solid #1665a4;outline-offset:1px}
+ & .fq-title,& .fq-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ & .fq-title h2{font-size:clamp(21px,3.4cqw,28px);margin:0}
+ & .fq-tools{display:flex;gap:8px 14px;align-items:center;margin:12px 0 16px;flex-wrap:wrap;font-size:14px}
+ & .fq-options,& .fq-tools>select{background:#fffefa;border:1px solid #c5ceca;border-radius:10px;padding:3px;display:flex;align-items:center}
+ & .fq-options :is(button,select){padding:0 10px;font-weight:680;white-space:nowrap;border-radius:7px;color:#1c3947}
+ & .fq-options [aria-pressed=true],& .fq-options select:has(option:not([disabled]):checked){background:#005c50;color:#fff}
+ & .fq-options select option{color:#19354a;background:white}
+ & .fq-tools>select{padding:0 10px;min-height:48px}
+ & .fq-tools label{display:flex;align-items:center;gap:6px;font-weight:650;min-height:40px;cursor:pointer}
+ & .fq-tools input[type=checkbox]{appearance:auto;accent-color:#006255;width:18px;height:18px;margin:0}
+ & .fq-tools select{appearance:auto}
+ & .fq-answer{padding:13px 16px;background:#e2f3ed;border-radius:10px;font-size:15px;color:#123a39}
+ & .fq-answer strong{color:#005947;font-size:18px}
+ & .fq-answer p{margin:3px 0 0;color:#244842}
+ & .fq-meta{font-size:13px;min-height:42px;font-weight:600;color:#3d535e}
+ & .fq-grid{display:grid;grid-template-columns:minmax(0,1fr) 16% 17% 19%;gap:7px;align-items:center;text-align:right}
+ & .fq-columns{padding:0 6px 0 40px;border-block:1px solid #cbd1c8;font-size:14px}
+ & .fq-columns b{text-align:left}
+ & .fq-columns button{text-align:right;color:#1b4055}
+ & .fq-columns button[aria-pressed=true]{color:#006455}
+ & .fq-row{position:relative;border-bottom:1px solid #dadbcf}
+ & .fq-pin{background:#e3f3ed}
+ & .fq-row:has(+ .fq-row:not(.fq-pin)).fq-pin{border-bottom:2px solid #5ca794}
+ & .fq-row .fq-add{position:absolute;left:0;top:10px;width:38px;height:40px;font-size:21px;font-weight:560;border-radius:8px;color:#006256}
+ & .fq-add:hover,& .fq-row:has(summary:hover){background:#eef4ea}
+ & .fq-row summary{padding:8px 6px 8px 40px;list-style:none;font-size:16px;font-weight:630;color:#102f43;min-height:61px;line-height:1.26}
+ & .fq-row summary::-webkit-details-marker{display:none}
+ & .fq-firm{text-align:left}
+ & .fq-firm i{color:#006256;font-style:normal;display:inline-block}
+ & details[open] .fq-firm i{transform:rotate(180deg)}
+ & .fq-row small{display:block;margin:3px 0;font-size:13px;font-weight:520}
+ & .fq-total{color:#005a4c;font-size:17px;font-weight:755}
+ & .fq-track{height:5px;display:flex;background:#e4e2d9;margin-top:5px;border-radius:3px;overflow:hidden}
+ & .fq-track i:first-child{background:#007867}
+ & .fq-track i+i{background:#3772a8}
+ & .fq-details{padding:10px 12px 10px 40px;background:#fffdf6;font-size:14px}
+ & .fq-notes{margin-top:16px}
+ @container explorer (max-width:680px){
+   & .fp-card.fq-prices{padding:12px 10px}
+   & .fq-tools{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:13px}
+   & .fq-sizes{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(62px,1.3fr)}
+   & .fq-options :is(button,select){padding-inline:3px;min-width:0;flex:1}
+   & .fq-tools>select{grid-column:2;grid-row:2;font-size:14px;min-width:0;padding:0 4px}
+   & .fq-tools label{grid-column:1/-1;min-height:32px}
+   & .fq-answer{padding:10px 11px;font-size:14px}
+   & .fq-answer strong{font-size:16px}
+   & .fq-meta{flex-wrap:wrap;gap:3px;font-size:12px;padding:6px 0}
+   & .fq-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+   & .fq-columns{padding:0 3px 0 6px;font-size:13px}
+   & .fq-columns b{display:none}
+   & .fq-columns button:first-of-type,& .fq-row summary>span:nth-child(2){text-align:left}
+   & .fq-columns button:nth-of-type(2),& .fq-row summary>span:nth-child(3){text-align:center}
+   & .fq-row summary{padding:10px 3px 12px 6px;font-size:15px}
+   & .fq-row .fq-add{top:0;width:38px}
+   & .fq-firm{grid-column:1/-1;margin:0 0 5px 32px}
+   & .fq-row small{display:inline;margin-left:3px}
+   & .fq-total{font-size:16px}
+   & .fq-details{padding:8px}
+ }
+}

@@ -1,0 +1,44 @@
+.tni-account-paths,.tni-account-next{
+  box-sizing:border-box;font-family:ETF0,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#102638;line-height:1.4;text-align:left
+}
+div.tni-account-paths{
+  display:flex;align-items:stretch;width:fit-content;max-width:100%;gap:3px;margin:0 0 18px;
+  padding:4px;border-radius:17px;background:#f2f5f6
+}
+#tni-fund-study div.tni-account-paths{margin-bottom:12px}
+div.tni-account-paths[data-companion]{position:sticky;top:0;z-index:25;background:white;border:1px solid #dce6e8;box-shadow:0 3px 12px #15395009}
+div.tni-account-paths[data-companion] a:first-child{background:#edf7f4;color:#005e53;white-space:nowrap}
+@media(max-width:420px){div.tni-account-paths[data-companion] a{padding-inline:6px}}
+div.tni-account-paths a,div.tni-account-next a{
+  color:#365165;text-decoration:none;transition:background-color .16s ease,color .16s ease;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+div.tni-account-paths a{
+  display:flex;justify-content:center;align-items:center;flex:1 1 auto;min-width:0;
+  border-radius:13px;min-height:42px;padding:0 clamp(9px,2.5vw,22px);
+  font-size:clamp(13px,3.6vw,15px);font-weight:640
+}
+div.tni-account-paths a[aria-current]{color:#005f53;background:white;box-shadow:0 1px 4px #193f5219}
+div.tni-account-next{max-width:840px;margin:40px 0 30px}
+div.tni-account-next h2,#tni-fund-study .etfApp div.tni-account-next h2{
+  font-size:clamp(23px,3vw,32px);line-height:1.17;letter-spacing:-.04em;text-align:left;color:#102638;
+  margin:0 0 15px;font-weight:720
+}
+div.tni-account-next a{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:16px;
+  padding:15px 17px;margin:8px 0;background:#f6f8f9;font-size:clamp(16px,1.7vw,18px);font-weight:630;
+  color:#102638;line-height:1.35
+}
+div.tni-account-next small{display:block;font-size:14px;font-weight:550;color:#006858;margin-top:4px}
+div.tni-account-next b{font-size:22px;color:#006858}
+@media(hover:hover){
+  div.tni-account-paths a:not([aria-current]):hover,div.tni-account-next a:hover{background:#e7f3f0;color:#00584c}
+}
+div:is(.tni-account-paths,.tni-account-next) a:focus-visible{outline:3px solid #166c9b;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){div:is(.tni-account-paths,.tni-account-next) a{transition:none}}
+
+#tni-fund-study .etfApp .tni-account-paths a:not([aria-current]){color:#365165;font-weight:590}
+#tni-fund-study .etfApp .tni-account-next a{color:#102638;font-weight:630}
+#tni-fund-study .etfApp :is(.tni-account-paths,.tni-account-next) a:hover{text-decoration:none}
+#tni-fund-study .etfApp h1{text-wrap:balance}

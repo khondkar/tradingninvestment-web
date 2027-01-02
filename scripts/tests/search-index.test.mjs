@@ -1,11 +1,28 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { origin, publicPath, readMap, writeMap } from '../search-sitemap.mjs'
+import { readFileSync } from 'node:fs'
+import { fundedRoot, fundedMapName, fundedSitemap, origin, publicPath, readMap, writeMap } from '../search-sitemap.mjs'
 import { updateMap } from '../finalize-sitemap.mjs'
 import { changedPaths, submit, verifyLiveResearch } from '../indexnow.mjs'
 
 const path = '/research/etfs/tqqq/'
 const key = 'd'.repeat(32)
+test('funded accounts sitemap contains exactly the scanner, firms and guides with matching dates', () => {
+  const load = file => readFileSync(new URL('../../' + file, import.meta.url), 'utf8')
+  const registry = ['routes', 'funded-routes', 'funded-topics', 'funded-catalog-routes'].flatMap(name =>
+    JSON.parse(load('src/components/trading/' + name + '.json')).map(r => r.path)
+  ).filter(p => p.startsWith(fundedRoot))
+  assert.equal(new Set(registry).size, registry.length)
+  const main = readMap(load('public/sitemap.xml'))
+  const section = readMap(fundedSitemap(main))
+  assert.deepEqual([...section.keys()].sort(), registry.sort())
+  for (const [url, details] of section) assert.deepEqual(details, main.get(url))
+  assert(load('public/robots.txt').includes('Sitemap: ' + origin + '/' + fundedMapName))
+  assert.throws(() => fundedSitemap(new Map()), /Missing funded/)
+  for (const suffix of ['?view=featured', 'ftuk/#rules-ftuk-pay', 'programs.json']) {
+    assert.throws(() => fundedSitemap(new Map([[fundedRoot], [fundedRoot + suffix]])), /canonical/)
+  }
+})
 const html = (route, body = 'Returns', asset = 'one') =>
   `<head><title>TQQQ</title><meta name="description" content="TQQQ results"><link rel="canonical" href="${origin + route}"></head><body><main>${body}</main><script src="/${asset}.js"></script></body>`
 const build = (date, previous, text, asset) => updateMap([path], previous, date, route => html(route, text, asset))

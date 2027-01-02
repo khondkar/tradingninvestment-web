@@ -80,11 +80,13 @@ function StudyCard({ item, eager = false, enlarge = false }: { item: ResearchIte
   return image?.endsWith("-study-og.png") && !broken
     ? <div className="tni-r-share-study">{study}</div> : study
 }
+const isFirmDetail=(item:ResearchItem)=>item.categories.includes('funded-accounts')&&item.path!=='/trading/brokerage/funded-accounts/'
+
 function LatestArticles({ items, featured }: { items: ResearchItem[]; featured: ResearchItem[] }) {
   const excluded = new Set(featured.map(item => item.path))
   const now = Date.now()
   const latest = items
-    .filter(item => !excluded.has(item.path))
+    .filter(item => !excluded.has(item.path) && !isFirmDetail(item))
     .map(item => ({ item, published: Date.parse(item.publishedAt ?? '') }))
     .filter(({ published }) => published <= now)
     .sort((a, b) => b.published - a.published)
@@ -117,7 +119,7 @@ function ResearchIndex({ items }: { items: ResearchItem[] }) {
     <summary>Browse all {sorted.length} studies by ticker and title</summary>
     <ul>
       {sorted.map(item => <li key={item.path}>
-        <a href={item.path}><strong>{item.symbol || 'Study'}</strong><span>{item.title}</span></a>
+        <a href={item.path}><strong>{item.symbol || (item.categories.includes('funded-accounts')?'Guide':'Study')}</strong><span>{item.title}</span></a>
       </li>)}
     </ul>
   </details>
@@ -347,13 +349,14 @@ export default function ResearchExperience({ hub }: { hub: ResearchHub }) {
         </section>
       </> : isDirectory ? <CompanyDirectory items={items} context={hub.path} query={query} category={hub.view === 'funds' ? 'etf' : 'stock'} /> : query.trim() ? <section aria-label="Search results"><SectionTitle title="Search results" /><StudyList items={filtered} /></section> : <>
         {(hub.path === '/research/trading/' || hub.path === '/research/trading/candlestick-patterns/') && items.length > 0 && <section>
-          <SectionTitle title="Published research." label="Technical analysis" />
+          <SectionTitle title="Published research." label={hub.path==='/research/trading/'?'Trading research':'Technical analysis'} />
           <div className="tni-r-studies">
-            {sortResearch(items).map((item) => (
+            {sortResearch(items.filter(item=>!isFirmDetail(item))).map((item) => (
               <StudyCard key={item.path} item={item} />
             ))}
           </div>
         </section>}
+        {hub.path==='/research/trading/' && <ResearchIndex items={items.filter(isFirmDetail)} />}
         {isLanding && <LatestArticles items={items} featured={lead ? [lead, ...featured] : featured} />}
         {isLanding && <ResearchIndex items={items} />}
         {lead && <section className="tni-r-fund-feature">

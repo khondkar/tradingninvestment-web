@@ -30,6 +30,19 @@ export type ResearchItem = {
   sector?: string
 }
 
+import tradingRoutes from '../components/trading/routes.json'
+import firmRoutes from '../components/trading/funded-routes.json'
+import catalogRoutes from '../components/trading/funded-catalog-routes.json'
+import topicRoutes from '../components/trading/funded-topics.json'
+
+const scanner = '/trading/brokerage/funded-accounts/'
+const fundedResearch: ResearchItem[] = [...tradingRoutes.filter(r=>r.path===scanner), ...topicRoutes, ...firmRoutes, ...catalogRoutes].map(route=>({
+  path:route.path, name:route.title, title:route.metaTitle ?? route.title, description:route.description,
+  slug:'funded-'+(route.path.slice(scanner.length,-1)||'scanner'), symbol:'', kind:'article',
+  categories:['trading','funded-accounts'], topics:['funded-accounts','prop-firm-rules'],
+  publishedAt:'2027-01-02', image:'/images/social/tni-research-overview.png',
+}))
+
 export const researchItems: ResearchItem[] = ([
   {
     ...xlf, name: 'Financial Select Sector SPDR ETF', symbol: 'XLF',
@@ -95,6 +108,7 @@ export const researchItems: ResearchItem[] = ([
     publishedAt: '2026-10-18',
   },
   ...additionalPublications,
+  ...fundedResearch,
 ] satisfies ResearchItem[]).filter(item => isArticlePublic(item.path))
 
 // Source metadata is retained for the build-time image audit; final image paths
@@ -142,7 +156,7 @@ export const researchHubs: ResearchHub[] = [
   {
     path: '/research/trading/',
     title: 'Trading & Technical Analysis',
-    description: 'Research on candlestick patterns, technical indicators, price action, and evidence-based trading strategies.',
+    description: 'Compare funded accounts, trading rules and fees. Explore candlestick patterns, technical indicators and trading strategies.',
     parent: '/research/',
     match: (item) => item.categories.includes('technical-analysis') || item.categories.includes('trading') || item.categories.includes('candlestick-patterns'),
   },
@@ -245,6 +259,7 @@ export const getHub = (path: string) =>
 export const getHubItems = (hub: ResearchHub) => researchItems.filter(hub.match)
 
 export function getItemHubs(item: ResearchItem) {
+  if (has(item,'funded-accounts')) return [getHub('/research/trading/')!]
   const primary =
     has(item, 'stock')
       ? '/research/stocks/'
@@ -276,6 +291,7 @@ export function getItemHubs(item: ResearchItem) {
 }
 
 export function getRelatedItems(item: ResearchItem, limit = 3) {
+  if (has(item,'funded-accounts')) return researchItems.filter(r=>r.path!==item.path && has(r,'funded-accounts')).slice(0,limit)
   const curatedPaths: Record<string, string[]> = {
     [backtestPublication.path]: [paydayPublication.path],
     [paydayPublication.path]: [

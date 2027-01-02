@@ -1,0 +1,323 @@
+{
+  "period": "2026-12",
+  "generated_at": "2027-01-02T16:56:33Z",
+  "frozen": true,
+  "source": "https://payoutjunction.com/statistics/archive/2026-12.json",
+  "attribution": "Payout Junction, Prop Firm Payout Statistics, December 2026, doi:pending, payoutjunction.com",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "month": {
+    "usd": 230690420.22,
+    "count": 209766,
+    "firms": 47,
+    "average": 1099.75,
+    "median": 412.08
+  },
+  "history_to_date": [
+    {
+      "month": "2023-10",
+      "usd": 77668.41,
+      "count": 9,
+      "median": 6000
+    },
+    {
+      "month": "2023-11",
+      "usd": 386162.66,
+      "count": 107,
+      "median": 2332.28
+    },
+    {
+      "month": "2023-12",
+      "usd": 5154995.35,
+      "count": 1654,
+      "median": 2000
+    },
+    {
+      "month": "2024-01",
+      "usd": 10418461.33,
+      "count": 4402,
+      "median": 1211.5
+    },
+    {
+      "month": "2024-02",
+      "usd": 10241774.25,
+      "count": 4615,
+      "median": 1119
+    },
+    {
+      "month": "2024-03",
+      "usd": 16204564.59,
+      "count": 6570,
+      "median": 1284
+    },
+    {
+      "month": "2024-04",
+      "usd": 21780668.96,
+      "count": 8481,
+      "median": 1275.11
+    },
+    {
+      "month": "2024-05",
+      "usd": 24886576.29,
+      "count": 9830,
+      "median": 1359.27
+    },
+    {
+      "month": "2024-06",
+      "usd": 24024500.33,
+      "count": 10440,
+      "median": 1208
+    },
+    {
+      "month": "2024-07",
+      "usd": 24690291.88,
+      "count": 10406,
+      "median": 1200
+    },
+    {
+      "month": "2024-08",
+      "usd": 25285382.64,
+      "count": 10806,
+      "median": 1200
+    },
+    {
+      "month": "2024-09",
+      "usd": 24833117.35,
+      "count": 11283,
+      "median": 1200
+    },
+    {
+      "month": "2024-10",
+      "usd": 30985779.86,
+      "count": 15127,
+      "median": 1200
+    },
+    {
+      "month": "2024-11",
+      "usd": 31072217.51,
+      "count": 15809,
+      "median": 1197
+    },
+    {
+      "month": "2024-12",
+      "usd": 32595838.91,
+      "count": 15784,
+      "median": 1200
+    },
+    {
+      "month": "2025-01",
+      "usd": 33363893.62,
+      "count": 17639,
+      "median": 1188.54
+    },
+    {
+      "month": "2025-02",
+      "usd": 33911810.87,
+      "count": 17434,
+      "median": 1167.63
+    },
+    {
+      "month": "2025-03",
+      "usd": 37052179.85,
+      "count": 19493,
+      "median": 1120.2
+    },
+    {
+      "month": "2025-04",
+      "usd": 43624144.03,
+      "count": 22644,
+      "median": 1161
+    },
+    {
+      "month": "2025-05",
+      "usd": 47892045.94,
+      "count": 24147,
+      "median": 1192
+    },
+    {
+      "month": "2025-06",
+      "usd": 39958202.13,
+      "count": 21779,
+      "median": 1135
+    },
+    {
+      "month": "2025-07",
+      "usd": 46089602.81,
+      "count": 27289,
+      "median": 1080
+    },
+    {
+      "month": "2025-08",
+      "usd": 49503505.97,
+      "count": 30233,
+      "median": 913.01
+    },
+    {
+      "month": "2025-09",
+      "usd": 51686116.29,
+      "count": 32315,
+      "median": 800
+    },
+    {
+      "month": "2025-10",
+      "usd": 71677153.58,
+      "count": 41575,
+      "median": 800
+    },
+    {
+      "month": "2025-11",
+      "usd": 79031269.7,
+      "count": 43146,
+      "median": 1003.56
+    },
+    {
+      "month": "2025-12",
+      "usd": 66917355.85,
+      "count": 38196,
+      "median": 1021.85
+    },
+    {
+      "month": "2026-01",
+      "usd": 74702277.72,
+      "count": 44701,
+      "median": 1114.2
+    },
+    {
+      "month": "2026-02",
+      "usd": 76778745.33,
+      "count": 44478,
+      "median": 1000
+    },
+    {
+      "month": "2026-03",
+      "usd": 86094355.52,
+      "count": 52585,
+      "median": 1035
+    },
+    {
+      "month": "2026-04",
+      "usd": 77494299,
+      "count": 49866,
+      "median": 996.46
+    },
+    {
+      "month": "2026-05",
+      "usd": 86632451.9,
+      "count": 54870,
+      "median": 1095.29
+    },
+    {
+      "month": "2026-06",
+      "usd": 101557590.15,
+      "count": 65721,
+      "median": 1065
+    },
+    {
+      "month": "2026-07",
+      "usd": 106713006.35,
+      "count": 72867,
+      "median": 1030
+    },
+    {
+      "month": "2026-08",
+      "usd": 107694858.67,
+      "count": 74629,
+      "median": 1004.45
+    },
+    {
+      "month": "2026-09",
+      "usd": 120826051.23,
+      "count": 85460,
+      "median": 1036.32
+    },
+    {
+      "month": "2026-10",
+      "usd": 153845513.57,
+      "count": 124936,
+      "median": 848.15
+    },
+    {
+      "month": "2026-11",
+      "usd": 196089314.46,
+      "count": 169407,
+      "median": 575.03
+    },
+    {
+      "month": "2026-12",
+      "usd": 230690420.22,
+      "count": 209766,
+      "median": 412.08
+    }
+  ],
+  "size_buckets": [
+    {
+      "lo": 0,
+      "hi": 500,
+      "count": 112600,
+      "usd": 16719634.57
+    },
+    {
+      "lo": 500,
+      "hi": 1000,
+      "count": 33421,
+      "usd": 24032045.94
+    },
+    {
+      "lo": 1000,
+      "hi": 2000,
+      "count": 37552,
+      "usd": 53528688.43
+    },
+    {
+      "lo": 2000,
+      "hi": 5000,
+      "count": 20235,
+      "usd": 58322894.38
+    },
+    {
+      "lo": 5000,
+      "hi": 10000,
+      "count": 3803,
+      "usd": 26185807.08
+    },
+    {
+      "lo": 10000,
+      "hi": 25000,
+      "count": 1609,
+      "usd": 23154458.05
+    },
+    {
+      "lo": 25000,
+      "hi": null,
+      "count": 546,
+      "usd": 28746891.77
+    }
+  ],
+  "top5": [
+    {
+      "firm": "Vest",
+      "usd": 69485805.02,
+      "count": 66783
+    },
+    {
+      "firm": "Tradeify Futures",
+      "usd": 43375577.18,
+      "count": 32084
+    },
+    {
+      "firm": "FundedNext",
+      "usd": 23537823.53,
+      "count": 20411
+    },
+    {
+      "firm": "Breakout",
+      "usd": 20760562.49,
+      "count": 11243
+    },
+    {
+      "firm": "MyFundedFutures",
+      "usd": 18423394.6,
+      "count": 18466
+    }
+  ]
+}

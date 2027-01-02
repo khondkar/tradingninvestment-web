@@ -1,0 +1,386 @@
+{
+  "7d": {
+    "source": "https://payoutjunction.com/7d",
+    "asOf": "2027-01-02T16:56:33Z",
+    "records": {
+      "Vest": {
+        "totalUSD": 16565214,
+        "transactions": 11280
+      },
+      "Tradeify Futures": {
+        "totalUSD": 5682029,
+        "transactions": 4754
+      },
+      "FundedNext": {
+        "totalUSD": 3485364,
+        "transactions": 2477
+      },
+      "Breakout": {
+        "totalUSD": 2668941,
+        "transactions": 1599
+      },
+      "MyFundedFutures": {
+        "totalUSD": 2582349,
+        "transactions": 2407
+      },
+      "AlphaFunded": {
+        "totalUSD": 901689,
+        "transactions": 397
+      },
+      "MyFundedPerps": {
+        "totalUSD": 859505,
+        "transactions": 2535
+      },
+      "The5ers": {
+        "totalUSD": 470788,
+        "transactions": 308
+      },
+      "FuturesElite": {
+        "totalUSD": 441891,
+        "transactions": 164
+      },
+      "IQ Capital": {
+        "totalUSD": 417013,
+        "transactions": 223
+      },
+      "TopOneFutures": {
+        "totalUSD": 400969,
+        "transactions": 396
+      },
+      "FundedTraderMarkets": {
+        "totalUSD": 389302,
+        "transactions": 571
+      },
+      "BlueGuardian": {
+        "totalUSD": 319718,
+        "transactions": 328
+      },
+      "AlphaCapitalGroup": {
+        "totalUSD": 314121,
+        "transactions": 207
+      },
+      "E8Markets": {
+        "totalUSD": 295694,
+        "transactions": 243
+      },
+      "FundingPips": {
+        "totalUSD": 278718,
+        "transactions": 216
+      },
+      "Hypernova": {
+        "totalUSD": 266391,
+        "transactions": 226
+      },
+      "GoatFundedTrader": {
+        "totalUSD": 250854,
+        "transactions": 1770
+      },
+      "Tradeify FX": {
+        "totalUSD": 238232,
+        "transactions": 373
+      },
+      "TradeDay": {
+        "totalUSD": 236760,
+        "transactions": 262
+      },
+      "Tradeify Perps": {
+        "totalUSD": 170428,
+        "transactions": 667
+      },
+      "BluSky.Pro": {
+        "totalUSD": 166585,
+        "transactions": 177
+      },
+      "BrightFunded": {
+        "totalUSD": 165699,
+        "transactions": 210
+      },
+      "Vanta Trading": {
+        "totalUSD": 108879,
+        "transactions": 58
+      },
+      "Propr": {
+        "totalUSD": 102110,
+        "transactions": 179
+      },
+      "NYS Markets": {
+        "totalUSD": 100694,
+        "transactions": 355
+      },
+      "PhidiasPropFirm": {
+        "totalUSD": 95221,
+        "transactions": 50
+      },
+      "Legends Trading": {
+        "totalUSD": 92903,
+        "transactions": 68
+      },
+      "Upscale": {
+        "totalUSD": 90484,
+        "transactions": 58
+      },
+      "AlphaFutures": {
+        "totalUSD": 85125,
+        "transactions": 48
+      },
+      "Funded Family One": {
+        "totalUSD": 84864,
+        "transactions": 80
+      },
+      "HolaPrime": {
+        "totalUSD": 83537,
+        "transactions": 110
+      },
+      "AquaFunded": {
+        "totalUSD": 80942,
+        "transactions": 91
+      },
+      "HyroTrader": {
+        "totalUSD": 77058,
+        "transactions": 108
+      },
+      "TopOneTrader": {
+        "totalUSD": 54006,
+        "transactions": 35
+      },
+      "FXIFY": {
+        "totalUSD": 51016,
+        "transactions": 49
+      },
+      "YlosTrading": {
+        "totalUSD": 39396,
+        "transactions": 20
+      },
+      "GoatFundedFutures": {
+        "totalUSD": 36468,
+        "transactions": 32
+      },
+      "OrionFunded": {
+        "totalUSD": 21280,
+        "transactions": 28
+      },
+      "Instantfunding": {
+        "totalUSD": 21104,
+        "transactions": 10
+      },
+      "FundedHive": {
+        "totalUSD": 20398,
+        "transactions": 60
+      },
+      "TradersYard": {
+        "totalUSD": 9321,
+        "transactions": 11
+      },
+      "Elite Trader Funding": {
+        "totalUSD": 8556,
+        "transactions": 10
+      },
+      "NeomAAA Funds": {
+        "totalUSD": 5006,
+        "transactions": 5
+      },
+      "Savius": {
+        "totalUSD": 1415,
+        "transactions": 3
+      },
+      "TraderScale": {
+        "totalUSD": 375,
+        "transactions": 2
+      }
+    }
+  },
+  "30d": {
+    "source": "https://payoutjunction.com/30d",
+    "asOf": "2027-01-02T16:56:33Z",
+    "records": {
+      "Vest": {
+        "totalUSD": 68891275,
+        "transactions": 64770
+      },
+      "Tradeify Futures": {
+        "totalUSD": 36494209,
+        "transactions": 27377
+      },
+      "FundedNext": {
+        "totalUSD": 21221020,
+        "transactions": 18230
+      },
+      "Breakout": {
+        "totalUSD": 20418331,
+        "transactions": 10925
+      },
+      "MyFundedFutures": {
+        "totalUSD": 16207536,
+        "transactions": 16181
+      },
+      "AlphaFunded": {
+        "totalUSD": 7552613,
+        "transactions": 2515
+      },
+      "MyFundedPerps": {
+        "totalUSD": 3956647,
+        "transactions": 12531
+      },
+      "FuturesElite": {
+        "totalUSD": 3374082,
+        "transactions": 1110
+      },
+      "FundingPips": {
+        "totalUSD": 2882633,
+        "transactions": 1679
+      },
+      "The5ers": {
+        "totalUSD": 2854626,
+        "transactions": 1806
+      },
+      "TopOneFutures": {
+        "totalUSD": 2683775,
+        "transactions": 2413
+      },
+      "BlueGuardian": {
+        "totalUSD": 2400701,
+        "transactions": 2124
+      },
+      "FundedTraderMarkets": {
+        "totalUSD": 1759395,
+        "transactions": 2542
+      },
+      "Hypernova": {
+        "totalUSD": 1735583,
+        "transactions": 1356
+      },
+      "IQ Capital": {
+        "totalUSD": 1646398,
+        "transactions": 884
+      },
+      "E8Markets": {
+        "totalUSD": 1630709,
+        "transactions": 1088
+      },
+      "GoatFundedTrader": {
+        "totalUSD": 1601394,
+        "transactions": 6312
+      },
+      "AlphaCapitalGroup": {
+        "totalUSD": 1438331,
+        "transactions": 1163
+      },
+      "Tradeify FX": {
+        "totalUSD": 1409328,
+        "transactions": 1435
+      },
+      "BluSky.Pro": {
+        "totalUSD": 1349201,
+        "transactions": 1273
+      },
+      "TradeDay": {
+        "totalUSD": 997882,
+        "transactions": 1183
+      },
+      "NYS Markets": {
+        "totalUSD": 927079,
+        "transactions": 2522
+      },
+      "PhidiasPropFirm": {
+        "totalUSD": 850592,
+        "transactions": 467
+      },
+      "YlosTrading": {
+        "totalUSD": 826312,
+        "transactions": 475
+      },
+      "Propr": {
+        "totalUSD": 761365,
+        "transactions": 1274
+      },
+      "Tradeify Perps": {
+        "totalUSD": 725684,
+        "transactions": 3254
+      },
+      "BrightFunded": {
+        "totalUSD": 586728,
+        "transactions": 662
+      },
+      "AlphaFutures": {
+        "totalUSD": 538453,
+        "transactions": 323
+      },
+      "GoatFundedFutures": {
+        "totalUSD": 514817,
+        "transactions": 364
+      },
+      "Funded Family One": {
+        "totalUSD": 501052,
+        "transactions": 518
+      },
+      "HolaPrime": {
+        "totalUSD": 459094,
+        "transactions": 585
+      },
+      "AquaFunded": {
+        "totalUSD": 426733,
+        "transactions": 554
+      },
+      "Upscale": {
+        "totalUSD": 404249,
+        "transactions": 303
+      },
+      "Vanta Trading": {
+        "totalUSD": 400622,
+        "transactions": 212
+      },
+      "Legends Trading": {
+        "totalUSD": 388814,
+        "transactions": 283
+      },
+      "FXIFY": {
+        "totalUSD": 347771,
+        "transactions": 257
+      },
+      "TopOneTrader": {
+        "totalUSD": 302004,
+        "transactions": 218
+      },
+      "HyroTrader": {
+        "totalUSD": 297585,
+        "transactions": 470
+      },
+      "OrionFunded": {
+        "totalUSD": 172767,
+        "transactions": 201
+      },
+      "FundedHive": {
+        "totalUSD": 159086,
+        "transactions": 468
+      },
+      "Instantfunding": {
+        "totalUSD": 97551,
+        "transactions": 63
+      },
+      "TradersYard": {
+        "totalUSD": 66573,
+        "transactions": 52
+      },
+      "Savius": {
+        "totalUSD": 32511,
+        "transactions": 20
+      },
+      "Elite Trader Funding": {
+        "totalUSD": 27819,
+        "transactions": 39
+      },
+      "TX3 Funding": {
+        "totalUSD": 19615,
+        "transactions": 15
+      },
+      "TraderScale": {
+        "totalUSD": 12012,
+        "transactions": 20
+      },
+      "NeomAAA Funds": {
+        "totalUSD": 11924,
+        "transactions": 12
+      }
+    }
+  }
+}

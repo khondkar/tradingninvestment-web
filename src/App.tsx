@@ -100,7 +100,11 @@ export async function prepareApp(pathname: string) {
 async function prepareRoute(pathname: string) {
   const path = pathname.replace(/\/+$/, '') || '/'
   if (path.startsWith('/trading/brokerage/funded-accounts/')) {
-    fundedRoutes = (await import('./components/trading/funded-routes.json')).default
+    fundedRoutes = [
+      ...(await import('./components/trading/funded-routes.json')).default,
+      ...(await import('./components/trading/funded-topics.json')).default,
+      ...(await import('./components/trading/funded-catalog-routes.json')).default,
+    ]
   }
   if ([...tradingRoutes, ...fundedRoutes].some(route => route.path === path + '/')) { TradingPage = (await import('./pages/TradingPage')).default; return }
 

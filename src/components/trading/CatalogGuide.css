@@ -1,0 +1,79 @@
+#tni-fund-study.fa-main .etfApp{
+.cg,.cg-find{--ink:#102a40;--teal:#00695f;--muted:#50677b;--edge:#d9e4ea;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+.cg-find{margin:12px 0 6px;font-size:16px;width:100%}
+.cg-find .cg-links{width:100%}
+.cg-find summary,.cg summary{font-weight:650;color:var(--teal);padding:10px 0;cursor:pointer}
+.cg-links{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));max-height:55vh;overflow:auto;padding:3px}
+.cg-links a{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--edge);border-radius:14px;padding:13px 16px;color:var(--ink);text-decoration:none;background:white}
+.cg-links span{font-size:14px;color:var(--teal)}
+.cg-links a:hover,.cg-links a:focus-visible{border-color:var(--teal);background:#f5faf9}
+.cg{margin:auto;padding:clamp(12px,2vw,28px) 0;max-width:1060px;container-type:inline-size}
+.cg :is(section,header,label,nav,tr){scroll-margin-top:125px}
+.cg header{padding-bottom:20px}
+.cg a,.cg button{color:var(--teal);text-decoration:none;font-weight:620}
+.cg a:hover{text-decoration:underline}
+.cg h1,.cg h2{color:var(--ink);letter-spacing:-.04em;line-height:1.13;margin:0}
+.cg h1{font-size:clamp(32px,5cqw,52px);margin:12px 0 16px}
+.cg h2{font-size:clamp(24px,3.5cqw,34px)}
+.cg p{font-size:clamp(16px,1.8cqw,19px);line-height:1.56;max-width:77ch;margin:13px 0 17px}
+.cg small,.cg .cg-sub,.cg caption{color:var(--muted);font-size:14px;line-height:1.5}
+.cg-label{color:var(--teal);font-size:13px;font-weight:750;letter-spacing:.075em;text-transform:uppercase}
+.cg nav,.cg-heading,.cg-heading>div{display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap}
+.cg nav a,.cg button{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+.cg button{cursor:pointer;background:none;padding:0;border:0;font-family:inherit}
+.cg-heading{justify-content:space-between}
+.cg section{border-top:1px solid var(--edge);padding:clamp(25px,4cqw,44px) 0}
+.cg .cg-note{padding:24px clamp(16px,3cqw,30px);border:1px solid var(--edge);border-radius:20px;margin:0 0 28px;max-width:none;background:#fff}
+.cg .cg-note h2{font-size:clamp(20px,2.6cqw,26px)}
+.cg .cg-note p{margin:10px 0}
+.cg-select{display:flex;gap:14px;align-items:center;font-weight:650}
+.cg-select select,.cg textarea{padding-right:32px;min-width:0;max-width:100%;padding:13px 32px 13px 12px;background:white;font-size:16px;border:1px solid #becdd5;color:var(--ink);border-radius:12px}
+.cg textarea{width:100%;min-height:90px}
+.cg .cg-figure{border:0;padding-top:18px}
+.cg-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(15px,4cqw,48px);margin:14px 0;align-items:start}
+.cg-grid p{color:var(--muted);font-size:16px;margin-top:0}
+.cg-bars{max-height:410px;overflow:auto;padding:0 3px 5px;margin:0 0 12px}
+.cg-bars button{display:grid;min-height:51px;grid-template-columns:1fr auto;gap:7px 10px;padding:8px 10px;width:100%;text-align:left;border:1px solid transparent;border-radius:13px;font-size:15px;color:var(--ink)}
+.cg-bars button[aria-pressed=true]{background:#f4faf8;border-color:#c3e2d9;color:var(--teal)}
+.cg-bars button:hover{background:#f5f9fa}
+.cg-bars i{display:block;height:8px;grid-column:1/-1;background:#edf2f4;border-radius:5px;overflow:hidden}
+.cg-bars u{display:block;background:#8abaaf;height:100%;border-radius:5px}
+.cg-bars [aria-pressed=true] u{background:var(--teal)}
+.cg-focus,.cg-payment{padding:clamp(16px,2.5cqw,30px);border:1px solid var(--edge);border-radius:18px;background:white}
+.cg-focus strong,.cg-payment strong{display:block;font-size:clamp(30px,4.6cqw,46px);line-height:1.2;letter-spacing:-.045em;margin:6px 0 12px}
+.cg-payment{margin:18px 0}
+.cg dl{font-size:16px;margin:14px 0}
+.cg dl div{display:grid;grid-template-columns:34% minmax(0,1fr);gap:12px;border-top:1px solid #e3ebef;padding:11px 0}
+.cg dt{font-weight:500;color:var(--muted)}
+.cg dd{margin:0;text-align:right;font-weight:630}
+.cg table{table-layout:fixed;width:100%;border-collapse:collapse;margin-top:18px;text-align:left;font-size:16px}
+.cg caption{text-align:left;padding:0 0 12px}
+.cg :is(td,th){font-size:inherit;background:white!important;color:var(--ink);padding:12px 6px;text-align:right;border-bottom:1px solid var(--edge);vertical-align:top;white-space:normal}
+.cg th:first-child{width:48%;text-align:left}
+.cg summary{padding:0 0 8px}
+.cg .cg-terms p,.cg .cg-terms dl{font-size:15px;font-weight:400}
+.cg-preview{margin:12px auto 20px;max-width:760px}
+.cg-preview img{width:100%;height:auto;border:1px solid var(--edge);border-radius:10px}
+.cg .cg-warning{color:#814914;background:#fffbf0;padding:14px;border-radius:10px}
+.cg table .cg-terms{width:calc(100cqw - 24px);text-align:left}
+.cg table details[open]{position:relative;z-index:1}
+.cg table .cg-terms{border:1px solid var(--edge);padding:12px;background:#fff;border-radius:12px;margin-top:12px}
+.cg-standalone{background:white;padding:16px}
+}
+body:has(.cg-standalone) :is(.fa-top,.tni-market-sidebar,.site>header,.site>footer){display:none}
+#tni-fund-study.fa-main .etfApp{
+@container (max-width:680px){
+ .cg-grid{grid-template-columns:1fr}
+ .cg nav{gap:0 15px}
+ .cg-select{align-items:stretch;flex-direction:column;gap:6px}
+ .cg-bars{max-height:266px}
+ .cg table{font-size:14px}
+ .cg th:first-child{width:44%}
+ .cg :is(td,th){padding:12px 2px}
+ .cg small{font-size:13px}
+ .cg dl{font-size:15px}
+ .cg .cg-terms dl div{grid-template-columns:1fr;gap:3px}
+ .cg .cg-terms dd{text-align:left}
+}
+
+}

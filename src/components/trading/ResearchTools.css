@@ -1,0 +1,46 @@
+/* Only the new text controls and dialogs. Keep all chart selectors unchanged. */
+#tni-fund-study.fa-main .etfApp {
+  & .fa-ask nav.nx-nav .nx-menu button.ut-saved{
+    display:block;text-align:left;border:0;border-top:1px solid #dbe6eb;padding:12px 12px 9px 44px;
+    font:635 15px/1.25 var(--sv-font);color:#006354;width:100%;min-height:52px;border-radius:0;background:#fff
+  }
+  & .fa-ask nav.nx-nav .nx-menu button.ut-saved:hover{background:#f1f7f5}
+  & .pc-dialog .pc-top button.ut-cycle{appearance:none;font:650 13px/1.2 var(--sv-font);color:#005c51;background:#e8f4f1;min-height:34px;padding:5px 8px;border-radius:10px}
+  & .pc-dialog .pc-foot .ut-save{color:#006354;min-height:34px}
+  & .pc-dialog .pc-foot .ut-save:disabled{color:#506577;cursor:default}
+  & dialog.ut-dialog{margin:auto;position:fixed;width:min(92vw,520px);max-width:none;max-height:88dvh;
+    padding:6px 20px;border:none;background:#fff;border-radius:19px;box-sizing:border-box;color:#132c40;overscroll-behavior:contain}
+  & dialog.ut-dialog::backdrop{background:#0a213c70}
+  & :is(.dl-modal,.pc-dialog) details.ut-check{margin:8px 0;padding:0;border:0;border-block:1px solid #e0e9ea;background:transparent}
+  & :is(.dl-modal,.pc-dialog) details.ut-check>summary{font:635 15px/1.3 var(--sv-font);color:#006354;cursor:pointer;display:list-item;padding:13px 0;text-align:left}
+  & :is(#fa-response,dialog) .ut-panel{
+    --ut-sub:#435f72;--ut-edge:#dbe6eb;
+    display:block;font:500 15px/1.45 var(--sv-font);color:#10273a;padding:8px 0;text-align:left;overflow-wrap:anywhere;letter-spacing:-.01em;
+    & :is(p,small,h2,b){font:inherit;letter-spacing:inherit;color:inherit;background:none;text-align:left;margin:0;padding:0;border:0}
+    & p{font-size:14px;line-height:1.45;color:var(--ut-sub);margin:5px 0 8px}
+    & h2{font:695 24px/1.2 var(--sv-display);letter-spacing:-.04em}
+    & :is(button,a){display:inline-flex;align-items:center;justify-content:flex-start;cursor:pointer;min-height:42px;padding:0 3px 0 0;
+      border:none;background:transparent;box-shadow:none;border-radius:6px;color:#006354;text-decoration:none;font:635 15px/1.35 var(--sv-font);letter-spacing:-.015em;text-align:left}
+    & :is(button,a):hover{text-decoration:underline;text-underline-offset:3px}
+    & :is(button,input,select,a):focus-visible{outline:3px solid #4887c6;outline-offset:2px}
+    & .ut-line{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--ut-edge);padding:7px 0}
+    & .ut-line:first-child{border-top:none}
+    & :is(strong,b){font:670 16px/1.3 var(--sv-font);color:#10273a}
+    & .ut-line strong{text-align:right;flex:none;font-variant-numeric:tabular-nums}
+    & .ut-line small{display:block;font-size:14px;color:var(--ut-sub)}
+    & label{display:grid;gap:4px;font:600 14px/1.4 var(--sv-font);color:var(--ut-sub);margin:7px 0;padding:0}
+    & :is(input,select){appearance:auto;width:100%;max-width:100%;min-width:0;min-height:44px;
+      display:block;font:590 16px/1.3 var(--sv-font);color:#10273a;box-shadow:none;background:#f6f9fa;
+      border:1px solid #cddce2;padding:7px 10px;border-radius:10px;box-sizing:border-box}
+  }
+  & dialog.ut-dialog>.ut-panel .ut-line>button{flex:none;font-size:14px}
+  & :is(#fa-response,dialog.pc-dialog) .cx-detail>.ut-panel,& :is(#fa-response,dialog.pc-dialog) .cx-detail:has(.ut-panel)>div:not(.ut-panel){padding-inline:var(--pc-pad,16px);box-sizing:border-box}
+  & .pc-dialog .cx-detail:has(.ut-panel) .ut-line{align-items:flex-start}
+  & .pc-dialog .cx-detail:has(.ut-panel) .ut-line>div{min-width:0}
+  & .pc-dialog .cx-detail:has(.ut-panel) .ut-panel label{max-width:430px}
+  @media(max-width:500px){
+    & .pc-dialog .pc-foot:has(.ut-save){flex-wrap:wrap;gap:2px 8px;padding-block:4px}
+    & .pc-dialog .pc-foot .ut-save{padding-inline:2px}
+    & :is(#fa-response,dialog) .ut-panel .ut-line strong{font-size:14px}
+  }
+}
