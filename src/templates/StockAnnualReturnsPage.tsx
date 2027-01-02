@@ -1,3 +1,4 @@
+import { annualThrough } from '../research/annual-returns/calculations'
 import { useMemo, type ReactNode } from 'react'
 import type { StockStudy } from '../research/annual-returns/stockDataRegistry'
 import { GoldmanSachsReturnsStudy, StockIntro, StockReturnSections } from '../components/research/StockReturnSections'
@@ -92,7 +93,7 @@ export default function StockAnnualReturnsPage({
         ? <GoldmanSachsReturnsStudy study={study} methods={returnMethodsData} />
         : undefined}
       assetAsOfDate={study?.risk.through}
-      benchmarkAsOfDate={study && benchmarkDataset.current_year.through_date}
+      benchmarkAsOfDate={study && annualThrough(benchmarkDataset)}
       adjustedReturnsThrough={study?.real.at(-1)?.date}
       benchmarkDataset={benchmarkDataset}
       benchmarkName="S&P 500"

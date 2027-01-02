@@ -39,6 +39,7 @@ function studyEndpoints(symbol, csv, start, end) {
 // Partial years never enter the compounding tables. Report their own
 // endpoints so a consumer can recompute the result without JavaScript.
 export function sessionReport(symbol, quote, annual, method, real, studyCsv) {
+  if(annual===null)return undefined
   const through=annual.through_date
   const year=Number(through.slice(0,4))
   assert.equal(symbol,quote.symbol)

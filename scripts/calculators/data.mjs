@@ -19,7 +19,7 @@ const optional=(name,value)=>Number.isFinite(value)?{[name]:value}:{}
 // undated observations cannot participate in these products.
 export function annualRows({dataset,returnMethodsData=[]}){
  const methods=new Map(returnMethodsData.filter(m=>!m.is_ytd).map(m=>[m.year,m]))
- return dataset.data.filter(d=>d.year<dataset.current_year.year&&!/YTD/i.test(d.label)).map(({year,value})=>{
+ return dataset.data.filter(d=>(dataset.current_year===null||d.year<dataset.current_year.year)&&!/YTD/i.test(d.label)).map(({year,value})=>{
   const m=methods.get(year)
   return {year,price:value,...optional('total',m?.total_return)}
  })
@@ -84,7 +84,7 @@ export function writeCalculatorData(pages,dist,root,articles){
    // Some old cards have an undated YTD value. Only publish the last
    // completed years in that case. Never manufacture a cutoff for them.
    const curr=dataset.current_year
-   const dated=Number.isFinite(curr.return_pct)&&/^\d{4}-\d{2}-\d{2}$/.test(curr.through_date??'')
+   const dated=Number.isFinite(curr?.return_pct)&&/^\d{4}-\d{2}-\d{2}$/.test(curr.through_date??'')
    fs.writeFileSync(out,csv([['year','price_return_pct','period','through'],
     ...rows.map(r=>[r.year,r.price,'full year','']),
     ...(dated?[[curr.year,curr.return_pct,'YTD',curr.through_date]]:[])]))

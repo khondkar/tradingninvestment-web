@@ -46,7 +46,9 @@ test('risk measures use daily closes even when the chart shows monthly history',
   const {risk,monthly} = nasdaqHistory(csv)
   const event = risk.events.find(e => e.peak === '2000-03-10')
   assert.deepEqual([event.trough, event.recovery, event.loss.toFixed(2)], ['2002-10-09','2015-04-23','-77.93'])
-  assert.equal(risk.through, prices.current_year.through_date)
+  const meta = JSON.parse(readFileSync(new URL('../../src/data/market/nasdaq/metadata.json', import.meta.url), 'utf8'))
+  assert.equal(risk.through, prices.current_year?.through_date ?? meta.last_date)
+  if (!prices.current_year) assert.equal(+risk.through.slice(0,4), prices.summary.end_year)
   assert.equal(monthly.at(-1).close, risk.currentClose)
 })
 

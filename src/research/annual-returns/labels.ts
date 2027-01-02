@@ -108,6 +108,7 @@ export function buildAvailablePeriodReturnsLabel(
 export function buildAnnualReturnsChartSubtitle(
   config: AnnualReturnsAssetConfig,
   currentYear: number,
+  partial = true,
 ): string {
-  return `Interactive ${config.shortName} price-return history from ${config.startYear} through ${currentYear} YTD.`
+  return `Interactive ${config.shortName} price-return history from ${config.startYear} through ${currentYear}${partial ? ' YTD' : ''}.`
 }

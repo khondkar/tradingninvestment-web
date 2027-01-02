@@ -1,3 +1,4 @@
+import { annualThrough } from '../research/annual-returns/calculations'
 import { useMemo, type ReactNode } from 'react'
 import SpyResearchTabs from "../components/research/SpyHistory"
 import { SpyResearchContext } from "../components/research/SpyArticleLinks"
@@ -82,10 +83,10 @@ export default function EtfAnnualReturnsPage({
         benchmarkDataset ? (isSpy ? "QQQ" : "SPY") : undefined
       }
       assetAsOfDate={
-        dataset.current_year.through_date
+        annualThrough(dataset)
       }
       benchmarkAsOfDate={
-        benchmarkDataset?.current_year.through_date
+        benchmarkDataset && annualThrough(benchmarkDataset)
       }
       afterArticle={
         <AnnualReturnsFAQ

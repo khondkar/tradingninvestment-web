@@ -54,6 +54,10 @@ test('Research leads with market history and keeps TQQQ beside the Dow before hy
   const feature = html.split('<section class="tni-r-fund-feature">')[1].split('</section>')[0]
   assert.ok(feature.includes('<h2>Featured article</h2>'))
   const pair = html.split('<div class="tni-r-featured">')[1].split('</section>')[0]
+  // Every study also has a permanent link in the all-studies directory.
+  const directory = html.match(/<details [^>]*id="research-index"[^>]*>[\s\S]*?<\/details>/)?.[0]
+  assert.ok(directory)
+  const landing = html.replace(directory, '')
   assert.ok(feature.includes('1872–present'))
   assert.ok(feature.includes('Browse indexes'))
   assert.ok(pair.includes('Trading Lab'))
@@ -69,9 +73,11 @@ test('Research leads with market history and keeps TQQQ beside the Dow before hy
     assert.ok(section.includes('href="' + path + '"'))
     assert.ok(section.includes('src="' + chart + '"'))
     assert.ok(section.includes('alt="' + getPublicationImageAlt(path, chart) + '"'))
-    assert.equal(html.split('href="' + path + '"').length, 2)
+    assert.equal(landing.split('href="' + path + '"').length, 2)
+    assert.equal(directory.split('href="' + path + '"').length, 2)
   }
-  assert.ok(!html.includes('href="/qqqm-stock/"'))
+  assert.ok(directory.includes('href="/qqqm-stock/"'))
+  assert.ok(!landing.includes('href="/qqqm-stock/"'))
 })
 
 test('ETF pages still link directly to the QQQM chart card before hydration', async () => {

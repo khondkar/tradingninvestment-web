@@ -1,3 +1,4 @@
+import { lastCompletedYear } from './calculations.ts'
 // ============================================================================
 // TNI ANNUAL RETURNS — GENERIC ARTICLE STATISTICS ENGINE
 //
@@ -93,8 +94,9 @@ function calculateMedian(
 export function calculateAnnualReturnsArticleStatistics(
   dataset: AnnualReturnsCalculationDataset,
 ): AnnualReturnsArticleStatistics {
+  const end = lastCompletedYear(dataset)
   return summarizeCompletedAnnualReturns(
-    dataset.data.filter(row => row.year < dataset.current_year.year),
+    dataset.data.filter(row => row.year <= end),
   )
 }
 
@@ -249,8 +251,8 @@ export function calculateRecentWindowArticleStatistics(
     )
   }
 
-  const displayEndYear =
-    dataset.current_year.year
+  const end = lastCompletedYear(dataset)
+  const displayEndYear = dataset.current_year?.year ?? end
 
   const displayStartYear =
     displayEndYear -
@@ -262,7 +264,7 @@ export function calculateRecentWindowArticleStatistics(
       .filter(
         (row) =>
           row.year >= displayStartYear &&
-          row.year < displayEndYear,
+          row.year <= end,
       )
       .sort(
         (a, b) =>
@@ -292,7 +294,7 @@ export function calculateRecentWindowArticleStatistics(
       {
         length:
           Math.max(
-            windowYears - 1,
+            end - displayStartYear + 1,
             0,
           ),
       },

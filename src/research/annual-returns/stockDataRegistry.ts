@@ -1,3 +1,4 @@
+import { annualThrough } from './calculations'
 import jnjAnnualReturns from "../../data/charts/jnjAnnualReturns.json"
 import jnjReturnMethods from "../../data/charts/jnjReturnMethods.json"
 import msftReturnMethods from "../../data/charts/msftReturnMethods.json"
@@ -83,7 +84,7 @@ export type StockStudy = {
 
 function stockStudy(csv: string, methods: typeof aaplReturnMethods, annual: AnnualReturnsPageData): StockStudy {
   const {risk} = priceHistory(csv)
-  if (risk.through !== methods.data.at(-1)?.data_through || risk.through !== annual.current_year.through_date)
+  if (risk.through !== methods.data.at(-1)?.data_through || risk.through !== annualThrough(annual))
     throw Error("Mismatched daily and annual closes for " + annual.ticker)
   return {risk, real: methods.real}
 }

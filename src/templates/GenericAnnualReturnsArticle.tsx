@@ -80,7 +80,7 @@ export default function GenericAnnualReturnsArticle(
   }: GenericAnnualReturnsArticleProps,
 ) {
   const currentYear =
-    dataset.current_year.year
+    dataset.current_year?.year
 
   return (
     <article className="sp500-research-article">
@@ -110,7 +110,7 @@ export default function GenericAnnualReturnsArticle(
           {statistics.completedYears[0].year} through{" "}
           {statistics.completedYears[
             statistics.completedYears.length - 1
-          ].year}, plus the current {currentYear} year-to-date observation.
+          ].year}{currentYear && `, plus the ${currentYear} year-to-date observation`}.
         </p>
 
         <p>
@@ -463,7 +463,7 @@ export default function GenericAnnualReturnsArticle(
                 view covers{" "}
                 <strong>
                   {window.displayStartYear} through{" "}
-                  {window.displayEndYear} YTD
+                  {window.displayEndYear}{dataset.current_year && " YTD"}
                 </strong>.
               </p>
 
@@ -528,7 +528,7 @@ export default function GenericAnnualReturnsArticle(
                 </strong>.
               </p>
 
-              <p>
+              {dataset.current_year && <p>
                 The current{" "}
                 <strong>
                   {dataset.current_year.label} return of{" "}
@@ -536,7 +536,7 @@ export default function GenericAnnualReturnsArticle(
                   {dataset.current_year.return_pct.toFixed(2)}%
                 </strong>{" "}
                 remains separate from those completed-year statistics.
-              </p>
+              </p>}
 
               <h4>
                 {window.windowYears}-Year Average Return Is Not the Same as{" "}
@@ -666,7 +666,7 @@ export default function GenericAnnualReturnsArticle(
       {/* ==================================================================
           CURRENT YEAR YTD
       ================================================================== */}
-      <section className="sp500-research-section research-neutral">
+      {dataset.current_year && <section className="sp500-research-section research-neutral">
         <span className="research-section-kicker">
           {dataset.current_year.year} MARKET RETURN
         </span>
@@ -720,7 +720,7 @@ export default function GenericAnnualReturnsArticle(
           The {dataset.current_year.label} result can change when the
           underlying verified market data is updated.
         </p>
-      </section>
+      </section>}
 
       {/* ==================================================================
           MEDIAN RETURN

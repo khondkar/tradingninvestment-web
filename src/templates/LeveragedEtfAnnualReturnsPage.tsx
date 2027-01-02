@@ -1,3 +1,4 @@
+import { annualThrough } from '../research/annual-returns/calculations'
 import { useMemo, type ReactNode } from "react"
 import SqqqPage from '../components/research/SqqqPage'
 import type { SqqqStudy, SoxlStudy } from "../research/annual-returns/leveragedEtfDataRegistry"
@@ -80,7 +81,7 @@ export default function LeveragedEtfAnnualReturnsPage({
       showPeriodReturns={!study}
       assetAsOfDate={study?.risk.through}
       adjustedReturnsThrough={study?.real.at(-1)?.date}
-      benchmarkAsOfDate={study && benchmarkDataset.current_year.through_date}
+      benchmarkAsOfDate={study && annualThrough(benchmarkDataset)}
       config={config}
       dataset={dataset}
       benchmarkDataset={benchmarkDataset}

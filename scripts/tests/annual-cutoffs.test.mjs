@@ -7,7 +7,7 @@ import path from 'node:path'
 import {alignQqq,alignSpy} from '../spy-market.mjs'
 import {closingSnapshot,sessionReport} from '../calculators/closing.mjs'
 import {extendCloses,studyQuote} from '../calculators/study-closes.mjs'
-import {base} from '../calculators/data.mjs'
+import {annualRows,base} from '../calculators/data.mjs'
 
 const read = path => JSON.parse(fs.readFileSync(path,'utf8'))
 const archive = symbol => JSON.parse(gunzipSync(Buffer.from(fs.readFileSync('scripts/data/index-funds/'+symbol+'.json.gz.b64','utf8'),'base64')))
@@ -90,12 +90,24 @@ test('independent index and fund refreshes use the same verified closes on the c
   for(const [symbol,key] of Object.entries({'^DJI':'dow','^GSPC':'sp500','^IXIC':'nasdaq',QQQM:'qqqm',SQQQ:'sqqq',SOXL:'soxl'})){
     const id=symbol.replace('^','').toLowerCase()
     const quote=read('src/data/article-prices/'+id.toUpperCase()+'.json')
-    const annual=read('src/data/charts/'+key+'AnnualReturns.json').current_year
+    const study=read('src/data/charts/'+key+'AnnualReturns.json')
+    const annual=study.current_year
+    const through=annual?.through_date ?? study.latest_close?.date ?? read('src/data/market/'+key+'/metadata.json').last_date
     const chart=studyQuote(quote)
-    if(quote.through>=annual.through_date)assert.equal(chart,quote)
+    if(quote.through>=through)assert.equal(chart,quote)
     else assert.equal(chart.closeOnly,true)
     fs.mkdirSync(path.join(dist,base,id),{recursive:true})
     const report=closingSnapshot({id,symbol},dist)
+    if(annual===null){
+      assert.equal(report,undefined)
+      assert.equal(fs.existsSync(path.join(dist,base,id,'ytd.json')),false)
+      assert.ok(chart.rows.some(([day])=>day===through),symbol)
+      const rows=annualRows({dataset:study})
+      assert.equal(rows.at(-1).year,study.summary.end_year)
+      assert.equal(rows.filter(r=>r.year===study.summary.end_year).length,1)
+      assert.equal(rows.at(-1).price,study.data.at(-1).value)
+      continue
+    }
     if(!symbol.startsWith('^') && read('src/data/charts/'+key+'ReturnMethods.json').data.at(-1).is_ytd===false){
       assert.equal(report,undefined)
       continue

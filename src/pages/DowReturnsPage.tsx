@@ -1,3 +1,4 @@
+import { annualThrough } from '../research/annual-returns/calculations'
 import dowAnnualReturns from "../data/charts/dowAnnualReturns.json"
 import adjustments from "../data/charts/dowReturnAdjustments.json"
 import sp500AnnualReturns from "../data/charts/sp500AnnualReturns.json"
@@ -38,7 +39,7 @@ export default function DowReturnsPage() {
       benchmarkDataset={sp500AnnualReturns as AnnualReturnsPageData}
       benchmarkName="S&P 500"
       assetAsOfDate={dowAnnualReturns.current_year.through_date}
-      benchmarkAsOfDate={sp500AnnualReturns.current_year.through_date}
+      benchmarkAsOfDate={annualThrough(sp500AnnualReturns)}
       adjustedReturnsThrough={new Date(Date.UTC(Number(adjustments.throughMonth.slice(0,4)),Number(adjustments.throughMonth.slice(5)),0)).toISOString().slice(0,10)}
       afterAnnualChart={rows => <NasdaqDistribution index="dow" method="price" rows={rows} />}
       beforeGrowthExplorer={

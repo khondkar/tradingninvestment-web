@@ -29,9 +29,8 @@ type SP500JsonRecord = {
 }
 
 type SP500JsonData = {
-  current_year: {
-    year: number
-  }
+  current_year: { year: number } | null
+  summary: { end_year: number }
   data: SP500JsonRecord[]
 }
 
@@ -90,7 +89,8 @@ export default function SP500AnnualReturnsChart({
             ? `${rangeLabel}. ${sp500AnnualReturnsConfig.chart.rangeSubtitleSuffix}`
             : buildAnnualReturnsChartSubtitle(
                 sp500AnnualReturnsConfig,
-                dataset.current_year.year,
+                dataset.current_year?.year ?? dataset.summary.end_year,
+                dataset.current_year !== null,
               ),
 
         symbol: sp500AnnualReturnsConfig.symbol,

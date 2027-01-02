@@ -1,3 +1,4 @@
+import { annualThrough } from '../../research/annual-returns/calculations'
 import { useState } from 'react'
 import type { AnnualReturnsPageData } from '../../research/annual-returns/pageShared'
 import { formatReturn } from '../../research/annual-returns/pageShared'
@@ -12,9 +13,10 @@ const date = new Intl.DateTimeFormat('en-US', {
 export default function Sp500ReturnsOpening({ dataset }: { dataset: AnnualReturnsPageData }) {
   const [allYears, setAllYears] = useState(false)
   const { current_year: current, data, summary } = dataset
-  const years = data.filter(row => row.year < current.year).sort((a, b) => b.year - a.year)
+  const through = annualThrough(dataset)
+  const years = data.filter(row => row.year <= summary.end_year).sort((a, b) => b.year - a.year)
   const rows = [
-    { year: current.year, value: current.return_pct },
+    ...(current ? [{ year: current.year, value: current.return_pct }] : []),
     ...(allYears ? years : years.slice(0, 5)),
   ]
   // Each bar uses the same percentage scale on both sides of zero.
@@ -23,8 +25,8 @@ export default function Sp500ReturnsOpening({ dataset }: { dataset: AnnualReturn
   return <div className="sp-opening">
     <header>
       <h1>{sp500AnnualReturnsConfig.seo.h1}</h1>
-      {current.through_date && <time dateTime={current.through_date}>
-        Market close · {date.format(new Date(current.through_date))}
+      {through && <time dateTime={through}>
+        Market close · {date.format(new Date(through))}
       </time>}
     </header>
     <div className="sp-overview">
@@ -38,7 +40,7 @@ export default function Sp500ReturnsOpening({ dataset }: { dataset: AnnualReturn
             </tr></thead>
             <tbody>
               {rows.map(({ year, value }) => {
-                const ytd = year === current.year
+                const ytd = year === current?.year
                 const size = Math.abs(value) * 50 / limit
                 return <tr key={year} className={ytd ? 'sp-ytd' : undefined}>
                   <th scope="row">{year}{ytd && <> <span>YTD</span></>}</th>
@@ -85,7 +87,7 @@ export default function Sp500ReturnsOpening({ dataset }: { dataset: AnnualReturn
           </details>
         </nav>
       </div>
-      <ArticlePrice symbol={sp500AnnualReturnsConfig.symbol} throughDate={current.through_date} />
+      <ArticlePrice symbol={sp500AnnualReturnsConfig.symbol} throughDate={through} />
     </div>
   </div>
 }

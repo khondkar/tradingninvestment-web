@@ -276,8 +276,8 @@ for (
 
   const { researchUpdated } = config.seo
   const articleModified = researchUpdated ?? page.assetAsOfDate
-  const dataModified = dataset.current_year?.through_date ?? page.assetAsOfDate
-  const linked = annualDataLinks(config, dataset.current_year.through_date)
+  const dataModified = dataset.current_year?.through_date ?? dataset.latest_close?.date ?? page.assetAsOfDate
+  const linked = annualDataLinks(config, dataModified)
   if (config.publicData) {
     // Validate an explicit public link before advertising a download to search engines.
     const peer = config.publicData.comparison
@@ -285,7 +285,7 @@ for (
       if (!/^\/data\/[\w.-]+\.csv$/.test(href) || !bodyHtml.includes('href="' + href + '"'))
         throw new Error(config.slug + ' missing public CSV link ' + href)
       const rows = fs.readFileSync(path.join(distDir, href), 'utf8').trim().split(/\r?\n/)
-      if (rows.length < 2 || !rows.at(-1).split(',').includes(dataset.current_year.through_date))
+      if (rows.length < 2 || !rows.at(-1).split(',').includes(dataModified))
         throw new Error(config.slug + ' CSV coverage differs from the article ' + href)
       if (peer && href === peer.path && (rows[0] !== ['Date', ...peer.symbols].join(',') ||
           !rows[1].startsWith(peer.firstDate + ',') || !bodyHtml.includes('id="' + peer.section + '"')))
