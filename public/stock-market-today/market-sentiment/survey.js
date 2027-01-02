@@ -335,7 +335,10 @@ function revealContext(){
 revealContext()
 window.addEventListener('hashchange',revealContext)
 const jump=$('sectionPick')
-for(const a of jump.parentElement.querySelectorAll('a'))jump.add(new Option(a.textContent,a.getAttribute('href')))
+for(const a of jump.parentElement.querySelectorAll('a')){
+ jump.add(new Option(a.textContent,a.getAttribute('href')))
+ if(a.hash==='#sentiment-results'&&$('bearish-signals'))jump.add(new Option('Bearish weeks','#bearish-signals'))
+}
 jump.onchange=()=>{const target=jump.value;jump.selectedIndex=0;if(target)location.assign(target)}
 draw();marketTest();compare()
 
@@ -509,6 +512,7 @@ const sentimentArt=(()=>{
  const directionLabels={'TNI Core':'TNI Core',AAII:'AAII survey','Always up':'Always bullish','TNI original':'TNI Plus','TNI full':'TNI Expanded'}
  const titles={
    accuracy:'Sentiment accuracy',
+   bearish:'S&P 500 after bearish signals',
    matched:'Market sentiment comparison',
    market:'S&P 500 market breadth',provisional:'TNI Core outlook',comparison:'Historical TNI estimate vs. AAII',history:'Weekly investor sentiment',
    breadth:'S&P 500 market breadth',daily:'Five days of market breadth',
@@ -598,6 +602,7 @@ const sentimentArt=(()=>{
  selectHitWindow(Math.max(0,horizons.indexOf(params.get('horizon'))))
  $('hit-tabs').hidden=false
  function capture(kind){
+   if(kind==='bearish')return {kind,name:titles[kind],label:'Six months · Feb 2021 – Mar 2026',file:'TNI-Three-Bearish-Signals'}
    if(kind==='accuracy'){
      const result=ringValues(hitButtons.findIndex(b=>b.getAttribute('aria-pressed')==='true'))
      return {...result,kind,name:titles[kind],label:'Feb 2021 – Mar 2026',file:'TNI-AAII-CNN-accuracy-'+result.period}
@@ -638,6 +643,11 @@ const sentimentArt=(()=>{
    return {kind,a,m,goal,sample,term,rs,sort,at,label,name:titles[kind],file:['TNI',kind,suffix,...(['swings','backtest'].includes(kind)?[]:[at])].filter(Boolean).join('-')}
  }
  function draw(snapshot,slim=false){
+   if(snapshot.kind==='bearish'){
+     const art=$(slim?'bearish-mobile':'bearish-wide')
+     return {W:+art.getAttribute('width'),H:+art.getAttribute('height'),
+       svg:art.outerHTML,alt:art.parentElement.getAttribute('aria-label')}
+   }
    const {kind,a,m,goal,sample,term,rs,sort,at,label,name}=snapshot
    const W=slim?620:1200,L=slim?32:54,R=W-L,B=W-2*L
    let s='',end=0,src='',alt='',caption='',title='',sub=''
@@ -1344,7 +1354,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  const anchors={provisional:'comparison',market:'marketCard',comparison:'surveyCard',history:'surveyHistory',
    breadth:'breadth',daily:'daily',averages:'smas',bands:'bandTitle',rotation:'sector',funds:'funds',
    fed:'fedTitle',curve:'curveTitle',leaders:'leaders',swings:'swings',backtest:'test',
-   accuracy:'sentiment-results',matched:'sentiment-comparison'}
+   accuracy:'sentiment-results',matched:'sentiment-comparison',bearish:'bearish-signals'}
  function chartLink(kind){
    const url=new URL(document.querySelector('link[rel=canonical]').href)
    if(['localhost','127.0.0.1'].includes(location.hostname)&&location.pathname===url.pathname){
@@ -1505,6 +1515,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    controls($('swings'),'swings')
    controls($('hit-tools'),'accuracy')
    controls($('study-actions'),'matched')
+   const bearish=$('bearish-signals')
+   if(bearish)bearish.querySelector('.bs-actions').after(controls(bearish,'bearish'))
    controls($('test'),'backtest')
    // The standalone report can also run without the site's sharing bundle.
    return share=>{

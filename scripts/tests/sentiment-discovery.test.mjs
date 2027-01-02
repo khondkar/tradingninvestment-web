@@ -113,10 +113,34 @@ test('the static document, schema and citation figures agree without running pag
   assert.equal(b.quoted,b.advancing+b.declining+b.flat)
   const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
   const article=graph.find(node=>node['@type']==='Article')
-  assert.equal(Date.parse(article.dateModified),Math.max(Date.parse(b.observedAt),Date.parse(data.outlook.observedAt)))
+  const revision=html.match(/data-tni-revision="([\d-]+)"/)[1]
+  assert.equal(Date.parse(article.dateModified),Math.max(Date.parse(b.observedAt),Date.parse(data.outlook.observedAt),Date.parse(revision)))
   const dataset=graph.find(node=>node['@type']==='Dataset'&&node.url?.endsWith('#sentiment-results'))
   assert.deepEqual(dataset.distribution.map(d=>d.encodingFormat),['text/csv','application/json'])
   const overall=data.study.overall
+  const bearish=data.study.bearishSignals
+  assert.equal(bearish.url,data.url+'#bearish-signals')
+  assert.equal(html.match(/id="bearish-signals"/g).length,1)
+  const disclosure=html.split('<!-- bearish:start -->')[1].split('<!-- bearish:end -->')[0]
+  assert.match(disclosure,/^<details id="bearish-study" class="research-item">\s*<summary>Bearish signals · What happened six months later\?<\/summary>\s*<section id="bearish-signals"/)
+  assert.match(disclosure,/<\/section>\s*<\/details>$/)
+  assert.match(html,/<!-- bearish:end -->\s*<!-- scores:start -->\s*<details id="market-experiment"[^>]*><summary>Longer comparison · TNI vs\. AAII over 527 weeks/)
+  assert.match(html,/href="#bearish-signals"/)
+  assert.deepEqual(bearish.all,{weeks:224,higher:170,lower:54})
+  assert.deepEqual(bearish.signals.map(s=>[s.weeks,s.higher]),[[33,22],[116,81],[120,90]])
+  assert.deepEqual(bearish.agreement,{weeks:32,higher:21,lower:11})
+  assert.deepEqual(bearish.byReportYear.map(s=>[s.year,s.higher,s.lower]),[['2022',11,11],['2023',4,0],['2025',6,0]])
+  const weeks=read('bearish-signals.csv').trim().split(/\r?\n/).slice(1)
+  assert.equal(new Set(weeks.map(r=>r.split(',')[0])).size,224)
+  const agreements=read('all-three-bearish.csv').trim().split(/\r?\n/).slice(1)
+  assert.equal(agreements.length,32)
+  assert.deepEqual(agreements,weeks.filter(r=>r.includes(',Down,Down,Down,')))
+  for(const mode of ['wide','mobile']){
+    const svg=html.split('id="bearish-'+mode+'"')[1].split('</svg>')[0]
+    const groups=Array.from(svg.matchAll(/<g data-(?:weeks|series)="[^"]+">([\s\S]+?)<\/g>/g))
+    assert.deepEqual(groups.map(g=>[g[1].match(/<circle /g).length,g[1].match(/<circle [^>]*fill="#007563"/g).length]),
+      [[33,22],[116,81],[120,90],[32,21]])
+  }
   assert.equal(overall.url,data.url+'?horizon=overall#sentiment-results')
   assert.equal(data.study.windows.length,4)
   for(const metric of ['trials','tni','aaii','cnnRule','alwaysUp']){

@@ -1,0 +1,59 @@
+/* Keep display rules outside the SVG so downloaded and embedded artwork stands alone. */
+#market-signals #bearish-signals {
+  margin: 0 auto 6px;
+  width: 100%;
+  scroll-margin-top: 0;
+  display: grid;
+  grid-template-columns: auto auto minmax(0,1fr);
+  column-gap: 24px;
+  align-items: center;
+  color: #0b263c;
+  font-variant-numeric: tabular-nums;
+}
+#bearish-signals .bs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+#bearish-signals .bs-art, #bearish-signals .bs-study[open] { grid-column: 1 / -1; min-width: 0 }
+#bearish-signals .bs-study[open] ~ .figure-controls { grid-column: 2 / -1 }
+#bearish-signals .bs-art { border-radius: 16px; overflow: hidden; border: 1px solid #cbdcde }
+#bearish-signals .bs-art svg { display: block; width: 100%; height: auto }
+#bearish-signals #bearish-mobile { display: none }
+#bearish-signals .bs-actions, #bearish-signals .figure-controls {
+  margin: 0; display: flex; flex-wrap: wrap; padding: 10px 0; align-items: center;
+}
+#market-signals #bearish-signals .figure-controls { margin: 0; padding: 12px 0; justify-content: flex-end; gap: 8px }
+#bearish-signals .bs-actions a, #bearish-signals .bs-study a {
+  color: #006656; font-weight: 650; text-underline-offset: 3px;
+}
+#bearish-signals .bs-actions a { padding: 10px 0; font-size: 15px }
+#market-signals #bearish-signals .bs-study { margin: 0; padding: 0; border: none }
+#bearish-signals .bs-study summary { cursor: pointer; padding: 14px 0; line-height: 1.4; font-size: 15px; font-weight: 650; color: #006656 }
+#bearish-signals .bs-study summary:hover { color: #006656 }
+#bearish-signals .bs-study p { max-width: 76ch; color: #294358; line-height: 1.55; margin: 0 0 15px }
+#bearish-signals .bs-study table { width: 100%; border-collapse: collapse; margin: 0 0 12px; table-layout: fixed }
+#bearish-signals .bs-study caption { text-align: left; font-weight: 650; padding: 8px 0 }
+#bearish-signals .bs-study :is(td,th) {
+  font-size: clamp(12px, 3.45vw, 16px); padding: 10px 0; text-align: right; border-bottom: 1px solid #dce6e9;
+}
+#bearish-signals .bs-study th:first-child { text-align: left }
+#bearish-signals .bs-study tr:hover { background: #f2f8f7 }
+#bearish-signals .bs-study .bs-up { color: #006957; font-weight: 650 }
+#bearish-signals .bs-study .bs-down { color: #ab3828; font-weight: 650 }
+#bearish-signals .bs-study > a { display: inline-block; padding: 10px 0 18px }
+@media (max-width: 740px) {
+  #bearish-signals #bearish-wide { display: none }
+  #bearish-signals #bearish-mobile { display: block }
+}
+@media (max-width: 900px) {
+  #market-signals #bearish-signals { grid-template-columns: 1fr auto; column-gap: 4px }
+  #bearish-signals .bs-actions { padding: 0 }
+  #bearish-signals .bs-actions a, #bearish-signals .bs-study summary { font-size: clamp(13px,3.8vw,15px) }
+  #market-signals #bearish-signals .figure-controls { grid-column: 1 / -1; padding: 0 0 12px; justify-content: center; gap: 5px }
+  #market-signals #bearish-signals .figure-controls button { padding-inline: 9px; min-width: 38px }
+  #bearish-signals .bs-study :is(td,th) { font-size: clamp(11px, 3.25vw, 16px); letter-spacing: -.25px }
+}
