@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "source": "Nasdaq",
-  "generated_at_utc": "2027-01-02T03:31:41.480Z",
-  "as_of": "2027-01-01",
+  "generated_at_utc": "2027-01-02T17:26:43.455Z",
+  "as_of": "2027-01-02",
   "history_start": "2026-11-11",
-  "through": "2027-02-05",
+  "through": "2027-02-06",
   "earnings": [
     {
       "ticker": "JPM",
@@ -2829,7 +2829,7 @@
       "eps_estimate": 0.71,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 9
+      "analysts": 7
     },
     {
       "ticker": "GE",
@@ -3330,10 +3330,10 @@
       "report_date": "2027-02-02",
       "period": "Dec/2026",
       "timing": "unspecified",
-      "eps_estimate": 1.63,
+      "eps_estimate": 1.65,
       "actual_eps": null,
       "surprise": null,
-      "analysts": 4
+      "analysts": 5
     },
     {
       "ticker": "CB",
